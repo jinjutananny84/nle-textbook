@@ -44,7 +44,8 @@
       drillScore: 0,
       drillTotal: 0,
       drillQ: null,
-      drillAnswered: null
+      drillAnswered: null,
+      openEvo: {}
     };
 
     function isMastered(id) { return !!(S.pharmamon && S.pharmamon[id] && S.pharmamon[id].done); }
@@ -87,8 +88,9 @@
 
     function bossCardHTML(b, idx) {
       const gm = GROUP_STYLE.boss;
+      const labs = b.labCircles || [];
       return `
-        <div class="pm-battle-card" data-drill-boss="${b.id}" title="คลิกเพื่อลองสู้บอสนี้">
+        <div class="pm-battle-card pm-boss-card" data-drill-boss="${b.id}" title="คลิกเพื่อลองสู้บอสนี้">
           <span class="pm-bc-crest">B${idx + 1}</span>
           <div class="pm-bc-art-bg" style="background:${gm.grad}">
             <div class="pm-bc-pattern"></div>
@@ -101,6 +103,17 @@
             </div>
             <div class="pm-bc-pills"><span class="pm-bc-mini-pill">${ART.lineIconSVG('lightning')}</span></div>
           </div>
+          ${labs.length ? `
+            <div class="pm-lab-strip">
+              ${labs.map(l => `
+                <div class="pm-lab-item" title="${esc(l.label)} — ${esc(l.sub)}">
+                  ${ART.renderLabCircleSVG ? ART.renderLabCircleSVG(l) : ''}
+                  <div class="pm-lab-lbl">${esc(l.label)}</div>
+                  <div class="pm-lab-sub">${esc(l.sub)}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -145,7 +158,7 @@
         ui.drillQ = { kind: 'boss', boss, rightDrug, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
       } else {
         const rival = D.RIVALS[Math.floor(Math.random() * D.RIVALS.length)];
-        const others = D.RIVALS.filter(r => r.id !== rival.id).sort(() => Math.random() - 0.5);
+        const others = D.RIVALS.filter(r => r.id !== rival.id).sort(() => Math.random() - 0.5).slice(0, 3);
         ui.drillQ = { kind: 'rival', rival, opts: [rival, ...others].sort(() => Math.random() - 0.5) };
       }
     }
@@ -177,13 +190,29 @@
 
     function renderEvoTab() {
       const dark = isPmDark();
-      return D.EVO_CHAINS.map(ch => `
+      return D.EVO_CHAINS.map(ch => {
+        const isOpen = !!ui.openEvo[ch.id];
+        return `
         <div class="pm-evo-chain" data-meadow="${dark ? 'dark' : 'light'}">
           <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG(dark) : ''}</div>
           <div class="pm-evo-head">
-            <strong>${esc(ch.title)}</strong>
-            <span class="pm-hero-sub">${esc(ch.desc)}</span>
+            <div class="pm-evo-title-wrap">
+              <strong>${esc(ch.title)}</strong>
+              <span class="pm-hero-sub">${esc(ch.desc)}</span>
+            </div>
+            ${ch.moa ? `<button type="button" class="pm-moa-btn ${isOpen ? 'open' : ''}" data-evo-toggle="${ch.id}">${isOpen ? '− ซ่อนกลไก' : '+ กลไก & จุดจำ'}</button>` : ''}
           </div>
+          ${isOpen && ch.moa ? `
+            <div class="pm-moa-panel">
+              <div class="pm-moa-row"><strong>กลไกการออกฤทธิ์ (MOA):</strong> ${esc(ch.moa)}</div>
+              ${(ch.keyPoints && ch.keyPoints.length) ? `
+                <div class="pm-moa-pts">
+                  <strong>สิ่งที่ควรรู้ / จุดออกสอบ:</strong>
+                  <ul>${ch.keyPoints.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
           <div class="pm-evo-grid-4">
             ${ch.members.map((id, i) => {
               const p = D.byId[id];
@@ -193,13 +222,14 @@
             }).join('')}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderBossesTab() {
       return `
-        <h2 class="pm-section-title">บอสเชื้อดื้อยา (Disney Villains เรืองแสง · 4 การ์ดต่อแถว)</h2>
-        <div class="pm-grid">
+        <h2 class="pm-section-title">บอสเชื้อดื้อยา (Disney Villains · ${D.BOSSES.length} ตัว พร้อมกล้องจุลทรรศน์ &amp; จานเพาะเชื้อ)</h2>
+        <div class="pm-boss-grid">
           ${D.BOSSES.map((b, i) => bossCardHTML(b, i)).join('')}
         </div>
 
@@ -254,7 +284,7 @@
         const p = q.target;
         body = `
           <div style="text-align:center">
-            <div style="font-size:.84rem;color:var(--mut)">ทายชื่อยาจากรูปร่าง &amp; อวัยวะ/SE เรืองแสงบนตัวน้อง</div>
+            <div style="font-size:.84rem;color:var(--muted)">ทายชื่อยาจากรูปร่าง &amp; อวัยวะ/SE เรืองแสงบนตัวน้อง</div>
             <div style="width:200px;height:200px;margin:8px auto">${ART.renderPharmamonSVG(p)}</div>
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px">
               ${(p.emblems || []).map(e => `<span class="pm-se-dot">${esc(e.title)}</span>`).join('')}
@@ -267,7 +297,7 @@
                 if (o.id === p.id) cls = 'correct';
                 else if (o.id === ui.drillAnswered) cls = 'wrong';
               }
-              return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.name)}<div style="font-size:.74rem;font-weight:400;color:var(--mut)">${esc(o.mech)}</div></button>`;
+              return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.name)}<div style="font-size:.74rem;font-weight:400;color:var(--muted)">${esc(o.mech)}</div></button>`;
             }).join('')}
           </div>
           ${ui.drillAnswered ? `
@@ -294,7 +324,7 @@
                 if (b.counters.includes(o.id)) cls = 'correct';
                 else if (o.id === ui.drillAnswered) cls = 'wrong';
               }
-              return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.name)}<div style="font-size:.74rem;font-weight:400;color:var(--mut)">${esc(o.pkmRef)} · ${esc(o.mech)}</div></button>`;
+              return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.name)}<div style="font-size:.74rem;font-weight:400;color:var(--muted)">${esc(o.pkmRef)} · ${esc(o.mech)}</div></button>`;
             }).join('')}
           </div>
           ${ui.drillAnswered ? `
@@ -310,7 +340,7 @@
         const d = D.byId[r.drugId];
         body = `
           <div style="text-align:center">
-            <div style="font-size:.84rem;color:var(--mut)">คู่ปรับ / ข้อห้ามใช้ร่วมกันของ <b>${esc(r.leftLabel)}</b> คือข้อใด?</div>
+            <div style="font-size:.84rem;color:var(--muted)">คู่ปรับ / ข้อห้ามใช้ร่วมกันของ <b>${esc(r.leftLabel)}</b> คือข้อใด?</div>
             <div style="width:175px;height:175px;margin:8px auto">${d ? ART.renderPharmamonSVG(d) : ''}</div>
           </div>
           <div class="pm-drill-opts">
@@ -320,7 +350,7 @@
                 if (o.id === r.id) cls = 'correct';
                 else if (o.id === ui.drillAnswered) cls = 'wrong';
               }
-              return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.rightLabel)}<div style="font-size:.74rem;font-weight:400;color:var(--mut)">${esc(o.danger)}</div></button>`;
+              return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.rightLabel)}<div style="font-size:.74rem;font-weight:400;color:var(--muted)">${esc(o.danger)}</div></button>`;
             }).join('')}
           </div>
           ${ui.drillAnswered ? `
@@ -339,7 +369,7 @@
           <button class="pm-chip ${ui.drillMode === 'rival' ? 'active' : ''}" data-dmode="rival">3. ทวนคู่ปรับ (Rivals)</button>
         </div>
         <div class="pm-drill-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.82rem;color:var(--mut)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.82rem;color:var(--muted)">
             <span>คะแนนรอบนี้: <b>${ui.drillScore} / ${ui.drillTotal}</b></span>
             <button class="pm-chip" id="pmNextQ">ข้อถัดไป →</button>
           </div>
@@ -517,6 +547,11 @@
       if (masSel) masSel.onchange = e => { ui.mastery = e.target.value; paint(); };
 
       container.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { ui.group = b.dataset.group; paint(); });
+      container.querySelectorAll('[data-evo-toggle]').forEach(b => b.onclick = () => {
+        const id = b.dataset.evoToggle;
+        ui.openEvo[id] = !ui.openEvo[id];
+        paint();
+      });
       container.querySelectorAll('[data-open-id]').forEach(card => card.onclick = () => {
         ui.modalId = card.dataset.openId;
         ui.activeEmbIdx = 0;

@@ -734,43 +734,62 @@
     }
   ];
 
-  // ================= 4.1 DISNEY VILLAIN BOSSES (Geometric Bauhaus Overlap) =================
+  // ================= 4.1 DISNEY VILLAIN BOSSES (Geometric Bauhaus Overlap + Microbiology Lab Circles) =================
   const BOSSES = [
     {
       id: 'maleficent', name: 'Maleficent', bug: 'CRAB / MDR-GN (A. baumannii ดื้อ Carbapenem)',
       title: 'ราชินีปีกมืดแห่ง ICU', accent: '#a855f7', secondary: '#4ade80',
       scenario: 'ผู้ป่วย ICU ใส่ท่อช่วยหายใจเป็น VAP ผลเพาะเชื้อขึ้น Carbapenem-resistant Acinetobacter baumannii (CRAB)',
-      counters: ['amoxi', 'colistin'],
-      counterLabel: 'High-dose Ampicillin-Sulbactam + Colistin',
+      counters: ['amoxi', 'colistin', 'sul-durlo'],
+      counterLabel: 'High-dose Ampicillin-Sulbactam + Colistin / Sulbactam-Durlobactam',
       trapIds: ['erta', 'ceph3'],
-      trapReason: 'Ertapenem และ Ceftriaxone ไม่คลุม Acinetobacter (CRAB ดื้อ Carbapenem แล้ว ต้องใช้ High-dose Sulbactam + Colistin!)'
+      trapReason: 'Ertapenem และ Ceftriaxone ไม่คลุม Acinetobacter (CRAB ดื้อ Carbapenem แล้ว ต้องใช้ High-dose Sulbactam + Colistin หรือ Sulbactam-Durlobactam!)',
+      labCircles: [
+        { kind: 'scope', pattern: 'gn-coccobacilli', label: 'Gram− Coccobacilli', sub: 'แท่งสั้นอ้วนติดสีชมพู (Oxidase−)' },
+        { kind: 'plate', agar: 'mac-nlf', label: 'MacConkey (NLF)', sub: 'โคโลนีใส/สีซีด ไม่หมักแลกโตส' }
+      ]
     },
     {
       id: 'ursula', name: 'Ursula', bug: 'Pseudomonas aeruginosa',
       title: 'แม่มดหนวดดื้อยาหลายทาง', accent: '#c084fc', secondary: '#2dd4bf',
       scenario: 'ผู้ป่วยนอน รพ. นาน มีไข้สูง ปอดอักเสบ ผลย้อมพบ Gram-negative rods สงสัย Pseudomonas aeruginosa',
-      counters: ['ceph3', 'mero-imi', 'fq', 'ceph45'],
-      counterLabel: 'Ceftazidime / Cefepime / Meropenem / Ciprofloxacin',
+      counters: ['ceph3', 'mero-imi', 'fq', 'ceph45', 'ctol-tazo'],
+      counterLabel: 'Ceftazidime / Cefepime / Meropenem / Ciprofloxacin / Ceftolozane-Tazo',
       trapIds: ['erta', 'ceph1', 'tetra'],
-      trapReason: 'Ertapenem (Snorlax), Cefazolin (Gen 1) และ Doxycycline ไม่คลุม Pseudomonas!'
+      trapReason: 'Ertapenem (Snorlax), Cefazolin (Gen 1) และ Doxycycline ไม่คลุม Pseudomonas!',
+      labCircles: [
+        { kind: 'scope', pattern: 'gn-rods', label: 'Gram− Slender Rods', sub: 'แท่งเรียวสีชมพู (Oxidase+)' },
+        { kind: 'plate', agar: 'mac-nlf', label: 'MacConkey (NLF)', sub: 'โคโลนีสีซีด ไม่หมักแลกโตส' },
+        { kind: 'plate', agar: 'pseudo-green', label: 'Pyocyanin Pigment', sub: 'สีเขียวอมฟ้า เงาโลหะ กลิ่นองุ่น' }
+      ]
     },
     {
       id: 'evilqueen', name: 'Evil Queen', bug: 'MRSA (Methicillin-resistant S. aureus)',
       title: 'ราชินีเกราะ PBP2a', accent: '#e11d48', secondary: '#fde047',
       scenario: 'ผู้ป่วยติดเชื้อในกระแสเลือดจากสายสวนหลอดเลือด (CRBSI) ผลเพาะเชื้อขึ้น MRSA',
-      counters: ['vanco', 'linezolid', 'ceph45'],
-      counterLabel: 'Vancomycin (IV) / Linezolid / Ceftaroline',
+      counters: ['vanco', 'linezolid', 'ceph45', 'teico'],
+      counterLabel: 'Vancomycin (IV) / Linezolid / Ceftaroline / Teicoplanin',
       trapIds: ['cloxa', 'ceph1', 'mero-imi'],
-      trapReason: 'Cloxacillin, Cefazolin และ Meropenem แพ้เกราะ PBP2a ของ MRSA ทั้งหมด!'
+      trapReason: 'Cloxacillin, Cefazolin และ Meropenem แพ้เกราะ PBP2a ของ MRSA ทั้งหมด!',
+      labCircles: [
+        { kind: 'scope', pattern: 'gp-clusters', label: 'Gram+ Cocci Clusters', sub: 'กลมสีม่วงเรียงพวงองุ่น (Cat+/Coag+)' },
+        { kind: 'plate', agar: 'blood-beta-gold', label: 'Blood Agar (β-hemolysis)', sub: 'โคโลนีสีเหลืองทอง วงใสรอบตัว' },
+        { kind: 'plate', agar: 'msa-yellow', label: 'Mannitol Salt Agar', sub: 'อาหารเปลี่ยนเป็นสีเหลือง (Ferment+)' }
+      ]
     },
     {
       id: 'hades', name: 'Hades', bug: 'ESBL / CRE (Enterobacterales ดื้อยา)',
       title: 'เจ้าแห่งไฟเอนไซม์ทำลาย Beta-lactam', accent: '#38bdf8', secondary: '#f97316',
       scenario: 'ผู้ป่วยติดเชื้อในกระแสเลือดจากทางเดินปัสสาวะ ผลเพาะเชื้อขึ้น ESBL-producing E. coli',
-      counters: ['mero-imi', 'erta'],
-      counterLabel: 'Meropenem / Imipenem / Ertapenem (สำหรับ ESBL)',
+      counters: ['mero-imi', 'erta', 'caz-avi'],
+      counterLabel: 'Meropenem / Imipenem / Ertapenem (ESBL) · CAZ-AVI (CRE)',
       trapIds: ['ceph3', 'amoxi'],
-      trapReason: 'ESBL ทำลาย Ceftriaxone และ Penicillins ทั่วไปได้หมด ต้องใช้ Carbapenem!'
+      trapReason: 'ESBL ทำลาย Ceftriaxone และ Penicillins ทั่วไปได้หมด ต้องใช้ Carbapenem!',
+      labCircles: [
+        { kind: 'scope', pattern: 'gn-rods', label: 'Gram− Bacilli', sub: 'แท่งสีชมพู (Enterobacterales)' },
+        { kind: 'plate', agar: 'mac-lf', label: 'MacConkey (LF Pink)', sub: 'โคโลนีสีชมพูสด/เมือก (หมักแลกโตส)' },
+        { kind: 'plate', agar: 'emb-sheen', label: 'EMB Agar (E. coli)', sub: 'เงาโลหะสีเขียว (Green metallic sheen)' }
+      ]
     },
     {
       id: 'facilier', name: 'Dr. Facilier', bug: 'Actinomyces / S. maltophilia (ตัวลวงข้อสอบ)',
@@ -779,7 +798,62 @@
       counters: ['pen-gv', 'tmpsmx'],
       counterLabel: 'Penicillin G/Amoxi (Actinomyces) · TMP-SMX (S. maltophilia)',
       trapIds: ['metro', 'mero-imi'],
-      trapReason: 'กับดักคลาสสิก! Actinomyces ไม่ตอบสนองต่อ Metronidazole และ S. maltophilia ดื้อ Carbapenem โดยธรรมชาติ (ต้องใช้ TMP-SMX)!'
+      trapReason: 'กับดักคลาสสิก! Actinomyces ไม่ตอบสนองต่อ Metronidazole และ S. maltophilia ดื้อ Carbapenem โดยธรรมชาติ (ต้องใช้ TMP-SMX)!',
+      labCircles: [
+        { kind: 'scope', pattern: 'gp-branching', label: 'Gram+ Branching Rods', sub: 'สายแตกกิ่งสีม่วง (Anaerobe, Non-AFB)' },
+        { kind: 'plate', agar: 'blood-sulfur', label: 'Blood Agar (Anaerobic)', sub: 'เม็ด Sulfur granules / โคโลนีฟันกราม' }
+      ]
+    },
+    {
+      id: 'cruella', name: 'Cruella de Vil', bug: 'Cryptococcus neoformans (Fungal)',
+      title: 'ราชินีขนเฟอร์ขาวดำแห่งแคปซูลใส', accent: '#5eead4', secondary: '#e11d48',
+      scenario: 'ผู้ป่วย HIV CD4 < 100 ปวดศีรษะรุนแรง คอแข็ง CSF ย้อม India Ink พบยีสต์มีแคปซูลใสหนา',
+      counters: ['ampho-b', 'flucyto', 'azole'],
+      counterLabel: 'Amphotericin B + Flucytosine (Induction) → Fluconazole (B3)',
+      trapIds: ['echino'],
+      trapReason: 'Echinocandins ไม่คลุม Cryptococcus และเข้า CSF น้อยมาก! ห้ามใช้เด็ดขาด',
+      labCircles: [
+        { kind: 'scope', pattern: 'india-ink', label: 'India Ink Halo', sub: 'ยีสต์มีแคปซูลใสหนาบนพื้นดำ' },
+        { kind: 'plate', agar: 'sda-cream', label: 'SDA Mucoid', sub: 'โคโลนีสีครีมเมือกมันเยิ้ม' }
+      ]
+    },
+    {
+      id: 'scar', name: 'Scar', bug: 'Aspergillus & Mucorales (Invasive Molds)',
+      title: 'ราชสีห์รอยแผลเป็นแห่งสปอร์รา', accent: '#f59e0b', secondary: '#4ade80',
+      scenario: 'ผู้ป่วยเม็ดเลือดขาวต่ำ/เบาหวาน DKA มีไข้ ไอเป็นเลือดหรือโพรงจมูกดำ สงสัย Invasive Mold',
+      counters: ['azole', 'ampho-b'],
+      counterLabel: 'Voriconazole (Aspergillus) · Amphotericin B / Posaconazole (Mucor)',
+      trapIds: ['echino', 'flucyto'],
+      trapReason: 'Fluconazole ไม่คลุม Mold และ Voriconazole ไม่คลุม Mucorales (เจอ Mucor ต้องใช้ AmB / Posaconazole / Isavuconazole!)',
+      labCircles: [
+        { kind: 'scope', pattern: 'hyphae-45', label: '45° Septate Hyphae', sub: 'สายราแตกกิ่งมุมแหลม 45° (Aspergillus)' },
+        { kind: 'plate', agar: 'sda-mold', label: 'SDA Blue-Green', sub: 'โคโลนีรากำมะหยี่สีเขียวขอบขาว' }
+      ]
+    },
+    {
+      id: 'jafar', name: 'Jafar', bug: 'Resistant HSV (TK−) & CMV (UL97−)',
+      title: 'จอมเวทคทาอสรพิษดื้อ Viral TK', accent: '#ef4444', secondary: '#fde047',
+      scenario: 'ผู้ป่วยภูมิคุ้มกันต่ำเป็นเริมเรื้อรังดื้อ Acyclovir (TK−) หรือ CMV ดื้อ Ganciclovir (UL97−)',
+      counters: ['foscarnet', 'acyl', 'ganci'],
+      counterLabel: 'Acyclovir / Ganciclovir · ดื้อ TK− / UL97− เปลี่ยนเป็น Foscarnet!',
+      trapIds: ['flu', 'covid'],
+      trapReason: 'เชื้อที่ขาด Viral TK หรือกลายพันธุ์ UL97 จะไม่กระตุ้น Acyclovir/Ganciclovir ต้องเปลี่ยนเป็น Foscarnet ที่ยับยั้ง DNA Pol โดยตรง!',
+      labCircles: [
+        { kind: 'scope', pattern: 'mngc-owl', label: 'Tzanck / Owl-Eye', sub: 'MNGC & Cowdry A (HSV) / Owl-eye (CMV)' }
+      ]
+    },
+    {
+      id: 'hook', name: 'Captain Hook', bug: 'Severe Malaria & Strongyloides',
+      title: 'กัปตันตะขอเหล็กแห่งปรสิตเขตร้อน', accent: '#f97316', secondary: '#fde68a',
+      scenario: 'ผู้ป่วยไข้สูงซึมจาก P. falciparum (Severe malaria) หรือผู้ป่วยได้สเตียรอยด์แล้วเกิด Strongyloides hyperinfection',
+      counters: ['artemisinin', 'helminth'],
+      counterLabel: 'Artesunate IV (Severe Malaria) · Ivermectin (Strongyloides DOC)',
+      trapIds: ['pcp-toxo'],
+      trapReason: 'Severe malaria ต้องให้ Artesunate IV ทันที · Strongyloides ต้องให้ Ivermectin และควรคัดกรองก่อนให้ Steroid!',
+      labCircles: [
+        { kind: 'scope', pattern: 'malaria-ring', label: 'Blood Smear Ring', sub: 'Ring form / Banana gametocyte (P. falciparum)' },
+        { kind: 'plate', agar: 'stool-larva', label: 'Stool Larvae', sub: 'ตัวอ่อน Rhabditiform larva (Strongyloides)' }
+      ]
     }
   ];
 
@@ -795,7 +869,7 @@
     },
     {
       id: 'crab-duo',
-      title: 'พิชิต CRAB (A. baumannii ดื้อ Carbapenem)',
+      title: 'พิชิต CRAB (แนวทางในไทย)',
       drugs: ['amoxi', 'colistin'],
       drugNames: 'High-dose Ampicillin-Sulbactam + Colistin',
       bossId: 'maleficent',
@@ -804,7 +878,7 @@
     {
       id: 'mbl-duo',
       title: 'พิชิตเชื้อ MBL / S. maltophilia ดื้อยาหนัก',
-      drugs: ['ceph3', 'tmpsmx'],
+      drugs: ['caz-avi', 'tmpsmx'],
       drugNames: 'Ceftazidime-Avibactam + Aztreonam (หรือ TMP-SMX)',
       bossId: 'hades',
       why: 'Aztreonam ทนเอนไซม์ MBL ส่วน Avibactam ช่วยกัน ESBL/AmpC ที่มักพบร่วมกัน (ตามแนวทาง IDSA)'
@@ -816,6 +890,38 @@
       drugNames: 'TMP-SMX + Imipenem',
       bossId: 'facilier',
       why: 'TMP-SMX เป็นยาหลักเข้า CNS ดี เสริมด้วย Imipenem ในเคสรุนแรง/ลามเข้าสมอง'
+    },
+    {
+      id: 'crypto-duo',
+      title: 'Cryptococcal Meningitis Induction (B3)',
+      drugs: ['ampho-b', 'flucyto'],
+      drugNames: 'Amphotericin B + Flucytosine (5-FC)',
+      bossId: 'cruella',
+      why: 'ลดปริมาณเชื้อราใน CSF ได้เร็วที่สุดในช่วง Induction 2 สัปดาห์ ก่อนเปลี่ยนต่อเป็น Fluconazole maintenance'
+    },
+    {
+      id: 'leprosy-duo',
+      title: 'WHO MDT โรคเรื้อน Multibacillary (B4)',
+      drugs: ['tb-rif', 'dapsone'],
+      drugNames: 'Rifampicin + Dapsone + Clofazimine (12 เดือน)',
+      bossId: 'facilier',
+      why: 'สูตรผสม 3 ตัวป้องกันการดื้อยาของ M. leprae (ถ้าเป็น Paucibacillary 6 เดือนใช้ Rifampicin + Dapsone)'
+    },
+    {
+      id: 'toxo-duo',
+      title: 'CNS Toxoplasmosis (Ring-enhancing lesion)',
+      drugs: ['pcp-toxo', 'tmpsmx'],
+      drugNames: 'Pyrimethamine + Sulfadiazine + Leucovorin',
+      bossId: 'hook',
+      why: 'ต้องให้ Leucovorin (Folinic acid) คู่กันเสมอเพื่อป้องกันภาวะไขกระดูกฝ่อจาก Pyrimethamine'
+    },
+    {
+      id: 'crab-idsa-duo',
+      title: 'CRAB แนวทาง IDSA รุ่นใหม่',
+      drugs: ['sul-durlo', 'mero-imi'],
+      drugNames: 'Sulbactam-Durlobactam + Carbapenem',
+      bossId: 'maleficent',
+      why: 'Durlobactam ปกป้อง Sulbactam จากเอนไซม์ดื้อยา เพื่อให้จับ PBP1/3 ของ CRAB ได้เต็มประสิทธิภาพ'
     }
   ];
 
@@ -833,7 +939,7 @@
     {
       id: 'milk-chelation',
       drugId: 'tetra',
-      leftLabel: 'Tetracyclines / Fluoroquinolones',
+      leftLabel: 'Tetracyclines / FQ / DTG / Baloxavir',
       rightLabel: 'นม · Ca²⁺ · Fe²⁺ · Al³⁺',
       type: 'Drug-Food / Ion Chelation',
       danger: 'ลดการดูดซึมยาอย่างรุนแรง',
@@ -856,26 +962,197 @@
       type: 'Exam Trap / Intrinsic Resistance',
       danger: 'ไม่ตอบสนองต่อการรักษา!',
       why: 'แม้ Actinomyces เป็น Anaerobe แต่ดื้อต่อ Metronidazole เสมอ — ต้องใช้ Penicillin G หรือ Amoxicillin!'
+    },
+    {
+      id: 'rif-cyp',
+      drugId: 'tb-rif',
+      leftLabel: 'Rifampicin (CYP Inducer แรง)',
+      rightLabel: 'ยาคุม · Warfarin · ยาต้าน HIV',
+      type: 'Potent CYP450 Induction',
+      danger: 'ระดับยาอื่นตกลงจนรักษาไม่ได้ผล!',
+      why: 'Rifampicin เร่งเอนไซม์ CYP แรงมาก ทำให้ยาคุมกำเนิดพลาด/ตั้งครรภ์ หรือ Warfarin/ART ไม่ได้ผล ต้องเปลี่ยนยาหรือปรับโดส'
+    },
+    {
+      id: 'paxlovid-cyp',
+      drugId: 'covid',
+      leftLabel: 'Paxlovid (Ritonavir)',
+      rightLabel: 'Simvastatin · Tacrolimus · DOACs',
+      type: 'Potent CYP3A4 Inhibition',
+      danger: 'พิษจากยาอื่นพุ่งสูงรุนแรง!',
+      why: 'Ritonavir ยับยั้ง CYP3A4 แรงมาก เสี่ยงกล้ามเนื้อสลาย (Rhabdomyolysis) หรือเลือดออกรุนแรง ต้องเช็ค Drug interaction ทุกครั้ง'
+    },
+    {
+      id: 'g6pd-traps',
+      drugId: 'dapsone',
+      leftLabel: 'Dapsone / Primaquine / TMP-SMX',
+      rightLabel: 'ผู้ป่วย G6PD Deficiency',
+      type: 'Pharmacogenetic Contraindication',
+      danger: 'Acute Hemolytic Anemia!',
+      why: 'กระตุ้นภาวะเม็ดเลือดแดงแตกเฉียบพลัน (และ Dapsone เสี่ยง Methemoglobinemia เด่นใน B4) ต้องตรวจคัดกรอง G6PD ก่อนให้!'
+    },
+    {
+      id: 'echino-crypto',
+      drugId: 'echino',
+      leftLabel: 'Echinocandins / Tigecycline',
+      rightLabel: 'Cryptococcus / UTI & Bacteremia',
+      type: 'Exam Trap / Blind Spot',
+      danger: 'รักษาไม่ได้ผล (จุดบอดยา)!',
+      why: 'Echinocandins ไม่คลุม Cryptococcus และไม่เข้า CSF/UTI · Tigecycline ขับทางน้ำดี ระดับยาในปัสสาวะ/เลือดต่ำ ห้ามใช้ใน UTI/Bacteremia!'
     }
   ];
 
-  // Evolution Chains for Evolution Tree View
+  // Evolution Chains for Evolution Tree View (with expandable MOA & Key Exam Takeaways!)
   const EVO_CHAINS = [
-    { id: 'penicillin', title: 'สาย Penicillins (Eevee Branching)', desc: 'แตกสายจาก Pen G/V ไปเป็นเกราะ MSSA และสายขยายสเปกตรัม + BLI', members: ['pen-gv', 'cloxa', 'amoxi'] },
-    { id: 'ceph',       title: 'สาย Cephalosporins (Gen 1 → Gen 5)', desc: 'โตเป็นขั้นจาก Gram+ สู่ Gram- / CNS / Pseudomonas และ MRSA', members: ['ceph1', 'ceph2', 'ceph3', 'ceph45'] },
-    { id: 'carbapenem', title: 'สาย Carbapenems', desc: 'ต้าน ESBL ตัวท็อป — แยกตัวคลุม Pseudomonas vs q24h ไม่คลุม Pseudo', members: ['mero-imi', 'erta'] },
-    { id: 'glycopeptide', title: 'สาย Glycopeptides', desc: 'จอมพลังทุบ MRSA (Vancomycin IV/PO & Teicoplanin IV/IM)', members: ['vanco', 'teico'] },
-    { id: 'novel_bl',   title: 'สาย Novel BL/BLI (เชื้อดื้อยา ICU)', desc: 'DTR Pseudomonas · CRE (KPC/OXA-48/MBL) · CRAB (IDSA)', members: ['ctol-tazo', 'caz-avi', 'sul-durlo'] },
-    { id: 'protein30',  title: 'สาย 30S Inhibitors', desc: 'Aminoglycosides · Tetracyclines · Tigecycline (ห้าม UTI!)', members: ['ag', 'tetra', 'tige'] },
-    { id: 'protein50',  title: 'สาย 50S Inhibitors', desc: 'Macrolides · Clindamycin · Linezolid · Chloramphenicol', members: ['macro', 'clinda', 'linezolid', 'chloram'] },
-    { id: 'dna',        title: 'สาย DNA / RNA & UTI', desc: 'Fluoroquinolones · Metronidazole · Fosfomycin', members: ['fq', 'metro', 'fosfo'] },
-    { id: 'folate',     title: 'สาย Anti-Folate & Polymyxin', desc: 'TMP-SMX (คู่หู 2 ขั้น) & Colistin (ไพ่ตาย CRAB/CRE)', members: ['tmpsmx', 'colistin'] },
-    { id: 'tb',         title: 'ทีม TB Squad (2IRZE / 4IR)', desc: 'Squirtle Squad 4 ตัวสูตรมาตรฐานรักษาวัณโรค', members: ['tb-inh', 'tb-rif', 'tb-pza', 'tb-emb'] },
-    { id: 'myco_extra', title: 'สาย MDR-TB & โรคเรื้อน (WHO MDT)', desc: 'Bedaquiline (MDR-TB) · Clofazimine & Dapsone (Leprosy)', members: ['beda', 'clofa', 'dapsone'] },
-    { id: 'fungal',     title: 'สาย Antifungals (ยาต้านรา)', desc: 'Polyene (AmB) · Azoles · Echinocandins · Flucytosine', members: ['ampho-b', 'azole', 'echino', 'flucyto'] },
-    { id: 'viral_herpes', title: 'สาย Antivirals — Herpes & CMV', desc: 'Acyclovir (Viral TK) · Ganciclovir (UL97) · Foscarnet (TK−)', members: ['acyl', 'ganci', 'foscarnet'] },
-    { id: 'viral_sys',  title: 'สาย Antivirals — HIV · Flu · COVID-19', desc: 'HIV ART · Oseltamivir/Baloxavir · Nirmatrelvir-r/Remdesivir', members: ['hiv-art', 'flu', 'covid'] },
-    { id: 'parasite',   title: 'สาย Antiparasitics (มาลาเรีย · พยาธิ · PCP)', desc: 'Artesunate/Primaquine · Albendazole/Ivermectin/PZQ · Pyrimethamine', members: ['artemisinin', 'helminth', 'pcp-toxo'] }
+    {
+      id: 'penicillin', title: 'สาย Penicillins (Eevee Branching)', desc: 'แตกสายจาก Pen G/V ไปเป็นเกราะ MSSA และสายขยายสเปกตรัม + BLI',
+      moa: 'จับกับ Penicillin-Binding Proteins (PBPs) ยับยั้งการเชื่อม Peptidoglycan cross-linking ที่ผนังเซลล์แบคทีเรีย (Bactericidal, Time-dependent: %fT>MIC)',
+      keyPoints: [
+        'แพ้ยาแบบ Type I (Anaphylaxis) และระวัง Jarisch-Herxheimer ใน Syphilis/Leptospirosis',
+        'เจอ MSSA ให้ De-escalate มาเป็น Cloxacillin · เจอ Listeria ใช้ Ampicillin · เจอ Actinomyces ใช้ Penicillin/Amoxi',
+        'คู่หู BLI (Clavulanate/Sulbactam/Tazobactam) ช่วยกัน beta-lactamase · High-dose Ampi-Sulbactam สู้ CRAB ได้'
+      ],
+      members: ['pen-gv', 'cloxa', 'amoxi']
+    },
+    {
+      id: 'ceph', title: 'สาย Cephalosporins (Gen 1 → Gen 5)', desc: 'โตเป็นขั้นจาก Gram+ สู่ Gram- / CNS / Pseudomonas และ MRSA',
+      moa: 'Beta-lactam จับ PBP ยับยั้งการสร้างผนังเซลล์ (Bactericidal, Time-dependent) โครงสร้างทน Penicillinase ได้ดีกว่า Penicillin ทั่วไป',
+      keyPoints: [
+        'กฎ LAME (เชื้อที่ Cephalosporin รุ่น 1–4 ไม่คลุม): Listeria, Atypicals, MRSA (ยกเว้น Gen 5 Ceftaroline), Enterococci',
+        'จำตัวเด่นเฉพาะทาง: Gen 2 Cefoxitin = Anaerobe · Gen 3 Ceftriaxone = CNS/ไม่ปรับไต (ไม่ Pseudo) · Ceftazidime = Pseudo · Gen 4 Cefepime = Pseudo+AmpC · Gen 5 Ceftaroline = MRSA (ไม่ Pseudo)',
+        'Ceftriaxone ขับทางน้ำดีเป็นหลัก ไม่ต้องปรับโดสไต แต่ห้ามผสม Ca²⁺ ในทารกแรกเกิด'
+      ],
+      members: ['ceph1', 'ceph2', 'ceph3', 'ceph45']
+    },
+    {
+      id: 'carbapenem', title: 'สาย Carbapenems', desc: 'ต้าน ESBL ตัวท็อป — แยกตัวคลุม Pseudomonas vs q24h ไม่คลุม Pseudo',
+      moa: 'Beta-lactam ที่ทนทานต่อ ESBL และ AmpC สูงมาก จับ PBP ยับยั้งผนังเซลล์ครอบคลุมทั้ง Gram+, Gram− และ Anaerobes (Bactericidal, Time-dependent)',
+      keyPoints: [
+        'Drug of choice สำหรับ ESBL-producing Enterobacterales (ไม่ใช้ Pip-Tazo เดี่ยวใน ESBL bacteremia ตาม MERINO trial)',
+        'Meropenem: Extended infusion 3–4 ชม. ใน sepsis & ปลอดภัยใน CNS · Imipenem: เสี่ยงชักสูง + ต้องคู่ Cilastatin กันไต',
+        'Ertapenem ฉีดวันละครั้ง (q24h) สะดวก แต่ไม่คลุม Pseudomonas และ Acinetobacter!'
+      ],
+      members: ['mero-imi', 'erta']
+    },
+    {
+      id: 'glycopeptide', title: 'สาย Glycopeptides', desc: 'จอมพลังทุบ MRSA (Vancomycin IV/PO & Teicoplanin IV/IM)',
+      moa: 'จับปลาย D-Ala-D-Ala ของ Peptidoglycan precursor ขัดขวางการต่อสายผนังเซลล์ (โมเลกุลใหญ่ผ่าน Outer membrane ของ Gram− ไม่ได้ จึงคลุมเฉพาะ Gram+)',
+      keyPoints: [
+        'Vancomycin IV = MRSA · Vancomycin PO = C. difficile เท่านั้น (ไม่ดูดซึมเข้าเลือด)',
+        'พิษเด่น 3 จุด: Red Man syndrome (หยด IV เร็ว), Ototoxicity, Nephrotoxicity (ทำ TDM: AUC/MIC)',
+        'VRE ดื้อยาโดยเปลี่ยนปลายจาก D-Ala-D-Ala เป็น D-Ala-D-Lac · Teicoplanin ฉีด IM ได้และ Red Man น้อยกว่า'
+      ],
+      members: ['vanco', 'teico']
+    },
+    {
+      id: 'novel_bl', title: 'สาย Novel BL/BLI (เชื้อดื้อยา ICU)', desc: 'DTR Pseudomonas · CRE (KPC/OXA-48/MBL) · CRAB (IDSA)',
+      moa: 'ผสาน Beta-lactam รุ่นใหม่กับ Non-β-lactam β-lactamase inhibitor (Avibactam, Durlobactam) เพื่อเอาชนะเอนไซม์ดื้อยาระดับ Carbapenemase',
+      keyPoints: [
+        'DTR P. aeruginosa → Ceftolozane-tazobactam หรือ Ceftazidime-avibactam',
+        'CRE ชนิด KPC / OXA-48 → Ceftazidime-avibactam · ถ้าเป็น MBL (NDM) → CAZ-AVI + Aztreonam!',
+        'CRAB (A. baumannii ดื้อ Carbapenem) → Sulbactam-durlobactam + Carbapenem (IDSA) หรือ High-dose Ampi-Sulbactam + Colistin'
+      ],
+      members: ['ctol-tazo', 'caz-avi', 'sul-durlo']
+    },
+    {
+      id: 'protein30', title: 'สาย 30S Inhibitors', desc: 'Aminoglycosides · Tetracyclines · Tigecycline (ห้าม UTI!)',
+      moa: 'จับหน่วยย่อย 30S ของไรโบโซมแบคทีเรีย: Aminoglycosides ทำให้ mRNA อ่านผิด (Bactericidal) ส่วน Tetracyclines บล็อก tRNA ไม่ให้เข้า A-site (Bacteriostatic)',
+      keyPoints: [
+        'Aminoglycosides ต้องใช้ O₂ ขนส่งเข้าเซลล์ → ไม่คลุม Anaerobes เลย! พิษเด่น: หู + ไต + กล้ามเนื้อ (ห้ามใน MG)',
+        'Tetracyclines (Doxycycline = DOC Scrub typhus) → ฟันเปลี่ยนสี (ห้ามเด็ก <8 ปี/คนท้อง), แพ้แดด, ห้ามกินพร้อมนม/Ca²⁺ Fe²⁺ Al³⁺',
+        'Tigecycline ขยายสเปกตรัมสู้ MDR/CRAB แต่ห้ามใช้ใน UTI และ Bacteremia (ระดับยาในเลือด/ฉี่ต่ำ)'
+      ],
+      members: ['ag', 'tetra', 'tige']
+    },
+    {
+      id: 'protein50', title: 'สาย 50S Inhibitors', desc: 'Macrolides · Clindamycin · Linezolid · Chloramphenicol',
+      moa: 'จับหน่วยย่อย 50S ของไรโบโซม ยับยั้งการต่อสายเปปไทด์ (Peptidyl transferase / Translocation) หรือบล็อกการประกอบ 70S initiation complex (Linezolid)',
+      keyPoints: [
+        'Macrolides (Atypical/Pertussis): QT ยืด + ป่วน GI + ยับยั้ง CYP (ยกเว้น Azithromycin เบากว่า)',
+        'Clindamycin: Anaerobe เหนือกระบังลม & ลด Toxin แต่ไม่ฆ่า C. diff แถมกระตุ้น C. diff colitis!',
+        'Linezolid (MRSA/VRE/Nocardia): ตาพร่า + ชาปลายประสาท + PLT ต่ำ + ห้ามคู่ SSRI (Serotonin syndrome) · Chloramphenicol: Aplastic anemia & Gray baby'
+      ],
+      members: ['macro', 'clinda', 'linezolid', 'chloram']
+    },
+    {
+      id: 'dna', title: 'สาย DNA / RNA & UTI', desc: 'Fluoroquinolones · Metronidazole · Fosfomycin',
+      moa: 'ทำลายกรดนิวคลีอิกหรือผนังเซลล์ระยะต้น: FQ ยับยั้ง DNA Gyrase/Topo IV · Metronidazole สร้าง Free radicals ตัด DNA ในสภาวะไร้ออกซิเจน · Fosfomycin ยับยั้ง MurA',
+      keyPoints: [
+        'FQ: Cipro/Levo คลุม Pseudo (ยากินตัวเดียวที่คลุม Pseudo) แต่ Moxifloxacin ไม่คลุม Pseudo & ไม่ใช้ UTI · ระวังเอ็นร้อยหวายฉีก (ห้ามเด็ก ≤18), QT, ห้ามนม/แร่ธาตุ',
+        'Metronidazole (GET GAP): ห้ามแอลกอฮอล์ (Disulfiram-like) และกับดักคลาสสิก = ไม่คลุม Actinomyces!',
+        'Fosfomycin กิน 3g ซองเดียวจบใน Uncomplicated Cystitis (ไม่ใช้ใน Pyelonephritis)'
+      ],
+      members: ['fq', 'metro', 'fosfo']
+    },
+    {
+      id: 'folate', title: 'สาย Anti-Folate & Polymyxin', desc: 'TMP-SMX (คู่หู 2 ขั้น) & Colistin (ไพ่ตาย CRAB/CRE)',
+      moa: 'TMP-SMX ยับยั้งการสังเคราะห์ Folate 2 ขั้นตอนติดกัน (DHPS + DHFR) แบบเสริมฤทธิ์ · Colistin แทรกซึมทำลายเยื่อหุ้มเซลล์ Gram− แบบผงซักฟอก',
+      keyPoints: [
+        'TMP-SMX = ยาหลักของ Nocardia, S. maltophilia, PCP · พิษเด่น: ผื่นรุนแรง SJS/TEN, G6PD แตก, K⁺ สูง',
+        'Colistin / Polymyxin B เก็บเป็นไพ่ตายสำหรับ CRAB/CRE พิษต่อไตและระบบประสาทสูงมาก',
+        'Proteus, Providencia, Morganella, Serratia ดื้อต่อ Colistin โดยธรรมชาติ!'
+      ],
+      members: ['tmpsmx', 'colistin']
+    },
+    {
+      id: 'tb', title: 'ทีม TB Squad (2IRZE / 4IR)', desc: 'Squirtle Squad 4 ตัวสูตรมาตรฐานรักษาวัณโรค',
+      moa: 'โจมตี M. tuberculosis หลายเป้าหมายพร้อมกันเพื่อป้องกันดื้อยา: INH (Mycolic acid), RIF (RNA Pol), PZA (สภาวะกรดใน macrophage), EMB (Arabinosyltransferase)',
+      keyPoints: [
+        'จำพิษประจำตัว 4 สหาย: I = ขาด Vit B6 (ชัก/ชา) + ตับ · R = น้ำตาส้ม + เร่ง CYP แรง · Z = เกาต์/ยูริกสูง + ตับแรงสุด · E = ตาบอดสีแดง-เขียว (E=Eye) + ปรับไต',
+        'I, R, Z เด่นเรื่อง Hepatotoxicity (ต้องเช็ค LFT) ส่วน E ไม่ค่อยพิษตับแต่ต้องปรับความถี่เมื่อไตเสื่อม',
+        'ต้องให้ Vitamin B6 คู่ INH เสมอในกลุ่มเสี่ยง (คนท้อง, HIV, DM, ดื่มสุรา, ทุพโภชนาการ)'
+      ],
+      members: ['tb-inh', 'tb-rif', 'tb-pza', 'tb-emb']
+    },
+    {
+      id: 'myco_extra', title: 'สาย MDR-TB & โรคเรื้อน (WHO MDT)', desc: 'Bedaquiline (MDR-TB) · Clofazimine & Dapsone (Leprosy)',
+      moa: 'Bedaquiline ยับยั้ง ATP synthase ของเชื้อดื้อยา MDR-TB · Dapsone ยับยั้ง DHPS และ Clofazimine จับ DNA ของ M. leprae',
+      keyPoints: [
+        'WHO MDT โรคเรื้อน (B4): PB = Rif + Dapsone (6 เดือน) · MB = Rif + Dapsone + Clofazimine (12 เดือน)',
+        'Bedaquiline ระวัง QT prolongation แรง · Clofazimine ทำให้ผิวคล้ำสีแดง-น้ำตาล',
+        'Dapsone ออกสอบบ่อยเรื่อง Hemolysis ใน G6PD deficiency และ Methemoglobinemia!'
+      ],
+      members: ['beda', 'clofa', 'dapsone']
+    },
+    {
+      id: 'fungal', title: 'สาย Antifungals (ยาต้านรา)', desc: 'Polyene (AmB) · Azoles · Echinocandins · Flucytosine',
+      moa: 'เล็งเป้า Ergosterol (AmB เจาะรู, Azoles บล็อก CYP51) · ผนังเซลล์ β-1,3-Glucan (Echinocandins) · DNA/RNA (Flucytosine → 5-FU)',
+      keyPoints: [
+        'Cryptococcal meningitis (B3): Amphotericin B + Flucytosine (induction) → Fluconazole (maintenance)',
+        'Invasive Aspergillus = Voriconazole (ระวังตาพร่า/แพ้แดด/CYP2C19) · Mucormycosis = AmB / Posaconazole / Isavuconazole',
+        'Echinocandins ปลอดภัยสุดสำหรับ Invasive Candida แต่ไม่คลุม Cryptococcus/Mucor และเข้า CSF/ปัสสาวะน้อย · AmB ปลอดภัยสุดในหญิงตั้งครรภ์'
+      ],
+      members: ['ampho-b', 'azole', 'echino', 'flucyto']
+    },
+    {
+      id: 'viral_herpes', title: 'สาย Antivirals — Herpes & CMV', desc: 'Acyclovir (Viral TK) · Ganciclovir (UL97) · Foscarnet (TK−)',
+      moa: 'Nucleoside analogs ที่ต้องถูกเอนไซม์ไวรัส (Viral TK / UL97) เติมฟอสเฟตตัวแรกก่อนยับยั้ง Viral DNA Polymerase · ส่วน Foscarnet ยับยั้งตรงโดยไม่ง้อ Viral TK',
+      keyPoints: [
+        'Acyclovir (HSV encephalitis B3 / VZV B4): เลือกออกฤทธิ์เฉพาะเซลล์ติดเชื้อ · IV ระวัง Crystal nephropathy (ต้อง hydrate)',
+        'Valacyclovir เป็น L-valyl prodrug ดูดซึมดีกว่า (54–70% vs 15–20%) กินน้อยครั้งกว่า',
+        'HSV ดื้อ Acyclovir (TK−) หรือ CMV ดื้อ Ganciclovir (UL97−) → เปลี่ยนเป็น Foscarnet! (ระวังไต + Ca²⁺/Mg²⁺ ต่ำ)'
+      ],
+      members: ['acyl', 'ganci', 'foscarnet']
+    },
+    {
+      id: 'viral_sys', title: 'สาย Antivirals — HIV · Flu · COVID-19', desc: 'HIV ART · Oseltamivir/Baloxavir · Nirmatrelvir-r/Remdesivir',
+      moa: 'ยับยั้งวงจรไวรัสเฉพาะชนิด: HIV (Reverse transcriptase / Integrase / Protease), Flu (Neuraminidase / Endonuclease), COVID-19 (Mpro / RdRp)',
+      keyPoints: [
+        'HIV ART: TDF พิษไต/กระดูกมากกว่า TAF · ABC ตรวจ HLA-B*5701 ก่อนให้ · EFV ฝันร้าย · DTG ห้ามกินพร้อม cations 2+, 3+',
+        'Influenza: เริ่มภายใน 48 ชม. (Baloxavir กินครั้งเดียว แต่ห้ามกินพร้อมนม/แร่ธาตุ 2+, 3+)',
+        'Paxlovid (Nirmatrelvir-ritonavir): Ritonavir ยับยั้ง CYP3A4 แรงมาก ต้องเช็ค Drug interaction ทุกครั้ง!'
+      ],
+      members: ['hiv-art', 'flu', 'covid']
+    },
+    {
+      id: 'parasite', title: 'สาย Antiparasitics (มาลาเรีย · พยาธิ · PCP)', desc: 'Artesunate/Primaquine · Albendazole/Ivermectin/PZQ · Pyrimethamine',
+      moa: 'ทำลายปรสิตด้วย Free radicals (Artemisinins), ยับยั้ง Microtubule (Albendazole), เปิด Cl⁻ channel ทำให้พยาธิอัมพาต (Ivermectin) หรือเพิ่ม Ca²⁺ (Praziquantel)',
+      keyPoints: [
+        'Severe malaria = Artesunate IV (DOC) · เก็บ Hypnozoite ในตับ (P. vivax/ovale) = Primaquine (เช็ค G6PD & ห้ามคนท้อง!)',
+        'Strongyloides = Ivermectin (DOC! คัดกรองก่อนให้ Steroid กัน Hyperinfection) · ใบไม้/ตืด = Praziquantel · ตัวกลม/NCC = Albendazole',
+        'Toxoplasmosis: Pyrimethamine + Sulfadiazine ต้องให้คู่ Leucovorin (Folinic acid) กันไขกระดูกฝ่อเสมอ'
+      ],
+      members: ['artemisinin', 'helminth', 'pcp-toxo']
+    }
   ];
 
   window.PHARMAMON_DATA = {

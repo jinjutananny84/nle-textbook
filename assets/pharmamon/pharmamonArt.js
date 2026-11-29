@@ -289,6 +289,14 @@
         return `<circle cx="110" cy="92" r="68" fill="#38bdf8" opacity="0.32" class="pm-boss-aura"/><path d="M110,14 C138,38 136,68 110,78 C84,68 82,38 110,14 Z" fill="#38bdf8" opacity="0.9"/><path d="M110,26 C128,44 126,64 110,70 C94,64 92,44 110,26 Z" fill="#e0f2fe" opacity="0.7"/><polygon points="110,74 68,164 152,164" fill="#334155"/><circle cx="110" cy="70" r="19" fill="#94a3b8"/><circle cx="103" cy="70" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="103" cy="70" r="2.8" fill="#fde047"/><circle cx="117" cy="70" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="117" cy="70" r="2.8" fill="#fde047"/>`;
       case 'facilier':
         return `<circle cx="110" cy="100" r="64" fill="#f43f5e" opacity="0.28" class="pm-boss-aura"/><polygon points="110,76 72,164 148,164" fill="#1e1b4b"/><polygon points="110,90 94,164 126,164" fill="#9f1239" opacity="0.88"/><rect x="90" y="20" width="40" height="34" rx="4" fill="#0f172a"/><rect x="90" y="45" width="40" height="7" fill="#e11d48"/><rect x="78" y="51" width="64" height="6" rx="3" fill="#0f172a"/><circle cx="110" cy="70" r="17" fill="#4c1d95"/><circle cx="104" cy="69" r="6" fill="#fde047" opacity="0.6" class="pm-pulse"/><circle class="pm-wink" cx="104" cy="69" r="2.8" fill="#fde047"/><circle cx="116" cy="69" r="6" fill="#fde047" opacity="0.6" class="pm-pulse"/><circle cx="116" cy="69" r="2.8" fill="#fde047"/>`;
+      case 'cruella':
+        return `<circle cx="110" cy="96" r="64" fill="#5eead4" opacity="0.28" class="pm-boss-aura"/><polygon points="110,76 62,164 158,164" fill="#f8fafc"/><polygon points="110,92 84,164 136,164" fill="#1e293b"/><ellipse cx="110" cy="86" rx="30" ry="12" fill="#e11d48"/><path d="M110,44 A24,24 0 0 0 86,68 L110,68 Z" fill="#ffffff"/><path d="M110,44 A24,24 0 0 1 134,68 L110,68 Z" fill="#0f172a"/><circle cx="110" cy="68" r="16" fill="#fef3c7"/><circle class="pm-wink" cx="104" cy="68" r="2.6" fill="#0f172a"/><circle cx="116" cy="68" r="2.6" fill="#0f172a"/>`;
+      case 'scar':
+        return `<circle cx="110" cy="96" r="64" fill="#f59e0b" opacity="0.28" class="pm-boss-aura"/><polygon points="110,42 66,102 154,102" fill="#1c1917"/><polygon points="110,82 74,164 146,164" fill="#b45309"/><circle cx="110" cy="72" r="20" fill="#d97706"/><line x1="99" y1="62" x2="105" y2="78" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round"/><circle cx="102" cy="70" r="5" fill="#4ade80" opacity="0.55" class="pm-pulse"/><circle class="pm-wink" cx="102" cy="70" r="2.8" fill="#4ade80"/><circle cx="118" cy="70" r="5" fill="#4ade80" opacity="0.55" class="pm-pulse"/><circle cx="118" cy="70" r="2.8" fill="#4ade80"/>`;
+      case 'jafar':
+        return `<circle cx="110" cy="94" r="64" fill="#ef4444" opacity="0.28" class="pm-boss-aura"/><polygon points="110,72 64,164 156,164" fill="#0f172a"/><polygon points="110,72 88,164 132,164" fill="#991b1b"/><ellipse cx="110" cy="48" rx="22" ry="18" fill="#0f172a"/><polygon points="110,36 116,46 110,56 104,46" fill="#ef4444"/><circle cx="110" cy="72" r="16" fill="#e2b49a"/><circle cx="104" cy="71" r="5" fill="#fde047" opacity="0.55" class="pm-pulse"/><circle class="pm-wink" cx="104" cy="71" r="2.5" fill="#fde047"/><circle cx="116" cy="71" r="5" fill="#fde047" opacity="0.55" class="pm-pulse"/><circle cx="116" cy="71" r="2.5" fill="#fde047"/>`;
+      case 'hook':
+        return `<circle cx="110" cy="96" r="64" fill="#f97316" opacity="0.28" class="pm-boss-aura"/><polygon points="110,74 68,164 152,164" fill="#991b1b"/><path d="M62,56 Q110,24 158,56 Z" fill="#7f1d1d"/><path d="M138,44 Q168,26 164,54" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="70" r="16" fill="#fde68a"/><path d="M150,126 A12,12 0 1 1 162,138" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/><circle class="pm-wink" cx="104" cy="69" r="2.5" fill="#1e293b"/><circle cx="116" cy="69" r="2.5" fill="#1e293b"/>`;
       default:
         return `<circle cx="110" cy="110" r="36" fill="#a855f7"/>`;
     }
@@ -492,11 +500,211 @@
       </svg>`;
   }
 
+  // Circular Microbiology Lab Graphics for Villains (Microscope Gram Stain + Agar Culture Plates!)
+  function renderLabCircleSVG(item) {
+    if (item.kind === 'scope') {
+      let microbes = '';
+      switch (item.pattern) {
+        case 'gn-coccobacilli': // Short plump pink-red coccobacilli (Acinetobacter)
+          microbes = `
+            <g fill="#f43f5e" opacity="0.9">
+              <rect x="24" y="28" width="9" height="5.5" rx="2.7" transform="rotate(24 28 30)"/>
+              <rect x="36" y="34" width="9" height="5.5" rx="2.7" transform="rotate(-18 40 36)"/>
+              <rect x="48" y="25" width="9" height="5.5" rx="2.7" transform="rotate(42 52 27)"/>
+              <rect x="26" y="46" width="9" height="5.5" rx="2.7" transform="rotate(-30 30 48)"/>
+              <rect x="44" y="48" width="9" height="5.5" rx="2.7" transform="rotate(15 48 50)"/>
+              <rect x="55" y="40" width="8.5" height="5.5" rx="2.7" transform="rotate(-48 59 42)"/>
+              <rect x="35" y="55" width="8.5" height="5.5" rx="2.7" transform="rotate(10 39 57)"/>
+            </g>`;
+          break;
+        case 'gn-rods': // Slender pink-red bacilli (Pseudomonas / Enterobacterales)
+          microbes = `
+            <g fill="#f43f5e" opacity="0.9">
+              <rect x="20" y="28" width="15" height="4" rx="2" transform="rotate(28 27 30)"/>
+              <rect x="42" y="24" width="16" height="4" rx="2" transform="rotate(-22 50 26)"/>
+              <rect x="32" y="40" width="16" height="4" rx="2" transform="rotate(12 40 42)"/>
+              <rect x="22" y="50" width="14" height="4" rx="2" transform="rotate(-35 29 52)"/>
+              <rect x="46" y="50" width="15" height="4" rx="2" transform="rotate(34 53 52)"/>
+              <rect x="52" y="36" width="13" height="4" rx="2" transform="rotate(-62 58 38)"/>
+            </g>`;
+          break;
+        case 'gp-clusters': // Deep violet-purple cocci in grape-like clusters (MRSA)
+          microbes = `
+            <g fill="#6d28d9">
+              <circle cx="32" cy="30" r="3.4"/><circle cx="38" cy="28" r="3.4"/><circle cx="35" cy="35" r="3.4"/>
+              <circle cx="29" cy="36" r="3.4"/><circle cx="41" cy="34" r="3.4"/><circle cx="36" cy="40" r="3.4"/>
+              <circle cx="52" cy="42" r="3.4"/><circle cx="57" cy="45" r="3.4"/><circle cx="50" cy="48" r="3.4"/>
+              <circle cx="55" cy="51" r="3.4"/><circle cx="46" cy="44" r="3.4"/><circle cx="52" cy="55" r="3.4"/>
+              <circle cx="27" cy="51" r="3.2"/><circle cx="32" cy="54" r="3.2"/><circle cx="29" cy="57" r="3.2"/>
+            </g>`;
+          break;
+        case 'gp-branching': // Deep purple thin branching filamentous rods (Actinomyces)
+          microbes = `
+            <g stroke="#6d28d9" stroke-width="2.4" stroke-linecap="round" fill="none">
+              <path d="M22,52 L36,38 L52,26"/><path d="M36,38 L46,48"/><path d="M30,44 L24,30"/>
+              <path d="M44,32 L58,36"/><path d="M38,56 L48,44 L58,52"/>
+            </g>`;
+          break;
+        case 'india-ink': // Cryptococcus encapsulated yeast on black India Ink background
+          return `
+            <svg class="pm-lab-svg" viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.label}">
+              <circle cx="42" cy="42" r="39" fill="#0f172a" stroke="#94a3b8" stroke-width="2.2"/>
+              <circle cx="42" cy="42" r="33" fill="#111827"/>
+              <circle cx="34" cy="36" r="11" fill="#ffffff" opacity="0.9"/><circle cx="34" cy="36" r="5" fill="#94a3b8"/>
+              <circle cx="54" cy="48" r="9" fill="#ffffff" opacity="0.88"/><circle cx="54" cy="48" r="4" fill="#94a3b8"/>
+              <circle cx="44" cy="24" r="6" fill="#ffffff" opacity="0.85"/><circle cx="44" cy="24" r="2.8" fill="#94a3b8"/>
+              <path d="M20,24 A28,28 0 0 1 56,16" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+        case 'hyphae-45': // Aspergillus 45-degree acute-angle septate hyphae
+          microbes = `
+            <g stroke="#0d9488" stroke-width="2.6" stroke-linecap="round" fill="none">
+              <path d="M20,58 L42,36 L58,20"/><path d="M42,36 L60,36"/>
+              <path d="M32,46 L32,26"/><path d="M48,30 L56,50"/>
+            </g>`;
+          break;
+        case 'mngc-owl': // Tzanck multinucleated giant cell (HSV) & Owl's eye inclusion (CMV)
+          microbes = `
+            <g>
+              <circle cx="42" cy="42" r="18" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.6"/>
+              <circle cx="36" cy="38" r="5" fill="#7c3aed"/><circle cx="48" cy="38" r="5" fill="#7c3aed"/>
+              <circle cx="42" cy="48" r="5" fill="#7c3aed"/>
+              <circle cx="36" cy="38" r="2" fill="#f43f5e"/><circle cx="48" cy="38" r="2" fill="#f43f5e"/>
+            </g>`;
+          break;
+        case 'malaria-ring': // P. falciparum ring form in RBC + banana gametocyte
+          microbes = `
+            <g>
+              <circle cx="33" cy="36" r="11" fill="#fecdd3" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="33" cy="36" r="4.5" fill="none" stroke="#4f46e5" stroke-width="1.5"/>
+              <circle cx="36" cy="32.5" r="1.6" fill="#e11d48"/>
+              <circle cx="54" cy="48" r="10" fill="#fecdd3" stroke="#fb7185" stroke-width="1.2"/>
+              <path d="M48,50 Q54,42 60,50 Q54,48 48,50 Z" fill="#4f46e5"/>
+            </g>`;
+          break;
+      }
+      return `
+        <svg class="pm-lab-svg" viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.label}">
+          <!-- Microscope eyepiece ring -->
+          <circle cx="42" cy="42" r="39" fill="#0f172a" stroke="#94a3b8" stroke-width="2.2"/>
+          <circle cx="42" cy="42" r="33" fill="#f8fafc"/>
+          <!-- Subtle microscope crosshair & scale ticks -->
+          <line x1="12" y1="42" x2="72" y2="42" stroke="#cbd5e1" stroke-width="0.7" stroke-dasharray="2 3"/>
+          <line x1="42" y1="12" x2="42" y2="72" stroke="#cbd5e1" stroke-width="0.7" stroke-dasharray="2 3"/>
+          ${microbes}
+          <!-- Glass lens sheen -->
+          <path d="M20,24 A28,28 0 0 1 56,16" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // Agar Culture Plates (Petri Dish circles)
+    let agarFill = '#e2a3b8', colonies = '';
+    switch (item.agar) {
+      case 'mac-nlf': // MacConkey pink-mauve agar with colorless/pale NLF colonies
+        agarFill = '#d88ca4';
+        colonies = `
+          <g fill="#fdf2f8" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.8">
+            <circle cx="30" cy="30" r="3.4"/><circle cx="40" cy="27" r="3.8"/><circle cx="51" cy="32" r="3.2"/>
+            <circle cx="34" cy="41" r="4"/><circle cx="46" cy="44" r="3.6"/><circle cx="56" cy="46" r="3"/>
+            <circle cx="28" cy="52" r="3.5"/><circle cx="42" cy="56" r="3.4"/>
+          </g>`;
+        break;
+      case 'mac-lf': // MacConkey agar with hot-pink mucoid LF colonies (E. coli / Klebsiella)
+        agarFill = '#d88ca4';
+        colonies = `
+          <g fill="#db2777" stroke="#fbcfe8" stroke-opacity="0.6" stroke-width="0.8">
+            <circle cx="30" cy="30" r="4.2"/><circle cx="41" cy="28" r="4.6"/><circle cx="53" cy="33" r="4"/>
+            <circle cx="34" cy="43" r="4.8"/><circle cx="47" cy="44" r="4.4"/><circle cx="56" cy="49" r="3.6"/>
+            <circle cx="29" cy="54" r="4"/><circle cx="43" cy="57" r="4.2"/>
+          </g>`;
+        break;
+      case 'pseudo-green': // Pyocyanin blue-green metallic sheen agar (Pseudomonas)
+        agarFill = '#34d399';
+        colonies = `
+          <circle cx="42" cy="42" r="28" fill="#0d9488" opacity="0.45"/>
+          <g fill="#99f6e4" stroke="#065f46" stroke-opacity="0.45" stroke-width="0.8">
+            <circle cx="29" cy="32" r="4"/><circle cx="42" cy="29" r="4.4"/><circle cx="54" cy="35" r="3.8"/>
+            <circle cx="35" cy="44" r="4.6"/><circle cx="49" cy="46" r="4.2"/><circle cx="33" cy="56" r="3.8"/>
+          </g>`;
+        break;
+      case 'blood-beta-gold': // Red Blood Agar with clear β-hemolytic halos around golden colonies (MRSA)
+        agarFill = '#b91c1c';
+        colonies = `
+          <g fill="#fde68a" opacity="0.45">
+            <circle cx="30" cy="31" r="7.5"/><circle cx="46" cy="29" r="7.5"/><circle cx="55" cy="44" r="7"/>
+            <circle cx="34" cy="47" r="8"/><circle cx="46" cy="56" r="7"/>
+          </g>
+          <g fill="#facc15">
+            <circle cx="30" cy="31" r="3.6"/><circle cx="46" cy="29" r="3.8"/><circle cx="55" cy="44" r="3.4"/>
+            <circle cx="34" cy="47" r="4"/><circle cx="46" cy="56" r="3.5"/>
+          </g>`;
+        break;
+      case 'msa-yellow': // Mannitol Salt Agar turning bright yellow (S. aureus)
+        agarFill = '#f43f5e';
+        colonies = `
+          <circle cx="42" cy="42" r="24" fill="#fde047" opacity="0.85"/>
+          <g fill="#eab308">
+            <circle cx="34" cy="34" r="3.6"/><circle cx="47" cy="33" r="3.8"/>
+            <circle cx="38" cy="46" r="4"/><circle cx="50" cy="48" r="3.5"/>
+          </g>`;
+        break;
+      case 'emb-sheen': // Dark purple EMB Agar with iridescent green metallic sheen (E. coli)
+        agarFill = '#4c1d95';
+        colonies = `
+          <g fill="#10b981" stroke="#a7f3d0" stroke-width="0.9">
+            <circle cx="30" cy="31" r="4"/><circle cx="42" cy="28" r="4.4"/><circle cx="54" cy="34" r="3.8"/>
+            <circle cx="35" cy="43" r="4.6"/><circle cx="48" cy="46" r="4.2"/><circle cx="34" cy="55" r="4"/>
+          </g>`;
+        break;
+      case 'blood-sulfur': // Red Blood Agar with yellow sulfur granules / molar-tooth colonies (Actinomyces)
+        agarFill = '#991b1b';
+        colonies = `
+          <g fill="#fef08a" stroke="#ca8a04" stroke-width="0.9">
+            <polygon points="31,28 35,30 34,35 29,34"/><polygon points="48,29 53,31 51,36 46,34"/>
+            <polygon points="36,44 41,45 40,51 34,49"/><polygon points="52,48 56,50 55,55 50,54"/>
+          </g>`;
+        break;
+      case 'sda-cream': // Sabouraud Dextrose Agar with creamy mucoid Cryptococcus colonies
+        agarFill = '#fde68a';
+        colonies = `
+          <g fill="#fffbeb" stroke="#d97706" stroke-width="0.8">
+            <circle cx="32" cy="34" r="6"/><circle cx="48" cy="32" r="5.5"/>
+            <circle cx="40" cy="48" r="6.5"/><circle cx="54" cy="48" r="5"/>
+          </g>`;
+        break;
+      case 'sda-mold': // Sabouraud Dextrose Agar with blue-green velvety Aspergillus mold
+        agarFill = '#fde68a';
+        colonies = `
+          <g>
+            <circle cx="42" cy="42" r="20" fill="#ffffff"/>
+            <circle cx="42" cy="42" r="15" fill="#0d9488"/>
+            <circle cx="42" cy="42" r="8" fill="#115e59"/>
+          </g>`;
+        break;
+      case 'stool-larva': // Stool wet mount showing Strongyloides rhabditiform larva
+        agarFill = '#78350f';
+        colonies = `<path d="M24,48 Q36,30 48,44 T64,34" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/>`;
+        break;
+    }
+
+    return `
+      <svg class="pm-lab-svg" viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.label}">
+        <!-- Translucent Petri dish rim -->
+        <circle cx="42" cy="42" r="39" fill="none" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="2.4"/>
+        <circle cx="42" cy="42" r="35" fill="${agarFill}"/>
+        <!-- Subtle streak lines on agar -->
+        <path d="M22,28 Q42,20 62,30 M20,42 Q42,36 64,44 M24,56 Q42,50 60,56" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.2"/>
+        ${colonies}
+        <!-- Plastic dish reflection -->
+        <path d="M18,26 A30,30 0 0 1 58,16" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`;
+  }
+
   window.PHARMAMON_ART = {
     renderPharmamonSVG,
     renderBossSVG,
     renderEmblem,
     lineIconSVG,
-    renderMeadowBackdropSVG
+    renderMeadowBackdropSVG,
+    renderLabCircleSVG
   };
 })();
