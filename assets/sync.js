@@ -4,7 +4,7 @@
   'use strict';
 
   const FB_VER = '11.6.0';
-  const CACHE_NAME = 'nle-tb-v123';
+  const CACHE_NAME = 'nle-tb-v124';
   const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const MAX_IMG_CHARS = 760000; // เผื่อให้เล็กกว่าลิมิต 1MB ของ Firestore document เสมอ
 
@@ -364,6 +364,7 @@
     if (!navigator.onLine) { state.status = 'offline'; emit(); return; }
     if (pushing) return;
     pushing = true;
+    lastPushAt = Date.now();
     state.status = 'syncing';
     state.error = '';
     emit();
@@ -403,10 +404,15 @@
     }
   }
 
+  // ประหยัดโควตา Firestore (แผน Spark เขียนได้ 20,000 ครั้ง/วัน): รวมการบันทึกให้ส่งขึ้น cloud ได้ไม่เกิน 1 ครั้งต่อ 30 วินาที
+  // (ก่อนหน้านี้แค่เลื่อนอ่านก็ส่งทุก ~2 วินาที) ตอนสลับแอป/ปิดแท็บยังส่งทันทีเหมือนเดิม
+  const MIN_PUSH_GAP = 30 * 1000;
+  let lastPushAt = 0;
   function schedulePush() {
     if (!state.user) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { pushTimer = null; pushToCloud(true); }, 1500);
+    const wait = Math.max(1500, lastPushAt + MIN_PUSH_GAP - Date.now());
+    pushTimer = setTimeout(() => { pushTimer = null; pushToCloud(true); }, wait);
   }
 
   function applyRemote(remoteS, remoteAt, msg) {
@@ -530,7 +536,8 @@
   /* ---------- Presence: ใครล็อกอิน/ออนไลน์อยู่ (presence/{uid}) ----------
      ทุกเครื่องที่ล็อกอินส่ง heartbeat ทุก 60 วินาทีขณะเปิดหน้าเว็บอยู่
      Firestore Rules อนุญาตให้อ่านได้เฉพาะบัญชีเจ้าของเท่านั้น (ตรวจฝั่ง server) */
-  const PRESENCE_EVERY = 60 * 1000;
+  const PRESENCE_EVERY = 5 * 60 * 1000; // ส่งสถานะทุก 5 นาที (ประหยัดโควตาเขียน)
+  let lastBeatAt = 0;
   let presenceTimer = null;
 
   function presenceRef(uid) {
@@ -582,19 +589,22 @@
     try { return localStorage.getItem('nle-owner-preview') === '1'; } catch (_) { return false; }
   }
 
-  function heartbeat() {
+  function heartbeat(force) {
     if (isOwnerDevice()) return;
+    if (!force && Date.now() - lastBeatAt < PRESENCE_EVERY - 15000) return;
+    if (document.visibilityState === 'hidden' || !navigator.onLine || !state.ready) return;
+    lastBeatAt = Date.now();
     if (state.user) presenceBeat(true);
     else visitorBeat();
   }
 
   function startPresence() {
     if (presenceTimer) return;
-    presenceTimer = setInterval(heartbeat, PRESENCE_EVERY);
+    presenceTimer = setInterval(() => heartbeat(false), 30 * 1000);
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') heartbeat();
+    if (document.visibilityState === 'visible') heartbeat(false);
   });
 
   // จำนวนผู้เยี่ยมชมที่ไม่ได้ล็อกอินซึ่งใช้งานภายใน windowMs ล่าสุด (อ่านได้เฉพาะเจ้าของตาม Rules)
@@ -609,23 +619,25 @@
     return snap.data().count || 0;
   }
 
-  // สำหรับหน้า 👥 Online ของเจ้าของ: ฟังรายการ presence แบบ realtime (ถ้าไม่ใช่เจ้าของ server จะตอบ permission-denied)
-  async function watchPresence(cb) {
+  // สำหรับหน้า 👥 Online ของเจ้าของ: อ่านรายการ presence ครั้งเดียว (ไม่ฟัง realtime เพื่อประหยัดโควตาอ่าน)
+  // sinceMs > 0 = อ่านเฉพาะคนที่ใช้งานหลังเวลานั้น (ถ้าไม่ใช่เจ้าของ server จะตอบ permission-denied)
+  async function listPresence(sinceMs) {
     const f = await loadFirebase();
-    if (!f) { cb('not-configured', []); return () => {}; }
-    return f.modFs.onSnapshot(f.modFs.collection(f.db, 'presence'), snap => {
-      const list = [];
-      snap.forEach(d => {
-        const x = d.data({ serverTimestamps: 'estimate' }) || {};
-        list.push({
-          uid: d.id,
-          email: String(x.email || ''),
-          lastSeen: x.lastSeen && x.lastSeen.toMillis ? x.lastSeen.toMillis() : 0,
-          signedIn: x.signedIn !== false
-        });
+    if (!f) throw Object.assign(new Error('not-configured'), { code: 'not-configured' });
+    const col = f.modFs.collection(f.db, 'presence');
+    const q = sinceMs ? f.modFs.query(col, f.modFs.where('lastSeen', '>=', f.modFs.Timestamp.fromMillis(sinceMs))) : col;
+    const snap = await f.modFs.getDocs(q);
+    const list = [];
+    snap.forEach(d => {
+      const x = d.data({ serverTimestamps: 'estimate' }) || {};
+      list.push({
+        uid: d.id,
+        email: String(x.email || ''),
+        lastSeen: x.lastSeen && x.lastSeen.toMillis ? x.lastSeen.toMillis() : 0,
+        signedIn: x.signedIn !== false
       });
-      cb('', list);
-    }, err => cb((err && err.code) || 'error', []));
+    });
+    return list;
   }
 
   /* ---------- Remote Feature Flags (appConfig/flags) สำหรับปุ่ม Publish ของเจ้าของ ---------- */
@@ -764,7 +776,7 @@
             photoURL: user.photoURL || ''
           };
           emit();
-          heartbeat();
+          heartbeat(true);
           await handleFirstSync(user.uid);
           startRealtime(user.uid);
         } else {
@@ -772,7 +784,7 @@
           state.user = null;
           state.status = 'idle';
           emit();
-          heartbeat();
+          heartbeat(true);
         }
       });
     } catch (e) {
@@ -813,7 +825,7 @@
     getFlagsStatus: () => Object.assign({}, flagsStatus),
     setPublishedFlag,
     setPublishedFlags,
-    watchPresence,
+    listPresence,
     countVisitors
   };
 })();
