@@ -3408,7 +3408,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v133</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v134</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5258,6 +5258,13 @@
       area: 'มุมซ้ายล่างหน้าอ่านเนื้อหา (หดเล็ก → วงกลม → สวนรวม 300×300px)',
       desc: 'ขยายต้นไม้ประจำบทได้ 3 ระดับเหมือนตู้ปลา: หดเล็ก (56px) → วงกลมกลาง (132px) → สวนรวมต้นไม้ 13 บทสไตล์ Monument Valley Calla Lily Sanctuary ขนาดสี่เหลี่ยมจตุรัสความกว้างเท่าแถบด้านซ้าย วางแนวตั้งเดียวกับสวนฟาร์มทับแถบข้าง พร้อมปุ่ม PV บานครบ สลับกลางวัน/กลางคืน และกดต้นไม้ข้ามไปบทนั้นได้',
       added: 'v133'
+    },
+    {
+      key: 'customPomoThemes',
+      title: 'จับเวลาตั้งเอง (−10/+10/พิมพ์) + เลือกกราฟิค 3 แบบ (ปราสาท / ต้นไม้ / ทวิภพ)',
+      area: 'Widget จับเวลา (มุมขวาล่าง)',
+      desc: 'ถอดปุ่ม 25/50 ออก เปลี่ยนเป็นตั้งเวลาเองทั้งหมด (พิมพ์นาทีเองหรือกด −10 / +10) พร้อมเพิ่มกราฟิคจับเวลาใหม่ 2 แบบ (ต้นไม้ศักดิ์สิทธิ์ผลิดอก & หอคอยทวิภพหน้าปัดนาฬิกาเปลี่ยนจากกลางคืนเป็นกลางวัน) ให้เลือกก่อนเริ่มจับเวลาและเปลี่ยนปุ่มย่อตามอัตโนมัติ',
+      added: 'v134'
     }
   ];
   var _onOwnerChange = [];
@@ -5633,18 +5640,180 @@
             <g transform="translate(86,152)"><ellipse cx="0" cy="4" rx="3.4" ry="4.8" fill="#111827"/><circle cx="0" cy="-2" r="2.6" fill="#111827"/><polygon points="2,-3 7,-1 2,0" fill="#111827"/><circle cx=".6" cy="-2.2" r=".9" fill="#fff"/></g>
             <g id="${p}Ida" transform="translate(95,156)"><g class="pm-bob"><ellipse cx="0" cy="3" rx="4.2" ry="1.8" fill="rgba(0,0,0,.32)"/><line x1="-1.5" y1="0" x2="-1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><line x1="1.5" y1="0" x2="1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><polygon points="0,-10 -5,0 5,0" fill="#fff"/><circle cx="0" cy="-12" r="2.7" fill="#1e293b"/><polygon points="0,-24 -3.8,-12 3.8,-12" fill="#fff"/></g></g>
           </svg>`;
+    const TREE_BLOSSOMS = [
+      { x: 96, y: 50, s: 1.0, c1: '#ff7043', c2: '#f442c5', c3: '#ffab76' },
+      { x: 121, y: 55, s: 1.05, c1: '#f442c5', c2: '#ff7e47', c3: '#ffe082' },
+      { x: 147, y: 46, s: 0.95, c1: '#d4e157', c2: '#f442c5', c3: '#ff8a65' },
+      { x: 89, y: 76, s: 0.9, c1: '#f442c5', c2: '#ff7043', c3: '#f8bbd0' },
+      { x: 138, y: 74, s: 0.92, c1: '#ff7e47', c2: '#f442c5', c3: '#ffab91' },
+      { x: 84, y: 103, s: 0.98, c1: '#ff7043', c2: '#f442c5', c3: '#ffcc80' },
+      { x: 116, y: 100, s: 0.86, c1: '#f442c5', c2: '#ff8a65', c3: '#d4e157' },
+      { x: 162, y: 80, s: 0.95, c1: '#ff7e47', c2: '#d4e157', c3: '#f442c5' },
+      { x: 185, y: 74, s: 1.02, c1: '#ff7043', c2: '#f442c5', c3: '#ffab76' },
+      { x: 158, y: 104, s: 0.9, c1: '#ff7e47', c2: '#f442c5', c3: '#e6ee9c' },
+      { x: 194, y: 102, s: 0.95, c1: '#f442c5', c2: '#d4e157', c3: '#ff7043' },
+      { x: 214, y: 87, s: 0.92, c1: '#d4e157', c2: '#ff7043', c3: '#f442c5' }
+    ];
+    const TREE_BFLIES = [
+      { x: 174, y: 24, s: 1.0, d: '0s' }, { x: 196, y: 16, s: 0.85, d: '.5s' },
+      { x: 236, y: 54, s: 1.05, d: '1.1s' }, { x: 58, y: 78, s: 0.8, d: '.8s' },
+      { x: 224, y: 108, s: 0.9, d: '1.4s' }, { x: 190, y: 84, s: 0.85, d: '.3s' }
+    ];
+    const TREE_MSGS = [
+      'เมล็ดพันธุ์พร้อมผลิบาน', 'กิ่งก้านเริ่มแตกดอกสีส้มชมพู…',
+      'ผีเสื้อสีฟ้าเริ่มบินมาเยือน', 'กลีบกังหันหมุนรับลมเบาๆ…',
+      'ต้นไม้ศักดิ์สิทธิ์บานสะพรั่ง!', '✨ ผลิบานเต็มต้นแล้ว!'
+    ];
+    const TWIN_L_PATH = [
+      { x: 84, y: 184 }, { x: 104, y: 166 }, { x: 86, y: 154 },
+      { x: 118, y: 132 }, { x: 106, y: 124 }, { x: 129, y: 112 }
+    ];
+    const TWIN_R_PATH = [
+      { x: 196, y: 184 }, { x: 176, y: 166 }, { x: 194, y: 154 },
+      { x: 162, y: 132 }, { x: 174, y: 124 }, { x: 151, y: 112 }
+    ];
+    const TWIN_MSGS = [
+      'สองฟากฟ้าพร้อมออกเดินทาง', 'ก้าวแรกบนทางเดินซิกแซก…',
+      'เดินเคียงคู่ข้ามกลางวัน–กลางคืน', 'ใกล้ถึงประตูหอคอยทวิภพแล้ว…',
+      '✨ มาบรรจบกันที่หอคอยแล้ว!'
+    ];
+    const treeSvg = (p, vb = '0 0 280 250') => {
+      const tiles = [];
+      for (let i = 0; i < 6; i++) {
+        const t = (i + 0.5) / 6;
+        const lx = 42 + 98 * t, ly = 188 + 48 * t;
+        tiles.push(`<polygon points="${lx.toFixed(1)},${(ly - 5).toFixed(1)} ${(lx + 10).toFixed(1)},${ly.toFixed(1)} ${lx.toFixed(1)},${(ly + 5).toFixed(1)} ${(lx - 10).toFixed(1)},${ly.toFixed(1)}" fill="${i === 0 ? '#e8c6cf' : '#b9ccc5'}" stroke="#6a837f" stroke-width=".8"/>`);
+        const rx = 140 + 98 * t, ry = 236 - 48 * t;
+        tiles.push(`<polygon points="${rx.toFixed(1)},${(ry - 5).toFixed(1)} ${(rx + 10).toFixed(1)},${ry.toFixed(1)} ${rx.toFixed(1)},${(ry + 5).toFixed(1)} ${(rx - 10).toFixed(1)},${ry.toFixed(1)}" fill="#a7beb8" stroke="#5d7672" stroke-width=".8"/>`);
+      }
+      const blossoms = TREE_BLOSSOMS.map((b, i) => `<g id="${p}Bl${i}" class="tree-blossom" transform="translate(${b.x},${b.y}) scale(0)" opacity="0"><g class="tree-spin" id="${p}BlSp${i}"><ellipse cx="0" cy="-8" rx="3.4" ry="8.2" fill="${b.c1}" transform="rotate(-10)"/><ellipse cx="7.5" cy="-2" rx="8" ry="3.2" fill="${b.c2}" transform="rotate(14)"/><ellipse cx="-7.5" cy="-1" rx="8" ry="3.2" fill="${b.c3}" transform="rotate(-16)"/><ellipse cx="4.5" cy="6.5" rx="3.1" ry="7.4" fill="${b.c1}" transform="rotate(-38)"/><ellipse cx="-5" cy="6" rx="3.1" ry="7.2" fill="${b.c2}" transform="rotate(36)"/><circle cx="0" cy="0" r="2.1" fill="#fff5f5"/></g></g>`).join('');
+      const bflies = TREE_BFLIES.map((bf, i) => `<g id="${p}Bf${i}" class="tree-bfly" opacity="0" style="animation-delay:${bf.d}"><g transform="translate(${bf.x},${bf.y}) scale(${bf.s})"><polygon points="0,0 -6,-5 -4,3" fill="#26e5f5" stroke="#00acc1" stroke-width=".5"/><polygon points="0,0 6,-4 4,3" fill="#80f5ff" stroke="#00acc1" stroke-width=".5"/><line x1="0" y1="-2" x2="0" y2="3" stroke="#155e75" stroke-width=".9"/></g></g>`).join('');
+      return `<svg viewBox="${vb}" aria-hidden="true">
+        <defs>
+          <linearGradient id="${p}TrSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#efe6ea"/><stop offset="55%" stop-color="#e2e8ea"/><stop offset="100%" stop-color="#c6dedd"/></linearGradient>
+          <radialGradient id="${p}TrGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#80f5ff" stop-opacity=".48"/><stop offset="100%" stop-color="#80f5ff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="280" height="250" fill="url(#${p}TrSky)"/>
+        <g>
+          <polygon points="140,136 246,188 140,240 34,188" fill="#c7d6d0" stroke="#7d9590" stroke-width="1"/>
+          <polygon points="34,188 140,240 140,250 34,198" fill="#4f6664"/>
+          <polygon points="140,240 246,188 246,198 140,250" fill="#77908c"/>
+          <polygon points="140,148 220,188 140,226 60,188" fill="#dce2da" stroke="#8ea49e" stroke-width="1"/>
+          <polygon points="140,156 202,188 140,218 78,188" fill="#e8e5dc" stroke="#a8b7b0" stroke-width=".8"/>
+          ${tiles.join('')}
+          <ellipse id="${p}Rip1" cx="152" cy="188" rx="44" ry="22" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".35"/>
+          <ellipse id="${p}Rip2" cx="152" cy="188" rx="64" ry="32" fill="none" stroke="#ffffff" stroke-width=".9" opacity=".2"/>
+        </g>
+        <circle id="${p}Aura" cx="144" cy="96" r="68" fill="url(#${p}TrGlow)" opacity="0"/>
+        <g>
+          <path d="M108,191 L122,170 L132,160 Q144,142 132,126 L108,108 L108,52 L117,52 L117,98 L142,118 Q154,128 156,118 L156,76 L163,76 L163,124 Q163,138 154,146 L162,174 L148,196 L136,188 L128,194 Z" fill="#6b544f"/>
+          <path d="M122,191 L136,166 Q148,144 138,128 L115,108 L115,54 L120,54 L120,104 L146,124 Q158,136 150,158 L156,182 L148,196 Z" fill="#8c726b"/>
+          <path d="M111,115 L84,124 L84,104 M111,94 L89,84 L89,76 M114,68 L96,60 L96,50 M117,76 L138,68 L138,74 M116,58 L147,46" fill="none" stroke="#6b544f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M159,118 L185,128 L185,74 M161,102 L158,104 M185,112 L214,100 L214,87 M185,96 L194,102 M161,88 L162,80" fill="none" stroke="#6b544f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="116,178 128,170 132,181 114,186" fill="#463633"/>
+          <polygon points="119,179 125,176 124,181" fill="#ffffff"/>
+        </g>
+        <g transform="translate(174,182)">
+          <polygon points="0,-10 10,-5 0,0 -10,-5" fill="#d9f3f0" stroke="#2c555c" stroke-width=".7"/>
+          <polygon points="-10,-5 0,0 0,11 -10,6" fill="#5e9b97" stroke="#2c555c" stroke-width=".7"/>
+          <polygon points="10,-5 0,0 0,11 10,6" fill="#1e4047" stroke="#2c555c" stroke-width=".7"/>
+          <polygon points="-5,-2.5 0,0 -5,4" fill="#1e4047"/>
+          <polygon points="5,-2.5 0,0 5,4" fill="#80f5ff" opacity=".7"/>
+        </g>
+        <g id="${p}TreeIda" class="twin-char" transform="translate(158,205)"><g class="pm-bob"><ellipse cx="0" cy="3" rx="4.2" ry="1.8" fill="rgba(0,0,0,.22)"/><line x1="-1.4" y1="0" x2="-1.4" y2="3" stroke="#334155" stroke-width="1.1"/><line x1="1.4" y1="0" x2="1.4" y2="3" stroke="#334155" stroke-width="1.1"/><polygon points="0,-9.5 -4.8,0 4.8,0" fill="#ffffff"/><circle cx="0" cy="-11.5" r="2.5" fill="#334155"/><polygon points="0,-22 -3.4,-11.5 3.4,-11.5" fill="#ffffff"/></g></g>
+        <g>${blossoms}</g>
+        <g>${bflies}</g>
+      </svg>`;
+    };
+    const twinSvg = (p, vb = '0 0 280 250') => `<svg viewBox="${vb}" aria-hidden="true">
+      <defs>
+        <linearGradient id="${p}TwNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6f737a"/><stop offset="55%" stop-color="#8b8f96"/><stop offset="100%" stop-color="#b8bbc0"/></linearGradient>
+        <linearGradient id="${p}TwDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5dc9f"/><stop offset="52%" stop-color="#ddd8b4"/><stop offset="100%" stop-color="#d6d7cc"/></linearGradient>
+        <radialGradient id="${p}TwSun" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fffef0"/><stop offset="58%" stop-color="#f2e69b"/><stop offset="100%" stop-color="#d8ca82"/></radialGradient>
+        <radialGradient id="${p}TwHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff8c4" stop-opacity=".55"/><stop offset="100%" stop-color="#fff8c4" stop-opacity="0"/></radialGradient>
+        <radialGradient id="${p}TwBeacon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff8c4" stop-opacity=".85"/><stop offset="100%" stop-color="#fff8c4" stop-opacity="0"/></radialGradient>
+        <clipPath id="${p}DayClip"><path id="${p}DayWedge" d=""/></clipPath>
+      </defs>
+      <rect x="0" y="0" width="280" height="250" fill="url(#${p}TwNight)"/>
+      <g>
+        <path d="M44,44 L56,50 L62,62 L54,74 L42,78 L52,69 L55,60 L50,50 Z" fill="#ffffff"/>
+        <path class="pm-star" d="M78,42v7M74.5,45.5h7" stroke="#ffffff" stroke-width="1.2"/>
+        <path class="pm-star" d="M64,86v5M61.5,88.5h5" stroke="#ffffff" stroke-width="1" style="animation-delay:.7s"/>
+        <path class="pm-star" d="M44,104v6M41,107h6" stroke="#ffffff" stroke-width="1.1" style="animation-delay:1.3s"/>
+        <circle class="pm-star" cx="110" cy="48" r="1.3" fill="#fff" style="animation-delay:.4s"/>
+        <path class="pm-star" d="M186,34v6M183,37h6" stroke="#ffffff" stroke-width="1.1" style="animation-delay:.9s"/>
+        <circle class="pm-star" cx="228" cy="46" r="1.4" fill="#fff" style="animation-delay:1.6s"/>
+        <path class="pm-star" d="M242,84v5M239.5,86.5h5" stroke="#ffffff" stroke-width="1" style="animation-delay:.2s"/>
+        <circle class="pm-star" cx="164" cy="64" r="1.1" fill="#fff" style="animation-delay:1.1s"/>
+      </g>
+      <g clip-path="url(#${p}DayClip)">
+        <rect x="0" y="0" width="280" height="250" fill="url(#${p}TwDay)"/>
+        <circle cx="216" cy="58" r="34" fill="url(#${p}TwHalo)"/>
+        <circle cx="216" cy="58" r="18" fill="url(#${p}TwSun)"/>
+        <g fill="#fffdf4" opacity=".82">
+          <rect x="30" y="54" width="44" height="10" rx="5"/><circle cx="44" cy="53" r="7.5"/><circle cx="56" cy="51" r="9"/>
+          <rect x="196" y="88" width="50" height="10" rx="5" opacity=".9"/><circle cx="212" cy="87" r="7"/><circle cx="226" cy="85" r="8.5"/>
+          <rect x="86" y="28" width="32" height="7" rx="3.5" opacity=".72"/><circle cx="98" cy="27" r="5.5" opacity=".72"/><circle cx="107" cy="28" r="4.5" opacity=".72"/>
+          <rect x="18" y="102" width="38" height="8" rx="4" opacity=".62"/><circle cx="32" cy="101" r="6" opacity=".62"/>
+        </g>
+      </g>
+      <line id="${p}DialHand" x1="140" y1="115" x2="140" y2="-120" stroke="#fff8d6" stroke-width="1.2" opacity="0" stroke-dasharray="3 3"/>
+      <g stroke="#ffffff" stroke-linecap="round" fill="none">
+        <path d="M100,132 L100,96 M100,118 L85,96 M100,112 L114,94 M100,104 L91,72 M100,100 L108,76 M92,106 L82,84 M107,104 L117,84" stroke-width="2"/>
+        <path d="M74,142 L74,120 M74,132 L66,116 M74,128 L82,114 M74,124 L71,108" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(97,94)"><ellipse cx="0" cy="2" rx="2.3" ry="3.5" fill="#2c3038"/><circle cx="0" cy="-2" r="1.8" fill="#2c3038"/><polygon points="1.5,-2.5 4.8,-1.2 1.5,-.4" fill="#2c3038"/></g>
+      <g>
+        <path d="M168,128 L182,88" stroke="#855a74" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="182,88 164,70 176,82" fill="#7c5674"/><polygon points="182,88 162,90 178,84" fill="#9a6b87"/>
+        <polygon points="182,88 198,86 194,104" fill="#8b5d7a"/><polygon points="182,88 188,104 182,92" fill="#6f4c69"/>
+        <polygon points="187,74 184,82 190,82" fill="#ffffff"/><circle cx="187" cy="73" r="1.6" fill="#ffffff"/>
+        <path d="M188,136 L195,112" stroke="#647f84" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="195,112 183,106 193,110" fill="#6c898e"/><polygon points="195,112 204,114 201,124" fill="#5e797e"/><polygon points="195,112 191,123 196,115" fill="#76959a"/>
+      </g>
+      <g>
+        <polygon points="44,160 140,212 140,242" fill="#878571"/><polygon points="236,160 140,212 140,242" fill="#4f4c45"/>
+        <polygon points="140,108 140,212 44,160" fill="#5c6066"/><polygon points="140,108 236,160 140,212" fill="#8eb7a8"/>
+        <polygon points="68,173 84,182 118,154 102,146" fill="#8f939b"/><polygon points="102,146 118,154 96,142 132,120 122,115 80,142" fill="#8f939b"/>
+        <polygon points="212,173 196,182 162,154 178,146" fill="#7c8d87"/><polygon points="178,146 162,154 184,142 148,120 158,115 200,142" fill="#7c8d87"/>
+      </g>
+      <circle id="${p}SpireGlow" cx="140" cy="40" r="28" fill="url(#${p}TwBeacon)" opacity="0"/>
+      <g id="${p}Tower">
+        <polygon points="124,62 140,68 140,124 124,118" fill="#c7cbd1"/><polygon points="140,68 156,62 156,118 140,124" fill="#eaeae4"/>
+        <polygon points="140,22 124,62 140,68" fill="#d8edf8"/><polygon points="140,22 156,62 140,68" fill="#b36a55"/>
+        <polygon points="131,74 134,77 131,80 128,77" fill="#3a3d42"/><circle cx="149" cy="77" r="2.6" fill="#3a3d42"/>
+        <path d="M128,119 V105 a3,3 0 0 1 6,0 V121 Z" fill="#2d3036"/><path d="M146,121 V105 a3,3 0 0 1 6,0 V119 Z" fill="#2d3036"/>
+      </g>
+      <g id="${p}TwinL" class="twin-char" transform="translate(84,184)"><g class="pm-bob"><ellipse cx="0" cy="4" rx="4.5" ry="1.8" fill="rgba(0,0,0,.28)"/><line x1="-1.5" y1="0" x2="-1.5" y2="4" stroke="#ffffff" stroke-width="1.2"/><line x1="1.5" y1="0" x2="1.5" y2="4" stroke="#ffffff" stroke-width="1.2"/><polygon points="0,-11 -5.5,0 5.5,0" fill="#ffffff"/><circle cx="0" cy="-13" r="2.8" fill="#1e293b"/><polygon points="4,-24 -2.8,-13 3.4,-11.5" fill="#ffffff"/></g></g>
+      <g id="${p}TwinR" class="twin-char" transform="translate(196,184)"><g class="pm-bob" style="animation-delay:.35s"><ellipse cx="0" cy="4" rx="4.5" ry="1.8" fill="rgba(0,0,0,.22)"/><line x1="-1.5" y1="0" x2="-1.5" y2="4" stroke="#ffffff" stroke-width="1.2"/><line x1="1.5" y1="0" x2="1.5" y2="4" stroke="#ffffff" stroke-width="1.2"/><polygon points="0,-10.5 -5.2,0 5.2,0" fill="#ffffff"/><path d="M-3.5,-11 Q0,-17 4,-12 L2,-8 L-3,-8 Z" fill="#d95d39"/><circle cx="-1" cy="-12" r="2.3" fill="#ffffff"/><path d="M-4,-12 Q-1,-18 4.5,-13 Q3,-10 0,-11 Z" fill="#d95d39"/></g></g>
+    </svg>`;
+    const getPomoTheme = () => {
+      if (!draftOn('customPomoThemes')) return 'castle';
+      return (S.pomoTheme === 'tree' || S.pomoTheme === 'twin') ? S.pomoTheme : 'castle';
+    };
+    const sceneSvg = (th, p, isMini = false) => {
+      if (th === 'tree') return treeSvg(p, isMini ? '30 20 220 220' : '0 0 280 250');
+      if (th === 'twin') return twinSvg(p, isMini ? '32 18 216 226' : '0 0 280 250');
+      return castleSvg(p, isMini ? '38 30 204 220' : '0 0 280 250');
+    };
     const wrap = document.createElement('div');
     wrap.className = 'pomo-wrap';
     wrap.innerHTML = `<button type="button" class="pomo-mini" id="pmMini" title="ขยายปราสาทจับเวลา Monument Valley"></button>
       <div class="pomo-card" id="pmCard" hidden>
         <div class="pomo-hd"><span id="pmTitle">🍅 โฟกัส · 25 นาที</span><div class="pm-acts"><button type="button" id="pmSpin" title="หมุนกลไกปราสาท">↻ หมุน</button><button type="button" id="pmHide" title="ย่อเก็บ">– ย่อ</button></div></div>
+        <div class="pomo-themes" id="pmThemes" hidden>
+          <button type="button" data-pm-th="castle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M6 20V9l6-4 6 4v11M10 20v-5h4v5"/></svg><span>ปราสาท</span></button>
+          <button type="button" data-pm-th="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 14l-5-4V6M12 12l5-3V5M9 5a2 2 0 1 0 0 .1M17 4a2 2 0 1 0 0 .1M12 4a2 2 0 1 0 0 .1"/></svg><span>ต้นไม้</span></button>
+          <button type="button" data-pm-th="twin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" fill-opacity=".22"/></svg><span>ทวิภพ</span></button>
+        </div>
         <div class="pomo-stage" id="pmStage" title="คลิกเพื่อหมุนกลไกปราสาท">
           ${castleSvg('pm')}
         </div>
         <div class="pomo-ctl">
           <div class="pomo-toprow"><div class="pomo-time" id="pmTime">25:00</div><div class="pomo-stat" id="pmStat">พร้อมออกเดินทาง</div></div>
-          <div class="pomo-presets"><button type="button" data-pm="25" class="on">25/5</button><button type="button" data-pm="50">50/10</button><button type="button" data-pm="5">พัก 5 น.</button></div>
+          <div class="pomo-presets" id="pmPresets"><button type="button" data-pm="25" class="on">25/5</button><button type="button" data-pm="50">50/10</button><button type="button" data-pm="5">พัก 5 น.</button></div>
           <div class="pomo-custom" id="pmCustomRow" hidden><input type="number" id="pmCustomIn" min="1" max="240" value="30" inputmode="numeric" aria-label="กำหนดเวลาอ่าน (นาที)"><span>นาที</span><button type="button" id="pmCustomSet">ตั้งเวลา</button></div>
+          <div class="pomo-stepper" id="pmStepRow" hidden><button type="button" class="pm-step-btn" id="pmMinus10" aria-label="ลด 10 นาที">−10</button><div class="pm-step-box"><input type="number" id="pmStepIn" min="1" max="240" value="30" inputmode="numeric" aria-label="กำหนดเวลาอ่าน (นาที)"><span class="pm-step-unit">นาที</span></div><button type="button" class="pm-step-btn" id="pmPlus10" aria-label="เพิ่ม 10 นาที">+10</button></div>
           <div class="pomo-btns"><button type="button" class="pm-go" id="pmGo">▶ เริ่มจับเวลา</button><button type="button" id="pmReset" title="รีเซ็ต">↺</button></div>
         </div>
       </div>`;
@@ -6687,9 +6856,16 @@
 
     const syncReef = (announce) => {
       const enabled = draftOn('underwaterReefTimer');
+      const customThemesOn = draftOn('customPomoThemes');
       reefHost.hidden = !enabled;
       const customRow = $('#pmCustomRow', wrap);
-      if (customRow) customRow.hidden = !enabled;
+      if (customRow) customRow.hidden = !enabled || customThemesOn;
+      const presetsRow = $('#pmPresets', wrap);
+      if (presetsRow) presetsRow.hidden = customThemesOn;
+      const stepRow = $('#pmStepRow', wrap);
+      if (stepRow) stepRow.hidden = !customThemesOn;
+      const themesRow = $('#pmThemes', wrap);
+      if (themesRow) themesRow.hidden = !customThemesOn;
       if (!enabled) { document.body.classList.remove('reef-open'); return; }
       const palaceOn = draftOn('mermaidPalaceReef');
       const list = palaceOn ? PALACE_SPECIES : REEF_SPECIES;
@@ -6759,6 +6935,7 @@
       const m = Math.max(1, Math.round(total / 60));
       $('#pmTitle', wrap).textContent = isBreak ? `☕ พักเบรก · ${m} นาที` : `🍅 โฟกัส · ${m} นาที`;
       const inp = $('#pmCustomIn', wrap); if (inp && !isBreak) inp.value = m;
+      const stepInp = $('#pmStepIn', wrap); if (stepInp && !isBreak) stepInp.value = m;
       wrap.querySelectorAll('[data-pm]').forEach(x => x.classList.toggle('on', (+x.dataset.pm === m && (m === 5) === isBreak)));
     };
     const persistPomo = (running, doSave = true) => {
@@ -6784,7 +6961,10 @@
           clearInterval(tmr); tmr = null;
           persistPomo(false, true);
           $('#pmGo', wrap).textContent = '✨ ครบเวลาแล้ว!'; chime();
-          toast('✨ Ida ถึงยอดปราสาทแล้ว! ครบเวลาอ่าน');
+          const th = getPomoTheme();
+          toast(th === 'tree' ? '✨ ต้นไม้ศักดิ์สิทธิ์ผลิบานเต็มต้นแล้ว! ครบเวลาอ่าน'
+            : th === 'twin' ? '✨ ทั้งสองคนมาบรรจบกันที่หอคอยทวิภพแล้ว! ครบเวลาอ่าน'
+            : '✨ Ida ถึงยอดปราสาทแล้ว! ครบเวลาอ่าน');
           syncReef(true);
         }
       }, 1000);
@@ -6820,10 +7000,10 @@
     };
     window.addEventListener('beforeunload', () => { if (tmr) persistPomo(true, true); });
 
-    const applyCustomMins = () => {
-      const inp = $('#pmCustomIn', wrap);
-      const m = Math.max(1, Math.min(240, parseInt(inp.value, 10) || 25));
-      inp.value = m;
+    const setCustomMins = raw => {
+      const m = Math.max(1, Math.min(240, parseInt(raw, 10) || 25));
+      const inp = $('#pmCustomIn', wrap); if (inp) inp.value = m;
+      const stepInp = $('#pmStepIn', wrap); if (stepInp) stepInp.value = m;
       clearInterval(tmr); tmr = null; isBreak = false;
       total = left = m * 60;
       updatePomoTitle();
@@ -6831,14 +7011,35 @@
       persistPomo(false, true);
       sync();
     };
+    const applyCustomMins = () => setCustomMins($('#pmCustomIn', wrap).value);
     $('#pmCustomSet', wrap).onclick = applyCustomMins;
     $('#pmCustomIn', wrap).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCustomMins(); } });
+    $('#pmMinus10', wrap).onclick = () => {
+      const cur = Math.max(1, Math.round(total / 60));
+      setCustomMins(cur > 10 ? cur - 10 : Math.max(1, cur - 1));
+    };
+    $('#pmPlus10', wrap).onclick = () => {
+      const cur = Math.max(1, Math.round(total / 60));
+      setCustomMins(Math.min(240, cur + 10));
+    };
+    $('#pmStepIn', wrap).addEventListener('change', e => setCustomMins(e.target.value));
+    $('#pmStepIn', wrap).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); setCustomMins(e.target.value); } });
+    const renderStage = () => {
+      const th = getPomoTheme();
+      const stage = $('#pmStage', wrap);
+      if (stage) {
+        stage.innerHTML = sceneSvg(th, 'pm', false);
+        stage.classList.toggle('is-fullbleed', th !== 'castle');
+      }
+      wrap.querySelectorAll('[data-pm-th]').forEach(b => b.classList.toggle('on', b.dataset.pmTh === th));
+    };
     const renderMini = () => {
       const btn = $('#pmMini', wrap);
       const useMaze = draftOn('pomoMiniCastle');
+      const th = getPomoTheme();
       btn.classList.toggle('pomo-mini-maze', useMaze);
       if (useMaze) {
-        btn.innerHTML = `<div class="pm-mini-stage">${castleSvg('pmM', '38 30 204 220')}</div>
+        btn.innerHTML = `<div class="pm-mini-stage${th !== 'castle' ? ' is-fullbleed' : ''}">${sceneSvg(th, 'pmM', true)}</div>
           <div class="pm-mini-bar"><span class="pm-t" id="pmMiniT">25:00</span><span class="pm-mini-prog"><i id="pmMiniBar"></i></span></div>`;
       } else {
         btn.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">
@@ -6857,32 +7058,100 @@
           <span class="pm-t" id="pmMiniT">25:00</span>`;
       }
     };
-    const syncCastle = (pref, x, y, p, tilt) => {
-      const ida = $(`#${pref}Ida`, wrap); if (ida) ida.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
-      for (let k = 0; k < 6; k++) { const el = $(`#${pref}T${k}`, wrap); if (el) el.setAttribute('opacity', p >= (k + 1) * 0.11 ? '.95' : '.28'); }
-      const br = $(`#${pref}Bridge`, wrap); if (br) br.style.transform = `rotate(${spin + tilt}deg)`;
-      const cr = $(`#${pref}Cry`, wrap); if (cr) cr.setAttribute('transform', p >= 1 ? 'translate(0,-4) scale(1.15)' : 'translate(0,0)');
+    const interpPts = (pts, p) => {
+      const sc = p * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(sc)), t = sc - i;
+      const a = pts[i], b = pts[i + 1];
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, i };
+    };
+    const syncScene = (pref, th, p) => {
+      if (th === 'castle') {
+        const pt = interpPts(PATH, p);
+        const tilt = p > 0.35 && p < 0.78 ? -6 : 0;
+        const ida = $(`#${pref}Ida`, wrap); if (ida) ida.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+        for (let k = 0; k < 6; k++) { const el = $(`#${pref}T${k}`, wrap); if (el) el.setAttribute('opacity', p >= (k + 1) * 0.11 ? '.95' : '.28'); }
+        const br = $(`#${pref}Bridge`, wrap); if (br) br.style.transform = `rotate(${spin + tilt}deg)`;
+        const cr = $(`#${pref}Cry`, wrap); if (cr) cr.setAttribute('transform', p >= 1 ? 'translate(0,-4) scale(1.15)' : 'translate(0,0)');
+      } else if (th === 'tree') {
+        TREE_BLOSSOMS.forEach((b, idx) => {
+          const el = $(`#${pref}Bl${idx}`, wrap);
+          const sp = $(`#${pref}BlSp${idx}`, wrap);
+          const show = p >= ((idx + 0.35) / TREE_BLOSSOMS.length) * 0.92;
+          if (el) {
+            el.setAttribute('transform', `translate(${b.x},${b.y}) scale(${show ? b.s.toFixed(2) : '0.01'})`);
+            el.setAttribute('opacity', show ? '1' : '0');
+          }
+          if (sp) sp.style.transform = `rotate(${spin * 4 + idx * 15}deg)`;
+        });
+        TREE_BFLIES.forEach((_, idx) => {
+          const bf = $(`#${pref}Bf${idx}`, wrap);
+          if (bf) bf.setAttribute('opacity', p >= (idx + 0.6) / TREE_BFLIES.length ? '1' : '0');
+        });
+        const aura = $(`#${pref}Aura`, wrap); if (aura) aura.setAttribute('opacity', (p * 0.85).toFixed(2));
+        const r1 = $(`#${pref}Rip1`, wrap); if (r1) r1.setAttribute('opacity', (0.28 + p * 0.62).toFixed(2));
+        const r2 = $(`#${pref}Rip2`, wrap); if (r2) r2.setAttribute('opacity', (0.14 + p * 0.55).toFixed(2));
+        const ida = $(`#${pref}TreeIda`, wrap); if (ida) ida.setAttribute('transform', `translate(${(160 - p * 10).toFixed(1)},${(208 - p * 12).toFixed(1)})`);
+      } else {
+        const lp = interpPts(TWIN_L_PATH, p), rp = interpPts(TWIN_R_PATH, p);
+        const lEl = $(`#${pref}TwinL`, wrap); if (lEl) lEl.setAttribute('transform', `translate(${lp.x.toFixed(1)},${lp.y.toFixed(1)})`);
+        const rEl = $(`#${pref}TwinR`, wrap); if (rEl) rEl.setAttribute('transform', `translate(${rp.x.toFixed(1)},${rp.y.toFixed(1)})`);
+        const cx = 140, cy = 115, r = 240;
+        const wedge = $(`#${pref}DayWedge`, wrap);
+        const hand = $(`#${pref}DialHand`, wrap);
+        if (wedge) {
+          if (p <= 0.001) wedge.setAttribute('d', '');
+          else if (p >= 0.999) wedge.setAttribute('d', 'M0,0 H280 V250 H0 Z');
+          else {
+            const ang = p * Math.PI * 2 - Math.PI / 2;
+            const ex = cx + r * Math.cos(ang), ey = cy + r * Math.sin(ang);
+            wedge.setAttribute('d', `M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 ${p > 0.5 ? 1 : 0},1 ${ex.toFixed(1)},${ey.toFixed(1)} Z`);
+          }
+        }
+        if (hand) {
+          if (p > 0.005 && p < 0.995) {
+            const ang = p * Math.PI * 2 - Math.PI / 2;
+            hand.setAttribute('x2', (cx + r * Math.cos(ang)).toFixed(1));
+            hand.setAttribute('y2', (cy + r * Math.sin(ang)).toFixed(1));
+            hand.setAttribute('opacity', '0.55');
+          } else {
+            hand.setAttribute('opacity', '0');
+          }
+        }
+        const sg = $(`#${pref}SpireGlow`, wrap); if (sg) sg.setAttribute('opacity', p >= 0.95 ? '1' : (p * 0.35).toFixed(2));
+        const tw = $(`#${pref}Tower`, wrap); if (tw) tw.style.filter = spin !== 0 ? 'drop-shadow(0 0 6px rgba(255,248,196,.7))' : '';
+      }
     };
     const sync = () => {
       const p = Math.max(0, Math.min(1, 1 - left / total));
-      const sc = p * (PATH.length - 1), i = Math.min(PATH.length - 2, Math.floor(sc)), t = sc - i;
-      const a = PATH[i], b = PATH[i + 1];
-      const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
-      const tilt = p > 0.35 && p < 0.78 ? -6 : 0;
-      syncCastle('pm', x, y, p, tilt);
-      syncCastle('pmM', x, y, p, tilt);
+      const th = getPomoTheme();
+      syncScene('pm', th, p);
+      syncScene('pmM', th, p);
       const ts = fmt(left);
       $('#pmTime', wrap).textContent = ts;
       const mt = $('#pmMiniT', wrap); if (mt) mt.textContent = ts;
-      $('#pmStat', wrap).textContent = p === 0 && !tmr ? 'พร้อมออกเดินทาง' : (p >= 1 ? PATH[PATH.length - 1].msg : a.msg);
+      let statMsg = 'พร้อมออกเดินทาง';
+      if (p > 0 || tmr) {
+        if (th === 'tree') statMsg = p >= 1 ? TREE_MSGS[TREE_MSGS.length - 1] : TREE_MSGS[Math.min(TREE_MSGS.length - 1, Math.floor(p * (TREE_MSGS.length - 1)))];
+        else if (th === 'twin') statMsg = p >= 1 ? TWIN_MSGS[TWIN_MSGS.length - 1] : TWIN_MSGS[Math.min(TWIN_MSGS.length - 1, Math.floor(p * (TWIN_MSGS.length - 1)))];
+        else { const a = PATH[Math.min(PATH.length - 2, Math.floor(p * (PATH.length - 1)))]; statMsg = p >= 1 ? PATH[PATH.length - 1].msg : a.msg; }
+      }
+      $('#pmStat', wrap).textContent = statMsg;
       const arc = $('#pmArc', wrap); if (arc) arc.setAttribute('stroke-dashoffset', (150.8 * (1 - p)).toFixed(1));
       const mi = $('#pmMiniIda', wrap); if (mi) mi.setAttribute('transform', `rotate(${(p * 360).toFixed(1)} 32 32)`);
       const mb = $('#pmMiniBar', wrap); if (mb) mb.style.width = `${(p * 100).toFixed(1)}%`;
     };
+    wrap.querySelectorAll('[data-pm-th]').forEach(b => b.onclick = () => {
+      if (!draftOn('customPomoThemes')) return;
+      S.pomoTheme = b.dataset.pmTh;
+      save();
+      renderStage();
+      renderMini();
+      sync();
+    });
+    renderStage();
     renderMini();
     restorePomo();
     syncReef(false);
-    _onOwnerChange.push(() => { renderMini(); restorePomo(); sync(); syncReef(false); });
+    _onOwnerChange.push(() => { renderStage(); renderMini(); restorePomo(); sync(); syncReef(false); });
     const setOpen = v => { open = v; $('#pmMini', wrap).hidden = v; $('#pmCard', wrap).hidden = !v; };
     const doSpin = () => { spin = spin === 0 ? 12 : spin === 12 ? -12 : 0; sync(); };
     $('#pmMini', wrap).onclick = () => setOpen(true);

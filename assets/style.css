@@ -1102,6 +1102,31 @@ body.has-readbar .pomo-wrap{bottom:max(68px,calc(env(safe-area-inset-bottom) + 6
 .pomo-custom input:focus{outline:none;border-color:#4cf2f2}
 .pomo-custom button{margin-left:auto;border:0;background:rgba(76,242,242,.2);color:#e6faf7;border:1px solid rgba(76,242,242,.42);border-radius:8px;padding:3px 9px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .pomo-custom button:hover{background:rgba(76,242,242,.34)}
+/* 🎨 Owner-only Pomodoro Graphic Picker & -10/Custom/+10 Stepper (customPomoThemes) */
+.pomo-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(124,224,211,.16)}
+.pomo-themes[hidden]{display:none!important}
+.pomo-themes button{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#d7f3ef;border-radius:8px;padding:4px 4px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pomo-themes button:hover{background:rgba(255,255,255,.16)}
+.pomo-themes button.on{background:#ff6b57;border-color:#ff8b7a;color:#fff;font-weight:700}
+.pomo-themes button svg{width:13px;height:13px;flex:0 0 auto}
+.pomo-stage.is-fullbleed{padding:0}
+.pomo-mini-maze .pm-mini-stage.is-fullbleed{padding:0}
+.pomo-stepper{display:flex;align-items:center;gap:5px;margin:6px 0 7px}
+.pomo-stepper[hidden]{display:none!important}
+.pomo-stepper .pm-step-btn{border:1px solid rgba(124,224,211,.36);background:rgba(255,255,255,.1);color:#e6faf7;border-radius:8px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s}
+.pomo-stepper .pm-step-btn:hover{background:rgba(76,242,242,.24)}
+.pomo-stepper .pm-step-box{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:8px;border:1px solid rgba(124,224,211,.38);background:rgba(255,255,255,.09);padding:3px 7px}
+.pomo-stepper .pm-step-box:focus-within{border-color:#4cf2f2}
+.pomo-stepper input{width:46px;padding:0;border:0;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;outline:none}
+.pomo-stepper input::-webkit-inner-spin-button,.pomo-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pomo-stepper input{-moz-appearance:textfield}
+.pomo-stepper .pm-step-unit{font-size:11px;color:#b8e5df;font-weight:600}
+.pomo-presets[hidden]{display:none!important}
+@keyframes pmFlutter{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(2.5px,-3.5px) rotate(6deg)}}
+.pomo-stage .tree-bfly,.pomo-mini-maze .tree-bfly{transform-box:fill-box;transform-origin:center;animation:pmFlutter 2.8s ease-in-out infinite;transition:opacity .45s ease}
+.pomo-stage .tree-blossom,.pomo-mini-maze .tree-blossom{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s ease}
+.pomo-stage .tree-spin,.pomo-mini-maze .tree-spin{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.pomo-stage .twin-char,.pomo-mini-maze .twin-char{transition:transform .4s cubic-bezier(.4,0,.2,1)}
 /* 🪸 Underwater Monument Valley Castle Reef Infographic (กรอบแนวตั้งด้านขวา ไม่กินเนื้อหา) */
 .reef-host[hidden]{display:none}
 .reef-dock{position:fixed;right:14px;top:64px;bottom:158px;width:100px;z-index:25;display:flex;flex-direction:column;border-radius:13px;overflow:hidden;border:1px solid rgba(110,231,183,.42);background:linear-gradient(180deg,#070a1e 0%,#151844 24%,#0d2c4d 52%,#081d38 78%,#040d1e 100%);color:#e6faf7;box-shadow:0 14px 32px rgba(4,12,24,.54)}
