@@ -258,10 +258,110 @@
     `;
   }
 
+  // Soft Pokémon Meadow & Camp Scenic Backdrop (like the underwater reef tank — faint, misty & adapts to Light/Dark!)
+  function renderMeadowBackdropSVG(isDark) {
+    const dark = isDark != null ? isDark : (document.documentElement.dataset.theme === 'dark');
+    if (dark) {
+      return `
+        <svg class="pm-meadow-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pmSkyD" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#111632"/>
+              <stop offset="48%" stop-color="#1d244c"/>
+              <stop offset="76%" stop-color="#223b4e"/>
+              <stop offset="100%" stop-color="#16323a"/>
+            </linearGradient>
+            <radialGradient id="pmCampGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="760" fill="url(#pmSkyD)"/>
+          <!-- Soft night clouds & crescent moon -->
+          <circle cx="980" cy="110" r="36" fill="#fef08a" opacity="0.14"/>
+          <path d="M982,88 A24,24 0 1 0 1004,116 A19,19 0 1 1 982,88 Z" fill="#fef08a" opacity="0.55"/>
+          <g fill="#33416e" opacity="0.35">
+            <circle cx="210" cy="150" r="46"/><circle cx="265" cy="140" r="56"/><circle cx="325" cy="155" r="40"/>
+            <circle cx="760" cy="175" r="50"/><circle cx="825" cy="160" r="62"/><circle cx="885" cy="178" r="42"/>
+          </g>
+          <!-- Distant misty mountains -->
+          <path d="M0,470 Q190,340 400,440 T820,420 T1200,450 L1200,760 L0,760 Z" fill="#1b3048" opacity="0.72"/>
+          <!-- Calm twilight lake -->
+          <ellipse cx="640" cy="520" rx="290" ry="38" fill="#2a5d76" opacity="0.48"/>
+          <!-- Rolling night grass hills -->
+          <path d="M0,510 Q280,455 580,530 T1200,500 L1200,760 L0,760 Z" fill="#1c4a48" opacity="0.82"/>
+          <path d="M0,585 Q340,530 700,600 T1200,565 L1200,760 L0,760 Z" fill="#173e3e" opacity="0.9"/>
+          <!-- Little Poké-Camp Tent silhouette (left) -->
+          <g transform="translate(155,512)" opacity="0.62">
+            <circle cx="24" cy="16" r="44" fill="url(#pmCampGlow)"/>
+            <path d="M-38,24 Q0,-22 38,24 Z" fill="#3b4d75"/>
+            <path d="M-12,24 Q0,2 12,24 Z" fill="#fde047" opacity="0.65"/>
+            <line x1="-28" y1="12" x2="28" y2="12" stroke="#93c5fd" stroke-opacity="0.4" stroke-width="2"/>
+            <circle cx="0" cy="12" r="4" fill="#e0f2fe" opacity="0.5"/>
+          </g>
+          <!-- Minimal geometric trees & sleeping silhouette -->
+          <g fill="#235c56" opacity="0.68">
+            <polygon points="940,515 918,560 962,560"/><polygon points="940,492 924,528 956,528"/>
+            <polygon points="1010,500 984,552 1036,552"/><polygon points="1010,474 990,516 1030,516"/>
+            <polygon points="78,525 58,566 98,566"/>
+          </g>
+          <!-- Gentle fireflies / floating spores -->
+          <g fill="#fef08a" opacity="0.45">
+            <circle cx="290" cy="410" r="3"/><circle cx="480" cy="360" r="2.2"/><circle cx="720" cy="430" r="3.2"/>
+            <circle cx="880" cy="380" r="2.5"/><circle cx="1060" cy="450" r="2.8"/><circle cx="380" cy="540" r="2.4"/>
+          </g>
+        </svg>`;
+    }
+    return `
+      <svg class="pm-meadow-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pmSkyL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8e9f7"/>
+            <stop offset="46%" stop-color="#e5f4f7"/>
+            <stop offset="72%" stop-color="#edf7ea"/>
+            <stop offset="100%" stop-color="#d5efd4"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="760" fill="url(#pmSkyL)"/>
+        <!-- Fluffy Let's Go Pikachu/Eevee style pastel clouds -->
+        <g fill="#ffffff" opacity="0.72">
+          <circle cx="240" cy="175" r="58"/><circle cx="310" cy="150" r="76"/><circle cx="385" cy="172" r="56"/>
+          <circle cx="620" cy="140" r="68"/><circle cx="700" cy="122" r="88"/><circle cx="785" cy="148" r="62"/>
+          <circle cx="990" cy="195" r="52"/><circle cx="1055" cy="182" r="64"/>
+        </g>
+        <!-- Distant soft blue-mint mountains -->
+        <path d="M0,455 Q210,335 430,430 T850,410 T1200,445 L1200,760 L0,760 Z" fill="#a8d5e2" opacity="0.45"/>
+        <!-- Soft pastel lake -->
+        <ellipse cx="640" cy="515" rx="300" ry="38" fill="#8fd3e8" opacity="0.45"/>
+        <!-- Rolling sunlit green grass meadow hills -->
+        <path d="M0,505 Q290,448 590,525 T1200,492 L1200,760 L0,760 Z" fill="#9cd99b" opacity="0.55"/>
+        <path d="M0,578 Q350,522 710,596 T1200,558 L1200,760 L0,760 Z" fill="#7ec984" opacity="0.58"/>
+        <!-- Soft Poké-Camp Tent silhouette (left) -->
+        <g transform="translate(155,508)" opacity="0.58">
+          <path d="M-38,24 Q0,-22 38,24 Z" fill="#ffffff"/>
+          <path d="M-12,24 Q0,2 12,24 Z" fill="#5e9ec2" opacity="0.7"/>
+          <line x1="-28" y1="12" x2="28" y2="12" stroke="#5e9ec2" stroke-opacity="0.55" stroke-width="2"/>
+          <circle cx="0" cy="12" r="4.2" fill="#5e9ec2" opacity="0.6"/>
+        </g>
+        <!-- Minimal pastel trees & fluffy wooloo-like meadow dots -->
+        <g fill="#6eb87c" opacity="0.52">
+          <polygon points="940,508 916,556 964,556"/><polygon points="940,484 922,522 958,522"/>
+          <polygon points="1012,492 984,548 1040,548"/><polygon points="1012,466 990,510 1034,510"/>
+          <polygon points="78,518 56,562 100,562"/>
+        </g>
+        <!-- Tiny floating white dandelion spores (like Pokémon Camp!) -->
+        <g fill="#ffffff" opacity="0.78">
+          <circle cx="280" cy="390" r="4"/><circle cx="470" cy="340" r="3"/><circle cx="730" cy="405" r="4.2"/>
+          <circle cx="885" cy="355" r="3.4"/><circle cx="1055" cy="425" r="3.8"/><circle cx="385" cy="520" r="3.2"/>
+        </g>
+      </svg>`;
+  }
+
   window.PHARMAMON_ART = {
     renderPharmamonSVG,
     renderBossSVG,
     renderEmblem,
-    lineIconSVG
+    lineIconSVG,
+    renderMeadowBackdropSVG
   };
 })();

@@ -446,6 +446,7 @@
 
       container.innerHTML = `
         <div class="pm-wrap">
+          <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG() : ''}</div>
           <div class="pm-hero">
             <div>
               <h1>Pokedrug <span class="pm-hero-sub">Antibiotics · Battle Card &amp; Bauhaus Overlap</span></h1>
