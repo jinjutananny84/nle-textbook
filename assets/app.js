@@ -3403,7 +3403,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v123</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v124</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5293,7 +5293,7 @@
     notifyOwnerUI();
   }
   /* 👥 ผู้ใช้ออนไลน์ (เฉพาะของเจ้าของ) — ข้อมูลจาก Firestore presence/{uid} ซึ่ง Rules ให้อ่านได้เฉพาะเจ้าของ */
-  var ONLINE_WINDOW = 2 * 60 * 1000;
+  var ONLINE_WINDOW = 10 * 60 * 1000; // ออนไลน์ = ใช้งานภายใน 10 นาที (เครื่องเพื่อนส่งสถานะทุก 5 นาทีเพื่อประหยัดโควตา)
   var _onlineUnsub = null, _onlineTick = null, _onlineList = null, _onlineErr = '', _onlineFor = '';
   var _anonCount = null, _anonErr = '', _anonPoll = null;
   function pollAnon() {
@@ -5302,8 +5302,23 @@
       .then(n => { _anonCount = n; _anonErr = ''; renderOnlineBody(); })
       .catch(e => { _anonCount = null; _anonErr = (e && e.code) || 'error'; renderOnlineBody(); });
   }
+  function loadOnline(full) {
+    if (!window.NLE_SYNC || !window.NLE_SYNC.listPresence) return;
+    const since = full || !_onlineList ? 0 : Date.now() - ONLINE_WINDOW;
+    window.NLE_SYNC.listPresence(since).then(list => {
+      if (!since) _onlineList = list;
+      else {
+        const m = new Map((_onlineList || []).map(r => [r.uid, r]));
+        list.forEach(r => m.set(r.uid, r));
+        _onlineList = Array.from(m.values());
+      }
+      _onlineErr = '';
+      renderOnlineBody();
+    }).catch(e => { _onlineErr = (e && e.code) || 'error'; renderOnlineBody(); });
+    pollAnon();
+  }
   function stopOnlineWatch() {
-    if (_onlineUnsub) { try { _onlineUnsub(); } catch (_) {} _onlineUnsub = null; }
+    if (_onlineUnsub) { clearInterval(_onlineUnsub); _onlineUnsub = null; }
     if (_onlineTick) { clearInterval(_onlineTick); _onlineTick = null; }
     if (_anonPoll) { clearInterval(_anonPoll); _anonPoll = null; }
     _anonCount = null; _anonErr = '';
@@ -5331,7 +5346,9 @@
     if (_onlineErr) {
       box.innerHTML = _onlineErr === 'permission-denied'
         ? `<div class="owner-notice">⚠️ Server ปฏิเสธการอ่าน (permission-denied) — ถ้าเป็นบัญชีเจ้าของอยู่แล้ว แปลว่ายังไม่ได้อัปเดต Firestore Rules ให้มี <code>presence</code> กรุณาคัดลอก Rules ด้านล่างไปวางใน Firebase Console → Firestore → Rules แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>`
-        : `<div class="owner-notice">⚠️ โหลดรายชื่อไม่สำเร็จ (${esc(_onlineErr)})</div>`;
+        : _onlineErr === 'resource-exhausted'
+          ? `<div class="owner-notice">⚠️ โควตาฟรีของ Firestore วันนี้หมดแล้ว (รีเซ็ตประมาณ 15:00 น. เวลาไทย) ระหว่างนี้ดูรายชื่อคนที่เคยล็อกอินได้ที่ Firebase Console → Authentication → Users</div>`
+          : `<div class="owner-notice">⚠️ โหลดรายชื่อไม่สำเร็จ (${esc(_onlineErr)})</div>`;
       return;
     }
     if (!_onlineList) { box.innerHTML = '<p class="loading">กำลังโหลด…</p>'; return; }
@@ -5346,11 +5363,11 @@
     box.innerHTML = `
       <div class="online-sum"><div><b>${online.length}</b><span>ออนไลน์ตอนนี้</span></div><div><b>${rows.filter(r => r.signedIn).length}</b><span>ยังล็อกอินอยู่</span></div><div><b>${rows.length}</b><span>เคยล็อกอินทั้งหมด</span></div><div><b>${_anonCount == null ? (_anonErr ? '?' : '…') : _anonCount}</b><span>ไม่ได้ล็อกอิน (ออนไลน์)</span></div></div>
       ${_anonErr === 'permission-denied' ? `<div class="owner-notice">⚠️ ยังนับคนที่ไม่ได้ล็อกอินไม่ได้ เพราะ Firestore Rules ยังไม่มีส่วน <code>visitors</code> กรุณาวาง Rules ชุดใหม่ด้านล่างใน Firebase Console แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>` : ''}
-      <h2>ออนไลน์ตอนนี้ <small>(ใช้งานภายใน 2 นาทีล่าสุด)</small></h2>
+      <h2>ออนไลน์ตอนนี้ <small>(ใช้งานภายใน 10 นาทีล่าสุด)</small></h2>
       ${online.length ? `<ul class="online-list">${online.map(r => li(r, true)).join('')}</ul>` : '<p class="muted">ตอนนี้ยังไม่มีใครออนไลน์</p>'}
       <h2>ทุกคนที่เคยล็อกอิน</h2>
       ${offline.length ? `<ul class="online-list">${offline.map(r => li(r, false)).join('')}</ul>` : '<p class="muted">ยังไม่มีรายชื่ออื่น</p>'}
-      <p class="muted" style="font-size:12px">นับเฉพาะเพื่อน (ไม่นับบัญชีและเครื่องของเจ้าของ) · คนที่ไม่ได้ล็อกอินนับเป็นจำนวนเครื่อง/เบราว์เซอร์ที่ใช้งานใน 2 นาทีล่าสุด (ไม่มีอีเมล) · คนที่ยังเปิดเว็บเวอร์ชันเก่าค้างไว้จะยังไม่ถูกนับจนกว่าจะรีเฟรช</p>`;
+      <p class="muted" style="font-size:12px">นับเฉพาะเพื่อน (ไม่นับบัญชีและเครื่องของเจ้าของ) · คนที่ไม่ได้ล็อกอินนับเป็นจำนวนเครื่อง/เบราว์เซอร์ที่ใช้งานใน 10 นาทีล่าสุด (ไม่มีอีเมล) · คนที่ยังเปิดเว็บเวอร์ชันเก่าค้างไว้จะยังไม่ถูกนับจนกว่าจะรีเฟรช</p>`;
   }
   function vOnline() {
     renderSidebar();
@@ -5361,17 +5378,14 @@
       view.innerHTML = `<div class="hero"><h1>🔒 เฉพาะของเจ้าของ</h1><p>หน้านี้ดูได้เฉพาะบัญชี <code>${OWNER_EMAIL}</code> ที่ล็อกอิน Google อยู่เท่านั้น</p><p><a class="btn" href="#/">← กลับหน้าแรก</a> <a class="btn" href="#/sync">☁️ ไปหน้า Login</a></p></div>`;
       return;
     }
-    view.innerHTML = `<div class="hero"><h1>👥 ผู้ใช้ออนไลน์</h1><p>เพื่อนที่ล็อกอินอยู่และกำลังใช้งานเว็บ · อัปเดตอัตโนมัติแบบ realtime · เห็นได้เฉพาะเจ้าของ</p></div><div id="onlineBody"></div>`;
+    view.innerHTML = `<div class="hero"><h1>👥 ผู้ใช้ออนไลน์</h1><p>เพื่อนที่ล็อกอินอยู่และกำลังใช้งานเว็บ · อัปเดตอัตโนมัติทุก 2 นาที · เห็นได้เฉพาะเจ้าของ</p><p><button type="button" class="btn" id="onlineRefresh">🔄 รีเฟรชตอนนี้</button></p></div><div id="onlineBody"></div>`;
+    const rb = $('#onlineRefresh'); if (rb) rb.onclick = () => loadOnline(true);
     if (_onlineFor !== st.user.uid) {
       stopOnlineWatch();
       _onlineFor = st.user.uid;
-      window.NLE_SYNC.watchPresence((err, list) => {
-        _onlineErr = err; _onlineList = err ? null : list;
-        renderOnlineBody();
-      }).then(un => { if (_onlineFor === st.user.uid) _onlineUnsub = un; else un(); });
-      _onlineTick = setInterval(renderOnlineBody, 15000);
-      pollAnon();
-      _anonPoll = setInterval(pollAnon, 30000);
+      loadOnline(true);
+      _onlineUnsub = setInterval(() => { if (document.visibilityState === 'visible') loadOnline(false); }, 2 * 60 * 1000);
+      _onlineTick = setInterval(renderOnlineBody, 30000);
     }
     renderOnlineBody();
   }
