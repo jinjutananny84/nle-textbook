@@ -1,6 +1,6 @@
-/* Pharmamon / Drug-Mon — Art of Pokémon Gallery × Monument Valley Pastel UI */
+/* Pharmamon / Drug-Mon — Brawl-Style Battle Card × Monument Valley UI (v137) */
 .pm-wrap {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 6px 0 48px;
 }
@@ -23,7 +23,7 @@
   gap: 10px;
 }
 .pm-hero-sub {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--mut, #64748b);
 }
@@ -62,22 +62,21 @@
 .pm-tab {
   padding: 7px 14px;
   border-radius: 10px;
-  border: 1px solid var(--bd, rgba(148, 163, 184, 0.3));
+  border: 1.5px solid var(--bd, rgba(148, 163, 184, 0.3));
   background: var(--card, transparent);
   color: var(--fg, inherit);
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.16s ease;
 }
-.pm-tab:hover {
-  border-color: #5eead4;
-}
+.pm-tab:hover { border-color: #5eead4; }
 .pm-tab.active {
-  background: var(--acc, #2b7a78);
-  border-color: var(--acc, #2b7a78);
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  border-color: #fed7aa;
   color: #ffffff;
+  box-shadow: 0 3px 0 rgba(124, 45, 18, 0.55);
 }
 
 /* Filter Controls */
@@ -86,7 +85,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .pm-search {
   flex: 1 1 210px;
@@ -97,7 +96,7 @@
   background: var(--card, rgba(255, 255, 255, 0.7));
   color: var(--fg, inherit);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 .pm-select {
   padding: 7px 10px;
@@ -106,159 +105,198 @@
   background: var(--card, rgba(255, 255, 255, 0.7));
   color: var(--fg, inherit);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
 }
 .pm-chip-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .pm-chip {
-  padding: 4px 11px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--bd, rgba(148, 163, 184, 0.3));
   background: transparent;
   color: var(--mut, #64748b);
   font: inherit;
   font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.15s;
 }
 .pm-chip.active {
-  background: rgba(94, 234, 212, 0.16);
+  background: rgba(94, 234, 212, 0.18);
   border-color: #2dd4bf;
   color: var(--fg, inherit);
-  font-weight: 600;
 }
 
-/* Art of Pokémon Inspired Card Grid */
+/* Minimal White Line-Art SE Icons */
+.pm-line-ic {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.pm-bc-footer .pm-line-ic {
+  width: 13px;
+  height: 13px;
+  stroke: #ffffff;
+}
+
+/* ==================== 4-COLUMN BATTLE CARD GRID (MACBOOK) ==================== */
 .pm-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 20px 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 18px;
+  padding-top: 8px;
 }
-.pm-card {
+@media (max-width: 960px) {
+  .pm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+}
+
+.pm-battle-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 10px 10px 22px;
   border-radius: 14px;
-  background: var(--bg, #ffffff);
-  border: 1px solid var(--bd, rgba(148, 163, 184, 0.3));
+  border: 2.5px solid #ffffff;
   cursor: pointer;
-  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-  text-align: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.25), 0 14px 26px -12px rgba(0, 0, 0, 0.4);
+  background: #0d1021;
 }
-[data-theme="dark"] .pm-card {
-  background: #121526;
-  border-color: rgba(148, 163, 184, 0.22);
+.pm-battle-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 11px 0 rgba(0, 0, 0, 0.25), 0 18px 34px -10px rgba(94, 234, 212, 0.38);
 }
-.pm-card:hover {
-  border-color: #5eead4;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px -14px rgba(45, 212, 191, 0.35);
+.pm-battle-card.mastered {
+  border-color: #fde047;
 }
-.pm-card.mastered {
-  border-color: rgba(52, 211, 153, 0.55);
+.pm-bc-crest {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #312e81 0%, #1e1b4b 100%);
+  border: 2px solid #fde047;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
+}
+.pm-bc-check {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 12;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #22c55e;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.pm-bc-art-bg {
+  position: relative;
+  border-radius: 11px 11px 0 0;
+  padding: 12px 8px 6px;
+  overflow: hidden;
+}
+.pm-bc-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,0.4) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255,255,255,0.4) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255,255,255,0.4) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255,255,255,0.4) 25%, transparent 25%);
+  background-position: 14px 0, 14px 0, 0 0, 0 0;
+  background-size: 28px 28px;
+  pointer-events: none;
 }
 .pm-card-art {
+  position: relative;
+  z-index: 2;
   width: 100%;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.pm-card:hover .pm-card-art {
-  transform: scale(1.06);
 }
 .pm-svg {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.pm-card-name {
-  margin-top: 4px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--fg, inherit);
-}
-.pm-card-sub {
-  margin-top: 2px;
-  font-size: 0.74rem;
-  color: var(--mut, #64748b);
-}
-.pm-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 6px;
-}
-.pm-se-dot {
-  font-size: 0.68rem;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.14);
-  color: var(--fg, inherit);
-}
-.pm-mastery-mark {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
+.pm-bc-footer {
+  background: #0d1021;
+  color: #f8fafc;
+  border-radius: 0 0 11px 11px;
+  padding: 7px 9px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+}
+.pm-bc-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-bc-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #fcd34d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-bc-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.pm-bc-mini-pill {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  font-size: 11px;
-  background: rgba(52, 211, 153, 0.2);
-  color: #10b981;
-  font-weight: 700;
-}
-/* Art of Pokémon signature bottom-border breaking number badge */
-.pm-num-badge {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translate(-50%, 50%);
-  background: var(--bg, #ffffff);
-  color: var(--mut, #64748b);
-  padding: 0 9px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-[data-theme="dark"] .pm-num-badge {
-  background: #121526;
 }
 
-/* Interactive SE Emblems inside SVG */
-.pm-emblem-btn {
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-.pm-emblem-btn:hover .pm-emblem-halo {
-  opacity: 0.48;
-}
-.pm-emblem-btn.active .pm-emblem-halo {
-  opacity: 0.62;
-  stroke: #ffffff;
-  stroke-width: 1.5;
-}
-
-/* Evolution Tree View */
+/* ==================== EQUAL 4-COLUMN EVOLUTION TREE ==================== */
 .pm-evo-chain {
-  margin-bottom: 18px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--card, rgba(255, 255, 255, 0.6));
-  border: 1px solid var(--bd, rgba(148, 163, 184, 0.25));
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card, rgba(255, 255, 255, 0.62));
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.26));
 }
 .pm-evo-head {
   display: flex;
@@ -266,33 +304,45 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
-.pm-evo-row {
+.pm-evo-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  align-items: stretch;
+}
+@media (max-width: 820px) {
+  .pm-evo-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+.pm-evo-slot {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
 }
-.pm-evo-node {
-  width: 148px;
-  padding: 8px 8px 18px;
-}
+.pm-evo-slot .pm-battle-card { flex: 1; width: 100%; }
 .pm-evo-arrow {
-  font-size: 1.2rem;
-  color: var(--mut, #94a3b8);
-  font-weight: 700;
+  position: absolute;
+  right: -20px;
+  top: 46%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: 900;
+  color: #fbbf24;
+  pointer-events: none;
+  z-index: 5;
 }
+@media (max-width: 820px) { .pm-evo-arrow { display: none; } }
 
-/* Bosses, Tag-Team & Rivals */
+/* ==================== BOSSES, TAG-TEAM & RIVALS ==================== */
 .pm-section-title {
-  margin: 18px 0 10px;
+  margin: 22px 0 12px;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 .pm-duo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 14px;
 }
 .pm-duo-card {
@@ -308,16 +358,12 @@
   gap: 8px;
   margin-bottom: 10px;
 }
-.pm-mini-svg {
-  width: 82px;
-  height: 82px;
-  flex-shrink: 0;
-}
+.pm-mini-svg { width: 84px; height: 84px; flex-shrink: 0; }
 .pm-vs-badge {
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   background: rgba(244, 63, 94, 0.16);
   color: #f43f5e;
 }
@@ -325,18 +371,18 @@
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   background: rgba(45, 212, 191, 0.18);
   color: #14b8a6;
 }
 
-/* Concept Sheet Modal */
+/* ==================== BRAWL-STYLE 3-COL CONCEPT SHEET MODAL ==================== */
 .pm-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 950;
-  background: rgba(10, 14, 28, 0.68);
-  backdrop-filter: blur(4px);
+  background: rgba(10, 14, 28, 0.72);
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -344,66 +390,107 @@
 }
 .pm-modal {
   width: 100%;
-  max-width: 780px;
-  max-height: 90vh;
+  max-width: 920px;
+  max-height: 92vh;
   overflow-y: auto;
-  border-radius: 18px;
-  background: var(--bg, #ffffff);
-  border: 1px solid var(--bd, rgba(148, 163, 184, 0.35));
-  padding: 18px 20px 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 35%, #232a5c 0%, #141836 62%, #0e1126 100%);
+  color: #f8fafc;
+  border: 1.5px solid rgba(148, 163, 184, 0.34);
+  padding: 20px 22px 24px;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.55);
 }
-[data-theme="dark"] .pm-modal {
-  background: #131628;
+[data-theme="light"] .pm-modal {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e7f6f4 55%, #f8e8ef 100%);
+  color: #231f36;
 }
-.pm-modal-grid {
+.pm-showcase-grid {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 1fr 240px 1.15fr;
   gap: 18px;
   align-items: start;
 }
-@media (max-width: 680px) {
-  .pm-modal-grid { grid-template-columns: 1fr; }
+@media (max-width: 820px) {
+  .pm-showcase-grid { grid-template-columns: 1fr; }
 }
-.pm-stage-box {
-  border-radius: 14px;
-  padding: 12px;
-  background: rgba(15, 23, 42, 0.05);
-  border: 1px solid var(--bd, rgba(148, 163, 184, 0.22));
-  text-align: center;
+.pm-ribbon {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 9px;
+  color: #ffffff;
+  transform: skewX(-8deg);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
 }
-[data-theme="dark"] .pm-stage-box {
-  background: #0d1020;
+.pm-ribbon > * { transform: skewX(8deg); }
+.pm-hex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
 }
-.pm-hotspot-box {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(45, 212, 191, 0.1);
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  text-align: left;
+.pm-hex-btn {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.16s;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+[data-theme="light"] .pm-hex-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #231f36;
+  border-color: rgba(100, 116, 139, 0.28);
+}
+.pm-hex-btn.active {
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.28), 0 4px 0 rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+.pm-stat-panel {
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: rgba(13, 16, 36, 0.64);
+  border: 1.5px solid rgba(148, 163, 184, 0.26);
   font-size: 0.82rem;
-  line-height: 1.45;
+  line-height: 1.48;
+  margin-bottom: 10px;
 }
-.pm-spec-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 10px 0;
+[data-theme="light"] .pm-stat-panel {
+  background: rgba(255, 255, 255, 0.84);
 }
-@media (max-width: 520px) {
-  .pm-spec-grid { grid-template-columns: 1fr; }
+.pm-stat-panel ul { margin: 4px 0 0; padding-left: 16px; }
+.pm-se-dot {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.16);
 }
-.pm-spec-box {
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  border: 1px solid var(--bd, rgba(148, 163, 184, 0.24));
-}
-.pm-spec-box.kill { background: rgba(52, 211, 153, 0.08); border-color: rgba(52, 211, 153, 0.32); }
-.pm-spec-box.trap { background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.32); }
-.pm-spec-box ul { margin: 4px 0 0; padding-left: 16px; }
+
+/* Interactive SE Emblems + Ida Wink, Float & Glitter Animations */
+.pm-emblem-btn { cursor: pointer; }
+.pm-emblem-btn:hover .pm-emblem-halo { opacity: 0.68; }
+.pm-float { animation: pmFloat 4.4s ease-in-out infinite; }
+.pm-pulse { animation: pmPulse 2.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.pm-boss-aura { animation: pmBossPls 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.pm-wink { animation: pmWink 5.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pm-glit-1 { animation: pmGlit 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pm-glit-2 { animation: pmGlit 4.2s ease-in-out -1.3s infinite; transform-box: fill-box; transform-origin: center; }
+.pm-glit-3 { animation: pmGlit 3.8s ease-in-out -2.4s infinite; transform-box: fill-box; transform-origin: center; }
+
+@keyframes pmFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes pmPulse { 0% { opacity: 0.28; transform: scale(0.95); } 100% { opacity: 0.56; transform: scale(1.07); } }
+@keyframes pmBossPls { 0% { opacity: 0.34; transform: scale(0.94); } 100% { opacity: 0.72; transform: scale(1.1); } }
+@keyframes pmWink { 0%, 84%, 100% { transform: scaleY(1); } 90% { transform: scaleY(0.12); } 95% { transform: scaleY(1); } }
+@keyframes pmGlit { 0%, 100% { opacity: 0.18; transform: scale(0.65) rotate(0deg); } 50% { opacity: 0.95; transform: scale(1.15) rotate(12deg); } }
 
 /* Active Recall Drill Arena */
 .pm-drill-box {
@@ -420,9 +507,7 @@
   gap: 10px;
   margin-top: 14px;
 }
-@media (max-width: 520px) {
-  .pm-drill-opts { grid-template-columns: 1fr; }
-}
+@media (max-width: 520px) { .pm-drill-opts { grid-template-columns: 1fr; } }
 .pm-opt-btn {
   padding: 11px 13px;
   border-radius: 11px;

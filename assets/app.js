@@ -3408,7 +3408,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v136</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v137</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5012,13 +5012,13 @@
       if (parts[0] === 'review') return vReview();
       if (parts[0] === 'drill') return vDrill(params);
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
-      if (parts[0] === 'pharmamon') {
+      if (parts[0] === 'pharmamon' || parts[0] === 'pokedrug') {
         if (!draftOn('pharmamon')) { location.hash = '#/db'; return; }
-        document.title = 'Pharmamon — nannie compre website';
+        document.title = 'Pokedrug — nannie compre website';
         if (window.PHARMAMON_VIEW && window.PHARMAMON_VIEW.renderPharmamonPage) {
           window.PHARMAMON_VIEW.renderPharmamonPage(view, { state: S, save });
         } else {
-          view.innerHTML = '<p class="empty">กำลังโหลด Pharmamon…</p>';
+          view.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>';
         }
         return;
       }
@@ -5130,10 +5130,10 @@
   var DRAFT_REGISTRY = [
     {
       key: 'pharmamon',
-      title: 'Pharmamon / Drug-Mon (Antibiotics MVP)',
-      area: 'เมนู Pharmamon (#/pharmamon) + ปุ่มลัดใน Drug & Bug',
-      desc: 'คลังการ์ดมอนสเตอร์ยา Antibiotics 23 ตัวสไตล์ Bauhaus Overlap ไร้ขอบ พร้อมอวัยวะ/SE เรืองแสงแบบ Ida, Evolution Tree, บอส 5 ตัว, Tag-Team/Rivals และโหมดฝึกจำ 3 แบบ',
-      added: 'v136'
+      title: 'Pokedrug (Antibiotics Battle Card · 23 ตัว + 5 บอสเรืองแสง)',
+      area: 'เมนู Pokedrug (#/pharmamon) + ปุ่มลัดใน Drug & Bug (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'การ์ดเกม Pokedrug สไตล์ Brawl Stars × Bauhaus Overlap ไร้ขอบ เรียง 4 การ์ดเท่ากันทุกหน้า (Dex / Evolution / Boss) พร้อมอวัยวะ SE ลายเส้นสีขาวแปะตรงตำแหน่งบนตัว, วงแหวนคู่สีตรงข้ามจาง ๆ, Wink & Glitter แบบ Ida, Showcase 3 คอลัมน์ และโหมดฝึกจำ 3 แบบ',
+      added: 'v137'
     },
     {
       key: 'pomoMiniCastle',
@@ -7745,7 +7745,7 @@
         <div class="mv-tree-acts">
           <button type="button" class="btn small mv-tree-pv">👁️ Preview บานเต็มต้น</button>
           ${mode === 'db' ? '<a class="btn small primary" href="#/drill">🧠 ไปฝึก Name Drill</a>' : '<a class="btn small primary" href="#/db">💊 ไปติ๊กจำยาใน Drug &amp; Bug</a>'}
-          ${draftOn('pharmamon') ? '<a class="btn small" href="#/pharmamon">🧬 Pharmamon</a>' : ''}
+          ${draftOn('pharmamon') ? '<a class="btn small" href="#/pharmamon">✨ Pokedrug</a>' : ''}
         </div>
       </div>
     </section>`;

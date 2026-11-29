@@ -1,8 +1,16 @@
-/* Pharmamon / Drug-Mon — Interactive Pharmadex, Evolution Tree, Concept Sheet & Active Recall Drills */
+/* Pharmamon / Drug-Mon — Brawl-Style Battle Cards, Equal 4-Col Evolution Tree, 3-Col Showcase & Active Recall Drills (v137) */
 (function () {
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+
+  const GROUP_STYLE = {
+    cellwall:   { grad: 'linear-gradient(135deg, #fb923c 0%, #c2410c 100%)', ribbon: 'linear-gradient(90deg, #f97316, #ea580c)', rarity: 'EPIC · CELL WALL' },
+    protein:    { grad: 'linear-gradient(135deg, #a78bfa 0%, #5b21b6 100%)', ribbon: 'linear-gradient(90deg, #8b5cf6, #6d28d9)', rarity: 'MYTHIC · 30S / 50S' },
+    dna_folate: { grad: 'linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%)', ribbon: 'linear-gradient(90deg, #0ea5e9, #2563eb)', rarity: 'LEGENDARY · DNA / FOLATE' },
+    tb:         { grad: 'linear-gradient(135deg, #34d399 0%, #0f766e 100%)', ribbon: 'linear-gradient(90deg, #10b981, #0d9488)', rarity: 'SQUAD · 2IRZE / 4IR' },
+    boss:       { grad: 'linear-gradient(135deg, #3b0764 0%, #0f172a 100%)', ribbon: 'linear-gradient(90deg, #e11d48, #7c3aed)', rarity: 'VILLAIN BOSS' }
+  };
 
   function renderPharmamonPage(container, ctx) {
     const D = window.PHARMAMON_DATA;
@@ -20,11 +28,11 @@
       tab: 'dex',          // dex | evo | bosses | drill
       group: 'all',
       organ: 'all',
-      mastery: 'all',      // all | todo | done
+      mastery: 'all',
       q: '',
       modalId: null,
       activeEmbIdx: 0,
-      drillMode: 'guess',  // guess | boss | rival
+      drillMode: 'guess',
       drillScore: 0,
       drillTotal: 0,
       drillQ: null,
@@ -34,8 +42,7 @@
     function isMastered(id) { return !!(S.pharmamon && S.pharmamon[id] && S.pharmamon[id].done); }
     function toggleMastery(id) {
       if (!S.pharmamon) S.pharmamon = {};
-      const cur = isMastered(id);
-      S.pharmamon[id] = { done: !cur, updated: Date.now() };
+      S.pharmamon[id] = { done: !isMastered(id), updated: Date.now() };
       saveState();
     }
     function masteryStats() {
@@ -44,20 +51,48 @@
       return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
     }
 
-    function cardHTML(p, extraClass) {
+    function battleCardHTML(p) {
       const m = isMastered(p.id);
-      const seTags = (p.emblems || []).slice(0, 2).map(e => {
+      const gm = GROUP_STYLE[p.group] || GROUP_STYLE.cellwall;
+      const sePills = (p.emblems || []).slice(0, 2).map(e => {
         const meta = D.SE_EMBLEMS[e.type];
-        return `<span class="pm-se-dot">${esc(meta ? meta.short : e.type)}</span>`;
+        return `<span class="pm-bc-mini-pill" title="${esc(meta ? meta.label : e.title)}">${ART.lineIconSVG(e.type)}</span>`;
       }).join('');
       return `
-        <div class="pm-card ${m ? 'mastered' : ''} ${extraClass || ''}" data-open-id="${p.id}">
-          ${m ? '<span class="pm-mastery-mark" title="จำได้แล้ว">✓</span>' : ''}
-          <div class="pm-card-art">${ART.renderPharmamonSVG(p)}</div>
-          <div class="pm-card-name">${esc(p.name)}</div>
-          <div class="pm-card-sub">${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
-          <div class="pm-card-tags">${seTags}</div>
-          <span class="pm-num-badge">${esc(p.num)}</span>
+        <div class="pm-battle-card ${m ? 'mastered' : ''}" data-open-id="${p.id}">
+          <span class="pm-bc-crest">${esc(p.num)}</span>
+          ${m ? '<span class="pm-bc-check" title="จำได้แล้ว">✓</span>' : ''}
+          <div class="pm-bc-art-bg" style="background:${gm.grad}">
+            <div class="pm-bc-pattern"></div>
+            <div class="pm-card-art">${ART.renderPharmamonSVG(p)}</div>
+          </div>
+          <div class="pm-bc-footer">
+            <div style="min-width:0;text-align:left">
+              <div class="pm-bc-name">${esc(p.name)}</div>
+              <div class="pm-bc-sub">${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
+            </div>
+            <div class="pm-bc-pills">${sePills}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bossCardHTML(b, idx) {
+      const gm = GROUP_STYLE.boss;
+      return `
+        <div class="pm-battle-card" data-drill-boss="${b.id}" title="คลิกเพื่อลองสู้บอสนี้">
+          <span class="pm-bc-crest">B${idx + 1}</span>
+          <div class="pm-bc-art-bg" style="background:${gm.grad}">
+            <div class="pm-bc-pattern"></div>
+            <div class="pm-card-art">${ART.renderBossSVG(b)}</div>
+          </div>
+          <div class="pm-bc-footer">
+            <div style="min-width:0;text-align:left">
+              <div class="pm-bc-name">${esc(b.name)}</div>
+              <div class="pm-bc-sub">${esc(b.bug)}</div>
+            </div>
+            <div class="pm-bc-pills"><span class="pm-bc-mini-pill">${ART.lineIconSVG('lightning')}</span></div>
+          </div>
         </div>
       `;
     }
@@ -92,23 +127,18 @@
       if (ui.drillMode === 'guess') {
         const target = D.PHARMAMONS[Math.floor(Math.random() * D.PHARMAMONS.length)];
         const pool = D.PHARMAMONS.filter(p => p.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        const opts = [target, ...pool].sort(() => Math.random() - 0.5);
-        ui.drillQ = { kind: 'guess', target, opts };
+        ui.drillQ = { kind: 'guess', target, opts: [target, ...pool].sort(() => Math.random() - 0.5) };
       } else if (ui.drillMode === 'boss') {
         const boss = D.BOSSES[Math.floor(Math.random() * D.BOSSES.length)];
         const rightId = boss.counters[Math.floor(Math.random() * boss.counters.length)];
         const rightDrug = D.byId[rightId];
         const traps = (boss.trapIds || []).map(id => D.byId[id]).filter(Boolean);
-        const others = D.PHARMAMONS.filter(p => !boss.counters.includes(p.id) && !boss.trapIds.includes(p.id))
-          .sort(() => Math.random() - 0.5);
-        const wrongPool = [...traps, ...others].slice(0, 3);
-        const opts = [rightDrug, ...wrongPool].sort(() => Math.random() - 0.5);
-        ui.drillQ = { kind: 'boss', boss, rightDrug, opts };
+        const others = D.PHARMAMONS.filter(p => !boss.counters.includes(p.id) && !boss.trapIds.includes(p.id)).sort(() => Math.random() - 0.5);
+        ui.drillQ = { kind: 'boss', boss, rightDrug, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
       } else {
         const rival = D.RIVALS[Math.floor(Math.random() * D.RIVALS.length)];
         const others = D.RIVALS.filter(r => r.id !== rival.id).sort(() => Math.random() - 0.5);
-        const opts = [rival, ...others].sort(() => Math.random() - 0.5);
-        ui.drillQ = { kind: 'rival', rival, opts };
+        ui.drillQ = { kind: 'rival', rival, opts: [rival, ...others].sort(() => Math.random() - 0.5) };
       }
     }
 
@@ -132,7 +162,7 @@
           ${D.DRUG_GROUPS.map(g => `<button class="pm-chip ${ui.group === g.id ? 'active' : ''}" data-group="${g.id}">${esc(g.label)}</button>`).join('')}
         </div>
         ${list.length
-          ? `<div class="pm-grid">${list.map(p => cardHTML(p)).join('')}</div>`
+          ? `<div class="pm-grid">${list.map(battleCardHTML).join('')}</div>`
           : `<p class="empty">ไม่พบ Pharmamon ที่ตรงกับตัวกรอง ลองล้างคำค้นหาดูครับ</p>`}
       `;
     }
@@ -144,11 +174,12 @@
             <strong>${esc(ch.title)}</strong>
             <span class="pm-hero-sub">${esc(ch.desc)}</span>
           </div>
-          <div class="pm-evo-row">
+          <div class="pm-evo-grid-4">
             ${ch.members.map((id, i) => {
               const p = D.byId[id];
               if (!p) return '';
-              return (i > 0 ? '<span class="pm-evo-arrow">→</span>' : '') + cardHTML(p, 'pm-evo-node');
+              const hasNext = i < ch.members.length - 1;
+              return `<div class="pm-evo-slot">${battleCardHTML(p)}${hasNext ? '<span class="pm-evo-arrow">→</span>' : ''}</div>`;
             }).join('')}
           </div>
         </div>
@@ -157,17 +188,9 @@
 
     function renderBossesTab() {
       return `
-        <h2 class="pm-section-title">บอสเชื้อดื้อยา (Disney Villains — Bauhaus Overlap)</h2>
+        <h2 class="pm-section-title">บอสเชื้อดื้อยา (Disney Villains เรืองแสง · 4 การ์ดต่อแถว)</h2>
         <div class="pm-grid">
-          ${D.BOSSES.map(b => `
-            <div class="pm-card" data-drill-boss="${b.id}" title="คลิกเพื่อลองสู้บอสนี้">
-              <div class="pm-card-art">${ART.renderBossSVG(b)}</div>
-              <div class="pm-card-name">${esc(b.name)}</div>
-              <div class="pm-card-sub">${esc(b.bug)}</div>
-              <div class="pm-card-tags"><span class="pm-se-dot">${esc(b.counterLabel.split(' ')[0])}…</span></div>
-              <span class="pm-num-badge">BOSS</span>
-            </div>
-          `).join('')}
+          ${D.BOSSES.map((b, i) => bossCardHTML(b, i)).join('')}
         </div>
 
         <h2 class="pm-section-title">Tag-Team (จับคู่ลงสนามปราบบอส)</h2>
@@ -221,9 +244,9 @@
         const p = q.target;
         body = `
           <div style="text-align:center">
-            <div style="font-size:.84rem;color:var(--mut)">ทายชื่อยาจากรูปร่าง &amp; อวัยวะ/SE เรืองแสงรอบตัว</div>
-            <div style="width:190px;height:190px;margin:8px auto">${ART.renderPharmamonSVG(p)}</div>
-            <div class="pm-card-tags" style="margin-bottom:6px">
+            <div style="font-size:.84rem;color:var(--mut)">ทายชื่อยาจากรูปร่าง &amp; อวัยวะ/SE เรืองแสงบนตัวน้อง</div>
+            <div style="width:200px;height:200px;margin:8px auto">${ART.renderPharmamonSVG(p)}</div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px">
               ${(p.emblems || []).map(e => `<span class="pm-se-dot">${esc(e.title)}</span>`).join('')}
             </div>
           </div>
@@ -239,7 +262,7 @@
           </div>
           ${ui.drillAnswered ? `
             <div class="pm-feedback ${ui.drillAnswered === p.id ? 'ok' : 'bad'}">
-              <strong>${ui.drillAnswered === p.id ? 'ถูกต้อง! 🎉' : 'ยังไม่ถูก — คำตอบคือ ' + esc(p.name)}</strong><br>
+              <strong>${ui.drillAnswered === p.id ? 'ถูกต้อง!' : 'ยังไม่ถูก — คำตอบคือ ' + esc(p.name)}</strong><br>
               ${esc(p.pearls)}
             </div>
           ` : ''}
@@ -251,7 +274,7 @@
         body = `
           <div style="text-align:center">
             <div style="font-weight:700;color:${b.accent}">BOSS: ${esc(b.name)} — ${esc(b.bug)}</div>
-            <div style="width:170px;height:170px;margin:6px auto">${ART.renderBossSVG(b)}</div>
+            <div style="width:180px;height:180px;margin:6px auto">${ART.renderBossSVG(b)}</div>
             <div style="font-size:.86rem;line-height:1.5;margin-bottom:8px">${esc(b.scenario)}</div>
           </div>
           <div class="pm-drill-opts">
@@ -266,7 +289,7 @@
           </div>
           ${ui.drillAnswered ? `
             <div class="pm-feedback ${isCorrect ? 'ok' : 'bad'}">
-              <strong>${isCorrect ? 'ปราบบอสสำเร็จ! 🎉' : (isTrap ? 'ติดกับดักข้อสอบ! ⚠️' : 'ยังไม่ตรงจุดอ่อนบอส')}</strong><br>
+              <strong>${isCorrect ? 'ปราบบอสสำเร็จ!' : (isTrap ? 'ติดกับดักข้อสอบ!' : 'ยังไม่ตรงจุดอ่อนบอส')}</strong><br>
               ตัวแก้ทาง: <b>${esc(b.counterLabel)}</b><br>
               ${esc(b.trapReason)}
             </div>
@@ -278,7 +301,7 @@
         body = `
           <div style="text-align:center">
             <div style="font-size:.84rem;color:var(--mut)">คู่ปรับ / ข้อห้ามใช้ร่วมกันของ <b>${esc(r.leftLabel)}</b> คือข้อใด?</div>
-            <div style="width:165px;height:165px;margin:8px auto">${d ? ART.renderPharmamonSVG(d) : ''}</div>
+            <div style="width:175px;height:175px;margin:8px auto">${d ? ART.renderPharmamonSVG(d) : ''}</div>
           </div>
           <div class="pm-drill-opts">
             ${q.opts.map(o => {
@@ -292,7 +315,7 @@
           </div>
           ${ui.drillAnswered ? `
             <div class="pm-feedback ${ui.drillAnswered === r.id ? 'ok' : 'bad'}">
-              <strong>${ui.drillAnswered === r.id ? 'แม่นมาก! 🎉' : 'คำตอบคือ ' + esc(r.rightLabel) + ' (' + esc(r.danger) + ')'}</strong><br>
+              <strong>${ui.drillAnswered === r.id ? 'แม่นมาก!' : 'คำตอบคือ ' + esc(r.rightLabel) + ' (' + esc(r.danger) + ')'}</strong><br>
               ${esc(r.why)}
             </div>
           ` : ''}
@@ -320,6 +343,7 @@
       const p = D.byId[ui.modalId];
       if (!p) return '';
       const m = isMastered(p.id);
+      const gm = GROUP_STYLE[p.group] || GROUP_STYLE.cellwall;
       const embs = p.emblems || [];
       const activeEmb = embs[ui.activeEmbIdx] || embs[0] || null;
       const chain = D.EVO_CHAINS.find(c => c.id === p.evoChain);
@@ -329,57 +353,71 @@
       return `
         <div class="pm-modal-backdrop" id="pmBackdrop">
           <div class="pm-modal" role="dialog" aria-modal="true">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
-              <div>
-                <div style="font-size:.76rem;font-weight:700;color:var(--mut)">#${esc(p.num)} · ${esc(p.mech)} · ${esc(p.evoLabel)}</div>
-                <h2 style="margin:2px 0 0;font-size:1.25rem">${esc(p.name)}</h2>
-                <div class="pm-hero-sub">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center">
-                <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery">${m ? '✓ จำได้แล้ว' : '+ ติ๊กจำได้'}</button>
-                <button class="pm-tab" id="pmCloseModal" aria-label="ปิด">✕</button>
-              </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <span style="font-size:.75rem;font-weight:800;letter-spacing:.08em;color:#fcd34d">#${esc(p.num)} · ${esc(gm.rarity)}</span>
+              <button class="pm-tab" id="pmCloseModal" aria-label="ปิด">✕</button>
             </div>
 
-            <div class="pm-modal-grid">
-              <div class="pm-stage-box">
-                <div style="width:205px;height:205px;margin:0 auto" id="pmModalSvg">
-                  ${ART.renderPharmamonSVG(p, { interactive: true })}
+            <div class="pm-showcase-grid">
+              <!-- LEFT: Tilted Name Ribbon + Mastery + Exam Pearl -->
+              <div>
+                <div class="pm-ribbon" style="background:${gm.ribbon}">
+                  <div style="font-size:1.1rem;font-weight:800;line-height:1.2">${esc(p.name)}</div>
+                  <div style="font-size:.72rem;font-weight:700;opacity:.92">${esc(p.mech)} · ${esc(p.evoLabel)}</div>
                 </div>
-                <div style="font-size:.74rem;color:var(--mut);margin-top:2px">คลิกที่อวัยวะ/ไอคอนเรืองแสงรอบตัวเพื่อดูคำอธิบาย SE</div>
-                <div class="pm-chip-row" style="justify-content:center;margin:8px 0 0">
-                  ${embs.map((e, i) => `<button class="pm-chip ${i === ui.activeEmbIdx ? 'active' : ''}" data-emb-btn="${i}">${esc(D.SE_EMBLEMS[e.type]?.short || e.type)}</button>`).join('')}
+                <div style="margin:8px 0 12px;font-size:.8rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+
+                <div class="pm-stat-panel">
+                  <div style="font-weight:700;margin-bottom:4px">จุดจำออกสอบ</div>
+                  <div>${esc(p.pearls)}</div>
+                </div>
+
+                <div class="pm-stat-panel">
+                  <strong>PK / ปรับโดส:</strong> ${esc(p.pk)}
+                  ${p.partner ? `<div style="margin-top:6px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}
+                </div>
+
+                <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="width:100%">${m ? '✓ จำได้แล้ว (Mastered)' : '★ ติ๊กจำได้แล้ว'}</button>
+              </div>
+
+              <!-- CENTER: Large Character Stage with Clickable On-Body SE -->
+              <div style="text-align:center">
+                <div style="width:230px;height:230px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true })}</div>
+                <div style="font-size:.74rem;opacity:.75;margin-top:4px">คลิกที่อวัยวะลายเส้นบนตัวน้อง หรือปุ่มฝั่งขวา</div>
+              </div>
+
+              <!-- RIGHT: Hex SE Ability Slots + Spectrum & Traps -->
+              <div>
+                <div style="font-size:.74rem;font-weight:800;letter-spacing:.06em;opacity:.75;margin-bottom:6px">HALLMARK SE / PK GIMMICKS</div>
+                <div class="pm-hex-row">
+                  ${embs.map((e, i) => `
+                    <button class="pm-hex-btn ${i === ui.activeEmbIdx ? 'active' : ''}" data-emb-btn="${i}" title="${esc(e.title)}">
+                      ${ART.lineIconSVG(e.type)}
+                      <span style="font-size:9px;font-weight:700;max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(D.SE_EMBLEMS[e.type]?.short || e.type)}</span>
+                    </button>
+                  `).join('')}
                 </div>
                 ${activeEmb ? `
-                  <div class="pm-hotspot-box">
-                    <div style="font-weight:700;margin-bottom:2px">${esc(activeEmb.title)}</div>
+                  <div class="pm-stat-panel" style="border-color:rgba(253,224,71,0.45)">
+                    <div style="display:flex;align-items:center;gap:6px;font-weight:800;color:#fcd34d;margin-bottom:3px">
+                      ${ART.lineIconSVG(activeEmb.type)}<span>${esc(activeEmb.title)}</span>
+                    </div>
                     <div>${esc(activeEmb.desc)}</div>
                   </div>
                 ` : ''}
-                ${p.partner ? `<div style="margin-top:8px;font-size:.78rem;color:var(--mut)">คู่หู: <b>${esc(p.partner)}</b></div>` : ''}
-              </div>
 
-              <div>
-                <div style="padding:10px 12px;border-radius:10px;background:rgba(94,234,212,0.1);font-size:.85rem;line-height:1.5;margin-bottom:10px">
-                  <strong>จุดจำออกสอบ:</strong> ${esc(p.pearls)}
+                <div class="pm-stat-panel" style="border-color:rgba(52,211,153,0.4)">
+                  <strong style="color:#34d399">✓ เชื้อที่ฆ่าได้ / ข้อบ่งใช้เด่น</strong>
+                  <ul>${(p.kills || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul>
                 </div>
-                <div class="pm-spec-grid">
-                  <div class="pm-spec-box kill">
-                    <strong>✓ เชื้อที่ฆ่าได้ / ข้อบ่งใช้เด่น</strong>
-                    <ul>${(p.kills || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul>
-                  </div>
-                  <div class="pm-spec-box trap">
-                    <strong>✕ ไม่คลุม / กับดักข้อสอบ</strong>
-                    <ul>${(p.traps || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-                  </div>
-                </div>
-                <div class="pm-spec-box" style="margin-bottom:10px">
-                  <strong>PK / การดูดซึม &amp; ปรับโดส:</strong> ${esc(p.pk)}
+                <div class="pm-stat-panel" style="border-color:rgba(244,63,94,0.4)">
+                  <strong style="color:#fb7185">✕ ไม่คลุม / กับดักข้อสอบ</strong>
+                  <ul>${(p.traps || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
                 </div>
 
                 ${chain && chain.members.length > 1 ? `
-                  <div style="margin-bottom:10px">
-                    <div style="font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px">สายวิวัฒนาการเดียวกัน (${esc(chain.title)})</div>
+                  <div style="margin-top:8px">
+                    <div style="font-size:.74rem;font-weight:700;opacity:.75;margin-bottom:4px">สายวิวัฒนาการ (${esc(chain.title)})</div>
                     <div class="pm-chip-row" style="margin:0">
                       ${chain.members.map(id => {
                         const sib = D.byId[id];
@@ -389,16 +427,8 @@
                   </div>
                 ` : ''}
 
-                ${teams.length ? `
-                  <div style="margin-bottom:8px;font-size:.82rem">
-                    <strong>Tag-Team:</strong> ${teams.map(t => `<span class="pm-se-dot">${esc(t.drugNames)} — ${esc(t.title)}</span>`).join(' ')}
-                  </div>
-                ` : ''}
-                ${rivals.length ? `
-                  <div style="font-size:.82rem">
-                    <strong>Rivals (ห้ามคู่):</strong> ${rivals.map(r => `<span class="pm-se-dot" style="color:#f43f5e">${esc(r.rightLabel)} (${esc(r.danger)})</span>`).join(' ')}
-                  </div>
-                ` : ''}
+                ${teams.length ? `<div style="margin-top:8px;font-size:.78rem"><strong>Tag-Team:</strong> ${teams.map(t => `<span class="pm-se-dot">${esc(t.drugNames)}</span>`).join(' ')}</div>` : ''}
+                ${rivals.length ? `<div style="margin-top:4px;font-size:.78rem"><strong>Rivals:</strong> ${rivals.map(r => `<span class="pm-se-dot" style="color:#fb7185">${esc(r.rightLabel)} (${esc(r.danger)})</span>`).join(' ')}</div>` : ''}
               </div>
             </div>
           </div>
@@ -418,16 +448,16 @@
         <div class="pm-wrap">
           <div class="pm-hero">
             <div>
-              <h1>Pharmamon <span class="pm-hero-sub">Antibiotics · Bauhaus Overlap Edition</span></h1>
+              <h1>Pokedrug <span class="pm-hero-sub">Antibiotics · Battle Card &amp; Bauhaus Overlap</span></h1>
             </div>
-            <div class="pm-progress-pill" title="ความจำ Pharmamon (ซิงก์อัตโนมัติในบัญชีของคุณ)">
+            <div class="pm-progress-pill" title="ความจำ Pokedrug (ซิงก์อัตโนมัติในบัญชีของคุณ)">
               <span>จำได้ <b>${st.done}/${st.total}</b> (${st.pct}%)</span>
               <div class="pm-prog-bar"><div class="pm-prog-fill" style="width:${st.pct}%"></div></div>
             </div>
           </div>
 
           <div class="pm-tabs">
-            <button class="pm-tab ${ui.tab === 'dex' ? 'active' : ''}" data-tab="dex">Pharmadex (${D.PHARMAMONS.length})</button>
+            <button class="pm-tab ${ui.tab === 'dex' ? 'active' : ''}" data-tab="dex">Pokedrug Dex (${D.PHARMAMONS.length})</button>
             <button class="pm-tab ${ui.tab === 'evo' ? 'active' : ''}" data-tab="evo">Evolution Tree</button>
             <button class="pm-tab ${ui.tab === 'bosses' ? 'active' : ''}" data-tab="bosses">Boss · Tag-Team · Rivals</button>
             <button class="pm-tab ${ui.tab === 'drill' ? 'active' : ''}" data-tab="drill">Active Recall Drills</button>
@@ -462,11 +492,7 @@
       const masSel = container.querySelector('#pmMastery');
       if (masSel) masSel.onchange = e => { ui.mastery = e.target.value; paint(); };
 
-      container.querySelectorAll('[data-group]').forEach(b => b.onclick = () => {
-        ui.group = b.dataset.group;
-        paint();
-      });
-
+      container.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { ui.group = b.dataset.group; paint(); });
       container.querySelectorAll('[data-open-id]').forEach(card => card.onclick = () => {
         ui.modalId = card.dataset.openId;
         ui.activeEmbIdx = 0;
@@ -478,17 +504,14 @@
         if (!b) return;
         ui.tab = 'drill';
         ui.drillMode = 'boss';
-        const rightId = b.counters[0];
-        const rightDrug = D.byId[rightId];
+        const rightDrug = D.byId[b.counters[0]];
         const traps = (b.trapIds || []).map(id => D.byId[id]).filter(Boolean);
         const others = D.PHARMAMONS.filter(p => !b.counters.includes(p.id) && !b.trapIds.includes(p.id)).sort(() => Math.random() - 0.5);
-        const opts = [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5);
-        ui.drillQ = { kind: 'boss', boss: b, rightDrug, opts };
+        ui.drillQ = { kind: 'boss', boss: b, rightDrug, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
         ui.drillAnswered = null;
         paint();
       });
 
-      // Modal events
       const bd = container.querySelector('#pmBackdrop');
       if (bd) {
         bd.onclick = e => { if (e.target === bd) { ui.modalId = null; paint(); } };
@@ -497,24 +520,14 @@
         const togBtn = container.querySelector('#pmToggleMastery');
         if (togBtn) togBtn.onclick = () => { toggleMastery(ui.modalId); paint(); };
         container.querySelectorAll('[data-emb-btn], .pm-emblem-btn').forEach(el => {
-          el.onclick = () => {
-            ui.activeEmbIdx = +(el.dataset.embBtn ?? el.dataset.emblemIdx ?? 0);
-            paint();
-          };
+          el.onclick = () => { ui.activeEmbIdx = +(el.dataset.embBtn ?? el.dataset.emblemIdx ?? 0); paint(); };
         });
         container.querySelectorAll('[data-jump-id]').forEach(b => b.onclick = () => {
-          ui.modalId = b.dataset.jumpId;
-          ui.activeEmbIdx = 0;
-          paint();
+          ui.modalId = b.dataset.jumpId; ui.activeEmbIdx = 0; paint();
         });
       }
 
-      // Drill events
-      container.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => {
-        ui.drillMode = b.dataset.dmode;
-        buildDrillQuestion();
-        paint();
-      });
+      container.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => { ui.drillMode = b.dataset.dmode; buildDrillQuestion(); paint(); });
       const nextBtn = container.querySelector('#pmNextQ');
       if (nextBtn) nextBtn.onclick = () => { buildDrillQuestion(); paint(); };
 

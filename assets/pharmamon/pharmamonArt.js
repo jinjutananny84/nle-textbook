@@ -1,557 +1,220 @@
-/* Pharmamon / Drug-Mon — Bauhaus Overlap Lineless SVG Engine + Ida-Style Glowing SE Emblems */
+/* Pharmamon / Drug-Mon — Bauhaus Overlap Lineless SVG Engine (v137: On-Body White Line-Art SE, Glowing Bosses, Ida Wink & Glitter) */
 (function () {
-  // 3D Isometric Pedestal Tile (Ida-style, adapts cleanly to Light & Dark themes)
+  // Minimal White Line-Art SVG Icons for SE Organs (matching Monument Valley theme, zero raw emojis)
+  const LINE_ICON_PATHS = {
+    eye:        '<path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/>',
+    tooth:      '<path d="M7 5c0-1.5 2-2 5-1 3-1 5-.5 5 1 .5 4-1 10-2.5 14-.8 1-1.5-2-2.5-4-1 2-1.7 5-2.5 4C8 15 6.5 9 7 5Z"/><path d="M7.5 10h9"/>',
+    kidney:     '<path d="M10 4c5 0 8 3.5 7 8.5-.8 4.5-3.5 7.5-7 7.5-3 0-4.5-3-2-5.5 1.5-1.5 1.5-3 0-4.5C5.5 7.5 7 4 10 4Z"/>',
+    ear:        '<path d="M8 9a5 5 0 0 1 9 2c0 4-3 6-4 8a2.5 2.5 0 0 1-4-1"/><path d="M11 10a2.5 2.5 0 0 1 2 3"/>',
+    headphones: '<path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="3.5" height="6" rx="1.5"/><rect x="17.5" y="13" width="3.5" height="6" rx="1.5"/>',
+    heart:      '<path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6a5 5 0 0 1 8.5 5c-1.5 4.5-8.5 9-8.5 9Z"/><path d="M7 12h2l1.5-3 2 5 1.5-2h3"/>',
+    liver:      '<path d="M4 10c0-4 7-5 15-2 1 5-3 10-9 10-4 0-6-3.5-6-8Z"/><path d="M11 6.5 12.5 17"/>',
+    gut:        '<path d="M6 7h9a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/>',
+    marrow:     '<path d="M7 17 17 7"/><circle cx="6" cy="15.5" r="2"/><circle cx="8.5" cy="18" r="2"/><circle cx="15.5" cy="6" r="2"/><circle cx="18" cy="8.5" r="2"/>',
+    lightning:  '<polygon points="13,2 5,13 11,13 10,22 19,11 13,11"/>',
+    tendon:     '<path d="M9 4v12l8 2"/><circle cx="9" cy="16" r="2.5"/>',
+    nerve:      '<circle cx="12" cy="12" r="2.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8"/>',
+    redskin:    '<path d="M9 18c-2-3 1-5 0-9M15 18c-2-3 1-5 0-9M12 19c-2-3 1-6 0-11"/>',
+    redflush:   '<path d="M9 18c-2-3 1-5 0-9M15 18c-2-3 1-5 0-9M12 19c-2-3 1-6 0-11"/>',
+    orangedrop: '<path d="M12 3c4.5 6 6 10 6 12a6 6 0 0 1-12 0c0-2 1.5-6 6-12Z"/>',
+    muscle:     '<ellipse cx="12" cy="12" rx="8" ry="4.5" transform="rotate(-22 12 12)"/><path d="M8 13.5 16 10.5"/>',
+    blood:      '<path d="M12 3c4.5 6 6 10 6 12a6 6 0 0 1-12 0c0-2 1.5-6 6-12Z"/><path d="M12 11v5M9.5 13.5h5"/>',
+    hourglass:  '<path d="M7 4h10M7 20h10M8 4v3l4 5-4 5v3M16 4v3l-4 5 4 5v3"/>',
+    shield:     '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/>',
+    sun:        '<path d="M4 12a8 8 0 0 1 16 0Z"/><path d="M12 12v8a2 2 0 0 1-3 0"/>',
+    parasol:    '<path d="M4 12a8 8 0 0 1 16 0Z"/><path d="M12 12v8a2 2 0 0 1-3 0"/>',
+    vitb6:      '<rect x="8" y="4" width="8" height="16" rx="4" transform="rotate(20 12 12)"/><path d="M8.5 11.5 15.5 12.5"/>',
+    nomilk:     '<rect x="7" y="5" width="10" height="14" rx="2"/><path d="M4 4 20 20"/>',
+    noalc:      '<path d="M7 4h10l-5 7v8M9 19h6"/><path d="M4 4 20 20"/>',
+    allergy:    '<path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>'
+  };
+
+  function lineIconSVG(type, cls) {
+    const p = LINE_ICON_PATHS[type] || LINE_ICON_PATHS.allergy;
+    return `<svg class="${cls || 'pm-line-ic'}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  }
+
+  // On-body anatomical coordinates per drug (220x220 canvas)
+  const ON_BODY_COORDS = {
+    'pen-gv':    [{ x: 110, y: 118 }],
+    'cloxa':     [{ x: 110, y: 122 }, { x: 96, y: 144 }],
+    'amoxi':     [{ x: 60, y: 146 }, { x: 108, y: 120 }],
+    'ceph1':     [{ x: 104, y: 132 }, { x: 126, y: 146 }],
+    'ceph2':     [{ x: 106, y: 138 }],
+    'ceph3':     [{ x: 96, y: 46 }, { x: 156, y: 106 }, { x: 98, y: 138 }],
+    'ceph45':    [{ x: 96, y: 46 }, { x: 110, y: 134 }],
+    'mero-imi':  [{ x: 168, y: 92 }, { x: 110, y: 42 }, { x: 126, y: 140 }],
+    'erta':      [{ x: 110, y: 126 }, { x: 142, y: 138 }],
+    'vanco':     [{ x: 74, y: 74 }, { x: 110, y: 68, mode: 'headphones' }, { x: 128, y: 142 }],
+    'ag':        [{ x: 136, y: 70 }, { x: 128, y: 136 }, { x: 78, y: 120 }],
+    'tetra':     [{ x: 86, y: 92 }, { x: 132, y: 46, mode: 'parasol' }, { x: 100, y: 142 }],
+    'macro':     [{ x: 110, y: 126 }, { x: 110, y: 150 }, { x: 86, y: 140 }],
+    'clinda':    [{ x: 110, y: 140 }],
+    'linezolid': [{ x: 158, y: 72 }, { x: 110, y: 132 }, { x: 110, y: 36 }],
+    'fq':        [{ x: 126, y: 170 }, { x: 110, y: 124 }, { x: 110, y: 148 }],
+    'metro':     [{ x: 130, y: 132 }, { x: 76, y: 164 }],
+    'tmpsmx':    [{ x: 136, y: 108 }, { x: 92, y: 132 }],
+    'colistin':  [{ x: 122, y: 136 }, { x: 86, y: 108 }],
+    'tb-inh':    [{ x: 56, y: 128 }, { x: 96, y: 136 }],
+    'tb-rif':    [{ x: 92, y: 90 }, { x: 96, y: 136 }],
+    'tb-pza':    [{ x: 122, y: 170 }, { x: 96, y: 136 }],
+    'tb-emb':    [{ x: 156, y: 74 }, { x: 126, y: 140 }]
+  };
+
+  // Soft complementary translucent halos ONLY for same-color cards
+  const CONTRAST_HALO = {
+    'pen-gv': '#7dd3fc', 'cloxa': '#7dd3fc', 'ceph1': '#7dd3fc', 'ceph2': '#7dd3fc', 'ceph3': '#7dd3fc',
+    'clinda': '#5eead4', 'fq': '#fef08a',
+    'tb-inh': '#fef08a', 'tb-rif': '#fef08a', 'tb-pza': '#fef08a', 'tb-emb': '#fef08a'
+  };
+
   function pedestal(accent, isDark) {
-    const topC = isDark ? '#232946' : '#e8ded8';
-    const inC  = isDark ? '#171b31' : '#d8c8c0';
-    const shC  = isDark ? '#0b0d18' : '#7a6875';
+    const t1 = isDark ? '#232946' : '#ebe0da';
+    const t2 = isDark ? '#171b31' : '#dccbc2';
+    const sh = isDark ? '#090b16' : '#8d7a88';
     return `
-      <polygon points="90,130 144,150 90,170 36,150" fill="${topC}"/>
-      <polygon points="90,136 130,150 90,164 50,150" fill="${inC}"/>
-      <polyline points="36,150 90,170 144,150" fill="none" stroke="${accent}" stroke-width="1.8" stroke-opacity="0.82"/>
-      <ellipse cx="90" cy="150" rx="28" ry="7" fill="${shC}" opacity="${isDark ? 0.45 : 0.22}"/>
+      <polygon points="110,164 176,186 110,208 44,186" fill="${t1}"/>
+      <polygon points="110,170 158,186 110,202 62,186" fill="${t2}"/>
+      <polyline points="44,186 110,208 176,186" fill="none" stroke="${accent}" stroke-width="1.9" stroke-opacity="0.86"/>
+      <ellipse cx="110" cy="186" rx="34" ry="8.5" fill="${sh}" opacity="${isDark ? 0.46 : 0.2}"/>
     `;
   }
 
-  // Ida-Style Floating Glowing Organ / SE Emblem (Pure Minimal Geometric, NO text!)
-  function renderEmblem(emb, idx, interactive) {
-    const meta = (window.PHARMAMON_DATA && window.PHARMAMON_DATA.SE_EMBLEMS[emb.type]) || { color: '#5eead4' };
-    const c = meta.color;
-    const x = emb.x, y = emb.y;
-    let glyph = '';
-
-    switch (emb.type) {
-      case 'hourglass': // Ida's iconic golden hourglass
-        glyph = `
-          <rect x="-7" y="-10" width="14" height="2.2" rx="1" fill="#fef08a"/>
-          <rect x="-7" y="7.8" width="14" height="2.2" rx="1" fill="#fef08a"/>
-          <polygon points="-5.5,-7.8 5.5,-7.8 0,0" fill="#fbbf24" opacity="0.85"/>
-          <polygon points="-5.5,7.8 5.5,7.8 0,0" fill="#f59e0b" opacity="0.9"/>
-        `;
-        break;
-      case 'lightning': // Ida's iconic glowing lightning bolt
-        glyph = `<polygon points="1,-11 -6,1 0,1 -2,11 6,-1 0,-1" fill="#fde047"/>`;
-        break;
-      case 'shield': // Ida's split-tone geometric shield
-        glyph = `
-          <path d="M0,-10 L8,-6 L8,2 C8,7 0,11 0,11 Z" fill="#2dd4bf" opacity="0.9"/>
-          <path d="M0,-10 L-8,-6 L-8,2 C-8,7 0,11 0,11 Z" fill="#fef08a" opacity="0.92"/>
-        `;
-        break;
-      case 'kidney': // Minimal geometric kidney bean
-        glyph = `
-          <path d="M-2,-9 C5,-9 8,-4 7,1 C6,6 3,9 -2,9 C-6,9 -7,5 -4,2 C-2,0 -2,-1 -4,-3 C-7,-5 -6,-9 -2,-9 Z" fill="#60a5fa"/>
-          <circle cx="-4" cy="0" r="2.2" fill="#bfdbfe" opacity="0.75"/>
-        `;
-        break;
-      case 'ear': // Minimal geometric ear + acoustic wave
-        glyph = `
-          <path d="M-4,-8 C3,-10 8,-5 7,2 C6,7 2,10 -2,9 C-5,8 -5,4 -2,3 C0,2 2,0 1,-3 C0,-5 -3,-5 -4,-3 Z" fill="#a78bfa"/>
-          <path d="M-8,-4 Q-11,0 -8,4" fill="none" stroke="#e9d5ff" stroke-width="1.6" stroke-linecap="round"/>
-        `;
-        break;
-      case 'eye': // Minimal geometric eye (no catchlight, flat Bauhaus)
-        glyph = `
-          <path d="M-10,0 Q0,-8 10,0 Q0,8 -10,0 Z" fill="#bae6fd" opacity="0.9"/>
-          <circle cx="0" cy="0" r="4" fill="#0284c7"/>
-          <circle cx="0" cy="0" r="1.8" fill="#0f172a"/>
-        `;
-        break;
-      case 'heart': // Geometric heart / QT
-        glyph = `
-          <path d="M0,9 L-8,1 A5,5 0 0 1 0,-5 A5,5 0 0 1 8,1 Z" fill="#f43f5e"/>
-          <path d="M-5,1 L-2,1 L0,-3 L2,4 L4,1 L6,1" fill="none" stroke="#ffe4e6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        `;
-        break;
-      case 'liver': // Geometric liver wedge
-        glyph = `
-          <path d="M-9,-3 C-9,-8 2,-9 9,-4 C9,2 4,7 -2,7 C-6,7 -9,2 -9,-3 Z" fill="#fb923c"/>
-          <path d="M-1,-7 L2,6" stroke="#fed7aa" stroke-opacity="0.45" stroke-width="1.5"/>
-        `;
-        break;
-      case 'tooth': // Geometric tooth
-        glyph = `
-          <path d="M-6,-7 C-6,-10 -2,-10 0,-8 C2,-10 6,-10 6,-7 C7,-2 5,4 4,9 C3,10 1,8 0,5 C-1,8 -3,10 -4,9 C-5,4 -7,-2 -6,-7 Z" fill="#fde68a"/>
-          <rect x="-5" y="-2" width="10" height="3" fill="#b45309" opacity="0.45"/>
-        `;
-        break;
-      case 'sun': // Geometric sun
-        glyph = `
-          <circle cx="0" cy="0" r="5.5" fill="#fb923c"/>
-          <circle cx="0" cy="0" r="9.5" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="2.5 3.5"/>
-        `;
-        break;
-      case 'redskin': // Red Man / SJS glowing red-coral aura drop
-        glyph = `
-          <circle cx="0" cy="1" r="7.5" fill="#fb7185" opacity="0.88"/>
-          <path d="M-4,-6 Q-4,-11 -1,-12 M1,-7 Q1,-12 4,-13" fill="none" stroke="#fda4af" stroke-width="1.6" stroke-linecap="round"/>
-        `;
-        break;
-      case 'orangedrop': // Rifampicin orange drop
-        glyph = `
-          <path d="M0,-10 C6,-2 7,5 0,9 C-7,5 -6,-2 0,-10 Z" fill="#f97316"/>
-          <path d="M0,-6 C3,-1 3,4 0,6" fill="#fed7aa" opacity="0.5"/>
-        `;
-        break;
-      case 'vitb6': // Vit B6 capsule orb
-        glyph = `
-          <rect x="-5" y="-9" width="10" height="18" rx="5" fill="#fde047" transform="rotate(22)"/>
-          <rect x="-5" y="0" width="10" height="9" rx="4.5" fill="#f59e0b" transform="rotate(22)"/>
-        `;
-        break;
-      case 'tendon': // Tendon / Gout joint geometric angle
-        glyph = `
-          <path d="M-4,-9 L-4,4 L7,4" fill="none" stroke="#fdba74" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="-4" cy="4" r="3.5" fill="#f43f5e" opacity="0.85"/>
-        `;
-        break;
-      case 'nomilk': // Chelation (No Milk / Ion)
-        glyph = `
-          <rect x="-5" y="-7" width="10" height="14" rx="2" fill="#e0f2fe" opacity="0.9"/>
-          <line x1="-8" y1="-8" x2="8" y2="8" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round"/>
-        `;
-        break;
-      case 'noalc': // Disulfiram (No Alcohol glass)
-        glyph = `
-          <polygon points="-6,-8 6,-8 0,1" fill="#fda4af" opacity="0.85"/>
-          <line x1="0" y1="1" x2="0" y2="8" stroke="#fda4af" stroke-width="2"/>
-          <line x1="-4" y1="8" x2="4" y2="8" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
-          <line x1="-8" y1="-8" x2="8" y2="8" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round"/>
-        `;
-        break;
-      case 'gut': // GI / C.diff wave
-        glyph = `<path d="M-7,-6 C2,-6 2,0 -5,0 C-10,0 -10,6 0,6 C7,6 7,2 4,2" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round"/>`;
-        break;
-      case 'nerve': // Peripheral neuropathy star/spark
-        glyph = `
-          <circle cx="0" cy="0" r="3.5" fill="#c4b5fd"/>
-          <path d="M0,-9 L0,-4 M0,4 L0,9 M-9,0 L-4,0 M4,0 L9,0" stroke="#ddd6fe" stroke-width="1.8" stroke-linecap="round"/>
-        `;
-        break;
-      case 'marrow': // Bone / Myelosuppression
-        glyph = `
-          <rect x="-7" y="-2.5" width="14" height="5" rx="2" fill="#fbcfe8" transform="rotate(-30)"/>
-          <circle cx="-6" cy="3.5" r="3" fill="#f9a8d4"/><circle cx="6" cy="-3.5" r="3" fill="#f9a8d4"/>
-        `;
-        break;
-      case 'muscle': // Muscle / NMJ
-        glyph = `
-          <ellipse cx="0" cy="0" rx="8.5" ry="4.5" fill="#c084fc" transform="rotate(-20)"/>
-          <line x1="-5" y1="2" x2="5" y2="-2" stroke="#f3e8ff" stroke-width="1.5" stroke-dasharray="2 2"/>
-        `;
-        break;
-      case 'blood': // G6PD / K+ drop
-        glyph = `<path d="M0,-10 C6,-2 7,5 0,9 C-7,5 -6,-2 0,-10 Z" fill="#f87171"/>`;
-        break;
-      default: // allergy / sparkle star
-        glyph = `<path d="M0,-10 L2.6,-2.6 L10,0 L2.6,2.6 L0,10 L-2.6,2.6 L-10,0 L-2.6,-2.6 Z" fill="${c}"/>`;
-    }
-
-    const cls = interactive ? 'pm-emblem pm-emblem-btn' : 'pm-emblem';
+  function idaGlitter(accent) {
     return `
-      <g class="${cls}" data-emblem-idx="${idx}" transform="translate(${x},${y})">
-        <circle cx="0" cy="0" r="18" fill="${c}" opacity="0.22" class="pm-emblem-halo"/>
-        <circle cx="0" cy="0" r="12.5" fill="${c}" opacity="0.12"/>
-        ${glyph}
+      <g pointer-events="none">
+        <path class="pm-glit-1" d="M44,44 L45.8,48.2 L50,50 L45.8,51.8 L44,56 L42.2,51.8 L38,50 L42.2,48.2 Z" fill="#fef08a"/>
+        <path class="pm-glit-2" d="M174,52 L175.4,55.4 L178.8,56.8 L175.4,58.2 L174,61.6 L172.6,58.2 L169.2,56.8 L172.6,55.4 Z" fill="#ffffff"/>
+        <path class="pm-glit-3" d="M164,148 L165.2,150.8 L168,152 L165.2,153.2 L164,156 L162.8,153.2 L160,152 L162.8,150.8 Z" fill="${accent}"/>
+        <circle class="pm-glit-2" cx="52" cy="146" r="1.8" fill="#ffffff"/>
+        <circle class="pm-glit-1" cx="156" cy="34" r="1.5" fill="#fef08a"/>
       </g>
     `;
   }
 
-  // ==================== 23 ANTIBIOTICS BAUHAUS OVERLAP BODIES ====================
-  // Pure circles, semicircles, triangles, pills + translucent overlap, ZERO outlines, ZERO eye catchlights!
+  function renderEmblem(emb, idx, interactive, coordOverride) {
+    const meta = (window.PHARMAMON_DATA && window.PHARMAMON_DATA.SE_EMBLEMS[emb.type]) || { color: '#5eead4' };
+    const c = meta.color;
+    const x = coordOverride ? coordOverride.x : Math.round((emb.x || 140) * 1.2);
+    const y = coordOverride ? coordOverride.y : Math.round((emb.y || 50) * 1.2);
+    const mode = coordOverride && coordOverride.mode;
+    const cls = interactive ? 'pm-emblem pm-emblem-btn' : 'pm-emblem';
+
+    if (mode === 'headphones') {
+      return `
+        <g class="${cls}" data-emblem-idx="${idx}" transform="translate(${x},${y})">
+          <circle r="27" fill="${c}" opacity="0.24" class="pm-emblem-halo pm-pulse"/>
+          <path d="M-23,-2 A23,23 0 0 1 23,-2" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-opacity="0.9"/>
+          <rect x="-26.5" y="-6.5" width="7" height="14" rx="3.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <rect x="19.5" y="-6.5" width="7" height="14" rx="3.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <polyline points="21,-2.5 24,0 21,2.5 24,4.5" fill="none" stroke="#fde047" stroke-width="1.3"/>
+        </g>`;
+    }
+    if (mode === 'parasol') {
+      return `
+        <g class="${cls}" data-emblem-idx="${idx}" transform="translate(${x},${y})">
+          <circle r="22" fill="${c}" opacity="0.22" class="pm-emblem-halo pm-pulse"/>
+          <g transform="rotate(14)">
+            <line x1="0" y1="0" x2="0" y2="28" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M-21,5 A21,15 0 0 1 21,5 Z" fill="#5eead4" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.6"/>
+          </g>
+        </g>`;
+    }
+
+    const path = LINE_ICON_PATHS[emb.type] || LINE_ICON_PATHS.allergy;
+    return `
+      <g class="${cls}" data-emblem-idx="${idx}" transform="translate(${x},${y})">
+        <circle r="15" fill="${c}" opacity="0.34" class="pm-emblem-halo pm-pulse"/>
+        <circle r="10.5" fill="#0f172a" opacity="0.24"/>
+        <g transform="translate(-9.5,-9.5) scale(0.79)" stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          ${path}
+        </g>
+      </g>`;
+  }
+
+  function squirtleBody(bandColor, redRightEye) {
+    return `
+      <circle cx="150" cy="140" r="17" fill="#7dd3fc" opacity="0.86"/>
+      <ellipse cx="118" cy="128" rx="32" ry="36" fill="#b45309" opacity="0.88"/>
+      <ellipse cx="105" cy="130" rx="29" ry="34" fill="#38bdf8" opacity="0.96"/>
+      <ellipse cx="98" cy="132" rx="18" ry="24" fill="#fef3c7" opacity="0.92"/>
+      <circle cx="103" cy="72" r="25" fill="#7dd3fc"/>
+      <path d="M81,61 Q103,55 125,61 L126,67 Q103,61 80,67 Z" fill="${bandColor}" opacity="0.94"/>
+      <polygon points="124,62 142,57 136,68 125,67" fill="${bandColor}" opacity="0.85"/>
+      <circle class="pm-wink" cx="93" cy="74" r="3.4" fill="#1e293b"/>
+      ${redRightEye
+        ? `<circle cx="113" cy="74" r="7.5" fill="#ef4444" opacity="0.34" class="pm-pulse"/><circle cx="113" cy="74" r="3.6" fill="#ef4444"/>`
+        : `<circle cx="113" cy="74" r="3.4" fill="#1e293b"/>`
+      }
+      <rect x="86" y="160" width="12" height="20" rx="6" fill="#0284c7"/>
+      <rect x="114" y="160" width="12" height="20" rx="6" fill="#38bdf8"/>
+    `;
+  }
+
+  // 23 Antibiotics Bauhaus Overlap Bodies (220x220 canvas, ida-wink on eyes)
   function drugBody(id) {
     switch (id) {
-      case 'pen-gv': // Eevee — warm fawn, fluffy cream collar, big flat triangle ears
-        return `
-          <ellipse cx="116" cy="116" rx="18" ry="10" fill="#d99b66" opacity="0.88" transform="rotate(-28 116 116)"/>
-          <circle cx="128" cy="106" r="8" fill="#fef3c7" opacity="0.88"/>
-          <polygon points="88,78 62,132 114,132" fill="#d99b66" opacity="0.92"/>
-          <circle cx="88" cy="96" r="19" fill="#fef3c7" opacity="0.85"/>
-          <polygon points="74,60 54,28 80,50" fill="#d99b66" opacity="0.92"/>
-          <polygon points="102,60 122,28 96,50" fill="#b87846" opacity="0.9"/>
-          <circle cx="88" cy="64" r="20" fill="#e6ae7a" opacity="0.94"/>
-          <rect x="74" y="130" width="8" height="16" rx="4" fill="#b87846"/>
-          <rect x="94" y="130" width="8" height="16" rx="4" fill="#d99b66"/>
-          <circle cx="81" cy="64" r="2.8" fill="#2b1e16"/>
-        `;
-
-      case 'cloxa': // Flareon — flame-coral mane, big triangular fire tail
-        return `
-          <path d="M104,116 C128,118 142,96 130,78 C118,86 116,102 104,106 Z" fill="#fde047" opacity="0.82"/>
-          <polygon points="88,78 60,132 116,132" fill="#f97316" opacity="0.92"/>
-          <circle cx="88" cy="94" r="21" fill="#fef08a" opacity="0.82"/>
-          <polygon points="74,58 54,28 80,50" fill="#fb923c"/>
-          <polygon points="102,58 122,28 96,50" fill="#ea580c"/>
-          <circle cx="88" cy="64" r="19" fill="#fb923c" opacity="0.94"/>
-          <polygon points="88,36 82,48 94,48" fill="#fef08a" opacity="0.9"/>
-          <rect x="74" y="130" width="8" height="16" rx="4" fill="#c2410c"/>
-          <rect x="94" y="130" width="8" height="16" rx="4" fill="#f97316"/>
-          <circle cx="81" cy="64" r="2.8" fill="#231815"/>
-        `;
-
-      case 'amoxi': // Vaporeon + tiny BLI partner orb!
-        return `
-          <path d="M102,122 Q132,124 134,94" fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
-          <polygon points="134,94 126,78 144,82" fill="#7dd3fc" opacity="0.85"/>
-          <polygon points="86,76 60,132 112,132" fill="#38bdf8" opacity="0.9"/>
-          <circle cx="86" cy="94" r="19" fill="#e0f2fe" opacity="0.82"/>
-          <polygon points="72,62 50,48 74,54" fill="#fde047" opacity="0.85"/>
-          <polygon points="100,62 122,48 98,54" fill="#fde047" opacity="0.85"/>
-          <circle cx="86" cy="64" r="19" fill="#7dd3fc" opacity="0.92"/>
-          <rect x="72" y="130" width="8" height="16" rx="4" fill="#0284c7"/>
-          <rect x="92" y="130" width="8" height="16" rx="4" fill="#38bdf8"/>
-          <circle cx="79" cy="64" r="2.8" fill="#0c2a3a"/>
-          <!-- Tiny Partner BLI Orb -->
-          <circle cx="48" cy="122" r="11" fill="#5eead4" opacity="0.82"/>
-          <circle cx="48" cy="122" r="5" fill="#fef9c3" opacity="0.9"/>
-        `;
-
-      case 'ceph1': // Charmander (Bauhaus Overlap — user's #3 favorite!)
-        return `
-          <path d="M96,120 A32,32 0 0 0 132,90" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
-          <path d="M134,54 C146,70 144,86 134,90 C124,86 122,70 134,54 Z" fill="#f97316" opacity="0.72"/>
-          <circle cx="134" cy="79" r="7" fill="#fef08a" opacity="0.92"/>
-          <polygon points="84,64 58,132 110,132" fill="#f97316" opacity="0.9"/>
-          <circle cx="84" cy="112" r="18" fill="#fef08a" opacity="0.78"/>
-          <circle cx="84" cy="56" r="21" fill="#fb923c" opacity="0.92"/>
-          <rect x="70" y="130" width="9" height="16" rx="4.5" fill="#c2410c"/>
-          <rect x="89" y="130" width="9" height="16" rx="4.5" fill="#fb923c"/>
-          <circle cx="76" cy="54" r="3" fill="#0f2933"/>
-        `;
-
-      case 'ceph2': // Charmeleon — deeper coral-red, single swept head horn
-        return `
-          <path d="M98,120 A32,32 0 0 0 134,88" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
-          <path d="M136,52 C148,68 146,84 136,88 C126,84 124,68 136,52 Z" fill="#f97316" opacity="0.78"/>
-          <circle cx="136" cy="77" r="7" fill="#fef08a"/>
-          <polygon points="86,60 58,132 114,132" fill="#ef4444" opacity="0.9"/>
-          <circle cx="86" cy="112" r="18" fill="#fde68a" opacity="0.78"/>
-          <polygon points="88,42 108,26 96,52" fill="#dc2626" opacity="0.9"/>
-          <circle cx="84" cy="52" r="20" fill="#f87171" opacity="0.92"/>
-          <rect x="72" y="130" width="9" height="16" rx="4.5" fill="#b91c1c"/>
-          <rect x="91" y="130" width="9" height="16" rx="4.5" fill="#ef4444"/>
-          <circle cx="76" cy="50" r="2.8" fill="#1e1b2e"/>
-        `;
-
-      case 'ceph3': // Charizard (Bauhaus Overlap — user's #3 favorite!)
-        return `
-          <polygon points="90,88 18,46 28,108" fill="#2dd4bf" opacity="0.64"/>
-          <polygon points="90,88 162,46 152,108" fill="#0d9488" opacity="0.7"/>
-          <path d="M102,124 Q134,130 146,108" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
-          <path d="M148,84 C156,96 156,108 148,112 C140,108 140,96 148,84 Z" fill="#f97316" opacity="0.75"/>
-          <circle cx="148" cy="103" r="5" fill="#fef08a"/>
-          <polygon points="90,54 60,134 120,134" fill="#f97316" opacity="0.92"/>
-          <circle cx="90" cy="114" r="20" fill="#fef08a" opacity="0.78"/>
-          <polygon points="88,42 104,24 96,46" fill="#fb923c" opacity="0.88"/>
-          <polygon points="94,46 112,32 100,52" fill="#ea580c" opacity="0.88"/>
-          <rect x="64" y="40" width="32" height="16" rx="8" fill="#fb923c"/>
-          <rect x="74" y="132" width="10" height="15" rx="5" fill="#c2410c"/>
-          <rect x="96" y="132" width="10" height="15" rx="5" fill="#fb923c"/>
-          <circle cx="77" cy="47" r="2.5" fill="#0f2933"/>
-        `;
-
-      case 'ceph45': // Mega Charizard X — indigo-charcoal + luminous cyan flame wings
-        return `
-          <polygon points="90,88 16,42 26,108" fill="#38bdf8" opacity="0.65"/>
-          <polygon points="90,88 164,42 154,108" fill="#0284c7" opacity="0.72"/>
-          <path d="M102,124 Q134,130 146,108" fill="none" stroke="#312e81" stroke-width="9" stroke-linecap="round"/>
-          <path d="M148,82 C156,96 156,108 148,112 C140,108 140,96 148,82 Z" fill="#38bdf8" opacity="0.82"/>
-          <circle cx="148" cy="103" r="5" fill="#e0f2fe"/>
-          <polygon points="90,54 60,134 120,134" fill="#312e81" opacity="0.92"/>
-          <circle cx="90" cy="114" r="20" fill="#7dd3fc" opacity="0.72"/>
-          <polygon points="88,42 106,22 96,46" fill="#6366f1"/>
-          <polygon points="94,46 114,30 100,52" fill="#38bdf8"/>
-          <rect x="64" y="40" width="32" height="16" rx="8" fill="#4338ca"/>
-          <rect x="74" y="132" width="10" height="15" rx="5" fill="#1e1b4b"/>
-          <rect x="96" y="132" width="10" height="15" rx="5" fill="#4338ca"/>
-          <circle cx="77" cy="47" r="2.5" fill="#38bdf8"/>
-        `;
-
-      case 'mero-imi': // Lucario — sleek indigo/cyan aura warrior with jackal ears + golden chest
-        return `
-          <circle cx="90" cy="90" r="46" fill="#38bdf8" opacity="0.14"/>
-          <polygon points="78,48 70,20 86,44" fill="#2563eb"/>
-          <polygon points="102,48 110,20 94,44" fill="#1d4ed8"/>
-          <polygon points="90,58 64,132 116,132" fill="#2563eb" opacity="0.92"/>
-          <polygon points="90,74 74,116 106,116" fill="#fef08a" opacity="0.85"/>
-          <circle cx="90" cy="52" r="17" fill="#3b82f6"/>
-          <rect x="75" y="47" width="30" height="8" rx="4" fill="#1e293b" opacity="0.85"/>
-          <rect x="76" y="130" width="9" height="17" rx="4.5" fill="#1e293b"/>
-          <rect x="95" y="130" width="9" height="17" rx="4.5" fill="#2563eb"/>
-          <circle cx="83" cy="51" r="2.2" fill="#f43f5e"/>
-          <circle cx="97" cy="51" r="2.2" fill="#f43f5e"/>
-        `;
-
-      case 'erta': // Snorlax — huge cozy round teal circle + cream belly circle + tiny ears
-        return `
-          <polygon points="62,62 54,44 74,56" fill="#334155"/>
-          <polygon points="118,62 126,44 106,56" fill="#334155"/>
-          <circle cx="90" cy="100" r="44" fill="#3b6e78" opacity="0.92"/>
-          <circle cx="90" cy="108" r="31" fill="#fef3c7" opacity="0.88"/>
-          <circle cx="90" cy="64" r="22" fill="#3b6e78"/>
-          <circle cx="90" cy="67" r="15" fill="#fef3c7" opacity="0.9"/>
-          <ellipse cx="64" cy="138" rx="13" ry="9" fill="#fef3c7" opacity="0.9"/>
-          <ellipse cx="116" cy="138" rx="13" ry="9" fill="#fef3c7" opacity="0.9"/>
-          <line x1="80" y1="65" x2="86" y2="65" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="94" y1="65" x2="100" y2="65" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-        `;
-
-      case 'vanco': // Machamp — 4 geometric arms + champion belt + head crests
-        return `
-          <rect x="34" y="72" width="38" height="11" rx="5.5" fill="#94a3b8" transform="rotate(-24 53 77)"/>
-          <rect x="108" y="72" width="38" height="11" rx="5.5" fill="#64748b" transform="rotate(24 127 77)"/>
-          <rect x="38" y="96" width="34" height="11" rx="5.5" fill="#94a3b8" transform="rotate(14 55 101)"/>
-          <rect x="108" y="96" width="34" height="11" rx="5.5" fill="#64748b" transform="rotate(-14 125 101)"/>
-          <polygon points="90,56 60,132 120,132" fill="#94a3b8" opacity="0.92"/>
-          <rect x="66" y="106" width="48" height="9" rx="4" fill="#fbbf24" opacity="0.9"/>
-          <polygon points="82,42 86,26 90,42" fill="#fde047"/>
-          <polygon points="90,42 94,26 98,42" fill="#fbbf24"/>
-          <circle cx="90" cy="54" r="17" fill="#cbd5e1"/>
-          <rect x="74" y="130" width="11" height="17" rx="5" fill="#64748b"/>
-          <rect x="95" y="130" width="11" height="17" rx="5" fill="#94a3b8"/>
-          <circle cx="84" cy="53" r="2.4" fill="#e11d48"/>
-          <circle cx="96" cy="53" r="2.4" fill="#e11d48"/>
-        `;
-
-      case 'ag': // Electabuzz — electric yellow + bold black stripes + twin antennae
-        return `
-          <line x1="82" y1="42" x2="74" y2="26" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="74" cy="26" r="4" fill="#facc15"/>
-          <line x1="98" y1="42" x2="106" y2="26" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="106" cy="26" r="4" fill="#facc15"/>
-          <circle cx="90" cy="100" r="32" fill="#facc15" opacity="0.92"/>
-          <polygon points="66,92 114,92 108,100 72,100" fill="#1e293b" opacity="0.82"/>
-          <polygon points="72,110 108,110 102,117 78,117" fill="#1e293b" opacity="0.82"/>
-          <circle cx="90" cy="58" r="20" fill="#fde047"/>
-          <rect x="72" y="128" width="10" height="18" rx="5" fill="#eab308"/>
-          <rect x="98" y="128" width="10" height="18" rx="5" fill="#facc15"/>
-          <circle cx="83" cy="56" r="2.5" fill="#1e293b"/>
-          <circle cx="97" cy="56" r="2.5" fill="#1e293b"/>
-        `;
-
-      case 'tetra': // Vulpix — warm rust fox + 3 curled pastel-orange tail fans
-        return `
-          <circle cx="122" cy="86" r="14" fill="#fb923c" opacity="0.72"/>
-          <circle cx="132" cy="102" r="13" fill="#f97316" opacity="0.78"/>
-          <circle cx="116" cy="112" r="14" fill="#fdba74" opacity="0.75"/>
-          <polygon points="82,76 58,132 106,132" fill="#ea580c" opacity="0.9"/>
-          <polygon points="68,58 54,34 76,50" fill="#ea580c"/>
-          <polygon points="94,58 108,34 86,50" fill="#c2410c"/>
-          <circle cx="81" cy="64" r="20" fill="#f97316" opacity="0.94"/>
-          <circle cx="81" cy="44" r="9" fill="#fdba74" opacity="0.9"/>
-          <rect x="68" y="130" width="8" height="16" rx="4" fill="#9a3412"/>
-          <rect x="88" y="130" width="8" height="16" rx="4" fill="#ea580c"/>
-          <circle cx="74" cy="64" r="2.8" fill="#1e1b2e"/>
-        `;
-
-      case 'macro': // Jigglypuff — pure pink circle + curl + cat ears
-        return `
-          <polygon points="64,66 56,42 78,56" fill="#f472b6"/>
-          <polygon points="116,66 124,42 102,56" fill="#ec4899"/>
-          <circle cx="90" cy="96" r="38" fill="#f9a8d4" opacity="0.92"/>
-          <circle cx="90" cy="64" r="12" fill="#fbcfe8" opacity="0.9"/>
-          <ellipse cx="74" cy="136" rx="11" ry="6" fill="#f472b6"/>
-          <ellipse cx="106" cy="136" rx="11" ry="6" fill="#ec4899"/>
-          <circle cx="78" cy="92" r="5" fill="#14b8a6"/>
-          <circle cx="102" cy="92" r="5" fill="#14b8a6"/>
-        `;
-
-      case 'clinda': // Gengar — purple shadow sphere + spiky crown + wide mischievous crescent grin
-        return `
-          <polygon points="60,68 48,36 76,56" fill="#7c3aed"/>
-          <polygon points="120,68 132,36 104,56" fill="#6d28d9"/>
-          <polygon points="78,56 90,38 102,56" fill="#8b5cf6"/>
-          <circle cx="90" cy="94" r="38" fill="#7c3aed" opacity="0.9"/>
-          <circle cx="90" cy="98" r="28" fill="#5b21b6" opacity="0.35"/>
-          <polygon points="70,84 84,90 72,92" fill="#f43f5e"/>
-          <polygon points="110,84 96,90 108,92" fill="#f43f5e"/>
-          <path d="M68,104 Q90,118 112,104 Q90,111 68,104 Z" fill="#f8fafc" opacity="0.9"/>
-          <rect x="68" y="128" width="12" height="16" rx="6" fill="#5b21b6"/>
-          <rect x="100" y="128" width="12" height="16" rx="6" fill="#6d28d9"/>
-        `;
-
-      case 'linezolid': // Psyduck — yellow duck silhouette + cream bill + 3 head hairs
-        return `
-          <line x1="90" y1="42" x2="84" y2="30" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="90" y1="42" x2="90" y2="28" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="90" y1="42" x2="96" y2="30" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-          <ellipse cx="90" cy="108" rx="30" ry="28" fill="#facc15" opacity="0.92"/>
-          <circle cx="90" cy="62" r="22" fill="#fde047" opacity="0.94"/>
-          <ellipse cx="82" cy="70" rx="14" ry="8" fill="#fef3c7" opacity="0.94"/>
-          <ellipse cx="74" cy="138" rx="11" ry="5.5" fill="#f59e0b"/>
-          <ellipse cx="106" cy="138" rx="11" ry="5.5" fill="#f59e0b"/>
-          <circle cx="78" cy="58" r="2.6" fill="#1e293b"/>
-          <circle cx="96" cy="58" r="2.6" fill="#1e293b"/>
-        `;
-
-      case 'fq': // Greninja — sleek deep-blue ninja triangle + pink scarf wrap + head fins
-        return `
-          <polygon points="74,56 44,44 74,44" fill="#3b82f6" opacity="0.88"/>
-          <polygon points="106,56 136,44 106,44" fill="#1d4ed8" opacity="0.88"/>
-          <polygon points="90,62 60,132 120,132" fill="#1d4ed8" opacity="0.92"/>
-          <polygon points="62,74 126,68 122,84 64,86" fill="#f472b6" opacity="0.88"/>
-          <polygon points="116,74 146,82 120,86" fill="#ec4899" opacity="0.82"/>
-          <circle cx="90" cy="54" r="17" fill="#2563eb"/>
-          <rect x="74" y="130" width="9" height="17" rx="4.5" fill="#1e3a8a"/>
-          <rect x="97" y="130" width="9" height="17" rx="4.5" fill="#2563eb"/>
-          <polygon points="78,52 86,54 78,56" fill="#fef08a"/>
-          <polygon points="102,52 94,54 102,56" fill="#fef08a"/>
-        `;
-
-      case 'metro': // Bulbasaur (Bauhaus Overlap — user's #3 favorite!)
-        return `
-          <path d="M106,38 C82,58 82,96 106,104 C130,96 130,58 106,38 Z" fill="#34a853" opacity="0.85"/>
-          <path d="M114,46 C96,64 96,94 114,102 C132,94 132,64 114,46 Z" fill="#6ee7b7" opacity="0.45"/>
-          <path d="M48,126 A44,42 0 0 1 136,126 Z" fill="#7fd8be" opacity="0.92"/>
-          <circle cx="68" cy="102" r="24" fill="#a7f3d0" opacity="0.72"/>
-          <polygon points="52,82 48,66 64,78" fill="#7fd8be"/>
-          <polygon points="74,80 84,66 86,84" fill="#49a892" opacity="0.85"/>
-          <rect x="56" y="126" width="12" height="18" rx="6" fill="#49a892"/>
-          <rect x="112" y="126" width="12" height="18" rx="6" fill="#2c7a72"/>
-          <circle cx="104" cy="102" r="6" fill="#1e6058" opacity="0.65"/>
-          <circle cx="60" cy="100" r="3.8" fill="#d93850"/>
-        `;
-
-      case 'tmpsmx': // Pikachu & Raichu Duo — two overlapping geometric electric silhouettes
-        return `
-          <!-- Raichu partner behind-right -->
-          <polygon points="106,62 128,44 116,72" fill="#f97316" opacity="0.82"/>
-          <polygon points="110,74 88,132 132,132" fill="#fb923c" opacity="0.82"/>
-          <circle cx="110" cy="68" r="17" fill="#fb923c" opacity="0.85"/>
-          <!-- Pikachu front-left -->
-          <polygon points="62,62 50,28 72,56" fill="#facc15"/>
-          <polygon points="54,40 50,28 60,38" fill="#1e293b"/>
-          <polygon points="84,62 96,28 76,56" fill="#eab308"/>
-          <polygon points="92,40 96,28 86,38" fill="#1e293b"/>
-          <polygon points="74,74 52,132 96,132" fill="#fde047" opacity="0.94"/>
-          <circle cx="74" cy="68" r="19" fill="#fde047"/>
-          <circle cx="63" cy="72" r="4.2" fill="#f43f5e" opacity="0.85"/>
-          <circle cx="85" cy="72" r="4.2" fill="#f43f5e" opacity="0.85"/>
-          <circle cx="68" cy="65" r="2.4" fill="#1e293b"/>
-          <circle cx="80" cy="65" r="2.4" fill="#1e293b"/>
-        `;
-
-      case 'colistin': // Mewtwo — tall psychic lilac-lavender silhouette + sweeping purple tail
-        return `
-          <path d="M98,122 Q138,128 134,82" fill="none" stroke="#a855f7" stroke-width="11" stroke-linecap="round" opacity="0.78"/>
-          <polygon points="82,42 76,26 88,40" fill="#d8b4fe"/>
-          <polygon points="98,42 104,26 92,40" fill="#c084fc"/>
-          <polygon points="90,56 64,132 116,132" fill="#e9d5ff" opacity="0.9"/>
-          <ellipse cx="90" cy="112" rx="18" ry="22" fill="#a855f7" opacity="0.75"/>
-          <circle cx="90" cy="52" r="17" fill="#e9d5ff"/>
-          <rect x="74" y="130" width="9" height="17" rx="4.5" fill="#c084fc"/>
-          <rect x="97" y="130" width="9" height="17" rx="4.5" fill="#d8b4fe"/>
-          <polygon points="80,50 87,52 80,54" fill="#7e22ce"/>
-          <polygon points="100,50 93,52 100,54" fill="#7e22ce"/>
-        `;
-
-      case 'tb-inh':
-      case 'tb-rif':
-      case 'tb-pza':
-      case 'tb-emb': { // Squirtle Squad 4 — distinct visor/shell accent per I/R/Z/E!
-        const visorMap = {
-          'tb-inh': '#fde047', // I = Vit B6 gold visor
-          'tb-rif': '#f97316', // R = Orange secretions visor
-          'tb-pza': '#fb7185', // Z = Gout/Liver coral visor
-          'tb-emb': '#2dd4bf'  // E = Eye cyan-green visor
-        };
-        const vc = visorMap[id] || '#1e293b';
-        return `
-          <!-- Curled water tail -->
-          <circle cx="122" cy="114" r="14" fill="#7dd3fc" opacity="0.82"/>
-          <!-- Shell back -->
-          <ellipse cx="96" cy="104" rx="26" ry="30" fill="#b45309" opacity="0.85"/>
-          <!-- Body & Cream Belly -->
-          <ellipse cx="86" cy="106" rx="24" ry="28" fill="#38bdf8" opacity="0.92"/>
-          <ellipse cx="80" cy="108" rx="15" ry="20" fill="#fef3c7" opacity="0.88"/>
-          <!-- Head -->
-          <circle cx="84" cy="58" r="21" fill="#7dd3fc"/>
-          <!-- Iconic Squirtle Squad Geometric Sunglasses! -->
-          <polygon points="62,54 84,54 78,63 65,61" fill="#0f172a"/>
-          <polygon points="86,54 105,54 102,61 88,63" fill="#0f172a"/>
-          <polygon points="64,55 82,55 77,61 66,60" fill="${vc}" opacity="0.85"/>
-          <polygon points="88,55 103,55 100,60 89,61" fill="${vc}" opacity="0.85"/>
-          <!-- Legs -->
-          <rect x="70" y="130" width="10" height="16" rx="5" fill="#0284c7"/>
-          <rect x="92" y="130" width="10" height="16" rx="5" fill="#38bdf8"/>
-        `;
-      }
-
-      default:
-        return `<circle cx="90" cy="90" r="34" fill="#5eead4" opacity="0.85"/>`;
+      case 'pen-gv':
+        return `<ellipse cx="144" cy="144" rx="22" ry="12" fill="#d99b66" opacity="0.88" transform="rotate(-28 144 144)"/><circle cx="158" cy="132" r="10" fill="#fef3c7"/><polygon points="110,94 78,162 142,162" fill="#d99b66"/><circle cx="110" cy="116" r="24" fill="#fef3c7" opacity="0.9"/><polygon points="94,74 68,34 100,62" fill="#d99b66"/><polygon points="126,74 152,34 120,62" fill="#b87846"/><circle cx="110" cy="80" r="24" fill="#e6ae7a"/><rect x="93" y="160" width="10" height="20" rx="5" fill="#b87846"/><rect x="117" y="160" width="10" height="20" rx="5" fill="#d99b66"/><circle class="pm-wink" cx="101" cy="80" r="3" fill="#2b1e16"/>`;
+      case 'cloxa':
+        return `<path d="M128,144 C160,146 176,118 160,94 C146,104 144,126 128,132 Z" fill="#fde047" opacity="0.82"/><polygon points="110,94 76,162 144,162" fill="#f97316"/><circle cx="110" cy="114" r="25" fill="#fef08a" opacity="0.85"/><polygon points="94,72 68,34 100,62" fill="#fb923c"/><polygon points="126,72 152,34 120,62" fill="#ea580c"/><circle cx="110" cy="80" r="23" fill="#fb923c"/><polygon points="110,44 102,60 118,60" fill="#fef08a"/><rect x="93" y="160" width="10" height="20" rx="5" fill="#c2410c"/><rect x="117" y="160" width="10" height="20" rx="5" fill="#f97316"/><circle class="pm-wink" cx="101" cy="80" r="3" fill="#231815"/>`;
+      case 'amoxi':
+        return `<path d="M126,152 Q164,154 166,116" fill="none" stroke="#0284c7" stroke-width="13" stroke-linecap="round"/><polygon points="166,116 156,96 178,102" fill="#7dd3fc"/><polygon points="108,92 76,162 140,162" fill="#38bdf8"/><circle cx="108" cy="114" r="23" fill="#e0f2fe" opacity="0.86"/><polygon points="90,76 62,60 92,68" fill="#fde047"/><polygon points="126,76 154,60 124,68" fill="#fde047"/><circle cx="108" cy="80" r="23" fill="#7dd3fc"/><rect x="91" y="160" width="10" height="20" rx="5" fill="#0284c7"/><rect x="115" y="160" width="10" height="20" rx="5" fill="#38bdf8"/><circle class="pm-wink" cx="99" cy="80" r="3" fill="#0c2a3a"/>`;
+      case 'ceph1':
+        return `<path d="M120,148 A38,38 0 0 0 162,110" fill="none" stroke="#ea580c" stroke-width="12" stroke-linecap="round"/><path d="M164,66 C178,86 176,106 164,110 C152,106 150,86 164,66 Z" fill="#f97316" opacity="0.75"/><circle cx="164" cy="96" r="8.5" fill="#fef08a"/><polygon points="104,78 72,162 136,162" fill="#f97316"/><circle cx="104" cy="136" r="22" fill="#fef08a" opacity="0.85"/><circle cx="104" cy="68" r="25" fill="#fb923c"/><rect x="87" y="160" width="11" height="20" rx="5.5" fill="#c2410c"/><rect x="110" y="160" width="11" height="20" rx="5.5" fill="#fb923c"/><circle class="pm-wink" cx="94" cy="66" r="3.4" fill="#0f2933"/>`;
+      case 'ceph2':
+        return `<path d="M122,148 A38,38 0 0 0 164,108" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/><path d="M166,64 C180,84 178,104 166,108 C154,104 152,84 166,64 Z" fill="#f97316" opacity="0.8"/><circle cx="166" cy="94" r="8.5" fill="#fef08a"/><polygon points="106,74 72,162 140,162" fill="#ef4444"/><circle cx="106" cy="136" r="22" fill="#fde68a" opacity="0.85"/><polygon points="108,52 134,32 118,64" fill="#dc2626"/><circle cx="104" cy="64" r="24" fill="#f87171"/><rect x="89" y="160" width="11" height="20" rx="5.5" fill="#b91c1c"/><rect x="112" y="160" width="11" height="20" rx="5.5" fill="#ef4444"/><circle class="pm-wink" cx="94" cy="62" r="3.2" fill="#1e1b2e"/>`;
+      case 'ceph3':
+        return `<polygon points="110,108 22,56 34,132" fill="#2dd4bf" opacity="0.65"/><polygon points="110,108 198,56 186,132" fill="#0d9488" opacity="0.72"/><path d="M124,152 Q164,160 178,132" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/><path d="M180,104 C190,118 190,132 180,136 C170,132 170,118 180,104 Z" fill="#f97316" opacity="0.8"/><circle cx="180" cy="126" r="6" fill="#fef08a"/><polygon points="110,66 74,164 146,164" fill="#f97316"/><circle cx="110" cy="138" r="24" fill="#fef08a" opacity="0.85"/><polygon points="108,52 128,30 118,56" fill="#fb923c"/><polygon points="115,56 138,40 122,64" fill="#ea580c"/><rect x="78" y="49" width="40" height="20" rx="10" fill="#fb923c"/><rect x="91" y="162" width="12" height="19" rx="6" fill="#c2410c"/><rect x="117" y="162" width="12" height="19" rx="6" fill="#fb923c"/><circle class="pm-wink" cx="94" cy="58" r="3" fill="#0f2933"/>`;
+      case 'ceph45':
+        return `<polygon points="110,108 20,52 32,132" fill="#38bdf8" opacity="0.66"/><polygon points="110,108 200,52 188,132" fill="#0284c7" opacity="0.72"/><path d="M124,152 Q164,160 178,132" fill="none" stroke="#312e81" stroke-width="11" stroke-linecap="round"/><path d="M180,102 C190,118 190,132 180,136 C170,132 170,118 180,102 Z" fill="#38bdf8" opacity="0.85"/><polygon points="110,66 74,164 146,164" fill="#312e81"/><circle cx="110" cy="138" r="24" fill="#7dd3fc" opacity="0.76"/><polygon points="108,52 130,28 118,56" fill="#6366f1"/><polygon points="115,56 140,38 122,64" fill="#38bdf8"/><rect x="78" y="49" width="40" height="20" rx="10" fill="#4338ca"/><rect x="91" y="162" width="12" height="19" rx="6" fill="#1e1b4b"/><rect x="117" y="162" width="12" height="19" rx="6" fill="#4338ca"/><circle class="pm-wink" cx="94" cy="58" r="3" fill="#38bdf8"/>`;
+      case 'mero-imi':
+        return `<polygon points="110,92 148,122 134,136 106,108" fill="#38bdf8" opacity="0.32"/><polygon points="96,64 84,30 105,58" fill="#3b82f6"/><polygon points="124,64 136,30 115,58" fill="#1d4ed8"/><polygon points="110,74 78,162 142,162" fill="#2563eb"/><polygon points="110,92 92,140 128,140" fill="#fef08a" opacity="0.9"/><circle cx="110" cy="68" r="21" fill="#3b82f6"/><rect x="92" y="62" width="36" height="10" rx="5" fill="#172038"/><circle class="pm-wink" cx="101" cy="67" r="2.6" fill="#f43f5e"/><circle cx="119" cy="67" r="2.6" fill="#f43f5e"/><rect x="93" y="160" width="11" height="22" rx="5.5" fill="#1e293b"/><rect x="116" y="160" width="11" height="22" rx="5.5" fill="#2563eb"/>`;
+      case 'erta':
+        return `<polygon points="76,76 66,54 90,68" fill="#334155"/><polygon points="144,76 154,54 130,68" fill="#334155"/><circle cx="110" cy="122" r="52" fill="#3b6e78"/><circle cx="110" cy="132" r="36" fill="#fef3c7" opacity="0.92"/><circle cx="110" cy="78" r="26" fill="#3b6e78"/><circle cx="110" cy="82" r="18" fill="#fef3c7" opacity="0.92"/><ellipse cx="78" cy="168" rx="15" ry="10" fill="#fef3c7"/><ellipse cx="142" cy="168" rx="15" ry="10" fill="#fef3c7"/><line x1="98" y1="79" x2="105" y2="79" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="115" y1="79" x2="122" y2="79" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>`;
+      case 'vanco':
+        return `<rect x="44" y="88" width="46" height="13" rx="6.5" fill="#94a3b8" transform="rotate(-24 67 94)"/><rect x="130" y="88" width="46" height="13" rx="6.5" fill="#64748b" transform="rotate(24 153 94)"/><rect x="48" y="116" width="42" height="13" rx="6.5" fill="#cbd5e1" transform="rotate(14 69 122)"/><rect x="130" y="116" width="42" height="13" rx="6.5" fill="#94a3b8" transform="rotate(-14 151 122)"/><polygon points="110,72 74,162 146,162" fill="#94a3b8"/><polygon points="110,72 84,126 136,126" fill="#fb7185" opacity="0.36"/><rect x="82" y="130" width="56" height="11" rx="5" fill="#fbbf24"/><polygon points="100,52 105,34 110,52" fill="#fde047"/><polygon points="110,52 115,34 120,52" fill="#fbbf24"/><circle cx="110" cy="68" r="21" fill="#cbd5e1"/><circle cx="110" cy="70" r="18" fill="#fb7185" opacity="0.28"/><circle class="pm-wink" cx="102" cy="67" r="2.8" fill="#e11d48"/><circle cx="118" cy="67" r="2.8" fill="#e11d48"/><rect x="91" y="160" width="13" height="22" rx="6" fill="#64748b"/><rect x="116" y="160" width="13" height="22" rx="6" fill="#94a3b8"/>`;
+      case 'ag':
+        return `<line x1="100" y1="52" x2="90" y2="32" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="90" cy="32" r="5" fill="#facc15"/><line x1="120" y1="52" x2="130" y2="32" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="130" cy="32" r="5" fill="#facc15"/><circle cx="110" cy="122" r="38" fill="#facc15"/><polygon points="80,112 140,112 132,122 88,122" fill="#1e293b" opacity="0.82"/><polygon points="88,134 132,134 124,142 96,142" fill="#1e293b" opacity="0.82"/><circle cx="110" cy="72" r="24" fill="#fde047"/><rect x="88" y="156" width="12" height="22" rx="6" fill="#eab308"/><rect x="120" y="156" width="12" height="22" rx="6" fill="#facc15"/><circle class="pm-wink" cx="101" cy="70" r="3" fill="#1e293b"/><circle cx="119" cy="70" r="3" fill="#1e293b"/>`;
+      case 'tetra':
+        return `<circle cx="148" cy="110" r="18" fill="#fdba74" opacity="0.68"/><circle cx="160" cy="130" r="16" fill="#fb923c" opacity="0.76"/><circle cx="140" cy="142" r="18" fill="#f97316" opacity="0.84"/><polygon points="100,96 70,162 130,162" fill="#ea580c"/><polygon points="84,74 68,46 94,66" fill="#ea580c"/><polygon points="116,74 132,46 106,66" fill="#c2410c"/><circle cx="100" cy="82" r="24" fill="#f97316"/><circle cx="100" cy="58" r="10" fill="#fdba74"/><rect x="83" y="160" width="10" height="20" rx="5" fill="#9a3412"/><rect x="108" y="160" width="10" height="20" rx="5" fill="#ea580c"/><circle class="pm-wink" cx="91" cy="78" r="3" fill="#1e1b2e"/>`;
+      case 'macro':
+        return `<polygon points="78,80 68,50 96,68" fill="#f472b6"/><polygon points="142,80 152,50 124,68" fill="#ec4899"/><circle cx="110" cy="118" r="46" fill="#f9a8d4"/><circle cx="110" cy="78" r="14" fill="#fbcfe8"/><ellipse cx="90" cy="166" rx="13" ry="7" fill="#f472b6"/><ellipse cx="130" cy="166" rx="13" ry="7" fill="#ec4899"/><circle class="pm-wink" cx="96" cy="108" r="5.5" fill="#14b8a6"/><circle cx="124" cy="108" r="5.5" fill="#14b8a6"/>`;
+      case 'clinda':
+        return `<polygon points="74,84 58,44 92,68" fill="#7c3aed"/><polygon points="146,84 162,44 128,68" fill="#6d28d9"/><polygon points="96,68 110,46 124,68" fill="#8b5cf6"/><circle cx="110" cy="116" r="46" fill="#7c3aed"/><polygon class="pm-wink" points="86,102 102,110 88,112" fill="#f43f5e"/><polygon points="134,102 118,110 132,112" fill="#f43f5e"/><path d="M84,124 Q110,138 136,124 Q110,131 84,124 Z" fill="#f8fafc"/><rect x="84" y="156" width="14" height="20" rx="7" fill="#5b21b6"/><rect x="122" y="156" width="14" height="20" rx="7" fill="#6d28d9"/>`;
+      case 'linezolid':
+        return `<line x1="110" y1="52" x2="103" y2="38" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="110" y1="52" x2="110" y2="35" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="110" y1="52" x2="117" y2="38" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="110" cy="132" rx="36" ry="34" fill="#facc15"/><circle cx="110" cy="76" r="26" fill="#fde047"/><ellipse cx="102" cy="87" rx="17" ry="9" fill="#fef3c7"/><circle class="pm-wink" cx="98" cy="72" r="3.4" fill="#1e293b"/><circle cx="120" cy="72" r="8.5" fill="#ef4444" opacity="0.34" class="pm-pulse"/><circle cx="120" cy="72" r="3.8" fill="#ef4444"/><ellipse cx="90" cy="168" rx="13" ry="6.5" fill="#f59e0b"/><ellipse cx="130" cy="168" rx="13" ry="6.5" fill="#f59e0b"/>`;
+      case 'fq':
+        return `<polygon points="90,68 54,54 90,54" fill="#3b82f6"/><polygon points="130,68 166,54 130,54" fill="#1d4ed8"/><polygon points="110,76 74,162 146,162" fill="#1d4ed8"/><polygon points="76,90 154,84 148,104 78,106" fill="#f472b6"/><polygon points="142,90 178,100 146,106" fill="#ec4899"/><circle cx="110" cy="66" r="21" fill="#2563eb"/><rect x="91" y="160" width="11" height="22" rx="5.5" fill="#1e3a8a"/><rect x="118" y="160" width="11" height="22" rx="5.5" fill="#2563eb"/><polygon class="pm-wink" points="96,64 105,66 96,68" fill="#fef08a"/><polygon points="124,64 115,66 124,68" fill="#fef08a"/>`;
+      case 'metro':
+        return `<path d="M132,46 C104,70 104,112 132,124 C160,112 160,70 132,46 Z" fill="#2f9e5b"/><path d="M132,46 C146,68 146,108 132,124 C156,112 158,72 132,46 Z" fill="#1b6e41" opacity="0.55"/><path d="M74,154 A48,44 0 0 1 170,154 Z" fill="#4aa892"/><rect x="66" y="148" width="16" height="26" rx="8" fill="#6ed3ba"/><rect x="108" y="148" width="16" height="26" rx="8" fill="#4aa892"/><rect x="142" y="148" width="15" height="24" rx="7.5" fill="#2d7a6e"/><circle cx="84" cy="118" r="30" fill="#1f6359" opacity="0.35"/><polygon points="62,92 56,72 76,86" fill="#8ae3cb"/><polygon points="90,90 102,72 104,96" fill="#5ec2aa"/><circle cx="80" cy="116" r="28" fill="#92e8d0"/><circle cx="86" cy="98" r="5" fill="#1e6b62" opacity="0.72"/><circle class="pm-wink" cx="70" cy="115" r="4.6" fill="#d93850"/>`;
+      case 'tmpsmx':
+        return `<polygon points="130,76 158,54 142,88" fill="#f97316" opacity="0.88"/><polygon points="134,90 108,162 162,162" fill="#fb923c" opacity="0.88"/><circle cx="134" cy="84" r="21" fill="#fb923c"/><polygon points="76,76 62,34 88,68" fill="#facc15"/><polygon points="66,48 62,34 74,46" fill="#1e293b"/><polygon points="104,76 118,34 94,68" fill="#eab308"/><polygon points="114,48 118,34 106,46" fill="#1e293b"/><polygon points="90,90 64,162 118,162" fill="#fde047"/><circle cx="90" cy="84" r="23" fill="#fde047"/><circle cx="77" cy="89" r="5" fill="#f43f5e" opacity="0.85"/><circle cx="103" cy="89" r="5" fill="#f43f5e" opacity="0.85"/><circle class="pm-wink" cx="83" cy="80" r="2.8" fill="#1e293b"/><circle cx="97" cy="80" r="2.8" fill="#1e293b"/>`;
+      case 'colistin':
+        return `<path d="M120,150 Q168,158 164,100" fill="none" stroke="#a855f7" stroke-width="13" stroke-linecap="round"/><polygon points="100,52 93,32 108,50" fill="#d8b4fe"/><polygon points="120,52 127,32 112,50" fill="#c084fc"/><polygon points="110,68 78,162 142,162" fill="#e9d5ff"/><ellipse cx="110" cy="138" rx="22" ry="26" fill="#a855f7" opacity="0.8"/><circle cx="110" cy="64" r="21" fill="#e9d5ff"/><rect x="91" y="160" width="11" height="21" rx="5.5" fill="#c084fc"/><rect x="118" y="160" width="11" height="21" rx="5.5" fill="#d8b4fe"/><polygon class="pm-wink" points="98,62 106,64 98,66" fill="#7e22ce"/><polygon points="122,62 114,64 122,66" fill="#7e22ce"/>`;
+      case 'tb-inh': return squirtleBody('#fde047', false);
+      case 'tb-rif': return squirtleBody('#f97316', false);
+      case 'tb-pza': return squirtleBody('#fb7185', false);
+      case 'tb-emb': return squirtleBody('#2dd4bf', true);
+      default: return `<circle cx="110" cy="110" r="36" fill="#5eead4"/>`;
     }
   }
 
-  // ==================== 5 DISNEY VILLAIN BOSSES (Bauhaus Overlap) ====================
+  // 5 Glowing Disney-Villain Bosses (220x220 canvas)
   function bossBody(id) {
     switch (id) {
-      case 'maleficent': // Twin curved horns + dark purple/emerald cloak + green flame aura
-        return `
-          <circle cx="90" cy="84" r="54" fill="#4ade80" opacity="0.16"/>
-          <polygon points="90,56 46,136 134,136" fill="#1e1b4b" opacity="0.94"/>
-          <polygon points="90,66 64,136 116,136" fill="#6d28d9" opacity="0.65"/>
-          <!-- Iconic Maleficent Horns -->
-          <path d="M84,54 C64,46 56,22 72,18 C68,32 76,42 88,46 Z" fill="#0f172a"/>
-          <path d="M96,54 C116,46 124,22 108,18 C112,32 104,42 92,46 Z" fill="#0f172a"/>
-          <circle cx="90" cy="54" r="14" fill="#a7f3d0" opacity="0.9"/>
-          <circle cx="85" cy="54" r="2.2" fill="#0f172a"/>
-          <circle cx="95" cy="54" r="2.2" fill="#0f172a"/>
-        `;
-      case 'ursula': // Octopus geometric tentacles + white hair crest + golden shell necklace
-        return `
-          <circle cx="90" cy="92" r="50" fill="#c084fc" opacity="0.16"/>
-          <!-- Tentacles -->
-          <path d="M62,118 Q42,132 34,116" fill="none" stroke="#1e1b4b" stroke-width="10" stroke-linecap="round"/>
-          <path d="M118,118 Q138,132 146,116" fill="none" stroke="#1e1b4b" stroke-width="10" stroke-linecap="round"/>
-          <path d="M72,126 Q56,144 46,136" fill="none" stroke="#581c87" stroke-width="9" stroke-linecap="round"/>
-          <path d="M108,126 Q124,144 134,136" fill="none" stroke="#581c87" stroke-width="9" stroke-linecap="round"/>
-          <polygon points="90,64 56,134 124,134" fill="#1e1b4b" opacity="0.92"/>
-          <!-- White hair flame + lavender face -->
-          <polygon points="90,22 70,52 110,52" fill="#f8fafc" opacity="0.92"/>
-          <circle cx="90" cy="58" r="16" fill="#d8b4fe"/>
-          <!-- Golden nautilus shell -->
-          <circle cx="90" cy="84" r="6" fill="#fde047"/>
-          <circle cx="85" cy="57" r="2.2" fill="#1e1b4b"/>
-          <circle cx="95" cy="57" r="2.2" fill="#1e1b4b"/>
-        `;
-      case 'evilqueen': // Regal crimson-black cloak + high white collar + golden crown
-        return `
-          <circle cx="90" cy="86" r="50" fill="#f43f5e" opacity="0.14"/>
-          <polygon points="90,60 54,136 126,136" fill="#1e1b4b" opacity="0.92"/>
-          <polygon points="90,72 72,136 108,136" fill="#be123c" opacity="0.78"/>
-          <polygon points="90,62 60,42 74,72" fill="#f8fafc" opacity="0.88"/>
-          <polygon points="90,62 120,42 106,72" fill="#f8fafc" opacity="0.88"/>
-          <polygon points="74,40 80,24 90,34 100,24 106,40" fill="#fbbf24"/>
-          <circle cx="90" cy="52" r="14" fill="#fef3c7"/>
-          <circle cx="85" cy="52" r="2" fill="#1e1b4b"/>
-          <circle cx="95" cy="52" r="2" fill="#1e1b4b"/>
-        `;
-      case 'hades': // Tall blue-flame hair + slate-indigo toga
-        return `
-          <circle cx="90" cy="80" r="54" fill="#38bdf8" opacity="0.18"/>
-          <path d="M90,14 C112,34 110,56 90,64 C70,56 68,34 90,14 Z" fill="#38bdf8" opacity="0.85"/>
-          <path d="M90,24 C104,38 102,52 90,58 C78,52 76,38 90,24 Z" fill="#e0f2fe" opacity="0.65"/>
-          <polygon points="90,62 56,136 124,136" fill="#334155" opacity="0.94"/>
-          <polygon points="90,68 74,136 106,136" fill="#0f172a" opacity="0.65"/>
-          <circle cx="90" cy="58" r="15" fill="#94a3b8"/>
-          <circle cx="85" cy="58" r="2.3" fill="#fde047"/>
-          <circle cx="95" cy="58" r="2.3" fill="#fde047"/>
-        `;
-      case 'facilier': // Tall top hat with crimson ribbon + voodoo shadow silhouette
-        return `
-          <circle cx="90" cy="86" r="50" fill="#f43f5e" opacity="0.15"/>
-          <polygon points="90,64 60,136 120,136" fill="#1e1b4b" opacity="0.94"/>
-          <polygon points="90,74 78,136 102,136" fill="#9f1239" opacity="0.85"/>
-          <!-- Iconic Top Hat -->
-          <rect x="74" y="18" width="32" height="28" rx="3" fill="#0f172a"/>
-          <rect x="74" y="38" width="32" height="6" fill="#e11d48"/>
-          <rect x="64" y="43" width="52" height="5" rx="2.5" fill="#0f172a"/>
-          <circle cx="90" cy="58" r="14" fill="#4c1d95" opacity="0.85"/>
-          <circle cx="85" cy="57" r="2.3" fill="#fde047"/>
-          <circle cx="95" cy="57" r="2.3" fill="#fde047"/>
-        `;
+      case 'maleficent':
+        return `<circle cx="110" cy="96" r="64" fill="#4ade80" opacity="0.28" class="pm-boss-aura"/><polygon points="110,68 56,164 164,164" fill="#1e1b4b"/><polygon points="110,80 78,164 142,164" fill="#6d28d9" opacity="0.7"/><path d="M102,64 C78,56 68,26 88,22 C82,38 92,50 108,56 Z" fill="#0f172a"/><path d="M118,64 C142,56 152,26 132,22 C138,38 128,50 112,56 Z" fill="#0f172a"/><circle cx="110" cy="64" r="17" fill="#a7f3d0"/><circle cx="104" cy="64" r="5" fill="#4ade80" opacity="0.55" class="pm-pulse"/><circle class="pm-wink" cx="104" cy="64" r="2.6" fill="#0f172a"/><circle cx="116" cy="64" r="5" fill="#4ade80" opacity="0.55" class="pm-pulse"/><circle cx="116" cy="64" r="2.6" fill="#0f172a"/>`;
+      case 'ursula':
+        return `<circle cx="110" cy="108" r="64" fill="#c084fc" opacity="0.3" class="pm-boss-aura"/><path d="M76,144 Q50,162 40,142" fill="none" stroke="#312e81" stroke-width="12" stroke-linecap="round"/><path d="M144,144 Q170,162 180,142" fill="none" stroke="#312e81" stroke-width="12" stroke-linecap="round"/><polygon points="110,76 68,162 152,162" fill="#1e1b4b"/><polygon points="110,24 84,64 136,64" fill="#f8fafc"/><circle cx="110" cy="70" r="20" fill="#d8b4fe"/><circle cx="103" cy="69" r="5.5" fill="#5eead4" opacity="0.55" class="pm-pulse"/><circle class="pm-wink" cx="103" cy="69" r="2.6" fill="#1e1b4b"/><circle cx="117" cy="69" r="5.5" fill="#5eead4" opacity="0.55" class="pm-pulse"/><circle cx="117" cy="69" r="2.6" fill="#1e1b4b"/>`;
+      case 'evilqueen':
+        return `<circle cx="110" cy="100" r="64" fill="#f43f5e" opacity="0.28" class="pm-boss-aura"/><polygon points="110,74 66,164 154,164" fill="#1e1b4b"/><polygon points="110,88 86,164 134,164" fill="#be123c" opacity="0.84"/><polygon points="110,74 74,50 90,86" fill="#f8fafc" opacity="0.9"/><polygon points="110,74 146,50 130,86" fill="#f8fafc" opacity="0.9"/><polygon points="90,48 98,28 110,40 122,28 130,48" fill="#fbbf24"/><circle cx="110" cy="64" r="17" fill="#fef3c7"/><circle cx="104" cy="64" r="5" fill="#fb7185" opacity="0.5" class="pm-pulse"/><circle class="pm-wink" cx="104" cy="64" r="2.4" fill="#1e1b4b"/><circle cx="116" cy="64" r="5" fill="#fb7185" opacity="0.5" class="pm-pulse"/><circle cx="116" cy="64" r="2.4" fill="#1e1b4b"/>`;
+      case 'hades':
+        return `<circle cx="110" cy="92" r="68" fill="#38bdf8" opacity="0.32" class="pm-boss-aura"/><path d="M110,14 C138,38 136,68 110,78 C84,68 82,38 110,14 Z" fill="#38bdf8" opacity="0.9"/><path d="M110,26 C128,44 126,64 110,70 C94,64 92,44 110,26 Z" fill="#e0f2fe" opacity="0.7"/><polygon points="110,74 68,164 152,164" fill="#334155"/><circle cx="110" cy="70" r="19" fill="#94a3b8"/><circle cx="103" cy="70" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="103" cy="70" r="2.8" fill="#fde047"/><circle cx="117" cy="70" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="117" cy="70" r="2.8" fill="#fde047"/>`;
+      case 'facilier':
+        return `<circle cx="110" cy="100" r="64" fill="#f43f5e" opacity="0.28" class="pm-boss-aura"/><polygon points="110,76 72,164 148,164" fill="#1e1b4b"/><polygon points="110,90 94,164 126,164" fill="#9f1239" opacity="0.88"/><rect x="90" y="20" width="40" height="34" rx="4" fill="#0f172a"/><rect x="90" y="45" width="40" height="7" fill="#e11d48"/><rect x="78" y="51" width="64" height="6" rx="3" fill="#0f172a"/><circle cx="110" cy="70" r="17" fill="#4c1d95"/><circle cx="104" cy="69" r="6" fill="#fde047" opacity="0.6" class="pm-pulse"/><circle class="pm-wink" cx="104" cy="69" r="2.8" fill="#fde047"/><circle cx="116" cy="69" r="6" fill="#fde047" opacity="0.6" class="pm-pulse"/><circle cx="116" cy="69" r="2.8" fill="#fde047"/>`;
       default:
-        return `<circle cx="90" cy="90" r="34" fill="#a855f7"/>`;
+        return `<circle cx="110" cy="110" r="36" fill="#a855f7"/>`;
     }
   }
 
@@ -561,18 +224,22 @@
     const showEmblems = o.showEmblems !== false;
     const interactive = !!o.interactive;
     const showHalo = o.showHalo !== false;
+    const coords = ON_BODY_COORDS[drug.id] || [];
+    const haloColor = CONTRAST_HALO[drug.id] || drug.accent;
+    const fillOp = CONTRAST_HALO[drug.id] ? (interactive ? 0.14 : 0.18) : (isDark ? 0.16 : 0.12);
+    const ringOp = CONTRAST_HALO[drug.id] ? 0.28 : 0.24;
 
     const emblemsHtml = showEmblems && drug.emblems
-      ? drug.emblems.map((e, i) => renderEmblem(e, i, interactive)).join('')
+      ? drug.emblems.map((e, i) => renderEmblem(e, i, interactive, coords[i])).join('')
       : '';
 
     return `
-      <svg class="pm-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${drug.name}">
-        ${showHalo ? `<circle cx="90" cy="88" r="56" fill="none" stroke="${drug.accent}" stroke-opacity="${isDark ? 0.16 : 0.22}" stroke-width="0.9"/>
-        <circle cx="90" cy="88" r="64" fill="none" stroke="${drug.accent}" stroke-opacity="${isDark ? 0.12 : 0.16}" stroke-width="0.8" stroke-dasharray="2.5 5"/>` : ''}
+      <svg class="pm-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${drug.name}">
+        ${showHalo ? `<circle cx="110" cy="108" r="72" fill="${haloColor}" opacity="${fillOp}"/>
+        <circle cx="110" cy="108" r="65" fill="none" stroke="${haloColor}" stroke-opacity="${ringOp}" stroke-width="1.1"/>
+        ${idaGlitter(drug.accent)}` : ''}
         ${pedestal(drug.accent, isDark)}
-        <g class="pm-char">${drugBody(drug.id)}</g>
-        ${emblemsHtml}
+        <g class="pm-char pm-float">${drugBody(drug.id)}${emblemsHtml}</g>
       </svg>
     `;
   }
@@ -581,10 +248,12 @@
     const o = opts || {};
     const isDark = o.isDark != null ? o.isDark : (document.documentElement.dataset.theme === 'dark');
     return `
-      <svg class="pm-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${boss.name}">
-        <circle cx="90" cy="86" r="58" fill="none" stroke="${boss.accent}" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 4"/>
+      <svg class="pm-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${boss.name}">
+        <circle cx="110" cy="108" r="72" fill="${boss.accent}" opacity="0.24" class="pm-boss-aura"/>
+        <circle cx="110" cy="108" r="65" fill="none" stroke="${boss.accent}" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 5"/>
+        ${idaGlitter(boss.accent)}
         ${pedestal(boss.accent, isDark)}
-        <g class="pm-char">${bossBody(boss.id)}</g>
+        <g class="pm-char pm-float">${bossBody(boss.id)}</g>
       </svg>
     `;
   }
@@ -592,6 +261,7 @@
   window.PHARMAMON_ART = {
     renderPharmamonSVG,
     renderBossSVG,
-    renderEmblem
+    renderEmblem,
+    lineIconSVG
   };
 })();
