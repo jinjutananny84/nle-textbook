@@ -4,7 +4,7 @@
   'use strict';
 
   const FB_VER = '11.6.0';
-  const CACHE_NAME = 'nle-tb-v126';
+  const CACHE_NAME = 'nle-tb-v127';
   const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const MAX_IMG_CHARS = 760000; // เผื่อให้เล็กกว่าลิมิต 1MB ของ Firestore document เสมอ
 
@@ -640,6 +640,37 @@
     return list;
   }
 
+  // ผู้ใช้ทุกคนที่เคยล็อกอิน (ทุกเวอร์ชัน แม้เวอร์ชันเก่าที่ไม่มี presence) จากเอกสาร users/{uid} ของ Cloud Sync
+  // ใช้ REST runQuery แบบเลือกเฉพาะ email/displayName/updatedAt จึงไม่ดาวน์โหลดข้อมูลโน้ตของเพื่อน (Rules อนุญาตเฉพาะเจ้าของ)
+  async function listUsers(sinceMs) {
+    const f = await loadFirebase();
+    if (!f || !f.auth.currentUser) throw Object.assign(new Error('not-signed-in'), { code: 'unauthenticated' });
+    const token = await f.auth.currentUser.getIdToken();
+    const pid = window.NLE_FIREBASE_CONFIG.projectId;
+    const sq = {
+      from: [{ collectionId: 'users' }],
+      select: { fields: [{ fieldPath: 'email' }, { fieldPath: 'displayName' }, { fieldPath: 'updatedAt' }] }
+    };
+    if (sinceMs) sq.where = { fieldFilter: { field: { fieldPath: 'updatedAt' }, op: 'GREATER_THAN_OR_EQUAL', value: { integerValue: String(Math.floor(sinceMs)) } } };
+    const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents:runQuery`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ structuredQuery: sq })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const st = data && data[0] && data[0].error ? data[0].error.status : (data && data.error ? data.error.status : '');
+      const code = st === 'PERMISSION_DENIED' ? 'permission-denied' : st === 'RESOURCE_EXHAUSTED' ? 'resource-exhausted' : ('http-' + res.status);
+      throw Object.assign(new Error(code), { code });
+    }
+    const num = v => v ? Number(v.integerValue != null ? v.integerValue : v.doubleValue != null ? v.doubleValue : 0) : 0;
+    const str = v => v && v.stringValue != null ? v.stringValue : '';
+    return (data || []).filter(r => r && r.document).map(r => {
+      const d = r.document, fl = d.fields || {};
+      return { uid: d.name.split('/').pop(), email: str(fl.email), displayName: str(fl.displayName), updatedAt: num(fl.updatedAt) };
+    });
+  }
+
   /* ---------- Remote Feature Flags (appConfig/flags) สำหรับปุ่ม Publish ของเจ้าของ ---------- */
   function flagsDocRef() {
     return fb.modFs.doc(fb.db, 'appConfig', 'flags');
@@ -826,6 +857,7 @@
     setPublishedFlag,
     setPublishedFlags,
     listPresence,
+    listUsers,
     countVisitors
   };
 })();
