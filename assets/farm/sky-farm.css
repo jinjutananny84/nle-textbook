@@ -434,16 +434,26 @@
   color: #091822;
 }
 
-/* Frameless Top-Left Floating Reading Drawer */
+/* Frameless Top-Left Floating Reading Drawer — exact left sidebar width (var(--side)) */
 .sf-drawer-frameless {
   position: relative;
   background: transparent;
 }
 .hd-drawer-win:has(.sf-drawer-frameless) {
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  left: 0;
+  width: min(var(--side, 300px), calc(100vw - 12px));
+  padding: 6px 8px 8px;
+  border-radius: 0 16px 16px 0;
+  border-left: 0;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+.hd-drawer-win:has(.sf-drawer-frameless) .sf-badge.is-compact {
+  padding: 1.5px 5px;
+  font-size: 8px;
+  gap: 1.5px;
 }
 .sf-drawer-fs-btn {
   position: absolute;

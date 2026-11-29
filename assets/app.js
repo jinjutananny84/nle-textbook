@@ -15,7 +15,12 @@
     S.hl = S.hl || {}; S.kw = S.kw || []; S.srs = S.srs || {}; S.figw = S.figw || {}; S.ans = S.ans || {}; S.flag = S.flag || {};
   }
   ensureS();
-  if (S.focus) document.body.classList.add('focus');
+  function syncFocusBodyClass() {
+    const isReading = /^#\/[^/]+\/\d+/.test(location.hash);
+    const limitToReading = typeof draftOn === 'function' && draftOn('readingOnlyFocus');
+    document.body.classList.toggle('focus', !!S.focus && (!limitToReading || isReading));
+  }
+  syncFocusBodyClass();
   if (S.hlOff) document.documentElement.classList.add('no-hl');
   function saveLocalOnly() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} updateWrongCount(); }
   function save() {
@@ -3403,7 +3408,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v125</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v126</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3750,7 +3755,7 @@
     if (typeof updateAnatomyInfographic === 'function') updateAnatomyInfographic(id, s, pg);
     if (typeof updateChapterTreeOrb === 'function') updateChapterTreeOrb(ch);
     if (s.examIds.length) maybeShowBoxExamRes();
-    $('#focusBtn').onclick = () => { S.focus = !S.focus; save(); document.body.classList.toggle('focus', !!S.focus); $('#focusBtn').textContent = S.focus ? '⤡' : '⤢'; };
+    $('#focusBtn').onclick = () => { S.focus = !S.focus; save(); syncFocusBodyClass(); $('#focusBtn').textContent = S.focus ? '⤡' : '⤢'; };
     applyAllHL(view);
     let tmr; $('#noteIn').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); if (v) S.notes[k] = v; else delete S.notes[k]; save(); }, 400); });
     const ji = $('#jumpIn');
@@ -4982,6 +4987,7 @@
     stopExamBreakGame();
     stopMockTimer();
     closeNav();
+    syncFocusBodyClass();
     const raw = location.hash.replace(/^#\/?/, '');
     const [path, qs] = raw.split('?');
     const params = new URLSearchParams(qs || '');
@@ -5231,6 +5237,13 @@
       area: 'หน้าแรก (#/) + Drug & Bug (#/db) + Drill (#/drill) + หน้าต่างย่อขยายมุมซ้ายบน',
       desc: 'สวนลอยฟ้า Monument Valley เรขาคณิตมินิมอลไร้กรอบ (ขอบสี่เหลี่ยมฟุ้งกลืนเมฆ) รองรับทั้ง Light (Cloud Citadel) และ Dark (Obsidian Midnight) มีสัตว์รายละเอียด 3–4 ตัวตั้งแต่ 0% น้อง Ida ขยิบตาบนสะพานกลาง อัปเกรด T2 (สายไฟ/ลูกสัตว์/เถาดอกไม้) และ T3 (ออโรร่า/ลูกบาศก์ลอย/มงกุฎ+Totem) พร้อมโหมดเต็มจอและปุ่มพรีวิว',
       added: 'v125'
+    },
+    {
+      key: 'readingOnlyFocus',
+      title: 'แถบด้านซ้ายแสดงเสมอในหน้าหลัก (ย่อ/ขยายเฉพาะตอนอ่านเนื้อหา)',
+      area: 'แถบสารบัญด้านซ้าย (หน้าแรก + หน้าอ่านเนื้อหา)',
+      desc: 'เมื่อย่อแถบด้านซ้ายตอนอ่านเนื้อหาแล้วกลับหน้าหลัก แถบด้านซ้ายจะแสดงกลับมาอัตโนมัติเสมอ และยังคงจำสถานะย่อไว้เฉพาะตอนเปิดอ่านบท',
+      added: 'v126'
     }
   ];
   var _onOwnerChange = [];
@@ -5493,7 +5506,7 @@
         if (S.theme) document.documentElement.dataset.theme = S.theme;
         if (S.font) document.documentElement.style.setProperty('--fs', S.font + 'px');
         document.documentElement.classList.toggle('no-hl', !!S.hlOff);
-        document.body.classList.toggle('focus', !!S.focus);
+        syncFocusBodyClass();
         syncTheme(); applyUiStyle();
         notifyOwnerUI();
         route();
@@ -7894,7 +7907,7 @@
   $('#hdTabAll', hdFarmHost).onclick = () => { _hdDrawerTab = 'all'; syncFarmDrawerUI(); };
   $('#hdTabCh', hdFarmHost).onclick = () => { _hdDrawerTab = 'ch'; syncFarmDrawerUI(); };
   addEventListener('hashchange', () => setTimeout(syncFarmDrawerUI, 45));
-  _onOwnerChange.push(() => syncFarmDrawerUI());
+  _onOwnerChange.push(() => { syncFocusBodyClass(); syncFarmDrawerUI(); });
 
   route();
 })();
