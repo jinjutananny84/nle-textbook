@@ -3408,7 +3408,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v135</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v136</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5012,6 +5012,16 @@
       if (parts[0] === 'review') return vReview();
       if (parts[0] === 'drill') return vDrill(params);
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
+      if (parts[0] === 'pharmamon') {
+        if (!draftOn('pharmamon')) { location.hash = '#/db'; return; }
+        document.title = 'Pharmamon — nannie compre website';
+        if (window.PHARMAMON_VIEW && window.PHARMAMON_VIEW.renderPharmamonPage) {
+          window.PHARMAMON_VIEW.renderPharmamonPage(view, { state: S, save });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Pharmamon…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'numbers') return vNumbers(params);
       if (parts[0] === 'flows') return vFlows(params);
       if (parts[0] === 'drugs') return vDrugs(parts[1], params);
@@ -5118,6 +5128,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'pharmamon',
+      title: 'Pharmamon / Drug-Mon (Antibiotics MVP)',
+      area: 'เมนู Pharmamon (#/pharmamon) + ปุ่มลัดใน Drug & Bug',
+      desc: 'คลังการ์ดมอนสเตอร์ยา Antibiotics 23 ตัวสไตล์ Bauhaus Overlap ไร้ขอบ พร้อมอวัยวะ/SE เรืองแสงแบบ Ida, Evolution Tree, บอส 5 ตัว, Tag-Team/Rivals และโหมดฝึกจำ 3 แบบ',
+      added: 'v136'
+    },
     {
       key: 'pomoMiniCastle',
       title: 'ปุ่มจับเวลาย่อขนาดแบบเขาวงกตสี่เหลี่ยม',
@@ -5321,6 +5338,8 @@
   function notifyOwnerUI() {
     const on = isOwner();
     document.documentElement.classList.toggle('owner-preview', on);
+    const pmBtn = $('#pharmamonBtn');
+    if (pmBtn) pmBtn.hidden = !draftOn('pharmamon');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }
@@ -7726,6 +7745,7 @@
         <div class="mv-tree-acts">
           <button type="button" class="btn small mv-tree-pv">👁️ Preview บานเต็มต้น</button>
           ${mode === 'db' ? '<a class="btn small primary" href="#/drill">🧠 ไปฝึก Name Drill</a>' : '<a class="btn small primary" href="#/db">💊 ไปติ๊กจำยาใน Drug &amp; Bug</a>'}
+          ${draftOn('pharmamon') ? '<a class="btn small" href="#/pharmamon">🧬 Pharmamon</a>' : ''}
         </div>
       </div>
     </section>`;

@@ -1,0 +1,451 @@
+/* Pharmamon / Drug-Mon — Art of Pokémon Gallery × Monument Valley Pastel UI */
+.pm-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 0 48px;
+}
+
+.pm-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--bd, rgba(148, 163, 184, 0.25));
+}
+.pm-hero h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pm-hero-sub {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--mut, #64748b);
+}
+
+.pm-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--card, rgba(255, 255, 255, 0.72));
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.28));
+  font-size: 0.82rem;
+}
+.pm-prog-bar {
+  width: 84px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+.pm-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5eead4, #f472b6);
+  transition: width 0.3s ease;
+}
+
+/* Primary Tabs */
+.pm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pm-tab {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.3));
+  background: var(--card, transparent);
+  color: var(--fg, inherit);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.pm-tab:hover {
+  border-color: #5eead4;
+}
+.pm-tab.active {
+  background: var(--acc, #2b7a78);
+  border-color: var(--acc, #2b7a78);
+  color: #ffffff;
+}
+
+/* Filter Controls */
+.pm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pm-search {
+  flex: 1 1 210px;
+  min-width: 180px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.32));
+  background: var(--card, rgba(255, 255, 255, 0.7));
+  color: var(--fg, inherit);
+  font: inherit;
+  font-size: 0.88rem;
+}
+.pm-select {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.32));
+  background: var(--card, rgba(255, 255, 255, 0.7));
+  color: var(--fg, inherit);
+  font: inherit;
+  font-size: 0.84rem;
+}
+.pm-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.pm-chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.3));
+  background: transparent;
+  color: var(--mut, #64748b);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pm-chip.active {
+  background: rgba(94, 234, 212, 0.16);
+  border-color: #2dd4bf;
+  color: var(--fg, inherit);
+  font-weight: 600;
+}
+
+/* Art of Pokémon Inspired Card Grid */
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 20px 14px;
+}
+.pm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 10px 22px;
+  border-radius: 14px;
+  background: var(--bg, #ffffff);
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.3));
+  cursor: pointer;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  text-align: center;
+}
+[data-theme="dark"] .pm-card {
+  background: #121526;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.pm-card:hover {
+  border-color: #5eead4;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -14px rgba(45, 212, 191, 0.35);
+}
+.pm-card.mastered {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+.pm-card-art {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pm-card:hover .pm-card-art {
+  transform: scale(1.06);
+}
+.pm-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pm-card-name {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fg, inherit);
+}
+.pm-card-sub {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--mut, #64748b);
+}
+.pm-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.pm-se-dot {
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--fg, inherit);
+}
+.pm-mastery-mark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  background: rgba(52, 211, 153, 0.2);
+  color: #10b981;
+  font-weight: 700;
+}
+/* Art of Pokémon signature bottom-border breaking number badge */
+.pm-num-badge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--bg, #ffffff);
+  color: var(--mut, #64748b);
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .pm-num-badge {
+  background: #121526;
+}
+
+/* Interactive SE Emblems inside SVG */
+.pm-emblem-btn {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.pm-emblem-btn:hover .pm-emblem-halo {
+  opacity: 0.48;
+}
+.pm-emblem-btn.active .pm-emblem-halo {
+  opacity: 0.62;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+/* Evolution Tree View */
+.pm-evo-chain {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card, rgba(255, 255, 255, 0.6));
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.25));
+}
+.pm-evo-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.pm-evo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.pm-evo-node {
+  width: 148px;
+  padding: 8px 8px 18px;
+}
+.pm-evo-arrow {
+  font-size: 1.2rem;
+  color: var(--mut, #94a3b8);
+  font-weight: 700;
+}
+
+/* Bosses, Tag-Team & Rivals */
+.pm-section-title {
+  margin: 18px 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.pm-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.pm-duo-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--card, rgba(255, 255, 255, 0.65));
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.28));
+}
+.pm-duo-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pm-mini-svg {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+.pm-vs-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(244, 63, 94, 0.16);
+  color: #f43f5e;
+}
+.pm-plus-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(45, 212, 191, 0.18);
+  color: #14b8a6;
+}
+
+/* Concept Sheet Modal */
+.pm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(10, 14, 28, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.pm-modal {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: var(--bg, #ffffff);
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.35));
+  padding: 18px 20px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+[data-theme="dark"] .pm-modal {
+  background: #131628;
+}
+.pm-modal-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 680px) {
+  .pm-modal-grid { grid-template-columns: 1fr; }
+}
+.pm-stage-box {
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.22));
+  text-align: center;
+}
+[data-theme="dark"] .pm-stage-box {
+  background: #0d1020;
+}
+.pm-hotspot-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.pm-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+@media (max-width: 520px) {
+  .pm-spec-grid { grid-template-columns: 1fr; }
+}
+.pm-spec-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.24));
+}
+.pm-spec-box.kill { background: rgba(52, 211, 153, 0.08); border-color: rgba(52, 211, 153, 0.32); }
+.pm-spec-box.trap { background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.32); }
+.pm-spec-box ul { margin: 4px 0 0; padding-left: 16px; }
+
+/* Active Recall Drill Arena */
+.pm-drill-box {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--card, rgba(255, 255, 255, 0.7));
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.28));
+}
+.pm-drill-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (max-width: 520px) {
+  .pm-drill-opts { grid-template-columns: 1fr; }
+}
+.pm-opt-btn {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.34));
+  background: var(--bg, #ffffff);
+  color: var(--fg, inherit);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+[data-theme="dark"] .pm-opt-btn { background: #14182b; }
+.pm-opt-btn:hover:not(:disabled) { border-color: #5eead4; }
+.pm-opt-btn.correct { background: rgba(16, 185, 129, 0.18); border-color: #10b981; }
+.pm-opt-btn.wrong { background: rgba(244, 63, 94, 0.18); border-color: #f43f5e; }
+.pm-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.pm-feedback.ok { background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.4); }
+.pm-feedback.bad { background: rgba(244, 63, 94, 0.13); border: 1px solid rgba(244, 63, 94, 0.4); }
