@@ -17,8 +17,7 @@
   ensureS();
   function syncFocusBodyClass() {
     const isReading = /^#\/[^/]+\/\d+/.test(location.hash);
-    const limitToReading = typeof draftOn === 'function' && draftOn('readingOnlyFocus');
-    document.body.classList.toggle('focus', !!S.focus && (!limitToReading || isReading));
+    document.body.classList.toggle('focus', !!S.focus && isReading);
   }
   syncFocusBodyClass();
   if (S.hlOff) document.documentElement.classList.add('no-hl');
@@ -3408,7 +3407,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v142</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v143</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3670,11 +3669,21 @@
     const homeFarmBlock = (useHomeFarm && useHomeGarden)
       ? `<div class="home-dual-sanctuary"><div class="home-dual-farm">${homeFarmHtml}</div><div class="home-dual-garden">${homeGardenHtml}</div></div>`
       : (homeFarmHtml + homeGardenHtml);
-    view.innerHTML = `${heroHtml}${dashBlock}${homeFarmBlock}
+    const useHomePokedrugMap = draftOn('pharmamon') && !!window.PHARMAMON_MAP;
+    const homePokedrugMapHtml = useHomePokedrugMap ? window.PHARMAMON_MAP.renderMapCardHTML(S, { mode: 'home' }) : '';
+    view.innerHTML = `${heroHtml}${dashBlock}${homeFarmBlock}${homePokedrugMapHtml}
     <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${tiles}
     <details class="panel legend-panel"><summary>สัญลักษณ์ในเนื้อหา</summary><div class="card think" style="margin:8px 0"><div class="lbl">🤔 หยุดคิดก่อน</div>คำถามสั้นให้ลองตอบในใจก่อนกดดูเฉลย</div><div class="card trap" style="margin:8px 0"><div class="lbl">⚠️ กับดักข้อสอบ</div>จุดที่ข้อสอบชอบหลอก</div><div class="card note" style="margin:8px 0"><div class="lbl">📌 อาจารย์เน้น</div>สิ่งที่อาจารย์ติวย้ำ</div><div class="card hint" style="margin:8px 0"><div class="lbl">🎯 อาจารย์บอกข้อสอบ</div>ข้อที่อาจารย์ผู้ออกข้อสอบยกมาหรือบอกว่าออก กด ▶ เวลา เพื่อเปิดคลิปตรงจุดนั้น</div><p style="margin:8px 0 0"><span class="tag e">ออกสอบ</span> <span class="tag s">เสริม</span> นอกคลิป <span class="tag x">ข้ามบท</span></p><div class="content legend-row"><span><b>คำสำคัญ</b> ไฮไลต์เหลือง</span><span class="hl-exam" style="display:inline-block;background:var(--hl-exam);border-left:3px solid var(--exam);padding:0 8px">ประโยคที่เคยออกสอบ</span><span><mark class="user-hl c-y">ไฮไลต์</mark> <mark class="user-hl c-g">ของ</mark> <mark class="user-hl c-b">ฉัน</mark> <mark class="user-hl c-p">มี</mark> <mark class="user-hl c-v">6</mark> <mark class="user-hl c-r">สี</mark> เลือกข้อความเอง</span></div><p class="bar-label">ปิดไฮไลต์อัตโนมัติได้ที่เมนูด้านข้าง</p></details>`;
     if (useHomeFarm) bindHdFarmClicks(view);
     if (useHomeGarden) bindHomeTreeGarden(view, lr ? lr[1] : '');
+    if (useHomePokedrugMap) {
+      window.PHARMAMON_MAP.bindMapCard(view, S, {
+        save,
+        onThemeChange: () => { vHome(); if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); },
+        onPickCountry: () => { location.hash = '#/pokedrug'; },
+        onPickDrug: () => { location.hash = '#/pokedrug'; }
+      });
+    }
     if (!useIslands) bindPlan();
   }
   let _routeSeq = 0;
@@ -5000,6 +5009,7 @@
     const parts = path.split('/').filter(Boolean);
     try {
       await loadIndex();
+      if (!sidebar.innerHTML.trim()) renderSidebar();
       if (!parts.length) return vHome();
       if (parts[0] === 'quiz') return vQuiz(params);
       if (parts[0] === 'mock') return vMock(params);
@@ -5014,9 +5024,14 @@
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
       if (parts[0] === 'pharmamon' || parts[0] === 'pokedrug') {
         if (!draftOn('pharmamon')) { location.hash = '#/db'; return; }
+        renderSidebar();
         document.title = 'Pokedrug — nannie compre website';
         if (window.PHARMAMON_VIEW && window.PHARMAMON_VIEW.renderPharmamonPage) {
-          window.PHARMAMON_VIEW.renderPharmamonPage(view, { state: S, save });
+          window.PHARMAMON_VIEW.renderPharmamonPage(view, {
+            state: S,
+            save,
+            onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
+          });
         } else {
           view.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>';
         }
@@ -5133,7 +5148,7 @@
       title: 'Pokedrug (Antimicrobials 46 ตัว + 5 บอสเรืองแสง)',
       area: 'เมนู Pokedrug (#/pokedrug) + ปุ่มลัดใน Drug & Bug (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'การ์ดเกม Pokedrug ครบทุกหมวด (Antibacterials, Novel BL/BLI, TB/Leprosy, Antifungals, Antivirals, Antiparasitics) รวม 46 ตัว + 5 บอสเรืองแสง + กล่อง Evolution ทุ่งหญ้าโปเกม่อนสลับ Dark/Light อิสระ + โหมดฝึกจำ 3 แบบ',
-      added: 'v142'
+      added: 'v143'
     },
     {
       key: 'pomoMiniCastle',
@@ -9016,8 +9031,77 @@
   $('#hdDrawerClose', hdFarmHost).onclick = () => { _hdDrawerOpen = false; syncFarmDrawerUI(); };
   $('#hdTabAll', hdFarmHost).onclick = () => { _hdDrawerTab = 'all'; syncFarmDrawerUI(); };
   $('#hdTabCh', hdFarmHost).onclick = () => { _hdDrawerTab = 'ch'; syncFarmDrawerUI(); };
-  addEventListener('hashchange', () => setTimeout(syncFarmDrawerUI, 45));
-  _onOwnerChange.push(() => { syncFocusBodyClass(); syncFarmDrawerUI(); });
+  /* Pokedrug Sidebar Bottom 4-Mon Dock & Expandable Sidebar-Width Archipelago Drawer (owner-only draft) */
+  const pmSideHost = document.createElement('div');
+  pmSideHost.className = 'pm-side-host';
+  pmSideHost.hidden = true;
+  pmSideHost.innerHTML = `
+    <button type="button" class="pm-side-dock" id="pmSideDock" title="ขยายดูแผนที่ Pokedrug Sky Archipelago"></button>
+    <div class="pm-side-drawer" id="pmSideDrawer" hidden>
+      <div class="pm-side-drawer-bar">
+        <span class="pm-side-drawer-title" id="pmSideTitle">Pokedrug Map</span>
+        <div class="pm-side-drawer-acts">
+          <button type="button" class="pm-sd-btn" id="pmSdTheme" title="สลับ Night / Day">Night</button>
+          <button type="button" class="pm-sd-btn" id="pmSdFs" title="ขยายเต็มจอ">⤢</button>
+          <a class="pm-sd-btn" href="#/pokedrug" id="pmSdGo" title="เปิดหน้า Pokedrug">Dex↗</a>
+          <button type="button" class="pm-sd-btn" id="pmSdClose" title="ย่อแถบ">–</button>
+        </div>
+      </div>
+      <div id="pmSideBody"></div>
+    </div>`;
+  document.body.appendChild(pmSideHost);
+  let _pmDrawerOpen = false;
+  function syncPokedrugDockUI() {
+    const enabled = draftOn('pharmamon') && !!window.PHARMAMON_MAP && !!window.PHARMAMON_ART;
+    pmSideHost.hidden = !enabled;
+    if (!enabled) return;
+    const MAP = window.PHARMAMON_MAP;
+    const ART = window.PHARMAMON_ART;
+    const st = MAP.getStats(S);
+    const dark = MAP.isMapDark(S);
+    const dock = $('#pmSideDock', pmSideHost);
+    const drawer = $('#pmSideDrawer', pmSideHost);
+    dock.hidden = _pmDrawerOpen;
+    drawer.hidden = !_pmDrawerOpen;
+    if (!_pmDrawerOpen) {
+      const recent = MAP.getRecentMastered(S, 4);
+      let slots = '';
+      for (let i = 0; i < 4; i++) {
+        const p = recent[i];
+        slots += p
+          ? `<span class="pm-side-ico" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: dark, showEmblems: false, showHalo: false })}</span>`
+          : `<span class="pm-side-ico empty" title="ติ๊กจำยาใน Pokedrug">+</span>`;
+      }
+      dock.innerHTML = `<div class="pm-side-icons">${slots}</div><div class="pm-side-meta"><strong>Pokedrug</strong><small>${st.done}/${st.total} ⤢</small></div>`;
+      return;
+    }
+    $('#pmSideTitle', pmSideHost).textContent = `Pokedrug Map (${st.done}/${st.total})`;
+    $('#pmSdTheme', pmSideHost).textContent = dark ? 'Night' : 'Day';
+    const body = $('#pmSideBody', pmSideHost);
+    body.innerHTML = MAP.renderStageInner(S, { compact: true });
+    MAP.bindMapCard(body, S, {
+      save,
+      onThemeChange: syncPokedrugDockUI,
+      onPickCountry: () => { _pmDrawerOpen = false; syncPokedrugDockUI(); location.hash = '#/pokedrug'; },
+      onPickDrug: () => { _pmDrawerOpen = false; syncPokedrugDockUI(); location.hash = '#/pokedrug'; }
+    });
+  }
+  $('#pmSideDock', pmSideHost).onclick = () => { _pmDrawerOpen = true; syncPokedrugDockUI(); };
+  $('#pmSdClose', pmSideHost).onclick = () => { _pmDrawerOpen = false; syncPokedrugDockUI(); };
+  $('#pmSdGo', pmSideHost).onclick = () => { _pmDrawerOpen = false; syncPokedrugDockUI(); };
+  $('#pmSdTheme', pmSideHost).onclick = () => {
+    S.pokedrugTheme = window.PHARMAMON_MAP && window.PHARMAMON_MAP.isMapDark(S) ? 'light' : 'dark';
+    save();
+    syncPokedrugDockUI();
+  };
+  $('#pmSdFs', pmSideHost).onclick = () => {
+    if (window.PHARMAMON_MAP) {
+      window.PHARMAMON_MAP.openFullscreenModal(S, { save, onThemeChange: syncPokedrugDockUI });
+    }
+  };
+  addEventListener('hashchange', () => setTimeout(() => { syncFarmDrawerUI(); syncPokedrugDockUI(); }, 45));
+  _onOwnerChange.push(() => { syncFocusBodyClass(); syncFarmDrawerUI(); syncPokedrugDockUI(); });
 
   route();
+  syncPokedrugDockUI();
 })();

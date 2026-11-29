@@ -53,6 +53,7 @@
       if (!S.pharmamon) S.pharmamon = {};
       S.pharmamon[id] = { done: !isMastered(id), updated: Date.now() };
       saveState();
+      if (ctx.onMasteryChange) ctx.onMasteryChange();
     }
     function masteryStats() {
       const total = D.PHARMAMONS.length;
@@ -166,7 +167,11 @@
     function renderDexTab() {
       const organs = Array.from(new Set(Object.values(D.SE_EMBLEMS).map(e => e.organ)));
       const list = filteredDrugs();
+      const mapHtml = window.PHARMAMON_MAP
+        ? window.PHARMAMON_MAP.renderMapCardHTML(S, { mode: 'dex' })
+        : '';
       return `
+        ${mapHtml}
         <div class="pm-filters">
           <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, เชื้อ (เช่น MRSA, Pseudo, CRAB), SE…" value="${esc(ui.q)}">
           <select class="pm-select" id="pmOrgan">
@@ -530,6 +535,15 @@
         if (ui.tab === 'drill' && !ui.drillQ) buildDrillQuestion();
         paint();
       });
+
+      if (window.PHARMAMON_MAP) {
+        window.PHARMAMON_MAP.bindMapCard(container, S, {
+          save: saveState,
+          onThemeChange: () => { paint(); if (ctx.onMasteryChange) ctx.onMasteryChange(); },
+          onPickCountry: cid => { ui.group = ui.group === cid ? 'all' : cid; paint(); },
+          onPickDrug: id => { ui.modalId = id; ui.activeEmbIdx = 0; paint(); }
+        });
+      }
 
       const sInp = container.querySelector('#pmSearch');
       if (sInp) {

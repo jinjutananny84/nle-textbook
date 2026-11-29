@@ -126,18 +126,19 @@
 .pm-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 18px;
+  gap: 5px;
+  margin-bottom: 14px;
 }
 .pm-chip {
-  padding: 5px 11px;
+  padding: 3.5px 9px;
   border-radius: 999px;
   border: 1px solid var(--line, rgba(148, 163, 184, 0.3));
   background: transparent;
   color: var(--muted, #9aa7a0);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.71rem;
   font-weight: 600;
+  line-height: 1.3;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -698,3 +699,375 @@
   background: var(--bad-soft, rgba(244, 63, 94, 0.16));
   border: 1px solid var(--bad, rgba(244, 63, 94, 0.55));
 }
+
+
+/* ==================== POKEDRUG WORLD MAP (MONUMENT VALLEY ARCHIPELAGO) ==================== */
+.pm-map-card {
+  margin: 0 0 18px;
+  padding: 12px 14px 14px;
+  border-radius: 18px;
+  background: var(--surface, #1a201d);
+  border: 1.5px solid var(--line, #2f3a34);
+  box-shadow: var(--shadow, 0 8px 26px rgba(0, 0, 0, 0.25));
+}
+.pm-map-card.pm-map-home {
+  margin: 4px 0 16px;
+}
+.pm-map-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.pm-map-hd-l h3 {
+  margin: 3px 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--fg, #e4e9e5);
+}
+.pm-map-hd-l h3 small {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted, #9aa7a0);
+}
+.pm-map-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(45, 212, 191, 0.16);
+  color: var(--accent, #5eead4);
+  border: 1px solid rgba(45, 212, 191, 0.36);
+}
+.pm-map-hd-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pm-map-act {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.35));
+  background: var(--surface2, #222a26);
+  color: var(--fg, #e4e9e5);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pm-map-act:hover {
+  border-color: #5eead4;
+  transform: translateY(-1px);
+}
+.pm-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 760;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #13223f;
+  user-select: none;
+}
+.pm-map-stage.is-light { background: #bfe7e2; }
+.pm-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pm-map-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(12, 18, 36, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  font: inherit;
+  font-size: clamp(8.5px, 0.78vw, 11px);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pm-map-stage.is-light .pm-map-badge {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 118, 110, 0.28);
+  color: #132a27;
+}
+.pm-map-badge:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: #fde047;
+  z-index: 35;
+}
+.pm-map-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.pm-map-cnt {
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.86em;
+  background: rgba(255, 255, 255, 0.15);
+}
+.pm-map-stage.is-light .pm-map-cnt { background: rgba(15, 118, 110, 0.12); }
+
+.pm-map-mon {
+  position: absolute;
+  transform: translate(-50%, -82%);
+  width: clamp(26px, 3.2vw, 46px);
+  height: clamp(26px, 3.2vw, 46px);
+  padding: 0;
+  border: 0;
+  background: none;
+  z-index: 15;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s;
+  filter: drop-shadow(0 4px 4px rgba(10, 15, 32, 0.42));
+  animation: pmMapBob 3.8s ease-in-out infinite;
+}
+.pm-map-mon.is-mini {
+  width: 24px;
+  height: 24px;
+}
+.pm-map-mon:hover {
+  transform: translate(-50%, -94%) scale(1.32);
+  z-index: 45;
+  filter: drop-shadow(0 8px 12px rgba(94, 234, 212, 0.55));
+}
+.pm-map-mon svg { width: 100%; height: 100%; overflow: visible; }
+.pm-map-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 104%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(12, 16, 36, 0.94);
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+}
+.pm-map-mon:hover .pm-map-tip { opacity: 1; }
+.pm-map-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 25;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(12, 18, 36, 0.84);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fullscreen Map Modal */
+.pm-map-fs-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: rgba(6, 10, 24, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.pm-map-fs-box {
+  width: min(1320px, 96vw);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  background: var(--surface, #141c2e);
+  border: 1.5px solid rgba(94, 234, 212, 0.4);
+  color: var(--fg, #f8fafc);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+}
+.pm-map-fs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-map-fs-stage { width: 100%; overflow: hidden; border-radius: 14px; }
+
+/* Map Animations */
+@keyframes pmMapBob { 0%, 100% { transform: translate(-50%, -82%); } 50% { transform: translate(-50%, -87%); } }
+.pm-mv-cloud { animation: pmMvCloud 26s ease-in-out infinite alternate; }
+.pm-mv-cloud-2 { animation: pmMvCloud 34s ease-in-out -10s infinite alternate; }
+.pm-mv-isle { animation: pmMvIsle 7s ease-in-out infinite; }
+.pm-mv-isle-2 { animation: pmMvIsle 8.5s ease-in-out -3s infinite; }
+.pm-mv-wf { stroke-dasharray: 14 10; animation: pmMvFlow 1.6s linear infinite; }
+.pm-mv-flag { animation: pmMvFlag 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+.pm-mv-portal { animation: pmMvPulse 2.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.pm-mv-star { animation: pmMvStar 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pmMvCloud { from { transform: translateX(-16px); } to { transform: translateX(20px); } }
+@keyframes pmMvIsle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pmMvFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -48; } }
+@keyframes pmMvFlag { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-5deg) scaleX(0.92); } }
+@keyframes pmMvPulse { from { opacity: 0.55; transform: scale(0.95); } to { opacity: 0.98; transform: scale(1.06); } }
+@keyframes pmMvStar { 0%, 100% { opacity: 0.25; transform: scale(0.75); } 50% { opacity: 0.95; transform: scale(1.15); } }
+
+/* ==================== SIDEBAR BOTTOM 4-POKEDRUG DOCK & EXPANDABLE MAP DRAWER ==================== */
+.pm-side-host[hidden] { display: none; }
+.pm-side-dock {
+  position: fixed;
+  left: 8px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 44;
+  width: calc(var(--side, 300px) - 16px);
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(94, 234, 212, 0.45);
+  background: color-mix(in srgb, var(--surface, #1a201d) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  color: var(--fg, #e4e9e5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pm-side-dock:hover {
+  transform: translateY(-2px);
+  border-color: #fde047;
+}
+.pm-side-dock[hidden] { display: none; }
+.pm-side-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pm-side-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.pm-side-ico.empty {
+  opacity: 0.45;
+  font-size: 12px;
+  color: var(--muted, #9aa7a0);
+}
+.pm-side-ico svg { width: 32px; height: 32px; overflow: visible; }
+.pm-side-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  min-width: 0;
+}
+.pm-side-meta strong {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent, #5eead4);
+  white-space: nowrap;
+}
+.pm-side-meta small {
+  font-size: 0.65rem;
+  color: var(--muted, #9aa7a0);
+  white-space: nowrap;
+}
+
+/* Expanded Pokedrug Map Drawer — aligned with Forest (.chtree-garden) & exact sidebar width! */
+.pm-side-drawer {
+  position: fixed;
+  left: 0;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 46;
+  width: min(var(--side, 300px), calc(100vw - 12px));
+  border-radius: 0 16px 16px 0;
+  border: 1.5px solid rgba(94, 234, 212, 0.5);
+  border-left: 0;
+  background: color-mix(in srgb, var(--surface, #141c2e) 96%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.65);
+  overflow: hidden;
+  padding: 8px 8px 10px;
+}
+.pm-side-drawer[hidden] { display: none; }
+.pm-side-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.pm-side-drawer-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--fg, #e4e9e5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-side-drawer-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.pm-sd-btn {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.35));
+  background: var(--surface2, #222a26);
+  color: var(--fg, #e4e9e5);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.pm-sd-btn:hover { border-color: #5eead4; color: #5eead4; }
+.pm-side-drawer .pm-map-stage { border-radius: 11px; }
+@media (max-width: 960px) {
+  .pm-side-dock { width: auto; max-width: calc(100vw - 20px); }
+}
+@media print { .pm-side-host { display: none; } }
