@@ -1,49 +1,8 @@
-/* Pharmamon / Drug-Mon — Independent Light/Dark Pokémon Meadow Tank (v139) */
+/* Pharmamon / Drug-Mon — Evolution Meadow Box (Independent Light/Dark) × Main Theme UI (v140) */
 .pm-wrap {
-  position: relative;
-  max-width: 1140px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 22px 48px;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  color: #f8fafc;
-}
-.pm-wrap[data-pm-theme="light"] {
-  color: #1e293b;
-  border-color: rgba(100, 140, 120, 0.34);
-}
-.pm-wrap[data-pm-theme="light"] .pm-hero-sub,
-.pm-wrap[data-pm-theme="light"] .pm-chip {
-  color: #334155;
-}
-.pm-wrap[data-pm-theme="dark"] .pm-hero-sub,
-.pm-wrap[data-pm-theme="dark"] .pm-chip {
-  color: #cbd5e1;
-}
-.pm-wrap[data-pm-theme="dark"] .pm-progress-pill,
-.pm-wrap[data-pm-theme="dark"] .pm-tab,
-.pm-wrap[data-pm-theme="dark"] .pm-search,
-.pm-wrap[data-pm-theme="dark"] .pm-select,
-.pm-wrap[data-pm-theme="dark"] .pm-duo-card,
-.pm-wrap[data-pm-theme="dark"] .pm-drill-box {
-  background: rgba(14, 18, 40, 0.68);
-  color: #f8fafc;
-  border-color: rgba(148, 163, 184, 0.28);
-}
-.pm-wrap[data-pm-theme="light"] .pm-progress-pill,
-.pm-wrap[data-pm-theme="light"] .pm-tab,
-.pm-wrap[data-pm-theme="light"] .pm-search,
-.pm-wrap[data-pm-theme="light"] .pm-select,
-.pm-wrap[data-pm-theme="light"] .pm-duo-card,
-.pm-wrap[data-pm-theme="light"] .pm-drill-box {
-  background: rgba(255, 255, 255, 0.78);
-  color: #1e293b;
-  border-color: rgba(100, 140, 120, 0.3);
-}
-.pm-wrap > *:not(.pm-meadow-bg):not(.pm-modal-backdrop) {
-  position: relative;
-  z-index: 2;
+  padding: 6px 0 48px;
 }
 .pm-meadow-bg {
   position: absolute;
@@ -356,7 +315,14 @@
   overflow: hidden;
   border: 1.5px solid rgba(148, 163, 184, 0.34);
   box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.42);
+  color: #f8fafc;
 }
+.pm-evo-chain[data-meadow="light"] {
+  color: #1e293b;
+  border-color: rgba(100, 140, 120, 0.36);
+}
+.pm-evo-chain[data-meadow="light"] .pm-hero-sub { color: #334155; }
+.pm-evo-chain[data-meadow="dark"] .pm-hero-sub { color: #cbd5e1; }
 .pm-evo-chain > *:not(.pm-meadow-bg) {
   position: relative;
   z-index: 2;
@@ -463,7 +429,7 @@
   padding: 20px 22px 24px;
   box-shadow: 0 28px 68px rgba(0, 0, 0, 0.55);
 }
-.pm-wrap[data-pm-theme="light"] .pm-modal {
+[data-theme="light"] .pm-modal {
   background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e7f6f4 55%, #f8e8ef 100%);
   color: #231f36;
 }
@@ -507,7 +473,7 @@
   transition: transform 0.16s, border-color 0.16s;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
 }
-.pm-wrap[data-pm-theme="light"] .pm-hex-btn {
+[data-theme="light"] .pm-hex-btn {
   background: rgba(255, 255, 255, 0.9);
   color: #231f36;
   border-color: rgba(100, 116, 139, 0.28);
@@ -526,7 +492,7 @@
   line-height: 1.48;
   margin-bottom: 10px;
 }
-.pm-wrap[data-pm-theme="light"] .pm-stat-panel {
+[data-theme="light"] .pm-stat-panel {
   background: rgba(255, 255, 255, 0.84);
 }
 .pm-stat-panel ul { margin: 4px 0 0; padding-left: 16px; }

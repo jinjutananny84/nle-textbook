@@ -174,7 +174,7 @@
     function renderEvoTab() {
       const dark = isPmDark();
       return D.EVO_CHAINS.map(ch => `
-        <div class="pm-evo-chain">
+        <div class="pm-evo-chain" data-meadow="${dark ? 'dark' : 'light'}">
           <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG(dark) : ''}</div>
           <div class="pm-evo-head">
             <strong>${esc(ch.title)}</strong>
@@ -452,15 +452,14 @@
 
       const pmDark = isPmDark();
       container.innerHTML = `
-        <div class="pm-wrap" data-pm-theme="${pmDark ? 'dark' : 'light'}">
-          <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG(pmDark) : ''}</div>
+        <div class="pm-wrap">
           <div class="pm-hero">
             <div>
               <h1>Pokedrug <span class="pm-hero-sub">Antibiotics · Battle Card &amp; Pokémon Meadow</span></h1>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับโหมดสว่าง/มืดเฉพาะหน้า Pokedrug (ไม่เปลี่ยนธีมหลักของเว็บ)">
-                ${pmDark ? 'Dark Meadow' : 'Light Meadow'}
+              <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับสีฉากหลังทุ่งหญ้าในกล่อง Evolution (ไม่เปลี่ยนพื้นหลังส่วนอื่นของเว็บ)">
+                ${pmDark ? 'Box: Dark Meadow' : 'Box: Light Meadow'}
               </button>
               <div class="pm-progress-pill" title="ความจำ Pokedrug (ซิงก์อัตโนมัติในบัญชีของคุณ)">
                 <span>จำได้ <b>${st.done}/${st.total}</b> (${st.pct}%)</span>
