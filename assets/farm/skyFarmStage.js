@@ -1,7 +1,6 @@
-/* Sky Garden Farm — 3-Layer Per-Zone Progressive Reveal Stage, Preview Mode & Fullscreen Modal */
+/* Sky Garden Farm — Frameless Monument Valley SVG Stage, Preview Mode & Fullscreen Modal (v3) */
 (function () {
   let _uidSeq = 0;
-  let _preloaded = false;
   let _previewMode = 'live'; // 'live' | '0' | '50' | '100' | 'mixed'
   let _previewOpen = false;
   let _modalEl = null;
@@ -15,15 +14,11 @@
       .replace(/"/g, '&quot;');
   }
 
-  function preloadFarmLayers() {
-    if (_preloaded || !window.SKY_FARM_CONFIG) return;
-    _preloaded = true;
-    const layers = window.SKY_FARM_CONFIG.FARM_LAYERS;
-    [layers.tier1, layers.tier2, layers.tier3].forEach(src => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = src;
-    });
+  function isDarkNow() {
+    const dt = document.documentElement.dataset.theme;
+    if (dt === 'dark') return true;
+    if (dt === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
 
   function computeEffectiveZoneStats(liveStats, previewMode) {
@@ -49,43 +44,14 @@
   }
 
   function renderStageHTML({ stats, focusCh = '', compact = false, showPreview = true }) {
-    preloadFarmLayers();
     const cfg = window.SKY_FARM_CONFIG;
     const uid = 'sf' + (++_uidSeq);
+    const dark = isDarkNow();
     const eff = computeEffectiveZoneStats(stats, _previewMode);
     const pctMap = {};
     cfg.FARM_ZONES_CONFIG.forEach(z => { pctMap[z.id] = eff[z.id].pct; });
 
-    const t2Ellipses = cfg.FARM_ZONES_CONFIG.map(z => {
-      const on = eff[z.id].pct >= cfg.FARM_TIER_THRESHOLDS.tier2Min;
-      return `<ellipse class="sf-mask-el" data-sf-mask2="${z.id}" cx="${z.mask.cx}" cy="${z.mask.cy}" rx="${z.mask.rx}" ry="${z.mask.ry}" fill="#ffffff" filter="url(#soft-feather-${uid})" style="opacity:${on ? 1 : 0}"/>`;
-    }).join('');
-
-    const t3Ellipses = cfg.FARM_ZONES_CONFIG.map(z => {
-      const on = eff[z.id].pct >= cfg.FARM_TIER_THRESHOLDS.tier3Min;
-      return `<ellipse class="sf-mask-el" data-sf-mask3="${z.id}" cx="${z.mask.cx}" cy="${z.mask.cy}" rx="${z.mask.rx}" ry="${z.mask.ry}" fill="#ffffff" filter="url(#soft-feather-${uid})" style="opacity:${on ? 1 : 0}"/>`;
-    }).join('');
-
-    const layersSvg = `<svg class="sf-layers-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monument Valley Floating Sky Garden Farm">
-      <defs>
-        <filter id="soft-feather-${uid}" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1240" height="1240">
-          <feGaussianBlur stdDeviation="24"/>
-        </filter>
-        <mask id="farm-tier2-mask-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
-          <rect x="0" y="0" width="1000" height="1000" fill="#000000"/>
-          ${t2Ellipses}
-        </mask>
-        <mask id="farm-tier3-mask-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
-          <rect x="0" y="0" width="1000" height="1000" fill="#000000"/>
-          ${t3Ellipses}
-        </mask>
-      </defs>
-      <image href="${cfg.FARM_LAYERS.tier1}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/>
-      <image href="${cfg.FARM_LAYERS.tier2}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice" mask="url(#farm-tier2-mask-${uid})"/>
-      <image href="${cfg.FARM_LAYERS.tier3}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice" mask="url(#farm-tier3-mask-${uid})"/>
-    </svg>`;
-
-    const ambientSvg = window.SKY_FARM_AMBIENT.renderAmbientSVG(pctMap, uid);
+    const svgArt = window.SKY_FARM_AMBIENT.renderSkyFarmSVG(pctMap, { dark, uid });
     const interactiveHtml = window.SKY_FARM_BADGE.renderZoneButtonsHTML(cfg.FARM_ZONES_CONFIG, eff, { focusCh, compact });
 
     const previewHtml = showPreview ? `<div class="sf-pv-wrap${_previewOpen ? ' is-open' : ''}${_previewMode !== 'live' ? ' is-active' : ''}" data-sf-pv-wrap>
@@ -100,16 +66,17 @@
       </div>
     </div>` : '';
 
-    return `<div class="sf-stage${compact ? ' is-compact' : ''}" data-sf-stage>
-      ${layersSvg}
-      ${ambientSvg}
+    return `<div class="sf-stage${compact ? ' is-compact' : ''}${dark ? ' is-dark' : ' is-light'}" data-sf-stage>
+      <div class="sf-stage-art">${svgArt}</div>
       ${interactiveHtml}
+      <button type="button" class="sf-ida-hit" data-sf-ida title="ทักทายน้อง Ida ✦" aria-label="น้อง Ida"></button>
       ${previewHtml}
     </div>`;
   }
 
   function renderCardHTML({ mode = 'home', focusCh = '', stats }) {
     const cfg = window.SKY_FARM_CONFIG;
+    const dark = isDarkNow();
     const z = focusCh ? cfg.BY_CH_ID[focusCh] : null;
     const st = z && stats && stats.byCh ? (stats.byCh[z.chId] || { known: 0, total: 0, pct: 0 }) : null;
     const known = stats ? stats.known : 0;
@@ -130,7 +97,7 @@
       mode === 'home' ? `<a class="btn small sf-act-btn" href="#/db">💊 Drug &amp; Bug ↗</a>` : ''
     ].filter(Boolean).join('');
 
-    return `<section class="sf-card ${mode === 'home' ? 'is-home' : ''}${z ? ' is-single' : ''}" data-sf-card>
+    return `<section class="sf-frameless ${mode === 'home' ? 'is-home' : ''}${z ? ' is-single' : ''}${dark ? ' is-dark' : ' is-light'}" data-sf-card>
       <div class="sf-card-hd">
         <div class="sf-card-meta">
           <span class="sf-card-pill">${badgeTxt}</span>
@@ -138,14 +105,14 @@
         </div>
         <div class="sf-card-acts">${actions}</div>
       </div>
-      <div class="sf-frame">
+      <div class="sf-cloud-wrap">
         ${renderStageHTML({ stats, focusCh, compact: false, showPreview: true })}
       </div>
     </section>`;
   }
 
   function renderDrawerHTML({ stats, focusCh = '' }) {
-    return `<div class="sf-drawer-frame">
+    return `<div class="sf-drawer-frameless">
       ${renderStageHTML({ stats, focusCh, compact: true, showPreview: false })}
       <button type="button" class="sf-drawer-fs-btn" data-sf-expand title="ขยายสวนลอยฟ้าเต็มจอ">⤢ เต็มจอ</button>
     </div>`;
@@ -156,18 +123,21 @@
     const cfg = window.SKY_FARM_CONFIG;
     const eff = computeEffectiveZoneStats(liveStats, _previewMode);
 
+    let anyTopT3 = false;
+    let centerT3 = false;
+
     cfg.FARM_ZONES_CONFIG.forEach(z => {
       const st = eff[z.id];
       const tier = cfg.tierOf(st.pct);
+      if (tier >= 3 && (z.id === 'MSK' || z.id === 'B10' || z.id === 'B5')) anyTopT3 = true;
+      if (tier >= 3 && (z.id === 'B4' || z.id === 'B10')) centerT3 = true;
 
-      const m2 = stageEl.querySelector(`[data-sf-mask2="${z.id}"]`);
-      if (m2) m2.style.opacity = st.pct >= cfg.FARM_TIER_THRESHOLDS.tier2Min ? '1' : '0';
-
-      const m3 = stageEl.querySelector(`[data-sf-mask3="${z.id}"]`);
-      if (m3) m3.style.opacity = st.pct >= cfg.FARM_TIER_THRESHOLDS.tier3Min ? '1' : '0';
-
-      const t3fx = stageEl.querySelector(`[data-sf-tier3-fx="${z.id}"]`);
-      if (t3fx) t3fx.classList.toggle('is-on', tier >= 3);
+      stageEl.querySelectorAll(`[data-sf-t2="${z.id}"]`).forEach(el => {
+        el.style.opacity = tier >= 2 ? '1' : '0';
+      });
+      stageEl.querySelectorAll(`[data-sf-t3="${z.id}"]`).forEach(el => {
+        el.style.opacity = tier >= 3 ? '1' : '0';
+      });
 
       const badge = stageEl.querySelector(`[data-sf-badge="${z.id}"]`);
       if (badge) {
@@ -193,17 +163,13 @@
       }
     });
 
-    // Update pond sparkle density for B6 & B9
-    ['b6', 'b9'].forEach(cls => {
-      const zId = cls.toUpperCase();
-      const tier = cfg.tierOf(eff[zId].pct);
-      stageEl.querySelectorAll(`[data-sf-spark="${cls}"]`).forEach(sp => {
-        const minT = Number(sp.getAttribute('data-min-tier') || 1);
-        sp.classList.toggle('is-on', tier >= minT);
-      });
+    stageEl.querySelectorAll('[data-sf-aurora]').forEach(el => {
+      el.style.opacity = anyTopT3 ? '1' : '0';
+    });
+    stageEl.querySelectorAll('[data-sf-center-t3]').forEach(el => {
+      el.style.opacity = centerT3 ? '1' : '0';
     });
 
-    // Sync preview control state
     const pvWrap = stageEl.querySelector('[data-sf-pv-wrap]');
     if (pvWrap) {
       pvWrap.classList.toggle('is-open', _previewOpen);
@@ -222,6 +188,20 @@
     }
   }
 
+  function showMiniToast(msg) {
+    let el = document.getElementById('sfMiniToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'sfMiniToast';
+      el.className = 'sf-mini-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
   function closeFullscreenModal() {
     if (_modalEl) {
       _modalEl.remove();
@@ -234,6 +214,7 @@
   function openFullscreenModal({ stats, focusCh = '', onPick }) {
     closeFullscreenModal();
     const cfg = window.SKY_FARM_CONFIG;
+    const dark = isDarkNow();
     const effLive = computeEffectiveZoneStats(stats, 'live');
     let t2Count = 0, t3Count = 0;
     cfg.FARM_ZONES_CONFIG.forEach(z => {
@@ -243,7 +224,7 @@
     });
 
     const modal = document.createElement('div');
-    modal.className = 'sf-modal';
+    modal.className = `sf-modal${dark ? ' is-dark' : ' is-light'}`;
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', 'สวนลอยฟ้าจำยา & เชื้อ เต็มจอ');
@@ -316,7 +297,6 @@
   function bindStage(root, { stats, focusCh = '', onPick } = {}) {
     if (!root) return;
 
-    // 1. Zone clicks (badges, island hotspots, and "ดูฟาร์มใหญ่รวม" reset button)
     root.querySelectorAll('[data-hdz]').forEach(el => {
       el.onclick = () => {
         const zid = el.getAttribute('data-hdz');
@@ -325,7 +305,13 @@
       };
     });
 
-    // 2. Sync hover highlight between island hotspot & badge
+    root.querySelectorAll('[data-sf-ida]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        showMiniToast('น้อง Ida ขยิบตาให้กำลังใจ! ✦ สู้ ๆ นะคะ');
+      };
+    });
+
     root.querySelectorAll('[data-sf-stage]').forEach(stage => {
       const setHover = (zoneId, on) => {
         const hit = stage.querySelector(`[data-sf-zone="${zoneId}"]`);
@@ -350,7 +336,6 @@
         badge.onblur = () => setHover(zId, false);
       });
 
-      // 3. Preview mode collapsible toggle & option buttons
       const pvTog = stage.querySelector('[data-sf-pv-toggle]');
       if (pvTog) {
         pvTog.onclick = e => {
@@ -368,7 +353,6 @@
       });
     });
 
-    // 4. Expand Fullscreen button
     root.querySelectorAll('[data-sf-expand]').forEach(btn => {
       btn.onclick = e => {
         e.stopPropagation();
@@ -377,15 +361,7 @@
     });
   }
 
-  // Kick off eager image preloading once scripts are ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', preloadFarmLayers, { once: true });
-  } else {
-    preloadFarmLayers();
-  }
-
   window.SKY_FARM = {
-    preloadFarmLayers,
     renderCardHTML,
     renderDrawerHTML,
     renderStageHTML,

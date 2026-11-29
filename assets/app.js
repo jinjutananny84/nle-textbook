@@ -3403,7 +3403,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v124</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v125</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5227,10 +5227,10 @@
     },
     {
       key: 'skyGardenDrugFarm',
-      title: 'สวนลอยฟ้า Monument Valley 3 ชั้น (Sky Garden 12 โซน + แอนิเมชัน + เต็มจอ + พรีวิว)',
+      title: 'สวนลอยฟ้า Monument Valley ไร้กรอบ (Light & Dark + สัตว์ 3–4 ตัว + น้อง Ida ขยิบตา + T2/T3)',
       area: 'หน้าแรก (#/) + Drug & Bug (#/db) + Drill (#/drill) + หน้าต่างย่อขยายมุมซ้ายบน',
-      desc: 'อัปเกรดฟาร์มจำยา & เชื้อเป็นสวนลอยฟ้า 1:1 แบบ 3 เลเยอร์ (0–39%, 40–79%, 80–100%) เปิดเผยแต่ละโซนแยกกันด้วย Soft Radial Mask พร้อมแอนิเมชันน้ำตก ผิวน้ำ ซากุระ ผึ้ง หิ่งห้อย ป้ายเปอร์เซ็นต์ 3 ระดับ โหมดขยายเต็มจอ และปุ่มพรีวิวระดับฟาร์ม',
-      added: 'v122'
+      desc: 'สวนลอยฟ้า Monument Valley เรขาคณิตมินิมอลไร้กรอบ (ขอบสี่เหลี่ยมฟุ้งกลืนเมฆ) รองรับทั้ง Light (Cloud Citadel) และ Dark (Obsidian Midnight) มีสัตว์รายละเอียด 3–4 ตัวตั้งแต่ 0% น้อง Ida ขยิบตาบนสะพานกลาง อัปเกรด T2 (สายไฟ/ลูกสัตว์/เถาดอกไม้) และ T3 (ออโรร่า/ลูกบาศก์ลอย/มงกุฎ+Totem) พร้อมโหมดเต็มจอและปุ่มพรีวิว',
+      added: 'v125'
     }
   ];
   var _onOwnerChange = [];

@@ -1,26 +1,18 @@
 /* ==========================================================================
-   Monument Valley Floating Sky Garden Farm (Owner-Only Draft · skyGardenDrugFarm)
+   Monument Valley Floating Sky Garden Farm v3 (Frameless in Clouds · Light & Dark)
+   Owner-Only Draft · skyGardenDrugFarm
    ========================================================================== */
 
-/* Card Container — Harmonized with dark navy/indigo Monument Valley UI */
-.sf-card {
-  margin: 10px 0 18px;
-  padding: 12px 14px 14px;
-  border-radius: 20px;
-  background: linear-gradient(160deg, rgba(19, 27, 51, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
-  border: 1px solid rgba(173, 232, 224, 0.28);
-  box-shadow:
-    0 14px 36px rgba(6, 10, 26, 0.48),
-    0 0 28px rgba(255, 168, 212, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
+/* Frameless Container — ZERO outer card box or solid border */
+.sf-frameless {
+  margin: 8px 0 18px;
+  padding: 2px 0 4px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
-html:not([data-theme="dark"]) .sf-card {
-  background: linear-gradient(160deg, #16203c 0%, #10182e 100%);
-  border-color: rgba(159, 226, 218, 0.36);
-}
-.sf-card.is-home {
-  margin: 6px 0 16px;
+.sf-frameless.is-home {
+  margin: 4px 0 16px;
 }
 
 .sf-card-hd {
@@ -29,7 +21,9 @@ html:not([data-theme="dark"]) .sf-card {
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-bottom: 10px;
+  max-width: 720px;
+  margin: 0 auto 6px;
+  padding: 0 6px;
 }
 .sf-card-meta {
   min-width: 0;
@@ -43,24 +37,24 @@ html:not([data-theme="dark"]) .sf-card {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  background: linear-gradient(90deg, rgba(75, 227, 194, 0.18), rgba(255, 158, 199, 0.2));
-  border: 1px solid rgba(255, 192, 221, 0.3);
-  color: #fde8f3;
-  margin-bottom: 3px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--accent);
+  margin-bottom: 2px;
 }
 .sf-card-hd h3 {
   margin: 0;
-  font-size: 0.97em;
+  font-size: 0.96em;
   line-height: 1.38;
-  color: #f8fafc;
+  color: var(--fg);
 }
 .sf-card-hd h3 b {
-  color: #7ef2da;
+  color: var(--accent);
 }
 .sf-card-hd h3 small {
   font-size: 11.5px;
   font-weight: 500;
-  color: rgba(226, 232, 240, 0.72);
+  color: var(--muted);
 }
 .sf-card-acts {
   display: inline-flex;
@@ -68,10 +62,12 @@ html:not([data-theme="dark"]) .sf-card {
   align-items: center;
   gap: 6px;
 }
-.sf-card .sf-act-btn {
-  background: rgba(30, 41, 70, 0.85);
-  color: #f1f5f9;
-  border: 1px solid rgba(148, 228, 215, 0.32);
+.sf-act-btn {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
   border-radius: 999px;
   padding: 5px 11px;
   font-size: 11.5px;
@@ -80,60 +76,55 @@ html:not([data-theme="dark"]) .sf-card {
   text-decoration: none;
   transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
-.sf-card .sf-act-btn:hover {
+.sf-act-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 168, 212, 0.72);
-  background: rgba(42, 56, 94, 0.95);
+  border-color: var(--accent);
 }
 
-/* Luminous Pastel Frame around the 1:1 Stage */
-.sf-frame {
+/* Frameless Cloud Stage Wrapper */
+.sf-cloud-wrap {
   position: relative;
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
-  border-radius: 16px;
-  padding: 2px;
-  background: linear-gradient(135deg, rgba(110, 231, 216, 0.62) 0%, rgba(255, 174, 214, 0.62) 52%, rgba(165, 216, 255, 0.6) 100%);
-  box-shadow:
-    0 12px 32px rgba(7, 11, 28, 0.55),
-    0 0 26px rgba(110, 231, 216, 0.16),
-    0 0 38px rgba(255, 168, 212, 0.14);
 }
-.sf-card.is-single .sf-frame {
-  max-width: 560px;
+.sf-frameless.is-single .sf-cloud-wrap {
+  max-width: 600px;
 }
 
-/* Locked 1:1 Square Stage (pixel-aligned across inline, drawer & fullscreen) */
+/* Locked 1:1 Stage — Art layer uses 4-sided rectangular feather so edges dissolve seamlessly into page bg */
 .sf-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #dbeeff;
   isolation: isolate;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.sf-layers-svg,
-.sf-ambient-svg {
+.sf-stage-art {
   position: absolute;
   inset: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  z-index: 1;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.sf-layers-svg {
   width: 100%;
   height: 100%;
   display: block;
 }
-.sf-layers-svg {
-  z-index: 1;
-}
-.sf-mask-el {
-  transition: opacity 0.8s ease;
-}
-.sf-ambient-svg {
-  z-index: 2;
-  pointer-events: none;
+.sf-tier-layer {
+  transition: opacity 0.65s ease;
 }
 
 /* Clickable Island Hitboxes + Soft Pastel Hover Halo */
@@ -162,9 +153,9 @@ html:not([data-theme="dark"]) .sf-card {
   opacity: 0;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 182, 222, 0.28) 46%,
-    rgba(110, 231, 216, 0.14) 72%,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(242, 132, 182, 0.22) 48%,
+    rgba(94, 234, 212, 0.12) 74%,
     rgba(255, 255, 255, 0) 100%
   );
   transform: scale(0.92);
@@ -180,14 +171,29 @@ html:not([data-theme="dark"]) .sf-card {
 .sf-zone-hit.is-focus .sf-zone-halo {
   opacity: 0.85;
   transform: scale(1.02);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.52);
+  box-shadow: inset 0 0 0 2px rgba(94, 234, 212, 0.6);
 }
 
-/* Interactive Monument Valley Frosted Progress Badges */
+/* Interactive Princess Ida Click Hitbox */
+.sf-ida-hit {
+  position: absolute;
+  left: 55.6%;
+  top: 37.2%;
+  width: 6.5%;
+  height: 8.5%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 7;
+}
+
+/* Interactive Monument Valley Frosted Progress Badges (sit outside art mask so corners stay 100% crisp) */
 .sf-badge-layer {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
 }
 .sf-badge {
@@ -200,97 +206,98 @@ html:not([data-theme="dark"]) .sf-card {
   padding: 3px 8px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: clamp(9.5px, 1.55vw, 11.5px);
+  font-size: clamp(9.5px, 1.45vw, 11.5px);
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
-  color: #ffffff;
-  background: rgba(30, 35, 54, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 4px 12px rgba(10, 14, 30, 0.38);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .sf-badge.is-compact {
-  padding: 2px 6px;
-  font-size: 9px;
+  padding: 2px 5.5px;
+  font-size: 8.8px;
   gap: 2px;
 }
-.sf-badge .sf-b-lbl {
-  color: #ffffff;
-  letter-spacing: 0.01em;
-}
-.sf-badge .sf-b-dot {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.85em;
-}
-.sf-badge .sf-b-pct {
-  color: #ffb8d9;
-}
 
-/* Tier 2 (40%–79%): Mint-teal & pastel pink luminous border glow */
-.sf-badge.sf-t2 {
-  background: rgba(24, 34, 56, 0.88);
-  border-color: rgba(75, 227, 194, 0.88);
-  box-shadow:
-    0 4px 14px rgba(10, 18, 36, 0.42),
-    0 0 12px rgba(75, 227, 194, 0.42),
-    0 0 18px rgba(255, 158, 199, 0.28);
+/* Light Mode Badges */
+.sf-stage.is-light .sf-badge.sf-t1 {
+  background: rgba(255, 255, 255, 0.86);
+  color: #1b2736;
+  border: 1px solid rgba(43, 122, 120, 0.26);
+  box-shadow: 0 4px 12px rgba(27, 48, 66, 0.14);
 }
-.sf-badge.sf-t2 .sf-b-pct {
-  color: #6ef5d8;
-}
+.sf-stage.is-light .sf-badge.sf-t1 .sf-b-dot { color: rgba(27, 39, 54, 0.38); }
+.sf-stage.is-light .sf-badge.sf-t1 .sf-b-pct { color: #c85c75; }
 
-/* Tier 3 (80%–100%): Radiant warm-gold pastel border + subtle shimmer + ✦ */
-.sf-badge.sf-t3 {
-  background: linear-gradient(125deg, rgba(46, 36, 26, 0.9) 0%, rgba(36, 30, 52, 0.92) 55%, rgba(56, 42, 24, 0.9) 100%);
-  border-color: #ffd166;
-  box-shadow:
-    0 4px 16px rgba(18, 14, 28, 0.45),
-    0 0 14px rgba(255, 209, 102, 0.58),
-    inset 0 0 8px rgba(255, 232, 163, 0.22);
-  overflow: visible;
+.sf-stage.is-light .sf-badge.sf-t2 {
+  background: rgba(255, 255, 255, 0.94);
+  color: #15313b;
+  border: 1.5px solid #2b9aa8;
+  box-shadow: 0 4px 14px rgba(43, 154, 168, 0.28);
 }
-.sf-badge.sf-t3::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 999px;
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 244, 196, 0.42) 50%, transparent 80%);
-  background-size: 220% 100%;
-  animation: sfBadgeShimmer 3.6s ease-in-out infinite;
-  pointer-events: none;
+.sf-stage.is-light .sf-badge.sf-t2 .sf-b-dot { color: rgba(21, 49, 59, 0.38); }
+.sf-stage.is-light .sf-badge.sf-t2 .sf-b-pct { color: #1c7c79; }
+
+.sf-stage.is-light .sf-badge.sf-t3 {
+  background: linear-gradient(135deg, rgba(255, 251, 235, 0.96), rgba(255, 241, 246, 0.95));
+  color: #3b2615;
+  border: 1.5px solid #de9e3b;
+  box-shadow: 0 4px 16px rgba(222, 158, 59, 0.36);
 }
-.sf-badge.sf-t3 .sf-b-pct {
-  color: #ffe28a;
+.sf-stage.is-light .sf-badge.sf-t3 .sf-b-dot { color: rgba(59, 38, 21, 0.38); }
+.sf-stage.is-light .sf-badge.sf-t3 .sf-b-pct { color: #b87414; }
+
+/* Dark Mode Badges */
+.sf-stage.is-dark .sf-badge.sf-t1 {
+  background: rgba(21, 30, 52, 0.86);
+  color: #eef2ff;
+  border: 1px solid rgba(155, 176, 222, 0.3);
+  box-shadow: 0 4px 14px rgba(4, 8, 22, 0.48);
 }
+.sf-stage.is-dark .sf-badge.sf-t1 .sf-b-dot { color: rgba(238, 242, 255, 0.45); }
+.sf-stage.is-dark .sf-badge.sf-t1 .sf-b-pct { color: #f284b6; }
+
+.sf-stage.is-dark .sf-badge.sf-t2 {
+  background: rgba(18, 34, 54, 0.9);
+  color: #eef2ff;
+  border: 1.5px solid rgba(94, 234, 212, 0.88);
+  box-shadow: 0 4px 16px rgba(94, 234, 212, 0.3);
+}
+.sf-stage.is-dark .sf-badge.sf-t2 .sf-b-dot { color: rgba(238, 242, 255, 0.45); }
+.sf-stage.is-dark .sf-badge.sf-t2 .sf-b-pct { color: #5eead4; }
+
+.sf-stage.is-dark .sf-badge.sf-t3 {
+  background: linear-gradient(135deg, rgba(44, 34, 24, 0.94), rgba(34, 28, 54, 0.94));
+  color: #fffbeb;
+  border: 1.5px solid #ffd97d;
+  box-shadow: 0 4px 18px rgba(255, 217, 125, 0.45);
+}
+.sf-stage.is-dark .sf-badge.sf-t3 .sf-b-dot { color: rgba(255, 251, 235, 0.45); }
+.sf-stage.is-dark .sf-badge.sf-t3 .sf-b-pct { color: #ffd97d; }
+
 .sf-badge .sf-b-star {
-  color: #ffd166;
+  color: #e6a825;
   font-size: 0.95em;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(255, 209, 102, 0.85);
+}
+.sf-stage.is-dark .sf-badge .sf-b-star {
+  color: #ffd97d;
+  text-shadow: 0 0 6px rgba(255, 217, 125, 0.85);
 }
 
-/* Hover / Focus state */
 .sf-badge:hover,
 .sf-badge.is-hover,
 .sf-badge:focus-visible {
-  transform: translate(-50%, -50%) scale(1.06);
-  z-index: 12;
-  border-color: #ffffff;
-  box-shadow:
-    0 8px 20px rgba(9, 13, 30, 0.52),
-    0 0 18px rgba(255, 178, 218, 0.55);
+  transform: translate(-50%, -50%) scale(1.07);
+  z-index: 14;
   outline: none;
 }
 .sf-badge.is-focus {
   transform: translate(-50%, -50%) scale(1.08);
-  z-index: 11;
-  box-shadow:
-    0 0 0 2px rgba(110, 231, 216, 0.85),
-    0 8px 20px rgba(9, 13, 30, 0.52);
+  z-index: 13;
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(9, 13, 30, 0.35);
 }
 
 /* Compact Hover Tooltip */
@@ -311,18 +318,12 @@ html:not([data-theme="dark"]) .sf-card {
   line-height: 1.35;
   text-align: center;
   white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(5, 8, 20, 0.55);
+  box-shadow: 0 8px 22px rgba(5, 8, 20, 0.45);
   transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 20;
+  z-index: 22;
 }
-.sf-b-tip b {
-  color: #fde8f3;
-  font-weight: 700;
-}
-.sf-b-tip em {
-  font-style: normal;
-  color: #7ef2da;
-}
+.sf-b-tip b { color: #fde8f3; font-weight: 700; }
+.sf-b-tip em { font-style: normal; color: #7ef2da; }
 .sf-badge.tip-bottom .sf-b-tip {
   bottom: auto;
   top: calc(100% + 7px);
@@ -334,15 +335,13 @@ html:not([data-theme="dark"]) .sf-card {
   opacity: 1;
   transform: translate(-50%, 0);
 }
-.sf-stage.is-compact .sf-b-tip {
-  display: none;
-}
+.sf-stage.is-compact .sf-b-tip { display: none; }
 
 /* Built-in Collapsible Preview Mode Toggle */
 .sf-pv-wrap {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   z-index: 9;
   display: flex;
   flex-direction: column;
@@ -355,32 +354,38 @@ html:not([data-theme="dark"]) .sf-card {
   gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(20, 27, 48, 0.78);
+  border: 1px solid rgba(43, 122, 120, 0.28);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #f8fafc;
+  color: #1b2736;
   font: inherit;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(10, 14, 30, 0.35);
+  box-shadow: 0 4px 14px rgba(10, 14, 30, 0.14);
   transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.sf-stage.is-dark .sf-pv-toggle {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(20, 27, 48, 0.82);
+  color: #f8fafc;
+  box-shadow: 0 4px 14px rgba(10, 14, 30, 0.35);
 }
 .sf-pv-toggle:hover {
   transform: translateY(-1px);
-  border-color: rgba(110, 231, 216, 0.78);
-  background: rgba(25, 34, 60, 0.92);
+  border-color: var(--accent);
 }
 .sf-pv-wrap.is-active .sf-pv-toggle {
-  border-color: #ffd166;
+  border-color: #de9e3b;
+}
+.sf-stage.is-dark .sf-pv-wrap.is-active .sf-pv-toggle {
+  border-color: #ffd97d;
   color: #fff3c4;
-  box-shadow: 0 4px 16px rgba(255, 209, 102, 0.32);
 }
-.sf-pv-ic {
-  color: #ffd166;
-  font-size: 11px;
-}
+.sf-pv-ic { color: #de9e3b; font-size: 11px; }
+.sf-stage.is-dark .sf-pv-ic { color: #ffd97d; }
+
 .sf-pv-menu {
   display: none;
   flex-wrap: wrap;
@@ -388,19 +393,23 @@ html:not([data-theme="dark"]) .sf-card {
   gap: 4px;
   padding: 5px;
   border-radius: 12px;
-  background: rgba(16, 22, 42, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(148, 228, 215, 0.36);
+  border: 1px solid rgba(43, 122, 120, 0.24);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+}
+.sf-stage.is-dark .sf-pv-menu {
+  background: rgba(16, 22, 42, 0.92);
+  border-color: rgba(148, 228, 215, 0.34);
   box-shadow: 0 10px 26px rgba(6, 10, 26, 0.5);
 }
-.sf-pv-wrap.is-open .sf-pv-menu {
-  display: flex;
-}
+.sf-pv-wrap.is-open .sf-pv-menu { display: flex; }
+
 .sf-pv-opt {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(34, 44, 74, 0.72);
-  color: #e2e8f0;
+  border: 1px solid rgba(43, 122, 120, 0.18);
+  background: rgba(238, 244, 245, 0.85);
+  color: #1b2736;
   border-radius: 999px;
   padding: 3px 9px;
   font: inherit;
@@ -409,48 +418,77 @@ html:not([data-theme="dark"]) .sf-card {
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
-.sf-pv-opt:hover {
-  border-color: rgba(255, 174, 214, 0.7);
-  color: #ffffff;
+.sf-stage.is-dark .sf-pv-opt {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(34, 44, 74, 0.78);
+  color: #e2e8f0;
 }
 .sf-pv-opt.on {
-  background: linear-gradient(120deg, #4be3c2 0%, #ff9ec7 100%);
+  background: #2b7a78;
   border-color: transparent;
-  color: #0f172a;
+  color: #ffffff;
   font-weight: 700;
 }
+.sf-stage.is-dark .sf-pv-opt.on {
+  background: linear-gradient(120deg, #5eead4 0%, #f284b6 100%);
+  color: #091822;
+}
 
-/* Top-Left Floating Drawer Frame */
-.sf-drawer-frame {
+/* Frameless Top-Left Floating Reading Drawer */
+.sf-drawer-frameless {
   position: relative;
-  border-radius: 12px;
-  padding: 1.5px;
-  background: linear-gradient(135deg, rgba(110, 231, 216, 0.55), rgba(255, 174, 214, 0.55));
+  background: transparent;
+}
+.hd-drawer-win:has(.sf-drawer-frameless) {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 .sf-drawer-fs-btn {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 8px;
+  right: 8px;
   z-index: 9;
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(20, 27, 48, 0.8);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
   backdrop-filter: blur(6px);
-  color: #f8fafc;
+  color: var(--fg);
   font: inherit;
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
 }
-.sf-drawer-fs-btn:hover {
-  border-color: #6ef5d8;
+.sf-drawer-fs-btn:hover { border-color: var(--accent); }
+
+/* Mini Toast for Princess Ida */
+.sf-mini-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(18, 26, 48, 0.94);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  color: #eef2ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 10px 28px rgba(4, 8, 22, 0.45);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.sf-mini-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
-/* Expanded Fullscreen Modal */
-body.sf-modal-open {
-  overflow: hidden;
-}
+/* Expanded Fullscreen Modal (Frameless in Clouds, Light & Dark aware) */
+body.sf-modal-open { overflow: hidden; }
 .sf-modal {
   position: fixed;
   inset: 0;
@@ -463,9 +501,12 @@ body.sf-modal-open {
 .sf-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(8, 12, 26, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(238, 244, 245, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.sf-modal.is-dark .sf-modal-backdrop {
+  background: rgba(10, 15, 30, 0.86);
 }
 .sf-modal-shell {
   position: relative;
@@ -473,7 +514,7 @@ body.sf-modal-open {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: 96vw;
   max-height: 96vh;
 }
@@ -485,9 +526,15 @@ body.sf-modal-open {
   justify-content: space-between;
   gap: 8px 12px;
   padding: 8px 14px;
-  border-radius: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(43, 122, 120, 0.22);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  color: #1b2736;
+}
+.sf-modal.is-dark .sf-modal-bar {
   background: rgba(18, 25, 48, 0.9);
-  border: 1px solid rgba(154, 228, 218, 0.34);
+  border-color: rgba(94, 234, 212, 0.3);
   box-shadow: 0 10px 28px rgba(4, 8, 22, 0.5);
   color: #f8fafc;
 }
@@ -498,42 +545,25 @@ body.sf-modal-open {
   gap: 6px 12px;
   font-size: 12.5px;
 }
-.sf-modal-title {
-  font-weight: 700;
-  color: #fde8f3;
-}
-.sf-modal-stat b {
-  color: #7ef2da;
-}
-.sf-modal-tiers {
-  font-size: 11.5px;
-  color: rgba(226, 232, 240, 0.78);
-}
-.sf-modal-tiers b {
-  color: #ffd166;
-}
-.sf-modal-acts {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+.sf-modal-title { font-weight: 700; }
+.sf-modal-stat b { color: var(--accent); }
+.sf-modal-tiers { font-size: 11.5px; opacity: 0.78; }
+.sf-modal-tiers b { color: #de9e3b; }
+.sf-modal.is-dark .sf-modal-tiers b { color: #ffd97d; }
+.sf-modal-acts { display: inline-flex; align-items: center; gap: 6px; }
 .sf-modal-btn {
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(34, 45, 78, 0.85);
-  color: #f8fafc;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--fg);
   border-radius: 999px;
   padding: 5px 11px;
   font: inherit;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.16s ease, border-color 0.16s ease;
 }
 .sf-modal-btn:hover,
-.sf-modal-btn.on {
-  border-color: #6ef5d8;
-  background: rgba(45, 62, 104, 0.96);
-}
+.sf-modal-btn.on { border-color: var(--accent); }
 .sf-modal-x {
   width: 30px;
   height: 30px;
@@ -549,18 +579,9 @@ body.sf-modal-open {
   height: min(88vh, 92vw);
   max-width: 88vh;
   max-height: 88vh;
-  border-radius: 18px;
-  padding: 2px;
-  background: linear-gradient(135deg, rgba(110, 231, 216, 0.68) 0%, rgba(255, 174, 214, 0.68) 52%, rgba(165, 216, 255, 0.65) 100%);
-  box-shadow:
-    0 24px 64px rgba(3, 6, 18, 0.72),
-    0 0 36px rgba(110, 231, 216, 0.18),
-    0 0 44px rgba(255, 168, 212, 0.16);
   overflow: hidden;
 }
-.sf-modal-viewport.is-zoomed {
-  overflow: auto;
-}
+.sf-modal-viewport.is-zoomed { overflow: auto; }
 .sf-modal-stage-wrap {
   width: 100%;
   height: 100%;
@@ -572,239 +593,74 @@ body.sf-modal-open {
 }
 
 /* ==========================================================================
-   Living Ambient Animations (GPU-friendly transform/opacity)
+   Monument Valley Ambient & Character Animations (GPU-friendly)
    ========================================================================== */
-
-/* 1. Drifting Pastel Clouds */
-.sf-cloud {
-  will-change: transform, opacity;
-  animation: sfCloudDrift 22s ease-in-out infinite alternate;
-}
-.sf-c2 { animation-duration: 26s; animation-direction: alternate-reverse; }
-.sf-c3 { animation-duration: 24s; animation-delay: -6s; }
-.sf-c4 { animation-duration: 28s; animation-delay: -11s; animation-direction: alternate-reverse; }
-
-@keyframes sfCloudDrift {
-  0%   { transform: translate3d(-16px, 0, 0); opacity: 0.55; }
-  50%  { transform: translate3d(10px, -4px, 0); opacity: 0.78; }
-  100% { transform: translate3d(24px, 3px, 0); opacity: 0.58; }
-}
-
-/* 2. Flowing Water & Waterfalls */
-.sf-wf-stream {
-  stroke-dasharray: 12 18;
-  opacity: 0.58;
-  animation: sfWaterfallFlow 1.75s linear infinite;
-}
-.sf-wf-s2 { animation-duration: 1.45s; opacity: 0.7; }
-.sf-wf-s3 { animation-duration: 2.05s; opacity: 0.48; }
-.sf-wf-mist {
-  opacity: 0.36;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfFoamPulse 2.4s ease-in-out infinite;
-}
-.sf-wf-m2 { animation-duration: 2.9s; }
-
-@keyframes sfWaterfallFlow {
-  0%   { stroke-dashoffset: 30; }
-  100% { stroke-dashoffset: 0; }
-}
-@keyframes sfFoamPulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.28; }
-  50%      { transform: scale(1.12); opacity: 0.52; }
-}
-
-/* 3. Rippling Ponds & Sparkles */
-.sf-ripple {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfPondRipple 4.4s ease-out infinite;
-}
-.sf-r2 { animation-delay: 1.6s; }
-.sf-r3 { animation-delay: 2.9s; animation-duration: 5s; }
-
-@keyframes sfPondRipple {
-  0%   { transform: scale(0.45); opacity: 0; }
-  18%  { opacity: 0.52; }
-  100% { transform: scale(1.28); opacity: 0; }
-}
-
-.sf-pond-spark {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.sf-pond-spark.is-on {
-  opacity: 1;
-}
-.sf-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfTwinkle 2.8s ease-in-out infinite;
-}
-@keyframes sfTwinkle {
-  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.22; }
-  50%      { transform: scale(1.15) rotate(45deg); opacity: 0.92; }
-}
-
-/* 4. Monument Bridge Mint-Teal Light Pulse */
-.sf-bridge-glow {
-  stroke-dasharray: 28 320;
-  stroke-dashoffset: 348;
-  opacity: 0;
-  filter: drop-shadow(0 0 6px rgba(110, 231, 216, 0.85));
-  animation: sfBridgeTravel 7.5s ease-in-out infinite;
+@keyframes sfFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sfCubeFloat { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+@keyframes sfCloud1 { 0% { transform: translateX(-16px); } 100% { transform: translateX(20px); } }
+@keyframes sfCloud2 { 0% { transform: translateX(18px); } 100% { transform: translateX(-16px); } }
+@keyframes sfWfFlow { 0% { stroke-dashoffset: 28; } 100% { stroke-dashoffset: 0; } }
+@keyframes sfPulse { 0%, 100% { opacity: 0.48; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes sfRipple { 0% { transform: scale(0.48); opacity: 0; } 24% { opacity: 0.55; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes sfPetal { 0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; } 20% { opacity: 0.88; } 100% { transform: translate(20px, 46px) rotate(210deg); opacity: 0; } }
+@keyframes sfSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes sfSwim { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes sfSwimR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+@keyframes sfBee {
+  0% { transform: translate(-14px, -6px); }
+  33% { transform: translate(12px, -16px); }
+  66% { transform: translate(18px, 6px); }
+  100% { transform: translate(-14px, -6px); }
 }
 @keyframes sfBridgeTravel {
-  0%, 52%  { stroke-dashoffset: 348; opacity: 0; }
-  62%      { opacity: 0.72; }
-  90%      { stroke-dashoffset: -40; opacity: 0.68; }
-  100%     { stroke-dashoffset: -40; opacity: 0; }
+  0%, 50% { stroke-dashoffset: 280; opacity: 0; }
+  62% { opacity: 0.9; }
+  92% { stroke-dashoffset: -30; opacity: 0.8; }
+  100% { stroke-dashoffset: -30; opacity: 0; }
+}
+@keyframes sfIdaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes sfIdaWinkOpen { 0%, 74%, 84%, 100% { opacity: 1; } 76%, 82% { opacity: 0; } }
+@keyframes sfIdaWinkArc  { 0%, 74%, 84%, 100% { opacity: 0; } 76%, 82% { opacity: 1; } }
+@keyframes sfIdaSpark {
+  0%, 73%, 87%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  79% { opacity: 1; transform: scale(1.15) rotate(25deg); }
 }
 
-/* 5. Drifting Sakura Petals (B4) */
-.sf-petal {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfPetalFloat 6.2s ease-in-out infinite;
-}
-.sf-p2 { animation-delay: -1.4s; animation-duration: 7.1s; }
-.sf-p3 { animation-delay: -2.8s; animation-duration: 5.8s; }
-.sf-p4 { animation-delay: -4.1s; animation-duration: 6.8s; }
-.sf-p5 { animation-delay: -5.2s; animation-duration: 7.5s; }
+.sf-cloud-1 { animation: sfCloud1 22s ease-in-out infinite alternate; }
+.sf-cloud-2 { animation: sfCloud2 28s ease-in-out infinite alternate; }
+.sf-crystal { transform-box: fill-box; transform-origin: center; animation: sfFloat 3.6s ease-in-out infinite; }
+.sf-cube    { transform-box: fill-box; transform-origin: center; animation: sfCubeFloat 4.8s ease-in-out infinite; }
+.sf-wf-stream { stroke-dasharray: 10 18; animation: sfWfFlow 1.6s linear infinite; }
+.sf-pulse   { transform-box: fill-box; transform-origin: center; animation: sfPulse 3.2s ease-in-out infinite; }
+.sf-ripple  { transform-box: fill-box; transform-origin: center; animation: sfRipple 4.4s ease-out infinite; }
+.sf-petal   { transform-box: fill-box; transform-origin: center; animation: sfPetal 6.2s ease-in-out infinite; }
+.sf-spin    { transform-box: fill-box; transform-origin: center; animation: sfSpin 14s linear infinite; }
+.sf-halo    { transform-box: fill-box; transform-origin: center; animation: sfSpin 26s linear infinite; }
+.sf-bee     { animation: sfBee 5.5s ease-in-out infinite; }
+.sf-swim    { animation: sfSwim 5.2s ease-in-out infinite; }
+.sf-swim-r  { animation: sfSwimR 5.6s ease-in-out infinite; }
+.sf-bridge-glow { stroke-dasharray: 28 260; stroke-dashoffset: 280; animation: sfBridgeTravel 7s ease-in-out infinite; }
 
-@keyframes sfPetalFloat {
-  0%   { transform: translate3d(0, -14px, 0) rotate(0deg); opacity: 0; }
-  15%  { opacity: 0.88; }
-  55%  { transform: translate3d(16px, 24px, 0) rotate(140deg); opacity: 0.78; }
-  100% { transform: translate3d(-8px, 56px, 0) rotate(290deg); opacity: 0; }
-}
+.sf-ida-body     { animation: sfIdaBob 3.4s ease-in-out infinite; }
+.sf-ida-eye-open { animation: sfIdaWinkOpen 4.4s ease-in-out infinite; }
+.sf-ida-eye-wink { animation: sfIdaWinkArc 4.4s ease-in-out infinite; }
+.sf-ida-spark    { transform-box: fill-box; transform-origin: center; animation: sfIdaSpark 4.4s ease-in-out infinite; }
 
-/* 6. Orbiting Golden Bee Motes (B10) */
-.sf-bee {
-  animation: sfBeeOrbit 5.8s ease-in-out infinite;
-}
-.sf-b2 { animation-delay: -2.1s; animation-duration: 6.6s; animation-direction: reverse; }
-.sf-b3 { animation-delay: -3.7s; animation-duration: 5.2s; }
-
-@keyframes sfBeeOrbit {
-  0%   { transform: translate3d(-18px, -8px, 0); }
-  25%  { transform: translate3d(10px, -20px, 0); }
-  50%  { transform: translate3d(24px, 2px, 0); }
-  75%  { transform: translate3d(-4px, 14px, 0); }
-  100% { transform: translate3d(-18px, -8px, 0); }
-}
-
-/* 7. Warm Lantern Glow + Fireflies (Parasit) */
-.sf-lantern-halo {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfLanternPulse 3.4s ease-in-out infinite;
-}
-@keyframes sfLanternPulse {
-  0%, 100% { transform: scale(0.9); opacity: 0.58; }
-  50%      { transform: scale(1.15); opacity: 0.92; }
-}
-
-.sf-firefly {
-  animation: sfFireflyDrift 4.8s ease-in-out infinite;
-}
-.sf-ff2 { animation-delay: -1.3s; animation-duration: 5.4s; }
-.sf-ff3 { animation-delay: -2.6s; animation-duration: 4.3s; }
-.sf-ff4 { animation-delay: -3.8s; animation-duration: 5.9s; }
-
-@keyframes sfFireflyDrift {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
-  35%      { transform: translate3d(10px, -12px, 0); opacity: 0.95; }
-  70%      { transform: translate3d(-8px, -20px, 0); opacity: 0.45; }
-}
-
-/* 8. Tier 3 Starlight & Crystal Pulse */
-.sf-crystal-fx {
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-.sf-crystal-fx.is-on {
-  opacity: 1;
-}
-.sf-crystal-halo {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfCrystalPulse 3.2s ease-in-out infinite;
-}
-.sf-crystal-star {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sfTwinkle 2.6s ease-in-out infinite;
-}
-.sf-crystal-orb {
-  animation: sfOrbFloat 3.8s ease-in-out infinite;
-}
-.sf-co2 { animation-delay: -1.2s; }
-.sf-co3 { animation-delay: -2.4s; }
-
-@keyframes sfCrystalPulse {
-  0%, 100% { transform: scale(0.85); opacity: 0.45; }
-  50%      { transform: scale(1.22); opacity: 0.88; }
-}
-@keyframes sfOrbFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
-  50%      { transform: translate3d(0, -7px, 0); opacity: 0.95; }
-}
-
-@keyframes sfBadgeShimmer {
-  0%   { background-position: 180% 0; }
-  100% { background-position: -80% 0; }
-}
-
-/* Responsive tweaks for smaller screens */
 @media (max-width: 600px) {
-  .sf-card {
-    padding: 10px 10px 12px;
-    border-radius: 16px;
-  }
-  .sf-badge {
-    padding: 2px 6px;
-    font-size: 9px;
-  }
-  .sf-pv-toggle {
-    padding: 3px 8px;
-    font-size: 10px;
-  }
-  .sf-modal-bar {
-    width: 94vw;
-    padding: 7px 10px;
-  }
-  .sf-modal-viewport {
-    width: 94vw;
-    height: 94vw;
-    max-width: 94vw;
-    max-height: 78vh;
-  }
+  .sf-badge { padding: 2px 6px; font-size: 9px; }
+  .sf-pv-toggle { padding: 3px 8px; font-size: 10px; }
+  .sf-modal-bar { width: 94vw; padding: 7px 10px; border-radius: 14px; }
+  .sf-modal-viewport { width: 94vw; height: 94vw; max-width: 94vw; max-height: 78vh; }
 }
 
-/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  .sf-cloud,
-  .sf-wf-stream,
-  .sf-wf-mist,
-  .sf-ripple,
-  .sf-twinkle,
-  .sf-bridge-glow,
-  .sf-petal,
-  .sf-bee,
-  .sf-lantern-halo,
-  .sf-firefly,
-  .sf-crystal-halo,
-  .sf-crystal-star,
-  .sf-crystal-orb,
-  .sf-badge.sf-t3::after {
+  .sf-cloud-1, .sf-cloud-2, .sf-crystal, .sf-cube, .sf-wf-stream,
+  .sf-pulse, .sf-ripple, .sf-petal, .sf-spin, .sf-halo, .sf-bee,
+  .sf-swim, .sf-swim-r, .sf-bridge-glow, .sf-ida-body,
+  .sf-ida-eye-open, .sf-ida-eye-wink, .sf-ida-spark {
     animation: none !important;
   }
-  .sf-mask-el,
-  .sf-zone-halo,
-  .sf-badge,
-  .sf-b-tip {
+  .sf-tier-layer, .sf-zone-halo, .sf-badge, .sf-b-tip {
     transition: none !important;
   }
 }

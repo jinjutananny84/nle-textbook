@@ -1,4 +1,4 @@
-/* Sky Garden Farm — Zone Config, Chapter Mapping & Tier Thresholds */
+/* Sky Garden Farm — Zone Config, Chapter Mapping & Tier Thresholds (v3 Monument Valley Minimal) */
 (function () {
   const FARM_ZONES_CONFIG = [
     {
@@ -7,39 +7,35 @@
       label: 'MSK',
       zoneName: 'น้ำตกสายรุ้ง & ป่าเมเปิ้ล',
       icon: '🍁',
-      badge: { x: 22, y: 16 },
-      mask: { cx: 185, cy: 235, rx: 205, ry: 220 },
-      fx: { type: 'waterfall', anchorX: 15, anchorY: 22 }
+      badge: { x: 21, y: 20 },
+      mask: { cx: 185, cy: 230, rx: 165, ry: 170 }
     },
     {
       id: 'Repro',
       chId: 'kt-repro',
       label: 'Repro',
-      zoneName: 'เล้าไก่แดง & ลูกเจี๊ยบ',
+      zoneName: 'โรงนาแดง & ลูกเจี๊ยบ',
       icon: '🐔',
       badge: { x: 33, y: 47 },
-      mask: { cx: 335, cy: 405, rx: 115, ry: 100 },
-      fx: { type: 'barn', anchorX: 33, anchorY: 39 }
+      mask: { cx: 335, cy: 415, rx: 95, ry: 85 }
     },
     {
       id: 'B10',
       chId: 'b10',
       label: 'B10',
-      zoneName: 'ศาลาคริสตัล ทานตะวัน & รังผึ้ง',
+      zoneName: 'ศาลาโดมทานตะวัน & ผึ้ง',
       icon: '🐝',
       badge: { x: 52, y: 26 },
-      mask: { cx: 520, cy: 175, rx: 155, ry: 145 },
-      fx: { type: 'sunflower-bees', anchorX: 54, anchorY: 16 }
+      mask: { cx: 530, cy: 195, rx: 135, ry: 120 }
     },
     {
       id: 'B5',
       chId: 'b5',
       label: 'B5',
-      zoneName: 'ทุ่งแกะ & หมาป่าเนียน',
+      zoneName: 'ลานแกะ & หมาป่าเนียน',
       icon: '🐑',
-      badge: { x: 83, y: 37 },
-      mask: { cx: 830, cy: 260, rx: 175, ry: 145 },
-      fx: { type: 'meadow', anchorX: 82, anchorY: 25 }
+      badge: { x: 82, y: 36 },
+      mask: { cx: 820, cy: 275, rx: 145, ry: 125 }
     },
     {
       id: 'B6',
@@ -47,19 +43,17 @@
       label: 'B6',
       zoneName: 'สระเป็ดสะพานไม้ & ดอกบัว',
       icon: '🦆',
-      badge: { x: 17, y: 70 },
-      mask: { cx: 175, cy: 585, rx: 175, ry: 145 },
-      fx: { type: 'duck-pond', anchorX: 19, anchorY: 60 }
+      badge: { x: 18, y: 69 },
+      mask: { cx: 185, cy: 600, rx: 145, ry: 105 }
     },
     {
       id: 'B4',
       chId: 'b4',
       label: 'B4',
-      zoneName: 'ซากุระกลางฟ้า & สะพานพาสเทล',
+      zoneName: 'ลานซากุระกลางฟ้า',
       icon: '🌸',
       badge: { x: 49, y: 61 },
-      mask: { cx: 490, cy: 535, rx: 105, ry: 100 },
-      fx: { type: 'sakura', anchorX: 49, anchorY: 52 }
+      mask: { cx: 495, cy: 525, rx: 85, ry: 85 }
     },
     {
       id: 'RS',
@@ -67,19 +61,17 @@
       label: 'RS',
       zoneName: 'หอคอยชมพูคริสตัล',
       icon: '🏡',
-      badge: { x: 69, y: 64 },
-      mask: { cx: 690, cy: 540, rx: 100, ry: 130 },
-      fx: { type: 'tower', anchorX: 69, anchorY: 52 }
+      badge: { x: 69, y: 63 },
+      mask: { cx: 690, cy: 520, rx: 85, ry: 115 }
     },
     {
       id: 'B3',
       chId: 'b3',
       label: 'B3',
-      zoneName: 'ทุ่งวัวนม & สวนแอปเปิล',
+      zoneName: 'ทุ่งวัวนม & สวนผลไม้',
       icon: '🐄',
-      badge: { x: 86, y: 63 },
-      mask: { cx: 860, cy: 550, rx: 130, ry: 120 },
-      fx: { type: 'cow-meadow', anchorX: 85, anchorY: 55 }
+      badge: { x: 86, y: 62 },
+      mask: { cx: 845, cy: 565, rx: 115, ry: 95 }
     },
     {
       id: 'B7',
@@ -87,19 +79,17 @@
       label: 'B7',
       zoneName: 'คอกหมูชมพู & ทุ่งดอกไม้',
       icon: '🐷',
-      badge: { x: 16, y: 93 },
-      mask: { cx: 175, cy: 830, rx: 175, ry: 150 },
-      fx: { type: 'pig-pen', anchorX: 17, anchorY: 82 }
+      badge: { x: 17, y: 92 },
+      mask: { cx: 190, cy: 820, rx: 135, ry: 105 }
     },
     {
       id: 'Parasit',
       chId: 'kt-parasit',
       label: 'Parasit',
-      zoneName: 'ม้านั่งโคมไฟ & หิ่งห้อย',
+      zoneName: 'บันไดโคมไฟ & หิ่งห้อย',
       icon: '🦋',
       badge: { x: 36, y: 73 },
-      mask: { cx: 365, cy: 655, rx: 95, ry: 95 },
-      fx: { type: 'lantern-bench', anchorX: 38, anchorY: 61 }
+      mask: { cx: 372, cy: 655, rx: 85, ry: 85 }
     },
     {
       id: 'B9',
@@ -108,8 +98,7 @@
       zoneName: 'สระปลาคราฟ & บัวเรืองแสง',
       icon: '🐟',
       badge: { x: 54, y: 93 },
-      mask: { cx: 540, cy: 840, rx: 170, ry: 140 },
-      fx: { type: 'koi-pond', anchorX: 54, anchorY: 82 }
+      mask: { cx: 545, cy: 824, rx: 140, ry: 100 }
     },
     {
       id: 'B8',
@@ -117,24 +106,16 @@
       label: 'B8',
       zoneName: 'กังหันลม & แปลงพืชสวน',
       icon: '🥕',
-      badge: { x: 82, y: 93 },
-      mask: { cx: 820, cy: 810, rx: 165, ry: 150 },
-      fx: { type: 'crops', anchorX: 82, anchorY: 80 }
+      badge: { x: 82, y: 92 },
+      mask: { cx: 812, cy: 810, rx: 135, ry: 105 }
     }
   ];
 
   const FARM_TIER_THRESHOLDS = {
-    tier2Min: 40, // 40% - 79% -> sky-farm-tier2.jpg
-    tier3Min: 80  // 80% - 100% -> sky-farm-tier3.jpg
+    tier2Min: 40, // 40% - 79% -> Tier 2 (Flourishing)
+    tier3Min: 80  // 80% - 100% -> Tier 3 (Celestial Sanctuary)
   };
 
-  const FARM_LAYERS = {
-    tier1: 'assets/farm/sky-farm-tier1.jpg',
-    tier2: 'assets/farm/sky-farm-tier2.jpg',
-    tier3: 'assets/farm/sky-farm-tier3.jpg'
-  };
-
-  // Mixed preview distribution showcasing all 3 tiers simultaneously across the 12 islands
   const MIXED_PREVIEW_PCT = {
     MSK: 92,
     Repro: 58,
@@ -174,7 +155,6 @@
   window.SKY_FARM_CONFIG = {
     FARM_ZONES_CONFIG,
     FARM_TIER_THRESHOLDS,
-    FARM_LAYERS,
     MIXED_PREVIEW_PCT,
     PREVIEW_MODES,
     BY_CH_ID,
