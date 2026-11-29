@@ -3343,7 +3343,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v115</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v116</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -7057,9 +7057,9 @@
             <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
           </linearGradient>
           <radialGradient id="chtTreeGlow-${u}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fef9c3" stop-opacity="${isReading ? '.38' : '.2'}"/>
-            <stop offset="55%" stop-color="#fef08a" stop-opacity="${isReading ? '.14' : '.06'}"/>
-            <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#03091a" stop-opacity="${isReading ? '.72' : '.52'}"/>
+            <stop offset="58%" stop-color="#071430" stop-opacity="${isReading ? '.38' : '.22'}"/>
+            <stop offset="100%" stop-color="#071430" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="chtMtnL-${u}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#e0f2fe" stop-opacity=".58"/>
@@ -7073,7 +7073,7 @@
           <linearGradient id="chtSoilT-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3b5a"/><stop offset="100%" stop-color="#122642"/></linearGradient>
           <linearGradient id="chtSoilS-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f233d"/><stop offset="100%" stop-color="#081426"/></linearGradient>
           <filter id="chtBlur-${u}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6.5"/></filter>
-          <filter id="chtTreeSep-${u}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#fef9c3" flood-opacity=".5"/></filter>
+          <filter id="chtTreeSep-${u}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#03091a" flood-opacity=".82"/></filter>
           <clipPath id="chtClip-${u}"><circle cx="100" cy="100" r="87"/></clipPath>
         </defs>
         <circle cx="100" cy="100" r="87" fill="url(#chtSky-${u})" stroke="rgba(165,243,252,.36)" stroke-width="1.3"/>
@@ -7103,7 +7103,7 @@
             <circle cx="57" cy="153" r="2" fill="#5eead4"/><circle cx="76" cy="157" r="2.2" fill="#e0f2fe"/><circle cx="115" cy="158" r="2.2" fill="#fde047"/><circle cx="139" cy="152" r="2" fill="#5eead4"/>
             <path d="M32,131 Q33,144 45,147 Q72,154 100,154 Q128,154 155,147 Q167,144 168,131 Z" fill="url(#chtSoilS-${u})"/>
             <ellipse cx="100" cy="131" rx="68" ry="18" fill="url(#chtSoilT-${u})"/>
-            <ellipse cx="100" cy="132" rx="34" ry="7" fill="#fef9c3" opacity="${isReading ? '.16' : '.08'}"/>
+            <ellipse cx="100" cy="132" rx="34" ry="7" fill="#03091a" opacity=".42"/>
             ${treeWrap(isReading ? ` filter="url(#chtTreeSep-${u})"` : '')}
           </g>
         </g>
