@@ -258,101 +258,160 @@
     `;
   }
 
-  // Soft Pokémon Meadow & Camp Scenic Backdrop (like the underwater reef tank — faint, misty & adapts to Light/Dark!)
+  // Detailed Pokémon Camp & Meadow Scenic Backdrop (for Evolution boxes & page — independent Light/Dark!)
   function renderMeadowBackdropSVG(isDark) {
     const dark = isDark != null ? isDark : (document.documentElement.dataset.theme === 'dark');
     if (dark) {
       return `
-        <svg class="pm-meadow-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <svg class="pm-meadow-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="pmSkyD" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#111632"/>
-              <stop offset="48%" stop-color="#1d244c"/>
-              <stop offset="76%" stop-color="#223b4e"/>
-              <stop offset="100%" stop-color="#16323a"/>
+              <stop offset="0%" stop-color="#131b3d"/>
+              <stop offset="48%" stop-color="#20315c"/>
+              <stop offset="76%" stop-color="#1e4d50"/>
+              <stop offset="100%" stop-color="#133836"/>
             </linearGradient>
-            <radialGradient id="pmCampGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+            <radialGradient id="pmFireD" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fb923c" stop-opacity="0.58"/>
+              <stop offset="55%" stop-color="#fde047" stop-opacity="0.22"/>
               <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <rect width="1200" height="760" fill="url(#pmSkyD)"/>
-          <!-- Soft night clouds & crescent moon -->
-          <circle cx="980" cy="110" r="36" fill="#fef08a" opacity="0.14"/>
-          <path d="M982,88 A24,24 0 1 0 1004,116 A19,19 0 1 1 982,88 Z" fill="#fef08a" opacity="0.55"/>
-          <g fill="#33416e" opacity="0.35">
-            <circle cx="210" cy="150" r="46"/><circle cx="265" cy="140" r="56"/><circle cx="325" cy="155" r="40"/>
-            <circle cx="760" cy="175" r="50"/><circle cx="825" cy="160" r="62"/><circle cx="885" cy="178" r="42"/>
+          <rect width="1000" height="320" fill="url(#pmSkyD)"/>
+          <g fill="#e0f2fe" opacity="0.55">
+            <circle cx="95" cy="36" r="1.4"/><circle cx="285" cy="28" r="1.1"/><circle cx="465" cy="42" r="1.5"/>
+            <circle cx="640" cy="26" r="1.2"/><circle cx="810" cy="38" r="1.4"/><circle cx="955" cy="64" r="1.1"/>
           </g>
-          <!-- Distant misty mountains -->
-          <path d="M0,470 Q190,340 400,440 T820,420 T1200,450 L1200,760 L0,760 Z" fill="#1b3048" opacity="0.72"/>
-          <!-- Calm twilight lake -->
-          <ellipse cx="640" cy="520" rx="290" ry="38" fill="#2a5d76" opacity="0.48"/>
-          <!-- Rolling night grass hills -->
-          <path d="M0,510 Q280,455 580,530 T1200,500 L1200,760 L0,760 Z" fill="#1c4a48" opacity="0.82"/>
-          <path d="M0,585 Q340,530 700,600 T1200,565 L1200,760 L0,760 Z" fill="#173e3e" opacity="0.9"/>
-          <!-- Little Poké-Camp Tent silhouette (left) -->
-          <g transform="translate(155,512)" opacity="0.62">
-            <circle cx="24" cy="16" r="44" fill="url(#pmCampGlow)"/>
-            <path d="M-38,24 Q0,-22 38,24 Z" fill="#3b4d75"/>
-            <path d="M-12,24 Q0,2 12,24 Z" fill="#fde047" opacity="0.65"/>
-            <line x1="-28" y1="12" x2="28" y2="12" stroke="#93c5fd" stroke-opacity="0.4" stroke-width="2"/>
-            <circle cx="0" cy="12" r="4" fill="#e0f2fe" opacity="0.5"/>
+          <circle cx="912" cy="48" r="24" fill="#fef08a" opacity="0.14"/>
+          <path d="M908,34 A15,15 0 1 0 922,52 A12,12 0 1 1 908,34 Z" fill="#fef08a" opacity="0.72"/>
+          <g fill="#2e3f73" opacity="0.52">
+            <circle cx="110" cy="112" r="38"/><circle cx="158" cy="94" r="52"/><circle cx="212" cy="108" r="42"/><circle cx="255" cy="122" r="30"/>
+            <circle cx="675" cy="106" r="42"/><circle cx="732" cy="84" r="60"/><circle cx="792" cy="96" r="48"/><circle cx="842" cy="114" r="34"/>
           </g>
-          <!-- Minimal geometric trees & sleeping silhouette -->
-          <g fill="#235c56" opacity="0.68">
-            <polygon points="940,515 918,560 962,560"/><polygon points="940,492 924,528 956,528"/>
-            <polygon points="1010,500 984,552 1036,552"/><polygon points="1010,474 990,516 1030,516"/>
-            <polygon points="78,525 58,566 98,566"/>
+          <g fill="#425894" opacity="0.32"><circle cx="158" cy="88" r="36"/><circle cx="732" cy="78" r="44"/></g>
+          <path d="M775,54 Q790,42 802,52 Q816,40 832,50 Q816,52 802,60 Q788,53 775,54 Z" fill="#0f172a" opacity="0.45"/>
+          <path d="M0,198 Q140,126 300,178 T640,162 T900,175 L1000,158 L1000,320 L0,320 Z" fill="#18324d" opacity="0.75"/>
+          <path d="M0,214 Q210,160 440,202 T860,188 T1000,206 L1000,320 L0,320 Z" fill="#1d4057" opacity="0.72"/>
+          <ellipse cx="620" cy="226" rx="235" ry="24" fill="#2a6b86" opacity="0.55"/>
+          <g stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round">
+            <line x1="540" y1="224" x2="592" y2="224"/><line x1="635" y1="230" x2="700" y2="230"/><line x1="590" y1="235" x2="628" y2="235"/>
           </g>
-          <!-- Gentle fireflies / floating spores -->
-          <g fill="#fef08a" opacity="0.45">
-            <circle cx="290" cy="410" r="3"/><circle cx="480" cy="360" r="2.2"/><circle cx="720" cy="430" r="3.2"/>
-            <circle cx="880" cy="380" r="2.5"/><circle cx="1060" cy="450" r="2.8"/><circle cx="380" cy="540" r="2.4"/>
+          <path d="M0,224 Q240,188 510,236 T1000,210 L1000,320 L0,320 Z" fill="#1e594f" opacity="0.9"/>
+          <path d="M0,264 Q310,230 650,274 T1000,248 L1000,320 L0,320 Z" fill="#164740" opacity="0.95"/>
+          <g fill="#236459" opacity="0.82">
+            <polygon points="935,154 912,212 958,212"/><polygon points="935,134 918,174 952,174"/>
+            <polygon points="972,170 952,220 992,220"/><polygon points="972,152 958,186 986,186"/>
+            <polygon points="894,178 878,216 910,216"/>
+            <polygon points="36,184 18,224 54,224"/><polygon points="66,192 52,226 80,226"/>
+          </g>
+          <g transform="translate(810,204)">
+            <circle cx="52" cy="36" r="46" fill="url(#pmFireD)"/>
+            <path d="M-36,28 Q0,-22 36,28 Z" fill="#3a4f7a"/>
+            <path d="M-34,28 Q0,-20 0,28 Z" fill="#4b6396" opacity="0.6"/>
+            <path d="M-12,28 Q0,4 12,28 Z" fill="#fde047" opacity="0.72"/>
+            <line x1="-26" y1="14" x2="26" y2="14" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="2"/>
+            <circle cx="0" cy="14" r="4" fill="#e0f2fe" opacity="0.75"/>
+            <g transform="translate(52,32)">
+              <rect x="-11" y="-6" width="22" height="12" rx="4" fill="#1e293b"/>
+              <rect x="-13" y="-8" width="26" height="3" rx="1.5" fill="#475569"/>
+              <path d="M-6,12 Q0,1 6,12 Z" fill="#f97316"/><path d="M-3,12 Q0,5 3,12 Z" fill="#fef08a"/>
+              <path class="pm-spore" d="M-4,-11 Q-7,-19 -2,-25 M3,-12 Q6,-20 2,-26" fill="none" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g transform="translate(756,258)" opacity="0.88">
+            <circle cx="0" cy="0" r="11" fill="#e2e8f0"/><circle cx="-8" cy="-3" r="6" fill="#cbd5e1"/><circle cx="7" cy="-3" r="6" fill="#f8fafc"/>
+            <circle cx="-10" cy="2" r="5" fill="#334155"/><circle cx="-12" cy="1.5" r="1" fill="#fef08a"/>
+            <circle cx="28" cy="7" r="8.5" fill="#cbd5e1"/><circle cx="22" cy="8" r="4" fill="#334155"/>
+          </g>
+          <g transform="translate(888,266)" opacity="0.82">
+            <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
+            <path d="M-6,0 A6,6 0 0 1 6,0 Z" fill="#ef4444"/>
+            <line x1="-6" y1="0" x2="6" y2="0" stroke="#1e293b" stroke-width="1.4"/>
+            <circle cx="0" cy="0" r="1.8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+          </g>
+          <g>
+            <g class="pm-spore" transform="translate(748,136)" opacity="0.72"><circle cx="0" cy="0" r="6.5" fill="#f8fafc" opacity="0.85"/><circle cx="0" cy="2" r="2.5" fill="#4ade80"/></g>
+            <g class="pm-spore-2" transform="translate(876,112)" opacity="0.65"><circle cx="0" cy="0" r="5" fill="#fef9c3" opacity="0.85"/><circle cx="0" cy="1.5" r="2" fill="#22c55e"/></g>
+            <circle class="pm-spore" cx="932" cy="144" r="2.8" fill="#fef08a"/><circle class="pm-spore-2" cx="695" cy="168" r="2.4" fill="#fef08a"/>
+          </g>
+          <g stroke="#297567" stroke-width="2" stroke-linecap="round" opacity="0.75">
+            <path d="M24,320 Q20,298 14,288 M32,320 Q36,296 42,286 M740,320 Q736,298 730,290 M748,320 Q754,300 760,292 M840,320 Q836,295 828,286 M940,320 Q945,296 954,286"/>
+          </g>
+          <g opacity="0.75">
+            <circle cx="778" cy="296" r="2.6" fill="#fef08a"/><circle cx="816" cy="290" r="2.4" fill="#f9a8d4"/>
+            <circle cx="912" cy="298" r="2.6" fill="#5eead4"/><circle cx="62" cy="298" r="2.4" fill="#fef08a"/>
           </g>
         </svg>`;
     }
     return `
-      <svg class="pm-meadow-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <svg class="pm-meadow-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="pmSkyL" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#c8e9f7"/>
-            <stop offset="46%" stop-color="#e5f4f7"/>
-            <stop offset="72%" stop-color="#edf7ea"/>
-            <stop offset="100%" stop-color="#d5efd4"/>
+            <stop offset="0%" stop-color="#87cff2"/>
+            <stop offset="46%" stop-color="#d4effa"/>
+            <stop offset="74%" stop-color="#c3ecc0"/>
+            <stop offset="100%" stop-color="#7ec982"/>
           </linearGradient>
         </defs>
-        <rect width="1200" height="760" fill="url(#pmSkyL)"/>
-        <!-- Fluffy Let's Go Pikachu/Eevee style pastel clouds -->
-        <g fill="#ffffff" opacity="0.72">
-          <circle cx="240" cy="175" r="58"/><circle cx="310" cy="150" r="76"/><circle cx="385" cy="172" r="56"/>
-          <circle cx="620" cy="140" r="68"/><circle cx="700" cy="122" r="88"/><circle cx="785" cy="148" r="62"/>
-          <circle cx="990" cy="195" r="52"/><circle cx="1055" cy="182" r="64"/>
+        <rect width="1000" height="320" fill="url(#pmSkyL)"/>
+        <g fill="#ffffff" opacity="0.18">
+          <polygon points="180,0 260,0 140,320 60,320"/><polygon points="710,0 810,0 670,320 570,320"/>
         </g>
-        <!-- Distant soft blue-mint mountains -->
-        <path d="M0,455 Q210,335 430,430 T850,410 T1200,445 L1200,760 L0,760 Z" fill="#a8d5e2" opacity="0.45"/>
-        <!-- Soft pastel lake -->
-        <ellipse cx="640" cy="515" rx="300" ry="38" fill="#8fd3e8" opacity="0.45"/>
-        <!-- Rolling sunlit green grass meadow hills -->
-        <path d="M0,505 Q290,448 590,525 T1200,492 L1200,760 L0,760 Z" fill="#9cd99b" opacity="0.55"/>
-        <path d="M0,578 Q350,522 710,596 T1200,558 L1200,760 L0,760 Z" fill="#7ec984" opacity="0.58"/>
-        <!-- Soft Poké-Camp Tent silhouette (left) -->
-        <g transform="translate(155,508)" opacity="0.58">
-          <path d="M-38,24 Q0,-22 38,24 Z" fill="#ffffff"/>
-          <path d="M-12,24 Q0,2 12,24 Z" fill="#5e9ec2" opacity="0.7"/>
-          <line x1="-28" y1="12" x2="28" y2="12" stroke="#5e9ec2" stroke-opacity="0.55" stroke-width="2"/>
-          <circle cx="0" cy="12" r="4.2" fill="#5e9ec2" opacity="0.6"/>
+        <g fill="#ffffff" opacity="0.88">
+          <circle cx="115" cy="116" r="42"/><circle cx="168" cy="92" r="60"/><circle cx="226" cy="108" r="48"/><circle cx="272" cy="126" r="34"/>
+          <circle cx="680" cy="108" r="46"/><circle cx="742" cy="80" r="68"/><circle cx="808" cy="96" r="54"/><circle cx="860" cy="118" r="38"/>
         </g>
-        <!-- Minimal pastel trees & fluffy wooloo-like meadow dots -->
-        <g fill="#6eb87c" opacity="0.52">
-          <polygon points="940,508 916,556 964,556"/><polygon points="940,484 922,522 958,522"/>
-          <polygon points="1012,492 984,548 1040,548"/><polygon points="1012,466 990,510 1034,510"/>
-          <polygon points="78,518 56,562 100,562"/>
+        <g fill="#dbeeff" opacity="0.45"><ellipse cx="188" cy="134" rx="88" ry="16"/><ellipse cx="766" cy="128" rx="98" ry="18"/></g>
+        <path d="M775,54 Q790,42 802,52 Q816,40 832,50 Q816,52 802,60 Q788,53 775,54 Z" fill="#334155" opacity="0.42"/>
+        <path d="M0,196 Q140,124 300,176 T640,160 T900,172 L1000,155 L1000,320 L0,320 Z" fill="#8bc7df" opacity="0.52"/>
+        <path d="M0,212 Q210,158 440,200 T860,186 T1000,204 L1000,320 L0,320 Z" fill="#77bdd4" opacity="0.45"/>
+        <ellipse cx="620" cy="224" rx="235" ry="24" fill="#6cc2e6" opacity="0.58"/>
+        <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">
+          <line x1="540" y1="222" x2="592" y2="222"/><line x1="635" y1="228" x2="700" y2="228"/><line x1="590" y1="233" x2="628" y2="233"/>
         </g>
-        <!-- Tiny floating white dandelion spores (like Pokémon Camp!) -->
-        <g fill="#ffffff" opacity="0.78">
-          <circle cx="280" cy="390" r="4"/><circle cx="470" cy="340" r="3"/><circle cx="730" cy="405" r="4.2"/>
-          <circle cx="885" cy="355" r="3.4"/><circle cx="1055" cy="425" r="3.8"/><circle cx="385" cy="520" r="3.2"/>
+        <path d="M0,222 Q240,186 510,234 T1000,208 L1000,320 L0,320 Z" fill="#7fd080" opacity="0.82"/>
+        <path d="M0,262 Q310,228 650,272 T1000,246 L1000,320 L0,320 Z" fill="#5eb967" opacity="0.88"/>
+        <g fill="#459d5b" opacity="0.76">
+          <polygon points="935,152 912,210 958,210"/><polygon points="935,132 918,172 952,172"/>
+          <polygon points="972,168 952,218 992,218"/><polygon points="972,150 958,184 986,184"/>
+          <polygon points="894,176 878,214 910,214"/>
+          <polygon points="36,182 18,222 54,222"/><polygon points="66,190 52,224 80,224"/>
+        </g>
+        <g transform="translate(810,202)">
+          <path d="M-36,28 Q0,-22 36,28 Z" fill="#ffffff"/>
+          <path d="M-34,28 Q0,-20 0,28 Z" fill="#e2e8f0" opacity="0.6"/>
+          <path d="M-12,28 Q0,4 12,28 Z" fill="#3b82b6" opacity="0.85"/>
+          <line x1="-26" y1="14" x2="26" y2="14" stroke="#3b82b6" stroke-opacity="0.7" stroke-width="2"/>
+          <circle cx="0" cy="14" r="4" fill="#3b82b6" opacity="0.8"/>
+          <g transform="translate(52,32)">
+            <rect x="-11" y="-6" width="22" height="12" rx="4" fill="#334155"/>
+            <rect x="-13" y="-8" width="26" height="3" rx="1.5" fill="#64748b"/>
+            <path d="M-6,12 Q0,1 6,12 Z" fill="#f97316"/><path d="M-3,12 Q0,5 3,12 Z" fill="#fde047"/>
+            <path class="pm-spore" d="M-4,-11 Q-7,-19 -2,-25 M3,-12 Q6,-20 2,-26" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g transform="translate(756,256)" opacity="0.94">
+          <circle cx="0" cy="0" r="11" fill="#ffffff"/><circle cx="-8" cy="-3" r="6" fill="#f1f5f9"/><circle cx="7" cy="-3" r="6" fill="#ffffff"/>
+          <circle cx="-10" cy="2" r="5" fill="#334155"/><circle cx="-12" cy="1.5" r="1" fill="#fef08a"/>
+          <circle cx="28" cy="7" r="8.5" fill="#ffffff"/><circle cx="22" cy="8" r="4" fill="#334155"/>
+        </g>
+        <g transform="translate(888,264)" opacity="0.9">
+          <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+          <path d="M-6,0 A6,6 0 0 1 6,0 Z" fill="#ef4444"/>
+          <line x1="-6" y1="0" x2="6" y2="0" stroke="#1e293b" stroke-width="1.4"/>
+          <circle cx="0" cy="0" r="1.8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+        </g>
+        <g>
+          <g class="pm-spore" transform="translate(748,136)" opacity="0.9"><circle cx="0" cy="0" r="7" fill="#ffffff"/><circle cx="0" cy="2" r="2.6" fill="#22c55e"/></g>
+          <g class="pm-spore-2" transform="translate(876,112)" opacity="0.85"><circle cx="0" cy="0" r="5.5" fill="#ffffff"/><circle cx="0" cy="1.5" r="2.2" fill="#4ade80"/></g>
+          <circle class="pm-spore" cx="932" cy="144" r="3.4" fill="#ffffff"/><circle class="pm-spore-2" cx="695" cy="168" r="2.8" fill="#ffffff"/>
+        </g>
+        <g stroke="#3d9950" stroke-width="2" stroke-linecap="round" opacity="0.72">
+          <path d="M24,320 Q20,298 14,288 M32,320 Q36,296 42,286 M740,320 Q736,298 730,290 M748,320 Q754,300 760,292 M840,320 Q836,295 828,286 M940,320 Q945,296 954,286"/>
+        </g>
+        <g opacity="0.9">
+          <circle cx="778" cy="296" r="2.8" fill="#fef08a"/><circle cx="816" cy="290" r="2.6" fill="#f9a8d4"/>
+          <circle cx="912" cy="298" r="2.8" fill="#ffffff"/><circle cx="62" cy="298" r="2.6" fill="#fef08a"/>
         </g>
       </svg>`;
   }

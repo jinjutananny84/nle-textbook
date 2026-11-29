@@ -22,7 +22,11 @@
 
     const S = ctx.state;
     if (!S.pharmamon || typeof S.pharmamon !== 'object') S.pharmamon = {};
+    if (S.pokedrugTheme !== 'light' && S.pokedrugTheme !== 'dark') {
+      S.pokedrugTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
     const saveState = ctx.save;
+    const isPmDark = () => S.pokedrugTheme === 'dark';
 
     const ui = {
       tab: 'dex',          // dex | evo | bosses | drill
@@ -64,7 +68,7 @@
           ${m ? '<span class="pm-bc-check" title="จำได้แล้ว">✓</span>' : ''}
           <div class="pm-bc-art-bg" style="background:${gm.grad}">
             <div class="pm-bc-pattern"></div>
-            <div class="pm-card-art">${ART.renderPharmamonSVG(p)}</div>
+            <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: isPmDark() })}</div>
           </div>
           <div class="pm-bc-footer">
             <div style="min-width:0;text-align:left">
@@ -84,7 +88,7 @@
           <span class="pm-bc-crest">B${idx + 1}</span>
           <div class="pm-bc-art-bg" style="background:${gm.grad}">
             <div class="pm-bc-pattern"></div>
-            <div class="pm-card-art">${ART.renderBossSVG(b)}</div>
+            <div class="pm-card-art">${ART.renderBossSVG(b, { isDark: isPmDark() })}</div>
           </div>
           <div class="pm-bc-footer">
             <div style="min-width:0;text-align:left">
@@ -168,8 +172,10 @@
     }
 
     function renderEvoTab() {
+      const dark = isPmDark();
       return D.EVO_CHAINS.map(ch => `
         <div class="pm-evo-chain">
+          <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG(dark) : ''}</div>
           <div class="pm-evo-head">
             <strong>${esc(ch.title)}</strong>
             <span class="pm-hero-sub">${esc(ch.desc)}</span>
@@ -382,7 +388,7 @@
 
               <!-- CENTER: Large Character Stage with Clickable On-Body SE -->
               <div style="text-align:center">
-                <div style="width:230px;height:230px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true })}</div>
+                <div style="width:230px;height:230px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true, isDark: isPmDark() })}</div>
                 <div style="font-size:.74rem;opacity:.75;margin-top:4px">คลิกที่อวัยวะลายเส้นบนตัวน้อง หรือปุ่มฝั่งขวา</div>
               </div>
 
@@ -444,16 +450,22 @@
       else if (ui.tab === 'bosses') content = renderBossesTab();
       else content = renderDrillTab();
 
+      const pmDark = isPmDark();
       container.innerHTML = `
-        <div class="pm-wrap">
-          <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG() : ''}</div>
+        <div class="pm-wrap" data-pm-theme="${pmDark ? 'dark' : 'light'}">
+          <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG(pmDark) : ''}</div>
           <div class="pm-hero">
             <div>
-              <h1>Pokedrug <span class="pm-hero-sub">Antibiotics · Battle Card &amp; Bauhaus Overlap</span></h1>
+              <h1>Pokedrug <span class="pm-hero-sub">Antibiotics · Battle Card &amp; Pokémon Meadow</span></h1>
             </div>
-            <div class="pm-progress-pill" title="ความจำ Pokedrug (ซิงก์อัตโนมัติในบัญชีของคุณ)">
-              <span>จำได้ <b>${st.done}/${st.total}</b> (${st.pct}%)</span>
-              <div class="pm-prog-bar"><div class="pm-prog-fill" style="width:${st.pct}%"></div></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับโหมดสว่าง/มืดเฉพาะหน้า Pokedrug (ไม่เปลี่ยนธีมหลักของเว็บ)">
+                ${pmDark ? 'Dark Meadow' : 'Light Meadow'}
+              </button>
+              <div class="pm-progress-pill" title="ความจำ Pokedrug (ซิงก์อัตโนมัติในบัญชีของคุณ)">
+                <span>จำได้ <b>${st.done}/${st.total}</b> (${st.pct}%)</span>
+                <div class="pm-prog-bar"><div class="pm-prog-fill" style="width:${st.pct}%"></div></div>
+              </div>
             </div>
           </div>
 
@@ -472,6 +484,14 @@
     }
 
     function bind() {
+      const thBtn = container.querySelector('#pmThemeToggle');
+      if (thBtn) {
+        thBtn.onclick = () => {
+          S.pokedrugTheme = isPmDark() ? 'light' : 'dark';
+          saveState();
+          paint();
+        };
+      }
       container.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
         ui.tab = b.dataset.tab;
         if (ui.tab === 'drill' && !ui.drillQ) buildDrillQuestion();
