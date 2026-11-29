@@ -3408,7 +3408,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v130</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v131</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5169,6 +5169,13 @@
       added: 'v91'
     },
     {
+      key: 'mermaidPalaceReef',
+      title: 'ปราสาทใต้น้ำโฉมใหม่ + สะสมนางเงือก & เปลี่ยนสีน้ำ/ออโรร่า',
+      area: 'Tank ปราสาทใต้น้ำ (ทั้งกรอบขวาและโหมดขยายเต็ม)',
+      desc: 'ต้นดอกคริสตัลเรืองแสงตรงกลาง + สระบัวบนยอด + ปราสาทแผ่ด้านข้าง + เฟรมถ้ำปะการัง + ปะการังเดิมยึดติดปราสาทเป็น Default เปลี่ยนของสะสมเป็นนางเงือกและปลาที่ลอยช้า ๆ ไปมาทั้งตัวย่อและตัวเต็ม พร้อมเปลี่ยนสีน้ำและแสงออโรร่าใต้น้ำได้',
+      added: 'v131'
+    },
+    {
       key: 'noteNeonMascot',
       title: 'Sticky Note สีเขียวนีออนอ่อน + ตัวการ์ตูนมุมขวาทั้ง 2 สี',
       area: 'Sticky Note ในบทอ่าน & หน้า Notes',
@@ -5662,6 +5669,40 @@
       { name: 'Elkhorn Coral (ปะการังเขากวางใหญ่)', short: 'Elkhorn', min: 450, ic: '<path d="M16 26V11m0 7-8-9m8 6 8-9m-8 2-3-6m11 3 2-5" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>' },
       { name: 'Crystal Lotus & Whale (บัวคริสตัล + วาฬ)', short: 'Golden Whale', min: 480, ic: '<path d="M5 17q9-8 18-2 3 1 5-3l-1 6q-3 2-6 1-9 3-16-2Z" fill="#fef08a"/><circle cx="10" cy="16" r="1.2" fill="#0f172a"/><polygon points="16,4 19,8 16,11 13,8" fill="#ff7c6e" stroke="#fff" stroke-width=".8"/>' }
     ];
+    const mpMermaidIc = (tail, hair) => `<circle cx="16" cy="8.5" r="3.2" fill="#fde4cf"/><path d="M15 5.5Q9 5 7 11Q11 11 14 8.5Z" fill="${hair}"/><path d="M14 11.5h4l-1 5q2 5 7 7l-4 2q-5-2-7-7z" fill="${tail}"/>`;
+    const PALACE_SPECIES = [
+      { name: 'เงือกผมแดงหางมรกต (Ariel Emerald)', short: 'เงือกมรกต', min: 30, ic: mpMermaidIc('#10b981', '#dc2626') },
+      { name: 'ฝูงปลาการ์ตูน (Clownfish)', short: 'ปลาการ์ตูน', min: 60, ic: REEF_SPECIES[1].ic },
+      { name: 'เงือกหางไพลิน (Sapphire Mermaid)', short: 'เงือกไพลิน', min: 90, ic: mpMermaidIc('#3b82f6', '#78350f') },
+      { name: 'หมึกน้อยชมพู & ม้าน้ำทอง', short: 'หมึก & ม้าน้ำ', min: 120, ic: '<path d="M9 17c-1-9 14-9 13 0 2 3 0 6-3 4-2 3-7 3-8 0-3 2-4-1-2-4Z" fill="#f9a8d4"/><circle cx="13" cy="15" r="1.2" fill="#0f172a"/><circle cx="18" cy="15" r="1.2" fill="#0f172a"/>' },
+      { name: 'เงือกผมทองหางทับทิม (Ruby Mermaid)', short: 'เงือกทับทิม', min: 150, ic: mpMermaidIc('#ef4444', '#fde047') },
+      { name: 'ฝูงปลาขี้ตังเบ็ดฟ้า (Blue Tang)', short: 'Blue Tang', min: 180, ic: REEF_SPECIES[3].ic },
+      { name: 'เงือกหางส้มปะการัง (Sunset Mermaid)', short: 'เงือกปะการัง', min: 210, ic: mpMermaidIc('#f97316', '#c2410c') },
+      { name: 'ฝูงแมงกะพรุนเรืองแสง (Moon Jelly)', short: 'แมงกะพรุน', min: 240, ic: REEF_SPECIES[6].ic },
+      { name: 'เงือกหางชมพูมาเจนต้า (Magenta Star)', short: 'เงือกชมพู', min: 270, ic: mpMermaidIc('#ec4899', '#fde68a') },
+      { name: 'คู่ปลาผีเสื้อเหลือง (Butterflyfish)', short: 'ปลาผีเสื้อ', min: 300, ic: REEF_SPECIES[9].ic },
+      { name: 'เงือกหางม่วงอเมทิสต์ (Amethyst)', short: 'เงือกม่วง', min: 330, ic: mpMermaidIc('#9333ea', '#1e1b4b') },
+      { name: 'คู่เต่าทะเลน้อย (Sea Turtle)', short: 'เต่าทะเล', min: 360, ic: REEF_SPECIES[11].ic },
+      { name: 'เงือกหางทองประกายดาว (Sunbeam)', short: 'เงือกทอง', min: 390, ic: mpMermaidIc('#eab308', '#713f12') },
+      { name: 'คู่ปลากระเบนราหู (Manta Ray)', short: 'กระเบนราหู', min: 420, ic: REEF_SPECIES[13].ic },
+      { name: 'ปูน้อยแดง & ปลาเหลืองฟ้า', short: 'ปู & ปลาฟ้า', min: 450, ic: '<ellipse cx="16" cy="16" rx="9" ry="6" fill="#fde047"/><polygon points="7,16 3,11 3,21" fill="#38bdf8"/><line x1="14" y1="11" x2="15" y2="21" stroke="#0284c7" stroke-width="2"/><circle cx="21" cy="15" r="1.2" fill="#0f172a"/>' },
+      { name: 'ราชินีเงือกคริสตัล + วาฬทองคำ', short: 'ราชินีเงือก', min: 480, ic: REEF_SPECIES[15].ic }
+    ];
+    const PALACE_WATER_THEMES = [
+      { id: 'midnight',  name: 'Midnight Abyss',    stops: ['#07122b', '#132556', '#0e3c68', '#092344', '#041022'] },
+      { id: 'atlantica', name: 'Atlantica Blue',    stops: ['#0b4f8c', '#1270b8', '#0c5b9e', '#083a6e', '#051f42'] },
+      { id: 'emerald',   name: 'Emerald Lagoon',    stops: ['#064e54', '#0d7a78', '#0f5e6e', '#083b4a', '#041e29'] },
+      { id: 'amethyst',  name: 'Twilight Amethyst', stops: ['#1f1147', '#3b1d6e', '#2c256b', '#1a184a', '#0c0b29'] },
+      { id: 'rose',      name: 'Rose Sunset Reef',  stops: ['#3a1c4a', '#6b2c63', '#41326e', '#1e2754', '#0c132e'] }
+    ];
+    const PALACE_AURORA_THEMES = [
+      { id: 'mint',     name: 'Mint & Violet',   c1: '#6ee7b7', c2: '#e879f9', c3: '#7dd3fc' },
+      { id: 'sunbeam',  name: 'Golden Sunbeams', c1: '#fef08a', c2: '#38bdf8', c3: '#bae6fd' },
+      { id: 'sakura',   name: 'Sakura Prism',    c1: '#f9a8d4', c2: '#c084fc', c3: '#fde68a' },
+      { id: 'biocyan',  name: 'Bioluminescent',  c1: '#22d3ee', c2: '#34d399', c3: '#a5f3fc' },
+      { id: 'royal',    name: 'Stardust Royal',  c1: '#fde047', c2: '#a855f7', c3: '#60a5fa' }
+    ];
+    let reefThemeOpen = false;
     let lastUnlocked = Math.min(REEF_SPECIES.length, Math.floor(getTodaySec() / 1800));
     let reefPreviewMin = null, reefExpOpen = false, reefAutoHideOnHome = true, reefNight = false, reefPearls = 0, feedGlowTmr = null;
     const playWaterChime = (notes = [587.33, 783.99, 1046.5]) => {
@@ -6102,6 +6143,318 @@
             </g>
             <g id="reefFxLayer"></g>
           </svg>
+
+          <!-- 🧜‍♀️ โหมดปราสาทใต้น้ำโฉมใหม่ (Owner Draft: mermaidPalaceReef) — ใช้ SVG เดียวสลับ viewBox ได้ทั้งกรอบขวา 180×620 และขยายเต็ม 540×620 -->
+          <svg id="reefPalaceSvg" viewBox="180 0 180 620" preserveAspectRatio="xMidYMid slice" hidden>
+            <defs>
+              <linearGradient id="mpWaterBg" x1="0" y1="0" x2=".25" y2="1">
+                <stop id="mpW0" offset="0%" stop-color="#07122b"/><stop id="mpW1" offset="26%" stop-color="#132556"/>
+                <stop id="mpW2" offset="56%" stop-color="#0e3c68"/><stop id="mpW3" offset="84%" stop-color="#092344"/><stop id="mpW4" offset="100%" stop-color="#041022"/>
+              </linearGradient>
+              <linearGradient id="mpAurG1" x1="0" y1="0" x2=".85" y2="1"><stop id="mpA1s0" offset="0%" stop-color="#6ee7b7" stop-opacity=".76"/><stop id="mpA1s1" offset="52%" stop-color="#2dd4bf" stop-opacity=".38"/><stop id="mpA1s2" offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient>
+              <linearGradient id="mpAurG2" x1="0" y1="0" x2="1" y2="1"><stop id="mpA2s0" offset="0%" stop-color="#e879f9" stop-opacity=".54"/><stop id="mpA2s1" offset="55%" stop-color="#8b5cf6" stop-opacity=".28"/><stop id="mpA2s2" offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient>
+              <linearGradient id="mpAurG3" x1="0" y1="0" x2="0" y2="1"><stop id="mpA3s0" offset="0%" stop-color="#7dd3fc" stop-opacity=".36"/><stop id="mpA3s1" offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+              <linearGradient id="mpSunRay" x1=".2" y1="0" x2=".5" y2="1"><stop id="mpRay0" offset="0%" stop-color="#e0f2fe" stop-opacity=".3"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient>
+              <filter id="mpAurBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+              <filter id="mpSoftGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="mpTreeGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="mpSand" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde8c8"/><stop offset="100%" stop-color="#e7ba8b"/></linearGradient>
+              <linearGradient id="mpWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5da3cc"/><stop offset="100%" stop-color="#2b5a84"/></linearGradient>
+              <linearGradient id="mpSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3ca9e"/><stop offset="100%" stop-color="#cc9565"/></linearGradient>
+              <linearGradient id="mpRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#a8447a"/></linearGradient>
+              <linearGradient id="mpRoofB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+              <linearGradient id="mpGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+              <linearGradient id="mpCave" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c3568"/><stop offset="55%" stop-color="#33234d"/><stop offset="100%" stop-color="#1c1430"/></linearGradient>
+              <linearGradient id="mpCaveHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b6ca8" stop-opacity=".75"/><stop offset="100%" stop-color="#4b3569" stop-opacity=".2"/></linearGradient>
+              <radialGradient id="mpTreeAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/><stop offset="55%" stop-color="#e0f2fe" stop-opacity=".4"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+              <radialGradient id="mpPinkGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f472b6" stop-opacity=".55"/><stop offset="100%" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+              <radialGradient id="mpGoldGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde047" stop-opacity=".62"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="540" height="620" fill="url(#mpWaterBg)"/>
+            <g class="rf-aurora" filter="url(#mpAurBlur)">
+              <path d="M-30 28 C80 -18 180 105 290 36 C385 -22 465 52 570 8 L570 190 C455 245 340 140 225 210 C120 270 30 185 -30 212 Z" fill="url(#mpAurG1)"/>
+              <path d="M-30 125 C95 82 210 178 340 112 C435 66 500 132 570 92 L570 290 C455 318 315 248 190 298 C85 340 15 272 -30 278 Z" fill="url(#mpAurG2)"/>
+              <path d="M115 0 C185 88 280 42 385 128 L345 360 C255 305 170 330 90 265 Z" fill="url(#mpAurG3)"/>
+            </g>
+            <g id="mpSunRayLayer" class="re-rays" opacity=".64">
+              <polygon points="110,0 165,0 85,360 15,360" fill="url(#mpSunRay)"/>
+              <polygon points="235,0 300,0 245,420 165,420" fill="url(#mpSunRay)"/>
+              <polygon points="370,0 430,0 495,380 415,380" fill="url(#mpSunRay)"/>
+            </g>
+            <path d="M0 16 Q68 7 135 16 T270 16 T405 16 T540 16" fill="none" stroke="#a7f3d0" stroke-opacity=".35" stroke-width="1.6"/>
+            <path d="M0 29 Q90 21 180 29 T360 29 T540 29" fill="none" stroke="#e9d5ff" stroke-opacity=".22" stroke-width="1.1"/>
+            <!-- พื้นหลังสาหร่ายขนาดใหญ่ (รูป 1) -->
+            <g class="mp-bg-seaweed" opacity=".58">
+              <path d="M270 530 C165 530 95 450 118 355 C72 320 68 235 130 198 C122 125 182 72 246 92 C272 40 342 52 355 112 C425 98 465 165 432 225 C488 265 478 355 415 390 C440 460 375 530 270 530 Z" fill="#5eead4" opacity=".2"/>
+              <path d="M128 530 Q68 410 38 305 Q64 290 96 345 Q74 238 98 160 Q132 175 148 260 Q145 185 178 148 Q200 185 190 290 Z" fill="#2dd4bf" opacity=".32"/>
+              <path d="M155 535 Q92 435 72 350 Q105 340 130 398 Q112 295 142 232 Q168 255 175 348 Z" fill="#10b981" opacity=".34"/>
+              <path d="M412 530 Q472 410 502 305 Q476 290 444 345 Q466 238 442 160 Q408 175 392 260 Q395 185 362 148 Q340 185 350 290 Z" fill="#2dd4bf" opacity=".32"/>
+              <path d="M385 535 Q448 435 468 350 Q435 340 410 398 Q428 295 398 232 Q372 255 365 348 Z" fill="#10b981" opacity=".34"/>
+            </g>
+            <!-- เส้นละอองดาว & ดวงจันทร์เหนือปราสาท (รูป 2) -->
+            <g opacity=".76">
+              <path d="M132 162 Q205 68 272 52 Q348 36 414 148 Q442 198 396 248" fill="none" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round"/>
+              <g fill="#fef9c3" class="re-dust"><circle cx="152" cy="134" r="1.6"/><circle cx="192" cy="96" r="2"/><circle cx="242" cy="64" r="1.5"/><circle cx="308" cy="54" r="2.1"/><circle cx="364" cy="84" r="1.6"/><circle cx="404" cy="132" r="1.8"/></g>
+            </g>
+            <circle cx="218" cy="46" r="10.5" fill="#fef9c3" opacity=".86" filter="url(#mpSoftGlow)"/>
+            <g fill="none" stroke="#a5f3fc" stroke-opacity=".48" stroke-width="1.1">
+              <circle class="rf-bub" cx="76" cy="495" r="2.4"/><circle class="rf-bub" cx="464" cy="470" r="3" style="animation-delay:1.4s"/>
+              <circle class="rf-bub" cx="210" cy="430" r="2.1" style="animation-delay:2.6s"/><circle class="rf-bub" cx="332" cy="390" r="2.3" style="animation-delay:.8s"/>
+              <circle class="rf-bub" cx="270" cy="240" r="1.8" style="animation-delay:3.2s"/>
+            </g>
+            <!-- พื้นทรายใต้ทะเล -->
+            <path d="M0 538 Q115 516 230 534 T435 524 T540 532 L540 620 L0 620 Z" fill="#10294c"/>
+            <path d="M0 562 Q140 546 270 560 T540 552 L540 620 L0 620 Z" fill="#091b36"/>
+            <path d="M0 588 Q135 578 270 588 T540 582 L540 620 L0 620 Z" fill="#051024"/>
+            <!-- ปราสาทแผ่ขยายด้านข้าง (รูป 2) + ปราสาทกลาง Monument Valley (รูป 1) -->
+            <g id="mpCastle">
+              <g><!-- Far-Left Turret -->
+                <polygon points="48,432 82,448 82,542 48,526" fill="url(#mpWall)"/><polygon points="82,448 112,432 112,526 82,542" fill="url(#mpRose)"/>
+                <path d="M60,516 v-20 a6 6 0 0 1 12 0 v20 Z" fill="#0c1f3a"/><path d="M90,516 v-20 a6 6 0 0 1 12 0 v20 Z" fill="#132542"/>
+                <polygon points="44,432 82,450 116,432 82,416" fill="url(#mpGold)"/><polygon points="56,374 82,386 82,434 56,422" fill="url(#mpRose)"/><polygon points="82,386 106,374 106,422 82,434" fill="url(#mpWall)"/>
+                <path d="M52,374 L82,312 L110,374 Z" fill="url(#mpRoofB)"/><path d="M58,364 Q82,372 104,364 M64,348 Q82,354 98,348" fill="none" stroke="#fef08a" stroke-width="1.3" opacity=".85"/>
+                <line x1="82" y1="312" x2="82" y2="294" stroke="#fef08a" stroke-width="1.6"/><circle cx="82" cy="292" r="2.5" fill="#fef08a" filter="url(#mpSoftGlow)"/>
+              </g>
+              <g><!-- Mid-Left Gallery & Spire -->
+                <polygon points="104,458 192,422 204,428 116,464" fill="url(#mpGold)"/><polygon points="104,458 116,464 116,522 104,516" fill="url(#mpWall)"/><polygon points="116,464 204,428 204,514 116,522" fill="#234873"/>
+                <path d="M126,518 v-32 a11 11 0 0 1 22 0 v32 Z" fill="#091b33"/><path d="M158,514 v-32 a11 11 0 0 1 22 0 v32 Z" fill="#091b33"/>
+                <path d="M116,462 Q158,444 198,426" fill="none" stroke="#fde047" stroke-width="2.2"/>
+                <polygon points="122,302 152,318 152,462 122,446" fill="url(#mpRose)"/><polygon points="152,318 182,302 182,446 152,462" fill="url(#mpWall)"/>
+                <path d="M132,396 v-22 a6 6 0 0 1 12 0 v22 Z" fill="#fef08a" opacity=".78"/><path d="M160,396 v-22 a6 6 0 0 1 12 0 v22 Z" fill="#5eead4" opacity=".68"/>
+                <polygon points="116,302 152,320 188,302 152,286" fill="url(#mpSand)"/><polygon points="132,248 152,258 152,304 132,294" fill="url(#mpWall)"/><polygon points="152,258 172,248 172,294 152,304" fill="url(#mpSide)"/>
+                <path d="M126,248 L152,174 L178,248 Z" fill="url(#mpRoofB)"/><path d="M132,236 Q152,245 172,236 M138,216 Q152,224 166,216" fill="none" stroke="#fde047" stroke-width="1.5"/>
+                <line x1="152" y1="174" x2="152" y2="152" stroke="#fde047" stroke-width="1.8"/><polygon points="152,144 157,152 152,160 147,152" fill="#f9a8d4" filter="url(#mpSoftGlow)"/>
+                <polygon points="168,296 220,264 229,269 177,301" fill="url(#mpSand)"/><polygon points="168,296 177,301 177,309 168,304" fill="#2b5a84"/>
+              </g>
+              <g><!-- Far-Right Turret -->
+                <polygon points="428,432 458,448 458,542 428,526" fill="url(#mpRose)"/><polygon points="458,448 492,432 492,526 458,542" fill="url(#mpWall)"/>
+                <path d="M438,516 v-20 a6 6 0 0 1 12 0 v20 Z" fill="#132542"/><path d="M468,516 v-20 a6 6 0 0 1 12 0 v20 Z" fill="#0c1f3a"/>
+                <polygon points="424,432 458,450 496,432 458,416" fill="url(#mpGold)"/><polygon points="434,374 458,386 458,434 434,422" fill="url(#mpWall)"/><polygon points="458,386 484,374 484,422 458,434" fill="url(#mpRose)"/>
+                <path d="M430,374 L458,312 L488,374 Z" fill="url(#mpRoofB)"/><path d="M436,364 Q458,372 482,364 M442,348 Q458,354 476,348" fill="none" stroke="#fef08a" stroke-width="1.3" opacity=".85"/>
+                <line x1="458" y1="312" x2="458" y2="294" stroke="#fef08a" stroke-width="1.6"/><circle cx="458" cy="292" r="2.5" fill="#fef08a" filter="url(#mpSoftGlow)"/>
+              </g>
+              <g><!-- Mid-Right Gallery & Spire -->
+                <polygon points="336,428 348,422 436,458 424,464" fill="url(#mpGold)"/><polygon points="336,428 424,464 424,522 336,514" fill="#1f4168"/><polygon points="424,464 436,458 436,516 424,522" fill="url(#mpSide)"/>
+                <path d="M360,514 v-32 a11 11 0 0 1 22 0 v32 Z" fill="#091b33"/><path d="M392,518 v-32 a11 11 0 0 1 22 0 v32 Z" fill="#091b33"/>
+                <path d="M342,426 Q382,444 424,462" fill="none" stroke="#fde047" stroke-width="2.2"/>
+                <polygon points="358,302 388,318 388,462 358,446" fill="url(#mpWall)"/><polygon points="388,318 418,302 418,446 388,462" fill="url(#mpRose)"/>
+                <path d="M368,396 v-22 a6 6 0 0 1 12 0 v22 Z" fill="#5eead4" opacity=".68"/><path d="M396,396 v-22 a6 6 0 0 1 12 0 v22 Z" fill="#fef08a" opacity=".78"/>
+                <polygon points="352,302 388,320 424,302 388,286" fill="url(#mpSand)"/><polygon points="368,248 388,258 388,304 368,294" fill="url(#mpSide)"/><polygon points="388,258 408,248 408,294 388,304" fill="url(#mpWall)"/>
+                <path d="M362,248 L388,174 L414,248 Z" fill="url(#mpRoofB)"/><path d="M368,236 Q388,245 408,236 M374,216 Q388,224 402,216" fill="none" stroke="#fde047" stroke-width="1.5"/>
+                <line x1="388" y1="174" x2="388" y2="152" stroke="#fde047" stroke-width="1.8"/><polygon points="388,144 393,152 388,160 383,152" fill="#5eead4" filter="url(#mpSoftGlow)"/>
+                <polygon points="311,269 320,264 372,296 363,301" fill="url(#mpSand)"/><polygon points="363,301 372,296 372,304 363,309" fill="#cc9565"/>
+              </g>
+              <!-- ปราสาทกลาง Monument Valley: ต้นดอกคริสตัลเรืองแสง + สระบัว + โขดหินและสาหร่ายเล็ก -->
+              <g transform="translate(180,0)">
+                <ellipse cx="90" cy="548" rx="76" ry="15" fill="#030b19" opacity=".56"/>
+                <polygon points="90,492 156,524 90,556 24,524" fill="#27557d"/><polygon points="24,524 90,556 90,568 24,536" fill="#1a3d5c"/><polygon points="90,556 156,524 156,536 90,568" fill="#122c45"/>
+                <polygon points="44,424 90,448 90,510 44,486" fill="url(#mpWall)"/><polygon points="90,448 136,424 136,486 90,510" fill="url(#mpSide)"/>
+                <path d="M74,504 v-32 a16 16 0 0 1 32 0 v32 Z" fill="#fef08a" opacity=".24"/><path d="M78,504 v-28 a12 12 0 0 1 24 0 v28 Z" fill="#0d2238" stroke="#fde047" stroke-width="1.6"/>
+                <path d="M84,504 v-20 a6 6 0 0 1 12 0 v20 Z" fill="#fde68a" opacity=".78" filter="url(#mpSoftGlow)"/>
+                <polygon points="90,388 156,422 90,456 24,422" fill="url(#mpSand)"/><polygon points="24,422 90,456 90,468 24,434" fill="url(#mpWall)"/><polygon points="90,456 156,422 156,434 90,468" fill="url(#mpSide)"/>
+                <polygon points="18,370 42,382 42,416 18,404" fill="url(#mpWall)"/><polygon points="18,370 30,364 54,376 42,382" fill="url(#mpSand)"/><path d="M21 378 l19 10 M21 386 l19 10 M21 394 l19 10" stroke="#183b59" stroke-width="1.3"/>
+                <polygon points="162,370 138,382 138,416 162,404" fill="url(#mpSide)"/><polygon points="162,370 150,364 126,376 138,382" fill="url(#mpSand)"/><path d="M159 378 l-19 10 M159 386 l-19 10 M159 394 l-19 10" stroke="#9e6d44" stroke-width="1.3"/>
+                <polygon points="32,216 48,224 48,392 32,384" fill="url(#mpWall)"/><polygon points="48,224 58,219 58,387 48,392" fill="#1e4b70"/>
+                <polygon points="122,219 132,224 132,392 122,387" fill="url(#mpWall)"/><polygon points="132,224 148,216 148,384 132,392" fill="url(#mpSide)"/>
+                <path d="M58,388 L58,254 Q58,236 74,236 L106,236 Q122,236 122,254 L122,388 Z" fill="#bae6fd" opacity=".2"/>
+                <g stroke="#7dd3fc" stroke-width="1.2" opacity=".68"><line x1="80" y1="244" x2="80" y2="274"/><line x1="90" y1="246" x2="90" y2="288"/><line x1="100" y1="244" x2="100" y2="270"/></g>
+                <!-- ✨ ต้นดอกคริสตัลเรืองแสงตรงกลาง -->
+                <g>
+                  <circle cx="90" cy="350" r="48" fill="url(#mpTreeAura)" opacity=".78"/>
+                  <circle cx="90" cy="330" r="30" fill="#7dd3fc" opacity=".24" filter="url(#mpTreeGlow)"/>
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M90,398 C97,380 99,356 91,334" stroke="#6366f1" stroke-width="3.4"/><path d="M90,398 C96,380 98,356 91,334" stroke="#a5b4fc" stroke-width="1.3"/>
+                    <path d="M84,398 C78,384 74,370 76,356" stroke="#6366f1" stroke-width="2.6"/><path d="M80,398 C72,384 65,374 60,362" stroke="#818cf8" stroke-width="2.2"/>
+                    <path d="M95,396 C103,382 108,368 114,356" stroke="#6366f1" stroke-width="2.6"/><path d="M99,398 C108,392 115,388 120,380" stroke="#818cf8" stroke-width="2"/>
+                    <path d="M85,394 C77,384 82,374 88,376 C92,378 90,384 86,383" stroke="#93c5fd" stroke-width="2.4"/>
+                    <path d="M77,396 C66,388 62,378 68,375 C72,373 74,379 70,380" stroke="#a5b4fc" stroke-width="2.1"/>
+                    <path d="M101,396 C110,389 116,394 112,399 C109,402 106,398 108,396" stroke="#93c5fd" stroke-width="2"/>
+                  </g>
+                  <g filter="url(#mpSoftGlow)">
+                    <ellipse cx="90" cy="404" rx="22" ry="6" fill="#c7d2fe" opacity=".78"/>
+                    <polygon points="90,404 97,376 104,386 96,404" fill="#38bdf8"/><polygon points="90,404 97,376 92,404" fill="#e0f2fe"/>
+                    <polygon points="84,404 75,382 82,380 90,404" fill="#0ea5e9"/><polygon points="84,404 75,382 81,404" fill="#bae6fd"/>
+                    <polygon points="95,404 110,386 113,394 102,404" fill="#38bdf8"/><polygon points="95,404 110,386 100,404" fill="#e0f2fe"/>
+                    <polygon points="79,404 68,390 74,389 83,404" fill="#0284c7"/><polygon points="87,404 89,383 95,388 93,404" fill="#7dd3fc"/>
+                  </g>
+                  <g transform="translate(91,326)" filter="url(#mpSoftGlow)">
+                    <g fill="#e0f2fe" stroke="#38bdf8" stroke-width=".7"><path d="M0,0 C-7,-9 -5,-19 0,-22 C5,-19 7,-9 0,0 Z"/><path d="M0,0 C-12,-6 -18,-12 -20,-6 C-15,0 -8,2 0,0 Z"/><path d="M0,0 C12,-6 18,-12 20,-6 C15,0 8,2 0,0 Z"/><path d="M0,0 C-10,-12 -15,-17 -11,-20 C-5,-15 -2,-8 0,0 Z"/><path d="M0,0 C10,-12 15,-17 11,-20 C5,-15 2,-8 0,0 Z"/><path d="M0,0 C-10,2 -14,9 -10,11 C-4,9 -1,4 0,0 Z" fill="#bae6fd"/><path d="M0,0 C10,2 14,9 10,11 C4,9 1,4 0,0 Z" fill="#bae6fd"/></g>
+                    <polygon points="0,-10 5,-2 0,4 -5,-2" fill="#38bdf8"/><polygon points="0,-10 2,-2 0,4 -2,-2" fill="#fff" opacity=".9"/>
+                  </g>
+                  <g transform="translate(76,352) scale(.76)" filter="url(#mpSoftGlow)">
+                    <g fill="#e0f2fe" stroke="#38bdf8" stroke-width=".8"><path d="M0,0 C-6,-8 -4,-17 0,-20 C4,-17 6,-8 0,0 Z"/><path d="M0,0 C-11,-5 -16,-10 -18,-5 C-13,0 -7,2 0,0 Z"/><path d="M0,0 C11,-5 16,-10 18,-5 C13,0 7,2 0,0 Z"/><path d="M0,0 C-9,2 -12,8 -9,10 C-4,8 -1,4 0,0 Z" fill="#bae6fd"/><path d="M0,0 C9,2 12,8 9,10 C4,8 1,4 0,0 Z" fill="#bae6fd"/></g>
+                    <polygon points="0,-9 4.5,-2 0,4 -4.5,-2" fill="#0ea5e9"/><polygon points="0,-9 2,-2 0,4 -1.5,-2" fill="#fff" opacity=".9"/>
+                  </g>
+                  <g transform="translate(60,360) scale(.64) rotate(-18)" filter="url(#mpSoftGlow)">
+                    <g fill="#e0f2fe" stroke="#60a5fa" stroke-width=".8"><path d="M0,0 C-6,-8 -4,-17 0,-20 C4,-17 6,-8 0,0 Z"/><path d="M0,0 C-11,-5 -16,-10 -18,-5 C-13,0 -7,2 0,0 Z"/><path d="M0,0 C11,-5 16,-10 18,-5 C13,0 7,2 0,0 Z"/></g>
+                    <polygon points="0,-8 4,-1 0,4 -4,-1" fill="#38bdf8"/><polygon points="0,-8 1.8,-1 0,4 -1.5,-1" fill="#fff" opacity=".9"/>
+                  </g>
+                  <g transform="translate(115,352) scale(.76) rotate(14)" filter="url(#mpSoftGlow)">
+                    <g fill="#e0f2fe" stroke="#38bdf8" stroke-width=".8"><path d="M0,0 C-6,-8 -4,-17 0,-20 C4,-17 6,-8 0,0 Z"/><path d="M0,0 C-11,-5 -16,-10 -18,-5 C-13,0 -7,2 0,0 Z"/><path d="M0,0 C11,-5 16,-10 18,-5 C13,0 7,2 0,0 Z"/><path d="M0,0 C-9,2 -12,8 -9,10 C-4,8 -1,4 0,0 Z" fill="#bae6fd"/><path d="M0,0 C9,2 12,8 9,10 C4,8 1,4 0,0 Z" fill="#bae6fd"/></g>
+                    <polygon points="0,-9 4.5,-2 0,4 -4.5,-2" fill="#38bdf8"/><polygon points="0,-9 2,-2 0,4 -1.5,-2" fill="#fff" opacity=".9"/>
+                  </g>
+                  <g transform="translate(121,378) scale(.52) rotate(28)" filter="url(#mpSoftGlow)">
+                    <g fill="#e0f2fe" stroke="#60a5fa" stroke-width=".9"><path d="M0,0 C-6,-8 -4,-16 0,-19 C4,-16 6,-8 0,0 Z"/><path d="M0,0 C-10,-4 -15,-9 -16,-4 C-12,0 -6,2 0,0 Z"/><path d="M0,0 C10,-4 15,-9 16,-4 C12,0 6,2 0,0 Z"/></g>
+                    <polygon points="0,-8 3.5,-1 0,3 -3.5,-1" fill="#7dd3fc"/>
+                  </g>
+                  <g class="re-dust" stroke="#bae6fd" stroke-width="1.1" stroke-linecap="round" filter="url(#mpSoftGlow)">
+                    <g transform="translate(65,332) scale(.75)"><path d="M0,-6 V6 M-6,0 H6 M-4,-4 L4,4 M4,-4 L-4,4"/></g>
+                    <g transform="translate(116,326) scale(.62)"><path d="M0,-6 V6 M-6,0 H6 M-4,-4 L4,4 M4,-4 L-4,4"/></g>
+                    <g transform="translate(62,380) scale(.6)"><path d="M0,-6 V6 M-6,0 H6 M-4,-4 L4,4 M4,-4 L-4,4"/></g>
+                    <circle cx="80" cy="316" r="1.4" fill="#fff" stroke="none"/><circle cx="106" cy="338" r="1.3" fill="#e0f2fe" stroke="none"/>
+                  </g>
+                  <polygon points="90,400 108,409 90,418 72,409" fill="url(#mpSand)"/><polygon points="72,409 90,418 90,424 72,415" fill="url(#mpWall)"/><polygon points="90,418 108,409 108,415 90,424" fill="url(#mpSide)"/>
+                </g>
+                <!-- สระดอกบัวบนระเบียงชั้นบน (รูป 1) -->
+                <polygon points="90,174 148,204 90,234 32,204" fill="url(#mpSand)"/><polygon points="32,204 90,234 90,248 32,218" fill="url(#mpWall)"/><polygon points="90,234 148,204 148,218 90,248" fill="url(#mpSide)"/>
+                <polygon points="90,185 124,203 90,221 56,203" fill="#2297a8" stroke="#bae6fd" stroke-width="1"/><polygon points="90,191 114,203 90,215 66,203" fill="#38bdf8" opacity=".55"/>
+                <ellipse cx="76" cy="204" rx="5.5" ry="2.8" fill="#10b981"/><ellipse cx="105" cy="206" rx="5" ry="2.5" fill="#059669"/>
+                <line x1="90" y1="205" x2="90" y2="188" stroke="#6ee7b7" stroke-width="1.4"/><line x1="101" y1="204" x2="101" y2="194" stroke="#6ee7b7" stroke-width="1.1"/>
+                <circle cx="90" cy="184" r="14" fill="url(#mpPinkGlow)" opacity=".65"/>
+                <path d="M90 190 C82 186 81 178 90 173 C99 178 98 186 90 190 Z" fill="#fda4af"/><path d="M90 190 C84 184 85 178 90 175 C95 178 96 184 90 190 Z" fill="#ffe4e6"/>
+                <path d="M101 196 C96 193 96 188 101 185 C106 188 106 193 101 196 Z" fill="#f9a8d4"/>
+                <!-- ยอดโดมแดง Monument Valley -->
+                <polygon points="90,136 124,154 90,172 56,154" fill="url(#mpSand)"/><polygon points="56,154 90,172 90,180 56,162" fill="url(#mpWall)"/><polygon points="90,172 124,154 124,162 90,180" fill="url(#mpSide)"/>
+                <line x1="78" y1="146" x2="78" y2="112" stroke="#fde8c8" stroke-width="2.4"/><line x1="102" y1="146" x2="102" y2="112" stroke="#e3b685" stroke-width="2.4"/><line x1="90" y1="150" x2="90" y2="114" stroke="#5da3cc" stroke-width="1.8"/>
+                <path d="M70 112 Q90 74 110 112 Z" fill="#ef476f"/><path d="M90 84 Q100 97 110 112 L90 116 Z" fill="#be185d"/>
+                <circle cx="90" cy="76" r="3.4" fill="#fde047"/><line x1="90" y1="72" x2="90" y2="54" stroke="#fde047" stroke-width="2"/><circle cx="90" cy="52" r="2.8" fill="#5eead4" filter="url(#mpSoftGlow)"/>
+                <!-- โขดหิน + สาหร่ายเล็ก + ใบบัวรอบฐาน (รูป 1) -->
+                <polygon points="8,530 22,516 36,528 24,540" fill="#f5b895"/><polygon points="22,516 36,528 24,540 20,530" fill="#d98c6c"/>
+                <polygon points="26,544 42,530 58,542 44,554" fill="#f7c8a8"/><polygon points="42,530 58,542 44,554 40,542" fill="#d68b6c"/>
+                <polygon points="142,534 158,518 172,532 156,544" fill="#f5b895"/><polygon points="158,518 172,532 156,544 154,532" fill="#d68b6c"/>
+                <g fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"><path d="M138,548 v-18 m0 10 l-6-8 m0 8 l6-10 m0 6 l6-8"/><path d="M44,556 v-14 m0 8 l-5-7 m5 5 l5-7"/><path d="M164,552 v-14 m0 7 l-5-6 m5 4 l5-7"/></g>
+                <ellipse cx="148" cy="560" rx="8" ry="3.5" fill="#0f766e" opacity=".75"/><ellipse cx="32" cy="562" rx="7" ry="3" fill="#0f766e" opacity=".75"/>
+              </g>
+              <!-- 🪸 ปะการังเดิมยึดติดโผล่ตามช่องปราสาทและระเบียง (นิ่งติดตัวปราสาท ไม่แกว่ง!) -->
+              <g id="mpMidCorals" class="rf-def-coral">
+                <g transform="translate(108,434)" stroke="#fb7185" fill="none" stroke-linecap="round"><path d="M0 0v-50m0 30-16-20m16 13 16-20m-16 7-8-22m8 22 8-22m-14-4-7-10m28 10 7-10" stroke-width="2.8"/></g>
+                <g transform="translate(122,456)" stroke="#facc15" fill="none" stroke-linecap="round"><path d="M0 0v-36m0 17-12-16m12 10 11-17m-11 22-9-5" stroke-width="3.8"/></g>
+                <g transform="translate(178,304)"><ellipse cx="0" cy="8" rx="10" ry="4" fill="#0d9488"/><path d="M-8 6 Q-12 -4 -5 -12 M-2.5 6 Q-4 -7 0 -15 M2.5 6 Q5 -7 8 -13 M8 6 Q12 -3 9 -9" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round"/></g>
+                <g transform="translate(198,426)"><path d="M0 24 Q-12 2 -18 -22 M0 24 Q2 -2 10 -26 M0 24 Q14 4 22 -12" fill="none" stroke="#be185d" stroke-width="4.2" stroke-linecap="round"/><circle cx="-16" cy="-22" r="9.5" fill="#ec4899"/><circle cx="-2" cy="-28" r="10.5" fill="#f43f8e"/><circle cx="11" cy="-22" r="9.5" fill="#db2777"/><circle cx="20" cy="-10" r="8.5" fill="#f9a8d4"/><circle cx="-7" cy="-9" r="8" fill="#fbcfe8"/><circle cx="6" cy="-8" r="8.5" fill="#fda4af"/></g>
+                <g transform="translate(216,222)" stroke="#fb7185" fill="none" stroke-linecap="round"><path d="M0 0v-28m0 16-10-12m10 8 10-12m-10 3-5-13m5 13 5-13" stroke-width="2.3"/></g>
+                <g transform="translate(226,488)"><circle cx="0" cy="0" r="18" fill="url(#mpGoldGlow)" opacity=".55"/><circle cx="-9" cy="2" r="6.2" fill="#f59e0b"/><circle cx="2" cy="-4" r="7.2" fill="#fde047"/><circle cx="11" cy="3" r="6" fill="#fb923c"/><circle cx="-9" cy="2" r="2.5" fill="#fef08a"/><circle cx="2" cy="-4" r="2.8" fill="#fff"/></g>
+                <g transform="translate(206,506)" stroke="#a78bfa" stroke-width="3.2" stroke-linecap="round"><line x1="-7" y1="10" x2="-7" y2="-8"/><line x1="0" y1="10" x2="0" y2="-15"/><line x1="7" y1="10" x2="7" y2="-10"/><circle cx="-7" cy="-9" r="2.8" fill="#e9d5ff" stroke="none"/><circle cx="0" cy="-16" r="3.2" fill="#e9d5ff" stroke="none"/><circle cx="7" cy="-11" r="2.8" fill="#e9d5ff" stroke="none"/></g>
+                <g transform="translate(342,428)"><path d="M0 20v-42m0 19-14-18m14 22 14-19" fill="none" stroke="#ff7c6e" stroke-width="4.2" stroke-linecap="round"/><circle cx="-15" cy="-21" r="4.5" fill="#fda4af"/><circle cx="15" cy="-19" r="4.5" fill="#fda4af"/><circle cx="0" cy="-24" r="5" fill="#fecdd3"/><circle cx="-8" cy="-10" r="3.8" fill="#fb7185"/><circle cx="8" cy="-8" r="3.8" fill="#fda4af"/></g>
+                <g transform="translate(324,222)" stroke="#facc15" fill="none" stroke-linecap="round"><path d="M0 0v-26m0 12-9-11m9 7 9-12" stroke-width="3.1"/></g>
+                <g transform="translate(316,490)" fill="#f472b6"><circle cx="-12" cy="2" r="7.5"/><circle cx="-2" cy="-5" r="8.8"/><circle cx="8" cy="0" r="8"/><circle cx="1" cy="6" r="6.8" fill="#db2777"/></g>
+                <g transform="translate(338,504)"><ellipse cx="0" cy="8" rx="10" ry="4" fill="#0d9488"/><path d="M-7 6 Q-10 -4 -4 -11 M-2 6 Q-3 -6 0 -14 M2 6 Q4 -6 7 -12 M7 6 Q10 -3 8 -8" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/></g>
+                <g transform="translate(362,304)" stroke="#c084fc" stroke-width="3.2" stroke-linecap="round"><line x1="-7" y1="9" x2="-7" y2="-7"/><line x1="0" y1="9" x2="0" y2="-14"/><line x1="7" y1="9" x2="7" y2="-9"/><circle cx="-7" cy="-8" r="2.8" fill="#f3e8ff" stroke="none"/><circle cx="0" cy="-15" r="3.2" fill="#f3e8ff" stroke="none"/><circle cx="7" cy="-10" r="2.8" fill="#f3e8ff" stroke="none"/></g>
+                <g transform="translate(422,452)" stroke="#fbbf24" fill="none" stroke-linecap="round"><path d="M0 0v-38m0 17-14-18m14 12 13-17m-14 6-6-12m19 8 5-11" stroke-width="4"/></g>
+                <g transform="translate(436,434)" stroke="#fb7185" fill="none" stroke-linecap="round"><path d="M0 0v-48m0 28-15-19m15 12 15-19m-15 6-7-20m7 20 7-20" stroke-width="2.7"/></g>
+              </g>
+            </g>
+            <!-- 🪸 สวนปะการัง Default รอบพื้นทราย (นิ่งติดฐาน ไม่แกว่ง) -->
+            <g id="mpDefaultCorals" class="rf-def-coral">
+              <g transform="translate(46,568)"><path d="M0 28 Q-12 4 -18 -18 M0 28 Q2 2 10 -22 M0 28 Q12 8 22 -8" fill="none" stroke="#be185d" stroke-width="4.2" stroke-linecap="round"/><circle cx="-16" cy="-18" r="9.5" fill="#ec4899" opacity=".92"/><circle cx="-3" cy="-25" r="10.5" fill="#f43f8e" opacity=".92"/><circle cx="10" cy="-20" r="9.5" fill="#db2777" opacity=".92"/><circle cx="20" cy="-8" r="8.5" fill="#f472b6" opacity=".88"/><circle cx="-8" cy="-7" r="8.5" fill="#fbcfe8" opacity=".84"/><circle cx="6" cy="-6" r="9" fill="#f9a8d4" opacity=".85"/></g>
+              <g transform="translate(88,582)" stroke="#facc15" stroke-linecap="round" fill="none"><path d="M0 0v-26m0 11-10-12m10 8 9-13m-9 18-7-4" stroke-width="3.6"/><path d="M20 4v-20m0 9-7-9m7 4 7-10" stroke-width="3" stroke="#fde047"/></g>
+              <g transform="translate(66,534)" stroke="#fb7185" fill="none" stroke-linecap="round"><path d="M0 0v-30m0 18-11-13m11 8 11-13m-11 4-5-14m5 14 5-14" stroke-width="2.2"/></g>
+              <g transform="translate(148,584)" fill="#f472b6"><circle cx="-13" cy="2" r="7.5"/><circle cx="-3" cy="-4" r="8.5"/><circle cx="7" cy="0" r="8"/><circle cx="14" cy="4" r="6.8"/><circle cx="-1" cy="6" r="6.8" fill="#db2777"/></g>
+              <g transform="translate(194,586)" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"><line x1="-7" y1="10" x2="-7" y2="-5"/><line x1="0" y1="10" x2="0" y2="-11"/><line x1="7" y1="10" x2="7" y2="-7"/><circle cx="-7" cy="-6" r="2.4" fill="#e9d5ff" stroke="none"/><circle cx="0" cy="-12" r="2.8" fill="#e9d5ff" stroke="none"/><circle cx="7" cy="-8" r="2.4" fill="#e9d5ff" stroke="none"/></g>
+              <g transform="translate(270,588)"><ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#34d399"/><path d="M-9 -2 Q-4 -6 0 -2 T9 -2 M-8 3 Q-2 0 2 3 T8 2" fill="none" stroke="#065f46" stroke-width="1.5" stroke-linecap="round"/><g transform="translate(24,6) scale(.72)"><ellipse cx="0" cy="0" rx="14" ry="9" fill="#10b981"/><path d="M-8 -2 Q-4 -5 0 -2 T8 -2" fill="none" stroke="#064e3b" stroke-width="1.5"/></g></g>
+              <g transform="translate(330,582)"><circle cx="0" cy="0" r="18" fill="url(#mpGoldGlow)" opacity=".46"/><circle cx="-9" cy="2" r="6" fill="#f59e0b"/><circle cx="2" cy="-3" r="6.8" fill="#fde047"/><circle cx="11" cy="3" r="5.8" fill="#fb923c"/><circle cx="-9" cy="2" r="2.4" fill="#fef08a"/><circle cx="2" cy="-3" r="2.6" fill="#fff"/></g>
+              <g transform="translate(384,584)"><path d="M0 0v-22m0 10-8-10m8 13 8-11" fill="none" stroke="#ff7c6e" stroke-width="3.4" stroke-linecap="round"/><circle cx="-9" cy="-22" r="3" fill="#fda4af"/><circle cx="9" cy="-20" r="3" fill="#fda4af"/><circle cx="0" cy="-24" r="3.4" fill="#fecdd3"/></g>
+              <g transform="translate(428,566)"><ellipse cx="0" cy="8" rx="10" ry="4" fill="#0d9488"/><path d="M-7 6 Q-10 -3 -4 -9 M-2 6 Q-3 -5 0 -11 M2 6 Q4 -5 7 -10 M7 6 Q10 -2 8 -7" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/></g>
+              <g transform="translate(462,584)" stroke="#fbbf24" fill="none" stroke-linecap="round"><path d="M0 0v-24m0 11-11-14m11 8 10-13m-11 4-4-8" stroke-width="3.6"/></g>
+              <g transform="translate(496,568)"><path d="M0 28 Q-12 4 -20 -16 M0 28 Q0 0 -5 -24 M0 28 Q12 6 18 -14" fill="none" stroke="#9d174d" stroke-width="4.2" stroke-linecap="round"/><circle cx="-18" cy="-16" r="9.5" fill="#e11d74" opacity=".92"/><circle cx="-6" cy="-24" r="11" fill="#f43f8e" opacity=".92"/><circle cx="8" cy="-18" r="9.5" fill="#ec4899" opacity=".9"/><circle cx="16" cy="-8" r="8.5" fill="#fda4af" opacity=".86"/><circle cx="-10" cy="-4" r="8.5" fill="#fbcfe8" opacity=".84"/><circle cx="2" cy="-5" r="9" fill="#fed7aa" opacity=".88"/></g>
+              <g transform="translate(476,530)" stroke="#fb7185" fill="none" stroke-linecap="round"><path d="M0 0v-28m0 16-10-12m10 8 10-12" stroke-width="2.2"/></g>
+            </g>
+            <!-- แท่นปะการังสำหรับนางเงือกนั่ง (รูป 4) -->
+            <g opacity=".92">
+              <path d="M126 544 Q134 514 146 508 L164 508 Q174 514 182 544 Z" fill="#7c3f58"/><ellipse cx="155" cy="508" rx="22" ry="6" fill="#d9899e" stroke="#fbcfe8" stroke-width=".9"/>
+              <path d="M312 546 Q320 518 332 512 L350 512 Q360 518 368 546 Z" fill="#6b3552"/><ellipse cx="341" cy="512" rx="22" ry="6" fill="#d9899e" stroke="#fbcfe8" stroke-width=".9"/>
+              <path d="M398 542 Q406 516 416 510 L432 510 Q442 516 448 542 Z" fill="#5e2e4c"/><ellipse cx="424" cy="510" rx="20" ry="5.5" fill="#c77d96" stroke="#fbcfe8" stroke-width=".8"/>
+            </g>
+            <!-- ปลาจิ๋วประจำปราสาท + นางเงือกตัวเดิม Default (ลอยช้า ๆ ไปมาทั้งตัวย่อและตัวใหญ่!) -->
+            <g class="re-fish-grp re-ambient-fish">
+              <g class="rf-swim"><g transform="translate(218,274)"><ellipse cx="0" cy="0" rx="5.5" ry="2.8" fill="#99f6e4"/><polygon points="4.5,0 9,-2.6 9,2.6" fill="#5eead4"/><circle cx="-3" cy="-.5" r=".8" fill="#0f172a"/></g></g>
+              <g class="rf-swim2"><g transform="translate(322,262)"><ellipse cx="0" cy="0" rx="5.8" ry="3" fill="#fbcfe8"/><polygon points="-4.8,0 -9.5,-2.6 -9.5,2.6" fill="#f472b6"/><circle cx="3" cy="-.5" r=".8" fill="#0f172a"/></g></g>
+            </g>
+            <g id="mpBaseMermaid" class="re-mermaid mp-glide-base" style="cursor:pointer"><title>นางเงือกตัวเดิม (Default) · แตะเพื่อโปรยละอองไข่มุก</title>
+              <g transform="translate(270,264)">
+                <circle cx="0" cy="0" r="28" fill="url(#mpPinkGlow)" opacity=".4"/>
+                <path d="M-7 3 Q-22 9 -38 2 Q-48 -3 -54 5 Q-44 10 -39 15 Q-49 19 -54 24 Q-40 24 -30 15 Q-15 13 -3 8 Z" fill="#5eead4" fill-opacity=".92" stroke="#ccfbf1" stroke-width="1"/>
+                <path d="M-5 4 Q3 -2 12 2 L8 9 Q0 9 -5 4 Z" fill="#fde4cf"/><path d="M2 2 Q7 0 9 4 L3 6 Z" fill="#f472b6"/>
+                <path d="M10 2 Q18 -3 24 -1" fill="none" stroke="#fde4cf" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="27" cy="-1" r="3" fill="#fef08a" filter="url(#mpSoftGlow)"/><circle cx="14" cy="-5" r="4.5" fill="#fde4cf"/>
+                <path d="M13 -9 Q3 -14 -12 -7 Q-21 -3 -29 -6 Q-18 2 -5 -2 Q5 -3 12 -4 Z" fill="#f9a8d4" fill-opacity=".94"/><circle cx="16" cy="-5.5" r=".8" fill="#1e293b"/>
+              </g>
+            </g>
+            <!-- 🧜‍♀️ 16 ตัวละครสะสม: นางเงือกและเพื่อนปลา (ปลดล็อกเพิ่มทุก 30 น. และลอยช้า ๆ ไปมา!) -->
+            <g id="mpSp0" class="rf-sp re-fish-grp mp-glide-a" data-sp="0"><title>0:30 · เงือกผมแดงหางมรกต</title>
+              <g transform="translate(232,332) scale(1.06)"><circle cx="0" cy="0" r="24" fill="url(#mpGoldGlow)" opacity=".28"/><path d="M6 4 Q20 12 34 6 Q44 2 48 10 Q38 14 33 19 Q42 23 46 28 Q33 27 25 18 Q12 15 2 9 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="1"/><path d="M4 5 Q-4 -2 -12 2 L-8 9 Q0 9 4 5 Z" fill="#fde4cf"/><path d="M-2 2 Q-7 0 -9 4 L-3 6 Z" fill="#a855f7"/><path d="M-10 2 Q-18 -3 -24 0" fill="none" stroke="#fde4cf" stroke-width="2.2" stroke-linecap="round"/><circle cx="-13" cy="-5" r="4.6" fill="#fde4cf"/><path d="M-12 -10 Q-2 -15 12 -8 Q22 -3 30 -7 Q18 3 4 -2 Q-5 -3 -11 -4 Z" fill="#dc2626"/><circle cx="-15" cy="-5.5" r=".85" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp1" class="rf-sp rf-swim re-fish-grp" data-sp="1"><title>1:00 · ฝูงปลาการ์ตูน</title>
+              <g transform="translate(318,458)"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#fb923c"/><polygon points="8,0 14,-4.8 14,4.8" fill="#fb923c"/><rect x="-3" y="-4.4" width="2.2" height="8.8" fill="#fff"/><rect x="2" y="-3.8" width="2" height="7.6" fill="#fff"/><circle cx="-5.2" cy="-1" r="1.1" fill="#0f172a"/></g>
+              <g transform="translate(388,476) scale(.78)"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#fb923c"/><polygon points="8,0 14,-4.8 14,4.8" fill="#fb923c"/><rect x="-3" y="-4.4" width="2.2" height="8.8" fill="#fff"/><rect x="2" y="-3.8" width="2" height="7.6" fill="#fff"/><circle cx="-5.2" cy="-1" r="1.1" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp2" class="rf-sp rf-float re-fish-grp" data-sp="2"><title>1:30 · เงือกหางไพลิน</title>
+              <g transform="translate(155,488)"><path d="M-4 14 Q-16 18 -20 30 Q-12 34 -4 40 Q-10 42 -16 44 Q-4 44 4 32 Q6 22 4 14 Z" fill="#3b82f6" stroke="#bfdbfe" stroke-width=".9"/><path d="M-4 14 Q-2 2 4 0 L6 14 Z" fill="#fde4cf"/><path d="M-3 4 Q2 2 5 6 L-2 8 Z" fill="#60a5fa"/><path d="M4 4 Q12 8 16 14" fill="none" stroke="#fde4cf" stroke-width="2" stroke-linecap="round"/><circle cx="1" cy="-6" r="4.5" fill="#fde4cf"/><path d="M-2 -10 Q-12 -14 -14 -2 Q-10 4 -4 -2 Q0 -8 4 -7 Z" fill="#78350f"/><circle cx="3" cy="-6.5" r=".8" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp3" class="rf-sp rf-float re-fish-grp" data-sp="3"><title>2:00 · หมึกน้อยชมพู &amp; ม้าน้ำทอง</title>
+              <g transform="translate(226,450)"><path d="M-9 2 C-10 -10 10 -10 9 2 C12 6 10 10 6 8 C4 12 -4 12 -6 8 C-10 10 -12 6 -9 2 Z" fill="#f9a8d4" stroke="#fbcfe8" stroke-width=".8"/><circle cx="-3" cy="-1" r="1.2" fill="#0f172a"/><circle cx="3" cy="-1" r="1.2" fill="#0f172a"/><path d="M-2 3 Q0 5 2 3" fill="none" stroke="#be185d" stroke-width=".9" stroke-linecap="round"/></g>
+              <g transform="translate(446,356)"><path d="M0 -12 C6 -12 8 -6 4 -2 C0 2 8 6 4 12 C1 16 -4 14 -2 10" fill="none" stroke="#fbbf24" stroke-width="4.2" stroke-linecap="round"/><path d="M-2 -9 L-8 -8" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-10" r="1" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp4" class="rf-sp re-fish-grp mp-glide-b" data-sp="4"><title>2:30 · เงือกผมทองหางทับทิม</title>
+              <g transform="translate(314,322)"><path d="M-6 4 Q-20 11 -35 5 Q-44 0 -49 8 Q-40 13 -35 18 Q-44 22 -48 27 Q-35 26 -26 17 Q-13 14 -2 8 Z" fill="#ef4444" stroke="#fecaca" stroke-width=".9"/><path d="M-4 4 Q4 -2 12 2 L8 9 Q0 9 -4 4 Z" fill="#fde4cf"/><path d="M2 2 Q7 0 9 4 L3 6 Z" fill="#dc2626"/><circle cx="13" cy="-5" r="4.4" fill="#fde4cf"/><path d="M12 -9 Q2 -15 -10 -7 Q-18 -2 -22 -6 Q-12 2 -2 -3 Q6 -4 11 -4 Z" fill="#fde047"/><circle cx="15" cy="-5.5" r=".8" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp5" class="rf-sp rf-swim2 re-fish-grp" data-sp="5"><title>3:00 · ฝูงปลาขี้ตังเบ็ดฟ้า</title>
+              <g transform="translate(216,376)"><ellipse cx="0" cy="0" rx="9.5" ry="5.5" fill="#38bdf8"/><polygon points="-8.5,0 -15,-4.8 -15,4.8" fill="#facc15"/><path d="M-4 -2 Q2 -5 6.5 0" fill="none" stroke="#0f172a" stroke-width="1.6"/><circle cx="5.2" cy="-1" r="1.1" fill="#0f172a"/></g>
+              <g transform="translate(124,394) scale(.76)"><ellipse cx="0" cy="0" rx="9.5" ry="5.5" fill="#38bdf8"/><polygon points="-8.5,0 -15,-4.8 -15,4.8" fill="#facc15"/><path d="M-4 -2 Q2 -5 6.5 0" fill="none" stroke="#0f172a" stroke-width="1.6"/><circle cx="5.2" cy="-1" r="1.1" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp6" class="rf-sp rf-float re-fish-grp" data-sp="6"><title>3:30 · เงือกหางส้มปะการัง</title>
+              <g transform="translate(341,492)"><path d="M4 14 Q16 18 20 30 Q12 34 4 40 Q10 42 16 44 Q4 44 -4 32 Q-6 22 -4 14 Z" fill="#f97316" stroke="#fed7aa" stroke-width=".9"/><path d="M4 14 Q2 2 -4 0 L-6 14 Z" fill="#fde4cf"/><path d="M3 4 Q-2 2 -5 6 L2 8 Z" fill="#fb923c"/><path d="M-4 4 Q-12 8 -16 13" fill="none" stroke="#fde4cf" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-6" r="4.5" fill="#fde4cf"/><path d="M-4 -10 L-1 -16 L2 -10 L6 -14 L5 -6 Q0 -4 -5 -6 Z" fill="#c2410c"/><circle cx="-3" cy="-6.5" r=".8" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp7" class="rf-sp rf-float re-fish-grp" data-sp="7"><title>4:00 · ฝูงแมงกะพรุนเรืองแสง</title>
+              <g transform="translate(322,196)"><path d="M-10 0 a10 9 0 0 1 20 0 Z" fill="#67e8f9" fill-opacity=".76" stroke="#cffafe" stroke-width="1.1"/><path d="M-5 1 Q-7 9 -4 16 M0 1 Q2 11 -1 18 M5 1 Q7 9 4 16" fill="none" stroke="#a5f3fc" stroke-width="1.1"/></g>
+              <g transform="translate(76,228) scale(.82)"><path d="M-10 0 a10 9 0 0 1 20 0 Z" fill="#a5f3fc" fill-opacity=".74" stroke="#ecfeff" stroke-width="1.1"/><path d="M-5 1 Q-7 9 -4 16 M0 1 Q2 11 -1 18 M5 1 Q7 9 4 16" fill="none" stroke="#cffafe" stroke-width="1.1"/></g>
+            </g>
+            <g id="mpSp8" class="rf-sp re-fish-grp mp-glide-c" data-sp="8"><title>4:30 · เงือกหางชมพูมาเจนต้า</title>
+              <g transform="translate(136,246) scale(.92)"><path d="M-6 4 Q-20 11 -35 5 Q-44 0 -49 8 Q-40 13 -35 18 Q-44 22 -48 27 Q-35 26 -26 17 Q-13 14 -2 8 Z" fill="#ec4899" stroke="#fbcfe8" stroke-width=".9"/><path d="M-4 4 Q4 -2 12 2 L8 9 Q0 9 -4 4 Z" fill="#fde4cf"/><path d="M2 2 Q7 0 9 4 L3 6 Z" fill="#db2777"/><circle cx="13" cy="-5" r="4.4" fill="#fde4cf"/><path d="M12 -9 Q4 -14 -8 -8 Q-16 -4 -20 -8 Q-10 1 0 -3 Q8 -4 11 -4 Z" fill="#fde68a"/><circle cx="15" cy="-5.5" r=".8" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp9" class="rf-sp rf-swim re-fish-grp" data-sp="9"><title>5:00 · คู่ปลาผีเสื้อเหลือง</title>
+              <g transform="translate(328,378)"><polygon points="-9,0 0,-8 9,0 0,8" fill="#fde047"/><polygon points="8,0 14,-4.5 14,4.5" fill="#fef08a"/><line x1="-2" y1="-6" x2="-2" y2="6" stroke="#0f172a" stroke-width="1.7"/><circle cx="-5" cy="-1" r="1.1" fill="#0f172a"/></g>
+              <g transform="translate(362,394) scale(.76)"><polygon points="-9,0 0,-8 9,0 0,8" fill="#fde047"/><polygon points="8,0 14,-4.5 14,4.5" fill="#fef08a"/><line x1="-2" y1="-6" x2="-2" y2="6" stroke="#0f172a" stroke-width="1.7"/><circle cx="-5" cy="-1" r="1.1" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp10" class="rf-sp rf-float re-fish-grp" data-sp="10"><title>5:30 · เงือกหางม่วงอเมทิสต์</title>
+              <g transform="translate(424,490)"><path d="M3 13 Q14 17 18 28 Q11 32 3 38 Q9 40 14 42 Q3 42 -4 30 Q-5 20 -3 13 Z" fill="#9333ea" stroke="#e9d5ff" stroke-width=".9"/><path d="M3 13 Q2 2 -4 0 L-5 13 Z" fill="#fde4cf"/><path d="M2 4 Q-2 2 -5 6 L2 7 Z" fill="#c084fc"/><circle cx="-1" cy="-6" r="4.3" fill="#fde4cf"/><path d="M-3 -10 Q4 -14 10 -6 Q12 0 5 1 Q0 -3 -4 -6 Z" fill="#1e1b4b"/><circle cx="-3" cy="-6.5" r=".8" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp11" class="rf-sp rf-swim2 re-fish-grp" data-sp="11"><title>6:00 · คู่เต่าทะเลน้อย</title>
+              <g transform="translate(216,158)"><ellipse cx="0" cy="0" rx="12" ry="7.5" fill="#10b981" stroke="#6ee7b7" stroke-width="1.1"/><circle cx="13.5" cy="-1" r="3.4" fill="#34d399"/><path d="M3 -5.5 L9 -12 M3 5.5 L8 12 M-7.5 -3 L-12 -6.5 M-7.5 3 L-12 6.5" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/></g>
+              <g transform="translate(120,180) scale(.65)"><ellipse cx="0" cy="0" rx="12" ry="7.5" fill="#10b981" stroke="#6ee7b7" stroke-width="1.1"/><circle cx="13.5" cy="-1" r="3.4" fill="#34d399"/><path d="M3 -5.5 L9 -12 M3 5.5 L8 12" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/></g>
+            </g>
+            <g id="mpSp12" class="rf-sp re-fish-grp mp-glide-d" data-sp="12"><title>6:30 · เงือกหางทองประกายดาว</title>
+              <g transform="translate(406,248) scale(.92)"><path d="M6 4 Q20 11 35 5 Q44 0 49 8 Q40 13 35 18 Q44 22 48 27 Q35 26 26 17 Q13 14 2 8 Z" fill="#eab308" stroke="#fef08a" stroke-width=".9"/><path d="M4 4 Q-4 -2 -12 2 L-8 9 Q0 9 4 4 Z" fill="#fde4cf"/><path d="M-2 2 Q-7 0 -9 4 L-3 6 Z" fill="#84cc16"/><circle cx="-13" cy="-5" r="4.4" fill="#fde4cf"/><path d="M-12 -9 Q-4 -15 8 -8 Q16 -4 20 -8 Q10 1 0 -3 Q-8 -4 -11 -4 Z" fill="#713f12"/><circle cx="-15" cy="-5.5" r=".8" fill="#0f172a"/></g>
+            </g>
+            <g id="mpSp13" class="rf-sp rf-float re-fish-grp" data-sp="13"><title>7:00 · คู่ปลากระเบนราหู</title>
+              <g transform="translate(220,214)"><path d="M-22 2 Q0 -14 22 2 Q8 4.5 0 11 Q-8 4.5 -22 2 Z" fill="#60a5fa" fill-opacity=".88"/><line x1="0" y1="10" x2="0" y2="24" stroke="#93c5fd" stroke-width="1.3"/></g>
+              <g transform="translate(342,188) scale(.75)"><path d="M-22 2 Q0 -14 22 2 Q8 4.5 0 11 Q-8 4.5 -22 2 Z" fill="#93c5fd" fill-opacity=".84"/><line x1="0" y1="10" x2="0" y2="24" stroke="#bfdbfe" stroke-width="1.3"/></g>
+            </g>
+            <g id="mpSp14" class="rf-sp rf-swim2 re-fish-grp" data-sp="14"><title>7:30 · ปูน้อยแดง &amp; ปลาเหลืองฟ้า</title>
+              <g transform="translate(238,484)"><ellipse cx="0" cy="0" rx="10" ry="6.5" fill="#fde047"/><polygon points="-9,0 -15,-5 -15,5" fill="#38bdf8"/><path d="M-3 -5 Q0 -10 5 -5" fill="#38bdf8"/><path d="M-2 -5 L-1 5 M3 -5 L4 5" stroke="#0284c7" stroke-width="1.8"/><circle cx="5.5" cy="-1.2" r="1.4" fill="#0f172a"/></g>
+              <g transform="translate(298,554)"><ellipse cx="0" cy="0" rx="6.5" ry="4.5" fill="#ef4444"/><path d="M-5 -2 L-9 -7 M5 -2 L9 -7" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/><circle cx="-2.2" cy="-1.5" r=".9" fill="#fff"/><circle cx="2.2" cy="-1.5" r=".9" fill="#fff"/></g>
+            </g>
+            <g id="mpSp15" class="rf-sp re-fish-grp mp-glide-queen" data-sp="15"><title>8:00 · ราชินีเงือกคริสตัล + วาฬทองคำ</title>
+              <g transform="translate(292,94)"><ellipse cx="30" cy="8" rx="46" ry="18" fill="url(#mpGoldGlow)" opacity=".45"/><path d="M-24 10 Q-4 -12 36 -7 Q62 -3 76 7 Q68 17 44 19 Q10 21 -24 10 Z" fill="#fef08a" stroke="#fde047" stroke-width="1.1" filter="url(#mpSoftGlow)"/><path d="M-22 10 L-40 0 Q-34 10 -40 20 Z" fill="#fbbf24"/><circle cx="56" cy="7" r="1.8" fill="#0f172a"/></g>
+              <g transform="translate(270,136)"><circle cx="0" cy="0" r="24" fill="url(#mpGoldGlow)" opacity=".45"/><path d="M-5 3 Q-18 9 -32 3 Q-40 -1 -44 6 Q-36 11 -31 15 Q-39 19 -42 23 Q-31 23 -23 15 Q-11 12 -2 7 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/><path d="M-3 3 Q3 -2 10 2 L7 8 Q0 8 -3 3 Z" fill="#fde4cf"/><circle cx="11" cy="-4" r="4.2" fill="#fde4cf"/><polygon points="8,-8 10,-14 12,-9 14,-14 15,-8" fill="#fde047" filter="url(#mpSoftGlow)"/><path d="M10 -8 Q2 -12 -10 -6 Q-18 -2 -24 -5 Q-14 2 -4 -2 Z" fill="#f0abfc"/></g>
+            </g>
+            <!-- เฟรมถ้ำปะการังใต้น้ำ (รูป 4) — โหมดกว้าง 540×620 -->
+            <g id="mpWideFrame" pointer-events="none" style="display:none">
+              <path d="M-8,-8 L548,-8 L548,628 L516,628 C514,520 526,420 508,300 C496,210 472,140 426,92 C380,48 326,30 270,30 C214,30 160,48 114,92 C68,140 44,210 32,300 C14,420 26,520 24,628 L-8,628 Z" fill="url(#mpCave)" opacity=".84"/>
+              <g fill="none" stroke="#473163" stroke-width="11" stroke-linecap="round" opacity=".82"><path d="M22,126 Q130,36 270,22 Q410,36 518,126"/><path d="M18,225 Q68,145 128,88"/><path d="M522,225 Q472,145 412,88"/><path d="M148,18 Q172,54 205,70"/><path d="M392,18 Q368,54 335,70"/><path d="M270,0 L270,36"/></g>
+              <path d="M28,280 C44,185 82,110 140,68 C185,36 230,28 270,28 C310,28 355,36 400,68 C458,110 496,185 512,280" fill="none" stroke="url(#mpCaveHi)" stroke-width="3.2" stroke-linecap="round"/>
+              <g fill="none" stroke="#0f766e" stroke-linecap="round" opacity=".76"><path d="M18,615 Q6,520 24,430 T14,290" stroke-width="6"/><path d="M34,615 Q44,540 28,465" stroke-width="3.5" stroke="#14b8a6"/><path d="M522,615 Q534,520 516,430 T526,290" stroke-width="6"/><path d="M506,615 Q496,540 512,465" stroke-width="3.5" stroke="#14b8a6"/></g>
+              <g fill="#f59e0b" opacity=".58"><circle cx="52" cy="182" r="4"/><circle cx="60" cy="174" r="3"/><circle cx="486" cy="168" r="4"/><circle cx="478" cy="160" r="3"/></g>
+            </g>
+            <!-- เฟรมถ้ำปะการังใต้น้ำ — โหมดกรอบขวา 180×620 -->
+            <g id="mpMiniFrame" pointer-events="none">
+              <path d="M174,-8 L366,-8 L366,628 L350,628 C348,520 354,420 347,295 C343,195 335,115 316,66 C302,34 287,22 270,22 C253,22 238,34 224,66 C205,115 197,195 193,295 C186,420 192,520 190,628 L174,628 Z" fill="url(#mpCave)" opacity=".86"/>
+              <g fill="none" stroke="#473163" stroke-width="8" stroke-linecap="round" opacity=".82"><path d="M186,98 Q228,28 270,18 Q312,28 354,98"/><path d="M182,190 Q200,126 226,74"/><path d="M358,190 Q340,126 314,74"/><path d="M270,0 L270,28"/></g>
+              <path d="M192,280 C198,175 210,100 232,58 C246,32 258,22 270,22 C282,22 294,32 308,58 C330,100 342,175 348,280" fill="none" stroke="url(#mpCaveHi)" stroke-width="2.6" stroke-linecap="round"/>
+              <g fill="none" stroke="#0f766e" stroke-linecap="round" opacity=".76"><path d="M188,615 Q180,520 192,430 T186,290" stroke-width="4.5"/><path d="M352,615 Q360,520 348,430 T354,290" stroke-width="4.5"/></g>
+              <g fill="#f59e0b" opacity=".62"><circle cx="198" cy="166" r="3"/><circle cx="203" cy="158" r="2.2"/><circle cx="342" cy="162" r="3"/><circle cx="337" cy="154" r="2.2"/></g>
+            </g>
+            <g id="mpFxLayer"></g>
+          </svg>
         </div>
         <div class="reef-ft">
           <div class="reef-pv-bar" id="reefPvBar" hidden><button type="button" id="rfPvPrev" title="ลด 30 นาที">−</button><span id="rfPvLbl">8 ชม.</span><button type="button" id="rfPvNext" title="เพิ่ม 30 นาที">+</button></div>
@@ -6114,6 +6467,11 @@
             <div class="reef-exp-games">
               <button type="button" class="reef-game-btn feed" id="reefFeedBtn">🐟 ให้อาหารปลา</button>
               <button type="button" class="reef-game-btn" id="reefBubBtn">🫧 ฟองอากาศ</button>
+              <button type="button" class="reef-game-btn" id="reefThemeBtn" hidden>🎨 สีน้ำ &amp; ออโรร่า</button>
+            </div>
+            <div class="reef-theme-bar" id="reefThemeBar" hidden>
+              <div class="reef-theme-row"><span>สีน้ำ</span><div class="reef-swatches" id="mpWaterSw"></div><input type="color" id="mpWTop" title="สีน้ำบน"><input type="color" id="mpWBot" title="สีน้ำล่าง"></div>
+              <div class="reef-theme-row"><span>ออโรร่า</span><div class="reef-swatches" id="mpAurSw"></div><input type="color" id="mpAC1" title="สีออโรร่า 1"><input type="color" id="mpAC2" title="สีออโรร่า 2"></div>
             </div>
             <div class="reef-exp-coll" id="reefExpColl"></div>
           </div>
@@ -6121,8 +6479,55 @@
       </div>`;
     document.body.appendChild(reefHost);
 
+    const applyPalaceTheme = (persist = false) => {
+      const t = S.reefTheme || {};
+      const wt = PALACE_WATER_THEMES.find(x => x.id === t.w) || PALACE_WATER_THEMES[0];
+      const at = PALACE_AURORA_THEMES.find(x => x.id === t.a) || PALACE_AURORA_THEMES[0];
+      const ws = t.wCustom || wt.stops;
+      const ac = t.aCustom || [at.c1, at.c2, at.c3];
+      ws.forEach((c, i) => { const el = $(`#mpW${i}`, reefHost); if (el) el.setAttribute('stop-color', c); });
+      ['mpA1s0', 'mpA1s1', 'mpA1s2'].forEach(id => { const el = $(`#${id}`, reefHost); if (el) el.setAttribute('stop-color', ac[0]); });
+      ['mpA2s0', 'mpA2s1', 'mpA2s2'].forEach(id => { const el = $(`#${id}`, reefHost); if (el) el.setAttribute('stop-color', ac[1]); });
+      ['mpA3s0', 'mpA3s1'].forEach(id => { const el = $(`#${id}`, reefHost); if (el) el.setAttribute('stop-color', ac[2] || ac[0]); });
+      const r0 = $('#mpRay0', reefHost); if (r0) r0.setAttribute('stop-color', ac[0]);
+      const wtIn = $('#mpWTop', reefHost), wbIn = $('#mpWBot', reefHost), a1In = $('#mpAC1', reefHost), a2In = $('#mpAC2', reefHost);
+      if (wtIn) wtIn.value = ws[0];
+      if (wbIn) wbIn.value = ws[4] || ws[ws.length - 1];
+      if (a1In) a1In.value = ac[0];
+      if (a2In) a2In.value = ac[1];
+      $$('#mpWaterSw button', reefHost).forEach(b => b.classList.toggle('on', !t.wCustom && b.dataset.id === wt.id));
+      $$('#mpAurSw button', reefHost).forEach(b => b.classList.toggle('on', !t.aCustom && b.dataset.id === at.id));
+      if (persist) save();
+    };
+    const wSw = $('#mpWaterSw', reefHost), aSw = $('#mpAurSw', reefHost);
+    if (wSw) wSw.innerHTML = PALACE_WATER_THEMES.map(x => `<button type="button" data-id="${x.id}" title="${esc(x.name)}" style="background:linear-gradient(135deg,${x.stops[0]},${x.stops[2]},${x.stops[4]})"></button>`).join('');
+    if (aSw) aSw.innerHTML = PALACE_AURORA_THEMES.map(x => `<button type="button" data-id="${x.id}" title="${esc(x.name)}" style="background:linear-gradient(135deg,${x.c1},${x.c2},${x.c3})"></button>`).join('');
+    if (wSw) wSw.onclick = e => { const b = e.target.closest('button[data-id]'); if (!b) return; S.reefTheme = Object.assign({}, S.reefTheme, { w: b.dataset.id, wCustom: null }); applyPalaceTheme(true); };
+    if (aSw) aSw.onclick = e => { const b = e.target.closest('button[data-id]'); if (!b) return; S.reefTheme = Object.assign({}, S.reefTheme, { a: b.dataset.id, aCustom: null }); applyPalaceTheme(true); };
+    const onCustomW = () => {
+      const top = $('#mpWTop', reefHost).value, bot = $('#mpWBot', reefHost).value;
+      S.reefTheme = Object.assign({}, S.reefTheme, { wCustom: [top, top, bot, bot, bot] });
+      applyPalaceTheme(true);
+    };
+    const onCustomA = () => {
+      const c1 = $('#mpAC1', reefHost).value, c2 = $('#mpAC2', reefHost).value;
+      S.reefTheme = Object.assign({}, S.reefTheme, { aCustom: [c1, c2, c1] });
+      applyPalaceTheme(true);
+    };
+    $('#mpWTop', reefHost).oninput = onCustomW;
+    $('#mpWBot', reefHost).oninput = onCustomW;
+    $('#mpAC1', reefHost).oninput = onCustomA;
+    $('#mpAC2', reefHost).oninput = onCustomA;
+    $('#reefThemeBtn', reefHost).onclick = e => {
+      e.stopPropagation();
+      reefThemeOpen = !reefThemeOpen;
+      $('#reefThemeBar', reefHost).hidden = !reefThemeOpen;
+      $('#reefThemeBtn', reefHost).classList.toggle('on', reefThemeOpen);
+    };
+    applyPalaceTheme(false);
+
     const spawnFx = (html, ms = 2400) => {
-      const layer = $('#reefFxLayer', reefHost);
+      const layer = $(draftOn('mermaidPalaceReef') ? '#mpFxLayer' : '#reefFxLayer', reefHost);
       if (!layer) return;
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.innerHTML = html;
@@ -6172,7 +6577,8 @@
     $('#reefScene', reefHost).addEventListener('click', e => {
       if (!draftOn('reefTankExpand')) return;
       if (!reefExpOpen) { reefExpOpen = true; syncReef(false); return; }
-      const svg = $('#reefExpSvg', reefHost);
+      const palaceOn = draftOn('mermaidPalaceReef');
+      const svg = $(palaceOn ? '#reefPalaceSvg' : '#reefExpSvg', reefHost);
       const pt = svg.getBoundingClientRect();
       const sx = ((e.clientX - pt.left) / pt.width) * 540;
       const sy = ((e.clientY - pt.top) / pt.height) * 620;
@@ -6183,7 +6589,7 @@
         toast('🐋 วาฬร้องเพลงและปล่อยฟองเรืองแสง! (+5 ไข่มุก)');
         return;
       }
-      if (e.target.closest('#reMermaid')) {
+      if (e.target.closest('#reMermaid') || e.target.closest('#mpBaseMermaid')) {
         playWaterChime([659.25, 783.99, 987.77, 1318.5]);
         triggerBubbles(sx, sy, 10);
         addPearls(5);
@@ -6192,12 +6598,13 @@
       }
       const spEl = e.target.closest('[data-sp]');
       if (spEl && spEl.classList.contains('on')) {
-        const sp = REEF_SPECIES[+spEl.dataset.sp];
+        const list = palaceOn ? PALACE_SPECIES : REEF_SPECIES;
+        const sp = list[+spEl.dataset.sp];
         spEl.classList.add('re-pulse');
         setTimeout(() => spEl.classList.remove('re-pulse'), 900);
         triggerBubbles(sx, sy, 7);
         addPearls(2);
-        if (sp) toast(`🪸 ${sp.name} เรืองแสง! (+2 ไข่มุก)`);
+        if (sp) toast(`✨ ${sp.name} เรืองแสง! (+2 ไข่มุก)`);
         return;
       }
       triggerBubbles(sx, sy, 6);
@@ -6205,36 +6612,63 @@
 
     const syncReefExpanded = (count, isPv, dispSec, realSec) => {
       const expEnabled = draftOn('reefTankExpand');
+      const palaceOn = draftOn('mermaidPalaceReef');
+      const list = palaceOn ? PALACE_SPECIES : REEF_SPECIES;
       const expBtn = $('#reefExpBtn', reefHost);
       if (expBtn) expBtn.hidden = !expEnabled;
       if (!expEnabled) reefExpOpen = false;
       const dock = $('#reefDock', reefHost);
       dock.classList.toggle('is-expanded', expEnabled && reefExpOpen);
+      dock.classList.toggle('is-palace', palaceOn);
       if (expBtn) {
         expBtn.textContent = reefExpOpen ? '⤡' : '⤢';
         expBtn.title = reefExpOpen ? 'ย่อกลับขนาดเดิม' : 'ขยายปราสาทใต้น้ำด้านข้าง';
       }
       const miniSvg = $('#reefMiniSvg', reefHost);
       const expSvg = $('#reefExpSvg', reefHost);
+      const palSvg = $('#reefPalaceSvg', reefHost);
       const isExp = !!(expEnabled && reefExpOpen);
-      if (miniSvg) { miniSvg.style.display = isExp ? 'none' : 'block'; miniSvg.toggleAttribute('hidden', isExp); }
-      if (expSvg) { expSvg.style.display = isExp ? 'block' : 'none'; expSvg.toggleAttribute('hidden', !isExp); }
+      if (palaceOn && palSvg) {
+        if (miniSvg) { miniSvg.style.display = 'none'; miniSvg.setAttribute('hidden', ''); }
+        if (expSvg) { expSvg.style.display = 'none'; expSvg.setAttribute('hidden', ''); }
+        palSvg.style.display = 'block';
+        palSvg.removeAttribute('hidden');
+        palSvg.setAttribute('viewBox', isExp ? '0 0 540 620' : '180 0 180 620');
+        palSvg.setAttribute('preserveAspectRatio', isExp ? 'xMidYMid meet' : 'xMidYMid slice');
+        const wf = $('#mpWideFrame', reefHost), mf = $('#mpMiniFrame', reefHost);
+        if (wf) wf.style.display = isExp ? '' : 'none';
+        if (mf) mf.style.display = isExp ? 'none' : '';
+        applyPalaceTheme(false);
+        for (let i = 0; i < PALACE_SPECIES.length; i++) {
+          const g = $(`#mpSp${i}`, reefHost);
+          if (g) g.classList.toggle('on', i < count);
+        }
+      } else {
+        if (palSvg) { palSvg.style.display = 'none'; palSvg.setAttribute('hidden', ''); }
+        if (miniSvg) { miniSvg.style.display = isExp ? 'none' : 'block'; miniSvg.toggleAttribute('hidden', isExp); }
+        if (expSvg) { expSvg.style.display = isExp ? 'block' : 'none'; expSvg.toggleAttribute('hidden', !isExp); }
+      }
       $('#reefNextCard', reefHost).hidden = isExp;
       $('#reefExpPanel', reefHost).hidden = !isExp;
       $('#reefExpGlow', reefHost).hidden = !isExp;
       $('#reefExpPearl', reefHost).hidden = !isExp;
+      const thBtn = $('#reefThemeBtn', reefHost), thBar = $('#reefThemeBar', reefHost);
+      if (thBtn) thBtn.hidden = !(isExp && palaceOn);
+      if (thBar) thBar.hidden = !(isExp && palaceOn && reefThemeOpen);
       if (!expEnabled) return;
-      for (let i = 0; i < REEF_SPECIES.length; i++) {
-        const g = $(`#reSp${i}`, reefHost);
-        if (g) g.classList.toggle('on', i < count);
+      if (!palaceOn) {
+        for (let i = 0; i < REEF_SPECIES.length; i++) {
+          const g = $(`#reSp${i}`, reefHost);
+          if (g) g.classList.toggle('on', i < count);
+        }
       }
       const coll = $('#reefExpColl', reefHost);
       if (coll) {
         if (count === 0) {
-          coll.innerHTML = `<span class="reef-coll-empty">อ่านครบ 30 น. แรกเพื่อปลดล็อก <b>${esc(REEF_SPECIES[0].short)}</b> (ระหว่างนี้กดให้อาหารปลาเล่นได้เลย!)</span>`;
+          coll.innerHTML = `<span class="reef-coll-empty">อ่านครบ 30 น. แรกเพื่อปลดล็อก <b>${esc(list[0].short)}</b> (ระหว่างนี้กดให้อาหารปลาเล่นได้เลย!)</span>`;
         } else {
-          coll.innerHTML = REEF_SPECIES.slice(0, count).map(sp => `<span class="reef-coll-chip" title="${esc(sp.name)}"><svg viewBox="0 0 32 32" aria-hidden="true">${sp.ic}</svg><span>${esc(sp.short)}</span></span>`).join('')
-            + (count < REEF_SPECIES.length ? `<span class="reef-coll-next">ถัดไป: ${esc(REEF_SPECIES[count].short)}</span>` : '<span class="reef-coll-next done">✨ ครบ 16/16!</span>');
+          coll.innerHTML = list.slice(0, count).map(sp => `<span class="reef-coll-chip" title="${esc(sp.name)}"><svg viewBox="0 0 32 32" aria-hidden="true">${sp.ic}</svg><span>${esc(sp.short)}</span></span>`).join('')
+            + (count < list.length ? `<span class="reef-coll-next">ถัดไป: ${esc(list[count].short)}</span>` : '<span class="reef-coll-next done">✨ ครบ 16/16!</span>');
         }
       }
     };
@@ -6250,6 +6684,8 @@
       const customRow = $('#pmCustomRow', wrap);
       if (customRow) customRow.hidden = !enabled;
       if (!enabled) { document.body.classList.remove('reef-open'); return; }
+      const palaceOn = draftOn('mermaidPalaceReef');
+      const list = palaceOn ? PALACE_SPECIES : REEF_SPECIES;
       const onHome = !location.hash.replace(/^#\/?/, '').split('?')[0];
       const collapsed = (onHome && reefAutoHideOnHome) ? true : (S.reefHidden != null ? !!S.reefHidden : window.innerWidth < 1240);
       if (collapsed) reefExpOpen = false;
@@ -6260,12 +6696,12 @@
       const realSec = getTodaySec();
       const dispSec = isPv ? reefPreviewMin * 60 : realSec;
       const mins = Math.floor(dispSec / 60);
-      const count = Math.min(REEF_SPECIES.length, Math.floor(mins / 30));
+      const count = Math.min(list.length, Math.floor(mins / 30));
       const inStep = mins % 30;
       const stepPct = ((dispSec % 1800) / 1800) * 100;
       $('#reefToday', reefHost).textContent = isPv ? `PV ${fmtHM(dispSec)}` : fmtHM(realSec);
       $('#reefTabM', reefHost).textContent = fmtHM(realSec);
-      $('#reefCount', reefHost).textContent = `${count}/${REEF_SPECIES.length}`;
+      $('#reefCount', reefHost).textContent = `${count}/${list.length}`;
       const pvBtn = $('#reefPvToggle', reefHost);
       if (pvBtn) pvBtn.classList.toggle('on', isPv);
       const pvBar = $('#reefPvBar', reefHost);
@@ -6273,28 +6709,30 @@
         pvBar.hidden = !isPv;
         $('#rfPvLbl', reefHost).textContent = fmtHM(dispSec);
       }
-      for (let i = 0; i < REEF_SPECIES.length; i++) {
-        const g = $(`#rfSp${i}`, reefHost);
-        if (g) g.classList.toggle('on', i < count);
+      if (!palaceOn) {
+        for (let i = 0; i < REEF_SPECIES.length; i++) {
+          const g = $(`#rfSp${i}`, reefHost);
+          if (g) g.classList.toggle('on', i < count);
+        }
       }
       const icEl = $('#reefNextIc', reefHost);
-      if (count >= REEF_SPECIES.length) {
-        const last = REEF_SPECIES[REEF_SPECIES.length - 1];
+      if (count >= list.length) {
+        const last = list[list.length - 1];
         if (icEl) icEl.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${last.ic}</svg>`;
         $('#reefNext', reefHost).textContent = 'ครบ 16/16!';
         $('#reefPbar', reefHost).style.width = '100%';
         $('#reefPtxt', reefHost).textContent = '8 ชม.';
       } else {
-        const nxt = REEF_SPECIES[count];
+        const nxt = list[count];
         if (icEl) icEl.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${nxt.ic}</svg>`;
         $('#reefNext', reefHost).textContent = nxt.short;
         $('#reefPbar', reefHost).style.width = `${stepPct.toFixed(1)}%`;
         $('#reefPtxt', reefHost).textContent = `${inStep}/30 น.`;
       }
-      const realCount = Math.min(REEF_SPECIES.length, Math.floor(realSec / 1800));
+      const realCount = Math.min(list.length, Math.floor(realSec / 1800));
       if (announce && realCount > lastUnlocked) {
-        const sp = REEF_SPECIES[realCount - 1];
-        if (sp) toast(`🪸 ปลดล็อกปราสาทใต้น้ำใหม่: ${sp.name}!`);
+        const sp = list[realCount - 1];
+        if (sp) toast(`✨ ปลดล็อกปราสาทใต้น้ำใหม่: ${sp.name}!`);
       }
       lastUnlocked = realCount;
       syncReefExpanded(count, isPv, dispSec, realSec);
