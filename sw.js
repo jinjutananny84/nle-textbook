@@ -1,15 +1,15 @@
 /* Service Worker สำหรับ PWA: เปิดใช้งาน Offline ได้ และอัปเดตอัตโนมัติเมื่อออนไลน์ */
-const CACHE = 'nle-tb-v117';
+const CACHE = 'nle-tb-v118';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './assets/style.css?v=115',
-  './assets/monument.css?v=115',
-  './assets/pixel.css?v=115',
-  './assets/app.js?v=115',
-  './assets/sync.js?v=115',
-  './assets/firebase-config.js?v=115',
+  './assets/style.css?v=118',
+  './assets/monument.css?v=118',
+  './assets/pixel.css?v=118',
+  './assets/app.js?v=118',
+  './assets/sync.js?v=118',
+  './assets/firebase-config.js?v=118',
   './assets/icon-mv.svg',
   './assets/icon.svg',
   './assets/icon-192.png',
