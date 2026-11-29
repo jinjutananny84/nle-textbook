@@ -3408,7 +3408,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v126</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v127</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5110,7 +5110,7 @@
   }
   /* 🔒 โหมด "ของเจ้าของ" (jinjuta.nanny84@docchula.com) — รายการ Unpublished & ปุ่ม Publish */
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
-  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
+  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
       key: 'pomoMiniCastle',
@@ -5308,26 +5308,30 @@
   /* 👥 ผู้ใช้ออนไลน์ (เฉพาะของเจ้าของ) — ข้อมูลจาก Firestore presence/{uid} ซึ่ง Rules ให้อ่านได้เฉพาะเจ้าของ */
   var ONLINE_WINDOW = 10 * 60 * 1000; // ออนไลน์ = ใช้งานภายใน 10 นาที (เครื่องเพื่อนส่งสถานะทุก 5 นาทีเพื่อประหยัดโควตา)
   var _onlineUnsub = null, _onlineTick = null, _onlineList = null, _onlineErr = '', _onlineFor = '';
-  var _anonCount = null, _anonErr = '', _anonPoll = null;
+  var _anonCount = null, _anonErr = '', _anonPoll = null, _usersList = null, _usersErr = '';
   function pollAnon() {
     if (!window.NLE_SYNC || !window.NLE_SYNC.countVisitors) return;
     window.NLE_SYNC.countVisitors(ONLINE_WINDOW)
       .then(n => { _anonCount = n; _anonErr = ''; renderOnlineBody(); })
       .catch(e => { _anonCount = null; _anonErr = (e && e.code) || 'error'; renderOnlineBody(); });
   }
+  function mergeByUid(old, list, since) {
+    if (!since || !old) return list;
+    const m = new Map(old.map(r => [r.uid, r]));
+    list.forEach(r => m.set(r.uid, r));
+    return Array.from(m.values());
+  }
   function loadOnline(full) {
     if (!window.NLE_SYNC || !window.NLE_SYNC.listPresence) return;
-    const since = full || !_onlineList ? 0 : Date.now() - ONLINE_WINDOW;
-    window.NLE_SYNC.listPresence(since).then(list => {
-      if (!since) _onlineList = list;
-      else {
-        const m = new Map((_onlineList || []).map(r => [r.uid, r]));
-        list.forEach(r => m.set(r.uid, r));
-        _onlineList = Array.from(m.values());
-      }
-      _onlineErr = '';
-      renderOnlineBody();
-    }).catch(e => { _onlineErr = (e && e.code) || 'error'; renderOnlineBody(); });
+    const sinceP = full || !_onlineList ? 0 : Date.now() - ONLINE_WINDOW;
+    const sinceU = full || !_usersList ? 0 : Date.now() - ONLINE_WINDOW;
+    const pP = window.NLE_SYNC.listPresence(sinceP)
+      .then(list => { _onlineList = mergeByUid(_onlineList, list, sinceP); _onlineErr = ''; })
+      .catch(e => { _onlineErr = (e && e.code) || 'error'; if (!_onlineList) _onlineList = []; });
+    const pU = window.NLE_SYNC.listUsers ? window.NLE_SYNC.listUsers(sinceU)
+      .then(list => { _usersList = mergeByUid(_usersList, list, sinceU); _usersErr = ''; })
+      .catch(e => { _usersErr = (e && e.code) || 'error'; if (!_usersList) _usersList = []; }) : Promise.resolve();
+    Promise.all([pP, pU]).then(renderOnlineBody);
     pollAnon();
   }
   function stopOnlineWatch() {
@@ -5335,7 +5339,7 @@
     if (_onlineTick) { clearInterval(_onlineTick); _onlineTick = null; }
     if (_anonPoll) { clearInterval(_anonPoll); _anonPoll = null; }
     _anonCount = null; _anonErr = '';
-    _onlineList = null; _onlineErr = ''; _onlineFor = '';
+    _onlineList = null; _onlineErr = ''; _onlineFor = ''; _usersList = null; _usersErr = '';
   }
   window.addEventListener('hashchange', () => {
     if (location.hash.replace(/^#\/?/, '').split('?')[0] !== 'online') stopOnlineWatch();
@@ -5356,31 +5360,39 @@
   function renderOnlineBody() {
     const box = $('#onlineBody');
     if (!box) return;
-    if (_onlineErr) {
-      box.innerHTML = _onlineErr === 'permission-denied'
-        ? `<div class="owner-notice">⚠️ Server ปฏิเสธการอ่าน (permission-denied) — ถ้าเป็นบัญชีเจ้าของอยู่แล้ว แปลว่ายังไม่ได้อัปเดต Firestore Rules ให้มี <code>presence</code> กรุณาคัดลอก Rules ด้านล่างไปวางใน Firebase Console → Firestore → Rules แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>`
-        : _onlineErr === 'resource-exhausted'
-          ? `<div class="owner-notice">⚠️ โควตาฟรีของ Firestore วันนี้หมดแล้ว (รีเซ็ตประมาณ 15:00 น. เวลาไทย) ระหว่างนี้ดูรายชื่อคนที่เคยล็อกอินได้ที่ Firebase Console → Authentication → Users</div>`
-          : `<div class="owner-notice">⚠️ โหลดรายชื่อไม่สำเร็จ (${esc(_onlineErr)})</div>`;
-      return;
-    }
-    if (!_onlineList) { box.innerHTML = '<p class="loading">กำลังโหลด…</p>'; return; }
+    if (!_onlineList || !_usersList) { box.innerHTML = '<p class="loading">กำลังโหลด…</p>'; return; }
     const now = Date.now();
-    const rows = _onlineList.filter(r => r.email.toLowerCase() !== OWNER_EMAIL).sort((a, b) => b.lastSeen - a.lastSeen);
+    // รวมข้อมูล 2 แหล่งตาม uid: presence (เวอร์ชันใหม่) + users จาก Cloud Sync (ทุกเวอร์ชัน)
+    const byUid = new Map();
+    _usersList.forEach(u => byUid.set(u.uid, { uid: u.uid, email: u.email || u.displayName || '', lastSeen: u.updatedAt || 0, signedIn: true, old: true }));
+    _onlineList.forEach(p => {
+      const r = byUid.get(p.uid);
+      if (!r) { byUid.set(p.uid, Object.assign({}, p)); return; }
+      r.email = p.email || r.email;
+      r.old = false;
+      if (p.lastSeen >= r.lastSeen) { r.lastSeen = p.lastSeen; r.signedIn = p.signedIn; }
+    });
+    const rows = Array.from(byUid.values()).filter(r => (r.email || '').toLowerCase() !== OWNER_EMAIL).sort((a, b) => b.lastSeen - a.lastSeen);
+    const errs = [_onlineErr, _usersErr].filter(Boolean);
+    const errHtml = errs.includes('permission-denied')
+      ? `<div class="owner-notice">⚠️ Server ปฏิเสธการอ่านบางส่วน (permission-denied) แปลว่า Firestore Rules ยังไม่ใช่ชุดล่าสุด กรุณาคัดลอก Rules ด้านล่างไปวางใน Firebase Console → Firestore → Rules แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>`
+      : errs.includes('resource-exhausted')
+        ? `<div class="owner-notice">⚠️ โควตาฟรีของ Firestore วันนี้หมดแล้ว (รีเซ็ตประมาณ 15:00 น. เวลาไทย)</div>`
+        : errs.length ? `<div class="owner-notice">⚠️ โหลดข้อมูลบางส่วนไม่สำเร็จ (${esc(errs.join(', '))})</div>` : '';
     const isOn = r => r.signedIn && r.lastSeen && now - r.lastSeen <= ONLINE_WINDOW;
     const online = rows.filter(isOn);
     const offline = rows.filter(r => !isOn(r));
     const pill = $('#onlineCount');
     if (pill) { pill.hidden = !online.length; pill.textContent = online.length; }
-    const li = (r, on) => `<li class="online-row${on ? ' is-on' : ''}"><span class="online-dot" aria-hidden="true"></span><span class="online-email">${esc(r.email || '(ไม่มีอีเมล)')}</span><span class="online-when" title="${esc(fmtTh(r.lastSeen))}">${on ? 'ออนไลน์อยู่' : (r.signedIn ? 'ล็อกอินอยู่ · ' : 'ออกจากระบบแล้ว · ') + 'ใช้งานล่าสุด ' + esc(agoTh(r.lastSeen))}</span></li>`;
-    box.innerHTML = `
-      <div class="online-sum"><div><b>${online.length}</b><span>ออนไลน์ตอนนี้</span></div><div><b>${rows.filter(r => r.signedIn).length}</b><span>ยังล็อกอินอยู่</span></div><div><b>${rows.length}</b><span>เคยล็อกอินทั้งหมด</span></div><div><b>${_anonCount == null ? (_anonErr ? '?' : '…') : _anonCount}</b><span>ไม่ได้ล็อกอิน (ออนไลน์)</span></div></div>
+    const li = (r, on) => `<li class="online-row${on ? ' is-on' : ''}"><span class="online-dot" aria-hidden="true"></span><span class="online-email">${esc(r.email || '(ไม่มีอีเมล)')}</span><span class="online-when" title="${esc(fmtTh(r.lastSeen))}">${on ? 'ออนไลน์อยู่' : (r.signedIn ? '' : 'ออกจากระบบแล้ว · ') + 'ใช้งานล่าสุด ' + esc(agoTh(r.lastSeen))}${r.old ? ' · เวอร์ชันเก่า' : ''}</span></li>`;
+    box.innerHTML = errHtml + `
+      <div class="online-sum"><div><b>${online.length}</b><span>ออนไลน์ตอนนี้</span></div><div><b>${rows.filter(r => r.lastSeen && now - r.lastSeen <= 86400000).length}</b><span>ใช้งานใน 24 ชม.</span></div><div><b>${rows.length}</b><span>ผู้ใช้ทั้งหมดที่เคยล็อกอิน</span></div><div><b>${_anonCount == null ? (_anonErr ? '?' : '…') : _anonCount}</b><span>ไม่ได้ล็อกอิน (ออนไลน์)</span></div></div>
       ${_anonErr === 'permission-denied' ? `<div class="owner-notice">⚠️ ยังนับคนที่ไม่ได้ล็อกอินไม่ได้ เพราะ Firestore Rules ยังไม่มีส่วน <code>visitors</code> กรุณาวาง Rules ชุดใหม่ด้านล่างใน Firebase Console แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>` : ''}
       <h2>ออนไลน์ตอนนี้ <small>(ใช้งานภายใน 10 นาทีล่าสุด)</small></h2>
       ${online.length ? `<ul class="online-list">${online.map(r => li(r, true)).join('')}</ul>` : '<p class="muted">ตอนนี้ยังไม่มีใครออนไลน์</p>'}
-      <h2>ทุกคนที่เคยล็อกอิน</h2>
+      <h2>ผู้ใช้ทั้งหมดที่เคยล็อกอิน</h2>
       ${offline.length ? `<ul class="online-list">${offline.map(r => li(r, false)).join('')}</ul>` : '<p class="muted">ยังไม่มีรายชื่ออื่น</p>'}
-      <p class="muted" style="font-size:12px">นับเฉพาะเพื่อน (ไม่นับบัญชีและเครื่องของเจ้าของ) · คนที่ไม่ได้ล็อกอินนับเป็นจำนวนเครื่อง/เบราว์เซอร์ที่ใช้งานใน 10 นาทีล่าสุด (ไม่มีอีเมล) · คนที่ยังเปิดเว็บเวอร์ชันเก่าค้างไว้จะยังไม่ถูกนับจนกว่าจะรีเฟรช</p>`;
+      <p class="muted" style="font-size:12px">นับเฉพาะเพื่อน (ไม่นับบัญชีและเครื่องของเจ้าของ) · คนที่ไม่ได้ล็อกอินนับเป็นจำนวนเครื่อง/เบราว์เซอร์ที่ใช้งานใน 10 นาทีล่าสุด (ไม่มีอีเมล) · เพื่อนที่ยังใช้เวอร์ชันเก่าแสดงจากเวลาที่ข้อมูล Sync ล่าสุด (เช่น ตอนอ่าน/ทำข้อสอบ) จึงเห็นได้ทุกคนที่เคยล็อกอิน</p>`;
   }
   function vOnline() {
     renderSidebar();
