@@ -3343,7 +3343,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v114</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v115</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3598,9 +3598,11 @@
       streakDays: streak(),
       dbKnown: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length
     }) : `<section class="dash"><div class="dash-h"><h2>วันนี้ควรทำอะไร</h2>${chips}</div>${planHTML()}<div class="dash-grid">${acts}</div></section>`;
-    view.innerHTML = `${heroHtml}${dashBlock}
+    const homeFarmBlock = draftOn('haydayDrugFarm') ? hdFarmCardHTML({ mode: 'home' }) : '';
+    view.innerHTML = `${heroHtml}${dashBlock}${homeFarmBlock}
     <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${tiles}
     <details class="panel legend-panel"><summary>สัญลักษณ์ในเนื้อหา</summary><div class="card think" style="margin:8px 0"><div class="lbl">🤔 หยุดคิดก่อน</div>คำถามสั้นให้ลองตอบในใจก่อนกดดูเฉลย</div><div class="card trap" style="margin:8px 0"><div class="lbl">⚠️ กับดักข้อสอบ</div>จุดที่ข้อสอบชอบหลอก</div><div class="card note" style="margin:8px 0"><div class="lbl">📌 อาจารย์เน้น</div>สิ่งที่อาจารย์ติวย้ำ</div><div class="card hint" style="margin:8px 0"><div class="lbl">🎯 อาจารย์บอกข้อสอบ</div>ข้อที่อาจารย์ผู้ออกข้อสอบยกมาหรือบอกว่าออก กด ▶ เวลา เพื่อเปิดคลิปตรงจุดนั้น</div><p style="margin:8px 0 0"><span class="tag e">ออกสอบ</span> <span class="tag s">เสริม</span> นอกคลิป <span class="tag x">ข้ามบท</span></p><div class="content legend-row"><span><b>คำสำคัญ</b> ไฮไลต์เหลือง</span><span class="hl-exam" style="display:inline-block;background:var(--hl-exam);border-left:3px solid var(--exam);padding:0 8px">ประโยคที่เคยออกสอบ</span><span><mark class="user-hl c-y">ไฮไลต์</mark> <mark class="user-hl c-g">ของ</mark> <mark class="user-hl c-b">ฉัน</mark> <mark class="user-hl c-p">มี</mark> <mark class="user-hl c-v">6</mark> <mark class="user-hl c-r">สี</mark> เลือกข้อความเอง</span></div><p class="bar-label">ปิดไฮไลต์อัตโนมัติได้ที่เมนูด้านข้าง</p></details>`;
+    if (draftOn('haydayDrugFarm')) bindHdFarmClicks(view);
     if (!useIslands) bindPlan();
   }
   let _routeSeq = 0;
@@ -4447,7 +4449,8 @@
     const all = chs.flatMap(ch => tableFacts(ch).map(t => Object.assign(t, { ch: ch.id, chTitle: ch.title })));
     const db = all.filter(t => DRUGBUG.test(t.head.join(' ')));
     const weak = S.drillWrong || {};
-    const drillTree = draftOn('drugBloomTree') ? mvDrugBloomTreeHTML({
+    const drillTree = draftOn('haydayDrugFarm') ? hdFarmCardHTML({ mode: 'drill' })
+      : draftOn('drugBloomTree') ? mvDrugBloomTreeHTML({
       known: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length,
       total: Math.max(12, db.reduce((a, t) => a + (t.rows ? t.rows.length : 4), 0)),
       mode: 'drill'
@@ -4518,17 +4521,23 @@
     f.cat = Array.isArray(f.cat) ? f.cat : [];
     const chs = [...new Set(all.flatMap(e => e.src.map(x => x.ch)))];
     const n = k => all.filter(e => k === 'all' || e.kind === k).length;
-    const useTree = draftOn('drugBloomTree');
+    const useFarm = draftOn('haydayDrugFarm');
+    const useTree = useFarm || draftOn('drugBloomTree');
     const dbKeyOf = e => `db:${e.kind}|${e.name}`;
     const dbKnownCount = () => all.filter(e => S.known[dbKeyOf(e)]).length;
+    const initCh = params.get('ch') || '';
+    const initSingle = initCh && chs.includes(initCh) ? initCh : '';
+    const renderTopVisual = (singleChId) => useFarm
+      ? hdFarmCardHTML({ mode: 'db', focusCh: singleChId || '' })
+      : mvDrugBloomTreeHTML({ known: dbKnownCount(), total: Math.max(1, all.length), mode: 'db' });
     view.innerHTML = `<div class="hero"><h1>💊 Drug & Bug</h1><p>รวมยาและเชื้อจากตารางของทุกบทไว้ที่เดียว เรียง A–Z ถ้าชื่อเดียวกันอยู่หลายกล่องจะรวมเป็นการ์ดเดียว · เพิ่มบทใหม่แล้วหน้านี้อัปเดตเอง</p></div>
-      ${useTree ? `<div id="dbTreeSlot">${mvDrugBloomTreeHTML({ known: dbKnownCount(), total: Math.max(1, all.length), mode: 'db' })}</div>` : ''}
+      ${useTree ? `<div id="dbTreeSlot">${renderTopVisual(initSingle)}</div>` : ''}
       ${dbViews('cards')}
       <div class="db-bar"><div class="seg">${[['all', 'All'], ['drug', 'Drugs'], ['bug', 'Bugs']].map(([k, l]) => `<button class="${f.k === k ? 'on' : ''}" data-k="${k}">${l} <small>${n(k)}</small></button>`).join('')}</div>
         <input id="dbq" type="search" placeholder="ค้นชื่อ กลไก อาการ…" value="${esc(params.get('q') || '')}">
         <label class="db-cv"><input type="checkbox" id="dbCover" ${f.cover ? 'checked' : ''}> Cover mode</label>
         <a class="btn small" href="#/drill">🧠 Drill</a></div>
-      ${chs.length > 1 ? `<div class="db-chs-wrap"><div class="sel-bar"><small class="bar-label">กรองตามบท</small>${selActs('dbChs')}</div><div class="db-chs" id="dbChs">${chs.map(c => `<label><input type="checkbox" value="${c}" checked> ${c.toUpperCase()}</label>`).join('')}</div></div>` : ''}
+      ${chs.length > 1 ? `<div class="db-chs-wrap"><div class="sel-bar"><small class="bar-label">กรองตามบท</small>${selActs('dbChs')}</div><div class="db-chs" id="dbChs">${chs.map(c => `<label><input type="checkbox" value="${c}" ${!initSingle || initSingle === c ? 'checked' : ''}> ${c.toUpperCase()}</label>`).join('')}</div></div>` : ''}
       <details class="db-cats" id="dbCats"${f.cat.length ? ' open' : ''}><summary>🗂️ กรองตามหมวด <small id="dbCatN"></small></summary><div id="dbCatBody"></div></details>
       <div class="db-az" id="dbAz"></div><div class="db-grid" id="dbGrid"></div>`;
     const grid = $('#dbGrid'), az = $('#dbAz'), catBody = $('#dbCatBody');
@@ -4575,10 +4584,25 @@
       az.innerHTML = letters.map(L => `<a href="#" data-l="${L}">${L}</a>`).join('');
       grid.classList.toggle('covering', !!f.cover);
     };
+    const selectedSingleCh = () => {
+      const checked = [...view.querySelectorAll('.db-chs input:checked')].map(x => x.value);
+      return checked.length === 1 ? checked[0] : '';
+    };
     const refreshTree = () => {
       if (!useTree) return;
       const slot = $('#dbTreeSlot');
-      if (slot) { slot.innerHTML = mvDrugBloomTreeHTML({ known: dbKnownCount(), total: Math.max(1, all.length), mode: 'db' }); bindTreePv(slot); }
+      if (slot) {
+        slot.innerHTML = renderTopVisual(selectedSingleCh());
+        if (useFarm) bindHdFarmClicks(slot, zid => {
+          const allIn = [...view.querySelectorAll('.db-chs input')];
+          if (!allIn.length) return;
+          if (!zid) allIn.forEach(x => x.checked = true);
+          else allIn.forEach(x => x.checked = (x.value === zid));
+          drawCats(); draw(); refreshTree();
+        });
+        else bindTreePv(slot);
+      }
+      if (typeof syncFarmDrawerUI === 'function') syncFarmDrawerUI();
     };
     const bindTreePv = root => {
       const pv = root && root.querySelector('.mv-tree-pv');
@@ -4587,18 +4611,18 @@
         if (card) { card.classList.toggle('is-pv'); pv.classList.toggle('on'); }
       };
     };
-    if (useTree) bindTreePv($('#dbTreeSlot'));
+    if (useTree) refreshTree();
     view.querySelectorAll('.seg button').forEach(b => b.onclick = () => { f.k = b.dataset.k; save(); view.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); drawCats(); draw(); });
     $('#dbq').oninput = draw;
     $('#dbCover').onchange = e => { f.cover = e.target.checked ? 1 : 0; save(); grid.querySelectorAll('.db-v.shown').forEach(x => x.classList.remove('shown')); draw(); };
-    view.querySelectorAll('.db-chs input').forEach(x => x.onchange = () => { drawCats(); draw(); });
-    bindSelActs(view, () => { drawCats(); draw(); });
+    view.querySelectorAll('.db-chs input').forEach(x => x.onchange = () => { drawCats(); draw(); refreshTree(); });
+    bindSelActs(view, () => { drawCats(); draw(); refreshTree(); });
     az.onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = document.getElementById('db-' + a.dataset.l); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); };
     grid.addEventListener('click', e => {
       const kb = e.target.closest('.db-know-btn');
       if (kb) {
         const dk = kb.dataset.dbk;
-        if (S.known[dk]) delete S.known[dk]; else { S.known[dk] = 1; toast('✨ ดอกไม้ผลิบานบนต้นไม้จำยาแล้ว!'); }
+        if (S.known[dk]) delete S.known[dk]; else { S.known[dk] = 1; toast(useFarm ? '🌾 อัปเดตฟาร์มจำยา & เชื้อแล้ว!' : '✨ ดอกไม้ผลิบานบนต้นไม้จำยาแล้ว!'); }
         save(); draw(); refreshTree(); return;
       }
       if (!f.cover) return; const v = e.target.closest('.db-v'); if (v && !e.target.closest('a')) v.classList.toggle('shown');
@@ -4998,7 +5022,7 @@
   const themeBtn = $('#themeBtn');
   const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   const syncTheme = () => { themeBtn.textContent = isDark() ? '☀️' : '🌙'; };
-  themeBtn.onclick = () => { S.theme = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = S.theme; save(); syncTheme(); if (typeof syncChapterTreeUI === 'function') syncChapterTreeUI(); if (uiStyle() === 'monument' || !location.hash || location.hash === '#/') rerender(); };
+  themeBtn.onclick = () => { S.theme = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = S.theme; save(); syncTheme(); if (typeof syncChapterTreeUI === 'function') syncChapterTreeUI(); if (typeof syncFarmDrawerUI === 'function') syncFarmDrawerUI(); if (uiStyle() === 'monument' || !location.hash || location.hash === '#/' || /^#\/(db|drill)/.test(location.hash)) rerender(); };
   syncTheme(); applyUiStyle();
   $('#fontBtn').onclick = () => { const sizes = [15, 17, 19, 21]; const cur = S.font || 17; S.font = sizes[(sizes.indexOf(cur) + 1) % sizes.length]; document.documentElement.style.setProperty('--fs', S.font + 'px'); save(); };
   updateWrongCount();
@@ -5121,6 +5145,13 @@
       area: 'มุมซ้ายล่างหน้าอ่านเนื้อหา',
       desc: 'ต้นไม้ประจำตัว 13 แบบต่างกันในแต่ละบทบนแท่นเกาะลอยในวงแหวนเรืองแสง ค่อย ๆ โตทุก 20% ตามความคืบหน้าการอ่านของบทนั้น (0–19% หน่ออ่อน, 20–39% ต้นเด็ก, 40–59% ต้นวัยรุ่น, ≥60% ต้นเต็มวัย)',
       added: 'v110'
+    },
+    {
+      key: 'haydayDrugFarm',
+      title: 'ฟาร์ม Hay Day จำยา & เชื้อ 12 โซน (หน้า Home + Drug&Bug + หน้าต่างย่อขยายมุมซ้ายบน)',
+      area: 'หน้าแรก (#/) + Drug & Bug (#/db) + มุมซ้ายบนขณะอ่านบท',
+      desc: 'ฟาร์มสวนรวมสไตล์ Hay Day (รองรับทั้งโหมดกลางวัน & Dark Mode) แบ่งโซนจำยา/เชื้อตาม 12 บท มีน้ำตก ลำธาร บ่อเป็ด 4 ตัว สระปลา 4 ตัว ทุ่งแกะ+หมาป่า คอกหมู 3 ตัว ฯลฯ แสดงใต้เกาะหน้า Home, ซูมเฉพาะบทใน Drug & Bug และมีหน้าต่างย่อขยายมุมซ้ายบนระหว่างอ่านบท',
+      added: 'v115'
     }
   ];
   var _onOwnerChange = [];
@@ -7182,6 +7213,368 @@
   $('#chTreeMini', chTreeHost).onclick = () => { S.chTreeHidden = false; save(); syncChapterTreeUI(); };
   addEventListener('hashchange', () => setTimeout(syncChapterTreeUI, 45));
   _onOwnerChange.push(() => syncChapterTreeUI());
+
+  /* 🌾 Hay Day Sanctuary Drug & Bug Farm (Home + Drug&Bug + Top-Left Collapsible Window · haydayDrugFarm) */
+  const HD_ZONES = [
+    { id: 'kt-msk',     code: 'MSK',     icon: '🍁', zone: 'ป่าเมเปิ้ลริมน้ำตก & จิ้งจอก', px: 168, py: 82,  pinY: 34 },
+    { id: 'b10',        code: 'B10',     icon: '🐝', zone: 'ดงทานตะวัน & รังผึ้งทอง',        px: 428, py: 72,  pinY: 34 },
+    { id: 'b5',         code: 'B5',      icon: '🐑', zone: 'ทุ่งแกะ & หมาป่าเนียน 🐺',     px: 715, py: 80,  pinY: 56 },
+    { id: 'kt-repro',   code: 'Repro',   icon: '🐔', zone: 'เล้าไก่แดง & ลูกเจี๊ยบ',        px: 300, py: 122, pinY: 32 },
+    { id: 'b6',         code: 'B6',      icon: '🦆', zone: 'สระเป็ดสะพานไม้ & ดอกบัว',      px: 188, py: 196, pinY: 60 },
+    { id: 'b4',         code: 'B4',      icon: '🌸', zone: 'ซากุระย้อยกลางสวน & กุหลาบ',     px: 438, py: 168, pinY: 32 },
+    { id: 'kt-rs',      code: 'RS',      icon: '🏡', zone: 'ศาลาชมพู & ซุ้มขายของฟาร์ม',    px: 586, py: 166, pinY: 32 },
+    { id: 'b3',         code: 'B3',      icon: '🐄', zone: 'ทุ่งวัวนม & กองฟาง',             px: 774, py: 214, pinY: 34 },
+    { id: 'b7',         code: 'B7',      icon: '🐷', zone: 'คอกหมูชมพูริมต้นไม้',            px: 118, py: 322, pinY: 32 },
+    { id: 'kt-parasit', code: 'Parasit', icon: '🦋', zone: 'ม้านั่ง ดงเห็ด & ผีเสื้อ',       px: 288, py: 326, pinY: 32 },
+    { id: 'b9',         code: 'B9',      icon: '🐟', zone: 'สระปลาคราฟ 4 ตัว & บ่อน้ำหิน',   px: 472, py: 294, pinY: 44 },
+    { id: 'b8',         code: 'B8',      icon: '🥕', zone: 'สวนฟักทอง & แปลงผัก',           px: 726, py: 318, pinY: 34 }
+  ];
+  function hdTier(pct) { return pct <= 0 ? 0 : pct < 25 ? 1 : pct < 50 ? 2 : pct < 75 ? 3 : pct < 95 ? 4 : 5; }
+  function hdFarmStats() {
+    const entries = dbEntries();
+    const byCh = {};
+    HD_ZONES.forEach(z => { byCh[z.id] = { known: 0, total: 0, pct: 0 }; });
+    let totKnown = 0;
+    for (const e of entries) {
+      const isK = !!S.known[`db:${e.kind}|${e.name}`];
+      if (isK) totKnown++;
+      const chSet = new Set(e.src.map(x => x.ch));
+      for (const cid of chSet) {
+        if (!byCh[cid]) continue;
+        byCh[cid].total++;
+        if (isK) byCh[cid].known++;
+      }
+    }
+    for (const k in byCh) {
+      const b = byCh[k];
+      b.pct = b.total ? Math.round(b.known * 100 / b.total) : 0;
+    }
+    const total = entries.length;
+    return { byCh, known: totKnown, total, pct: total ? Math.round(totKnown * 100 / total) : 0 };
+  }
+  function hdWisteria(x, y, s, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="5" rx="18" ry="6" fill="#0f172a" opacity="${n ? '.45' : '.22'}"/><path d="M-3,5 Q-2,-9 0,-16 Q3,-9 4,5 Z" fill="#5c4033"/><circle cx="-12" cy="-18" r="10" fill="#7c3aed"/><circle cx="12" cy="-17" r="10" fill="#8b5cf6"/><circle cx="0" cy="-26" r="13" fill="#a78bfa"/><ellipse cx="-10" cy="-10" rx="5.5" ry="9" fill="#c4b5fd" opacity=".9"/><ellipse cx="2" cy="-12" rx="6" ry="10" fill="#ddd6fe" opacity=".88"/><ellipse cx="12" cy="-9" rx="5" ry="8.5" fill="#c4b5fd" opacity=".9"/>${n ? '<g class="hd-twk" fill="#fef08a"><circle cx="-9" cy="-18" r="1.4"/><circle cx="3" cy="-24" r="1.5"/><circle cx="11" cy="-15" r="1.3"/></g>' : ''}</g>`;
+  }
+  function hdGoldTree(x, y, s, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="5" rx="18" ry="6" fill="#0f172a" opacity="${n ? '.45' : '.22'}"/><path d="M-3.5,5 Q-2,-10 0,-16 Q3,-10 4,5 Z" fill="#785032"/><circle cx="-11" cy="-18" r="10" fill="#eab308"/><circle cx="11" cy="-17" r="10" fill="#f59e0b"/><circle cx="0" cy="-26" r="13" fill="#facc15"/><circle cx="-5" cy="-22" r="7" fill="#fde047"/><circle cx="6" cy="-21" r="7" fill="#fef08a"/>${n ? '<circle cx="0" cy="-20" r="22" fill="#fde047" opacity=".12"/>' : ''}</g>`;
+  }
+  function hdFlowerTree(x, y, s, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="5" rx="16" ry="5.5" fill="#0f172a" opacity="${n ? '.45' : '.22'}"/><path d="M-3,5 L-2,-12 L2,-12 L3,5 Z" fill="#6b442a"/><circle cx="-10" cy="-16" r="9.5" fill="${n ? '#166534' : '#4d7c0f'}"/><circle cx="10" cy="-16" r="9.5" fill="${n ? '#15803d' : '#65a30d'}"/><circle cx="0" cy="-24" r="12" fill="${n ? '#15803d' : '#84cc16'}"/><circle cx="-7" cy="-21" r="2.6" fill="#f472b6"/><circle cx="-4" cy="-20" r="2" fill="#fff"/><circle cx="7" cy="-22" r="2.6" fill="#e879f9"/><circle cx="9" cy="-19" r="2" fill="#fff"/>${n ? '<g class="hd-twk" fill="#fef08a"><circle cx="-10" cy="-15" r="1.5"/><circle cx="0" cy="-22" r="1.5"/><circle cx="10" cy="-15" r="1.5"/></g>' : ''}</g>`;
+  }
+  function hdPine(x, y, s, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="4" rx="10" ry="3.5" fill="#0f172a" opacity="${n ? '.45' : '.22'}"/><rect x="-2" y="-3" width="4" height="7" fill="#5c3a21"/><polygon points="0,-24 -12,-4 12,-4" fill="${n ? '#14532d' : '#166534'}"/><polygon points="0,-31 -10,-12 10,-12" fill="${n ? '#166534' : '#15803d'}"/><polygon points="0,-37 -7,-20 7,-20" fill="${n ? '#15803d' : '#22c55e'}"/>${n ? '<g class="hd-twk" fill="#fde047"><circle cx="-4" cy="-10" r="1.2"/><circle cx="4" cy="-14" r="1.2"/><circle cx="0" cy="-24" r="1.3"/></g>' : ''}</g>`;
+  }
+  function hdDomeGazebo(x, y, s, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="12" rx="22" ry="9" fill="#0f172a" opacity="${n ? '.45' : '.22'}"/><ellipse cx="0" cy="10" rx="19" ry="7.5" fill="#cbd5e1"/><ellipse cx="0" cy="9" rx="14" ry="5.5" fill="${n ? '#0284c7' : '#38bdf8'}"/>${n ? '<ellipse cx="0" cy="8" rx="12" ry="4.5" fill="#fde047" opacity=".32"/>' : ''}<rect x="-13" y="-6" width="2.6" height="15" fill="#d6d3d1"/><rect x="10.4" y="-6" width="2.6" height="15" fill="#d6d3d1"/><path d="M-18,-6 C-16,-24 16,-24 18,-6 Z" fill="#ea580c" stroke="#9a3412" stroke-width=".9"/><ellipse cx="0" cy="-6" rx="18" ry="3.5" fill="#9a3412"/><circle cx="0" cy="-24" r="3.6" fill="#f97316"/></g>`;
+  }
+  function hdLamp(x, y, n, uid) {
+    return `<g transform="translate(${x},${y})">${n ? `<ellipse cx="0" cy="8" rx="30" ry="13" fill="url(#hdLamp_${uid})"/>` : ''}<rect x="-1.2" y="-16" width="2.4" height="24" fill="#334155"/><circle cx="0" cy="-18" r="4" fill="${n ? '#fef08a' : '#bae6fd'}" stroke="#475569" stroke-width="1"/>${n ? '<circle cx="0" cy="-18" r="11" fill="#fde047" opacity=".35"/>' : ''}</g>`;
+  }
+  function hdDuck(x, y, s, flip) {
+    return `<g transform="translate(${x},${y}) scale(${s * flip},${s})"><g class="${flip > 0 ? 'hd-swim' : 'hd-swim-r'}"><ellipse cx="0" cy="4" rx="8.5" ry="2.8" fill="#bae6fd" opacity=".62"/><ellipse cx="0" cy="0" rx="7.2" ry="4.3" fill="#10b981"/><path d="M-4,-1 Q1,-3 5,1 Q0,3 -4,-1 Z" fill="#047857"/><circle cx="6.2" cy="-4.3" r="3.6" fill="#059669"/><ellipse cx="9.8" cy="-3.8" rx="2.7" ry="1.3" fill="#facc15"/><circle cx="7.2" cy="-5.2" r=".8" fill="#0f172a"/></g></g>`;
+  }
+  function hdLotus(x, y, s, pink) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="6.5" ry="3.8" fill="#16a34a"/><ellipse cx="-2.8" cy="-2" rx="2.8" ry="1.6" fill="${pink ? '#f472b6' : '#fff'}" transform="rotate(-24 -2.8 -2)"/><ellipse cx="2.8" cy="-2" rx="2.8" ry="1.6" fill="${pink ? '#f9a8d4' : '#fdf2f8'}" transform="rotate(24 2.8 -2)"/><ellipse cx="0" cy="-3" rx="2.2" ry="2" fill="${pink ? '#fbcfe8' : '#fff'}"/><circle cx="0" cy="-2.2" r="1.1" fill="#facc15"/></g>`;
+  }
+  function hdLily(x, y, s, rot, n) {
+    return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})"><ellipse cx="0" cy="0" rx="7.5" ry="4.4" fill="#22c55e" stroke="#15803d" stroke-width=".6"/><polygon points="0,0 7.5,-2 7.5,2" fill="${n ? '#0e7490' : '#22d3ee'}"/></g>`;
+  }
+  function hdKoi(x, y, s, flip, st) {
+    const body = st === 'o' ? '#f97316' : st === 'w' ? '#fff' : '#facc15';
+    const spot = st === 'o' ? '#fff7ed' : st === 'w' ? '#ef4444' : '#f59e0b';
+    const tail = st === 'o' ? '#fb923c' : st === 'w' ? '#f1f5f9' : '#fde047';
+    return `<g transform="translate(${x},${y}) scale(${s * flip},${s})"><g class="${flip > 0 ? 'hd-swim' : 'hd-swim-r'}"><polygon points="-6,0 -11.5,-3.3 -10,0 -11.5,3.3" fill="${tail}"/><ellipse cx="0" cy="0" rx="7.2" ry="3" fill="${body}"/><ellipse cx="1.6" cy="-.5" rx="2.6" ry="1.7" fill="${spot}"/><circle cx="5" cy="-.8" r=".8" fill="#0f172a"/></g></g>`;
+  }
+  function hdSheep(x, y, s, flip) {
+    return `<g transform="translate(${x},${y}) scale(${s * flip},${s})"><ellipse cx="0" cy="6" rx="9" ry="3.2" fill="#0f172a" opacity=".28"/><rect x="-4.5" y="1.5" width="2" height="4.8" rx="1" fill="#475569"/><rect x="2.8" y="1.5" width="2" height="4.8" rx="1" fill="#475569"/><circle cx="-3.8" cy="-2" r="4.8" fill="#fffbeb"/><circle cx="1" cy="-4" r="5.2" fill="#fff"/><circle cx="4.5" cy="-1.3" r="4.5" fill="#fef3c7"/><circle cx="-1" cy="0" r="4.8" fill="#fff"/><ellipse cx="8.2" cy="-2.8" rx="3.6" ry="3" fill="#475569"/><circle cx="9.2" cy="-3.4" r=".8" fill="#fff"/></g>`;
+  }
+  function hdWolf(x, y, s, flip) {
+    return `<g transform="translate(${x},${y}) scale(${s * flip},${s})"><g class="hd-bob"><ellipse cx="0" cy="6.4" rx="10" ry="3.4" fill="#0f172a" opacity=".32"/><path d="M-8,-1 Q-15,-6 -13,-10.5 Q-8.5,-8.5 -5.5,-3 Z" fill="#64748b"/><rect x="-5" y="1.5" width="2.2" height="5.2" rx="1" fill="#334155"/><rect x="2.8" y="1.5" width="2.2" height="5.2" rx="1" fill="#334155"/><ellipse cx="0" cy="-2" rx="9" ry="5.3" fill="#475569"/><circle cx="2.8" cy="-3.2" r="4.2" fill="#f8fafc" opacity=".92"/><circle cx="-2" cy="-3.2" r="3.8" fill="#f1f5f9" opacity=".86"/><polygon points="4.8,-6.8 6.8,-13 9.5,-7.2" fill="#475569"/><polygon points="8.6,-7.2 11.4,-12.5 12.5,-6.2" fill="#334155"/><ellipse cx="9.6" cy="-3.8" rx="4.9" ry="3.8" fill="#475569"/><ellipse cx="13.2" cy="-2.8" rx="2.8" ry="1.7" fill="#cbd5e1"/><circle cx="15.5" cy="-3.2" r="1.1" fill="#0f172a"/><circle cx="10.8" cy="-4.8" r="1.2" fill="#facc15"/><circle cx="11.1" cy="-4.8" r=".55" fill="#0f172a"/></g></g>`;
+  }
+  function hdCow(x, y, s, flip) {
+    return `<g transform="translate(${x},${y}) scale(${s * flip},${s})"><ellipse cx="0" cy="6.5" rx="10.5" ry="3.6" fill="#0f172a" opacity=".28"/><rect x="-7.5" y="2" width="2.5" height="5.5" rx="1" fill="#1e293b"/><rect x="-1.5" y="2" width="2.5" height="5.5" rx="1" fill="#1e293b"/><rect x="4" y="2" width="2.5" height="5.5" rx="1" fill="#1e293b"/><ellipse cx="0" cy="-2" rx="10.5" ry="6.5" fill="#fff" stroke="#cbd5e1" stroke-width=".6"/><ellipse cx="-2.8" cy="-3.8" rx="4" ry="2.8" fill="#1e293b"/><ellipse cx="4.2" cy="0" rx="2.8" ry="2" fill="#1e293b"/><circle cx="9.5" cy="-4.8" r="4.7" fill="#fff" stroke="#cbd5e1" stroke-width=".6"/><ellipse cx="12.5" cy="-3.2" rx="3" ry="2.2" fill="#fda4af"/><circle cx="10.5" cy="-5.8" r=".95" fill="#0f172a"/></g>`;
+  }
+  function hdPig(x, y, s, flip) {
+    return `<g transform="translate(${x},${y}) scale(${s * flip},${s})"><ellipse cx="0" cy="5.5" rx="9" ry="3.3" fill="#0f172a" opacity=".26"/><rect x="-5.5" y="1" width="2.2" height="4.8" rx="1" fill="#ec4899"/><rect x="2.8" y="1" width="2.2" height="4.8" rx="1" fill="#ec4899"/><ellipse cx="0" cy="-2" rx="9" ry="5.8" fill="#f9a8d4"/><circle cx="7.6" cy="-3.8" r="4.5" fill="#fbcfe8"/><ellipse cx="11" cy="-2.8" rx="2.3" ry="1.8" fill="#f472b6"/><circle cx="8.4" cy="-5" r=".85" fill="#1e293b"/><polygon points="4.8,-6.6 6.8,-10.2 8.6,-7" fill="#f472b6"/></g>`;
+  }
+  function hdChick(x, y, s, baby) {
+    if (baby) return `<g transform="translate(${x},${y}) scale(${s})"><g class="hd-bob"><circle cx="0" cy="0" r="3.2" fill="#fde047"/><circle cx="2.2" cy="-2.2" r="2.1" fill="#fef08a"/><polygon points="4,-2.2 6,-1.6 4,-1" fill="#f97316"/><circle cx="2.9" cy="-2.7" r=".5" fill="#0f172a"/></g></g>`;
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="4.8" rx="5.8" ry="2" fill="#0f172a" opacity=".25"/><ellipse cx="0" cy="0" rx="5.8" ry="4" fill="#fff"/><circle cx="4.8" cy="-3.4" r="2.9" fill="#fff"/><circle cx="4.8" cy="-6.4" r="1.3" fill="#ef4444"/><polygon points="7.2,-3.6 9.6,-2.8 7.2,-2" fill="#f59e0b"/><circle cx="5.7" cy="-4" r=".65" fill="#0f172a"/></g>`;
+  }
+  function hdMaple(x, y, s, c1, c2, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="4" rx="13" ry="4.5" fill="#0f172a" opacity="${n ? '.42' : '.25'}"/><path d="M-2.8,4 L-2,-12 L2,-12 L3,4 Z" fill="#78350f"/><circle cx="-8.5" cy="-16" r="8.8" fill="${c1}"/><circle cx="8.5" cy="-15" r="8.8" fill="${c1}"/><circle cx="0" cy="-23" r="10.8" fill="${c2}"/><circle cx="1" cy="-17" r="7.5" fill="${c2}"/></g>`;
+  }
+  function hdSakura(x, y, s, n) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="5" rx="20" ry="7" fill="#0f172a" opacity="${n ? '.42' : '.24'}"/><path d="M-3.5,5 Q-2.5,-9 0,-16 Q2.5,-9 4.5,5 Z" fill="#6b4433"/><ellipse cx="-14" cy="-15" rx="12" ry="11" fill="#f9a8d4"/><ellipse cx="14" cy="-14" rx="12" ry="11" fill="#f472b6"/><ellipse cx="0" cy="-24" rx="16" ry="12.5" fill="#fbcfe8"/><ellipse cx="-7" cy="-9" rx="7.5" ry="9.5" fill="#fbcfe8" opacity=".92"/><ellipse cx="7" cy="-8" rx="7.5" ry="9.5" fill="#f9a8d4" opacity=".92"/><ellipse cx="0" cy="-22" rx="11" ry="8" fill="#fdf2f8"/>${n ? '<g class="hd-twk" fill="#fef08a"><circle cx="-11" cy="-14" r="1.4"/><circle cx="0" cy="-21" r="1.5"/><circle cx="11" cy="-13" r="1.4"/></g>' : ''}</g>`;
+  }
+  function hdZoneLayer(id, pct, n, uid) {
+    const t = hdTier(pct);
+    let g = '';
+    switch (id) {
+      case 'kt-msk':
+        g += hdMaple(-32, -2, .95, '#d97706', '#facc15', n);
+        if (t >= 1) g += hdMaple(-4, -12, 1.05, '#b91c1c', '#ef4444', n);
+        if (t >= 2) g += hdMaple(24, -6, 1, '#ea580c', '#f97316', n);
+        if (t >= 3) g += `<g transform="translate(-14,16)"><ellipse cx="0" cy="2" rx="6.5" ry="5" fill="#334155"/><ellipse cx="0" cy="-1" rx="5.2" ry="2.2" fill="#f59e0b"/>${n ? '<circle cx="0" cy="-1" r="9" fill="#fb923c" opacity=".28"/>' : ''}</g>`;
+        if (t >= 4) g += `<g transform="translate(18,16)"><ellipse cx="0" cy="2" rx="8.5" ry="4" fill="#ea580c"/><ellipse cx="5.5" cy="2.8" rx="4" ry="2.3" fill="#fff7ed"/><circle cx="-5" cy="0" r="3.4" fill="#f97316"/><polygon points="-6.8,-2.8 -6,-6.5 -3.2,-2.8" fill="#ea580c"/></g>`;
+        if (t >= 5) g += hdMaple(46, 2, .88, '#eab308', '#fde047', n);
+        break;
+      case 'b6':
+        g += `<path d="M-68,14 C-72,-18 -26,-30 18,-25 C60,-20 78,6 64,34 C48,58 -36,60 -60,36 Z" fill="${n ? '#155e75' : '#38bdf8'}" stroke="${n ? '#38bdf8' : '#bae6fd'}" stroke-width="2"/><ellipse cx="2" cy="18" rx="52" ry="26" fill="${n ? '#0ea5e9' : '#7dd3fc'}" opacity="${n ? '.24' : '.42'}"/><path d="M-58,30 L-58,14 M-53,32 L-53,18 M54,-12 L54,-26" stroke="#15803d" stroke-width="2"/><ellipse cx="-58" cy="13" rx="1.6" ry="3.5" fill="#78350f"/><ellipse cx="54" cy="-27" rx="1.6" ry="3.4" fill="#78350f"/><path d="M-28,-8 Q4,4 36,20 L28,28 Q-4,12 -36,0 Z" fill="#92400e"/><path d="M-28,-8 Q4,4 36,20" stroke="#d97706" stroke-width="2.6" fill="none"/>`;
+        g += hdLotus(-46, 18, 1.15, true) + hdLotus(44, -2, 1.1, false);
+        g += hdDuck(-38, 32, 1.22, 1) + hdDuck(26, -12, 1.16, -1) + hdDuck(6, 44, 1.24, 1) + hdDuck(-14, -14, 1.15, 1);
+        if (t >= 1) g += hdLotus(-12, 24, 1.08, true) + hdDuck(42, 26, 1.18, -1);
+        if (t >= 2) g += hdLotus(30, 42, 1.14, true);
+        if (t >= 3) g += hdDuck(-42, 2, 1.16, 1);
+        if (t >= 4) g += hdLotus(-48, -6, 1.08, false) + hdDuck(18, 28, 1.18, -1);
+        if (t >= 5) g += hdDuck(-16, 42, 1.2, 1) + hdLotus(10, -18, 1.1, true);
+        break;
+      case 'b9':
+        g += `<path d="M-64,12 C-66,-16 -14,-44 38,-42 C82,-40 94,-8 78,20 C60,44 -34,46 -56,28 Z" fill="${n ? '#164e63' : '#22d3ee'}" stroke="${n ? '#22d3ee' : '#a5f3fc'}" stroke-width="2"/><ellipse cx="14" cy="0" rx="58" ry="26" fill="${n ? '#06b6d4' : '#67e8f9'}" opacity="${n ? '.24' : '.42'}"/><g transform="translate(-52,-6)"><ellipse cx="0" cy="5" rx="10.5" ry="4.8" fill="#94a3b8"/><rect x="-8" y="-2" width="16" height="7" fill="#cbd5e1"/><line x1="-6" y1="-2" x2="-6" y2="-14" stroke="#78350f" stroke-width="2"/><line x1="6" y1="-2" x2="6" y2="-14" stroke="#78350f" stroke-width="2"/><polygon points="-12,-13 0,-23 12,-13" fill="#2563eb"/></g>`;
+        g += hdLily(-32, -8, 1.15, -10, n) + hdLily(22, -30, 1.14, 18, n) + hdLily(66, -16, 1.16, 28, n) + hdLily(50, 22, 1.18, -20, n) + hdLily(-24, 28, 1.1, 15, n);
+        g += hdKoi(-22, 8, 1.24, 1, 'o') + hdKoi(36, 14, 1.24, -1, 'w') + hdKoi(8, -22, 1.2, 1, 'g') + hdKoi(50, -14, 1.22, -1, 'o');
+        if (t >= 1) g += hdLotus(-32, -8, 1.12, true) + hdKoi(-6, 24, 1.2, 1, 'w');
+        if (t >= 2) g += hdLotus(66, -16, 1.12, false) + hdLily(8, 30, 1.08, 30, n);
+        if (t >= 3) g += hdKoi(24, -4, 1.2, -1, 'g') + hdLotus(22, -30, 1.1, true);
+        if (t >= 4) g += hdKoi(14, 22, 1.2, -1, 'o') + hdLotus(50, 22, 1.1, true);
+        if (t >= 5) g += hdKoi(-32, 18, 1.18, 1, 'g') + hdLotus(-24, 28, 1.08, false);
+        break;
+      case 'b5':
+        g += `<g stroke="#a16207" stroke-width="2" stroke-linecap="round" opacity=".85"><line x1="-62" y1="-12" x2="6" y2="-34"/><line x1="-62" y1="-17" x2="6" y2="-39"/><line x1="6" y1="-34" x2="66" y2="-12"/><line x1="6" y1="-39" x2="66" y2="-17"/><line x1="-30" y1="-22" x2="-30" y2="-31"/><line x1="6" y1="-33" x2="6" y2="-42"/><line x1="38" y1="-22" x2="38" y2="-31"/></g><ellipse cx="2" cy="14" rx="64" ry="34" fill="${n ? '#365314' : '#bef264'}" opacity=".46"/>`;
+        g += hdSheep(-30, -4, 1.24, 1) + hdSheep(28, 10, 1.24, -1) + hdWolf(-2, 16, 1.28, 1);
+        if (t >= 1) g += hdSheep(10, -14, 1.18, 1);
+        if (t >= 2) g += hdSheep(-34, 28, 1.22, 1);
+        if (t >= 3) g += hdSheep(40, -4, 1.18, -1);
+        if (t >= 4) g += `<g transform="translate(-54,2)"><rect x="-1.8" y="0" width="3.6" height="19" fill="#b45309"/><path d="M0,0 L-9,-5 M0,0 L9,5 M0,0 L-5,9 M0,0 L5,-9" stroke="#fef3c7" stroke-width="2.1"/></g>` + hdSheep(28, 34, 1.22, -1);
+        if (t >= 5) g += hdSheep(-4, 38, 1.24, 1) + hdSheep(-16, -16, 1.16, 1);
+        break;
+      case 'b4':
+        g += hdSakura(0, 4, 1.05, n);
+        if (t >= 1) g += `<circle cx="-28" cy="10" r="8" fill="#15803d"/><circle cx="-30" cy="8" r="2.5" fill="#f43f5e"/><circle cx="-25" cy="11" r="2.3" fill="#fb7185"/>`;
+        if (t >= 2) g += `<circle cx="28" cy="9" r="8.5" fill="#16a34a"/><circle cx="25" cy="7" r="2.6" fill="#f472b6"/><circle cx="31" cy="10" r="2.5" fill="#fde047"/>`;
+        if (t >= 3) g += hdSakura(-26, -8, .72, n);
+        if (t >= 4) g += `<circle cx="16" cy="20" r="7.5" fill="#15803d"/><circle cx="14" cy="18" r="2.5" fill="#ec4899"/>`;
+        if (t >= 5) g += `<g class="hd-fly" fill="#fbcfe8"><circle cx="-16" cy="-22" r="2.2"/><circle cx="18" cy="-19" r="2.2"/></g>`;
+        break;
+      case 'b3':
+        g += `<ellipse cx="0" cy="4" rx="46" ry="20" fill="${n ? '#365314' : '#bef264'}" opacity=".4"/>`;
+        if (t >= 1) g += hdCow(-18, -1, .92, 1);
+        if (t >= 2) g += hdCow(18, 6, .92, -1);
+        if (t >= 3) g += `<ellipse cx="-32" cy="15" rx="9" ry="5" fill="#eab308"/><ellipse cx="-32" cy="12" rx="8" ry="4" fill="#fde047"/>` + hdCow(2, -13, .85, 1);
+        if (t >= 4) g += hdCow(-6, 18, .94, 1);
+        if (t >= 5) g += hdCow(28, -8, .86, -1);
+        break;
+      case 'b7':
+        g += `<g stroke="#92400e" stroke-width="2" stroke-linecap="round" opacity=".88"><line x1="-48" y1="-24" x2="4" y2="-42"/><line x1="-48" y1="-29" x2="4" y2="-47"/><line x1="4" y1="-42" x2="50" y2="-24"/><line x1="4" y1="-47" x2="50" y2="-29"/><line x1="-24" y1="-32" x2="-24" y2="-40"/><line x1="4" y1="-41" x2="4" y2="-49"/><line x1="28" y1="-32" x2="28" y2="-40"/></g><ellipse cx="2" cy="-6" rx="48" ry="26" fill="${n ? '#3f6212' : '#bef264'}" opacity=".42"/><ellipse cx="4" cy="-2" rx="34" ry="17" fill="#78350f" opacity=".5"/>`;
+        g += hdPig(-24, 6, 1.24, 1) + hdPig(20, 8, 1.24, -1) + hdPig(-4, -18, 1.18, 1);
+        if (t >= 1) g += hdPig(22, -16, 1.16, -1);
+        if (t >= 2) g += hdPig(-26, -16, 1.16, 1);
+        if (t >= 3) g += hdPig(0, 14, 1.26, 1);
+        if (t >= 4) g += hdPig(6, -30, 1.14, -1);
+        if (t >= 5) g += hdPig(-14, -2, 1.18, 1) + `<rect x="-46" y="6" width="14" height="5.5" rx="2" fill="#78350f"/><rect x="-44" y="6" width="10" height="2.8" fill="#fde047"/>`;
+        break;
+      case 'b8':
+        g += `<ellipse cx="0" cy="4" rx="42" ry="19" fill="#78350f" opacity=".75"/><path d="M-28,1 L10,-12 M-18,10 L20,-3 M-8,17 L28,5" stroke="#5c2808" stroke-width="2"/>`;
+        if (t >= 1) g += `<circle cx="-15" cy="3" r="6.8" fill="#f97316"/>`;
+        if (t >= 2) g += `<circle cx="12" cy="-5" r="7.2" fill="#ea580c"/><ellipse cx="-2" cy="12" rx="5.8" ry="4.2" fill="#4ade80"/>`;
+        if (t >= 3) g += `<circle cx="16" cy="12" r="7.5" fill="#f97316"/><ellipse cx="-22" cy="-7" rx="5.2" ry="3.8" fill="#22c55e"/>`;
+        if (t >= 4) g += `<circle cx="0" cy="-10" r="6.5" fill="#fb923c"/><circle cx="-24" cy="14" r="6.5" fill="#ea580c"/>`;
+        if (t >= 5) g += `<circle cx="28" cy="3" r="6.8" fill="#f97316"/><circle cx="-4" cy="2" r="5.8" fill="#4ade80"/>`;
+        break;
+      case 'b10': {
+        const sf = (x, y) => `<g transform="translate(${x},${y})"><line x1="0" y1="5" x2="0" y2="-8" stroke="#15803d" stroke-width="2"/><circle cx="0" cy="-10" r="6" fill="#facc15"/><circle cx="0" cy="-10" r="2.8" fill="#78350f"/></g>`;
+        const hv = (x, y) => `<g transform="translate(${x},${y})"><ellipse cx="0" cy="3" rx="8" ry="3.6" fill="#d97706"/><ellipse cx="0" cy="-1" rx="7.5" ry="3.5" fill="#f59e0b"/><ellipse cx="0" cy="-5" rx="6" ry="3" fill="#fbbf24"/><circle cx="0" cy="1" r="1.8" fill="#451a03"/></g>`;
+        g += sf(-22, 4);
+        if (t >= 1) g += hv(14, -3) + sf(-10, 11);
+        if (t >= 2) g += sf(24, 8) + `<g class="hd-fly"><ellipse cx="2" cy="-12" rx="3" ry="2" fill="#fde047"/></g>`;
+        if (t >= 3) g += hv(-12, -8) + sf(2, 5);
+        if (t >= 4) g += sf(14, 15) + sf(30, -2);
+        if (t >= 5) g += sf(-28, -4);
+        break;
+      }
+      case 'kt-repro':
+        g += `<g transform="translate(-14,-8)"><rect x="-11" y="-4" width="22" height="14" rx="1.5" fill="#dc2626"/><polygon points="-14,-4 0,-15 14,-4" fill="#1e293b"/><rect x="-3" y="2" width="6" height="8" fill="${n ? '#fef08a' : '#7f1d1d'}"/></g>`;
+        if (t >= 1) g += hdChick(12, 2, .92, false);
+        if (t >= 2) g += hdChick(0, 10, .95, true) + hdChick(9, 13, .95, true);
+        if (t >= 3) g += hdChick(24, -2, .9, false);
+        if (t >= 4) g += hdChick(-10, 15, .92, true) + hdChick(22, 11, .92, true);
+        if (t >= 5) g += hdChick(2, -6, .88, false);
+        break;
+      case 'kt-parasit': {
+        const ms = (x, y, s, c) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-2.6" y="0" width="5.2" height="7" rx="1.8" fill="#fef3c7"/><path d="M-9,1 C-9,-8 9,-8 9,1 Z" fill="${c}"/><circle cx="-3.5" cy="-2.8" r="1.4" fill="#fff"/><circle cx="2.8" cy="-3.5" r="1.5" fill="#fff"/></g>`;
+        const bf = (x, y, c) => `<g transform="translate(${x},${y})"><g class="hd-fly"><ellipse cx="-3.4" cy="-1" rx="3.8" ry="2.6" fill="${c}"/><ellipse cx="3.4" cy="-1" rx="3.8" ry="2.6" fill="${c}"/></g></g>`;
+        g += `<g transform="translate(-22,-3)"><rect x="-12" y="-7" width="24" height="6" rx="1.4" fill="#a16207"/><rect x="-12" y="0" width="24" height="4" rx="1" fill="#ca8a04"/><rect x="-9.5" y="4" width="2.2" height="5" fill="#78350f"/><rect x="7.5" y="4" width="2.2" height="5" fill="#78350f"/></g>`;
+        if (t >= 1) g += ms(12, 7, .9, '#ef4444');
+        if (t >= 2) g += bf(-5, -15, '#38bdf8') + ms(28, 3, .85, '#a855f7');
+        if (t >= 3) g += ms(0, 13, 1, '#ec4899') + bf(20, -12, '#facc15');
+        if (t >= 4) g += ms(-18, 14, .82, '#f97316') + bf(-24, -12, '#f472b6');
+        if (t >= 5) g += ms(20, 15, .82, '#3b82f6') + bf(5, -5, '#c084fc');
+        break;
+      }
+      case 'kt-rs':
+        g += `<g transform="translate(8,-6)"><ellipse cx="0" cy="13" rx="20" ry="8" fill="#0f172a" opacity="${n ? '.45' : '.22'}"/>${n ? `<ellipse cx="0" cy="13" rx="28" ry="12" fill="url(#hdLamp_${uid})"/>` : ''}<rect x="-13" y="-7" width="26" height="20" rx="2.5" fill="#f9a8d4" stroke="#ec4899" stroke-width=".8"/><polygon points="-17,-7 0,-25 17,-7" fill="#fbbf24" stroke="#d97706" stroke-width=".8"/><path d="M-5.5,13 V1 A5.5,5.5 0 0,1 5.5,1 V13 Z" fill="${n ? '#fef08a' : '#701a75'}"/></g>`;
+        if (t >= 1) g += `<g transform="translate(-24,10)"><rect x="-13" y="-5" width="26" height="12" rx="1.8" fill="#b45309"/><polygon points="-15,-5 15,-5 12,-14 -12,-14" fill="#fb7185"/><path d="M-10,-14 L-12,-5 M-3,-14 L-3,-5 M4,-14 L4,-5 M10,-14 L12,-5" stroke="#fff7ed" stroke-width="2.2"/></g>`;
+        if (t >= 2) g += `<rect x="-32" y="16" width="9" height="6" rx="1.2" fill="#f59e0b"/><circle cx="-28" cy="15" r="2" fill="#ef4444"/>`;
+        if (t >= 3) g += `<rect x="22" y="12" width="10" height="6" rx="1.2" fill="#d97706"/><circle cx="26" cy="11" r="2" fill="#4ade80"/>`;
+        if (t >= 4) g += `<circle cx="28" cy="-8" r="7" fill="#16a34a"/><circle cx="26" cy="-10" r="2.2" fill="#fde047"/>`;
+        if (t >= 5) g += `<path d="M-32,-12 Q0,-26 30,-16" stroke="#fef08a" stroke-width="1.5" fill="none"/><polygon points="-15,-16 -12,-11 -8,-17" fill="#f43f5e"/><polygon points="0,-21 4,-16 8,-21" fill="#38bdf8"/><polygon points="15,-17 19,-12 22,-17" fill="#4ade80"/>`;
+        break;
+    }
+    return g;
+  }
+  function hdFullFarmSVG(stats, uid) {
+    const n = isDark();
+    const pathC = n ? '#5c4b3a' : '#e9ca93', stoneC = n ? '#64748b' : '#cbd5e1';
+    const r1 = n ? '#1d4ed8' : '#38bdf8', r2 = n ? '#0e7490' : '#22d3ee', r3 = n ? '#1e3a8a' : '#0ea5e9';
+    const stones = [[258,242],[274,248],[290,253],[306,258],[322,262],[545,256],[562,262],[579,268],[596,274],[614,279],[624,122],[640,128],[656,134]]
+      .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6.5" ry="3.4" fill="${stoneC}" stroke="#475569" stroke-width=".6" opacity=".88"/>`).join('');
+    const fflies = n ? [[130,180],[245,220],[385,155],[495,280],[615,150],[720,250],[350,315],[535,105],[810,160]]
+      .map(([x, y], i) => `<circle class="hd-ff" style="animation-delay:${(i * .4).toFixed(1)}s" cx="${x}" cy="${y}" r="2.2" fill="#fef08a"/>`).join('') : '';
+    const zonesHtml = HD_ZONES.map(z => {
+      const st = stats.byCh[z.id] || { known: 0, total: 0, pct: 0 };
+      const pCol = st.pct >= 75 ? '#4ade80' : st.pct >= 40 ? '#fde047' : '#fda4af';
+      return `<g class="hd-zone-g" data-hdz="${z.id}" transform="translate(${z.px},${z.py})">
+        <title>${esc(z.code)} · ${esc(z.zone)} · จำได้ ${st.known}/${st.total} ตัว (${st.pct}%)</title>
+        ${hdZoneLayer(z.id, st.pct, n, uid)}
+        <g transform="translate(0,${z.pinY || 34})"><rect x="-29" y="-8" width="58" height="15.5" rx="7.8" fill="#0f172a" fill-opacity=".82" stroke="rgba(255,255,255,.32)" stroke-width=".9"/><text x="0" y="2.6" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff">${z.code} · <tspan fill="${pCol}">${st.pct}%</tspan></text></g>
+      </g>`;
+    }).join('');
+    return `<svg viewBox="0 0 900 390" class="hd-farm-svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hdRiv_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${r1}"/><stop offset="50%" stop-color="${r2}"/><stop offset="100%" stop-color="${r3}"/></linearGradient>
+        <linearGradient id="hdFall_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${n ? '#bae6fd' : '#e0f2fe'}"/><stop offset="60%" stop-color="${r1}"/><stop offset="100%" stop-color="${r3}"/></linearGradient>
+        <radialGradient id="hdLamp_${uid}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity=".55"/><stop offset="55%" stop-color="#f59e0b" stop-opacity=".2"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="450" cy="198" rx="415" ry="170" fill="${n ? '#234438' : '#9be350'}" opacity=".58"/>
+      <ellipse cx="220" cy="150" rx="180" ry="90" fill="${n ? '#284d3f' : '#a8eb62'}" opacity=".4"/>
+      <ellipse cx="690" cy="215" rx="185" ry="95" fill="${n ? '#284d3f' : '#a8eb62'}" opacity=".4"/>
+      <path d="M84,132 Q255,112 425,134 T725,134 Q822,148 828,238 Q825,332 705,346 Q510,364 315,350 Q140,342 82,258 Q62,190 84,132 Z" stroke="${pathC}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity=".9"/>
+      <path d="M350,132 Q455,212 585,204 Q685,198 765,222" stroke="${pathC}" stroke-width="16" stroke-linecap="round" fill="none" opacity=".84"/>
+      ${stones}
+      <g transform="translate(52,42)"><path d="M-38,30 C-36,0 -10,-24 22,-20 C50,-16 62,6 55,30 Z" fill="${n ? '#334155' : '#64748b'}"/><path d="M-24,26 C-20,5 -2,-12 20,-10 C38,-8 48,7 42,26 Z" fill="${n ? '#475569' : '#94a3b8'}"/><ellipse cx="14" cy="-14" rx="26" ry="9" fill="${n ? '#166534' : '#4d7c0f'}"/><circle cx="-4" cy="-19" r="9" fill="${n ? '#15803d' : '#65a30d'}"/><circle cx="30" cy="-17" r="10" fill="${n ? '#166534' : '#84cc16'}"/><path d="M2,-8 Q12,9 18,34 L40,34 Q34,9 22,-8 Z" fill="url(#hdFall_${uid})"/><path d="M12,-4 Q18,11 24,32 M21,-4 Q27,11 33,32" stroke="#fff" stroke-width="2.2" stroke-dasharray="6 6" class="hd-fall" fill="none" opacity=".82"/><ellipse cx="29" cy="36" rx="20" ry="6" fill="#e0f2fe" opacity="${n ? '.55' : '.85'}"/></g>
+      <path d="M80,78 C122,120 155,152 192,196 C250,256 365,256 472,292 C545,318 585,352 612,386" stroke="url(#hdRiv_${uid})" stroke-width="30" stroke-linecap="round" fill="none" opacity=".88"/>
+      <path d="M232,182 C315,158 395,158 470,178 C525,192 536,248 488,284" stroke="url(#hdRiv_${uid})" stroke-width="21" stroke-linecap="round" fill="none" opacity=".8"/>
+      <path d="M80,78 C122,120 155,152 192,196 C250,256 365,256 472,292 C545,318 585,352 612,386" stroke="#e0f2fe" stroke-width="2.8" stroke-dasharray="10 14" stroke-linecap="round" fill="none" class="hd-water" opacity="${n ? '.45' : '.75'}"/>
+      ${hdWisteria(555,76,1,n)}${hdGoldTree(360,232,.96,n)}${hdFlowerTree(652,238,.94,n)}${hdDomeGazebo(355,72,.86,n)}${hdPine(248,66,.92,n)}${hdPine(836,128,.96,n)}${hdPine(848,286,.95,n)}${hdFlowerTree(68,224,.88,n)}${hdWisteria(812,66,.86,n)}${hdGoldTree(60,344,.82,n)}${hdPine(580,348,.84,n)}
+      <g stroke="${n ? '#cbd5e1' : '#fff'}" stroke-width="2.2" opacity="${n ? '.72' : '.9'}"><line x1="22" y1="372" x2="564" y2="372"/><line x1="22" y1="379" x2="564" y2="379"/><line x1="652" y1="372" x2="878" y2="372"/><line x1="652" y1="379" x2="878" y2="379"/>${Array.from({length:28},(_,i)=>`<line x1="${24+i*20}" y1="366" x2="${24+i*20}" y2="384"/>`).join('')}${Array.from({length:12},(_,i)=>`<line x1="${656+i*20}" y1="366" x2="${656+i*20}" y2="384"/>`).join('')}</g>
+      ${zonesHtml}
+      ${hdLamp(246,154,n,uid)}${hdLamp(522,148,n,uid)}${hdLamp(374,314,n,uid)}${hdLamp(646,294,n,uid)}${hdLamp(690,146,n,uid)}
+      ${fflies}
+    </svg>`;
+  }
+  function hdSingleZoneSVG(zId, pct, uid) {
+    const n = isDark();
+    return `<svg viewBox="-116 -76 232 152" class="hd-farm-svg single" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="hdLamp_${uid}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity=".55"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="4" cy="8" rx="102" ry="60" fill="${n ? '#5c4b3a' : '#e9ca93'}" opacity=".8"/>
+      <ellipse cx="4" cy="8" rx="90" ry="52" fill="${n ? '#234438' : '#89d644'}"/>
+      ${hdZoneLayer(zId, pct, n, uid)}
+      ${hdLamp(-82,6,n,uid)}${hdLamp(86,-6,n,uid)}
+    </svg>`;
+  }
+  let _hdUidSeq = 0;
+  function hdFarmCardHTML({ mode = 'home', focusCh = '' }) {
+    const stats = hdFarmStats(), n = isDark(), uid = 'f' + (++_hdUidSeq);
+    const z = focusCh ? HD_ZONES.find(x => x.id === focusCh) : null;
+    if (z) {
+      const st = stats.byCh[z.id] || { known: 0, total: 0, pct: 0 };
+      return `<section class="hd-farm-card is-single">
+        <div class="hd-farm-hd">
+          <div><span class="hd-farm-badge">${z.icon} โซน ${esc(z.code)} · ${esc(z.zone)}</span><h3>จำยา &amp; เชื้อบทนี้ได้แล้ว <b>${st.known}</b> / ${st.total} ตัว (${st.pct}%)</h3></div>
+          <button type="button" class="btn small hd-back-all" data-hdz="">🏡 ดูฟาร์มใหญ่รวม</button>
+        </div>
+        <div class="hd-farm-stage ${n ? 'night' : 'day'}">${hdSingleZoneSVG(z.id, st.pct, uid)}</div>
+      </section>`;
+    }
+    return `<section class="hd-farm-card ${mode === 'home' ? 'is-home' : ''}">
+      <div class="hd-farm-hd">
+        <div>
+          <span class="hd-farm-badge">🌾 ฟาร์มจำยา &amp; เชื้อ (12 โซนประจำบท)</span>
+          <h3>จำได้แล้ว <b>${stats.known}</b> / ${stats.total} ตัว (${stats.pct}%) <small>· คลิกโซนในฟาร์มเพื่อไปท่องยาบทนั้น</small></h3>
+        </div>
+        ${mode === 'home' ? '<a class="btn small" href="#/db">💊 ไปหน้า Drug &amp; Bug ↗</a>' : ''}
+      </div>
+      <div class="hd-farm-stage ${n ? 'night' : 'day'}">${hdFullFarmSVG(stats, uid)}</div>
+    </section>`;
+  }
+  function bindHdFarmClicks(root, onPick) {
+    if (!root) return;
+    root.querySelectorAll('[data-hdz]').forEach(el => {
+      el.onclick = () => {
+        const zid = el.getAttribute('data-hdz');
+        if (onPick) onPick(zid);
+        else location.hash = zid ? `#/db?ch=${zid}` : '#/db';
+      };
+    });
+  }
+
+  /* 🌾 Top-Left Collapsible Floating Farm Window while reading content (overlaps left sidebar) */
+  const hdFarmHost = document.createElement('div');
+  hdFarmHost.className = 'hd-drawer-host';
+  hdFarmHost.hidden = true;
+  hdFarmHost.innerHTML = `
+    <button type="button" class="hd-drawer-pill" id="hdDrawerPill" title="ขยายดูฟาร์มจำยา & เชื้อ"></button>
+    <div class="hd-drawer-win" id="hdDrawerWin" hidden>
+      <div class="hd-drawer-bar">
+        <span class="hd-drawer-title" id="hdDrawerTitle">🌾 ฟาร์มจำยา &amp; เชื้อ</span>
+        <div class="hd-drawer-acts">
+          <button type="button" class="hd-d-tab on" id="hdTabAll">🏡 รวม</button>
+          <button type="button" class="hd-d-tab" id="hdTabCh">🔍 บทนี้</button>
+          <a class="hd-d-link" id="hdDrawerLink" href="#/db" title="เปิดหน้า Drug & Bug">💊↗</a>
+          <button type="button" class="hd-d-close" id="hdDrawerClose" title="ย่อหน้าต่างฟาร์ม">–</button>
+        </div>
+      </div>
+      <div class="hd-drawer-body" id="hdDrawerBody"></div>
+    </div>`;
+  document.body.appendChild(hdFarmHost);
+  let _hdDrawerOpen = false, _hdDrawerTab = 'all', _hdLoadedAll = false;
+  function syncFarmDrawerUI() {
+    const m = location.hash.match(/^#\/([^/]+)\/(\d+)$/);
+    const enabled = draftOn('haydayDrugFarm') && !!m;
+    hdFarmHost.hidden = !enabled;
+    if (!enabled) return;
+    const chId = m[1];
+    const curZ = HD_ZONES.find(x => x.id === chId) || null;
+    const stats = hdFarmStats();
+    const pill = $('#hdDrawerPill', hdFarmHost);
+    const win = $('#hdDrawerWin', hdFarmHost);
+    pill.hidden = _hdDrawerOpen;
+    win.hidden = !_hdDrawerOpen;
+    if (!_hdDrawerOpen) {
+      const chSt = curZ ? (stats.byCh[curZ.id] || { pct: 0 }) : null;
+      pill.innerHTML = `<span>🌾 ฟาร์มยา</span><b>${curZ && chSt ? `${curZ.icon} ${chSt.pct}%` : `${stats.pct}%`}</b><span class="hd-exp-ic">⤢</span>`;
+      return;
+    }
+    if (!_hdLoadedAll) {
+      _hdLoadedAll = true;
+      loadAll().then(() => { if (_hdDrawerOpen) syncFarmDrawerUI(); });
+    }
+    const useCh = _hdDrawerTab === 'ch' && !!curZ;
+    $('#hdTabCh', hdFarmHost).hidden = !curZ;
+    $('#hdTabAll', hdFarmHost).classList.toggle('on', !useCh);
+    $('#hdTabCh', hdFarmHost).classList.toggle('on', useCh);
+    const n = isDark(), uid = 'dr' + (++_hdUidSeq);
+    const body = $('#hdDrawerBody', hdFarmHost);
+    if (useCh) {
+      const st = stats.byCh[curZ.id] || { known: 0, total: 0, pct: 0 };
+      $('#hdDrawerTitle', hdFarmHost).textContent = `${curZ.icon} ${curZ.code} · ${curZ.zone} (${st.pct}%)`;
+      $('#hdDrawerLink', hdFarmHost).href = `#/db?ch=${curZ.id}`;
+      body.innerHTML = `<div class="hd-farm-stage ${n ? 'night' : 'day'}">${hdSingleZoneSVG(curZ.id, st.pct, uid)}</div>`;
+    } else {
+      $('#hdDrawerTitle', hdFarmHost).textContent = `🌾 ฟาร์มจำยา & เชื้อ (${stats.known}/${stats.total} · ${stats.pct}%)`;
+      $('#hdDrawerLink', hdFarmHost).href = '#/db';
+      body.innerHTML = `<div class="hd-farm-stage ${n ? 'night' : 'day'}">${hdFullFarmSVG(stats, uid)}</div>`;
+      bindHdFarmClicks(body, zid => {
+        if (zid) { _hdDrawerOpen = false; syncFarmDrawerUI(); location.hash = `#/db?ch=${zid}`; }
+      });
+    }
+  }
+  $('#hdDrawerPill', hdFarmHost).onclick = () => { _hdDrawerOpen = true; syncFarmDrawerUI(); };
+  $('#hdDrawerClose', hdFarmHost).onclick = () => { _hdDrawerOpen = false; syncFarmDrawerUI(); };
+  $('#hdTabAll', hdFarmHost).onclick = () => { _hdDrawerTab = 'all'; syncFarmDrawerUI(); };
+  $('#hdTabCh', hdFarmHost).onclick = () => { _hdDrawerTab = 'ch'; syncFarmDrawerUI(); };
+  addEventListener('hashchange', () => setTimeout(syncFarmDrawerUI, 45));
+  _onOwnerChange.push(() => syncFarmDrawerUI());
 
   route();
 })();
