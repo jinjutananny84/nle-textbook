@@ -3403,7 +3403,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v122</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v123</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5104,7 +5104,7 @@
   }
   /* 🔒 โหมด "ของเจ้าของ" (jinjuta.nanny84@docchula.com) — รายการ Unpublished & ปุ่ม Publish */
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
-  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n  }\n}`;
+  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
       key: 'pomoMiniCastle',
@@ -5295,9 +5295,18 @@
   /* 👥 ผู้ใช้ออนไลน์ (เฉพาะของเจ้าของ) — ข้อมูลจาก Firestore presence/{uid} ซึ่ง Rules ให้อ่านได้เฉพาะเจ้าของ */
   var ONLINE_WINDOW = 2 * 60 * 1000;
   var _onlineUnsub = null, _onlineTick = null, _onlineList = null, _onlineErr = '', _onlineFor = '';
+  var _anonCount = null, _anonErr = '', _anonPoll = null;
+  function pollAnon() {
+    if (!window.NLE_SYNC || !window.NLE_SYNC.countVisitors) return;
+    window.NLE_SYNC.countVisitors(ONLINE_WINDOW)
+      .then(n => { _anonCount = n; _anonErr = ''; renderOnlineBody(); })
+      .catch(e => { _anonCount = null; _anonErr = (e && e.code) || 'error'; renderOnlineBody(); });
+  }
   function stopOnlineWatch() {
     if (_onlineUnsub) { try { _onlineUnsub(); } catch (_) {} _onlineUnsub = null; }
     if (_onlineTick) { clearInterval(_onlineTick); _onlineTick = null; }
+    if (_anonPoll) { clearInterval(_anonPoll); _anonPoll = null; }
+    _anonCount = null; _anonErr = '';
     _onlineList = null; _onlineErr = ''; _onlineFor = '';
   }
   window.addEventListener('hashchange', () => {
@@ -5327,7 +5336,7 @@
     }
     if (!_onlineList) { box.innerHTML = '<p class="loading">กำลังโหลด…</p>'; return; }
     const now = Date.now();
-    const rows = _onlineList.slice().sort((a, b) => b.lastSeen - a.lastSeen);
+    const rows = _onlineList.filter(r => r.email.toLowerCase() !== OWNER_EMAIL).sort((a, b) => b.lastSeen - a.lastSeen);
     const isOn = r => r.signedIn && r.lastSeen && now - r.lastSeen <= ONLINE_WINDOW;
     const online = rows.filter(isOn);
     const offline = rows.filter(r => !isOn(r));
@@ -5335,12 +5344,13 @@
     if (pill) { pill.hidden = !online.length; pill.textContent = online.length; }
     const li = (r, on) => `<li class="online-row${on ? ' is-on' : ''}"><span class="online-dot" aria-hidden="true"></span><span class="online-email">${esc(r.email || '(ไม่มีอีเมล)')}</span><span class="online-when" title="${esc(fmtTh(r.lastSeen))}">${on ? 'ออนไลน์อยู่' : (r.signedIn ? 'ล็อกอินอยู่ · ' : 'ออกจากระบบแล้ว · ') + 'ใช้งานล่าสุด ' + esc(agoTh(r.lastSeen))}</span></li>`;
     box.innerHTML = `
-      <div class="online-sum"><div><b>${online.length}</b><span>ออนไลน์ตอนนี้</span></div><div><b>${rows.filter(r => r.signedIn).length}</b><span>ยังล็อกอินอยู่</span></div><div><b>${rows.length}</b><span>เคยล็อกอินทั้งหมด</span></div></div>
+      <div class="online-sum"><div><b>${online.length}</b><span>ออนไลน์ตอนนี้</span></div><div><b>${rows.filter(r => r.signedIn).length}</b><span>ยังล็อกอินอยู่</span></div><div><b>${rows.length}</b><span>เคยล็อกอินทั้งหมด</span></div><div><b>${_anonCount == null ? (_anonErr ? '?' : '…') : _anonCount}</b><span>ไม่ได้ล็อกอิน (ออนไลน์)</span></div></div>
+      ${_anonErr === 'permission-denied' ? `<div class="owner-notice">⚠️ ยังนับคนที่ไม่ได้ล็อกอินไม่ได้ เพราะ Firestore Rules ยังไม่มีส่วน <code>visitors</code> กรุณาวาง Rules ชุดใหม่ด้านล่างใน Firebase Console แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>` : ''}
       <h2>ออนไลน์ตอนนี้ <small>(ใช้งานภายใน 2 นาทีล่าสุด)</small></h2>
       ${online.length ? `<ul class="online-list">${online.map(r => li(r, true)).join('')}</ul>` : '<p class="muted">ตอนนี้ยังไม่มีใครออนไลน์</p>'}
       <h2>ทุกคนที่เคยล็อกอิน</h2>
       ${offline.length ? `<ul class="online-list">${offline.map(r => li(r, false)).join('')}</ul>` : '<p class="muted">ยังไม่มีรายชื่ออื่น</p>'}
-      <p class="muted" style="font-size:12px">ระบบเริ่มเก็บข้อมูลตั้งแต่เวอร์ชันนี้ คนที่ยังไม่ได้เปิดเว็บหลังอัปเดตจะยังไม่ขึ้นในรายชื่อ</p>`;
+      <p class="muted" style="font-size:12px">นับเฉพาะเพื่อน (ไม่นับบัญชีและเครื่องของเจ้าของ) · คนที่ไม่ได้ล็อกอินนับเป็นจำนวนเครื่อง/เบราว์เซอร์ที่ใช้งานใน 2 นาทีล่าสุด (ไม่มีอีเมล) · คนที่ยังเปิดเว็บเวอร์ชันเก่าค้างไว้จะยังไม่ถูกนับจนกว่าจะรีเฟรช</p>`;
   }
   function vOnline() {
     renderSidebar();
@@ -5351,7 +5361,7 @@
       view.innerHTML = `<div class="hero"><h1>🔒 เฉพาะของเจ้าของ</h1><p>หน้านี้ดูได้เฉพาะบัญชี <code>${OWNER_EMAIL}</code> ที่ล็อกอิน Google อยู่เท่านั้น</p><p><a class="btn" href="#/">← กลับหน้าแรก</a> <a class="btn" href="#/sync">☁️ ไปหน้า Login</a></p></div>`;
       return;
     }
-    view.innerHTML = `<div class="hero"><h1>👥 ผู้ใช้ออนไลน์</h1><p>อีเมลที่ล็อกอินอยู่และกำลังใช้งานเว็บ · อัปเดตอัตโนมัติแบบ realtime · เห็นได้เฉพาะเจ้าของ</p></div><div id="onlineBody"></div>`;
+    view.innerHTML = `<div class="hero"><h1>👥 ผู้ใช้ออนไลน์</h1><p>เพื่อนที่ล็อกอินอยู่และกำลังใช้งานเว็บ · อัปเดตอัตโนมัติแบบ realtime · เห็นได้เฉพาะเจ้าของ</p></div><div id="onlineBody"></div>`;
     if (_onlineFor !== st.user.uid) {
       stopOnlineWatch();
       _onlineFor = st.user.uid;
@@ -5360,6 +5370,8 @@
         renderOnlineBody();
       }).then(un => { if (_onlineFor === st.user.uid) _onlineUnsub = un; else un(); });
       _onlineTick = setInterval(renderOnlineBody, 15000);
+      pollAnon();
+      _anonPoll = setInterval(pollAnon, 30000);
     }
     renderOnlineBody();
   }

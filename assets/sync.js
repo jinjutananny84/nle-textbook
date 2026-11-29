@@ -4,7 +4,7 @@
   'use strict';
 
   const FB_VER = '11.6.0';
-  const CACHE_NAME = 'nle-tb-v122';
+  const CACHE_NAME = 'nle-tb-v123';
   const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const MAX_IMG_CHARS = 760000; // เผื่อให้เล็กกว่าลิมิต 1MB ของ Firestore document เสมอ
 
@@ -551,19 +551,63 @@
     }
   }
 
-  function startPresence() {
-    stopPresence();
-    presenceBeat(true);
-    presenceTimer = setInterval(() => presenceBeat(true), PRESENCE_EVERY);
+  // ผู้เยี่ยมชมที่ไม่ได้ล็อกอิน: นับเป็นจำนวนอย่างเดียว (visitors/{randomId} เก็บแค่ lastSeen ไม่มีอีเมล)
+  function visitorId() {
+    try {
+      let id = localStorage.getItem('nle-visitor-id');
+      if (!id || !/^[a-z0-9]{12,40}$/.test(id)) {
+        id = (Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 32);
+        localStorage.setItem('nle-visitor-id', id);
+      }
+      return id;
+    } catch (_) {
+      return CLIENT_ID.replace(/[^a-z0-9]/g, '').slice(0, 32);
+    }
   }
 
-  function stopPresence() {
-    if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+  async function visitorBeat() {
+    if (!fb || !state.ready || state.user || !navigator.onLine || document.visibilityState === 'hidden') return;
+    try {
+      await fb.modFs.setDoc(fb.modFs.doc(fb.db, 'visitors', visitorId()), { lastSeen: fb.modFs.serverTimestamp() });
+    } catch (e) {
+      // ยังไม่ได้อัปเดต Firestore Rules ให้มี visitors → เงียบไว้
+    }
+  }
+
+  // ไม่นับเครื่องของเจ้าของ (บัญชีเจ้าของ / เครื่องที่เคยเปิดโหมดเจ้าของ / localhost) — นับเฉพาะเพื่อนที่ใช้เวอร์ชัน publish
+  const OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
+  function isOwnerDevice() {
+    if (state.user && (state.user.email || '').toLowerCase() === OWNER_EMAIL) return true;
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return true;
+    try { return localStorage.getItem('nle-owner-preview') === '1'; } catch (_) { return false; }
+  }
+
+  function heartbeat() {
+    if (isOwnerDevice()) return;
+    if (state.user) presenceBeat(true);
+    else visitorBeat();
+  }
+
+  function startPresence() {
+    if (presenceTimer) return;
+    presenceTimer = setInterval(heartbeat, PRESENCE_EVERY);
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && state.user) presenceBeat(true);
+    if (document.visibilityState === 'visible') heartbeat();
   });
+
+  // จำนวนผู้เยี่ยมชมที่ไม่ได้ล็อกอินซึ่งใช้งานภายใน windowMs ล่าสุด (อ่านได้เฉพาะเจ้าของตาม Rules)
+  async function countVisitors(windowMs) {
+    const f = await loadFirebase();
+    if (!f) throw Object.assign(new Error('not-configured'), { code: 'not-configured' });
+    const q = f.modFs.query(
+      f.modFs.collection(f.db, 'visitors'),
+      f.modFs.where('lastSeen', '>=', f.modFs.Timestamp.fromMillis(Date.now() - windowMs))
+    );
+    const snap = await f.modFs.getCountFromServer(q);
+    return snap.data().count || 0;
+  }
 
   // สำหรับหน้า 👥 Online ของเจ้าของ: ฟังรายการ presence แบบ realtime (ถ้าไม่ใช่เจ้าของ server จะตอบ permission-denied)
   async function watchPresence(cb) {
@@ -676,8 +720,7 @@
     clearTimeout(pushTimer);
     pushTimer = null;
     stopRealtime();
-    stopPresence();
-    await presenceBeat(false);
+    if (!isOwnerDevice()) await presenceBeat(false);
     if (fb && fb.auth) {
       await fb.modAuth.signOut(fb.auth).catch(() => {});
     }
@@ -707,6 +750,7 @@
       if (!f || authBound) return;
       authBound = true;
       startFlagsRealtime();
+      startPresence();
       f.modAuth.getRedirectResult(f.auth).catch(e => {
         if (e && e.code) { state.error = e.message; emit(); }
       });
@@ -720,15 +764,15 @@
             photoURL: user.photoURL || ''
           };
           emit();
-          startPresence();
+          heartbeat();
           await handleFirstSync(user.uid);
           startRealtime(user.uid);
         } else {
           stopRealtime();
-          stopPresence();
           state.user = null;
           state.status = 'idle';
           emit();
+          heartbeat();
         }
       });
     } catch (e) {
@@ -769,6 +813,7 @@
     getFlagsStatus: () => Object.assign({}, flagsStatus),
     setPublishedFlag,
     setPublishedFlags,
-    watchPresence
+    watchPresence,
+    countVisitors
   };
 })();

@@ -37,6 +37,12 @@ service cloud.firestore {
         && request.resource.data.lastSeen == request.time
         && request.resource.data.signedIn is bool;
     }
+    match /visitors/{visitorId} {
+      allow read: if request.auth != null && request.auth.token.email == 'jinjuta.nanny84@docchula.com' && request.auth.token.email_verified == true;
+      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')
+        && request.resource.data.keys().hasOnly(['lastSeen'])
+        && request.resource.data.lastSeen == request.time;
+    }
   }
 }
 ```
