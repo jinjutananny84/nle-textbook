@@ -8,7 +8,11 @@
     cellwall:   { grad: 'linear-gradient(135deg, #fb923c 0%, #c2410c 100%)', ribbon: 'linear-gradient(90deg, #f97316, #ea580c)', rarity: 'EPIC · CELL WALL' },
     protein:    { grad: 'linear-gradient(135deg, #a78bfa 0%, #5b21b6 100%)', ribbon: 'linear-gradient(90deg, #8b5cf6, #6d28d9)', rarity: 'MYTHIC · 30S / 50S' },
     dna_folate: { grad: 'linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%)', ribbon: 'linear-gradient(90deg, #0ea5e9, #2563eb)', rarity: 'LEGENDARY · DNA / FOLATE' },
-    tb:         { grad: 'linear-gradient(135deg, #34d399 0%, #0f766e 100%)', ribbon: 'linear-gradient(90deg, #10b981, #0d9488)', rarity: 'SQUAD · 2IRZE / 4IR' },
+    abx_extra:  { grad: 'linear-gradient(135deg, #fb923c 0%, #9a3412 100%)', ribbon: 'linear-gradient(90deg, #f97316, #c2410c)', rarity: 'ANTIBACTERIAL · NOVEL' },
+    tb:         { grad: 'linear-gradient(135deg, #34d399 0%, #0f766e 100%)', ribbon: 'linear-gradient(90deg, #10b981, #0d9488)', rarity: 'TB & LEPROSY' },
+    fungal:     { grad: 'linear-gradient(135deg, #c084fc 0%, #6b21a8 100%)', ribbon: 'linear-gradient(90deg, #a855f7, #7e22ce)', rarity: 'ANTIFUNGAL' },
+    viral:      { grad: 'linear-gradient(135deg, #38bdf8 0%, #1e40af 100%)', ribbon: 'linear-gradient(90deg, #0ea5e9, #1d4ed8)', rarity: 'ANTIVIRAL' },
+    parasite:   { grad: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)', ribbon: 'linear-gradient(90deg, #f59e0b, #d97706)', rarity: 'ANTIPARASITIC' },
     boss:       { grad: 'linear-gradient(135deg, #3b0764 0%, #0f172a 100%)', ribbon: 'linear-gradient(90deg, #e11d48, #7c3aed)', rarity: 'VILLAIN BOSS' }
   };
 
@@ -455,7 +459,7 @@
         <div class="pm-wrap">
           <div class="pm-hero">
             <div>
-              <h1>Pokedrug <span class="pm-hero-sub">Antibiotics · Battle Card &amp; Pokémon Meadow</span></h1>
+              <h1>Pokedrug <span class="pm-hero-sub">Antimicrobials · 46 Cards &amp; Pokémon Meadow</span></h1>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับสีฉากหลังทุ่งหญ้าในกล่อง Evolution (ไม่เปลี่ยนพื้นหลังส่วนอื่นของเว็บ)">

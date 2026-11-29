@@ -23,15 +23,24 @@
     blood:     { id: 'blood',     label: 'G6PD แตก / K⁺ สูง',       organ: 'เลือด/เกลือแร่', color: '#f87171', short: 'G6PD / K⁺' },
     liver:     { id: 'liver',     label: 'ตับอักเสบ (Hepatotoxic)', organ: 'ตับ',           color: '#fb923c', short: 'Hepatotoxic' },
     orangedrop:{ id: 'orangedrop',label: 'สารคัดหลั่งสีส้ม + CYP',  organ: 'ตับ/สารคัดหลั่ง', color: '#f97316', short: 'Orange + CYP' },
-    vitb6:     { id: 'vitb6',     label: 'คู่หู Vitamin B6',        organ: 'ตัวช่วยเสริม',  color: '#fde047', short: '+ Vit B6' }
+    vitb6:     { id: 'vitb6',     label: 'คู่หู Vitamin B6',        organ: 'ตัวช่วยเสริม',  color: '#fde047', short: '+ Vit B6' },
+    chill:     { id: 'chill',     label: 'ไข้หนาวสั่น (Shake & Bake)', organ: 'ระบบทั่วไป',  color: '#7dd3fc', short: 'Chills/Fever' },
+    nouti:     { id: 'nouti',     label: 'ห้ามใช้ใน UTI / CSF น้อย', organ: 'ทางเดินปัสสาวะ', color: '#fb7185', short: 'No UTI/CSF' },
+    skin:      { id: 'skin',      label: 'ผิวคล้ำแดง-น้ำตาล',       organ: 'ผิวหนัง',       color: '#a78bfa', short: 'Skin Pigment' },
+    cyp:       { id: 'cyp',       label: 'ยับยั้ง CYP3A4 แรง',      organ: 'ตับ',           color: '#fbbf24', short: 'CYP3A4 Inh' },
+    preg:      { id: 'preg',      label: 'ห้ามหญิงตั้งครรภ์ / ทารก', organ: 'ครรภ์/ทารก',    color: '#fb7185', short: 'No Preg/Neo' }
   };
 
   const DRUG_GROUPS = [
-    { id: 'all',       label: 'ทั้งหมด',                 color: '#5eead4' },
-    { id: 'cellwall',  label: 'Cell Wall & Glycopeptide', color: '#fb923c' },
-    { id: 'protein',   label: 'Protein Synthesis (30S/50S)', color: '#a78bfa' },
+    { id: 'all',       label: 'ทั้งหมด (46)',                 color: '#5eead4' },
+    { id: 'cellwall',  label: 'Cell Wall & Glycopeptide',     color: '#fb923c' },
+    { id: 'protein',   label: 'Protein Synthesis (30S/50S)',  color: '#a78bfa' },
     { id: 'dna_folate',label: 'DNA/RNA · Folate · Polymyxin', color: '#38bdf8' },
-    { id: 'tb',        label: 'ยา TB (2IRZE / 4IR)',     color: '#34d399' }
+    { id: 'abx_extra', label: 'Novel BL/BLI & อื่น ๆ',        color: '#f97316' },
+    { id: 'tb',        label: 'TB & Leprosy (Myco)',          color: '#34d399' },
+    { id: 'fungal',    label: 'Antifungals (ต้านรา)',         color: '#c084fc' },
+    { id: 'viral',     label: 'Antivirals (ต้านไวรัส)',        color: '#38bdf8' },
+    { id: 'parasite',  label: 'Antiparasitics (ต้านปรสิต)',    color: '#f59e0b' }
   ];
 
   // Full Antibiotics Pharmamon Roster (21 Core Cards matching Master Material 3.1 - 3.3)
@@ -415,6 +424,313 @@
       pk: 'PO · ขับทางไต',
       pearls: 'Squirtle Squad ตัวที่ 4 (E): E = Eye (ตาบอดสีแดง-เขียว) + ปรับโดสไต (ไม่ค่อยพิษตับ)',
       tagTeams: [], rivals: []
+    },
+
+    // ================= 3.4 REMAINING ANTIBACTERIALS & NOVEL BL/BLI (#24–#30) =================
+    {
+      id: 'teico', num: '24', name: 'Teicoplanin', nickname: 'นักชก Glycopeptide (IV/IM)',
+      pkmRef: 'Hitmonchan', pkmJa: 'エビワラー', group: 'abx_extra', mech: 'Glycopeptide (D-Ala-D-Ala)',
+      evoChain: 'glycopeptide', evoStage: 2, evoLabel: 'Glycopeptide IM/IV',
+      accent: '#d97706', secondary: '#fde68a', partner: null,
+      emblems: [{ type: 'kidney', x: 142, y: 44, title: 'พิษต่อไต / หู', desc: 'ระวัง Nephrotoxicity และ Ototoxicity คล้าย Vancomycin แต่เกิด Red Man syndrome น้อยกว่าและฉีด IM ได้' }],
+      kills: ['MRSA, MRSE, Gram+ รุนแรง'], traps: ['ไม่คลุม Gram-negative และ VRE'],
+      pk: 'ฉีดได้ทั้ง IV และ IM · ค่าครึ่งชีวิตยาว ขับทางไต',
+      pearls: 'สายต่อยประชิดกลุ่มเดียวกับ Vancomycin แต่ฉีด IM ได้และ Red man น้อยกว่า',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'fosfo', num: '25', name: 'Fosfomycin', nickname: 'เกราะหนามเจาะผนังเซลล์ระยะต้น',
+      pkmRef: 'Sandslash', pkmJa: 'サンドパン', group: 'abx_extra', mech: 'MurA Inhibitor (Early Cell Wall)',
+      evoChain: 'abx_other', evoStage: 1, evoLabel: 'UTI Specialist',
+      accent: '#eab308', secondary: '#fef08a', partner: null,
+      emblems: [{ type: 'shield', x: 142, y: 44, title: 'MurA / กินซองเดียวจบใน Cystitis', desc: 'ยับยั้ง MurA ระยะต้นสุดของการสร้างผนังเซลล์ · กิน 3g ครั้งเดียวใน Uncomplicated UTI (รวม ESBL/VRE UTI)' }],
+      kills: ['Uncomplicated Cystitis (E. coli, ESBL, VRE UTI)'], traps: ['ไม่ใช้ใน Pyelonephritis (ระดับยาในเนื้อไตต่ำ)'],
+      pk: 'PO ซองเดียว 3g เข้มข้นสูงในปัสสาวะ',
+      pearls: 'เจาะผนังเซลล์ระยะต้นสุด (MurA) — กินครั้งเดียวจบใน Cystitis แต่ไม่ใช้ในกรวยไตอักเสบ',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'chloram', num: '26', name: 'Chloramphenicol', nickname: 'เงาพร่าลอยเข้าสมอง',
+      pkmRef: 'Haunter', pkmJa: 'ゴースト', group: 'abx_extra', mech: '50S Peptidyl Transferase',
+      evoChain: 'abx_other', evoStage: 2, evoLabel: 'CNS Penetration',
+      accent: '#a855f7', secondary: '#e9d5ff', partner: null,
+      emblems: [
+        { type: 'marrow', x: 142, y: 44, title: 'Aplastic Anemia (ถาวร!)', desc: 'กดไขกระดูกแบบ Idiosyncratic Aplastic anemia (ไม่ขึ้นกับโดส ถาวรได้)' },
+        { type: 'preg', x: 36, y: 46, title: 'Gray Baby Syndrome', desc: 'ทารกแรกเกิดขาด UDP-glucuronyl transferase ทำให้ยาคั่ง ตัวสีเทา ความดันตก!' }
+      ],
+      kills: ['เข้า CNS ดีมาก (ทางเลือกใน Meningitis เมื่อแพ้ Beta-lactam รุนแรง)', 'Rickettsia / Typhoid บางกรณี'],
+      traps: ['Aplastic anemia และ Gray baby syndrome ในทารกแรกเกิด'],
+      pk: 'เข้าเนื้อเยื่อและ CSF ดีมาก · ตับเมตาบอไลซ์ผ่าน Glucuronidation',
+      pearls: 'จำ 2 พิษระดับตำนานของ Haunter: ไขกระดูกฝ่อ (Aplastic anemia) & Gray baby syndrome',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'tige', num: '27', name: 'Tigecycline', nickname: 'ร่างน้ำแข็งดัดแปลงต้าน CRAB',
+      pkmRef: 'Glaceon', pkmJa: 'グレイシア', group: 'abx_extra', mech: 'Glycylcycline (30S)',
+      evoChain: 'protein30', evoStage: 3, evoLabel: 'Glycylcycline',
+      accent: '#38bdf8', secondary: '#bae6fd', partner: null,
+      emblems: [
+        { type: 'nouti', x: 142, y: 44, title: 'ห้ามใช้ใน UTI & Bacteremia!', desc: 'ขับทางน้ำดี ระดับยาในปัสสาวะและเลือดต่ำ ห้ามใช้ใน UTI และ Bacteremia!' },
+        { type: 'liver', x: 36, y: 48, title: 'ตับ / GI / ห้ามเด็กและคนท้อง', desc: 'คลื่นไส้อาเจียนเด่น + ข้อห้ามในเด็ก/คนท้องเหมือน Tetracycline' }
+      ],
+      kills: ['MDR / CRAB / MRSA / VRE / Anaerobes (ในเนื้อเยื่ออ่อน/ช่องท้อง)'],
+      traps: ['ห้ามใช้ใน UTI & Bacteremia!', 'ไม่คลุม Pseudomonas & Proteus'],
+      pk: 'IV only · ขับทางน้ำดี/ตับ ไม่ต้องปรับโดสไต',
+      pearls: 'ร่างดัดแปลงของ Tetracycline — กากบาททับ UTI/เลือด และไม่คลุม Pseudomonas',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'ctol-tazo', num: '28', name: 'Ceftolozane-Tazobactam', nickname: 'ใบไม้คมกริบปราบ DTR-Pa',
+      pkmRef: 'Sceptile', pkmJa: 'ジュカイン', group: 'abx_extra', mech: 'Novel BL/BLI (DTR-Pa)',
+      evoChain: 'novel_bl', evoStage: 1, evoLabel: 'DTR-Pseudomonas',
+      accent: '#22c55e', secondary: '#bbf7d0', partner: 'Tazobactam',
+      emblems: [{ type: 'shield', x: 142, y: 44, title: 'DTR Pseudomonas ตัวท็อป', desc: 'ทนกลไก Efflux pump & Porin loss ของ DTR P. aeruginosa ได้ดีมาก' }],
+      kills: ['DTR Pseudomonas aeruginosa', 'ESBL Enterobacterales'],
+      traps: ['ไม่คลุม CRE (KPC/MBL) และ CRAB'],
+      pk: 'IV · ปรับโดสตามไต',
+      pearls: 'ตัวท็อปสำหรับ DTR Pseudomonas aeruginosa',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'caz-avi', num: '29', name: 'Ceftazidime-Avibactam', nickname: 'กลยุทธ์พลังจิตต้าน KPC/OXA',
+      pkmRef: 'Alakazam', pkmJa: 'フーディン', group: 'abx_extra', mech: 'Novel BL/BLI (KPC/OXA-48)',
+      evoChain: 'novel_bl', evoStage: 2, evoLabel: 'CRE (KPC/OXA-48)',
+      accent: '#facc15', secondary: '#fef08a', partner: 'Avibactam (+ Aztreonam ใน MBL)',
+      emblems: [{ type: 'shield', x: 142, y: 44, title: 'KPC / OXA-48 (+ Aztreonam ใน MBL)', desc: 'Avibactam ยับยั้ง KPC & OXA-48 · ถ้าเจอ MBL ให้จับคู่ Aztreonam!' }],
+      kills: ['CRE (KPC, OXA-48)', 'DTR P. aeruginosa', 'MBL / S. maltophilia (เมื่อคู่ Aztreonam)'],
+      traps: ['ตัวเดี่ยวไม่คลุม MBL และไม่คลุม CRAB'],
+      pk: 'IV · ปรับโดสตามไต',
+      pearls: 'เจอ KPC/OXA-48 ใช้ CAZ-AVI เดี่ยว · เจอ MBL จับคู่ Aztreonam!',
+      tagTeams: ['mbl-duo'], rivals: []
+    },
+    {
+      id: 'sul-durlo', num: '30', name: 'Sulbactam-Durlobactam', nickname: 'เกราะโลหะคู่พิชิต CRAB',
+      pkmRef: 'Metang', pkmJa: 'メタング', group: 'abx_extra', mech: 'PBP1/3 + Durlobactam',
+      evoChain: 'novel_bl', evoStage: 3, evoLabel: 'Anti-CRAB',
+      accent: '#60a5fa', secondary: '#bfdbfe', partner: 'Durlobactam',
+      emblems: [{ type: 'shield', x: 142, y: 44, title: 'อาวุธเจาะจง CRAB (IDSA)', desc: 'Sulbactam จับ PBP1/3 ของ A. baumannii โดยตรง โดยมี Durlobactam ปกป้องเอนไซม์' }],
+      kills: ['CRAB (Carbapenem-resistant A. baumannii — IDSA preferred!)'],
+      traps: ['เจาะจง CRAB เท่านั้น (ไม่คลุม Pseudomonas / CRE)'],
+      pk: 'IV · ปรับโดสตามไต (ให้คู่ Carbapenem ตาม IDSA)',
+      pearls: 'โลหะคู่เจาะจง CRAB ตามแนวทาง IDSA ใหม่ล่าสุด',
+      tagTeams: [], rivals: []
+    },
+
+    // ================= 3.5 ANTIMYCOBACTERIALS EXTRA (#31–#33) =================
+    {
+      id: 'beda', num: '31', name: 'Bedaquiline', nickname: 'ประภาคารปราบ MDR-TB',
+      pkmRef: 'Ampharos', pkmJa: 'デンリュウ', group: 'tb', mech: 'Mycobacterial ATP Synthase',
+      evoChain: 'myco_extra', evoStage: 1, evoLabel: 'MDR-TB',
+      accent: '#facc15', secondary: '#fef08a', partner: null,
+      emblems: [{ type: 'heart', x: 142, y: 44, title: 'QT Prolongation แรง', desc: 'ยืดช่วง QT ชัดเจน ต้องเช็ค EKG สม่ำเสมอและระวัง CYP3A4 interaction' }],
+      kills: ['MDR-MTB (แกนหลักสูตรดื้อยาหลายขนาน)'], traps: ['QT prolongation & ตับอักเสบ'],
+      pk: 'PO พร้อมอาหาร · ค่าครึ่งชีวิตยาวมาก (หลายเดือน)',
+      pearls: 'ประภาคารเรืองแสงสำหรับ MDR-TB — จำคลื่นหัวใจ QT ยืด!',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'clofa', num: '32', name: 'Clofazimine', nickname: 'เงาเข้มสูตรโรคเรื้อน MB',
+      pkmRef: 'Umbreon', pkmJa: 'ブラッキー', group: 'tb', mech: 'Anti-Leprosy (MB MDT)',
+      evoChain: 'myco_extra', evoStage: 2, evoLabel: 'Leprosy (MB)',
+      accent: '#a78bfa', secondary: '#fde047', partner: null,
+      emblems: [{ type: 'skin', x: 142, y: 44, title: 'ผิวคล้ำแดง-น้ำตาล (B4)', desc: 'สะสมในผิวหนังทำให้ผิวคล้ำสีแดง-น้ำตาล (ค่อย ๆ จางหลังหยุดยา)' }],
+      kills: ['M. leprae (WHO Multibacillary MDT: Rif + Dapsone + Clofazimine 12 ด.)'], traps: ['ผิวคล้ำแดง-น้ำตาล & ปวดท้อง/GI'],
+      pk: 'PO พร้อมอาหาร · สะสมในเนื้อเยื่อไขมัน',
+      pearls: 'อยู่ในสูตร WHO MB Leprosy (B4) เด่นเรื่องผิวคล้ำแดง-น้ำตาล',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'dapsone', num: '33', name: 'Dapsone', nickname: 'โลหะคู่ปราบโรคเรื้อน & PCP',
+      pkmRef: 'Magnemite', pkmJa: 'コイル', group: 'tb', mech: 'DHPS Inhibitor (Anti-Leprosy)',
+      evoChain: 'myco_extra', evoStage: 3, evoLabel: 'Leprosy & PCP',
+      accent: '#94a3b8', secondary: '#fca5a5', partner: null,
+      emblems: [{ type: 'blood', x: 142, y: 44, title: 'G6PD แตก & MetHb (B4)', desc: 'ห้าม/ระวังใน G6PD deficiency (เม็ดเลือดแดงแตก) และทำให้เกิด Methemoglobinemia!' }],
+      kills: ['M. leprae (WHO MDT PB 6 ด. / MB 12 ด.)', 'PCP prophylaxis'], traps: ['G6PD hemolysis & Methemoglobinemia (ออกสอบ B4 บ่อย!)'],
+      pk: 'PO · ตับเมตาบอไลซ์ผ่าน Acetylation',
+      pearls: 'สูตรโรคเรื้อน WHO (B4) — จำแม่นเรื่อง G6PD แตก & Methemoglobinemia!',
+      tagTeams: [], rivals: []
+    },
+
+    // ================= 3.6 ANTIFUNGALS (#34–#37) =================
+    {
+      id: 'ampho-b', num: '34', name: 'Amphotericin B', nickname: 'กระดองกว้างเจาะผนังรา (Polyene)',
+      pkmRef: 'Lapras', pkmJa: 'ラプラス', group: 'fungal', mech: 'Binds Ergosterol (Pores)',
+      evoChain: 'fungal', evoStage: 1, evoLabel: 'Polyene',
+      accent: '#38bdf8', secondary: '#bae6fd', partner: 'Flucytosine (ใน Cryptococcal meningitis)',
+      emblems: [
+        { type: 'chill', x: 36, y: 46, title: 'Shake & Bake (ไข้หนาวสั่น)', desc: 'Infusion-related fever & chills (รุ่น Liposomal AmB เบากว่า)' },
+        { type: 'kidney', x: 142, y: 44, title: 'Nephrotoxic + K⁺/Mg²⁺ รั่ว', desc: 'พิษต่อไต, distal RTA, Hypokalemia และ Hypomagnesemia (Liposomal พิษไตน้อยกว่า)' }
+      ],
+      kills: ['กว้างสุด: Cryptococcal meningitis (+5-FC B3), Invasive Candida, Aspergillus, Mucor, Dimorphic', 'ปลอดภัยในหญิงตั้งครรภ์!'],
+      traps: ['Shake & Bake, พิษต่อไต, เสีย K⁺ & Mg²⁺'],
+      pk: 'IV only · ไม่ต้องปรับโดสตามไต · L-AmB ปลอดภัยกว่า AmB-D',
+      pearls: 'จับ Ergosterol เจาะรูผนังรา (B3/B4) — ปลอดภัยในคนท้อง แต่ระวัง Shake & Bake + ไต + K⁺/Mg²⁺ ต่ำ',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'azole', num: '35', name: 'Azoles (Flu/Itra/Vori/Posa)', nickname: 'พลังจิตบล็อก CYP51 สร้างผนังรา',
+      pkmRef: 'Espeon', pkmJa: 'エーフィ', group: 'fungal', mech: '14α-Demethylase (CYP51)',
+      evoChain: 'fungal', evoStage: 2, evoLabel: 'Triazoles',
+      accent: '#c084fc', secondary: '#e9d5ff', partner: null,
+      emblems: [
+        { type: 'eye', x: 142, y: 44, title: 'Vori: ตาพร่า / แสงวาบ / แพ้แดด', desc: 'Voriconazole เด่นเรื่อง Visual disturbance, Photosensitivity & CYP2C19 (Itraconazole ระวัง CHF)' },
+        { type: 'liver', x: 36, y: 48, title: 'ตับอักเสบ + CYP Inhibition', desc: 'Hepatotoxicity & CYP inhibition ทุกตัว · ห้ามในหญิงตั้งครรภ์ไตรมาส 1' }
+      ],
+      kills: ['Fluconazole: Crypto maintenance (B3) & Candida', 'Itraconazole: Histoplasma/Talaromyces', 'Voriconazole: Invasive Aspergillus DOC', 'Posa/Isavu: Mucorales'],
+      traps: ['Fluconazole ไม่คลุม Mold & C. krusei', 'Voriconazole ไม่คลุม Mucor!', 'ห้ามคนท้องไตรมาส 1'],
+      pk: 'Fluconazole ขับทางไต · Vori/Itra ผ่าน CYP (Vori ทำ TDM)',
+      pearls: 'ยับยั้ง Lanosterol 14α-demethylase (CYP51 — B3) · Vori = Aspergillus (ตา/แดด), Itra = CHF, Isavu = QT สั้นลง',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'echino', num: '36', name: 'Echinocandins (Caspo/Mica)', nickname: 'ซัพพอร์ตสุดปลอดภัยตีผนังรา',
+      pkmRef: 'Blissey', pkmJa: 'ハピナス', group: 'fungal', mech: 'β-1,3-D-Glucan Synthase',
+      evoChain: 'fungal', evoStage: 3, evoLabel: 'Echinocandin',
+      accent: '#f472b6', secondary: '#fbcfe8', partner: null,
+      emblems: [
+        { type: 'shield', x: 142, y: 44, title: 'ฆ่า Candida แรง & ทนยาดีมาก', desc: 'Invasive candidiasis (รวม C. glabrata, C. krusei, C. auris) ผลข้างเคียงต่ำมาก' },
+        { type: 'nouti', x: 36, y: 48, title: 'ไม่คลุม Crypto & เข้า CSF/UTI น้อย', desc: 'ไม่คลุม Cryptococcus, Trichosporon, Mucor และเข้าสมอง/ตา/ปัสสาวะน้อยมาก!' }
+      ],
+      kills: ['Invasive Candidiasis (1st line! รวมสายดื้อ Azole)'],
+      traps: ['ไม่คลุม Cryptococcus & Mucor!', 'ห้ามใช้ใน Candida UTI / Meningitis / Endophthalmitis'],
+      pk: 'IV only · ไม่ต้องปรับโดสตามไต',
+      pearls: 'ปลอดภัยสุดในกลุ่มต้านรา — เด่น Invasive Candida แต่จำจุดบอด: ไม่คลุม Crypto และไม่ลงฉี่/สมอง',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'flucyto', num: '37', name: 'Flucytosine (5-FC)', nickname: 'ตัวแปลงร่างเป็น 5-FU คู่ AmB',
+      pkmRef: 'Ditto', pkmJa: 'メタモン', group: 'fungal', mech: 'Converted to 5-FU (DNA/RNA)',
+      evoChain: 'fungal', evoStage: 4, evoLabel: 'Pyrimidine Analog',
+      accent: '#d8b4fe', secondary: '#f3e8ff', partner: 'Amphotericin B (ใน Cryptococcus)',
+      emblems: [{ type: 'marrow', x: 142, y: 44, title: 'กดไขกระดูก & ห้ามใช้เดี่ยว', desc: 'Bone marrow suppression สูงขึ้นเมื่อไตเสื่อมจาก AmB และห้ามใช้เดี่ยวเพราะดื้อเร็วมาก' }],
+      kills: ['Cryptococcal meningitis induction (คู่กับ Amphotericin B — B3!)'],
+      traps: ['ห้ามใช้ Monotherapy (ดื้อเร็วมาก!)'],
+      pk: 'PO · ขับทางไต ต้องปรับโดส/เช็คพิษสะสมเมื่อไตเสื่อม',
+      pearls: 'แปลงร่างเป็น 5-FU ในเซลล์รา — ใช้คู่ AmB ใน Cryptococcal meningitis (B3) เท่านั้น!',
+      tagTeams: [], rivals: []
+    },
+
+    // ================= 3.7 ANTIVIRALS (#38–#43) =================
+    {
+      id: 'acyl', num: '38', name: 'Acyclovir / Valacyclovir', nickname: 'คริสตัลต้านเริม-งูสวัด (Viral TK)',
+      pkmRef: 'Wartortle', pkmJa: 'カメール', group: 'viral', mech: 'Viral TK → DNA Pol Termination',
+      evoChain: 'viral_herpes', evoStage: 1, evoLabel: 'Anti-HSV/VZV',
+      accent: '#38bdf8', secondary: '#e0f2fe', partner: null,
+      emblems: [{ type: 'kidney', x: 142, y: 44, title: 'Crystalline Nephropathy (B4)', desc: 'ตกผลึกในท่อไตหากให้ IV เร็ว/ขาดน้ำ (ต้อง hydrate ดี) และ Neurotoxicity เมื่อขนาดสูง' }],
+      kills: ['HSV-1/2 (รวม Encephalitis temporal lobe B3!)', 'VZV (อีสุกอีใส/งูสวัด B4)'],
+      traps: ['HSV ดื้อ Acyclovir (ขาด Viral TK) → เปลี่ยนเป็น Foscarnet! (B4)', 'Acyclovir cream ได้ผลน้อยไม่แนะนำ'],
+      pk: 'Acyclovir PO bioavailability 15–20% · Valacyclovir (L-valyl ester prodrug) 54–70% กินน้อยครั้งกว่า',
+      pearls: 'ออกฤทธิ์เฉพาะเซลล์ติดเชื้อเพราะต้องใช้ Viral TK เติม P ตัวแรก (B4) · IV ระวัง Crystal nephropathy',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'ganci', num: '39', name: 'Ganciclovir / Valganciclovir', nickname: 'เงาต้าน CMV (UL97)',
+      pkmRef: 'CMV Shadow', pkmJa: 'ヨマワル', group: 'viral', mech: 'CMV UL97 → DNA Pol Inhibitor',
+      evoChain: 'viral_herpes', evoStage: 2, evoLabel: 'Anti-CMV',
+      accent: '#6366f1', secondary: '#c7d2fe', partner: null,
+      emblems: [{ type: 'marrow', x: 142, y: 44, title: 'กดไขกระดูก (Neutropenia)', desc: 'Myelosuppression (เม็ดเลือดขาวต่ำ/เกล็ดเลือดต่ำ) พบบ่อยมาก ต้องติดตาม CBC' }],
+      kills: ['CMV (Retinitis, Colitis, Pneumonitis, Transplant prophylaxis)'],
+      traps: ['CMV ดื้อ UL97 kinase → เปลี่ยนเป็น Foscarnet!'],
+      pk: 'Ganciclovir IV · Valganciclovir PO prodrug · ปรับโดสตามไต',
+      pearls: 'ต้องอาศัย CMV UL97 kinase ในการ activate — พิษเด่นสุดคือ Myelosuppression',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'foscarnet', num: '40', name: 'Foscarnet / Cidofovir', nickname: 'ดิจิทัลเจาะตรงไม่ง้อ Viral TK',
+      pkmRef: 'Porygon', pkmJa: 'ポリゴン', group: 'viral', mech: 'Direct Viral Pol (No TK/UL97)',
+      evoChain: 'viral_herpes', evoStage: 3, evoLabel: 'Resistant HSV/CMV',
+      accent: '#f472b6', secondary: '#7dd3fc', partner: null,
+      emblems: [{ type: 'kidney', x: 142, y: 44, title: 'พิษไต + Ca²⁺/Mg²⁺ ต่ำ (B4)', desc: 'Nephrotoxicity และเกลือแร่ต่ำ (Hypocalcemia → ชัก!, Hypomagnesemia)' }],
+      kills: ['HSV ดื้อ Acyclovir (TK− B4!)', 'CMV ดื้อ Ganciclovir (UL97−)'],
+      traps: ['พิษต่อไตแรง + Ca/Mg ต่ำ (ต้อง Hydrate + เช็คเกลือแร่)'],
+      pk: 'IV only · ขับทางไต',
+      pearls: 'Pyrophosphate analog ไม่ต้องใช้ Viral TK — ตัวแก้เมื่อ HSV/CMV ดื้อ Acyclovir/Ganciclovir (B4)!',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'hiv-art', num: '41', name: 'HIV ART (TDF/TAF · ABC · EFV · DTG)', nickname: 'สายริบบิ้นต้าน HIV',
+      pkmRef: 'Sylveon', pkmJa: 'ニンフィア', group: 'viral', mech: 'NRTI / NNRTI / INSTI / PI',
+      evoChain: 'viral_sys', evoStage: 1, evoLabel: 'Antiretrovirals',
+      accent: '#f472b6', secondary: '#bae6fd', partner: null,
+      emblems: [
+        { type: 'kidney', x: 142, y: 44, title: 'TDF: ไต & กระดูกบาง', desc: 'TDF พิษต่อไต (Fanconi) และกระดูกมากกว่า TAF · DTG ห้ามกินพร้อม cations 2+, 3+' },
+        { type: 'lightning', x: 36, y: 46, title: 'EFV ฝันร้าย · ABC HLA-B*5701', desc: 'EFV เด่นเรื่อง CNS/ฝันร้าย · Abacavir (ABC) ต้องตรวจ HLA-B*5701 ก่อนให้เสมอ!' }
+      ],
+      kills: ['HIV-1/2 (สูตรหลัก TDF/TAF + 3TC/FTC + DTG) และ TDF/TAF/3TC คลุม HBV ด้วย'],
+      traps: ['ห้ามให้ ABC ถ้า HLA-B*5701 บวก', 'DTG ห้ามกินพร้อมนม/ยาลดกรด/ธาตุเหล็ก'],
+      pk: 'PO สูตรรวมวันละครั้ง · เช็ค renal function และ drug interaction',
+      pearls: 'จำ 4 ตัวออกสอบ: TDF (ไต/กระดูก), ABC (HLA-B*5701), EFV (ฝันร้าย), DTG (ห้าม cations)',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'flu', num: '42', name: 'Oseltamivir / Baloxavir', nickname: 'นกลมต้านไข้หวัดใหญ่ A/B',
+      pkmRef: 'Pidgeotto', pkmJa: 'ピジョン', group: 'viral', mech: 'Neuraminidase / Endonuclease',
+      evoChain: 'viral_sys', evoStage: 2, evoLabel: 'Anti-Influenza',
+      accent: '#fb923c', secondary: '#fef3c7', partner: null,
+      emblems: [{ type: 'shield', x: 142, y: 44, title: 'เริ่มใน 48 ชม. / Baloxavir โดสเดียว', desc: 'Oseltamivir กิน 5 วัน (ยับยั้ง Neuraminidase) · Baloxavir กินครั้งเดียวจบ แต่ห้ามกินพร้อม cations 2+, 3+!' }],
+      kills: ['Influenza A & B'], traps: ['Baloxavir ห้ามกินพร้อมนม/ยาลดกรด/ธาตุเหล็ก'],
+      pk: 'PO · Oseltamivir ปรับโดสตามไต',
+      pearls: 'เริ่มเร็วใน 48 ชม. — Oseltamivir (5 วัน) vs Baloxavir (โดสเดียว ห้าม cations)',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'covid', num: '43', name: 'Nirmatrelvir-r / Remdesivir', nickname: 'สายปรับโหมดต้าน COVID-19',
+      pkmRef: 'Rotom', pkmJa: 'ロトム', group: 'viral', mech: 'Mpro / RdRp Inhibitor',
+      evoChain: 'viral_sys', evoStage: 3, evoLabel: 'Anti-SARS-CoV-2',
+      accent: '#f97316', secondary: '#7dd3fc', partner: 'Ritonavir (PK booster)',
+      emblems: [{ type: 'cyp', x: 142, y: 44, title: 'Ritonavir ยับยั้ง CYP3A4 แรงมาก!', desc: 'Paxlovid มี Ritonavir ที่เป็น Potent CYP3A4 inhibitor — ต้องเช็คยาประจำตัวคนไข้ทุกตัวก่อนสั่ง!' }],
+      kills: ['COVID-19 (Nirmatrelvir-r PO ในกลุ่มเสี่ยง / Remdesivir IV)'],
+      traps: ['Drug interaction รุนแรงจาก Ritonavir (Statin, DOAC, Tacrolimus) · Molnupiravir ห้ามในคนท้อง/เด็ก'],
+      pk: 'Nirmatrelvir-r PO 5 วัน (ปรับตามไต) · Remdesivir IV',
+      pearls: 'จำ Ritonavir = Potent CYP3A4 inhibitor แรงมาก เช็ค interaction ทุกครั้ง!',
+      tagTeams: [], rivals: []
+    },
+
+    // ================= 3.8 ANTIPARASITICS (#44–#46) =================
+    {
+      id: 'artemisinin', num: '44', name: 'Artesunate / Primaquine', nickname: 'ตะวัน-จันทราปราบมาลาเรีย',
+      pkmRef: 'Solrock & Lunatone', pkmJa: 'ソルロック', group: 'parasite', mech: 'Free Radicals / Anti-Hypnozoite',
+      evoChain: 'parasite', evoStage: 1, evoLabel: 'Antimalarials',
+      accent: '#f59e0b', secondary: '#fde68a', partner: null,
+      emblems: [
+        { type: 'blood', x: 36, y: 46, title: 'G6PD Hemolysis / MetHb', desc: 'Primaquine & Quinine กระตุ้นเม็ดเลือดแดงแตกใน G6PD deficiency' },
+        { type: 'preg', x: 142, y: 44, title: 'ห้าม Primaquine ในคนท้อง', desc: 'Artesunate IV เป็น DOC ใน Severe malaria (ใช้ได้ในคนท้อง) แต่ Primaquine ห้ามในหญิงตั้งครรภ์!' }
+      ],
+      kills: ['Severe malaria: Artesunate IV (DOC!)', 'P. vivax / P. ovale hypnozoite (ระยะหลับในตับ): Primaquine'],
+      traps: ['ห้าม Primaquine ในหญิงตั้งครรภ์และ G6PD deficiency!'],
+      pk: 'Artesunate IV เร็วมาก · Primaquine PO 14 วัน',
+      pearls: 'Severe malaria = Artesunate IV · เก็บระยะหลับตับ (vivax/ovale) = Primaquine (เช็ค G6PD & ห้ามคนท้อง!)',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'helminth', num: '45', name: 'Albendazole / Ivermectin / PZQ', nickname: 'สายปราบพยาธิครบวงจร',
+      pkmRef: 'Caterpie', pkmJa: 'キャタピー', group: 'parasite', mech: 'Microtubule / Cl⁻ Channel / Ca²⁺',
+      evoChain: 'parasite', evoStage: 2, evoLabel: 'Anthelmintics',
+      accent: '#4ade80', secondary: '#bbf7d0', partner: null,
+      emblems: [
+        { type: 'shield', x: 142, y: 44, title: 'Ivermectin = DOC Strongyloides!', desc: 'คัดกรอง/รักษา Strongyloides ก่อนให้ Steroid เพื่อป้องกัน Hyperinfection syndrome!' },
+        { type: 'preg', x: 36, y: 48, title: 'Benzimidazole ห้ามท้องไตรมาส 1', desc: 'Albendazole / Mebendazole มีความเสี่ยง Teratogenic ในไตรมาสแรก' }
+      ],
+      kills: ['Albendazole: พยาธิตัวกลม & Neurocysticercosis', 'Ivermectin: Strongyloides (DOC!)', 'Praziquantel: พยาธิใบไม้ (Opisthorchis/Schistosoma) & พยาธิตืด'],
+      traps: ['ให้ Steroid ในคนมี Strongyloides โดยไม่คัดกรอง → Hyperinfection เสียชีวิตได้!'],
+      pk: 'PO (Albendazole กินพร้อมอาหารมันเพิ่มการดูดซึมใน NCC)',
+      pearls: 'จำ 3 ตัวแม่น ๆ: Strongyloides = Ivermectin · ใบไม้/ตืด = Praziquantel · ตัวกลม/NCC = Albendazole',
+      tagTeams: [], rivals: []
+    },
+    {
+      id: 'pcp-toxo', num: '46', name: 'Pyrimethamine / Pentamidine', nickname: 'พลังจิตต้าน PCP & Toxoplasma',
+      pkmRef: 'Kadabra', pkmJa: 'ユンゲラー', group: 'parasite', mech: 'DHFR Inhibitor / Anti-PCP',
+      evoChain: 'parasite', evoStage: 3, evoLabel: 'PCP & Toxo',
+      accent: '#eab308', secondary: '#fef08a', partner: 'Leucovorin (Folinic acid)',
+      emblems: [
+        { type: 'marrow', x: 142, y: 44, title: 'Pyrimethamine กดไขกระดูก (+Leucovorin)', desc: 'ต้องให้คู่ Folinic acid (Leucovorin) เสมอเพื่อป้องกัน Bone marrow suppression!' },
+        { type: 'kidney', x: 36, y: 48, title: 'Pentamidine: น้ำตาลตก/ความดันตก/ไต', desc: 'Pentamidine ระวัง Hypoglycemia, Hypotension, Pancreatitis และ Nephrotoxicity' }
+      ],
+      kills: ['Toxoplasmosis (Pyrimethamine + Sulfadiazine + Leucovorin)', 'PCP (Pentamidine / Atovaquone เมื่อแพ้ TMP-SMX)'],
+      traps: ['ลืมให้ Leucovorin คู่ Pyrimethamine → กดไขกระดูกรุนแรง!'],
+      pk: 'Pyrimethamine PO · Pentamidine IV/พ่น',
+      pearls: 'Pyrimethamine ต้องคู่ Folinic acid (Leucovorin) เสมอ · Pentamidine ระวังน้ำตาลตก + ความดันตก + ไต',
+      tagTeams: [], rivals: []
     }
   ];
 
@@ -548,12 +864,18 @@
     { id: 'penicillin', title: 'สาย Penicillins (Eevee Branching)', desc: 'แตกสายจาก Pen G/V ไปเป็นเกราะ MSSA และสายขยายสเปกตรัม + BLI', members: ['pen-gv', 'cloxa', 'amoxi'] },
     { id: 'ceph',       title: 'สาย Cephalosporins (Gen 1 → Gen 5)', desc: 'โตเป็นขั้นจาก Gram+ สู่ Gram- / CNS / Pseudomonas และ MRSA', members: ['ceph1', 'ceph2', 'ceph3', 'ceph45'] },
     { id: 'carbapenem', title: 'สาย Carbapenems', desc: 'ต้าน ESBL ตัวท็อป — แยกตัวคลุม Pseudomonas vs q24h ไม่คลุม Pseudo', members: ['mero-imi', 'erta'] },
-    { id: 'glycopeptide', title: 'สาย Glycopeptides', desc: 'จอมพลังทุบ MRSA (IV) และ C. difficile (PO)', members: ['vanco'] },
-    { id: 'protein30',  title: 'สาย 30S Inhibitors', desc: 'Aminoglycosides (ฆ่าเฉียบพลัน) & Tetracyclines (Rickettsia/Atypical)', members: ['ag', 'tetra'] },
-    { id: 'protein50',  title: 'สาย 50S Inhibitors', desc: 'Macrolides · Clindamycin (Anaerobe/C.diff) · Linezolid (VRE/MRSA)', members: ['macro', 'clinda', 'linezolid'] },
-    { id: 'dna',        title: 'สาย DNA / RNA', desc: 'Fluoroquinolones & Metronidazole', members: ['fq', 'metro'] },
+    { id: 'glycopeptide', title: 'สาย Glycopeptides', desc: 'จอมพลังทุบ MRSA (Vancomycin IV/PO & Teicoplanin IV/IM)', members: ['vanco', 'teico'] },
+    { id: 'novel_bl',   title: 'สาย Novel BL/BLI (เชื้อดื้อยา ICU)', desc: 'DTR Pseudomonas · CRE (KPC/OXA-48/MBL) · CRAB (IDSA)', members: ['ctol-tazo', 'caz-avi', 'sul-durlo'] },
+    { id: 'protein30',  title: 'สาย 30S Inhibitors', desc: 'Aminoglycosides · Tetracyclines · Tigecycline (ห้าม UTI!)', members: ['ag', 'tetra', 'tige'] },
+    { id: 'protein50',  title: 'สาย 50S Inhibitors', desc: 'Macrolides · Clindamycin · Linezolid · Chloramphenicol', members: ['macro', 'clinda', 'linezolid', 'chloram'] },
+    { id: 'dna',        title: 'สาย DNA / RNA & UTI', desc: 'Fluoroquinolones · Metronidazole · Fosfomycin', members: ['fq', 'metro', 'fosfo'] },
     { id: 'folate',     title: 'สาย Anti-Folate & Polymyxin', desc: 'TMP-SMX (คู่หู 2 ขั้น) & Colistin (ไพ่ตาย CRAB/CRE)', members: ['tmpsmx', 'colistin'] },
-    { id: 'tb',         title: 'ทีม TB Squad (2IRZE / 4IR)', desc: 'Squirtle Squad 4 ตัวสูตรมาตรฐานรักษาวัณโรค', members: ['tb-inh', 'tb-rif', 'tb-pza', 'tb-emb'] }
+    { id: 'tb',         title: 'ทีม TB Squad (2IRZE / 4IR)', desc: 'Squirtle Squad 4 ตัวสูตรมาตรฐานรักษาวัณโรค', members: ['tb-inh', 'tb-rif', 'tb-pza', 'tb-emb'] },
+    { id: 'myco_extra', title: 'สาย MDR-TB & โรคเรื้อน (WHO MDT)', desc: 'Bedaquiline (MDR-TB) · Clofazimine & Dapsone (Leprosy)', members: ['beda', 'clofa', 'dapsone'] },
+    { id: 'fungal',     title: 'สาย Antifungals (ยาต้านรา)', desc: 'Polyene (AmB) · Azoles · Echinocandins · Flucytosine', members: ['ampho-b', 'azole', 'echino', 'flucyto'] },
+    { id: 'viral_herpes', title: 'สาย Antivirals — Herpes & CMV', desc: 'Acyclovir (Viral TK) · Ganciclovir (UL97) · Foscarnet (TK−)', members: ['acyl', 'ganci', 'foscarnet'] },
+    { id: 'viral_sys',  title: 'สาย Antivirals — HIV · Flu · COVID-19', desc: 'HIV ART · Oseltamivir/Baloxavir · Nirmatrelvir-r/Remdesivir', members: ['hiv-art', 'flu', 'covid'] },
+    { id: 'parasite',   title: 'สาย Antiparasitics (มาลาเรีย · พยาธิ · PCP)', desc: 'Artesunate/Primaquine · Albendazole/Ivermectin/PZQ · Pyrimethamine', members: ['artemisinin', 'helminth', 'pcp-toxo'] }
   ];
 
   window.PHARMAMON_DATA = {

@@ -26,7 +26,12 @@
     vitb6:      '<rect x="8" y="4" width="8" height="16" rx="4" transform="rotate(20 12 12)"/><path d="M8.5 11.5 15.5 12.5"/>',
     nomilk:     '<rect x="7" y="5" width="10" height="14" rx="2"/><path d="M4 4 20 20"/>',
     noalc:      '<path d="M7 4h10l-5 7v8M9 19h6"/><path d="M4 4 20 20"/>',
-    allergy:    '<path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>'
+    allergy:    '<path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',
+    chill:      '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+    nouti:      '<path d="M12 4c4 5 5.5 8.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.5 1.5-6 5.5-11Z"/><path d="M4 4 20 20"/>',
+    skin:       '<circle cx="12" cy="12" r="7"/><path d="M12 5v14M12 12h7"/>',
+    cyp:        '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2"/>',
+    preg:       '<circle cx="12" cy="7" r="3"/><path d="M8 20v-6a4 4 0 0 1 8 0v6"/><path d="M4 4 20 20"/>'
   };
 
   function lineIconSVG(type, cls) {
@@ -58,14 +63,39 @@
     'tb-inh':    [{ x: 56, y: 128 }, { x: 96, y: 136 }],
     'tb-rif':    [{ x: 92, y: 90 }, { x: 96, y: 136 }],
     'tb-pza':    [{ x: 122, y: 170 }, { x: 96, y: 136 }],
-    'tb-emb':    [{ x: 156, y: 74 }, { x: 126, y: 140 }]
+    'tb-emb':    [{ x: 156, y: 74 }, { x: 126, y: 140 }],
+    'teico':     [{ x: 126, y: 140 }],
+    'fosfo':     [{ x: 110, y: 122 }],
+    'chloram':   [{ x: 110, y: 120 }, { x: 158, y: 80 }],
+    'tige':      [{ x: 110, y: 132 }, { x: 130, y: 146 }],
+    'ctol-tazo': [{ x: 110, y: 124 }],
+    'caz-avi':   [{ x: 110, y: 124 }],
+    'sul-durlo': [{ x: 110, y: 116 }],
+    'beda':      [{ x: 110, y: 126 }],
+    'clofa':     [{ x: 110, y: 122 }],
+    'dapsone':   [{ x: 110, y: 118 }],
+    'ampho-b':   [{ x: 78, y: 74 }, { x: 126, y: 138 }],
+    'azole':     [{ x: 152, y: 74 }, { x: 100, y: 140 }],
+    'echino':    [{ x: 110, y: 126 }, { x: 156, y: 92 }],
+    'flucyto':   [{ x: 110, y: 126 }],
+    'acyl':      [{ x: 126, y: 138 }],
+    'ganci':     [{ x: 110, y: 126 }],
+    'foscarnet': [{ x: 128, y: 136 }],
+    'hiv-art':   [{ x: 128, y: 140 }, { x: 110, y: 42 }],
+    'flu':       [{ x: 110, y: 124 }],
+    'covid':     [{ x: 110, y: 120 }],
+    'artemisinin':[{ x: 96, y: 120 }, { x: 146, y: 84 }],
+    'helminth':  [{ x: 110, y: 126 }, { x: 152, y: 82 }],
+    'pcp-toxo':  [{ x: 110, y: 126 }, { x: 152, y: 118 }]
   };
 
   // Soft complementary translucent halos ONLY for same-color cards
   const CONTRAST_HALO = {
     'pen-gv': '#7dd3fc', 'cloxa': '#7dd3fc', 'ceph1': '#7dd3fc', 'ceph2': '#7dd3fc', 'ceph3': '#7dd3fc',
     'clinda': '#5eead4', 'fq': '#fef08a',
-    'tb-inh': '#fef08a', 'tb-rif': '#fef08a', 'tb-pza': '#fef08a', 'tb-emb': '#fef08a'
+    'tb-inh': '#fef08a', 'tb-rif': '#fef08a', 'tb-pza': '#fef08a', 'tb-emb': '#fef08a',
+    'teico': '#7dd3fc', 'fosfo': '#7dd3fc', 'ampho-b': '#fef08a', 'azole': '#5eead4',
+    'acyl': '#fef08a', 'foscarnet': '#fef08a', 'artemisinin': '#7dd3fc', 'helminth': '#7dd3fc', 'pcp-toxo': '#7dd3fc'
   };
 
   function pedestal(accent, isDark) {
@@ -196,6 +226,52 @@
       case 'tb-rif': return squirtleBody('#f97316', false);
       case 'tb-pza': return squirtleBody('#fb7185', false);
       case 'tb-emb': return squirtleBody('#2dd4bf', true);
+      case 'teico':
+        return `<circle cx="62" cy="112" r="15" fill="#dc2626"/><circle cx="158" cy="112" r="15" fill="#b91c1c"/><polygon points="110,74 78,162 142,162" fill="#e9d5c0"/><polygon points="94,54 102,36 110,54" fill="#d6b494"/><polygon points="110,54 118,36 126,54" fill="#c49a74"/><circle cx="110" cy="68" r="20" fill="#d6b494"/><rect x="92" y="160" width="11" height="20" rx="5" fill="#b45309"/><rect x="117" y="160" width="11" height="20" rx="5" fill="#d97706"/><circle class="pm-wink" cx="102" cy="68" r="2.6" fill="#1e1b2e"/><circle cx="118" cy="68" r="2.6" fill="#1e1b2e"/>`;
+      case 'fosfo':
+        return `<polygon points="110,60 64,124 156,124" fill="#b45309"/><polygon points="94,74 72,48 104,76" fill="#92400e"/><polygon points="126,74 148,48 116,76" fill="#92400e"/><circle cx="110" cy="120" r="34" fill="#fde047"/><circle cx="110" cy="128" r="22" fill="#fef9c3"/><circle cx="110" cy="76" r="21" fill="#facc15"/><rect x="90" y="156" width="11" height="22" rx="5" fill="#ca8a04"/><rect x="119" y="156" width="11" height="22" rx="5" fill="#eab308"/><circle class="pm-wink" cx="102" cy="75" r="2.8" fill="#1e293b"/><circle cx="118" cy="75" r="2.8" fill="#1e293b"/>`;
+      case 'chloram':
+        return `<polygon points="74,80 50,48 88,68" fill="#7c3aed"/><polygon points="146,80 170,48 132,68" fill="#6d28d9"/><path d="M72,96 A38,38 0 1 1 148,96 L136,144 L120,126 L110,148 L100,126 L84,144 Z" fill="#8b5cf6" opacity="0.88"/><circle cx="62" cy="134" r="10" fill="#7c3aed" opacity="0.72"/><circle cx="158" cy="134" r="10" fill="#6d28d9" opacity="0.72"/><polygon class="pm-wink" points="88,92 104,100 90,104" fill="#fef08a"/><polygon points="132,92 116,100 130,104" fill="#fef08a"/>`;
+      case 'tige':
+        return `<polygon points="94,70 72,32 102,60" fill="#38bdf8"/><polygon points="126,70 148,32 118,60" fill="#0284c7"/><polygon points="110,92 78,162 142,162" fill="#7dd3fc"/><polygon points="110,74 96,102 124,102" fill="#0284c7" opacity="0.8"/><circle cx="110" cy="78" r="22" fill="#bae6fd"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#0284c7"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#38bdf8"/><circle class="pm-wink" cx="101" cy="78" r="2.8" fill="#0c2a3a"/>`;
+      case 'ctol-tazo':
+        return `<polygon points="124,132 178,94 166,144" fill="#16a34a" opacity="0.88"/><polygon points="110,74 78,162 142,162" fill="#4ade80"/><polygon points="110,96 92,144 128,144" fill="#f43f5e" opacity="0.82"/><circle cx="110" cy="68" r="21" fill="#4ade80"/><polygon points="110,50 138,34 122,64" fill="#16a34a"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#15803d"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#22c55e"/><circle class="pm-wink" cx="102" cy="68" r="2.8" fill="#1e293b"/>`;
+      case 'caz-avi':
+        return `<polygon points="94,58 76,26 104,54" fill="#eab308"/><polygon points="126,58 144,26 116,54" fill="#ca8a04"/><polygon points="110,74 78,162 142,162" fill="#facc15"/><polygon points="110,96 86,126 134,126" fill="#92400e" opacity="0.82"/><polygon points="110,48 88,80 132,80" fill="#fde047"/><polygon points="88,78 66,86 88,86" fill="#fef08a"/><polygon points="132,78 154,86 132,86" fill="#fef08a"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#ca8a04"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#eab308"/><circle class="pm-wink" cx="103" cy="68" r="2.5" fill="#1e293b"/><circle cx="117" cy="68" r="2.5" fill="#1e293b"/>`;
+      case 'sul-durlo':
+        return `<rect x="46" y="102" width="38" height="16" rx="8" fill="#3b82f6" transform="rotate(-18 65 110)"/><rect x="136" y="102" width="38" height="16" rx="8" fill="#2563eb" transform="rotate(18 155 110)"/><circle cx="110" cy="112" r="36" fill="#60a5fa"/><polygon points="104,80 116,80 110,144" fill="#cbd5e1" opacity="0.88"/><circle class="pm-wink" cx="96" cy="106" r="4" fill="#ef4444"/><circle cx="124" cy="106" r="4" fill="#ef4444"/>`;
+      case 'beda':
+        return `<circle cx="152" cy="134" r="9" fill="#ef4444"/><polygon points="110,72 80,162 140,162" fill="#facc15"/><ellipse cx="110" cy="126" rx="18" ry="26" fill="#fef9c3"/><circle cx="110" cy="64" r="20" fill="#fde047"/><circle cx="110" cy="48" r="5" fill="#ef4444"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#ca8a04"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#eab308"/><circle class="pm-wink" cx="102" cy="64" r="2.6" fill="#1e293b"/><circle cx="118" cy="64" r="2.6" fill="#1e293b"/>`;
+      case 'clofa':
+        return `<polygon points="94,68 74,28 102,58" fill="#1e293b"/><polygon points="126,68 146,28 118,58" fill="#0f172a"/><polygon points="110,90 78,162 142,162" fill="#1e293b"/><circle cx="110" cy="76" r="22" fill="#334155"/><circle cx="110" cy="65" r="5" fill="none" stroke="#fde047" stroke-width="2.5"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#0f172a"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#1e293b"/><circle class="pm-wink" cx="101" cy="76" r="2.8" fill="#ef4444"/>`;
+      case 'dapsone':
+        return `<path d="M56,94 A18,18 0 0 0 56,126" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/><path d="M164,94 A18,18 0 0 1 164,126" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="110" r="32" fill="#cbd5e1"/><circle cx="110" cy="110" r="14" fill="#ffffff"/><circle class="pm-wink" cx="110" cy="110" r="5" fill="#1e293b"/>`;
+      case 'ampho-b':
+        return `<ellipse cx="122" cy="132" rx="44" ry="26" fill="#94a3b8"/><ellipse cx="110" cy="144" rx="48" ry="22" fill="#38bdf8"/><rect x="74" y="64" width="18" height="72" rx="9" fill="#38bdf8"/><circle cx="82" cy="64" r="18" fill="#7dd3fc"/><circle class="pm-wink" cx="76" cy="63" r="2.8" fill="#1e293b"/>`;
+      case 'azole':
+        return `<polygon points="94,70 68,36 102,62" fill="#c084fc"/><polygon points="126,70 152,36 118,62" fill="#a855f7"/><polygon points="110,92 80,162 140,162" fill="#d8b4fe"/><circle cx="110" cy="78" r="22" fill="#e9d5ff"/><circle cx="110" cy="68" r="4.5" fill="#f43f5e"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#a855f7"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#c084fc"/><circle class="pm-wink" cx="101" cy="78" r="2.8" fill="#3b0764"/>`;
+      case 'echino':
+        return `<circle cx="110" cy="118" r="46" fill="#f9a8d4"/><ellipse cx="110" cy="132" rx="22" ry="18" fill="#ffffff" opacity="0.92"/><circle cx="72" cy="84" r="14" fill="#fbcfe8"/><circle cx="148" cy="84" r="14" fill="#fbcfe8"/><circle class="pm-wink" cx="96" cy="96" r="3.4" fill="#1e293b"/><circle cx="124" cy="96" r="3.4" fill="#1e293b"/>`;
+      case 'flucyto':
+        return `<path d="M62,144 C56,110 74,78 96,86 C110,72 132,76 140,94 C162,96 164,132 152,154 C132,166 84,166 62,144 Z" fill="#c084fc" opacity="0.9"/><circle class="pm-wink" cx="96" cy="108" r="2.8" fill="#1e1b4b"/><circle cx="124" cy="108" r="2.8" fill="#1e1b4b"/><path d="M98,120 Q110,126 122,120" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>`;
+      case 'acyl':
+        return `<circle cx="152" cy="134" r="20" fill="#e0f2fe" opacity="0.88"/><ellipse cx="116" cy="128" rx="30" ry="34" fill="#92400e"/><ellipse cx="104" cy="130" rx="28" ry="32" fill="#3b82f6"/><ellipse cx="98" cy="132" rx="18" ry="22" fill="#fef3c7"/><polygon points="82,64 60,44 86,54" fill="#e0f2fe"/><polygon points="124,64 146,44 120,54" fill="#e0f2fe"/><circle cx="103" cy="72" r="24" fill="#60a5fa"/><circle class="pm-wink" cx="93" cy="72" r="3.2" fill="#1e293b"/><circle cx="113" cy="72" r="3.2" fill="#1e293b"/>`;
+      case 'ganci':
+        return `<polygon points="110,66 70,162 150,162" fill="#312e81"/><circle cx="110" cy="72" r="26" fill="#1e1b4b"/><circle cx="110" cy="74" r="17" fill="#e2e8f0" opacity="0.9"/><circle cx="110" cy="74" r="7" fill="#ef4444" opacity="0.35" class="pm-pulse"/><circle class="pm-wink" cx="110" cy="74" r="3.5" fill="#ef4444"/>`;
+      case 'foscarnet':
+        return `<polygon points="110,74 68,128 110,154 152,128" fill="#38bdf8"/><polygon points="110,74 68,128 110,128" fill="#f472b6" opacity="0.9"/><polygon points="78,76 110,50 132,76 110,94" fill="#f472b6"/><polygon points="62,76 80,70 80,84" fill="#38bdf8"/><circle class="pm-wink" cx="98" cy="72" r="3" fill="#0f172a"/>`;
+      case 'hiv-art':
+        return `<polygon points="92,70 68,30 102,60" fill="#f9a8d4"/><polygon points="128,70 152,30 118,60" fill="#f472b6"/><polygon points="110,92 78,162 142,162" fill="#ffffff"/><polygon points="110,94 94,132 126,132" fill="#f472b6" opacity="0.72"/><circle cx="110" cy="78" r="22" fill="#ffffff"/><circle cx="94" cy="94" r="7" fill="#38bdf8" opacity="0.85"/><circle cx="126" cy="94" r="7" fill="#38bdf8" opacity="0.85"/><circle class="pm-wink" cx="101" cy="78" r="2.8" fill="#2563eb"/>`;
+      case 'flu':
+        return `<polygon points="110,94 40,68 62,126" fill="#d97706" opacity="0.85"/><polygon points="110,94 180,68 158,126" fill="#b45309" opacity="0.85"/><polygon points="110,74 82,158 138,158" fill="#fef3c7"/><circle cx="110" cy="68" r="20" fill="#d97706"/><polygon points="110,50 128,32 118,60" fill="#f43f5e"/><circle class="pm-wink" cx="102" cy="68" r="2.8" fill="#1e293b"/>`;
+      case 'covid':
+        return `<polygon points="74,98 44,80 62,126" fill="#38bdf8" opacity="0.72"/><polygon points="146,98 176,80 158,126" fill="#38bdf8" opacity="0.72"/><circle cx="110" cy="108" r="32" fill="#f97316"/><polygon points="110,48 102,78 118,78" fill="#fb923c"/><circle class="pm-wink" cx="99" cy="104" r="4.5" fill="#fef08a"/><circle cx="121" cy="104" r="4.5" fill="#fef08a"/>`;
+      case 'artemisinin':
+        return `<circle cx="138" cy="96" r="24" fill="#fde68a" opacity="0.88"/><circle cx="146" cy="92" r="18" fill="#1e293b" opacity="0.4"/><polygon points="94,54 102,82 86,82" fill="#fbbf24"/><polygon points="94,158 102,130 86,130" fill="#fbbf24"/><polygon points="46,106 74,98 74,114" fill="#fbbf24"/><circle cx="94" cy="106" r="28" fill="#f97316"/><circle class="pm-wink" cx="86" cy="104" r="3" fill="#1e293b"/><circle cx="102" cy="104" r="3" fill="#1e293b"/>`;
+      case 'helminth':
+        return `<circle cx="134" cy="138" r="18" fill="#4ade80"/><circle cx="112" cy="128" r="22" fill="#22c55e"/><circle cx="88" cy="108" r="24" fill="#4ade80"/><polygon points="88,84 72,62 88,74 104,62" fill="#ef4444"/><circle class="pm-wink" cx="78" cy="104" r="4" fill="#1e293b"/><circle cx="96" cy="104" r="4" fill="#1e293b"/>`;
+      case 'pcp-toxo':
+        return `<polygon points="94,64 76,34 104,58" fill="#eab308"/><polygon points="126,64 144,34 116,58" fill="#ca8a04"/><polygon points="110,78 80,162 140,162" fill="#facc15"/><polygon points="110,96 90,126 130,126" fill="#92400e" opacity="0.82"/><polygon points="110,54 88,84 132,84" fill="#fde047"/><circle cx="110" cy="64" r="3" fill="#ef4444"/><circle class="pm-wink" cx="102" cy="72" r="2.6" fill="#1e293b"/><circle cx="118" cy="72" r="2.6" fill="#1e293b"/>`;
       default: return `<circle cx="110" cy="110" r="36" fill="#5eead4"/>`;
     }
   }
