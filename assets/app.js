@@ -2294,7 +2294,33 @@
     fish: '<path d="M3 12c3.5-4.5 9-5 13-1.5L21 7v10l-5-3.5C12 17 6.5 16.5 3 12Z"/><circle cx="8" cy="11.2" r="1" fill="currentColor" stroke="none"/>',
     bubble: '<circle cx="9.5" cy="14" r="5"/><circle cx="16.5" cy="8.5" r="3"/><circle cx="17.5" cy="16" r="2"/>',
     whale: '<path d="M3 14c0-4.5 4-7.5 10-7.5 3.5 0 6 1.5 7 4l1.5-2.5 1 4.5c-1.5 2-4 3-7 3H6.5C4.5 15.5 3 15 3 14Z"/><circle cx="8" cy="12" r="1" fill="currentColor" stroke="none"/>',
-    dna: '<path d="M7 3c0 5 10 5 10 10s-10 5-10 8M17 3c0 5-10 5-10 10s10 5 10 8M8 6.5h8M9 12h6M8 17.5h8"/>'
+    dna: '<path d="M7 3c0 5 10 5 10 10s-10 5-10 8M17 3c0 5-10 5-10 10s10 5 10 8M8 6.5h8M9 12h6M8 17.5h8"/>',
+    farm: '<path d="M12 21V5M12 17c-3.5 0-6-2.2-6-5.5 3.3 0 6 2 6 5.5ZM12 14c3.5 0 6-2.2 6-5.5-3.3 0-6 2-6 5.5ZM12 10c-2.6 0-4.5-1.7-4.5-4.2 2.5 0 4.5 1.5 4.5 4.2ZM12 8c2.6 0 4.5-1.7 4.5-4.2-2.5 0-4.5 1.5-4.5 4.2Z"/>',
+    cottage: '<path d="M3 11.5 12 4l9 7.5M5 10v10h14V10M9.5 20v-5.5h5V20M16 5.5V3.5h2v4"/>',
+    flower: '<circle cx="12" cy="12" r="2.2"/><path d="M12 4a2.8 2.8 0 0 1 2.2 4.5A2.8 2.8 0 0 1 18.5 13a2.8 2.8 0 0 1-3.2 4.2A2.8 2.8 0 0 1 8.7 17.2 2.8 2.8 0 0 1 5.5 13a2.8 2.8 0 0 1 4.3-4.5A2.8 2.8 0 0 1 12 4Z"/>',
+    sprout: '<path d="M12 21v-9M12 14c-4.5 0-7-2.5-7-6.5 4 0 7 2.2 7 6.5ZM12 12c4.5 0 7-2.5 7-6.5-4 0-7 2.2-7 6.5ZM7 21h10"/>',
+    maple: '<path d="M12 21v-6M12 3l2.2 4.5 4.8-1-2.2 4.3 3.2 2.7-4.6 1.2L12 17l-3.4-2.3L4 13.5l3.2-2.7L5 6.5l4.8 1Z"/>',
+    timer: '<circle cx="12" cy="13" r="8"/><path d="M12 13V9M12 5V2.5M9.5 2.5h5M18 7l1.5-1.5"/>',
+    pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+    night: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z"/><path d="M17 4v3M15.5 5.5h3M5 18v2M4 19h2"/>',
+    castle: '<path d="M4 21V9h16v12M4 9V5h3v2h3V5h4v2h3V5h3v4M9.5 21v-5a2.5 2.5 0 0 1 5 0v5M3 21h18"/>',
+    flag: '<path d="M5 21V4h13l-3 4.5L18 13H5"/>',
+    upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/>',
+    puzzle: '<path d="M5 9h3.5a2 2 0 1 1 3 0H15v3.5a2 2 0 1 1 0 3V19H5v-3.5a2 2 0 1 0 0-3Z"/>',
+    coffee: '<path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9ZM16 10h2.5a2.5 2.5 0 0 1 0 5H16M7 5.5c0-1 1-1.5 1-2.5M11 5.5c0-1 1-1.5 1-2.5"/>',
+    mountain: '<path d="M3 20 9.5 7l4.5 8 2.5-4L21 20H3Z"/>',
+    cow: '<path d="M5 10c0-2.5 2-4 7-4s7 1.5 7 4v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4ZM5 8 2.5 6M19 8l2.5-2M8 14h8"/><circle cx="9" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".9" fill="currentColor" stroke="none"/>',
+    sheep: '<path d="M7 10a3.5 3.5 0 0 1 6.5-1.5A3.5 3.5 0 0 1 19 11a3 3 0 0 1-1.5 5.5H7.5A3 3 0 0 1 7 10ZM9 16.5V20M15 16.5V20"/>',
+    wolf: '<path d="M5 9 7 4l3 3h4l3-3 2 5-2 7-5 3-5-3-2-7Z"/><circle cx="9.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/>',
+    chicken: '<path d="M6 14a6 6 0 0 0 12 0c0-3-2-5.5-5-5.5V6l-2 1.5L9 6v2.5C7 9 6 11 6 14ZM18 12l2.5 1-2.5 1M10 20v-2M14 20v-2"/>',
+    bee: '<ellipse cx="12" cy="13.5" rx="5.5" ry="4.5"/><path d="M8.5 11.5h7M8.5 15.5h7M9 9C7 5.5 10.5 4 12 8c1.5-4 5-2.5 3 1"/>',
+    pig: '<circle cx="12" cy="12.5" r="7.5"/><path d="M6.5 7 5 4.5 8.5 5.5M17.5 7 19 4.5 15.5 5.5"/><ellipse cx="12" cy="14" rx="3.2" ry="2.2"/><circle cx="10.8" cy="14" r=".7" fill="currentColor" stroke="none"/><circle cx="13.2" cy="14" r=".7" fill="currentColor" stroke="none"/>',
+    duck: '<path d="M4 15c0 2.5 2.5 4.5 7.5 4.5S19 17.5 19 14c0-2-1.5-3.5-3.5-3.5H13a3 3 0 1 0-3-3c0 1.2.6 2 1.5 2.5L4 12.5V15ZM10 7.5 7 8.5"/>',
+    carrot: '<path d="M5 19 11 8l5 5-11 6ZM14 9l4-4M15.5 10.5 19 9M12.5 7.5 14 4"/>',
+    butterfly: '<path d="M12 6v13M12 10C9 5 4 6 4 10c0 2.5 2 3.5 4 3.5-2 1-3 3-1 5 2 1.5 4.5-.5 5-3.5M12 10c3-5 8-4 8 0 0 2.5-2 3.5-4 3.5 2 1 3 3 1 5-2 1.5-4.5-.5-5-3.5"/>',
+    mermaid: '<circle cx="12" cy="6" r="2.5"/><path d="M12 8.5v5.5c0 2.5 2 4 4.5 4.5l-1.5 2.5-3-1.5-3 1.5-1.5-2.5C10 18 12 16.5 12 14M8.5 11.5h7"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>',
+    tap: '<path d="M12 4v9m0 0-2.5 2.5V20h7v-5.5L14 12M9 7a3 3 0 0 1 6 0"/>'
   };
   /* ---------- ไอคอนสถาปัตยกรรมเรขาคณิตสไตล์ Monument Valley ---------- */
   const ICON_MV = {
@@ -2358,10 +2384,39 @@
     fish: '<polygon points="3,12 10,7 16,12 10,17" fill="currentColor" fill-opacity=".16"/><polygon points="3,12 10,7 16,12 10,17"/><polygon points="16,12 21,8 21,16"/><circle cx="8" cy="11.5" r="1" fill="currentColor" stroke="none"/>',
     bubble: '<polygon points="9.5,9 14,13.5 9.5,18 5,13.5" fill="currentColor" fill-opacity=".14"/><polygon points="9.5,9 14,13.5 9.5,18 5,13.5"/><polygon points="16.5,5.5 19.5,8.5 16.5,11.5 13.5,8.5"/><circle cx="17.5" cy="16" r="1.5"/>',
     whale: '<polygon points="3,14 8,7.5 17,9 21,6.5 20,13.5 14,16.5 5,16.5" fill="currentColor" fill-opacity=".14"/><polygon points="3,14 8,7.5 17,9 21,6.5 20,13.5 14,16.5 5,16.5"/><circle cx="8.5" cy="12" r="1" fill="currentColor" stroke="none"/>',
-    dna: '<polygon points="12,3 17,8 12,13 7,8" fill="currentColor" fill-opacity=".14"/><polygon points="12,11 17,16 12,21 7,16" fill="currentColor" fill-opacity=".14"/><path d="M7 4 17 12 7 20M17 4 7 12 17 20"/>'
+    dna: '<polygon points="12,3 17,8 12,13 7,8" fill="currentColor" fill-opacity=".14"/><polygon points="12,11 17,16 12,21 7,16" fill="currentColor" fill-opacity=".14"/><path d="M7 4 17 12 7 20M17 4 7 12 17 20"/>',
+    farm: '<path d="M12 21V4"/><polygon points="12,17 6,12.5 9,10 12,13" fill="currentColor" fill-opacity=".18"/><polygon points="12,14 18,9.5 15,7 12,10" fill="currentColor" fill-opacity=".18"/><polygon points="12,10 7.5,6.5 10,4.5 12,7" fill="currentColor" fill-opacity=".14"/><path d="M6 21h12"/>',
+    cottage: '<polygon points="12,3.5 20.5,10.5 19,10.5 19,20.5 5,20.5 5,10.5 3.5,10.5" fill="currentColor" fill-opacity=".12"/><polygon points="12,3.5 20.5,10.5 3.5,10.5"/><path d="M5 10.5v10h14v-10M9.5 20.5V15a2.5 2.5 0 0 1 5 0v5.5"/>',
+    flower: '<polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9" fill="currentColor" fill-opacity=".14"/><polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9"/><circle cx="12" cy="12" r="2"/>',
+    sprout: '<path d="M12 20.5v-8.5M6.5 20.5h11"/><polygon points="12,13 5.5,9 8,6 12,9.5" fill="currentColor" fill-opacity=".16"/><polygon points="12,11 18.5,7 16,4 12,7.5" fill="currentColor" fill-opacity=".16"/>',
+    maple: '<polygon points="12,3 14.5,8 19.5,7 17,11.5 20,14.5 14.5,15.5 12,18 9.5,15.5 4,14.5 7,11.5 4.5,7 9.5,8" fill="currentColor" fill-opacity=".16"/><path d="M12 18v3.5"/>',
+    timer: '<polygon points="12,4.5 19.5,9 19.5,17 12,21.5 4.5,17 4.5,9" fill="currentColor" fill-opacity=".12"/><polygon points="12,4.5 19.5,9 19.5,17 12,21.5 4.5,17 4.5,9"/><path d="M12 13V8.5M9.5 2.5h5M12 2.5v2"/>',
+    pause: '<polygon points="6.5,5 10.5,5 10.5,19 6.5,19" fill="currentColor" fill-opacity=".16"/><polygon points="13.5,5 17.5,5 17.5,19 13.5,19" fill="currentColor" fill-opacity=".16"/>',
+    night: '<path d="M19 14.2A7.5 7.5 0 1 1 9.8 4.8a6 6 0 0 0 9.2 9.4Z" fill="currentColor" fill-opacity=".16"/><polygon points="17.5,4 18.5,6 20.5,7 18.5,8 17.5,10 16.5,8 14.5,7 16.5,6" fill="currentColor" stroke="none"/>',
+    castle: '<path d="M4 21V9h16v12M4 9V5h3v2h3V5h4v2h3V5h3v4" fill="currentColor" fill-opacity=".12"/><path d="M4 21V9h16v12M4 9V5h3v2h3V5h4v2h3V5h3v4M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21M3 21h18"/>',
+    flag: '<polygon points="5.5,4 18.5,4 15.5,8.5 18.5,13 5.5,13" fill="currentColor" fill-opacity=".16"/><path d="M5.5 21V4h13l-3 4.5 3 4.5h-13"/>',
+    upload: '<path d="M12 16V4m-4.5 4.5L12 4l4.5 4.5"/><polygon points="4,18.5 12,21 20,18.5 20,20.5 12,22.5 4,20.5" fill="currentColor" fill-opacity=".18"/>',
+    puzzle: '<polygon points="5,8.5 12,5 19,8.5 19,16.5 12,20 5,16.5" fill="currentColor" fill-opacity=".12"/><polygon points="5,8.5 12,5 19,8.5 19,16.5 12,20 5,16.5"/><path d="M12 5v15M5 8.5 12 12l7-3.5"/>',
+    coffee: '<polygon points="4.5,8.5 16,8.5 14.5,19 6,19" fill="currentColor" fill-opacity=".14"/><polygon points="4.5,8.5 16,8.5 14.5,19 6,19"/><path d="M16 10h2.5v4.5H15.5M8 5.5V3.5M12 5.5V3.5"/>',
+    mountain: '<polygon points="3,20 9.5,6.5 14,15 16.5,10.5 21,20" fill="currentColor" fill-opacity=".14"/><polygon points="3,20 9.5,6.5 14,15 16.5,10.5 21,20"/>',
+    cow: '<polygon points="5,9 12,6 19,9 17.5,18 6.5,18" fill="currentColor" fill-opacity=".14"/><polygon points="5,9 12,6 19,9 17.5,18 6.5,18"/><path d="M5 8.5 2.5 6M19 8.5 21.5 6M7.5 14h9"/>',
+    sheep: '<polygon points="6,10 12,6 18,10 19,16 5,16" fill="currentColor" fill-opacity=".14"/><polygon points="6,10 12,6 18,10 19,16 5,16"/><path d="M9 16v4M15 16v4"/>',
+    wolf: '<polygon points="5,9 7,4 10,7 14,7 17,4 19,9 17,16 12,19.5 7,16" fill="currentColor" fill-opacity=".16"/><polygon points="5,9 7,4 10,7 14,7 17,4 19,9 17,16 12,19.5 7,16"/>',
+    chicken: '<polygon points="6,14 9,8.5 12,6 15,8.5 18,14 15,18.5 9,18.5" fill="currentColor" fill-opacity=".14"/><path d="M18 12l2.5 1-2.5 1M10 21v-2.5M14 21v-2.5"/>',
+    bee: '<polygon points="12,8.5 17.5,13 12,18 6.5,13" fill="currentColor" fill-opacity=".16"/><path d="M8.5 11.5h7M8.5 14.5h7M12 8.5 8.5 5 6.5 8M12 8.5 15.5 5 17.5 8"/>',
+    pig: '<polygon points="12,5 19,9.5 18,17.5 12,20 6,17.5 5,9.5" fill="currentColor" fill-opacity=".14"/><polygon points="12,5 19,9.5 18,17.5 12,20 6,17.5 5,9.5"/><polygon points="9.5,12.5 14.5,12.5 14.5,15.5 9.5,15.5"/>',
+    duck: '<polygon points="4,15 10,11 16,11 19,15 16,19 7,19" fill="currentColor" fill-opacity=".14"/><polygon points="9,7 12.5,5 14,8.5 10.5,10.5" fill="currentColor" fill-opacity=".18"/><path d="M9 7.5 6.5 8.5"/>',
+    carrot: '<polygon points="5,19 11,8 16,13" fill="currentColor" fill-opacity=".16"/><polygon points="5,19 11,8 16,13"/><path d="M13.5 10.5 18 6M15 11.5 19 10M12.5 9 14 5"/>',
+    butterfly: '<polygon points="12,11 4.5,6.5 4.5,13.5 9.5,14.5 6,18.5 12,15.5" fill="currentColor" fill-opacity=".14"/><polygon points="12,11 19.5,6.5 19.5,13.5 14.5,14.5 18,18.5 12,15.5" fill="currentColor" fill-opacity=".14"/><path d="M12 6v13"/>',
+    mermaid: '<polygon points="12,3.5 14.5,6 12,8.5 9.5,6" fill="currentColor" fill-opacity=".18"/><path d="M12 8.5V15l4 4-4-1.5L8 19l4-4M8.5 11.5h7"/>',
+    heart: '<polygon points="12,20.5 4,11.5 8,5.5 12,8.5 16,5.5 20,11.5" fill="currentColor" fill-opacity=".16"/><polygon points="12,20.5 4,11.5 8,5.5 12,8.5 16,5.5 20,11.5"/>',
+    tap: '<polygon points="12,3.5 15,8 12,12.5 9,8" fill="currentColor" fill-opacity=".16"/><path d="M12 12.5V20M8.5 16h7"/>'
   };
-  const EMO = { '☁': 'cloud', '🩺': 'flow', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
-  const EMO_RE = new RegExp(`(${Object.keys(EMO).join('|')})\\ufe0f?`, 'gu');
+  const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
+  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '👆': 'tap' };
+  const EMO = Object.assign({}, EMO_BASE, EMO_EXTRA);
+  const EMO_BASE_RE = new RegExp(`(${Object.keys(EMO_BASE).join('|')})\\ufe0f?`, 'gu');
+  const EMO_ALL_RE = new RegExp(`(${Object.keys(EMO).join('|')})\\ufe0f?`, 'gu');
   const ic = n => {
     const mv = uiStyle() === 'monument' && ICON_MV[n];
     return `<svg class="ic ic-${n}" data-ic="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${mv ? '1.55' : '1.8'}" stroke-linecap="${mv ? 'square' : 'round'}" stroke-linejoin="${mv ? 'miter' : 'round'}" aria-hidden="true">${mv || ICON[n]}</svg>`;
@@ -2369,12 +2424,14 @@
   // แปลง emoji ในข้อความของหน้าเว็บเป็นไอคอน (ไม่แตะเนื้อหาที่ไฮไลต์ได้ และช่องพิมพ์)
   function iconize(root) {
     if (!root || (root.nodeType !== 3 && !root.querySelectorAll)) return;
+    const re = (typeof draftOn === 'function' && draftOn('themedLineIconsExtra')) ? EMO_ALL_RE : EMO_BASE_RE;
     const nodes = root.nodeType === 3 ? [root] : textNodes(root);
     for (const n of nodes) {
-      if (!EMO_RE.test(n.nodeValue)) continue; EMO_RE.lastIndex = 0;
-      const par = n.parentNode; if (!par || par.closest('[data-hlk],textarea,input,script,style')) continue;
+      re.lastIndex = 0;
+      if (!re.test(n.nodeValue)) continue; re.lastIndex = 0;
+      const par = n.parentNode; if (!par || par.closest('[data-hlk],textarea,input,script,style,svg')) continue;
       const span = document.createElement('span');
-      span.innerHTML = esc(n.nodeValue).replace(EMO_RE, (m, e) => ic(EMO[e]));
+      span.innerHTML = esc(n.nodeValue).replace(re, (m, e) => ic(EMO[e]));
       par.replaceChild(span, n); span.replaceWith(...span.childNodes);
     }
   }
@@ -3343,7 +3400,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v116</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v117</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5152,6 +5209,13 @@
       area: 'หน้าแรก (#/) + Drug & Bug (#/db) + มุมซ้ายบนขณะอ่านบท',
       desc: 'ฟาร์มสวนรวมสไตล์ Hay Day (รองรับทั้งโหมดกลางวัน & Dark Mode) แบ่งโซนจำยา/เชื้อตาม 12 บท มีน้ำตก ลำธาร บ่อเป็ด 4 ตัว สระปลา 4 ตัว ทุ่งแกะ+หมาป่า คอกหมู 3 ตัว ฯลฯ แสดงใต้เกาะหน้า Home, ซูมเฉพาะบทใน Drug & Bug และมีหน้าต่างย่อขยายมุมซ้ายบนระหว่างอ่านบท',
       added: 'v115'
+    },
+    {
+      key: 'themedLineIconsExtra',
+      title: 'แปลงอีโมจิดิบทุกจุดในเว็บเป็นไอคอนลายเส้นเข้าธีม (ฟาร์มยา, นาฬิกา, ธง, สัตว์ ฯลฯ)',
+      area: 'UI ทั้งแอป (ฟาร์มยา + หน้าแรก + Drug&Bug + จับเวลา)',
+      desc: 'เพิ่มลายเส้น SVG สีเดียวกับตัวอักษรทั้งสไตล์ Monument Valley และ Pixel สำหรับอีโมจิที่ยังไม่ได้แปลงทั้งหมด (🌾 🏡 🌸 🌱 ⏱️ 🍅 🚩 🏰 🌌 📤 🧩 และสัตว์ประจำโซนฟาร์มทุกตัว)',
+      added: 'v116'
     }
   ];
   var _onOwnerChange = [];
@@ -7196,7 +7260,7 @@
     const mini = $('#chTreeMini', chTreeHost);
     mini.hidden = !collapsed;
     if (collapsed) {
-      mini.innerHTML = `<span class="cht-m-dot" style="background:${meta.accent}"></span><b>${meta.code}</b> <span>${pr.pct}%</span>`;
+      mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
       mini.title = tip + ' (แตะเพื่อขยาย)';
       return;
     }
@@ -7557,17 +7621,18 @@
     const body = $('#hdDrawerBody', hdFarmHost);
     if (useCh) {
       const st = stats.byCh[curZ.id] || { known: 0, total: 0, pct: 0 };
-      $('#hdDrawerTitle', hdFarmHost).textContent = `${curZ.icon} ${curZ.code} · ${curZ.zone} (${st.pct}%)`;
+      $('#hdDrawerTitle', hdFarmHost).innerHTML = `${curZ.icon} ${esc(curZ.code)} · ${esc(curZ.zone)} (${st.pct}%)`;
       $('#hdDrawerLink', hdFarmHost).href = `#/db?ch=${curZ.id}`;
       body.innerHTML = `<div class="hd-farm-stage ${n ? 'night' : 'day'}">${hdSingleZoneSVG(curZ.id, st.pct, uid)}</div>`;
     } else {
-      $('#hdDrawerTitle', hdFarmHost).textContent = `🌾 ฟาร์มจำยา & เชื้อ (${stats.known}/${stats.total} · ${stats.pct}%)`;
+      $('#hdDrawerTitle', hdFarmHost).innerHTML = `🌾 ฟาร์มจำยา &amp; เชื้อ (${stats.known}/${stats.total} · ${stats.pct}%)`;
       $('#hdDrawerLink', hdFarmHost).href = '#/db';
       body.innerHTML = `<div class="hd-farm-stage ${n ? 'night' : 'day'}">${hdFullFarmSVG(stats, uid)}</div>`;
       bindHdFarmClicks(body, zid => {
         if (zid) { _hdDrawerOpen = false; syncFarmDrawerUI(); location.hash = `#/db?ch=${zid}`; }
       });
     }
+    iconize(hdFarmHost);
   }
   $('#hdDrawerPill', hdFarmHost).onclick = () => { _hdDrawerOpen = true; syncFarmDrawerUI(); };
   $('#hdDrawerClose', hdFarmHost).onclick = () => { _hdDrawerOpen = false; syncFarmDrawerUI(); };

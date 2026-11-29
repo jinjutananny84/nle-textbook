@@ -1378,8 +1378,9 @@ body.focus .chtree-dock{left:14px}
 .chtree-hide:hover{opacity:1;transform:scale(1.1)}
 .chtree-pill{margin-top:3px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);font-size:10.5px;font-weight:700;color:var(--fg);white-space:nowrap;pointer-events:auto;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .chtree-pill small{font-weight:600;color:var(--muted);margin-left:2px}
-.chtree-mini{position:fixed;left:calc(var(--side) + 12px);bottom:max(14px,env(safe-area-inset-bottom));z-index:27;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--accent) 44%,transparent);color:var(--fg);font:inherit;font-size:11.5px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .16s ease}
-.chtree-mini:hover{transform:translateY(-2px)}
+.chtree-mini{position:fixed;left:calc(var(--side) + 10px);bottom:max(12px,env(safe-area-inset-bottom));z-index:27;width:56px;height:56px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .18s ease,filter .18s ease}
+.chtree-mini svg{width:100%;height:100%;display:block;overflow:visible}
+.chtree-mini:hover{transform:translateY(-2px) scale(1.1);filter:drop-shadow(0 0 10px rgba(254,240,138,.55))}
 .chtree-mini[hidden]{display:none}
 .cht-m-dot{width:8px;height:8px;border-radius:999px;display:inline-block}
 body.focus .chtree-mini{left:14px}
