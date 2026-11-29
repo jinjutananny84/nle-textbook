@@ -1042,14 +1042,16 @@ body.has-readbar .pomo-wrap{bottom:max(68px,calc(env(safe-area-inset-bottom) + 6
 :root.owner-preview .owner-only{display:flex!important}
 .ic-crown{color:var(--mv-cyan,#5eead4);filter:drop-shadow(0 0 5px rgba(94,234,212,.78)) drop-shadow(0 0 11px rgba(76,242,242,.45))}
 :root[data-theme="light"] .ic-crown{color:#0f8b8d;filter:drop-shadow(0 0 4px rgba(45,212,191,.65)) drop-shadow(0 0 9px rgba(45,212,191,.38))}
+/* ระยะห่างระหว่างปุ่มที่มีกรอบ (Guide / Owner / Online) */
+.tool.guide-btn,#ownerBtn,#onlineBtn{margin:0 3px}
 /* ปุ่ม 👑 Owner: กรอบสีฟ้าอมเขียวเข้ากับไอคอนมงกุฎ */
-#ownerBtn{border-radius:10px;box-shadow:0 0 0 1px rgba(94,234,212,.7),0 0 10px rgba(94,234,212,.4)}
-:root:not([data-theme="dark"]) #ownerBtn{box-shadow:0 0 0 1px #2dd4bf,0 0 8px rgba(45,212,191,.35)}
+#ownerBtn{border:1px solid rgba(94,234,212,.45);background:rgba(94,234,212,.1)}
+:root:not([data-theme="dark"]) #ownerBtn{border-color:rgba(13,148,136,.4);background:rgba(45,212,191,.1)}
 /* ปุ่ม 👥 Online (เห็นเฉพาะเจ้าของ): เรืองแสงสีเหลืองอ่อนให้เด่นกว่าปุ่มอื่น */
-#onlineBtn{background:rgba(254,240,138,.16);border-radius:10px;box-shadow:0 0 0 1px rgba(253,224,71,.55),0 0 12px rgba(253,230,138,.55)}
+#onlineBtn{background:rgba(254,240,138,.14);border:1px solid rgba(253,224,71,.5)}
 #onlineBtn,#onlineBtn span{color:#fde68a}
 #onlineBtn .ic{color:#fef08a;filter:drop-shadow(0 0 4px rgba(254,240,138,.95)) drop-shadow(0 0 10px rgba(253,224,71,.6))}
-:root:not([data-theme="dark"]) #onlineBtn{background:#fef9c3;box-shadow:0 0 0 1px #fde047,0 0 12px rgba(250,204,21,.6)}
+:root:not([data-theme="dark"]) #onlineBtn{background:#fef9c3;border-color:rgba(202,138,4,.4)}
 :root:not([data-theme="dark"]) #onlineBtn,:root:not([data-theme="dark"]) #onlineBtn span,:root:not([data-theme="dark"]) #onlineBtn .ic{color:#a16207}
 :root:not([data-theme="dark"]) #onlineBtn .ic{filter:drop-shadow(0 0 3px rgba(250,204,21,.8))}
 .owner-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
