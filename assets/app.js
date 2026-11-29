@@ -2437,6 +2437,7 @@
       par.replaceChild(span, n); span.replaceWith(...span.childNodes);
     }
   }
+  window.NLE_ICONIZE = iconize;
   new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) iconize(n); })
     .observe(document.body, { childList: true, subtree: true });
   /* ---------- ไฮไลต์ของผู้ใช้ ----------
@@ -3402,7 +3403,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v121</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v122</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3657,11 +3658,12 @@
       streakDays: streak(),
       dbKnown: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length
     }) : `<section class="dash"><div class="dash-h"><h2>วันนี้ควรทำอะไร</h2>${chips}</div>${planHTML()}<div class="dash-grid">${acts}</div></section>`;
-    const homeFarmBlock = draftOn('haydayDrugFarm') ? hdFarmCardHTML({ mode: 'home' }) : '';
+    const useHomeFarm = draftOn('skyGardenDrugFarm') || draftOn('haydayDrugFarm');
+    const homeFarmBlock = useHomeFarm ? hdFarmCardHTML({ mode: 'home' }) : '';
     view.innerHTML = `${heroHtml}${dashBlock}${homeFarmBlock}
     <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${tiles}
     <details class="panel legend-panel"><summary>สัญลักษณ์ในเนื้อหา</summary><div class="card think" style="margin:8px 0"><div class="lbl">🤔 หยุดคิดก่อน</div>คำถามสั้นให้ลองตอบในใจก่อนกดดูเฉลย</div><div class="card trap" style="margin:8px 0"><div class="lbl">⚠️ กับดักข้อสอบ</div>จุดที่ข้อสอบชอบหลอก</div><div class="card note" style="margin:8px 0"><div class="lbl">📌 อาจารย์เน้น</div>สิ่งที่อาจารย์ติวย้ำ</div><div class="card hint" style="margin:8px 0"><div class="lbl">🎯 อาจารย์บอกข้อสอบ</div>ข้อที่อาจารย์ผู้ออกข้อสอบยกมาหรือบอกว่าออก กด ▶ เวลา เพื่อเปิดคลิปตรงจุดนั้น</div><p style="margin:8px 0 0"><span class="tag e">ออกสอบ</span> <span class="tag s">เสริม</span> นอกคลิป <span class="tag x">ข้ามบท</span></p><div class="content legend-row"><span><b>คำสำคัญ</b> ไฮไลต์เหลือง</span><span class="hl-exam" style="display:inline-block;background:var(--hl-exam);border-left:3px solid var(--exam);padding:0 8px">ประโยคที่เคยออกสอบ</span><span><mark class="user-hl c-y">ไฮไลต์</mark> <mark class="user-hl c-g">ของ</mark> <mark class="user-hl c-b">ฉัน</mark> <mark class="user-hl c-p">มี</mark> <mark class="user-hl c-v">6</mark> <mark class="user-hl c-r">สี</mark> เลือกข้อความเอง</span></div><p class="bar-label">ปิดไฮไลต์อัตโนมัติได้ที่เมนูด้านข้าง</p></details>`;
-    if (draftOn('haydayDrugFarm')) bindHdFarmClicks(view);
+    if (useHomeFarm) bindHdFarmClicks(view);
     if (!useIslands) bindPlan();
   }
   let _routeSeq = 0;
@@ -4508,7 +4510,8 @@
     const all = chs.flatMap(ch => tableFacts(ch).map(t => Object.assign(t, { ch: ch.id, chTitle: ch.title })));
     const db = all.filter(t => DRUGBUG.test(t.head.join(' ')));
     const weak = S.drillWrong || {};
-    const drillTree = draftOn('haydayDrugFarm') ? hdFarmCardHTML({ mode: 'drill' })
+    const useDrillFarm = draftOn('skyGardenDrugFarm') || draftOn('haydayDrugFarm');
+    const drillTree = useDrillFarm ? hdFarmCardHTML({ mode: 'drill' })
       : draftOn('drugBloomTree') ? mvDrugBloomTreeHTML({
       known: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length,
       total: Math.max(12, db.reduce((a, t) => a + (t.rows ? t.rows.length : 4), 0)),
@@ -4523,6 +4526,7 @@
       <div class="choice"><label><input type="radio" name="dn" value="10" checked>10 ข้อ</label><label><input type="radio" name="dn" value="20">20 ข้อ</label><label><input type="radio" name="dn" value="40">40 ข้อ</label></div>
       <button class="btn primary" id="dGo">Start drill</button></div>`;
     view.innerHTML = h;
+    if (useDrillFarm) bindHdFarmClicks(view);
     bindSelActs(view);
     const boxes = [...view.querySelectorAll('.drill-tables input')];
     view.querySelectorAll('[name=dsc]').forEach(r => r.onchange = () => { boxes.forEach((b, i) => b.checked = r.value === 'all' ? true : r.value === 'db' ? DRUGBUG.test(all[+b.value].head.join(' ')) : false); });
@@ -4580,7 +4584,7 @@
     f.cat = Array.isArray(f.cat) ? f.cat : [];
     const chs = [...new Set(all.flatMap(e => e.src.map(x => x.ch)))];
     const n = k => all.filter(e => k === 'all' || e.kind === k).length;
-    const useFarm = draftOn('haydayDrugFarm');
+    const useFarm = draftOn('skyGardenDrugFarm') || draftOn('haydayDrugFarm');
     const useTree = useFarm || draftOn('drugBloomTree');
     const dbKeyOf = e => `db:${e.kind}|${e.name}`;
     const dbKnownCount = () => all.filter(e => S.known[dbKeyOf(e)]).length;
@@ -5220,6 +5224,13 @@
       area: 'UI ทั้งแอป (ฟาร์มยา + หน้าแรก + Drug&Bug + จับเวลา)',
       desc: 'เพิ่มลายเส้น SVG สีเดียวกับตัวอักษรทั้งสไตล์ Monument Valley และ Pixel สำหรับอีโมจิที่ยังไม่ได้แปลงทั้งหมด (🌾 🏡 🌸 🌱 ⏱️ 🍅 🚩 🏰 🌌 📤 🧩 และสัตว์ประจำโซนฟาร์มทุกตัว)',
       added: 'v118'
+    },
+    {
+      key: 'skyGardenDrugFarm',
+      title: 'สวนลอยฟ้า Monument Valley 3 ชั้น (Sky Garden 12 โซน + แอนิเมชัน + เต็มจอ + พรีวิว)',
+      area: 'หน้าแรก (#/) + Drug & Bug (#/db) + Drill (#/drill) + หน้าต่างย่อขยายมุมซ้ายบน',
+      desc: 'อัปเกรดฟาร์มจำยา & เชื้อเป็นสวนลอยฟ้า 1:1 แบบ 3 เลเยอร์ (0–39%, 40–79%, 80–100%) เปิดเผยแต่ละโซนแยกกันด้วย Soft Radial Mask พร้อมแอนิเมชันน้ำตก ผิวน้ำ ซากุระ ผึ้ง หิ่งห้อย ป้ายเปอร์เซ็นต์ 3 ระดับ โหมดขยายเต็มจอ และปุ่มพรีวิวระดับฟาร์ม',
+      added: 'v122'
     }
   ];
   var _onOwnerChange = [];
@@ -7727,7 +7738,11 @@
   }
   let _hdUidSeq = 0;
   function hdFarmCardHTML({ mode = 'home', focusCh = '' }) {
-    const stats = hdFarmStats(), n = isDark(), uid = 'f' + (++_hdUidSeq);
+    const stats = hdFarmStats();
+    if (draftOn('skyGardenDrugFarm') && window.SKY_FARM) {
+      return window.SKY_FARM.renderCardHTML({ mode, focusCh, stats });
+    }
+    const n = isDark(), uid = 'f' + (++_hdUidSeq);
     const z = focusCh ? HD_ZONES.find(x => x.id === focusCh) : null;
     if (z) {
       const st = stats.byCh[z.id] || { known: 0, total: 0, pct: 0 };
@@ -7752,6 +7767,10 @@
   }
   function bindHdFarmClicks(root, onPick) {
     if (!root) return;
+    if (draftOn('skyGardenDrugFarm') && window.SKY_FARM && root.querySelector('[data-sf-stage]')) {
+      window.SKY_FARM.bindStage(root, { stats: hdFarmStats(), onPick });
+      return;
+    }
     root.querySelectorAll('[data-hdz]').forEach(el => {
       el.onclick = () => {
         const zid = el.getAttribute('data-hdz');
@@ -7783,7 +7802,8 @@
   let _hdDrawerOpen = false, _hdDrawerTab = 'all', _hdLoadedAll = false;
   function syncFarmDrawerUI() {
     const m = location.hash.match(/^#\/([^/]+)\/(\d+)$/);
-    const enabled = draftOn('haydayDrugFarm') && !!m;
+    const useSky = draftOn('skyGardenDrugFarm') && !!window.SKY_FARM;
+    const enabled = (useSky || draftOn('haydayDrugFarm')) && !!m;
     hdFarmHost.hidden = !enabled;
     if (!enabled) return;
     const chId = m[1];
@@ -7808,6 +7828,26 @@
     $('#hdTabCh', hdFarmHost).classList.toggle('on', useCh);
     const n = isDark(), uid = 'dr' + (++_hdUidSeq);
     const body = $('#hdDrawerBody', hdFarmHost);
+    if (useSky) {
+      if (useCh) {
+        const st = stats.byCh[curZ.id] || { known: 0, total: 0, pct: 0 };
+        $('#hdDrawerTitle', hdFarmHost).innerHTML = `${curZ.icon} ${esc(curZ.code)} · ${esc(curZ.zone)} (${st.pct}%)`;
+        $('#hdDrawerLink', hdFarmHost).href = `#/db?ch=${curZ.id}`;
+      } else {
+        $('#hdDrawerTitle', hdFarmHost).innerHTML = `🌾 สวนลอยฟ้าจำยา &amp; เชื้อ (${stats.known}/${stats.total} · ${stats.pct}%)`;
+        $('#hdDrawerLink', hdFarmHost).href = '#/db';
+      }
+      body.innerHTML = window.SKY_FARM.renderDrawerHTML({ stats, focusCh: useCh ? curZ.id : '' });
+      window.SKY_FARM.bindStage(body, {
+        stats,
+        focusCh: useCh ? curZ.id : '',
+        onPick: zid => {
+          if (zid) { _hdDrawerOpen = false; syncFarmDrawerUI(); location.hash = `#/db?ch=${zid}`; }
+        }
+      });
+      iconize(hdFarmHost);
+      return;
+    }
     if (useCh) {
       const st = stats.byCh[curZ.id] || { known: 0, total: 0, pct: 0 };
       $('#hdDrawerTitle', hdFarmHost).innerHTML = `${curZ.icon} ${esc(curZ.code)} · ${esc(curZ.zone)} (${st.pct}%)`;

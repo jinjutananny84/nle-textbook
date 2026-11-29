@@ -1,15 +1,20 @@
 /* Service Worker สำหรับ PWA: เปิดใช้งาน Offline ได้ และอัปเดตอัตโนมัติเมื่อออนไลน์ */
-const CACHE = 'nle-tb-v121';
+const CACHE = 'nle-tb-v122';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './assets/style.css?v=121',
-  './assets/monument.css?v=121',
-  './assets/pixel.css?v=121',
-  './assets/app.js?v=121',
-  './assets/sync.js?v=121',
-  './assets/firebase-config.js?v=121',
+  './assets/style.css?v=122',
+  './assets/monument.css?v=122',
+  './assets/pixel.css?v=122',
+  './assets/farm/sky-farm.css?v=122',
+  './assets/farm/farmZonesConfig.js?v=122',
+  './assets/farm/farmAmbientLayer.js?v=122',
+  './assets/farm/farmZoneBadge.js?v=122',
+  './assets/farm/skyFarmStage.js?v=122',
+  './assets/app.js?v=122',
+  './assets/sync.js?v=122',
+  './assets/firebase-config.js?v=122',
   './assets/icon-mv.svg',
   './assets/icon.svg',
   './assets/icon-192.png',
