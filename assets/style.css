@@ -1517,7 +1517,21 @@ body.focus .chtree-dock{left:14px}
 .chtg-slot{cursor:pointer;transition:filter .2s ease}
 .chtg-slot:hover{filter:drop-shadow(0 0 8px rgba(255,255,255,.95)) drop-shadow(0 0 14px rgba(56,189,248,.65))}
 .chtg-slot.is-active .chtg-halo{transform-box:fill-box;transform-origin:center;animation:chtgPulse 2.6s ease-in-out infinite}
-.chtree-garden .cht-spk{transform-box:fill-box;transform-origin:center;animation:chtTwinkle 3.2s ease-in-out infinite}
+.chtree-garden .cht-spk,.home-tree-garden-card .cht-spk{transform-box:fill-box;transform-origin:center;animation:chtTwinkle 3.2s ease-in-out infinite}
+/* Home Page Side-by-Side Dual Sanctuary: Farm (Left) + Calla Lily Tree Garden (Right) */
+.home-dual-sanctuary{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:6px 0 14px}
+.home-dual-farm,.home-dual-garden{min-width:0;display:flex;flex-direction:column}
+.home-dual-farm .hd-farm-card,.home-dual-farm .sf-card,.home-dual-farm > section{margin:0!important;flex:1;display:flex;flex-direction:column;justify-content:center}
+.home-tree-garden-card{position:relative;width:100%;aspect-ratio:1 / 1;max-height:460px;border-radius:18px;border:1.5px solid rgba(45,212,191,.52);overflow:hidden;background:#c6fff6;box-shadow:0 14px 34px rgba(8,47,73,.2),0 0 20px rgba(103,232,249,.18);align-self:center}
+.home-tree-garden-card.is-dark{background:#071b2e;border-color:rgba(94,234,212,.42);box-shadow:0 16px 38px rgba(2,6,23,.55),0 0 22px rgba(45,212,191,.18)}
+.home-tree-garden-card.is-dark .chtg-chip{background:rgba(7,24,43,.74);color:#ccfbf1;border-color:rgba(94,234,212,.34)}
+.home-tree-garden-card.is-dark .chtg-btn{background:rgba(7,24,43,.76);color:#e2e8f0;border-color:rgba(94,234,212,.36)}
+.home-tree-garden-card.is-dark .chtg-btn.on{background:#14b8a6;color:#042f2e;border-color:#5eead4}
+.home-tree-garden-card.is-dark .chtg-tip{background:rgba(6,20,38,.82);color:#e0f2fe;border-color:rgba(94,234,212,.34)}
+@media (max-width:860px){
+  .home-dual-sanctuary{grid-template-columns:1fr;gap:12px}
+  .home-tree-garden-card{max-width:420px;margin:0 auto}
+}
 .cht-m-dot{width:8px;height:8px;border-radius:999px;display:inline-block}
 body.focus .chtree-mini{left:14px}
 body.has-chtree .anat-dock{top:48%}
