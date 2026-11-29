@@ -3400,7 +3400,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v119</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v120</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6998,8 +6998,32 @@
     'kt-repro':  { code: 'Repro',   name: 'กล้วยไม้ฟาแลนชมพู',      accent: '#f472b6', sprout: '#f9a8d4' },
     'kt-msk':    { code: 'MSK',     name: 'ต้นสนคริสต์มาสดาวหิมะ',   accent: '#5eead4', sprout: '#34d399' },
     'kt-parasit':{ code: 'Parasit', name: 'ต้นบัวคริสตัลน้ำแข็ง',     accent: '#60a5fa', sprout: '#93c5fd' },
-    'kt-rs':     { code: 'RS',      name: 'ต้นซากุระแสงจันทร์',      accent: '#fda4af', sprout: '#fbcfe8' }
+    'kt-rs':     { code: 'RS',      name: 'ต้นซากุระแสงจันทร์',      accent: '#fda4af', sprout: '#fbcfe8' },
+    apricot:     { code: 'Apricot', name: 'ต้นแอปริคอตดอกครีมชมพู',   accent: '#f9a8d4', sprout: '#fbcfe8' },
+    'leaf-spirit':{ code: 'Spirit', name: 'ลูกแก้ววิญญาณใบไม้',       accent: '#34d399', sprout: '#fde047' },
+    poinciana:   { code: 'Flame',   name: 'ต้นหางนกยูงแดงเพลิง',      accent: '#ef4444', sprout: '#fb923c' },
+    'starry-ufo':{ code: 'Galaxy',  name: 'ต้นดาวกาแล็กซี & UFO',     accent: '#60a5fa', sprout: '#fde047' },
+    'maple-bench':{ code: 'Maple',  name: 'ต้นเมเปิ้ลฤดูใบไม้ร่วง',   accent: '#f97316', sprout: '#fb923c' },
+    'plum-jar':  { code: 'Plum',    name: 'ต้นท้อชมพู & โอ่งดินเผา',  accent: '#fda4af', sprout: '#fde68a' }
   };
+  var CH_TREE_BGS = [
+    { id: 'auto',         name: 'อัตโนมัติ',     sw: 'linear-gradient(135deg,#0a223d 50%,#c9f5d7 50%)' },
+    { id: 'aurora-green', name: 'ออโรร่ามิ้นต์',  sw: 'linear-gradient(135deg,#050b1c,#0d3a4b,#34d399)' },
+    { id: 'aurora-pink',  name: 'ออโรร่าชมพูม่วง',sw: 'linear-gradient(135deg,#080b24,#4c1d95,#f472b6)' },
+    { id: 'mint-morning', name: 'สวนมิ้นต์เช้า',  sw: 'linear-gradient(135deg,#f2ffdb,#8be1c8)' },
+    { id: 'sunset-peach', name: 'เย็นชมพูพีช',   sw: 'linear-gradient(135deg,#fef08a,#fb923c,#f472b6)' },
+    { id: 'sakura-blush', name: 'พาสเทลซากุระ',  sw: 'linear-gradient(135deg,#fff1f2,#fbcfe8,#f472b6)' },
+    { id: 'starry-indigo',name: 'ราตรีหมู่ดาว',   sw: 'linear-gradient(135deg,#090d28,#1e1b4b,#4338ca)' },
+    { id: 'golden-cream', name: 'ครีมทองอบอุ่น', sw: 'linear-gradient(135deg,#fefce8,#fde68a,#f59e0b)' }
+  ];
+  function chTreePickOf(chId) {
+    const p = S.chTreePick && S.chTreePick[chId];
+    return (p && CH_TREES[p]) ? p : (CH_TREES[chId] ? chId : 'kt-rs');
+  }
+  function chTreeBgOf(chId) {
+    const b = S.chTreeBg && S.chTreeBg[chId];
+    return b || 'auto';
+  }
   function chTreeStage(pct) { return pct >= 60 ? 3 : pct >= 40 ? 2 : pct >= 20 ? 1 : 0; }
   function chTreeStageName(st) { return ['หน่ออ่อน', 'ต้นเด็ก', 'ต้นวัยรุ่น', 'ต้นเต็มวัย'][st] || 'หน่ออ่อน'; }
   function chTreeArtSVG(id, stage, meta) {
@@ -7069,18 +7093,48 @@
         const lt = (cx, cy, r) => `<g transform="translate(${cx},${cy})"><ellipse cx="0" cy="${-r*.5}" rx="${r*.38}" ry="${r*.6}" fill="#e0f2fe" stroke="#60a5fa" stroke-width=".9"/><ellipse cx="${r*.52}" cy="${-r*.1}" rx="${r*.38}" ry="${r*.6}" fill="#bae6fd" stroke="#60a5fa" stroke-width=".9" transform="rotate(65 ${r*.52} ${-r*.1})"/><ellipse cx="${-r*.52}" cy="${-r*.1}" rx="${r*.38}" ry="${r*.6}" fill="#bae6fd" stroke="#60a5fa" stroke-width=".9" transform="rotate(-65 ${-r*.52} ${-r*.1})"/><ellipse cx="${r*.32}" cy="${r*.42}" rx="${r*.35}" ry="${r*.52}" fill="#93c5fd" stroke="#3b82f6" stroke-width=".8" transform="rotate(140 ${r*.32} ${r*.42})"/><ellipse cx="${-r*.32}" cy="${r*.42}" rx="${r*.35}" ry="${r*.52}" fill="#93c5fd" stroke="#3b82f6" stroke-width=".8" transform="rotate(-140 ${-r*.32} ${r*.42})"/><polygon points="0,${-r*.38} ${r*.26},0 0,${r*.3} ${-r*.26},0" fill="#2563eb"/></g>`;
         return `<polygon points="81,132 88,116 95,132" fill="#0284c7"/><polygon points="89,132 100,108 111,132" fill="#38bdf8"/><polygon points="103,132 112,115 119,132" fill="#0ea5e9"/><polygon points="94,132 100,114 106,132" fill="#bae6fd"/><path d="M96,118 Q84,102 79,90 M100,114 Q107,90 100,72 M105,118 Q116,102 121,90" stroke="#6366f1" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M88,122 C79,118 78,110 84,111 M112,122 C121,118 122,110 116,111" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round" fill="none"/>${lt(77,89,10.5)}${lt(100,70,12.5)}${lt(123,88,10.5)}<g class="cht-spk" fill="#7dd3fc"><circle cx="72" cy="70" r="2.2"/><circle cx="129" cy="72" r="2"/><circle cx="69" cy="108" r="1.8"/><circle cx="131" cy="108" r="1.8"/></g>`;
       }
+      case 'apricot':
+        if (stage === 1) return `<path d="M96,131 Q98,118 100,107 Q103,118 105,131 Z" fill="#6b3e26"/><path d="M99,114 L89,105 M101,112 L111,103" stroke="#6b3e26" stroke-width="2.4" stroke-linecap="round"/><circle cx="89" cy="103" r="5" fill="#fbcfe8"/><circle cx="100" cy="99" r="5.5" fill="#fffbeb"/><circle cx="111" cy="102" r="5" fill="#f9a8d4"/>`;
+        if (stage === 2) return `<path d="M92,132 Q96,116 99,104 L104,104 Q107,116 111,132 Z" fill="#6b3e26"/><path d="M98,110 L82,98 M102,107 L118,96 M100,105 L100,88" stroke="#6b3e26" stroke-width="3.4" stroke-linecap="round"/><circle cx="81" cy="96" r="8" fill="#f9a8d4"/><circle cx="91" cy="91" r="7.5" fill="#fffbeb"/><circle cx="102" cy="85" r="8.5" fill="#fbcfe8"/><circle cx="116" cy="94" r="8" fill="#fff7ed"/><circle cx="109" cy="101" r="7" fill="#f472b6"/>`;
+        return `<ellipse cx="114" cy="133" rx="6" ry="2.6" fill="#fbcfe8"/><circle cx="118" cy="131" r="3" fill="#f9a8d4"/><path d="M84,132 Q93,125 94,108 L72,102 L75,97 L94,101 L86,84 L91,82 L99,97 L107,79 L112,82 L106,99 L126,95 L127,100 L108,108 Q109,124 118,132 Z" fill="#5c341f"/><circle cx="75" cy="96" r="8" fill="#fbcfe8"/><circle cx="84" cy="86" r="8.5" fill="#fffbeb"/><circle cx="98" cy="77" r="9.5" fill="#f9a8d4"/><circle cx="113" cy="81" r="8.5" fill="#fff7ed"/><circle cx="123" cy="95" r="8" fill="#fbcfe8"/><circle cx="91" cy="98" r="8" fill="#f472b6"/><circle cx="106" cy="96" r="8.5" fill="#fffbeb"/><circle cx="116" cy="103" r="7" fill="#f9a8d4"/><g fill="#f59e0b"><circle cx="84" cy="86" r="1.8"/><circle cx="98" cy="77" r="2"/><circle cx="106" cy="96" r="1.8"/><circle cx="113" cy="81" r="1.8"/></g>`;
+      case 'leaf-spirit':
+        if (stage === 1) return `<circle cx="100" cy="112" r="13" fill="#a7f3d0" opacity=".65"/><path d="M100,121 Q99,112 100,106" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="95" cy="109" rx="4.5" ry="2.8" fill="#fde047" transform="rotate(-25 95 109)"/><ellipse cx="105" cy="108" rx="4.5" ry="2.8" fill="#fef08a" transform="rotate(25 105 108)"/>`;
+        if (stage === 2) return `<circle cx="100" cy="104" r="21" fill="#6ee7b7" opacity=".48"/><path d="M80,108 C76,92 92,82 105,84 C93,90 88,99 88,112 Z" fill="#10b981"/><path d="M120,100 C124,116 108,126 95,124 C107,118 112,109 112,96 Z" fill="#059669"/><path d="M100,115 Q99,103 100,96" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="94" cy="101" rx="6" ry="3.4" fill="#fde047" transform="rotate(-25 94 101)"/><ellipse cx="106" cy="100" rx="6" ry="3.4" fill="#fef08a" transform="rotate(25 106 100)"/>`;
+        return `<circle cx="100" cy="98" r="30" fill="#6ee7b7" opacity=".32"/><circle cx="100" cy="98" r="23" fill="#d1fae5" opacity=".55"/><path d="M72,96 C70,74 96,64 116,74 C98,74 86,86 84,106 Z" fill="#22c55e"/><path d="M128,100 C128,122 104,132 82,122 C100,122 114,110 116,90 Z" fill="#0d9488"/><path d="M78,114 C86,128 112,128 124,110 C112,118 94,118 82,108 Z" fill="#10b981"/><path d="M98,70 C112,66 126,76 128,90 C118,80 108,76 96,76 Z" fill="#4ade80"/><g class="cht-spk"><path d="M100,114 Q99,99 100,90" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="92" cy="97" rx="8" ry="4.2" fill="#facc15" transform="rotate(-28 92 97)"/><ellipse cx="108" cy="95" rx="8" ry="4.2" fill="#fef08a" transform="rotate(28 108 95)"/><circle cx="100" cy="87" r="3.5" fill="#fffbeb"/></g>`;
+      case 'poinciana':
+        if (stage === 1) return `<path d="M94,131 Q102,118 100,106 L105,106 Q107,118 102,131 Z" fill="#92400e"/><circle cx="94" cy="100" r="8" fill="#ef4444"/><circle cx="106" cy="99" r="8" fill="#f97316"/><circle cx="100" cy="94" r="7" fill="#dc2626"/>`;
+        if (stage === 2) return `<path d="M88,132 Q104,120 101,100 L107,100 Q111,120 98,132 Z" fill="#92400e"/><circle cx="84" cy="94" r="12" fill="#dc2626"/><circle cx="100" cy="86" r="14" fill="#ef4444"/><circle cx="116" cy="93" r="12" fill="#f97316"/><circle cx="91" cy="98" r="6" fill="#22c55e"/><circle cx="112" cy="99" r="6" fill="#16a34a"/>`;
+        return `<path d="M84,132 Q105,123 102,102 L86,91 L90,87 L103,95 L118,88 L121,93 L109,102 Q112,122 96,133 Z" fill="#92400e"/><circle cx="76" cy="90" r="15" fill="#b91c1c"/><circle cx="124" cy="89" r="15" fill="#b91c1c"/><circle cx="88" cy="77" r="16" fill="#dc2626"/><circle cx="112" cy="77" r="16" fill="#ea580c"/><circle cx="100" cy="72" r="17" fill="#ef4444"/><circle cx="84" cy="88" r="10" fill="#f97316"/><circle cx="114" cy="88" r="10" fill="#f59e0b"/><circle cx="72" cy="99" r="6" fill="#22c55e"/><circle cx="126" cy="98" r="6" fill="#16a34a"/><circle cx="96" cy="85" r="5" fill="#22c55e"/><circle cx="108" cy="80" r="4.5" fill="#fde047"/>`;
+      case 'starry-ufo':
+        if (stage === 1) return `<path d="M95,131 Q98,118 100,107 Q103,118 105,131 Z" fill="#926c4c"/><circle cx="100" cy="97" r="14" fill="#2563eb"/><circle cx="100" cy="94" r="10" fill="#38bdf8"/><polygon points="100,88 102,93 107,93 103,96 104,101 100,98 96,101 97,96 93,93 98,93" fill="#fde047"/>`;
+        if (stage === 2) return `<path d="M90,132 Q95,116 98,102 L105,102 Q108,116 112,132 Z" fill="#926c4c"/><circle cx="88" cy="91" r="16" fill="#4f46e5"/><circle cx="112" cy="90" r="16" fill="#0284c7"/><circle cx="100" cy="80" r="18" fill="#38bdf8"/><g fill="#fde047"><circle cx="88" cy="88" r="3"/><circle cx="102" cy="75" r="3.4"/><circle cx="114" cy="88" r="3"/></g>`;
+        return `<path d="M84,132 Q92,122 93,104 L106,104 Q108,122 114,132 Z" fill="#a67c52"/><circle cx="80" cy="89" r="19" fill="#4f46e5"/><circle cx="118" cy="89" r="19" fill="#0284c7"/><circle cx="92" cy="74" r="20" fill="#2563eb"/><circle cx="110" cy="75" r="19" fill="#38bdf8"/><g class="cht-spk" fill="#fde047"><polygon points="99,57 101.5,63 108,63 102.8,66.5 104.5,73 99,69 93.5,73 95.2,66.5 90,63 96.5,63"/><circle cx="80" cy="86" r="3.4"/><circle cx="116" cy="82" r="3.4"/><circle cx="102" cy="88" r="3"/><circle cx="84" cy="128" r="2.6"/><circle cx="94" cy="133" r="2.8"/></g><g transform="translate(116,120)"><ellipse cx="0" cy="2" rx="14" ry="6" fill="#db2777"/><path d="M-9,0 C-9,-10 9,-10 9,0 Z" fill="#ec4899"/><circle cx="0" cy="-3" r="4.2" fill="#fef08a"/><circle cx="-8" cy="2" r="1.5" fill="#fde047"/><circle cx="0" cy="4" r="1.5" fill="#fde047"/><circle cx="8" cy="2" r="1.5" fill="#fde047"/></g>`;
+      case 'maple-bench':
+        if (stage === 1) return `<rect x="97" y="109" width="6" height="22" rx="2" fill="#451a03"/><circle cx="100" cy="99" r="12" fill="#ea580c"/><circle cx="95" cy="95" r="8" fill="#f97316"/><circle cx="105" cy="96" r="8" fill="#dc2626"/>`;
+        if (stage === 2) return `<rect x="96" y="104" width="7" height="28" rx="2" fill="#451a03"/><circle cx="88" cy="94" r="13" fill="#dc2626"/><circle cx="112" cy="94" r="13" fill="#ea580c"/><circle cx="100" cy="80" r="15" fill="#f97316"/><circle cx="100" cy="92" r="11" fill="#f59e0b"/>`;
+        return `<g transform="translate(76,121)"><rect x="-10" y="-3" width="20" height="4" rx="1" fill="#d6b287"/><rect x="-10" y="3" width="20" height="3" rx="1" fill="#b88b5a"/><line x1="-8" y1="-3" x2="-8" y2="11" stroke="#8c6239" stroke-width="1.8"/><line x1="8" y1="-3" x2="8" y2="11" stroke="#8c6239" stroke-width="1.8"/></g><ellipse cx="106" cy="133" rx="14" ry="3" fill="#ea580c" opacity=".75"/><path d="M99,132 L102,102 L108,102 L111,132 Z" fill="#451a03"/><circle cx="88" cy="93" r="14" fill="#b91c1c"/><circle cx="122" cy="93" r="14" fill="#dc2626"/><circle cx="95" cy="78" r="15" fill="#ea580c"/><circle cx="116" cy="78" r="15" fill="#f97316"/><circle cx="105" cy="64" r="14" fill="#dc2626"/><circle cx="105" cy="86" r="14" fill="#f59e0b"/><circle cx="98" cy="74" r="8" fill="#fb923c"/>`;
+      case 'plum-jar':
+        if (stage === 1) return `<path d="M96,131 L98,106 L102,106 L104,131 Z" fill="#574139"/><circle cx="94" cy="100" r="8" fill="#fda4af"/><circle cx="106" cy="99" r="8" fill="#f9a8d4"/><circle cx="100" cy="94" r="7" fill="#fef9c3"/>`;
+        if (stage === 2) return `<path d="M93,132 L97,102 L103,102 L107,132 Z" fill="#574139"/><circle cx="85" cy="91" r="13" fill="#fb7185"/><circle cx="115" cy="90" r="13" fill="#fda4af"/><circle cx="100" cy="80" r="15" fill="#fbcfe8"/><circle cx="94" cy="84" r="5" fill="#fef9c3"/><circle cx="109" cy="88" r="4.5" fill="#fff"/>`;
+        return `<g transform="translate(80,122)"><ellipse cx="0" cy="2" rx="7.5" ry="9" fill="#574139"/><rect x="-4.5" y="-8" width="9" height="3.2" rx="1.2" fill="#e11d48"/><polygon points="0,-2 3,2 0,6 -3,2" fill="#fb7185"/></g><path d="M95,132 L98,106 L88,92 L93,89 L102,100 L112,88 L117,92 L106,106 L109,132 Z" fill="#574139"/><circle cx="82" cy="88" r="15" fill="#fb7185"/><circle cx="122" cy="86" r="15" fill="#fda4af"/><circle cx="94" cy="74" r="17" fill="#f9a8d4"/><circle cx="114" cy="72" r="16" fill="#fbcfe8"/><circle cx="103" cy="64" r="16" fill="#fda4af"/><g><circle cx="96" cy="76" r="5.5" fill="#fef9c3"/><circle cx="96" cy="76" r="1.8" fill="#f59e0b"/><circle cx="112" cy="68" r="5" fill="#fff1f2"/><circle cx="112" cy="68" r="1.6" fill="#fb7185"/><circle cx="118" cy="88" r="5" fill="#fff1f2"/><circle cx="118" cy="88" r="1.6" fill="#f59e0b"/></g>`;
       default: // kt-rs Moonlight Sakura
         if (stage === 1) return `<path d="M96,131 Q98,118 100,107 Q103,118 105,131 Z" fill="#6d4c5d"/><circle cx="94" cy="102" r="7" fill="#fbcfe8"/><circle cx="106" cy="101" r="7" fill="#f9a8d4"/><circle cx="100" cy="96" r="7.5" fill="#fdf2f8"/>`;
         if (stage === 2) return `<path d="M92,132 Q96,115 99,102 L104,102 Q107,116 111,132 Z" fill="#6d4c5d"/><path d="M98,106 L84,96 M103,104 L117,94" stroke="#6d4c5d" stroke-width="4" stroke-linecap="round"/><circle cx="83" cy="91" r="12" fill="#f9a8d4"/><circle cx="100" cy="83" r="14" fill="#fbcfe8"/><circle cx="117" cy="90" r="11" fill="#f472b6"/><circle cx="98" cy="80" r="9" fill="#fdf2f8"/>`;
         return `<ellipse cx="80" cy="133" rx="3.5" ry="1.8" fill="#f9a8d4"/><ellipse cx="119" cy="133" rx="3.5" ry="1.8" fill="#fbcfe8"/><path d="M86,132 Q95,123 95,103 L77,90 L82,85 L97,94 L103,82 L119,86 L122,92 L106,102 Q107,122 117,132 Q105,129 99,133 Q92,129 86,132 Z" fill="#6d4c5d"/><circle cx="76" cy="87" r="14" fill="#f472b6"/><circle cx="122" cy="87" r="14" fill="#f472b6"/><circle cx="87" cy="76" r="16" fill="#f9a8d4"/><circle cx="112" cy="76" r="16" fill="#f9a8d4"/><circle cx="100" cy="69" r="17" fill="#fbcfe8"/><circle cx="99" cy="67" r="11" fill="#fdf2f8"/><circle cx="84" cy="82" r="8" fill="#fdf2f8" opacity=".8"/><circle cx="114" cy="82" r="8" fill="#fdf2f8" opacity=".8"/><g class="cht-spk" fill="#fbcfe8"><ellipse cx="67" cy="103" rx="3" ry="1.6" transform="rotate(-25 67 103)"/><ellipse cx="132" cy="101" rx="3" ry="1.6" transform="rotate(20 132 101)"/></g>`;
     }
   }
-  function chTreeOrbSVG(chId, pct, uid = 'orb') {
-    const meta = CH_TREES[chId] || CH_TREES['kt-rs'];
+  function chTreeOrbSVG(chId, pct, uid = 'orb', overrideTreeId = null, overrideBg = null) {
+    const treeId = overrideTreeId || chTreePickOf(chId);
+    const meta = CH_TREES[treeId] || CH_TREES['kt-rs'];
     const st = chTreeStage(pct);
     const r = 92, circ = 2 * Math.PI * r, off = circ * (1 - Math.max(0, Math.min(100, pct)) / 100);
     const u = String(uid).replace(/[^a-zA-Z0-9_-]/g, '');
-    const isReading = !u.startsWith('hm-');
+    const isReading = !u.startsWith('hm-') && !u.startsWith('pk-');
+    const bgPref = overrideBg || chTreeBgOf(chId);
+    const bgMode = bgPref === 'auto'
+      ? (isDark() ? (/^(kt-msk|kt-embryo|b7|b9|kt-parasit|leaf-spirit)$/.test(treeId) ? 'aurora-pink' : 'aurora-green') : 'mint-morning')
+      : bgPref;
+    const isDarkBg = /^(aurora-green|aurora-pink|starry-indigo)$/.test(bgMode);
     const ringDefs = `
       <linearGradient id="chtRing-${u}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#ffffff"/>
@@ -7090,24 +7144,25 @@
       <filter id="chtRingGlow-${u}" x="-25%" y="-25%" width="150%" height="150%">
         <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#fef08a" flood-opacity=".82"/>
       </filter>`;
-    const treeWrap = (extraStyle = '') => `<g transform="translate(100,132) scale(1.22) translate(-100,-132)"${extraStyle}>${chTreeArtSVG(chId, st, meta)}</g>`;
+    const treeWrap = (extraStyle = '') => `<g transform="translate(100,134) scale(1.42) translate(-100,-134)"${extraStyle}>${chTreeArtSVG(treeId, st, meta)}</g>`;
     const ringMarkup = `
       <circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5.6"/>
       <circle cx="100" cy="100" r="${r}" fill="none" stroke="url(#chtRing-${u})" stroke-width="6.2" stroke-linecap="round" filter="url(#chtRingGlow-${u})"
         stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 100 100)"/>`;
-    if (isDark()) {
-      const coolTree = /^(kt-msk|kt-embryo|b7|b9|kt-parasit)$/.test(chId);
-      const a1c1 = coolTree ? '#f472b6' : '#34d399';
-      const a1c2 = coolTree ? '#c084fc' : '#5eead4';
-      const a1c3 = coolTree ? '#818cf8' : '#2dd4bf';
-      const a2c1 = coolTree ? '#5eead4' : '#e879f9';
-      const a2c2 = coolTree ? '#38bdf8' : '#a855f7';
+    if (isDarkBg) {
+      const pink = bgMode === 'aurora-pink';
+      const starry = bgMode === 'starry-indigo';
+      const a1c1 = pink ? '#f472b6' : '#34d399';
+      const a1c2 = pink ? '#c084fc' : '#5eead4';
+      const a1c3 = pink ? '#818cf8' : '#2dd4bf';
+      const a2c1 = pink ? '#5eead4' : '#e879f9';
+      const a2c2 = pink ? '#38bdf8' : '#a855f7';
       return `<svg viewBox="0 0 200 200" aria-hidden="true">
         <defs>
           ${ringDefs}
           <radialGradient id="chtSky-${u}" cx="50%" cy="28%" r="76%">
-            <stop offset="0%" stop-color="#0b2840"/>
-            <stop offset="52%" stop-color="#0a1936"/>
+            <stop offset="0%" stop-color="${starry ? '#1e1b4b' : '#0b2840'}"/>
+            <stop offset="52%" stop-color="${starry ? '#11163a' : '#0a1936'}"/>
             <stop offset="100%" stop-color="#050b1c"/>
           </radialGradient>
           <linearGradient id="chtAur1-${u}" x1="0" y1="0" x2="1" y2=".85">
@@ -7142,24 +7197,23 @@
         </defs>
         <circle cx="100" cy="100" r="87" fill="url(#chtSky-${u})" stroke="rgba(165,243,252,.36)" stroke-width="1.3"/>
         <g clip-path="url(#chtClip-${u})">
-          <!-- 🌌 แสงออโรร่าเขียวมิ้นต์ + ม่วงชมพูพาดผ่านด้านหลัง -->
+          ${starry ? `<path d="M148 36 A13 13 0 1 0 162 52 A10 10 0 1 1 148 36 Z" fill="#fef08a" opacity=".88"/>` : `
           <g class="cht-aur" filter="url(#chtBlur-${u})">
             <path d="M-8 56 C38 22 86 78 136 34 C162 12 185 32 210 18 L210 78 C162 96 116 62 68 92 C32 112 8 92 -8 84 Z" fill="url(#chtAur1-${u})"/>
             <path d="M16 18 C66 58 122 22 198 66 L186 114 C124 88 74 106 14 78 Z" fill="url(#chtAur2-${u})"/>
+          </g>`}
+          <g fill="#e0f2fe" opacity="${starry ? '.92' : '.76'}">
+            <circle cx="46" cy="38" r="1.2"/><circle cx="78" cy="26" r="1.4"/><circle cx="136" cy="34" r="1.3"/>
+            <circle cx="158" cy="56" r="1.1"/><circle cx="34" cy="72" r="1.1"/><circle cx="164" cy="82" r="1.2"/>
+            ${starry ? '<circle cx="62" cy="54" r="1"/><circle cx="118" cy="48" r="1.2"/><circle cx="94" cy="34" r="1"/>' : ''}
           </g>
-          <g fill="#e0f2fe" opacity=".76">
-            <circle cx="46" cy="38" r="1.1"/><circle cx="78" cy="26" r="1.3"/><circle cx="136" cy="34" r="1.2"/>
-            <circle cx="158" cy="56" r="1"/><circle cx="34" cy="72" r="1"/><circle cx="164" cy="82" r="1.1"/>
-          </g>
-          <!-- 🏔️ ภูเขา Kirkjufell จาง ๆ ด้านหลัง ไม่แย่งซีนต้นไม้ -->
-          <g opacity=".34">
+          ${starry ? '' : `<g opacity=".34">
             <path d="M10 132 L46 96 L84 124 L132 104 L190 132 Z" fill="#0d2240"/>
             <path d="M36 130 Q68 104 82 54 Q86 48 90 54 Q106 102 146 130 Z" fill="url(#chtMtnR-${u})"/>
             <path d="M86 52 Q100 96 142 130 L96 130 Q89 96 86 52 Z" fill="url(#chtMtnL-${u})"/>
             <path d="M74 86 Q88 83 102 88 M65 104 Q88 100 116 106" fill="none" stroke="rgba(224,242,254,.24)" stroke-width="1" stroke-linecap="round"/>
-          </g>
-          <!-- ✨ แสงเรืองสีเหลืองอ่อนมากจากต้นไม้ แยกตัวต้นไม้ออกจากฉากหลังออโรร่า -->
-          <circle cx="100" cy="92" r="52" fill="url(#chtTreeGlow-${u})"/>
+          </g>`}
+          <circle cx="100" cy="92" r="54" fill="url(#chtTreeGlow-${u})"/>
           <g class="cht-island">
             <path d="M40,145 Q100,180 160,145 Q150,164 100,173 Q50,164 40,145 Z" fill="#0a2829"/>
             <path d="M36,138 C38,151 48,158 56,156 C62,163 72,164 79,161 C88,168 112,168 121,161 C128,164 138,163 144,156 C152,158 162,151 164,138 Z" fill="#115e59"/>
@@ -7175,28 +7229,27 @@
         ${ringMarkup}
       </svg>`;
     }
+    const PAL = {
+      'mint-morning': ['#f2ffdb', '#c9f5d7', '#8be1c8', '#d4fae8'],
+      'sunset-peach': ['#fef9c3', '#fed7aa', '#fb923c', '#fda4af'],
+      'sakura-blush': ['#fff1f2', '#fce7f3', '#f9a8d4', '#fbcfe8'],
+      'golden-cream': ['#fefce8', '#fef08a', '#fcd34d', '#fde68a']
+    }[bgMode] || ['#f2ffdb', '#c9f5d7', '#8be1c8', '#d4fae8'];
     return `<svg viewBox="0 0 200 200" aria-hidden="true">
       <defs>
         ${ringDefs}
         <radialGradient id="chtOrbG-${u}" cx="65%" cy="22%" r="76%">
-          <stop offset="0%" stop-color="#f2ffdb" stop-opacity=".96"/>
-          <stop offset="38%" stop-color="#c9f5d7" stop-opacity=".72"/>
-          <stop offset="76%" stop-color="#8be1c8" stop-opacity=".46"/>
-          <stop offset="100%" stop-color="#d4fae8" stop-opacity=".74"/>
-        </radialGradient>
-        <radialGradient id="chtHaloG-${u}" cx="50%" cy="50%" r="50%">
-          <stop offset="82%" stop-color="#a7f3d0" stop-opacity="0"/>
-          <stop offset="94%" stop-color="#d1fae5" stop-opacity=".48"/>
-          <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0"/>
+          <stop offset="0%" stop-color="${PAL[0]}" stop-opacity=".96"/>
+          <stop offset="38%" stop-color="${PAL[1]}" stop-opacity=".82"/>
+          <stop offset="76%" stop-color="${PAL[2]}" stop-opacity=".62"/>
+          <stop offset="100%" stop-color="${PAL[3]}" stop-opacity=".78"/>
         </radialGradient>
         <linearGradient id="chtSoilT-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8e1"/><stop offset="100%" stop-color="#fae1b3"/></linearGradient>
         <linearGradient id="chtSoilS-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6d198"/><stop offset="100%" stop-color="#e3b676"/></linearGradient>
         <clipPath id="chtClip-${u}"><circle cx="100" cy="100" r="87"/></clipPath>
       </defs>
-      <circle cx="100" cy="100" r="99" fill="url(#chtHaloG-${u})"/>
       <circle cx="100" cy="100" r="87" fill="url(#chtOrbG-${u})" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
-      <ellipse cx="144" cy="48" rx="16" ry="9" fill="#fff" opacity=".42" transform="rotate(34 144 48)"/>
-      <circle cx="158" cy="63" r="4" fill="#fff" opacity=".35"/>
+      <ellipse cx="144" cy="48" rx="16" ry="9" fill="#fff" opacity=".38" transform="rotate(34 144 48)"/>
       <g class="cht-island" clip-path="url(#chtClip-${u})">
         <path d="M40,145 Q100,180 160,145 Q150,164 100,173 Q50,164 40,145 Z" fill="#1e5638"/>
         <path d="M36,138 C38,151 48,158 56,156 C62,163 72,164 79,161 C88,168 112,168 121,161 C128,164 138,163 144,156 C152,158 162,151 164,138 Z" fill="#3a7d44"/>
@@ -7204,7 +7257,6 @@
         <circle cx="57" cy="153" r="2.2" fill="#fde047"/><circle cx="76" cy="157" r="2.6" fill="#fff"/><circle cx="76" cy="157" r="1" fill="#facc15"/><circle cx="115" cy="158" r="2.8" fill="#fff"/><circle cx="115" cy="158" r="1.1" fill="#facc15"/><circle cx="139" cy="152" r="2.2" fill="#fde047"/>
         <path d="M32,131 Q33,144 45,147 Q72,154 100,154 Q128,154 155,147 Q167,144 168,131 Z" fill="url(#chtSoilS-${u})"/>
         <ellipse cx="100" cy="131" rx="68" ry="18" fill="url(#chtSoilT-${u})"/>
-        <path d="M47,125 L50,120 L53,124 L56,121 L57,126 Z M138,125 L141,120 L144,124 L147,121 L148,126 Z" fill="#f2cf97"/>
         <ellipse cx="100" cy="132" rx="28" ry="7" fill="#c7b28a" opacity=".58"/>
         ${treeWrap()}
       </g>
@@ -7214,7 +7266,8 @@
   function homeCoverVisual(c, ch, p) {
     if (!draftOn('chapterTreeOrb') || !CH_TREES) return ring(p);
     const pr = chReadProgress(ch);
-    const meta = CH_TREES[c.id] || CH_TREES['kt-rs'];
+    const tid = chTreePickOf(c.id);
+    const meta = CH_TREES[tid] || CH_TREES['kt-rs'];
     const st = chTreeStage(pr.pct);
     const tip = `${meta.name} (${chTreeStageName(st)}) · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%)`;
     return `<div class="home-tree-wrap" title="${esc(tip)}">
@@ -7235,16 +7288,35 @@
   const chTreeHost = document.createElement('div');
   chTreeHost.className = 'chtree-host';
   chTreeHost.hidden = true;
+  const chTreePickerItems = Object.keys(CH_TREES).map(k => {
+    const m = CH_TREES[k];
+    return `<button type="button" class="cht-pk-it" data-tree="${k}" title="${esc(m.name)}">
+      <svg viewBox="54 44 92 98" aria-hidden="true">${chTreeArtSVG(k, 3, m)}</svg>
+      <span>${esc(m.name.replace(/^ต้น|^ลูกแก้ว|^กล้วยไม้/, '').slice(0, 10))}</span>
+    </button>`;
+  }).join('');
+  const chTreeBgItems = CH_TREE_BGS.map(b =>
+    `<button type="button" class="cht-bg-it" data-bg="${b.id}" title="${esc(b.name)}">
+      <i style="background:${b.sw}"></i><span>${esc(b.name)}</span>
+    </button>`
+  ).join('');
   chTreeHost.innerHTML = `
     <div class="chtree-dock" id="chTreeDock">
       <button type="button" class="chtree-hide" id="chTreeHide" title="ย่อต้นไม้ประจำบท">–</button>
       <div class="chtree-orb" id="chTreeOrb"></div>
-      <div class="chtree-pill" id="chTreePill"></div>
+      <div class="chtree-bar">
+        <div class="chtree-pill" id="chTreePill"></div>
+        <button type="button" class="chtree-pick-btn" id="chTreePickBtn" title="เลือกต้นไม้ & สีพื้นหลังของบทนี้">›</button>
+      </div>
+      <div class="chtree-panel" id="chTreePanel" hidden>
+        <div class="cht-pk-row" aria-label="เลือกต้นไม้ของบทนี้">${chTreePickerItems}</div>
+        <div class="cht-bg-row" aria-label="เลือกสีพื้นหลังลูกแก้ว">${chTreeBgItems}</div>
+      </div>
     </div>
     <button type="button" class="chtree-mini" id="chTreeMini" hidden title="ขยายต้นไม้ประจำบท"></button>`;
   document.body.appendChild(chTreeHost);
-  let _chTreeCur = null;
-  function syncChapterTreeUI() {
+  let _chTreeCur = null, _chTreeKey = '', _chTreePanelOpen = false;
+  function syncChapterTreeUI(force = false) {
     const onSec = /^#\/[^/]+\/\d+$/.test(location.hash);
     const enabled = draftOn('chapterTreeOrb') && onSec && !!_chTreeCur;
     chTreeHost.hidden = !enabled;
@@ -7252,32 +7324,69 @@
     document.body.classList.toggle('has-chtree', enabled && !collapsed);
     if (!enabled) return;
     const ch = _chTreeCur;
-    const meta = CH_TREES[ch.id] || CH_TREES['kt-rs'];
+    const treeId = chTreePickOf(ch.id);
+    const bgId = chTreeBgOf(ch.id);
+    const meta = CH_TREES[treeId] || CH_TREES['kt-rs'];
     const pr = chReadProgress(ch);
     const st = chTreeStage(pr.pct);
     const tip = `${ch.title} · ${meta.name} (${chTreeStageName(st)}) · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%)`;
     $('#chTreeDock', chTreeHost).hidden = collapsed;
     const mini = $('#chTreeMini', chTreeHost);
     mini.hidden = !collapsed;
+    const key = `${collapsed ? 'm' : 'f'}|${ch.id}|${treeId}|${bgId}|${pr.pct}|${isDark() ? 'd' : 'l'}`;
     if (collapsed) {
-      mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
+      if (force || _chTreeKey !== key) {
+        _chTreeKey = key;
+        mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
+      }
       mini.title = tip + ' (แตะเพื่อขยาย)';
       return;
     }
     const orb = $('#chTreeOrb', chTreeHost);
-    orb.innerHTML = chTreeOrbSVG(ch.id, pr.pct);
-    orb.title = tip;
-    $('#chTreePill', chTreeHost).innerHTML = `<span class="cht-code" style="color:${meta.accent}">${meta.code}</span> · <b>${pr.pct}%</b> <small>${chTreeStageName(st)}</small>`;
+    if (force || _chTreeKey !== key) {
+      _chTreeKey = key;
+      orb.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'orb');
+    }
+    orb.title = tip + ' (แตะเพื่อย่อ)';
+    const chCode = (CH_TREES[ch.id] && CH_TREES[ch.id].code) || ch.id.toUpperCase();
+    $('#chTreePill', chTreeHost).innerHTML = `<span class="cht-code" style="color:${meta.accent}">${chCode}</span> · <b>${pr.pct}%</b> <small>${chTreeStageName(st)}</small>`;
+    const panel = $('#chTreePanel', chTreeHost);
+    panel.hidden = !_chTreePanelOpen;
+    $('#chTreePickBtn', chTreeHost).textContent = _chTreePanelOpen ? '‹' : '›';
+    if (_chTreePanelOpen) {
+      panel.querySelectorAll('.cht-pk-it').forEach(b => b.classList.toggle('on', b.dataset.tree === treeId));
+      panel.querySelectorAll('.cht-bg-it').forEach(b => b.classList.toggle('on', b.dataset.bg === bgId));
+    }
   }
   function updateChapterTreeOrb(ch) {
     _chTreeCur = ch;
     syncChapterTreeUI();
   }
-  $('#chTreeHide', chTreeHost).onclick = () => { S.chTreeHidden = true; save(); syncChapterTreeUI(); };
-  $('#chTreeOrb', chTreeHost).onclick = () => { S.chTreeHidden = true; save(); syncChapterTreeUI(); };
+  $('#chTreeHide', chTreeHost).onclick = () => { _chTreePanelOpen = false; S.chTreeHidden = true; save(); syncChapterTreeUI(); };
+  $('#chTreeOrb', chTreeHost).onclick = () => { _chTreePanelOpen = false; S.chTreeHidden = true; save(); syncChapterTreeUI(); };
   $('#chTreeMini', chTreeHost).onclick = () => { S.chTreeHidden = false; save(); syncChapterTreeUI(); };
-  addEventListener('hashchange', () => setTimeout(syncChapterTreeUI, 45));
-  _onOwnerChange.push(() => syncChapterTreeUI());
+  $('#chTreePickBtn', chTreeHost).onclick = () => { _chTreePanelOpen = !_chTreePanelOpen; syncChapterTreeUI(); };
+  $('#chTreePill', chTreeHost).onclick = () => { _chTreePanelOpen = !_chTreePanelOpen; syncChapterTreeUI(); };
+  chTreeHost.querySelectorAll('.cht-pk-it').forEach(b => {
+    b.onclick = () => {
+      if (!_chTreeCur) return;
+      S.chTreePick = S.chTreePick || {};
+      S.chTreePick[_chTreeCur.id] = b.dataset.tree;
+      save();
+      syncChapterTreeUI(true);
+    };
+  });
+  chTreeHost.querySelectorAll('.cht-bg-it').forEach(b => {
+    b.onclick = () => {
+      if (!_chTreeCur) return;
+      S.chTreeBg = S.chTreeBg || {};
+      S.chTreeBg[_chTreeCur.id] = b.dataset.bg;
+      save();
+      syncChapterTreeUI(true);
+    };
+  });
+  addEventListener('hashchange', () => setTimeout(() => syncChapterTreeUI(), 45));
+  _onOwnerChange.push(() => syncChapterTreeUI(true));
 
   /* 🌾 Hay Day Sanctuary Drug & Bug Farm (Home + Drug&Bug + Top-Left Collapsible Window · haydayDrugFarm) */
   const HD_ZONES = [
