@@ -4,7 +4,7 @@
   'use strict';
 
   const FB_VER = '11.6.0';
-  const CACHE_NAME = 'nle-tb-v120';
+  const CACHE_NAME = 'nle-tb-v121';
   const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const MAX_IMG_CHARS = 760000; // เผื่อให้เล็กกว่าลิมิต 1MB ของ Firestore document เสมอ
 
@@ -527,6 +527,63 @@
     if (unsubDoc) { unsubDoc(); unsubDoc = null; }
   }
 
+  /* ---------- Presence: ใครล็อกอิน/ออนไลน์อยู่ (presence/{uid}) ----------
+     ทุกเครื่องที่ล็อกอินส่ง heartbeat ทุก 60 วินาทีขณะเปิดหน้าเว็บอยู่
+     Firestore Rules อนุญาตให้อ่านได้เฉพาะบัญชีเจ้าของเท่านั้น (ตรวจฝั่ง server) */
+  const PRESENCE_EVERY = 60 * 1000;
+  let presenceTimer = null;
+
+  function presenceRef(uid) {
+    return fb.modFs.doc(fb.db, 'presence', uid);
+  }
+
+  async function presenceBeat(signedIn) {
+    if (!fb || !state.user || !state.user.email || !navigator.onLine) return;
+    if (signedIn !== false && document.visibilityState === 'hidden') return;
+    try {
+      await fb.modFs.setDoc(presenceRef(state.user.uid), {
+        email: state.user.email.toLowerCase(),
+        lastSeen: fb.modFs.serverTimestamp(),
+        signedIn: signedIn !== false
+      }, { merge: true });
+    } catch (e) {
+      // ยังไม่ได้อัปเดต Firestore Rules ให้มี presence → เงียบไว้ ไม่กระทบการใช้งาน
+    }
+  }
+
+  function startPresence() {
+    stopPresence();
+    presenceBeat(true);
+    presenceTimer = setInterval(() => presenceBeat(true), PRESENCE_EVERY);
+  }
+
+  function stopPresence() {
+    if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.user) presenceBeat(true);
+  });
+
+  // สำหรับหน้า 👥 Online ของเจ้าของ: ฟังรายการ presence แบบ realtime (ถ้าไม่ใช่เจ้าของ server จะตอบ permission-denied)
+  async function watchPresence(cb) {
+    const f = await loadFirebase();
+    if (!f) { cb('not-configured', []); return () => {}; }
+    return f.modFs.onSnapshot(f.modFs.collection(f.db, 'presence'), snap => {
+      const list = [];
+      snap.forEach(d => {
+        const x = d.data({ serverTimestamps: 'estimate' }) || {};
+        list.push({
+          uid: d.id,
+          email: String(x.email || ''),
+          lastSeen: x.lastSeen && x.lastSeen.toMillis ? x.lastSeen.toMillis() : 0,
+          signedIn: x.signedIn !== false
+        });
+      });
+      cb('', list);
+    }, err => cb((err && err.code) || 'error', []));
+  }
+
   /* ---------- Remote Feature Flags (appConfig/flags) สำหรับปุ่ม Publish ของเจ้าของ ---------- */
   function flagsDocRef() {
     return fb.modFs.doc(fb.db, 'appConfig', 'flags');
@@ -619,6 +676,8 @@
     clearTimeout(pushTimer);
     pushTimer = null;
     stopRealtime();
+    stopPresence();
+    await presenceBeat(false);
     if (fb && fb.auth) {
       await fb.modAuth.signOut(fb.auth).catch(() => {});
     }
@@ -661,10 +720,12 @@
             photoURL: user.photoURL || ''
           };
           emit();
+          startPresence();
           await handleFirstSync(user.uid);
           startRealtime(user.uid);
         } else {
           stopRealtime();
+          stopPresence();
           state.user = null;
           state.status = 'idle';
           emit();
@@ -707,6 +768,7 @@
     getPublishedFlags: () => Object.assign({}, pubFlags),
     getFlagsStatus: () => Object.assign({}, flagsStatus),
     setPublishedFlag,
-    setPublishedFlags
+    setPublishedFlags,
+    watchPresence
   };
 })();

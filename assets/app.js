@@ -2285,6 +2285,7 @@
     codex: '<path d="M5 4h13v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 4v16"/>',
     bug: '<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
     user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    users: '<circle cx="9" cy="8.5" r="3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 13.8a6 6 0 0 1 3.5 5.7"/>',
     crown: '<path d="M3 18h18l1-10-5 4-5-7-5 7-5-4z"/><path d="M5 20.5h14"/>',
     rocket: '<path d="M12 2.5c3.5 2.5 5 6.5 5 11l-5 3-5-3c0-4.5 1.5-8.5 5-11z"/><path d="M7 13.5 4 16.5v3l3-1.5M17 13.5l3 3v3l-3-1.5M10 18.5l2 3 2-3"/><circle cx="12" cy="9.5" r="1.5"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>',
@@ -2374,6 +2375,7 @@
     sched: '<path d="M4 7.5 12 3.5l8 4V20H4Z" fill="currentColor" fill-opacity=".1"/><path d="M4 7.5 12 3.5l8 4V20H4Z"/><path d="M4 10.5h16M9 14.5h6"/>',
     codex: '<polygon points="5,3.5 19,3.5 19,20.5 5,20.5" fill="currentColor" fill-opacity=".12"/><polygon points="5,3.5 19,3.5 19,20.5 5,20.5"/><path d="M8.5 3.5v17"/><polygon points="13.5,9 15.5,11 13.5,13 11.5,11" fill="currentColor" fill-opacity=".28"/>',
     bug: '<polygon points="12,6.5 16.5,9.5 16.5,14.5 12,17.5 7.5,14.5 7.5,9.5" fill="currentColor" fill-opacity=".16"/><polygon points="12,6.5 16.5,9.5 16.5,14.5 12,17.5 7.5,14.5 7.5,9.5"/><path d="M12 3v3.5M12 17.5V21M3.5 9.5 7.5 11M16.5 11l4-1.5M3.5 14.5 7.5 13M16.5 13l4 1.5"/>',
+    users: '<polygon points="9,3.5 12,9 6,9" fill="currentColor" fill-opacity=".22"/><polygon points="9,3.5 12,9 6,9"/><polygon points="9,11 13.5,20 4.5,20" fill="currentColor" fill-opacity=".14"/><polygon points="9,11 13.5,20 4.5,20"/><path d="M15.5 4.5 18 9h-3M16 11.5 20 20h-4"/>',
     user: '<polygon points="12,2.5 15,8.5 9,8.5" fill="currentColor" fill-opacity=".22"/><polygon points="12,2.5 15,8.5 9,8.5"/><polygon points="12,10.5 17.5,21 6.5,21" fill="currentColor" fill-opacity=".14"/><polygon points="12,10.5 17.5,21 6.5,21"/>',
     crown: '<polygon points="3.5,18 20.5,18 21.5,8 16.5,12.5 12,5 7.5,12.5 2.5,8" fill="currentColor" fill-opacity=".18"/><polygon points="3.5,18 20.5,18 21.5,8 16.5,12.5 12,5 7.5,12.5 2.5,8"/><path d="M4.5 20.5h15"/><polygon points="12,11.5 13.4,13.5 12,15.5 10.6,13.5" fill="currentColor" stroke="none"/>',
     rocket: '<polygon points="12,2.5 16.5,8.5 16.5,15.5 12,18 7.5,15.5 7.5,8.5" fill="currentColor" fill-opacity=".14"/><polygon points="12,2.5 16.5,8.5 16.5,15.5 12,18 7.5,15.5 7.5,8.5"/><path d="M7.5 13.5 4 17v2.5l3.5-1.5M16.5 13.5 20 17v2.5l-3.5-1.5M12 18v3.5"/><polygon points="12,8 13.6,10 12,12 10.4,10" fill="currentColor" stroke="none"/>',
@@ -2412,7 +2414,7 @@
     heart: '<polygon points="12,20.5 4,11.5 8,5.5 12,8.5 16,5.5 20,11.5" fill="currentColor" fill-opacity=".16"/><polygon points="12,20.5 4,11.5 8,5.5 12,8.5 16,5.5 20,11.5"/>',
     tap: '<polygon points="12,3.5 15,8 12,12.5 9,8" fill="currentColor" fill-opacity=".16"/><path d="M12 12.5V20M8.5 16h7"/>'
   };
-  const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
+  const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👥': 'users', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
   const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '👆': 'tap' };
   const EMO = Object.assign({}, EMO_BASE, EMO_EXTRA);
   const EMO_BASE_RE = new RegExp(`(${Object.keys(EMO_BASE).join('|')})\\ufe0f?`, 'gu');
@@ -3400,7 +3402,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v120</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v121</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4999,6 +5001,7 @@
       if (parts[0] === 'drugs') return vDrugs(parts[1], params);
       if (parts[0] === 'sync') return vSync();
       if (parts[0] === 'owner') return vOwner();
+      if (parts[0] === 'online') return vOnline();
       if (parts[0] === 'guide') return vGuide();
       if (parts[0] === 'backup') return vBackup();
       if (parts[0] === 'map' && parts[1]) return vMap(parts[1]);
@@ -5097,6 +5100,7 @@
   }
   /* 🔒 โหมด "ของเจ้าของ" (jinjuta.nanny84@docchula.com) — รายการ Unpublished & ปุ่ม Publish */
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
+  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
       key: 'pomoMiniCastle',
@@ -5242,6 +5246,8 @@
     const btn = $('#ownerBtn');
     const pill = $('#ownerDraftCount');
     if (btn) btn.hidden = !on;
+    const onBtn = $('#onlineBtn');
+    if (onBtn) onBtn.hidden = !on;
     if (pill) {
       const unpub = DRAFT_REGISTRY.filter(f => !isPublished(f.key)).length;
       pill.hidden = !on || !unpub;
@@ -5275,6 +5281,78 @@
     } catch (_) {}
     notifyOwnerUI();
   }
+  /* 👥 ผู้ใช้ออนไลน์ (เฉพาะของเจ้าของ) — ข้อมูลจาก Firestore presence/{uid} ซึ่ง Rules ให้อ่านได้เฉพาะเจ้าของ */
+  var ONLINE_WINDOW = 2 * 60 * 1000;
+  var _onlineUnsub = null, _onlineTick = null, _onlineList = null, _onlineErr = '', _onlineFor = '';
+  function stopOnlineWatch() {
+    if (_onlineUnsub) { try { _onlineUnsub(); } catch (_) {} _onlineUnsub = null; }
+    if (_onlineTick) { clearInterval(_onlineTick); _onlineTick = null; }
+    _onlineList = null; _onlineErr = ''; _onlineFor = '';
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash.replace(/^#\/?/, '').split('?')[0] !== 'online') stopOnlineWatch();
+  });
+  function agoTh(ms) {
+    if (!ms) return '-';
+    const d = Math.max(0, Date.now() - ms), m = Math.floor(d / 60000);
+    if (m < 1) return 'เมื่อสักครู่';
+    if (m < 60) return m + ' นาทีที่แล้ว';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' ชม.ที่แล้ว';
+    return Math.floor(h / 24) + ' วันที่แล้ว';
+  }
+  function fmtTh(ms) {
+    if (!ms) return '-';
+    try { return new Date(ms).toLocaleString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (_) { return new Date(ms).toLocaleString(); }
+  }
+  function renderOnlineBody() {
+    const box = $('#onlineBody');
+    if (!box) return;
+    if (_onlineErr) {
+      box.innerHTML = _onlineErr === 'permission-denied'
+        ? `<div class="owner-notice">⚠️ Server ปฏิเสธการอ่าน (permission-denied) — ถ้าเป็นบัญชีเจ้าของอยู่แล้ว แปลว่ายังไม่ได้อัปเดต Firestore Rules ให้มี <code>presence</code> กรุณาคัดลอก Rules ด้านล่างไปวางใน Firebase Console → Firestore → Rules แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre>`
+        : `<div class="owner-notice">⚠️ โหลดรายชื่อไม่สำเร็จ (${esc(_onlineErr)})</div>`;
+      return;
+    }
+    if (!_onlineList) { box.innerHTML = '<p class="loading">กำลังโหลด…</p>'; return; }
+    const now = Date.now();
+    const rows = _onlineList.slice().sort((a, b) => b.lastSeen - a.lastSeen);
+    const isOn = r => r.signedIn && r.lastSeen && now - r.lastSeen <= ONLINE_WINDOW;
+    const online = rows.filter(isOn);
+    const offline = rows.filter(r => !isOn(r));
+    const pill = $('#onlineCount');
+    if (pill) { pill.hidden = !online.length; pill.textContent = online.length; }
+    const li = (r, on) => `<li class="online-row${on ? ' is-on' : ''}"><span class="online-dot" aria-hidden="true"></span><span class="online-email">${esc(r.email || '(ไม่มีอีเมล)')}</span><span class="online-when" title="${esc(fmtTh(r.lastSeen))}">${on ? 'ออนไลน์อยู่' : (r.signedIn ? 'ล็อกอินอยู่ · ' : 'ออกจากระบบแล้ว · ') + 'ใช้งานล่าสุด ' + esc(agoTh(r.lastSeen))}</span></li>`;
+    box.innerHTML = `
+      <div class="online-sum"><div><b>${online.length}</b><span>ออนไลน์ตอนนี้</span></div><div><b>${rows.filter(r => r.signedIn).length}</b><span>ยังล็อกอินอยู่</span></div><div><b>${rows.length}</b><span>เคยล็อกอินทั้งหมด</span></div></div>
+      <h2>ออนไลน์ตอนนี้ <small>(ใช้งานภายใน 2 นาทีล่าสุด)</small></h2>
+      ${online.length ? `<ul class="online-list">${online.map(r => li(r, true)).join('')}</ul>` : '<p class="muted">ตอนนี้ยังไม่มีใครออนไลน์</p>'}
+      <h2>ทุกคนที่เคยล็อกอิน</h2>
+      ${offline.length ? `<ul class="online-list">${offline.map(r => li(r, false)).join('')}</ul>` : '<p class="muted">ยังไม่มีรายชื่ออื่น</p>'}
+      <p class="muted" style="font-size:12px">ระบบเริ่มเก็บข้อมูลตั้งแต่เวอร์ชันนี้ คนที่ยังไม่ได้เปิดเว็บหลังอัปเดตจะยังไม่ขึ้นในรายชื่อ</p>`;
+  }
+  function vOnline() {
+    renderSidebar();
+    const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : {};
+    const em = st.user && st.user.email ? st.user.email.toLowerCase() : '';
+    if (em !== OWNER_EMAIL) {
+      stopOnlineWatch();
+      view.innerHTML = `<div class="hero"><h1>🔒 เฉพาะของเจ้าของ</h1><p>หน้านี้ดูได้เฉพาะบัญชี <code>${OWNER_EMAIL}</code> ที่ล็อกอิน Google อยู่เท่านั้น</p><p><a class="btn" href="#/">← กลับหน้าแรก</a> <a class="btn" href="#/sync">☁️ ไปหน้า Login</a></p></div>`;
+      return;
+    }
+    view.innerHTML = `<div class="hero"><h1>👥 ผู้ใช้ออนไลน์</h1><p>อีเมลที่ล็อกอินอยู่และกำลังใช้งานเว็บ · อัปเดตอัตโนมัติแบบ realtime · เห็นได้เฉพาะเจ้าของ</p></div><div id="onlineBody"></div>`;
+    if (_onlineFor !== st.user.uid) {
+      stopOnlineWatch();
+      _onlineFor = st.user.uid;
+      window.NLE_SYNC.watchPresence((err, list) => {
+        _onlineErr = err; _onlineList = err ? null : list;
+        renderOnlineBody();
+      }).then(un => { if (_onlineFor === st.user.uid) _onlineUnsub = un; else un(); });
+      _onlineTick = setInterval(renderOnlineBody, 15000);
+    }
+    renderOnlineBody();
+  }
+
   function vOwner() {
     renderSidebar();
     if (!isOwner()) {
@@ -5287,7 +5365,7 @@
     const unpubList = DRAFT_REGISTRY.filter(f => !isPublished(f.key));
     const pubList = DRAFT_REGISTRY.filter(f => isPublished(f.key));
     const needRules = fs.error === 'permission-denied';
-    const rulesCode = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n  }\n}`;
+    const rulesCode = FIRESTORE_RULES;
     const itemHtml = f => {
       const pub = isPublished(f.key);
       return `<div class="owner-item ${pub ? 'is-pub' : 'is-draft'}">
@@ -5400,6 +5478,7 @@
         const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
         if (INDEX && cur === 'sync') vSync();
         if (INDEX && cur === 'owner') vOwner();
+        if (INDEX && cur === 'online') vOnline();
       }
     });
   }

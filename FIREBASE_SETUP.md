@@ -29,11 +29,19 @@ service cloud.firestore {
       allow read: if true;
       allow write: if request.auth != null && request.auth.token.email == 'jinjuta.nanny84@docchula.com';
     }
+    match /presence/{userId} {
+      allow read: if request.auth != null && request.auth.token.email == 'jinjuta.nanny84@docchula.com' && request.auth.token.email_verified == true;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])
+        && request.resource.data.email == request.auth.token.email.lower()
+        && request.resource.data.lastSeen == request.time
+        && request.resource.data.signedIn is bool;
+    }
   }
 }
 ```
 
-*(กฎนี้รับประกันว่าแต่ละบัญชี Google จะอ่าน/เขียนได้เฉพาะข้อมูลของตัวเองเท่านั้น)*
+*(กฎนี้รับประกันว่าแต่ละบัญชี Google จะอ่าน/เขียนได้เฉพาะข้อมูลของตัวเองเท่านั้น ส่วน `presence` (สถานะออนไลน์สำหรับหน้า 👥 Online) แต่ละคนเขียนได้เฉพาะของตัวเอง และอ่านได้เฉพาะบัญชีเจ้าของ)*
 
 ## ขั้นที่ 4: คัดลอกค่า Config มาวางในโปรเจกต์
 1. กดรูปเฟือง **Project settings** (มุมซ้ายบน) → เลื่อนลงมาที่ **Your apps** → กดไอคอนเว็บ **`</>`**
