@@ -1001,3 +1001,223 @@ card: Organophosphate poisoning กลไก/ยา :: ยับยั้ง ACh
 
 ?? ทำไม dantrolene แก้ MH ได้ แต่ NMB อย่าง rocuronium แก้ไม่ได้ :: ความผิดปกติอยู่ที่ RyR1 ภายในเซลล์กล้ามเนื้อซึ่งอยู่ "ปลายน้ำ" ของ NMJ การปิดกั้น NMJ จึงไม่หยุดการปล่อย Ca ขณะที่ dantrolene ปิดช่องปล่อย Ca โดยตรง
 
+## 16 | Nerve injury แขน: ARM + มือ
+freq: 4/6
+stars: 3
+kw: ARM | Saturday night palsy | AIN → FPL | lunate → median | claw = ulnar | DAB/PAD | winged scapula | หัวข้อ 5.3 | หัวข้อ 5.4
+card: จำ ARM (จุดหัก humerus บน→ล่าง) :: Surgical neck = Axillary · mid-shaft/spiral groove = Radial · supracondylar = Median (AIN) + brachial a.
+card: เมาหลับ แขนพาดพนักเก้าอี้ ตื่นมา :: Radial n. (Saturday night palsy) → wrist drop, เหยียดนิ้วไม่ได้, ชาหลังมือ
+card: Supracondylar fracture เด็ก เส้นประสาทที่เสียบ่อย / กล้ามเนื้อ :: AIN (สาขา median) → FPL + FDP index → ทำ OK sign ไม่ได้ (ไม่ชา)
+card: Lunate dislocation กดอะไร :: Median n. ใน carpal tunnel → thumb abduction/opposition เสีย
+card: Claw hand + กาง/หุบนิ้วไม่ได้ :: Ulnar n. (interossei) · Froment sign
+card: DAB / PAD :: Dorsal interossei ABduct · Palmar interossei ADduct (ulnar n.)
+card: Winged scapula + mastectomy :: Long thoracic n. → serratus anterior
+card: Carpal tunnel: อาการ / ผ่าตัดเมื่อ :: ชา 3½ นิ้ว, thenar ฝ่อ · conservative 3 เดือนไม่ดี หรือเริ่ม thenar atrophy
+
+!! Claw: ulnar distal (Guyon) clawing ชัดกว่า proximal (ulnar paradox) · claw ทั้งมือ = Klumpke (C8–T1) [[17]]
+!! AIN = motor ล้วน ไม่ชา · supracondylar fracture เด็ก ประสาทที่บาดเจ็บบ่อยสุด = AIN
+!! Thumb opposition/abduction = median (thenar) · thumb adduction = ulnar
+>> อาจารย์: "ข้อสอบถามวน nerve/muscle/artery ของตำแหน่งเดียวกัน ให้ท่องตาราง First Aid"
+
+#### 5.3 Arm & elbow
+
+==กระดูกหักตรงไหน เส้นประสาทที่แนบตรงนั้นเจ็บ==: **surgical neck → axillary** [[18]] · **midshaft/spiral groove → radial + profunda brachii** · **supracondylar → median (AIN) + brachial a.** · **medial epicondyle → ulnar**
+
+::: fig humerus ด้านหลัง-หน้า แสดงเส้นประสาท 4 เส้นที่แนบกระดูก 4 จุด (surgical neck, spiral groove, supracondylar, medial epicondyle) พร้อมอาการมือที่ตามมา · ที่มา: วาดใหม่ (b5-fig-28)
+<img src="data/img/b5/b5-fig-28.svg" alt="humerus ด้านหลัง-หน้า แสดงเส้นประสาท 4 เส้นที่แนบกระดูก 4 จุด (surgical neck, spiral groove, supracondylar, medial epicondyle) พร้อมอาการมือที่ตามมา" loading="lazy" width="1000" height="640" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### Radial nerve — "เส้นของ extensor"
+- เลี้ยง **BEST**: Brachioradialis · Extensors · Supinator · Triceps · ชาหลังมือ **first dorsal web space**
+- **Axilla** (crutch palsy): triceps อ่อน + wrist drop · **Spiral groove** (midshaft, Saturday night palsy): **wrist drop + finger drop** triceps มักรอด · **PIN** (Monteggia): **finger drop ไม่มี wrist drop ไม่ชา** · superficial radial (กุญแจมือ): ชาอย่างเดียว
+- หัก midshaft humerus หลอดเลือดที่เสี่ยง = **profunda brachii**
+- Musculocutaneous: biceps, brachialis, coracobrachialis → งอศอกอ่อน biceps reflex หาย ชา lateral forearm
+
+### Supracondylar fracture (เด็ก 5–7, FOOSH, extension type)
+- ==**AIN** บาดเจ็บบ่อยสุด== → FPL + FDP นิ้วชี้-กลาง + pronator quadratus → ==**OK sign ไม่ได้ ไม่ชา**==
+- **Brachial artery** → ชีพจรหาย → **Volkmann ischemic contracture** [[21]] · malunion → **cubitus varus**
+- Cubital fossa (lateral → medial): radial n. · **TAN** = biceps **T**endon, brachial **A**rtery, median **N**erve
+
+#### 5.4 Forearm · wrist · hand
+
+**radial = เหยียด** · **median = งอ + thenar** · **ulnar = กล้ามเล็กในมือเกือบทั้งหมด**
+
+### Median nerve
+- Forearm: pronator teres, FCR, FDS + AIN · มือ **LOAF**: Lumbricals 1–2, **O**pponens, **A**PB, **F**PB (recurrent branch = million-dollar nerve)
+- ชา **lateral 3½ นิ้ว** · palmar cutaneous branch แยกก่อน carpal tunnel → **thenar ไม่ชาใน CTS**
+- เหนือศอก → **hand of benediction** (ขณะกำมือ) · ข้อมือ → **ape hand** (thenar แบน, opposition/abduction นิ้วโป้งเสีย)
+
+### Carpal tunnel syndrome
+- Flexor retinaculum + median n. + 9 tendons · สาเหตุ: ใช้ข้อมือซ้ำ, **ตั้งครรภ์**, **hypothyroid**, acromegaly, DM, RA, **amyloid (ฟอกไต)**, lunate dislocation
+- ชานิ้วโป้ง-ชี้-กลาง ==**กลางคืน ต้องสะบัดมือ**== → thenar ฝ่อ · **Tinel, Phalen** · NCS · splint กลางคืน → steroid inj → release
+
+### Ulnar nerve
+- อ้อมหลัง **medial epicondyle** → forearm เลี้ยงแค่ ==**FCU + FDP ครึ่ง medial**== → **Guyon's canal** → hypothenar, **interossei ทั้งหมด**, lumbricals 3–4, **adductor pollicis**
+- ชา **medial 1½ นิ้ว** (dorsal branch แยกก่อนข้อมือ)
+- **Claw hand**: lumbricals 3–4 เสีย → MCP เหยียดเกิน + IP งอ (นิ้วนาง-ก้อย) · ==**ulnar paradox**: รอยโรคข้อมือ claw ชัดกว่าศอก== (ศอกเสีย FDP ด้วย)
+- **Froment sign** (adductor pollicis) · Wartenberg · card test: **PAD/DAB** · สาเหตุ: medial epicondyle fracture, hook of hamate, handlebar palsy
+
+::: fig ตารางภาพรูปมือผิดรูป 5 แบบ (wrist drop, ape hand, hand of benediction, ulnar claw, total claw) พร้อมป้ายเส้นประสาท/ระดับรอยโรค · ที่มา: วาดใหม่ (b5-fig-30)
+<img src="data/img/b5/b5-fig-30.svg" alt="ตารางภาพรูปมือผิดรูป 5 แบบ (wrist drop, ape hand, hand of benediction, ulnar claw, total claw) พร้อมป้ายเส้นประสาท/ระดับรอยโรค" loading="lazy" width="1000" height="460" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### Lunate dislocation · scaphoid fracture
+- **Lunate** หลุดไป **volar** เข้า carpal tunnel → ==**acute CTS**== (spilled teacup) → thumb abduction/opposition เสีย · Kienböck = lunate AVN
+- **Scaphoid**: carpal ที่หักบ่อยสุด · กดเจ็บ **anatomical snuffbox** · X-ray แรกปกติได้ → เฝือก + ถ่ายซ้ำ/MRI · เลือดเข้าจาก distal → ==**proximal pole AVN/nonunion**== [[22]]
+
+### Dermatome แขน-ลำตัว
+- **C5** regimental badge · **C6 นิ้วโป้ง** · **C7 นิ้วกลาง** · **C8 นิ้วนาง-ก้อย** · T1 medial forearm · **T4 nipple** · T7 xiphoid · **T10 umbilicus** · L1 ขาหนีบ
+
+::: fig แผนที่ผิวหนัง 2 ชุดของแขน: dermatome (C4–T2) กับพื้นที่ชาของเส้นประสาทส่วนปลาย (axillary, musculocutaneous, radial, median, ulnar) บนมือด้านฝ่ามือและหลังมือ · ที่มา: วาดใหม่ (b5-fig-32)
+<img src="data/img/b5/b5-fig-32.svg" alt="แผนที่ผิวหนัง 2 ชุดของแขน: dermatome (C4–T2) กับพื้นที่ชาของเส้นประสาทส่วนปลาย (axillary, musculocutaneous, radial, median, ulnar) บนมือด้านฝ่ามือและหลังมือ" loading="lazy" width="1000" height="640" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### ตารางรวม nerve injury ของแขน
+| เส้นประสาท | ตำแหน่งบาดเจ็บ | อาการ/sign | ข้อ |
+|---|---|---|---|
+| Upper trunk C5–6 | shoulder dystocia | Erb, waiter's tip | 74.2/53 |
+| Long thoracic | mastectomy | **winged scapula** | — |
+| Suprascapular | notch (ganglion) | กางแขนช่วงแรก/หมุนออกอ่อน | 75.2/72, 78/172 |
+| Axillary | surgical neck, anterior dislocation | กางแขน 15–90° ไม่ได้ ชา regimental badge | 76/27, 78/134 |
+| Radial (spiral groove) | midshaft humerus, Saturday night | wrist drop, ชา first web space | 74.1/32, 79/106 |
+| PIN | Monteggia | finger drop ไม่มี wrist drop | — |
+| Median เหนือศอก | supracondylar | benediction, ape hand | 79/109 |
+| AIN | supracondylar | OK sign ไม่ได้ ไม่ชา | 77/115 |
+| Median ข้อมือ | CTS, lunate | ape hand, ชากลางคืน | 76/230 |
+| Ulnar ศอก | medial epicondyle | claw ไม่ชัด ชา medial 1½ | 76/159 |
+| Ulnar ข้อมือ | Guyon, hook of hamate | claw ชัด, Froment | — |
+
+!! กับดักข้อสอบ: thumb **abduction** = median (APB) แต่ thumb **adduction** = ulnar (adductor pollicis) · finger abduction/adduction = ulnar (interossei) ทั้งคู่ · ชาหลังนิ้วโป้ง = superficial radial · ติดเชื้อนิ้วก้อย ถ้าตัวเลือกไม่มี "ulnar bursa" ให้ตอบ**นิ้วโป้ง** (ลามผ่าน radial bursa) · De Quervain ถาม tendon ตอบ **APL** (หรือ EPB) ไม่ใช่ FPL/adductor pollicis
+>> อาจารย์เน้น: ape hand = thenar ฝ่อจาก median (OAF) · claw hand = ulnar เพราะ lumbrical 3–4 เสีย ชานิ้วก้อย + ครึ่งนิ้วนาง · ulnar n. ใน forearm เลี้ยงแค่ FCU + FDP ครึ่ง medial (ชอบออก) และผ่าน Guyon's canal · ชานิ้วโป้ง-ชี้หลังเล่นบอล = C6 · De Quervain = APL + EPB, Finkelstein test · ติดเชื้อ sheath นิ้วก้อยลามเข้า ulnar bursa
+
+?? ผู้ป่วยหญิงตั้งครรภ์ 32 สัปดาห์ ตื่นกลางดึกเพราะชามือ ต้องสะบัดมือ ตรวจผิวหนังที่ฐาน thenar ปกติ ทำไม :: carpal tunnel syndrome — palmar cutaneous branch ของ median แยกออกก่อนเข้า carpal tunnel
+?? ทำไมแผลบาดที่ข้อมือด้าน ulnar ทำให้มือหงิกมากกว่าการกระแทกที่ข้อศอก :: ulnar paradox — รอยโรคที่ศอกทำให้ FDP ส่วน medial อ่อนด้วย ไม่มีแรงงอ IP จึงหงิกน้อยกว่า
+
+## 17 | Brachial plexus: Erb vs Klumpke
+freq: 1/6
+stars: 2
+kw: C5–C6 waiter's tip | C8–T1 claw + Horner | Pancoast | Randy Travis Drinks Cold Beer | หัวข้อ 5.1
+card: ลำดับ brachial plexus :: Roots → Trunks → Divisions → Cords → Branches (Randy Travis Drinks Cold Beer) · C5–T1
+card: Erb palsy ราก/กลไก :: Upper trunk C5–C6 · ศีรษะ-ไหล่ถูกดึงแยก (คลอดติดไหล่, ตกมอเตอร์ไซค์)
+card: ท่า waiter's tip :: Adduct + medial rotate ไหล่ · extend ศอก · pronate (เสีย deltoid, supra/infraspinatus, biceps)
+card: Klumpke palsy ราก/กลไก :: Lower trunk C8–T1 · แขนถูกดึงขึ้นเหนือศีรษะ (โหนกิ่งไม้, คลอดแขนนำ), Pancoast, cervical rib
+card: Klumpke + ptosis miosis :: Horner syndrome (T1 sympathetic)
+card: Dermatome นิ้วโป้ง / นิ้วกลาง / นิ้วก้อย :: C6 / C7 / C8
+
+!! ทารก claw hand = Klumpke · ทารกแขนหมุนเข้าใน ยกแขนไม่ได้ = Erb
+
+#### 5.1 Brachial plexus & birth injuries (Erb, Klumpke)
+
+#### 5.1 Brachial plexus & birth injuries
+
+**Roots → Trunks → Divisions → Cords → Branches** (C5–T1, 5-3-6-3-5) · ==บาดเจ็บชั้นไหน เสียทุกอย่างปลายทาง==
+
+| ชั้น | หน่วย | ถ้าเสีย |
+|---|---|---|
+| Root | dorsal scapular (C5), **long thoracic (C5–7)** | rhomboid, **winged scapula** |
+| Upper trunk | **C5–C6** (+ suprascapular) | **Erb** |
+| Lower trunk | **C8–T1** | **Klumpke** |
+| Lateral cord | musculocutaneous + median บางส่วน | |
+| Medial cord | ulnar + median บางส่วน | |
+| Posterior cord | **axillary + radial** (+ thoracodorsal) | deltoid, triceps, extensor |
+
+::: fig แผนภาพ brachial plexus 5 ชั้น ระบายสีแยก root–trunk–cord และวงตำแหน่ง Erb (upper trunk) กับ Klumpke (lower trunk) · ที่มา: วาดใหม่ (b5-fig-25)
+<img src="data/img/b5/b5-fig-25.svg" alt="แผนภาพ brachial plexus 5 ชั้น ระบายสีแยก root–trunk–cord และวงตำแหน่ง Erb (upper trunk) กับ Klumpke (lower trunk)" loading="lazy" width="1000" height="560" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+| | Erb palsy | Klumpke palsy |
+|---|---|---|
+| ส่วนที่เสีย | **upper trunk C5–C6** | **lower trunk C8–T1** |
+| กลไก | ==คอกับไหล่ถูกถ่างออก== (shoulder dystocia, ตกมอเตอร์ไซค์) | ==แขนถูกดึงขึ้นเหนือศีรษะ== (โหนกิ่งไม้, คลอดแขนนำ) |
+| ท่าทาง | **waiter's tip**: adduct + medial rotate + ศอกเหยียด + pronate | **total claw hand** ทุกนิ้ว |
+| reflex หาย | biceps, brachioradialis | — |
+| ร่วมได้ | phrenic (C4) | ==**Horner** (T1)== |
+
+- Lower trunk ในผู้ใหญ่: **cervical rib/thoracic outlet** (ชาฝั่ง ulnar + มือซีดเมื่อยกแขน) · **Pancoast tumor** (+ Horner)
+
+::: fig ภาพเปรียบเทียบท่าแขนทารก Erb (waiter's tip) กับ Klumpke (claw hand) พร้อมลูกศรทิศแรงดึงที่ทำให้เกิดแต่ละแบบ · ที่มา: วาดใหม่ (b5-fig-26)
+<img src="data/img/b5/b5-fig-26.svg" alt="ภาพเปรียบเทียบท่าแขนทารก Erb (waiter's tip) กับ Klumpke (claw hand) พร้อมลูกศรทิศแรงดึงที่ทำให้เกิดแต่ละแบบ" loading="lazy" width="1000" height="530" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: claw hand ของ **ulnar** เป็นเฉพาะนิ้วนาง-ก้อย แต่ของ **Klumpke** เป็นทุกนิ้ว · ข้อสอบชอบให้ตัวเลือก C4–5, C5–6, C6–7 ใกล้กันมาก ต้องจำให้ขึ้นใจว่า Erb = **C5–C6**
+>> อาจารย์เน้น: Erb = upper trunk C5–C6 (คลอดติดไหล่ ดึงศีรษะ) · Klumpke = lower trunk C8–T1 (ดึงแขนขึ้น) ออกบ่อยทั้งคู่
+- Accoucheur hand (carpal spasm/Trousseau) = **hypocalcemia** ไม่ใช่ nerve injury [[7]]
+
+?? เด็กแรกเกิดคลอดยากติดไหล่ แขนขวาห้อยหมุนเข้า ข้อศอกเหยียด แต่กำมือได้ดี ทำไมกำมือได้ :: รอยโรคอยู่ที่ C5–C6 ส่วน finger flexor และ intrinsic muscles มาจาก C8–T1 ซึ่งยังปกติ
+
+## 18 | Shoulder · rotator cuff · scapula · neck muscle
+freq: 4/6
+stars: 3
+kw: SItS | supraspinatus 0–15° | suprascapular notch vs spinoglenoid | quadrangular space | SALT | SCM torticollis | หัวข้อ 5.2 | หัวข้อ 5.5
+card: Rotator cuff (SITS) + เส้นประสาท :: Supraspinatus, Infraspinatus (suprascapular) · Teres minor (axillary) · Subscapularis (subscapular)
+card: Abduction แต่ละช่วง :: 0–15° supraspinatus → 15–90° deltoid (axillary) → > 90° trapezius (CN XI) + serratus anterior
+card: Supra + infraspinatus อ่อนทั้งคู่ :: Suprascapular n. ถูกกดที่ suprascapular notch
+card: Infraspinatus ฝ่อเดี่ยว ๆ :: Suprascapular n. ที่ spinoglenoid notch (ganglion cyst)
+card: Quadrangular space มีอะไรผ่าน :: Axillary n. + posterior circumflex humeral a. (triangular interval = radial n. + profunda brachii)
+card: Anterior shoulder dislocation บาดเจ็บเส้นใด :: Axillary n. (posterior dislocation = ชัก/ไฟดูด)
+card: เด็ก ศีรษะเอียงขวา คางชี้ซ้าย :: SCM ข้างขวาสั้น (congenital torticollis)
+card: Rotator cuff ที่บาดเจ็บบ่อยสุด / test :: Supraspinatus / empty can test
+
+!! Torticollis: ศีรษะเอียงข้างเดียวกับ SCM ที่สั้น · คาง/หน้าหันข้างตรงข้าม
+!! supra + infraspinatus เสีย = suprascapular notch · infraspinatus เดี่ยว = spinoglenoid (ตัวหลอกข้อ 78/172)
+>> อาจารย์เน้น: ผู้ป่วยต้องเอียงตัวไปข้างหนึ่งขณะยกแขน → อ.ตอบ latissimus dorsi (โจทย์ไม่ชัด)
+
+#### 5.2 Shoulder
+
+Glenoid ตื้น → ความมั่นคงมาจาก **rotator cuff** → หลุดง่าย และ axillary/suprascapular เจ็บง่าย
+
+| กล้ามเนื้อ | เส้นประสาท | เกาะ | หน้าที่ |
+|---|---|---|---|
+| **S**upraspinatus | suprascapular | greater tubercle | **abduction 0–15°** · empty can |
+| **I**nfraspinatus | suprascapular | greater tubercle | lateral rotation |
+| **T**eres minor | **axillary** | greater tubercle | lateral rotation |
+| **S**ubscapularis | subscapular | ==**lesser tubercle**== | **medial rotation** · lift-off |
+
+- กางแขน: **supraspinatus 0–15°** → **deltoid 15–90°** → >90° **trapezius + serratus anterior**
+- ==**Supraspinatus บาดเจ็บบ่อยสุด**== (impingement ใต้ acromion, painful arc 60–120°) · surgical neck ≠ anatomical neck
+
+::: fig ไหล่ขวามองจากด้านหลังและด้านหน้า: rotator cuff 4 มัดกับจุดเกาะ greater/lesser tubercle, suprascapular notch–spinoglenoid notch และ quadrangular space ที่มี axillary n. ลอดผ่าน · ที่มา: วาดใหม่ (b5-fig-27)
+<img src="data/img/b5/b5-fig-27.svg" alt="ไหล่ขวามองจากด้านหลังและด้านหน้า: rotator cuff 4 มัดกับจุดเกาะ greater/lesser tubercle, suprascapular notch–spinoglenoid notch และ quadrangular space ที่มี axillary n. ลอดผ่าน" loading="lazy" width="1000" height="640" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### เส้นประสาทรอบไหล่
+- **Axillary**: ลอด ==**quadrangular space** + posterior circumflex humeral a.== พัน surgical neck → **deltoid + teres minor** · ชา **regimental badge** · เจ็บจาก ==**surgical neck fracture, anterior dislocation**==
+- Triangular interval = **radial n. + profunda brachii** · quadrangular space syndrome ในนักกีฬาตบ/ขว้าง
+- **Suprascapular**: ลอดใต้ ligament ที่ suprascapular notch → supraspinatus → spinoglenoid notch → infraspinatus · ==notch = เสียทั้ง 2 มัด · **spinoglenoid** (ganglion) = **infraspinatus อย่างเดียว**==
+- **Long thoracic** → serratus anterior → ==**winged scapula**== (ดันกำแพง) ยกแขน >90° ไม่ได้ · ==**mastectomy + axillary dissection**==
+- **Spinal accessory (CN XI)** → trapezius: posterior triangle → ไหล่ตก ยักไหล่ไม่ได้ · thoracodorsal → latissimus dorsi
+
+### Shoulder dislocation
+- **Anterior** (>95%): abduct + external rotate · **squared-off shoulder** · ตรวจ **axillary n.** ก่อน-หลังดึง · **Bankart** + **Hill–Sachs**
+- **Posterior**: ==**ชัก/ไฟช็อต**== · light bulb sign
+- Clavicle หักกลาง 1/3: ชิ้น medial ถูก SCM ดึงขึ้น
+
+!! กับดักข้อสอบ: infraspinatus ฝ่อ "อย่างเดียว" ไม่ได้แปลว่า axillary — ตอบ **suprascapular** (ถ้าโจทย์ถามตำแหน่ง ฝ่อเฉพาะ infraspinatus = spinoglenoid notch, ฝ่อทั้ง 2 มัด = suprascapular notch) · teres minor เป็น lateral rotator ที่เลี้ยงโดย **axillary** ไม่ใช่ suprascapular · winged scapula แบบ medial = long thoracic, ไหล่ตก + scapula กางด้านข้าง = spinal accessory
+>> อาจารย์เน้น: rotator cuff 4 มัด ออกประจำ — supraspinatus = initial abduction + บาดเจ็บบ่อยสุด, subscapularis เกาะ lesser tubercle · long thoracic n. บาดเจ็บจาก mastectomy + axillary node dissection · axillary n. บาดเจ็บจาก fracture surgical neck และ anterior shoulder dislocation (ออกประจำ)
+
+?? ผู้ป่วยหลังผ่าตัดเต้านมเอาต่อมน้ำเหลืองรักแร้ออก หวีผมได้ไม่สุด และ scapula โผล่เวลาดันกำแพง กล้ามเนื้อตัวไหนเสีย :: serratus anterior จาก long thoracic n. — หวีผมต้องกางแขนเกิน 90° ซึ่งต้องอาศัย upward rotation ของ scapula
+
+#### 5.5 Neck & cervical spine
+
+- **SCM** (CN XI) หดข้างเดียว: ==**เอียงศีรษะข้างเดียวกัน + คางหันข้างตรงข้าม**== → ศีรษะเอียงขวา คางชี้ซ้าย = **SCM ขวาสั้น**
+- **Congenital muscular torticollis**: SCM fibrosis (sternomastoid "tumor" 2–4 สัปดาห์) · ท่าก้น คลอดยาก · ==**ตรวจหา DDH ร่วม**== [[8]] · ยืดกล้ามเนื้อ
+- อื่น: acute dystonia จากยา · cervical dystonia (botulinum [[15]]) · Grisel syndrome · CN IV palsy
+- **C1 atlas** ไม่มี body → "yes" · **C2 axis** dens + transverse ligament → "no" · atlantoaxial instability ใน **RA, Down syndrome**
+
+| ชนิด | กลไก | ผล |
+|---|---|---|
+| **Jefferson** (C1) | แรงกดดิ่ง (กระโดดน้ำ) | แตกกระจาย **ออกนอก** มักไม่กดไขสันหลัง |
+| **Dens** (C2) | งอ/เหยียดรุนแรง | **type II ฐาน บ่อยสุด nonunion** · กดไขสันหลังสูง → หยุดหายใจ |
+| **Hangman** (C2) | **hyperextension** (แขวนคอ) | **pars interarticularis C2 ทั้ง 2 ข้าง** |
+
+- รากคอออก **เหนือ** กระดูกเลขเดียวกัน → disc C5–C6 กด **C6** · Spurling test
+
+::: fig C1–C2 มองจากด้านบนและด้านข้าง: dens กับ transverse ligament, รอยหัก Jefferson / dens type I–III / Hangman (ระบายสีต่างกัน) และภาพเล็ก SCM ขวาสั้นทำให้ศีรษะเอียงขวา คางชี้ซ้าย · ที่มา: วาดใหม่ (b5-fig-33)
+<img src="data/img/b5/b5-fig-33.svg" alt="C1–C2 มองจากด้านบนและด้านข้าง: dens กับ transverse ligament, รอยหัก Jefferson / dens type I–III / Hangman (ระบายสีต่างกัน) และภาพเล็ก SCM ขวาสั้นทำให้ศีรษะเอียงขวา คางชี้ซ้าย" loading="lazy" width="1000" height="520" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: torticollis อ่านทิศให้ถูก — **กล้ามเนื้อข้างที่ศีรษะเอียงไปหา** คือข้างที่ผิดปกติ (คางชี้ฝั่งตรงข้าม) · Hangman fracture อยู่ที่ C2 เหมือน dens แต่คนละตำแหน่ง (pars interarticularis ทั้ง 2 ข้าง)
+>> อาจารย์เน้น: คอหักตายทันทีมีชิ้นกระดูกแทงไขสันหลัง → **axis (C2)** โดยเฉพาะ dens · Hangman fracture = แขวนคอ hyperextension → pars interarticularis ของ C2 ทั้ง 2 ข้าง
+
+?? ทารกอายุ 3 สัปดาห์ คลำได้ก้อนแข็งที่คอซ้าย ศีรษะเอียงซ้าย ควรตรวจอะไรเพิ่ม :: ตรวจสะโพกหา DDH เพราะ congenital muscular torticollis เกิดร่วมกันบ่อย (ทั้งคู่สัมพันธ์กับท่าในครรภ์)
+
