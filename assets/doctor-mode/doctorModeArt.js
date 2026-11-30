@@ -116,7 +116,6 @@
         ${id === 'crypto' ? `<g><circle cx="58" cy="88" r="3" fill="#e11d48" opacity="0.7"/><circle cx="58" cy="88" r="1" fill="#fce7f3"/><circle cx="100" cy="84" r="2.8" fill="#e11d48" opacity="0.7"/><circle cx="100" cy="84" r="0.9" fill="#fce7f3"/></g>` : ''}
 
         ${id === 'ais' ? `
-          <path d="M60,66 Q67,62 73,66 M87,66 Q93,62 100,66" fill="none" stroke="#475569" stroke-width="1.3" stroke-linecap="round"/>
           <circle cx="64" cy="76" r="3.1" fill="#0f172a"/><circle cx="90" cy="76" r="3.1" fill="#0f172a"/>
         ` : id === 'ich' || id === 'edhsdh' ? `
           <circle cx="67" cy="76" r="5.6" fill="#0f172a" stroke="${card.accent}" stroke-width="1.2"/>
