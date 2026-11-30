@@ -2528,7 +2528,7 @@
   function rerender() { const y = scrollY; return route().then(() => scrollTo(0, y)); }
   function textNodes(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const a = []; let n; while ((n = w.nextNode())) a.push(n); return a; }
   // ข้อความของพื้นที่นั้นเท่านั้น (ไม่รวมโน้ตที่ซ้อนอยู่ข้างใน ซึ่งเป็นพื้นที่ของตัวเอง)
-  function zoneNodes(z) { return textNodes(z).filter(n => n.parentNode.closest('[data-hlk]') === z); }
+  function zoneNodes(z) { return textNodes(z).filter(n => n.parentNode.closest('[data-hlk]') === z && !n.parentNode.closest('.pm-hd-sprites')); }
   const ztext = z => zoneNodes(z).map(n => n.nodeValue).join('');
   function wrapRange(root, start, end, idx, c) {
     let pos = 0;
@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v163</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v164</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3929,6 +3929,7 @@
     if (s.examIds.length) maybeShowBoxExamRes();
     $('#focusBtn').onclick = () => { S.focus = !S.focus; save(); syncFocusBodyClass(); $('#focusBtn').textContent = S.focus ? '⤡' : '⤢'; };
     applyAllHL(view);
+    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
     let tmr; $('#noteIn').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); if (v) S.notes[k] = v; else delete S.notes[k]; save(); }, 400); });
     const ji = $('#jumpIn');
     ji.addEventListener('keydown', e => { if (e.key === 'Enter') { const n = parseInt(ji.value); if (n) location.hash = `#/${id}/${n}`; } });
@@ -4325,6 +4326,7 @@
         extraHref: '#/mock', extraLabel: '⏱️ เลือกปีอื่น'
       });
       applyAllHL(view);
+    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
       $('#mFlt').addEventListener('click', e => {
         const b = e.target.closest('button[data-f]'); if (!b) return;
         view.querySelectorAll('#mFlt button').forEach(x => x.classList.toggle('primary', x === b));
@@ -4358,6 +4360,7 @@
       box.classList.add('mock-pending');
       if (picks[cur]) { const po = box.querySelector(`.opt[data-l="${picks[cur]}"]`); if (po) po.classList.add('picked'); }
       applyAllHL(view);
+    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
       box.addEventListener('click', e => {
         if (e.target.closest('.strike')) return;
         const opt = e.target.closest('.opt');
@@ -4597,6 +4600,7 @@
     }
     view.innerHTML = h + '</div>' + (!shown ? '<p class="empty">ไม่มี keyword ที่ยังไม่ทวนในบทนี้แล้ว 🎉</p>' : '');
     applyAllHL(view);
+    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
     view.querySelectorAll('.kw-chs button').forEach(b => b.onclick = () => { S.kwCh = b.dataset.ch; save(); vKeywords(); });
     view.querySelectorAll('.kw-ed').forEach(b => b.onclick = () => {
       const i = +b.dataset.i, x = S.kw[i], li = b.closest('li');
@@ -5346,6 +5350,13 @@
       area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
       added: 'v153'
+    },
+    {
+      key: 'pmHeadingSprites',
+      title: 'ตัวโปเกม่อนยาลอยเรืองแสงหน้าหัวข้อเนื้อหา + คลิกเปิดการ์ดยาทันที',
+      area: 'หน้าอ่านเนื้อหาบท (#/<บท>/<กล่อง>) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ตรวจจับชื่อยา Pokedrug ที่ถูกกล่าวถึงในแต่ละหัวข้อย่อย (h2/h3) แล้วแสดงตัวโปเกม่อนขนาดย่อลอยเรืองแสงจาง ๆ อยู่ขอบซ้ายหน้าหัวข้อ คลิกแล้วเปิดการ์ดรายละเอียดยาในแผงซ้าย (หรือหน้าเต็มบนมือถือ) ทันที',
+      added: 'v164'
     },
     {
       key: 'pmModalVScroll',
@@ -9287,6 +9298,7 @@
   function syncLayoutDraftClasses() {
     document.body.classList.toggle('draft-home-hub', draftOn('homeTwinCastleHub'));
     document.body.classList.toggle('draft-mac15-fix', draftOn('mac15LayoutDockFix'));
+    document.body.classList.toggle('draft-pm-hd-sprites', draftOn('pmHeadingSprites'));
   }
   function syncPokedrugDockUI() {
     syncLayoutDraftClasses();
@@ -9417,7 +9429,8 @@
     const w = SP.w ? spClampW(SP.w) : spClampW(innerWidth * 0.45);
     document.body.style.setProperty('--sp-w', w + 'px');
   }
-  async function syncStudyPanel() {
+  async function syncStudyPanel(focusDrugId) {
+    const targetDrugId = typeof focusDrugId === 'string' ? focusDrugId : '';
     if (!SP_KINDS[SP.kind]) SP.kind = 'pokedrug';
     const show = spActive() && SP.open && spKindOk(SP.kind) && spRouteKind() !== SP.kind;
     spEl.hidden = !show;
@@ -9431,13 +9444,14 @@
       b.hidden = !spKindOk(b.dataset.spKind);
       b.classList.toggle('active', b.dataset.spKind === SP.kind);
     });
-    if (spRendered === SP.kind) return;
+    if (spRendered === SP.kind && !(SP.kind === 'pokedrug' && targetDrugId)) return;
     spRendered = SP.kind;
     spBody.scrollTop = 0;
     if (SP.kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
         state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'),
+        focusDrugId: targetDrugId,
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });
     } else {
@@ -9451,6 +9465,178 @@
       });
     }
     iconize(spEl);
+  }
+  function openPokedrugDrug(drugId) {
+    if (!drugId) return;
+    if (spActive() && spKindOk('pokedrug') && spRouteKind() !== 'pokedrug') {
+      SP.open = true;
+      SP.kind = 'pokedrug';
+      spSave();
+      syncStudyPanel(drugId);
+    } else {
+      location.hash = '#/pharmamon?drug=' + encodeURIComponent(drugId);
+    }
+  }
+
+  /* Mini Floating Pokedrug Sprites at Content Headings (owner-only draft: pmHeadingSprites) */
+  let _pmHeadingMatcher = null;
+  function getPmHeadingMatcher() {
+    if (_pmHeadingMatcher) return _pmHeadingMatcher;
+    const D = window.PHARMAMON_DATA;
+    if (!D || !Array.isArray(D.PHARMAMONS)) return null;
+    const ciMap = new Map();
+    const csMap = new Map();
+    const STOP = new Set([
+      'acid', 'oral', 'topical', 'gel', 'iron', 'eye', 'drops', 'salts', 'alfa', 'sodium', 'calcium',
+      'potassium', 'magnesium', 'aluminum', 'sulfate', 'fumarate', 'citrate', 'acetate', 'carbonate',
+      'hydroxide', 'bicarbonate', 'gluconate', 'steroid', 'steroids', 'antihistamines', 'amides', 'esters',
+      'tocolytics', 'preeclampsia', 'eclampsia', 'ophthalmic', 'volatile', 'anesthetics', 'depolarizing',
+      'combined', 'contraceptives', 'progestin', 'emergency', 'contraception', 'hiv', 'art', 'gen', 'vs',
+      'analogs', 'rehydration', 'vitamin', 'b12', 'folic', 'short', 'long', 'acting', 'inhaled', 'systemic'
+    ]);
+    const addCI = (term, id) => {
+      const k = term.trim().toLowerCase();
+      if (k.length < 4 || STOP.has(k) || ciMap.has(k)) return;
+      ciMap.set(k, id);
+    };
+    const addCS = (term, id) => {
+      const k = term.trim();
+      if (k.length < 2 || csMap.has(k)) return;
+      csMap.set(k, id);
+    };
+    for (const p of D.PHARMAMONS) {
+      const parts = String(p.name || '').split(/[\/&,·()]+/);
+      for (let raw of parts) {
+        let s = raw.replace(/\b(topical|oral|iv|ophthalmic|eye drops|gel|10%|gen 1|gen 2|depolarizing|volatile anesthetics|amides|esters|tocolytics|preeclampsia|eclampsia|progestin-only|combined oral contraceptives|emergency contraception|gnrh analogs|hiv art)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+        if (!s) continue;
+        addCI(s, p.id);
+        // ถ้าเป็นชื่อ 2 คำ เช่น "Valproic Acid" หรือ "Ferrous Sulfate" ให้ดึงคำแรกถ้าเฉพาะเจาะจง
+        const words = s.split(/\s+/);
+        if (words.length >= 2 && words[0].length >= 5 && !STOP.has(words[0].toLowerCase())) {
+          addCI(words[0], p.id);
+        }
+      }
+    }
+    const ALIAS_CI = {
+      'penicillin': 'pen-gv', 'ciprofloxacin': 'fq', 'levofloxacin': 'fq', 'moxifloxacin': 'fq', 'ofloxacin': 'fq',
+      'fluoroquinolone': 'fq', 'fluoroquinolones': 'fq', 'co-trimoxazole': 'tmpsmx', 'cotrimoxazole': 'tmpsmx',
+      'trimethoprim': 'tmpsmx', 'bactrim': 'tmpsmx', 'rifampin': 'tb-rif', 'fluconazole': 'azole',
+      'itraconazole': 'azole', 'voriconazole': 'azole', 'posaconazole': 'azole', 'ketoconazole': 'azole',
+      'caspofungin': 'echino', 'micafungin': 'echino', 'anidulafungin': 'echino', 'echinocandin': 'echino',
+      'tenofovir': 'hiv-art', 'abacavir': 'hiv-art', 'efavirenz': 'hiv-art', 'dolutegravir': 'hiv-art',
+      'lamivudine': 'hiv-art', 'zidovudine': 'hiv-art', 'nevirapine': 'hiv-art',
+      'mebendazole': 'helminth', 'praziquantel': 'helminth', 'albendazole': 'helminth', 'ivermectin': 'helminth',
+      'citalopram': 'cns-ssri', 'paroxetine': 'cns-ssri', 'clonazepam': 'cns-bzd', 'benzodiazepine': 'cns-bzd',
+      'benzodiazepines': 'cns-bzd', 'rabeprazole': 'gi-ppi', 'buscopan': 'gi-antispasmodic',
+      '6-mercaptopurine': 'msk-mmf-aza', 'mercaptopurine': 'msk-mmf-aza', 'mycophenolate': 'msk-mmf-aza',
+      'azathioprine': 'msk-mmf-aza', 'glucocorticoid': 'endo-steroids', 'glucocorticoids': 'endo-steroids',
+      'corticosteroid': 'endo-steroids', 'corticosteroids': 'endo-steroids', 'prednisone': 'endo-steroids',
+      'methylprednisolone': 'endo-steroids', 'sulfonylurea': 'endo-dm', 'sulfonylureas': 'endo-dm',
+      'glibenclamide': 'endo-dm', 'glipizide': 'endo-dm', 'empagliflozin': 'endo-dm', 'dapagliflozin': 'endo-dm',
+      'liraglutide': 'endo-dm', 'semaglutide': 'endo-dm', 'magnesium sulfate': 'repro-mgso4', 'mgso4': 'repro-mgso4',
+      'acetylcysteine': 'er-nac', 'n-acetylcysteine': 'er-nac', 'albuterol': 'resp-beta2',
+      'acetaminophen': 'cns-pcm', 'valproate': 'cns-valproate', 'valproic': 'cns-valproate',
+      'carbamazepine': 'cns-cbz', 'phenytoin': 'cns-phenytoin', 'levetiracetam': 'cns-lev', 'lamotrigine': 'cns-lamo',
+      'diazepam': 'cns-bzd', 'lorazepam': 'cns-bzd', 'midazolam': 'cns-bzd', 'alprazolam': 'cns-bzd',
+      'indomethacin': 'msk-nsaid-potent', 'ketorolac': 'msk-nsaid-potent', 'celecoxib': 'msk-cox2',
+      'etoricoxib': 'msk-cox2', 'meloxicam': 'msk-cox2', 'diclofenac': 'msk-nsaid-nonsel',
+      'naproxen': 'msk-nsaid-nonsel', 'ibuprofen': 'msk-nsaid-nonsel', 'mefenamic': 'msk-nsaid-nonsel'
+    };
+    for (const [k, id] of Object.entries(ALIAS_CI)) {
+      if (D.byId[id]) ciMap.set(k, id);
+    }
+    const ALIAS_CS = {
+      'INH': 'tb-inh', 'PZA': 'tb-pza', 'EMB': 'tb-emb', 'TMP-SMX': 'tmpsmx', '5-FC': 'flucyto',
+      'MTX': 'msk-mtx', 'HCQ': 'msk-hcq', 'SSZ': 'msk-ssz-lef', 'LEF': 'msk-ssz-lef',
+      'CNI': 'msk-cni', 'MMF': 'msk-mmf-aza', 'AZA': 'msk-mmf-aza', 'PTU': 'endo-antithyroid',
+      'PPI': 'gi-ppi', 'PPIs': 'gi-ppi', 'SSRI': 'cns-ssri', 'SSRIs': 'cns-ssri', 'SNRI': 'cns-ssri',
+      'COC': 'repro-cocs', 'COCs': 'repro-cocs', 'NAC': 'er-nac', 'ORS': 'gi-ors-loperamide',
+      'UDCA': 'gi-bile', '5-ASA': 'gi-ibd', 'G-CSF': 'heme-gcsf', 'SGLT2': 'endo-dm', 'SGLT2i': 'endo-dm',
+      'GLP-1': 'endo-dm', 'SAMA': 'resp-antimuscarinic', 'LAMA': 'resp-antimuscarinic',
+      'NSAID': 'msk-nsaid-nonsel', 'NSAIDs': 'msk-nsaid-nonsel', 'COX-2': 'msk-cox2',
+      'BPO': 'derm-cni-bpo', 'DXM': 'resp-decongestant', '2-PAM': 'er-op-antidote', 'CBZ': 'cns-cbz'
+    };
+    for (const [k, id] of Object.entries(ALIAS_CS)) {
+      if (D.byId[id]) addCS(k, id);
+    }
+    const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const ciKeys = [...ciMap.keys()].sort((a, b) => b.length - a.length);
+    const csKeys = [...csMap.keys()].sort((a, b) => b.length - a.length);
+    const ciRe = ciKeys.length ? new RegExp(`(?<![a-z0-9])(${ciKeys.map(escRx).join('|')})(?![a-z0-9])`, 'gi') : null;
+    const csRe = csKeys.length ? new RegExp(`(?<![A-Za-z0-9])(${csKeys.map(escRx).join('|')})(?![A-Za-z0-9])`, 'g') : null;
+    _pmHeadingMatcher = { ciMap, csMap, ciRe, csRe, byId: D.byId };
+    return _pmHeadingMatcher;
+  }
+  function findDrugsInText(text, limit) {
+    const M = getPmHeadingMatcher();
+    if (!M || !text) return [];
+    const hits = [];
+    const seen = new Set();
+    const scan = (re, map, lower) => {
+      if (!re) return;
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(text))) {
+        const id = map.get(lower ? m[1].toLowerCase() : m[1]);
+        if (id && !seen.has(id) && M.byId[id]) {
+          hits.push({ idx: m.index, id });
+          seen.add(id);
+        }
+      }
+    };
+    scan(M.ciRe, M.ciMap, true);
+    scan(M.csRe, M.csMap, false);
+    hits.sort((a, b) => a.idx - b.idx);
+    return hits.slice(0, limit || 3).map(h => M.byId[h.id]);
+  }
+  function collectSectionText(heading) {
+    let body = '';
+    let el = heading.nextElementSibling;
+    while (el && el.tagName !== 'H2' && el.tagName !== 'H3') {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('.think-a[hidden], .pm-hd-sprites, script, style').forEach(n => n.remove());
+      body += ' ' + (clone.textContent || '');
+      el = el.nextElementSibling;
+    }
+    return body;
+  }
+  function attachHeadingPokedrugSprites(art) {
+    if (!art || !draftOn('pmHeadingSprites') || !window.PHARMAMON_DATA || !window.PHARMAMON_ART) return;
+    art.querySelectorAll('.pm-hd-sprites').forEach(n => n.remove());
+    art.querySelectorAll('.has-pm-hd').forEach(n => n.classList.remove('has-pm-hd'));
+    const ART = window.PHARMAMON_ART;
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const hs = [...art.querySelectorAll('h2, h3')];
+    for (const h of hs) {
+      const titleTxt = h.textContent || '';
+      const bodyTxt = collectSectionText(h);
+      const fromTitle = findDrugsInText(titleTxt, 3);
+      const fromBody = findDrugsInText(bodyTxt, 3);
+      const merged = [];
+      const seen = new Set();
+      for (const p of [...fromTitle, ...fromBody]) {
+        if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); }
+        if (merged.length >= 3) break;
+      }
+      if (!merged.length) continue;
+      h.classList.add('has-pm-hd');
+      const wrap = document.createElement('span');
+      wrap.className = 'pm-hd-sprites';
+      wrap.setAttribute('contenteditable', 'false');
+      wrap.setAttribute('aria-label', 'ยาที่กล่าวถึงในหัวข้อนี้');
+      wrap.innerHTML = merged.map((p, idx) =>
+        `<button type="button" class="pm-hd-mon" data-pm-drug="${esc(p.id)}" style="animation-delay:-${(idx * 0.75).toFixed(2)}s" title="${esc(p.name)} (${esc(p.pkmRef)}) · คลิกดูการ์ดยา">${ART.renderPharmamonSVG(p, { isDark, showEmblems: false, showHalo: false })}</button>`
+      ).join('');
+      wrap.addEventListener('mousedown', e => { e.stopPropagation(); });
+      wrap.addEventListener('click', e => {
+        const btn = e.target.closest('[data-pm-drug]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openPokedrugDrug(btn.dataset.pmDrug);
+      });
+      h.appendChild(wrap);
+    }
   }
   [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor']].forEach(([sel, kind]) => {
     const btn = $(sel);
@@ -9495,7 +9681,14 @@
   addEventListener('hashchange', () => setTimeout(syncStudyPanel, 30));
   addEventListener('resize', () => { if (!spEl.hidden) spApplyWidth(); });
   spWideMQ.addEventListener('change', syncStudyPanel);
-  _onOwnerChange.push(syncStudyPanel);
+  _onOwnerChange.push(() => {
+    syncStudyPanel();
+    const art = $('article.content', view);
+    if (art) {
+      if (draftOn('pmHeadingSprites')) attachHeadingPokedrugSprites(art);
+      else { art.querySelectorAll('.pm-hd-sprites').forEach(n => n.remove()); art.querySelectorAll('.has-pm-hd').forEach(n => n.classList.remove('has-pm-hd')); }
+    }
+  });
 
   route();
   syncPokedrugDockUI();
