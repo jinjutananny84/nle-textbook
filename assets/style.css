@@ -1705,3 +1705,35 @@ body.draft-mac15-fix.focus.has-pm-dock:not(.has-chtree):not(.has-chtree-mini) .a
   }
 }
 
+
+/* ---------- Study Side Panel: Pokedrug / Doctor คู่กับเนื้อหา (owner draft: studySidePanel, จอคอมเท่านั้น) ---------- */
+.study-panel{display:none}
+@media (min-width: 961px){
+  body.has-study-panel .study-panel{display:flex;flex-direction:column;position:sticky;top:54px;height:calc(100vh - 54px);width:var(--sp-w,45vw);flex:0 0 var(--sp-w,45vw);border-right:1px solid var(--line);background:var(--bg);box-shadow:4px 0 18px -14px rgba(0,0,0,.45);z-index:30}
+  .study-panel-view{position:relative;flex:1;min-height:0;overflow:hidden;transform:translateZ(0)}
+  .study-panel-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+  .study-panel-tabs{display:flex;gap:4px}
+  .sp-tab,.sp-act{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;line-height:1.3}
+  .sp-act{padding:4px 9px}
+  .sp-tab.active{background:var(--accent);border-color:transparent;color:var(--accent-fg)}
+  .sp-tab:hover,.sp-act:hover{color:var(--fg,inherit);border-color:var(--muted)}
+  .study-panel-acts{display:flex;gap:4px}
+  .study-panel-body{height:100%;overflow:auto;overscroll-behavior:contain;padding:10px 12px 40px;container-type:inline-size}
+  .study-panel-grip{position:absolute;top:0;right:-5px;width:10px;height:100%;cursor:col-resize;z-index:4}
+  .study-panel-grip::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:44px;margin-top:-22px;border-radius:2px;background:var(--line);transition:background .15s}
+  .study-panel-grip:hover::after,body.sp-resizing .study-panel-grip::after{background:var(--accent,#2563eb)}
+  body.sp-resizing{cursor:col-resize;user-select:none}
+  body.sp-resizing .study-panel-body{pointer-events:none}
+  /* สารบัญบทหลบเป็นเมนู ☰ เมื่อแผงเปิด เพื่อให้เนื้อหามีที่พอ */
+  body.has-study-panel #menuBtn{display:inline-flex}
+  body.has-study-panel .sidebar{position:fixed;left:0;top:0;height:100%;z-index:60;transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--shadow);padding-top:max(10px,env(safe-area-inset-top))}
+  body.has-study-panel.nav-open .sidebar{transform:none}
+  body.has-study-panel.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55}
+  body.has-study-panel .pm-side-host,body.has-study-panel .hd-drawer-host{display:none!important}
+  body.has-study-panel.reef-open .main{padding-right:132px}
+  body.has-study-panel .main{padding:22px 32px 90px 28px}
+  body.has-study-panel .main>*{margin-right:0}
+  /* เนื้อหา Pokedrug / Doctor ในแผงแคบ */
+  .study-panel-body .pm-wrap,.study-panel-body .dm-wrap{max-width:none!important;margin:0!important}
+  .study-panel-body .pm-grid,.study-panel-body .pm-grid-6,.study-panel-body .pm-grid-6.is-relaxed,.study-panel-body .pm-evo-grid-6,.study-panel-body .pm-evo-grid-6.is-relaxed{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important}
+}
