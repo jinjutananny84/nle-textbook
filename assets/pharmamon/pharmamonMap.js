@@ -15,16 +15,15 @@
     { id: 'tb',          sys: 'antimicrobials', name: 'ป่ามรกตวัณโรค & เรื้อน',short: 'TB & Leprosy', color: '#10b981', x: 78.8, y: 45.5, champ: 'tb-rif' },
     { id: 'repro_endo',  sys: 'repro_endo',     name: 'สวนกุหลาบฮอร์โมน',     short: 'Repro & Endo', color: '#f472b6', x: 16.8, y: 74.5, champ: 'repro-cocs' },
     { id: 'respiratory', sys: 'respiratory',    name: 'วิหารสายลมหายใจ',      short: 'Respiratory',  color: '#2dd4bf', x: 42.2, y: 72.5, champ: 'resp-beta2' },
-    { id: 'cns',         sys: 'cns',            name: 'วิหารดาราประสาท',      short: 'CNS & Psych',  color: '#a78bfa', x: 68.2, y: 73.5, champ: 'cns-pcm' }
+    { id: 'cns',         sys: 'cns',            name: 'วิหารดาราประสาท',      short: 'CNS & Psych',  color: '#a78bfa', x: 68.2, y: 73.5, champ: 'cns-pcm' },
+    { id: 'msk_immuno',  sys: 'msk_immuno',     name: 'ป้อมกระดูก ภูมิฯ & โลหิต', short: 'MSK · Immuno · Heme', color: '#fb923c', x: 88.5, y: 69.5, champ: 'msk-colchicine' }
   ];
   const COUNTRY_BY_ID = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
 
   const FUTURE_CHAPTERS = [
     { code: 'CVS', x: 30.2, y: 89.0 },
     { code: 'Renal', x: 53.5, y: 89.0 },
-    { code: 'GI', x: 85.2, y: 76.5 },
-    { code: 'Hemato', x: 91.5, y: 63.5 },
-    { code: 'MSK/Derm', x: 91.5, y: 47.5 }
+    { code: 'GI', x: 84.5, y: 87.5 }
   ];
 
   let _uid = 0;

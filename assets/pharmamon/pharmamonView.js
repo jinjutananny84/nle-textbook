@@ -9,7 +9,8 @@
     { id: 'antimicrobials', label: 'S1 · Antimicrobials', short: 'S1 · Antimicrobials', color: '#10b981', groups: ['cellwall','protein','dna_folate','abx_extra','tb','fungal','viral','parasite'] },
     { id: 'respiratory', label: 'S2 · Respiratory', short: 'S2 · Respiratory', color: '#38bdf8', groups: ['respiratory'] },
     { id: 'cns', label: 'S3 · CNS & Psych', short: 'S3 · CNS & Psych', color: '#a78bfa', groups: ['cns'] },
-    { id: 'repro_endo', label: 'S4 · Repro & Endo', short: 'S4 · Repro & Endo', color: '#f472b6', groups: ['repro_endo'] }
+    { id: 'repro_endo', label: 'S4 · Repro & Endo', short: 'S4 · Repro & Endo', color: '#f472b6', groups: ['repro_endo'] },
+    { id: 'msk_immuno', label: 'S5 · MSK · Immuno · Heme', short: 'S5 · MSK/Immuno/Heme', color: '#fb923c', groups: ['msk_immuno'] }
   ];
 
   // Master Antibiotic Spectrum Table (23 Core Drugs × 14 Pathogen Columns)

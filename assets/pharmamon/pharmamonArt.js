@@ -128,7 +128,27 @@
     'endo-t4':            [{ x: 148, y: 92 }, { x: 72, y: 134 }],
     'endo-antithyroid':   [{ x: 148, y: 88 }, { x: 94, y: 138 }],
     'endo-steroids':      [{ x: 148, y: 86 }, { x: 72, y: 134 }],
-    'endo-dm':            [{ x: 72, y: 96 }, { x: 148, y: 96 }, { x: 110, y: 148 }]
+    'endo-dm':            [{ x: 72, y: 96 }, { x: 148, y: 96 }, { x: 110, y: 148 }],
+    'msk-colchicine':     [{ x: 110, y: 134 }, { x: 150, y: 86 }],
+    'msk-xoi':            [{ x: 148, y: 86 }, { x: 72, y: 126 }],
+    'msk-uricosuric':     [{ x: 148, y: 106 }, { x: 72, y: 122 }],
+    'msk-bisphos':        [{ x: 148, y: 86 }, { x: 74, y: 134 }],
+    'msk-mtx':            [{ x: 148, y: 84 }, { x: 72, y: 112 }, { x: 146, y: 140 }],
+    'msk-hcq':            [{ x: 148, y: 84 }, { x: 74, y: 132 }],
+    'msk-ssz-lef':        [{ x: 72, y: 106 }, { x: 148, y: 106 }],
+    'msk-relax':          [{ x: 148, y: 86 }, { x: 74, y: 134 }],
+    'msk-cni':            [{ x: 74, y: 130 }, { x: 148, y: 92 }],
+    'msk-mmf-aza':        [{ x: 74, y: 126 }, { x: 148, y: 92 }],
+    'msk-biologics':      [{ x: 74, y: 106 }, { x: 148, y: 106 }],
+    'heme-iron':          [{ x: 74, y: 126 }, { x: 148, y: 92 }],
+    'heme-folate-b12':    [{ x: 148, y: 96 }, { x: 74, y: 126 }],
+    'heme-epo':           [{ x: 148, y: 92 }, { x: 74, y: 132 }],
+    'heme-gcsf':          [{ x: 74, y: 128 }, { x: 148, y: 90 }],
+    'msk-nsaid-nonsel':   [{ x: 74, y: 126 }, { x: 148, y: 92 }],
+    'msk-nsaid-potent':   [{ x: 148, y: 88 }, { x: 74, y: 128 }],
+    'msk-cox2':           [{ x: 148, y: 88 }, { x: 74, y: 130 }],
+    'msk-topical':        [{ x: 148, y: 96 }, { x: 74, y: 130 }],
+    'msk-neuropathic':    [{ x: 148, y: 86 }, { x: 74, y: 132 }]
   };
 
   // Soft complementary translucent halos ONLY for same-color cards
@@ -140,7 +160,8 @@
     'acyl': '#fef08a', 'foscarnet': '#fef08a', 'artemisinin': '#7dd3fc', 'helminth': '#7dd3fc', 'pcp-toxo': '#7dd3fc',
     'resp-beta2': '#fef08a', 'resp-ics': '#fde68a', 'resp-antihistamine': '#fef08a',
     'cns-valproate': '#5eead4', 'cns-bzd': '#fef08a', 'cns-ap': '#5eead4', 'cns-lamo': '#7dd3fc',
-    'repro-cocs': '#7dd3fc', 'repro-ovulation': '#5eead4', 'endo-antithyroid': '#fef08a', 'endo-dm': '#fef08a'
+    'repro-cocs': '#7dd3fc', 'repro-ovulation': '#5eead4', 'endo-antithyroid': '#fef08a', 'endo-dm': '#fef08a',
+    'msk-colchicine': '#7dd3fc', 'msk-xoi': '#7dd3fc', 'msk-ssz-lef': '#7dd3fc', 'heme-gcsf': '#7dd3fc'
   };
 
   function pedestal(accent, isDark) {
@@ -378,6 +399,47 @@
         return `<circle cx="150" cy="116" r="26" fill="#cbd5e1" opacity="0.82"/><polygon points="110,88 74,162 146,162" fill="#b45309"/><circle cx="110" cy="96" r="30" fill="#92400e"/><polygon points="90,54 110,32 130,54 122,68 98,68" fill="#fbbf24"/><circle cx="110" cy="78" r="21" fill="#f8fafc"/><polygon points="88,84 110,96 132,84 124,96 96,96" fill="#dc2626"/><circle class="pm-wink" cx="102" cy="76" r="3" fill="#1e293b"/><circle cx="118" cy="76" r="3" fill="#1e293b"/>`;
       case 'endo-dm': // Audino
         return `<ellipse cx="74" cy="92" rx="14" ry="22" transform="rotate(-24 74 92)" fill="#f9a8d4"/><ellipse cx="146" cy="92" rx="14" ry="22" transform="rotate(24 146 92)" fill="#f472b6"/><ellipse cx="110" cy="126" rx="34" ry="38" fill="#fbcfe8"/><ellipse cx="110" cy="134" rx="22" ry="26" fill="#fef9c3"/><circle cx="110" cy="78" r="24" fill="#fbcfe8"/><ellipse cx="110" cy="84" rx="16" ry="12" fill="#fef9c3"/><circle class="pm-wink" cx="101" cy="78" r="3.4" fill="#0284c7"/><circle cx="119" cy="78" r="3.4" fill="#0284c7"/>`;
+      // ================= MSK, IMMUNOLOGY & HEMATOLOGY + NSAIDS (SET 5) =================
+      case 'msk-colchicine': // Cubone
+        return `<polygon points="110,92 80,162 140,162" fill="#b45309"/><ellipse cx="110" cy="134" rx="20" ry="22" fill="#fef3c7" opacity="0.9"/><rect x="136" y="104" width="10" height="44" rx="5" fill="#f8fafc" transform="rotate(24 141 126)"/><circle cx="110" cy="76" r="24" fill="#f8fafc"/><polygon points="88,60 76,38 98,56" fill="#e2e8f0"/><polygon points="132,60 144,38 122,56" fill="#cbd5e1"/><polygon class="pm-wink" points="94,76 105,80 96,84" fill="#1e293b"/><polygon points="126,76 115,80 124,84" fill="#1e293b"/>`;
+      case 'msk-xoi': // Growlithe & Typhlosion
+        return `<circle cx="76" cy="134" r="26" fill="#fb923c"/><circle cx="76" cy="96" r="18" fill="#fb923c"/><circle cx="76" cy="108" r="12" fill="#fef3c7"/><circle class="pm-wink" cx="70" cy="94" r="2.4" fill="#1e293b"/><polygon points="146,56 122,94 170,94" fill="#ef4444"/><polygon points="146,66 130,94 162,94" fill="#fde047"/><polygon points="146,84 122,162 170,162" fill="#1e3a8a"/><ellipse cx="146" cy="130" rx="16" ry="26" fill="#fef3c7"/><circle cx="146" cy="84" r="17" fill="#1e3a8a"/><circle cx="141" cy="82" r="2.4" fill="#ef4444"/>`;
+      case 'msk-uricosuric': // Blastoise
+        return `<rect x="74" y="42" width="14" height="32" rx="4" fill="#cbd5e1" transform="rotate(-18 81 58)"/><rect x="132" y="42" width="14" height="32" rx="4" fill="#94a3b8" transform="rotate(18 139 58)"/><circle cx="110" cy="124" r="46" fill="#92400e"/><circle cx="110" cy="126" r="38" fill="#2563eb"/><ellipse cx="110" cy="132" rx="26" ry="30" fill="#fef3c7"/><circle cx="110" cy="76" r="24" fill="#3b82f6"/><circle class="pm-wink" cx="100" cy="75" r="3" fill="#1e293b"/><circle cx="120" cy="75" r="3" fill="#1e293b"/>`;
+      case 'msk-bisphos': // Marowak
+        return `<rect x="138" y="88" width="10" height="62" rx="5" fill="#f8fafc" transform="rotate(18 143 119)"/><polygon points="110,88 76,162 144,162" fill="#a16207"/><ellipse cx="110" cy="132" rx="22" ry="24" fill="#fef3c7" opacity="0.9"/><polygon points="86,62 72,34 100,56" fill="#f8fafc"/><polygon points="134,62 148,34 120,56" fill="#e2e8f0"/><polygon points="84,78 110,54 136,78 124,96 96,96" fill="#f8fafc"/><polygon class="pm-wink" points="94,76 104,80 96,83" fill="#dc2626"/><polygon points="126,76 116,80 124,83" fill="#dc2626"/>`;
+      case 'msk-mtx': // Nidoking
+        return `<polygon points="110,72 72,162 148,162" fill="#7c3aed"/><ellipse cx="110" cy="134" rx="24" ry="26" fill="#e2e8f0" opacity="0.88"/><polygon points="92,62 72,30 104,56" fill="#6d28d9"/><polygon points="128,62 148,30 116,56" fill="#5b21b6"/><polygon points="110,36 102,62 118,62" fill="#f8fafc"/><circle cx="110" cy="74" r="22" fill="#8b5cf6"/><polygon class="pm-wink" points="96,72 106,76 98,79" fill="#f43f5e"/><polygon points="124,72 114,76 122,79" fill="#f43f5e"/>`;
+      case 'msk-hcq': // Golduck
+        return `<polygon points="110,78 78,162 142,162" fill="#0284c7"/><polygon points="98,52 90,30 106,50" fill="#0369a1"/><polygon points="110,50 110,26 116,50" fill="#0284c7"/><polygon points="122,52 130,30 114,50" fill="#0369a1"/><circle cx="110" cy="72" r="22" fill="#38bdf8"/><circle cx="110" cy="60" r="5" fill="#f43f5e"/><polygon points="100,80 110,94 120,80" fill="#bae6fd"/><circle class="pm-wink" cx="101" cy="72" r="3" fill="#f43f5e"/><circle cx="119" cy="72" r="3" fill="#f43f5e"/>`;
+      case 'msk-ssz-lef': // Ponyta & Rapidash
+        return `<polygon points="74,64 56,96 92,96" fill="#f97316"/><polygon points="74,92 56,158 92,158" fill="#fef3c7"/><circle cx="74" cy="96" r="16" fill="#fef9c3"/><circle class="pm-wink" cx="69" cy="95" r="2.2" fill="#1e293b"/><polygon points="144,44 124,86 164,86" fill="#ef4444"/><polygon points="144,54 132,86 156,86" fill="#fde047"/><polygon points="144,82 122,162 166,162" fill="#fef9c3"/><polygon points="144,46 140,68 148,68" fill="#cbd5e1"/><circle cx="144" cy="84" r="18" fill="#fef3c7"/><circle cx="139" cy="83" r="2.4" fill="#dc2626"/>`;
+      case 'msk-relax': // Komala
+        return `<circle cx="74" cy="84" r="18" fill="#94a3b8"/><circle cx="146" cy="84" r="18" fill="#94a3b8"/><circle cx="74" cy="84" r="10" fill="#f8fafc"/><circle cx="146" cy="84" r="10" fill="#f8fafc"/><rect x="74" y="136" width="72" height="22" rx="11" fill="#78350f"/><circle cx="110" cy="110" r="34" fill="#cbd5e1"/><ellipse cx="110" cy="112" rx="10" ry="14" fill="#334155"/><line x1="94" y1="104" x2="101" y2="104" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><line x1="119" y1="104" x2="126" y2="104" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>`;
+      case 'msk-cni': // Metagross
+        return `<rect x="48" y="122" width="32" height="16" rx="8" fill="#475569" transform="rotate(-24 64 130)"/><rect x="140" y="122" width="32" height="16" rx="8" fill="#334155" transform="rotate(24 156 130)"/><ellipse cx="110" cy="114" rx="46" ry="34" fill="#38bdf8"/><path d="M84,96 L136,132 M136,96 L84,132" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/><circle class="pm-wink" cx="94" cy="114" r="4" fill="#ef4444"/><circle cx="126" cy="114" r="4" fill="#ef4444"/>`;
+      case 'msk-mmf-aza': // Mimikyu
+        return `<polygon points="94,76 68,32 104,64" fill="#fef08a"/><polygon points="74,43 68,32 82,42" fill="#1e293b"/><polygon points="126,76 154,48 118,68" fill="#fde047"/><polygon points="145,56 154,48 139,58" fill="#1e293b"/><polygon points="110,88 76,162 144,162" fill="#fef3c7"/><circle cx="110" cy="84" r="26" fill="#fef9c3"/><circle cx="101" cy="124" r="3.5" fill="#fde047"/><circle cx="119" cy="124" r="3.5" fill="#fde047"/><circle class="pm-wink" cx="98" cy="82" r="3" fill="#1e293b"/><circle cx="122" cy="82" r="3" fill="#1e293b"/><circle cx="90" cy="90" r="4" fill="#f97316" opacity="0.7"/><circle cx="130" cy="90" r="4" fill="#f97316" opacity="0.7"/>`;
+      case 'msk-biologics': // Scizor
+        return `<polygon points="98,96 42,66 56,120" fill="#e2e8f0" opacity="0.65"/><polygon points="122,96 178,66 164,120" fill="#cbd5e1" opacity="0.65"/><circle cx="58" cy="118" r="16" fill="#dc2626"/><circle cx="162" cy="118" r="16" fill="#b91c1c"/><polygon points="110,74 80,162 140,162" fill="#ef4444"/><polygon points="96,58 84,32 106,54" fill="#dc2626"/><polygon points="124,58 136,32 114,54" fill="#b91c1c"/><circle cx="110" cy="70" r="20" fill="#ef4444"/><polygon class="pm-wink" points="98,68 107,72 99,74" fill="#fde047"/><polygon points="122,68 113,72 121,74" fill="#fde047"/>`;
+      case 'heme-iron': // Steelix
+        return `<circle cx="154" cy="144" r="16" fill="#475569"/><circle cx="132" cy="132" r="22" fill="#64748b"/><circle cx="100" cy="138" r="24" fill="#94a3b8"/><polygon points="74,64 134,64 126,108 82,108" fill="#cbd5e1"/><rect x="86" y="96" width="36" height="10" rx="3" fill="#f8fafc"/><polygon class="pm-wink" points="88,76 100,82 90,85" fill="#ef4444"/><polygon points="120,76 108,82 118,85" fill="#ef4444"/>`;
+      case 'heme-folate-b12': // Happiny & Cresselia
+        return `<circle cx="74" cy="128" r="28" fill="#fbcfe8"/><ellipse cx="74" cy="136" rx="14" ry="12" fill="#ffffff"/><circle cx="74" cy="96" r="10" fill="#f472b6"/><circle class="pm-wink" cx="67" cy="122" r="2.4" fill="#1e293b"/><circle cx="81" cy="122" r="2.4" fill="#1e293b"/><path d="M126,74 A28,28 0 1 1 164,104 A20,20 0 1 0 126,74 Z" fill="#fde047"/><ellipse cx="146" cy="124" rx="22" ry="34" fill="#f9a8d4"/><ellipse cx="146" cy="126" rx="14" ry="24" fill="#7dd3fc" opacity="0.85"/><circle cx="142" cy="92" r="2.4" fill="#1e293b"/>`;
+      case 'heme-epo': // Raikou
+        return `<circle cx="110" cy="88" r="32" fill="#7c3aed" opacity="0.72"/><polygon points="110,92 74,162 146,162" fill="#facc15"/><polygon points="84,122 104,128 84,134" fill="#1e293b" opacity="0.78"/><polygon points="136,122 116,128 136,134" fill="#1e293b" opacity="0.78"/><polygon points="88,68 110,48 132,68 124,90 96,90" fill="#38bdf8"/><circle cx="110" cy="78" r="20" fill="#fde047"/><circle class="pm-wink" cx="101" cy="76" r="3" fill="#dc2626"/><circle cx="119" cy="76" r="3" fill="#dc2626"/>`;
+      case 'heme-gcsf': // Hitmonlee
+        return `<rect x="86" y="148" width="14" height="30" rx="7" fill="#b45309"/><rect x="120" y="148" width="14" height="30" rx="7" fill="#d97706"/><ellipse cx="110" cy="110" rx="34" ry="44" fill="#d97706"/><polygon points="86,96 110,104 134,96 128,110 92,110" fill="#1e293b"/><circle class="pm-wink" cx="99" cy="103" r="3" fill="#f8fafc"/><circle cx="121" cy="103" r="3" fill="#f8fafc"/>`;
+      case 'msk-nsaid-nonsel': // Graveler
+        return `<circle cx="110" cy="112" r="44" fill="#78716c"/><polygon points="76,94 110,74 144,94 110,116" fill="#a8a29e" opacity="0.72"/><rect x="46" y="96" width="24" height="12" rx="6" fill="#78716c"/><rect x="150" y="96" width="24" height="12" rx="6" fill="#57534e"/><circle class="pm-wink" cx="98" cy="102" r="3.4" fill="#1e293b"/><circle cx="122" cy="102" r="3.4" fill="#1e293b"/>`;
+      case 'msk-nsaid-potent': // Tyranitar
+        return `<polygon points="110,66 68,162 152,162" fill="#15803d"/><polygon points="110,94 90,144 130,144" fill="#38bdf8" opacity="0.82"/><polygon points="94,52 102,28 110,50" fill="#16a34a"/><polygon points="110,50 118,28 126,52" fill="#15803d"/><circle cx="110" cy="70" r="22" fill="#22c55e"/><polygon class="pm-wink" points="98,68 107,72 99,74" fill="#1e293b"/><polygon points="122,68 113,72 121,74" fill="#1e293b"/>`;
+      case 'msk-cox2': // Rhydon
+        return `<polygon points="110,68 72,162 148,162" fill="#94a3b8"/><ellipse cx="110" cy="134" rx="24" ry="26" fill="#e2e8f0" opacity="0.85"/><polygon points="110,30 100,66 120,66" fill="#f8fafc"/><circle cx="110" cy="76" r="22" fill="#cbd5e1"/><circle class="pm-wink" cx="101" cy="76" r="3" fill="#dc2626"/><circle cx="119" cy="76" r="3" fill="#dc2626"/>`;
+      case 'msk-topical': // Sandshrew
+        return `<ellipse cx="110" cy="126" rx="36" ry="38" fill="#fde047"/><ellipse cx="110" cy="136" rx="22" ry="24" fill="#fef9c3"/><circle cx="110" cy="82" r="24" fill="#facc15"/><path d="M88,108 L132,108 M84,124 L136,124" stroke="#ca8a04" stroke-width="2" stroke-opacity="0.45"/><circle class="pm-wink" cx="100" cy="80" r="3.2" fill="#1e293b"/><circle cx="120" cy="80" r="3.2" fill="#1e293b"/>`;
+      case 'msk-neuropathic': // Magneton
+        return `<circle cx="110" cy="74" r="22" fill="#cbd5e1"/><circle cx="80" cy="124" r="22" fill="#94a3b8"/><circle cx="140" cy="124" r="22" fill="#cbd5e1"/><circle cx="110" cy="74" r="9" fill="#ffffff"/><circle class="pm-wink" cx="110" cy="74" r="3.2" fill="#1e293b"/><circle cx="80" cy="124" r="9" fill="#ffffff"/><circle cx="80" cy="124" r="3.2" fill="#1e293b"/><circle cx="140" cy="124" r="9" fill="#ffffff"/><circle cx="140" cy="124" r="3.2" fill="#1e293b"/>`;
       default: return `<circle cx="110" cy="110" r="36" fill="#5eead4"/>`;
     }
   }
@@ -415,6 +477,10 @@
         return `<circle cx="110" cy="96" r="66" fill="#f472b6" opacity="0.3" class="pm-boss-aura"/><polygon points="110,56 64,162 156,162" fill="#831843"/><polygon points="110,74 84,162 136,162" fill="#db2777" opacity="0.82"/><circle cx="110" cy="72" r="22" fill="#9d174d"/><circle cx="102" cy="72" r="5.5" fill="#38bdf8" opacity="0.6" class="pm-pulse"/><circle class="pm-wink" cx="102" cy="72" r="2.5" fill="#e0f2fe"/><circle cx="118" cy="72" r="5.5" fill="#38bdf8" opacity="0.6" class="pm-pulse"/><circle cx="118" cy="72" r="2.5" fill="#e0f2fe"/>`;
       case 'b-thyroid-dka':
         return `<circle cx="110" cy="96" r="66" fill="#f97316" opacity="0.32" class="pm-boss-aura"/><polygon points="110,28 138,74 166,86 132,114 142,160 110,136 78,160 88,114 54,86 82,74" fill="#7c2d12"/><circle cx="110" cy="86" r="22" fill="#c2410c"/><circle cx="102" cy="84" r="6" fill="#fef08a" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="102" cy="84" r="2.6" fill="#fef08a"/><circle cx="118" cy="84" r="6" fill="#fef08a" opacity="0.65" class="pm-pulse"/><circle cx="118" cy="84" r="2.6" fill="#fef08a"/>`;
+      case 'b-gout-dmard':
+        return `<circle cx="110" cy="96" r="66" fill="#fb923c" opacity="0.3" class="pm-boss-aura"/><polygon points="110,48 64,162 156,162" fill="#451a03"/><polygon points="110,72 84,162 136,162" fill="#b45309" opacity="0.85"/><circle cx="110" cy="74" r="22" fill="#78350f"/><circle cx="101" cy="73" r="5.5" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="73" r="2.6" fill="#fde047"/><circle cx="119" cy="73" r="5.5" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="73" r="2.6" fill="#fde047"/>`;
+      case 'b-heme-anemia':
+        return `<circle cx="110" cy="96" r="66" fill="#f43f5e" opacity="0.32" class="pm-boss-aura"/><polygon points="110,42 150,92 134,162 86,162 70,92" fill="#881337"/><circle cx="110" cy="82" r="22" fill="#be123c"/><circle cx="101" cy="80" r="6" fill="#5eead4" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="80" r="2.6" fill="#e0f2fe"/><circle cx="119" cy="80" r="6" fill="#5eead4" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="80" r="2.6" fill="#e0f2fe"/>`;
       default:
         return `<circle cx="110" cy="110" r="36" fill="#a855f7"/>`;
     }
