@@ -40,23 +40,31 @@
       zoomType: ''
     };
 
-    /* จำตำแหน่งล่าสุด (owner draft: studySidePanel) — เปิดใหม่กลับไปที่การ์ดโรค/ตัวกรองเดิม */
-    const REMEMBER_KEYS = ['system', 'neuroGroup', 'mskGroup', 'subGroup', 'symptom', 'q', 'openCardId'];
-    if (ctx.remember && S.doctorLast && typeof S.doctorLast === 'object') {
-      REMEMBER_KEYS.forEach(k => { if (k in S.doctorLast) ui[k] = S.doctorLast[k]; });
+    /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่การ์ดโรค/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
+    const REMEMBER_KEYS = ['system', 'neuroGroup', 'mskGroup', 'subGroup', 'symptom', 'q', 'openCardId', 'lastCardId'];
+    const LP_KEY = 'nle-tb-lastpos';
+    const readLP = () => { try { return JSON.parse(localStorage.getItem(LP_KEY) || '{}') || {}; } catch (_) { return {}; } };
+    const remember = ctx.remember !== false;
+    ui.lastCardId = '';
+    if (remember) {
+      const saved = readLP().doctor || S.doctorLast;
+      if (saved && typeof saved === 'object') REMEMBER_KEYS.forEach(k => { if (k in saved) ui[k] = saved[k]; });
+      if (ui.lastCardId && !cards.some(c => c.id === ui.lastCardId)) ui.lastCardId = '';
       if (ui.openCardId && !cards.some(c => c.id === ui.openCardId)) ui.openCardId = '';
+      // เปิดกลับไปที่การ์ดโรคล่าสุดเสมอ แม้ตอนออกจะกดกลับหน้ารวมไปแล้ว
+      if (!ui.openCardId && ui.lastCardId) ui.openCardId = ui.lastCardId;
       if (focusCardId && cards.some(c => c.id === focusCardId)) ui.openCardId = focusCardId;
     }
     let _lastSnap = '';
     function rememberUI() {
-      if (!ctx.remember) return;
+      if (!remember) return;
+      if (ui.openCardId) ui.lastCardId = ui.openCardId;
       const snap = {};
       REMEMBER_KEYS.forEach(k => { snap[k] = ui[k]; });
       const js = JSON.stringify(snap);
       if (js === _lastSnap) return;
-      const first = !_lastSnap;
       _lastSnap = js;
-      if (first && JSON.stringify(S.doctorLast || {}) === js) return;
+      try { const lp = readLP(); lp.doctor = snap; localStorage.setItem(LP_KEY, JSON.stringify(lp)); } catch (_) {}
       S.doctorLast = snap;
       saveState();
     }

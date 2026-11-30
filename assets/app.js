@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v161</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v162</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3838,7 +3838,7 @@
         save,
         onThemeChange: () => { vHome(); if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); },
         onPickCountry: () => { location.hash = '#/pokedrug'; },
-        onPickDrug: () => { location.hash = '#/pokedrug'; }
+        onPickDrug: id => { location.hash = id ? '#/pokedrug?drug=' + encodeURIComponent(id) : '#/pokedrug'; }
       });
     }
     if (!useIslands) bindPlan();
@@ -5201,7 +5201,7 @@
           window.PHARMAMON_VIEW.renderPharmamonPage(view, {
             state: S,
             save,
-            remember: draftOn('studySidePanel'),
+            focusDrugId: params.get('drug') || '',
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
         } else {
@@ -5219,7 +5219,6 @@
             state: S,
             save,
             chapters: loadedCH(),
-            remember: draftOn('studySidePanel'),
             focusCardId: params.get('card') || ''
           });
         } else {
@@ -9340,7 +9339,7 @@
       save,
       onThemeChange: syncPokedrugDockUI,
       onPickCountry: () => { _pmDrawerOpen = false; syncPokedrugDockUI(); location.hash = '#/pokedrug'; },
-      onPickDrug: () => { _pmDrawerOpen = false; syncPokedrugDockUI(); location.hash = '#/pokedrug'; }
+      onPickDrug: id => { _pmDrawerOpen = false; syncPokedrugDockUI(); location.hash = id ? '#/pokedrug?drug=' + encodeURIComponent(id) : '#/pokedrug'; }
     });
   }
   $('#pmSideDock', pmSideHost).onclick = () => {

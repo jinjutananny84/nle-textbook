@@ -231,24 +231,40 @@
       openEvo: {}
     };
 
-    /* จำตำแหน่งล่าสุด (owner draft: studySidePanel) — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิม */
-    const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId'];
-    if (ctx.remember && S.pokedrugLast && typeof S.pokedrugLast === 'object') {
-      REMEMBER_KEYS.forEach(k => { if (k in S.pokedrugLast) ui[k] = S.pokedrugLast[k]; });
+    /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
+    const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId'];
+    const LP_KEY = 'nle-tb-lastpos';
+    const readLP = () => { try { return JSON.parse(localStorage.getItem(LP_KEY) || '{}') || {}; } catch (_) { return {}; } };
+    const remember = ctx.remember !== false;
+    ui.lastDrugId = null;
+    ui.lastBossId = null;
+    if (remember) {
+      const saved = readLP().pokedrug || S.pokedrugLast;
+      if (saved && typeof saved === 'object') REMEMBER_KEYS.forEach(k => { if (k in saved) ui[k] = saved[k]; });
+      if (ui.lastDrugId && !D.byId[ui.lastDrugId]) ui.lastDrugId = null;
+      if (ui.lastBossId && !(D.bossById && D.bossById[ui.lastBossId])) ui.lastBossId = null;
       if (ui.modalId && !D.byId[ui.modalId]) ui.modalId = null;
       if (ui.bossModalId && !(D.bossById && D.bossById[ui.bossModalId])) ui.bossModalId = null;
+      // เปิดกลับไปที่ยา/บอสตัวล่าสุดเสมอ แม้ตอนออกจะกดปิดการ์ดไปแล้ว
+      if (!ui.modalId && !ui.bossModalId) {
+        if (ui.lastBossId && saved && saved.lastKind === 'boss') ui.bossModalId = ui.lastBossId;
+        else if (ui.lastDrugId) ui.modalId = ui.lastDrugId;
+      }
       if (ui.tab === 'drill') buildDrillQuestion();
     }
+    if (ctx.focusDrugId && D.byId[ctx.focusDrugId]) { ui.modalId = ctx.focusDrugId; ui.bossModalId = null; }
     let _lastSnap = '';
+    let _lastKind = 'drug';
     function rememberUI() {
-      if (!ctx.remember) return;
-      const snap = {};
+      if (!remember) return;
+      if (ui.modalId) { ui.lastDrugId = ui.modalId; _lastKind = 'drug'; }
+      if (ui.bossModalId) { ui.lastBossId = ui.bossModalId; _lastKind = 'boss'; }
+      const snap = { lastKind: _lastKind };
       REMEMBER_KEYS.forEach(k => { snap[k] = ui[k]; });
       const js = JSON.stringify(snap);
       if (js === _lastSnap) return;
-      const first = !_lastSnap;
       _lastSnap = js;
-      if (first && JSON.stringify(S.pokedrugLast || {}) === js) return;
+      try { const lp = readLP(); lp.pokedrug = snap; localStorage.setItem(LP_KEY, JSON.stringify(lp)); } catch (_) {}
       S.pokedrugLast = snap;
       saveState();
     }
