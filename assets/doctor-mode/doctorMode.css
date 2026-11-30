@@ -1,31 +1,42 @@
-/* Doctor Mode — Collectible Clinical ID Cards (Style B Dark Obsidian Glass + Style C Light Monument Ivory) */
+/* Doctor Mode — 2-Col Compact ID Grid + Full 3-Zone Detail (Style B Dark Obsidian Glass + Style C Light Monument Ivory) */
 
 @keyframes dmFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2.5px); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 @keyframes dmPulse {
   0%, 100% { opacity: 0.58; }
   50% { opacity: 1; }
 }
+@keyframes dmWink {
+  0%, 100% { opacity: 0.18; transform: translateY(0px) scale(0.75); }
+  50% { opacity: 0.95; transform: translateY(-2.5px) scale(1.12); }
+}
 
-.dm-float { animation: dmFloat 3.6s ease-in-out infinite; }
-.dm-pulse { animation: dmPulse 2.3s ease-in-out infinite; }
+.dm-float { animation: dmFloat 4.2s ease-in-out infinite; }
+.dm-pulse { animation: dmPulse 2.4s ease-in-out infinite; }
+.dm-wink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dmWink 4.6s ease-in-out infinite;
+}
 
 .dm-wrap {
   max-width: 1180px;
   margin: 0 auto;
   padding-bottom: 52px;
+  color: var(--fg);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (uses site's real --surface / --surface2 / --fg / --line tokens for crisp Dark & Light contrast) ---------- */
 .dm-hero {
-  background: var(--card, #ffffff);
-  border: 1px solid var(--line, rgba(15, 23, 42, 0.1));
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 20px 22px 18px;
   margin-bottom: 20px;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--shadow);
 }
 
 .dm-hero-top {
@@ -53,8 +64,8 @@
   color: #7dd3fc;
 }
 
-.dm-hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
-.dm-hero p { margin: 0; font-size: 14px; color: var(--muted, #64748b); max-width: 680px; }
+.dm-hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; color: var(--fg); }
+.dm-hero p { margin: 0; font-size: 14px; color: var(--muted); max-width: 680px; }
 
 .dm-hero-controls {
   display: flex;
@@ -66,8 +77,9 @@
 
 .dm-progress-box {
   width: 100%;
-  background: var(--bg, #f8fafc);
-  border: 1px solid var(--line, rgba(15, 23, 42, 0.08));
+  background: var(--surface2);
+  color: var(--fg);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 8px 12px;
 }
@@ -80,9 +92,9 @@
 .dm-theme-btn {
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1.5px solid var(--line, rgba(15, 23, 42, 0.14));
-  background: var(--bg, #f8fafc);
-  color: var(--ink, #0f172a);
+  border: 1.5px solid var(--line);
+  background: var(--surface2);
+  color: var(--fg);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -94,8 +106,9 @@
   gap: 7px;
   padding: 7px 13px;
   border-radius: 999px;
-  border: 1.5px solid var(--line, rgba(15, 23, 42, 0.14));
-  background: var(--bg, #f8fafc);
+  border: 1.5px solid var(--line);
+  background: var(--surface2);
+  color: var(--fg);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -112,41 +125,115 @@
   flex: 1 1 240px;
   padding: 9px 14px;
   border-radius: 12px;
-  border: 1px solid var(--line, rgba(15, 23, 42, 0.14));
-  background: var(--bg, #f8fafc);
-  color: var(--ink, #0f172a);
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--fg);
   font-size: 14px;
 }
 .dm-filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
 .dm-chip {
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid var(--line, rgba(15, 23, 42, 0.12));
-  background: var(--bg, #f8fafc);
-  color: var(--ink, #0f172a);
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--fg);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
-.dm-chip.on { background: var(--ink, #0f172a); color: var(--card, #ffffff); border-color: transparent; }
+.dm-chip.on { background: var(--fg); color: var(--surface); border-color: transparent; }
 
 .dm-symptom-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.dm-symptom-bar small { font-size: 12px; color: var(--muted, #64748b); margin-right: 4px; }
+.dm-symptom-bar small { font-size: 12px; color: var(--muted); margin-right: 4px; }
 .dm-sym-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--line, rgba(15, 23, 42, 0.1));
+  border: 1px solid var(--line);
   background: transparent;
-  color: var(--muted, #64748b);
+  color: var(--muted);
   font-size: 12px;
   cursor: pointer;
 }
 .dm-sym-chip.on { background: rgba(14, 165, 233, 0.14); color: #0284c7; border-color: rgba(14, 165, 233, 0.35); font-weight: 600; }
 [data-theme="dark"] .dm-sym-chip.on { color: #7dd3fc; }
 
-/* ---------- Collectible Clinical ID Card (Style B Dark + Style C Light) ---------- */
-.dm-list { display: flex; flex-direction: column; gap: 22px; }
+/* ---------- Detail Navigation Bar ---------- */
+.dm-detail-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.dm-detail-nav-r { display: flex; gap: 8px; }
+.dm-nav-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dm-nav-btn:hover { border-color: #38bdf8; }
 
+/* ---------- 2-Column Compact Horizontal Grid ---------- */
+.dm-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dm-mini-card {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.dm-mini-card:hover { transform: translateY(-2px); }
+.dm-dark .dm-mini-card:hover { border-color: rgba(103, 232, 249, 0.72); }
+.dm-light .dm-mini-card:hover { border-color: #2c5e63; }
+
+.dm-mini-header { padding: 9px 13px !important; }
+.dm-mini-head-l { min-width: 0; }
+.dm-mini-title { margin: 1px 0 0; font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-mini-head-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.dm-mini-ok { font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+.dm-holo-sm { width: 28px !important; height: 28px !important; }
+.dm-holo-sm span { font-size: 9px !important; }
+
+.dm-mini-body {
+  display: grid;
+  grid-template-columns: 24% 24% 1fr;
+  gap: 10px;
+  padding: 11px 13px 13px;
+  align-items: center;
+}
+.dm-mini-id { aspect-ratio: 3 / 4; cursor: pointer; }
+.dm-mini-float-slot { display: flex; align-items: center; justify-content: center; height: 100%; }
+.dm-mini-float-inner { width: 100%; max-width: 96px; aspect-ratio: 148 / 242; }
+
+.dm-mini-info { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.dm-mini-th { font-size: 12.5px; font-weight: 700; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-mini-cut {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dm-light .dm-mini-cut { background: rgba(225, 29, 72, 0.1); color: #be123c; }
+.dm-mini-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
+.dm-barcode-sm { height: 10px !important; max-width: 78px; opacity: 0.45; }
+.dm-mini-more { font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.dm-dark .dm-mini-more { color: #67e8f9; }
+.dm-light .dm-mini-more { color: #2c5e63; }
+
+/* ---------- Collectible Clinical ID Card (Style B Dark + Style C Light) ---------- */
 .dm-card {
   border-radius: 20px;
   overflow: hidden;
@@ -154,10 +241,8 @@
     radial-gradient(circle at 75% 45%, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
     repeating-radial-gradient(circle at 75% 45%, transparent 0 11px, rgba(148, 163, 184, 0.06) 11px 12px);
   background-size: 16px 16px, 100% 100%;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Style B — Dark Mode (Obsidian Glass Pokedrug) */
 .dm-dark .dm-card {
   background-color: #0b1121;
   color: #f1f5f9;
@@ -184,7 +269,6 @@
 .dm-dark .dm-tree-link { color: #7dd3fc; }
 .dm-dark .dm-branch-dx b { color: #7dd3fc; }
 
-/* Style C — Light Mode (Monument Ivory Clinic) */
 .dm-light .dm-card {
   background-color: #fbf9f5;
   color: #1e293b;
@@ -212,7 +296,6 @@
 .dm-light .dm-branch-dx b { color: #234d52; }
 
 .dm-card.is-mastered { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.55); }
-.dm-card.is-focused { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.6); }
 
 /* Header Banner */
 .dm-id-header {
@@ -223,7 +306,6 @@
   flex-wrap: wrap;
   padding: 11px 18px;
 }
-
 .dm-id-brand { display: flex; align-items: center; gap: 11px; }
 .dm-id-emblem {
   width: 30px;
@@ -238,7 +320,7 @@
   opacity: 0.9;
   flex-shrink: 0;
 }
-.dm-id-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; opacity: 0.8; }
+.dm-id-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; opacity: 0.8; }
 .dm-card-title { margin: 2px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
 .dm-card-th { font-size: 13px; font-weight: 500; opacity: 0.82; }
 
@@ -279,7 +361,7 @@
   font-weight: 900;
 }
 
-/* 3-Zone Grid */
+/* Full 3-Zone Detail Grid */
 .dm-zones {
   display: grid;
   grid-template-columns: 23% 29% 1fr;
@@ -287,30 +369,9 @@
   padding: 15px 18px 17px;
   align-items: stretch;
 }
-
-.dm-panel {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border-radius: 15px;
-  padding: 10px;
-  gap: 8px;
-}
-
-.dm-strip-lbl {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  opacity: 0.62;
-}
-
-.dm-art-box {
-  border-radius: 11px;
-  overflow: hidden;
-  cursor: zoom-in;
-}
+.dm-panel { height: 100%; display: flex; flex-direction: column; border-radius: 15px; padding: 10px; gap: 8px; }
+.dm-strip-lbl { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; opacity: 0.62; }
+.dm-art-box { border-radius: 11px; overflow: hidden; cursor: zoom-in; }
 .dm-art-id { aspect-ratio: 3 / 4; }
 .dm-art-body { aspect-ratio: 200 / 270; }
 .dm-svg { width: 100%; height: 100%; display: block; }
@@ -386,6 +447,8 @@
 /* Blind Mode Blur */
 .dm-blurred { cursor: pointer; }
 .dm-card-title.dm-blurred,
+.dm-mini-title.dm-blurred,
+.dm-mini-cut.dm-blurred,
 .dm-cue-pill.dm-blurred,
 .dm-habitus-bar.dm-blurred,
 .dm-gauge-val.dm-blurred,
@@ -399,6 +462,8 @@
   user-select: none;
 }
 .dm-light .dm-card-title.dm-blurred,
+.dm-light .dm-mini-title.dm-blurred,
+.dm-light .dm-mini-cut.dm-blurred,
 .dm-light .dm-cue-pill.dm-blurred,
 .dm-light .dm-habitus-bar.dm-blurred,
 .dm-light .dm-gauge-val.dm-blurred,
@@ -420,7 +485,8 @@
   padding: 20px;
 }
 .dm-lightbox-inner {
-  background: var(--card, #0f172a);
+  background: var(--surface);
+  color: var(--fg);
   border-radius: 18px;
   max-width: 440px;
   width: 100%;
@@ -432,7 +498,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--line, rgba(148, 163, 184, 0.2));
+  border-bottom: 1px solid var(--line);
   font-size: 13.5px;
 }
 .dm-lightbox-close { border: none; background: transparent; font-size: 18px; cursor: pointer; color: inherit; }
@@ -446,6 +512,7 @@
 }
 
 @media (max-width: 960px) {
+  .dm-grid-2col { grid-template-columns: 1fr; }
   .dm-zones { grid-template-columns: 1fr 1fr; }
   .dm-zone-clinical { grid-column: 1 / -1; }
 }

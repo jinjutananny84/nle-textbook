@@ -1,4 +1,4 @@
-/* Doctor Mode — Collectible Clinical ID Cards (Style B Dark Obsidian Glass + Style C Light Monument Ivory) */
+/* Doctor Mode — 2-Col Compact Horizontal ID Grid + Click-to-Open Full 3-Zone Clinical ID Detail */
 (function () {
   'use strict';
 
@@ -31,9 +31,10 @@
       symptom: 'all',
       q: '',
       blind: !!S.doctorModeBlind,
+      openCardId: focusCardId && cards.some(c => c.id === focusCardId) ? focusCardId : '',
       revealed: {},
       zoomCardId: '',
-      zoomType: '' // 'portrait' | 'body'
+      zoomType: ''
     };
 
     const isDmDark = () => S.doctorModeTheme === 'dark';
@@ -48,6 +49,12 @@
     }
     function isRevealed(cardId, key) {
       return !ui.blind || !!ui.revealed[cardId + '|' + key];
+    }
+
+    function headlineCutpoint(card) {
+      const first = (card.cutpoints || [])[0];
+      if (!first) return '';
+      return first.displayValue || '';
     }
 
     function renderGauge(card, cp) {
@@ -115,11 +122,60 @@
       `;
     }
 
-    function renderCard(card, dark) {
+    /* Compact Horizontal ID Card for 2-Column Grid Overview */
+    function renderCompactCard(card, dark) {
+      const mastered = isMastered(card.id);
+      const cutStr = headlineCutpoint(card);
+      const cuesHtml = (card.portrait.cues || []).slice(0, 2).map(q =>
+        `<span class="dm-cue-pill${ui.blind ? ' dm-blurred' : ''}">${ui.blind ? '•••' : esc(q)}</span>`
+      ).join('');
+
+      return `
+        <article class="dm-card dm-mini-card${mastered ? ' is-mastered' : ''}" data-open-card="${esc(card.id)}" style="--dm-accent:${card.accent}">
+          <header class="dm-id-header dm-mini-header">
+            <div class="dm-mini-head-l">
+              <div class="dm-id-kicker">${esc(card.systemLabel)}</div>
+              <h2 class="dm-mini-title${ui.blind ? ' dm-blurred' : ''}">${ui.blind ? '??? (แตะทายโรค)' : esc(card.title)}</h2>
+            </div>
+            <div class="dm-mini-head-r">
+              ${mastered ? '<span class="dm-mini-ok" title="จำได้แล้ว">✓</span>' : ''}
+              <div class="dm-holo-seal dm-holo-sm"><span>${esc(card.code)}</span></div>
+            </div>
+          </header>
+
+          <div class="dm-mini-body">
+            <!-- Left: ID Portrait -->
+            <div class="dm-art-box dm-mini-id">
+              ${ART.portraitSVG(card, dark, 'g')}
+            </div>
+
+            <!-- Middle: Mini Floating Full-Body Ida + Rainbow Winks -->
+            <div class="dm-mini-float-slot">
+              <div class="dm-mini-float-inner">
+                ${ART.fullBodySVG(card, dark, 'gm', true)}
+              </div>
+            </div>
+
+            <!-- Right: Concise Clinical Info -->
+            <div class="dm-mini-info">
+              <div class="dm-mini-th">${ui.blind ? 'สังเกตอาการจากภาพด้านซ้าย' : esc(card.thTitle)}</div>
+              <div class="dm-cues">${cuesHtml}</div>
+              ${cutStr ? `<div class="dm-mini-cut${ui.blind ? ' dm-blurred' : ''}">${ui.blind ? 'Cutpoint ซ่อนอยู่' : esc(cutStr)}</div>` : ''}
+              <div class="dm-mini-foot">
+                <div class="dm-barcode dm-barcode-sm"></div>
+                <span class="dm-mini-more">ดูการ์ดเต็ม →</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Full 3-Zone Detail Card */
+    function renderDetailCard(card, dark) {
       const mastered = isMastered(card.id);
       const revTitle = isRevealed(card.id, 'title');
       const revCues = isRevealed(card.id, 'cues');
-      const isFocused = focusCardId && focusCardId === card.id;
 
       const portraitCues = (card.portrait.cues || []).map(c =>
         `<span class="dm-cue-pill${revCues ? '' : ' dm-blurred'}" data-reveal="${esc(card.id)}|cues">${revCues ? esc(c) : 'แตะดูจุดสังเกต'}</span>`
@@ -134,7 +190,15 @@
       ).join('');
 
       return `
-        <article class="dm-card${mastered ? ' is-mastered' : ''}${isFocused ? ' is-focused' : ''}" id="dm-card-${esc(card.id)}" style="--dm-accent:${card.accent}">
+        <div class="dm-detail-nav">
+          <button type="button" class="dm-nav-btn dm-nav-back" id="dmBackGrid">← กลับหน้ารวมการ์ด (${cards.length} ใบ)</button>
+          <div class="dm-detail-nav-r">
+            <button type="button" class="dm-nav-btn" id="dmPrevCard">‹ การ์ดก่อนหน้า</button>
+            <button type="button" class="dm-nav-btn" id="dmNextCard">การ์ดถัดไป ›</button>
+          </div>
+        </div>
+
+        <article class="dm-card${mastered ? ' is-mastered' : ''}" id="dm-card-${esc(card.id)}" style="--dm-accent:${card.accent}">
           <header class="dm-id-header">
             <div class="dm-id-brand" data-reveal="${esc(card.id)}|title">
               <div class="dm-id-emblem">✚</div>
@@ -149,36 +213,26 @@
               ${ui.blind ? `<button type="button" class="dm-hbtn" data-reveal-all="${esc(card.id)}">👁 เฉลยการ์ดนี้</button>` : ''}
               <a class="dm-hbtn" href="#/${esc(card.chapterId)}/${card.box}" title="อ่านเนื้อหาในตำรา">📖 กล่อง ${card.box}</a>
               <button type="button" class="dm-hbtn dm-hbtn-master${mastered ? ' on' : ''}" data-master="${esc(card.id)}">${mastered ? '✓ จำได้แล้ว' : '○ ยังไม่แม่น'}</button>
-              <div class="dm-holo-seal" title="Case ${esc(card.code)}">
-                <span>${esc(card.code)}</span>
-              </div>
+              <div class="dm-holo-seal" title="Case ${esc(card.code)}"><span>${esc(card.code)}</span></div>
             </div>
           </header>
 
           <div class="dm-zones">
-            <!-- Zone 1: Left — Official Clinical ID Portrait (3:4, dot eyes, no sparkle) -->
             <section class="dm-zone dm-zone-id">
               <div class="dm-panel dm-id-frame">
-                <div class="dm-strip-lbl">
-                  <span>ID PHOTO</span>
-                  <span>#${esc(card.code)}</span>
-                </div>
+                <div class="dm-strip-lbl"><span>ID PHOTO</span><span>#${esc(card.code)}</span></div>
                 <div class="dm-art-box dm-art-id" data-zoom-card="${esc(card.id)}" data-zoom-type="portrait" title="แตะเพื่อขยายดูชัด ๆ">
-                  ${ART.portraitSVG(card, dark, 'c')}
+                  ${ART.portraitSVG(card, dark, 'd')}
                 </div>
                 <div class="dm-cues">${portraitCues}</div>
               </div>
             </section>
 
-            <!-- Zone 2: Middle — Full-Body + Height-Chart Frame (cm) + Ida Pedestal + White/Glowing Organs -->
             <section class="dm-zone dm-zone-body">
               <div class="dm-panel dm-body-stage">
-                <div class="dm-strip-lbl">
-                  <span>HEIGHT SCALE (CM)</span>
-                  <span>IDA PEDESTAL</span>
-                </div>
+                <div class="dm-strip-lbl"><span>HEIGHT SCALE (CM)</span><span>IDA PEDESTAL</span></div>
                 <div class="dm-art-box dm-art-body" data-zoom-card="${esc(card.id)}" data-zoom-type="body" title="แตะเพื่อขยายดูชัด ๆ">
-                  ${ART.fullBodySVG(card, dark, 'c')}
+                  ${ART.fullBodySVG(card, dark, 'db', false)}
                 </div>
                 <div class="dm-habitus-bar${revCues ? '' : ' dm-blurred'}" data-reveal="${esc(card.id)}|cues">
                   ${revCues ? esc(card.fullBody.habitus) : 'แตะดูรูปร่าง (Habitus)'}
@@ -187,22 +241,18 @@
               </div>
             </section>
 
-            <!-- Zone 3: Right — Labs, Visual Cutpoint Gauges, Mini Tree & Official Barcode -->
             <section class="dm-zone dm-zone-clinical">
               <div class="dm-clinical-stack">
                 <div class="dm-sec">
                   <div class="dm-sec-h"><span>LABS TO ORDER</span><small>สีเข้ม = ส่งคัดกรองแรก</small></div>
                   <div class="dm-labs">${labsHtml}</div>
                 </div>
-
                 <div class="dm-sec">
                   <div class="dm-sec-h"><span>KEY CUTPOINTS (VISUAL GAUGE)</span><small>${ui.blind ? 'แตะแต่ละแถบเพื่อเฉลย' : 'เชื่อมตรงกับ Numbers'}</small></div>
                   <div class="dm-gauges">${(card.cutpoints || []).map(cp => renderGauge(card, cp)).join('')}</div>
                 </div>
-
                 ${renderMiniTree(card)}
               </div>
-
               <div class="dm-barcode-row">
                 <div class="dm-barcode"></div>
                 <span>${esc(card.idNum || ('CASE-' + card.code))}</span>
@@ -231,6 +281,7 @@
       const list = filteredCards();
       const masteredCount = cards.filter(c => isMastered(c.id)).length;
       const pct = Math.round((masteredCount / Math.max(1, cards.length)) * 100);
+      const openCard = ui.openCardId ? cards.find(c => c.id === ui.openCardId) : null;
       const zoomCard = ui.zoomCardId ? cards.find(c => c.id === ui.zoomCardId) : null;
 
       container.innerHTML = `
@@ -240,7 +291,7 @@
               <div>
                 <span class="dm-pill-badge">OWNER PREVIEW · PILOT BATCH 1 (${cards.length} CARDS)</span>
                 <h1>🩺 Doctor Mode</h1>
-                <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> บนแท่น Ida พร้อมเฟรมส่วนสูง cm เชื่อมตรงกับ <b>Cutpoint Gauge</b> และ <b>Diagnosis Tree</b></p>
+                <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · แตะการ์ดในหน้ารวมเพื่อเปิดดู <b>Full-Body + Cutpoint Gauge + Diagnosis Tree</b></p>
               </div>
               <div class="dm-hero-controls">
                 <div class="dm-progress-box">
@@ -259,23 +310,25 @@
               </div>
             </div>
 
-            <div class="dm-toolbar">
-              <input type="search" id="dmSearch" class="dm-search" placeholder="ค้นชื่อโรค, แลป, cutpoint เช่น TSH, Cushing, 126, UPCR…" value="${esc(ui.q)}">
-              <div class="dm-filter-group">
-                ${D.SYSTEMS.map(s => `<button type="button" class="dm-chip${ui.system === s.id ? ' on' : ''}" data-sys="${esc(s.id)}">${esc(s.label)}</button>`).join('')}
+            ${!openCard ? `
+              <div class="dm-toolbar">
+                <input type="search" id="dmSearch" class="dm-search" placeholder="ค้นชื่อโรค, แลป, cutpoint เช่น TSH, Cushing, 126, UPCR…" value="${esc(ui.q)}">
+                <div class="dm-filter-group">
+                  ${D.SYSTEMS.map(s => `<button type="button" class="dm-chip${ui.system === s.id ? ' on' : ''}" data-sys="${esc(s.id)}">${esc(s.label)}</button>`).join('')}
+                </div>
               </div>
-            </div>
-
-            <div class="dm-symptom-bar">
-              <small>กรองตามอาการเด่น:</small>
-              <button type="button" class="dm-sym-chip${ui.symptom === 'all' ? ' on' : ''}" data-sym="all">ทั้งหมด</button>
-              ${D.SYMPTOM_FILTERS.map(sf => `<button type="button" class="dm-sym-chip${ui.symptom === sf.id ? ' on' : ''}" data-sym="${esc(sf.id)}">${esc(sf.label)}</button>`).join('')}
-            </div>
+              <div class="dm-symptom-bar">
+                <small>กรองตามอาการเด่น:</small>
+                <button type="button" class="dm-sym-chip${ui.symptom === 'all' ? ' on' : ''}" data-sym="all">ทั้งหมด</button>
+                ${D.SYMPTOM_FILTERS.map(sf => `<button type="button" class="dm-sym-chip${ui.symptom === sf.id ? ' on' : ''}" data-sym="${esc(sf.id)}">${esc(sf.label)}</button>`).join('')}
+              </div>
+            ` : ''}
           </div>
 
-          <div class="dm-list">
-            ${list.length ? list.map(c => renderCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}
-          </div>
+          ${openCard
+            ? renderDetailCard(openCard, dark)
+            : `<div class="dm-grid-2col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
+          }
 
           ${zoomCard ? `
             <div class="dm-lightbox" id="dmLightbox">
@@ -285,7 +338,7 @@
                   <button type="button" class="dm-lightbox-close" id="dmCloseZoom">✕</button>
                 </div>
                 <div class="dm-lightbox-svg">
-                  ${ui.zoomType === 'portrait' ? ART.portraitSVG(zoomCard, dark, 'z') : ART.fullBodySVG(zoomCard, dark, 'z')}
+                  ${ui.zoomType === 'portrait' ? ART.portraitSVG(zoomCard, dark, 'z') : ART.fullBodySVG(zoomCard, dark, 'z', false)}
                 </div>
               </div>
             </div>
@@ -331,15 +384,45 @@
         };
       }
 
-      container.querySelectorAll('[data-sys]').forEach(btn => {
-        btn.onclick = () => { ui.system = btn.dataset.sys; draw(); };
+      container.querySelectorAll('[data-sys]').forEach(btn => { btn.onclick = () => { ui.system = btn.dataset.sys; draw(); }; });
+      container.querySelectorAll('[data-sym]').forEach(btn => { btn.onclick = () => { ui.symptom = btn.dataset.sym; draw(); }; });
+
+      container.querySelectorAll('[data-open-card]').forEach(el => {
+        el.onclick = () => {
+          ui.openCardId = el.dataset.openCard;
+          ui.revealed = {};
+          draw();
+          scrollTo({ top: 0, behavior: 'smooth' });
+        };
       });
-      container.querySelectorAll('[data-sym]').forEach(btn => {
-        btn.onclick = () => { ui.symptom = btn.dataset.sym; draw(); };
-      });
-      container.querySelectorAll('[data-master]').forEach(btn => {
-        btn.onclick = () => { toggleMastery(btn.dataset.master); draw(); };
-      });
+
+      const backBtn = container.querySelector('#dmBackGrid');
+      if (backBtn) {
+        backBtn.onclick = () => { ui.openCardId = ''; ui.revealed = {}; draw(); };
+      }
+
+      const prevBtn = container.querySelector('#dmPrevCard');
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          const idx = cards.findIndex(c => c.id === ui.openCardId);
+          ui.openCardId = cards[(idx - 1 + cards.length) % cards.length].id;
+          ui.revealed = {};
+          draw();
+        };
+      }
+
+      const nextBtn = container.querySelector('#dmNextCard');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          const idx = cards.findIndex(c => c.id === ui.openCardId);
+          ui.openCardId = cards[(idx + 1) % cards.length].id;
+          ui.revealed = {};
+          draw();
+        };
+      }
+
+      container.querySelectorAll('[data-master]').forEach(btn => { btn.onclick = () => { toggleMastery(btn.dataset.master); draw(); }; });
+
       container.querySelectorAll('[data-reveal]').forEach(el => {
         el.onclick = e => {
           if (!ui.blind || e.target.closest('a')) return;
@@ -348,6 +431,7 @@
           draw();
         };
       });
+
       container.querySelectorAll('[data-reveal-all]').forEach(btn => {
         btn.onclick = () => {
           const cid = btn.dataset.revealAll;
@@ -362,6 +446,7 @@
           draw();
         };
       });
+
       container.querySelectorAll('[data-zoom-card]').forEach(el => {
         el.onclick = () => {
           ui.zoomCardId = el.dataset.zoomCard;
@@ -369,6 +454,7 @@
           draw();
         };
       });
+
       const lb = container.querySelector('#dmLightbox');
       if (lb) {
         lb.onclick = e => {
@@ -382,13 +468,6 @@
     }
 
     draw();
-
-    if (focusCardId) {
-      requestAnimationFrame(() => {
-        const el = container.querySelector('#dm-card-' + focusCardId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
   }
 
   window.DOCTOR_MODE_VIEW = {

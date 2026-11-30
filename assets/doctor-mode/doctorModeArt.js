@@ -141,10 +141,24 @@
     `;
   }
 
+  /* Slow rainbow twinkling Ida winks surrounding the floating full-body figure */
+  function rainbowWinksSVG() {
+    return `
+      <g class="dm-winks" aria-hidden="true">
+        <path class="dm-wink" d="M44,58 l1.6,4.2 l4.2,1.6 l-4.2,1.6 l-1.6,4.2 l-1.6,-4.2 l-4.2,-1.6 l4.2,-1.6 Z" fill="#fde047" style="animation-delay:0s"/>
+        <path class="dm-wink" d="M156,64 l1.5,3.9 l3.9,1.5 l-3.9,1.5 l-1.5,3.9 l-1.5,-3.9 l-3.9,-1.5 l3.9,-1.5 Z" fill="#5eead4" style="animation-delay:1.1s"/>
+        <path class="dm-wink" d="M38,142 l1.4,3.6 l3.6,1.4 l-3.6,1.4 l-1.4,3.6 l-1.4,-3.6 l-3.6,-1.4 l3.6,-1.4 Z" fill="#f472b6" style="animation-delay:2.2s"/>
+        <path class="dm-wink" d="M162,150 l1.5,3.8 l3.8,1.5 l-3.8,1.5 l-1.5,3.8 l-1.5,-3.8 l-3.8,-1.5 l3.8,-1.5 Z" fill="#a78bfa" style="animation-delay:3.1s"/>
+        <path class="dm-wink" d="M52,204 l1.2,3.1 l3.1,1.2 l-3.1,1.2 l-1.2,3.1 l-1.2,-3.1 l-3.1,-1.2 l3.1,-1.2 Z" fill="#38bdf8" style="animation-delay:1.8s"/>
+        <circle class="dm-wink" cx="150" cy="208" r="1.9" fill="#fde047" style="animation-delay:2.7s"/>
+      </g>
+    `;
+  }
+
   /* Full-Body SVG: Height-Chart Frame + Ida Pedestal + Calm White Internal Organs (ONLY affected organ glows!) */
-  function fullBodySVG(card, isDark, uidSuffix) {
+  function fullBodySVG(card, isDark, uidSuffix, mini) {
     const id = card.artKey || card.id;
-    const uid = id + '-' + (uidSuffix || 'b');
+    const uid = id + '-' + (uidSuffix || (mini ? 'm' : 'b'));
     const bg = isDark ? '#0e1528' : '#f7f4ef';
     const glassFillL = isDark ? 'rgba(186,230,253,0.18)' : 'rgba(255,255,255,0.88)';
     const glassFillR = isDark ? 'rgba(56,189,248,0.11)' : 'rgba(203,213,225,0.52)';
@@ -163,22 +177,16 @@
     const isThin = id === 'graves';
 
     return `
-      <svg viewBox="0 0 200 270" class="dm-svg" aria-hidden="true">
+      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 270'}" class="dm-svg" aria-hidden="true">
         <defs>
           <filter id="orgGlow-${uid}" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3.5" result="b"/>
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        <rect width="200" height="270" fill="${bg}"/>
-
-        ${heightChartSVG(isDark)}
+        ${mini ? '' : `<rect width="200" height="270" fill="${bg}"/>${heightChartSVG(isDark)}`}
         ${idaPedestalSVG(card.accent, isDark)}
-
-        <g class="dm-pulse">
-          <path d="M36,40 L37.3,43.5 L40.8,44.8 L37.3,46.1 L36,49.6 L34.7,46.1 L31.2,44.8 L34.7,43.5 Z" fill="#fde047"/>
-          <path d="M164,52 L165.1,55 L168.1,56.1 L165.1,57.2 L164,60.2 L162.9,57.2 L159.9,56.1 L162.9,55 Z" fill="${card.accent}"/>
-        </g>
+        ${rainbowWinksSVG()}
 
         <g class="dm-float">
           <line x1="90" y1="184" x2="90" y2="236" stroke="${isDark ? '#cbd5e1' : '#64748b'}" stroke-width="${isPreg ? 8.5 : (id === 'cushing' ? 4.2 : 5.5)}" stroke-linecap="round"/>
