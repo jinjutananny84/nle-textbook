@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Josefin+Sans:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=147">
-<link rel="stylesheet" id="themeCss" href="assets/monument.css?v=147">
-<link rel="stylesheet" href="assets/farm/sky-farm.css?v=147">
-<link rel="stylesheet" href="assets/pharmamon/pharmamon.css?v=147">
-<link rel="stylesheet" href="assets/doctor-mode/doctorMode.css?v=147">
+<link rel="stylesheet" href="assets/style.css?v=148">
+<link rel="stylesheet" id="themeCss" href="assets/monument.css?v=148">
+<link rel="stylesheet" href="assets/farm/sky-farm.css?v=148">
+<link rel="stylesheet" href="assets/pharmamon/pharmamon.css?v=148">
+<link rel="stylesheet" href="assets/doctor-mode/doctorMode.css?v=148">
 <script>
   try {
     var s = JSON.parse(localStorage.getItem('nle-tb-v1') || '{}');
@@ -28,7 +28,7 @@
     if (s.hlOff) document.documentElement.classList.add('no-hl');
     var ui = s.uiStyle === 'pixel' ? 'pixel' : 'monument';
     document.documentElement.dataset.ui = ui;
-    if (ui === 'pixel') document.getElementById('themeCss').href = 'assets/pixel.css?v=147';
+    if (ui === 'pixel') document.getElementById('themeCss').href = 'assets/pixel.css?v=148';
   } catch (e) {}
 </script>
 </head>
@@ -46,7 +46,7 @@
     <a class="tool" href="#/wrong" title="Mistakes">📕<span>Mistakes</span><b id="wrongCount" class="pill" hidden></b></a>
     <a class="tool" href="#/cards" title="Flashcard">🃏<span>Cards</span></a>
     <a class="tool" href="#/stats" title="Weak spots">📊<span>Stats</span></a>
-    <a class="tool" href="#/db" title="Drug & Bug">💊<span>Drug&amp;Bug</span></a><a class="tool" id="pharmamonBtn" href="#/pharmamon" title="Pokedrug (Antibiotics)" hidden><svg class="ic ic-pokedrug" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5" fill="#1e1b4b" stroke="#facc15" stroke-width="1.6"/><polygon points="7.5,11 5.5,4.8 10.2,9.2" fill="#fde047"/><polygon points="6.3,7.3 5.5,4.8 7.6,6.4" fill="#1e293b"/><polygon points="16.5,11 18.5,4.8 13.8,9.2" fill="#facc15"/><polygon points="17.7,7.3 18.5,4.8 16.4,6.4" fill="#1e293b"/><circle cx="12" cy="14" r="5.6" fill="#fde047"/><circle cx="9.8" cy="13.2" r="0.9" fill="#1e293b"/><circle cx="14.2" cy="13.2" r="0.9" fill="#1e293b"/><circle cx="8.4" cy="15.2" r="1.2" fill="#f43f5e"/><circle cx="15.6" cy="15.2" r="1.2" fill="#f43f5e"/></svg><span>Pokedrug</span></a><a class="tool" id="doctorModeBtn" href="#/doctor" title="Doctor Mode: การ์ดคนไข้ Cutpoint & Diagnosis Tree" hidden><svg class="ic ic-doctor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 16.5c.6-2 1.7-3 3-3s2.4 1 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 9.5h5M14 13h5M14 16.2h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Doctor</span></a><a class="tool" href="#/numbers" title="Numbers: cutpoint & สูตร">🔢<span>Numbers</span></a><a class="tool" href="#/flows" title="Diagnosis flowchart">🩺<span>Flowchart</span></a><a class="tool" href="#/drill" title="Name drill">🧠<span>Drill</span></a>
+    <a class="tool" href="#/db" title="Drug & Bug">💊<span>Drug&amp;Bug</span></a><a class="tool" id="pharmamonBtn" href="#/pharmamon" title="Pokedrug (Antibiotics)" hidden><svg class="ic ic-pokedrug" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5" fill="#1e1b4b" stroke="#facc15" stroke-width="1.6"/><polygon points="7.5,11 5.5,4.8 10.2,9.2" fill="#fde047"/><polygon points="6.3,7.3 5.5,4.8 7.6,6.4" fill="#1e293b"/><polygon points="16.5,11 18.5,4.8 13.8,9.2" fill="#facc15"/><polygon points="17.7,7.3 18.5,4.8 16.4,6.4" fill="#1e293b"/><circle cx="12" cy="14" r="5.6" fill="#fde047"/><circle cx="9.8" cy="13.2" r="0.9" fill="#1e293b"/><circle cx="14.2" cy="13.2" r="0.9" fill="#1e293b"/><circle cx="8.4" cy="15.2" r="1.2" fill="#f43f5e"/><circle cx="15.6" cy="15.2" r="1.2" fill="#f43f5e"/></svg><span>Pokedrug</span></a><a class="tool" id="doctorModeBtn" href="#/doctor" title="Doctor Mode: การ์ดคนไข้ Cutpoint & Diagnosis Tree" hidden><svg class="ic ic-doctor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><path d="M6.8 20.8c.8-2.6 2.7-4 5.2-4s4.4 1.4 5.2 4" fill="#10b981"/><circle cx="12" cy="11.4" r="5.3" fill="#a7f3d0"/><path d="M6.9 10.6c.4-3.3 2.6-4.7 5.1-4.7s4.7 1.4 5.1 4.7c-1.3-1.5-3.1-2-5.1-2s-3.8.5-5.1 2z" fill="#059669"/><circle cx="10.1" cy="11.8" r="0.95" fill="#064e3b"/><circle cx="13.9" cy="11.8" r="0.95" fill="#064e3b"/><path d="M10.7 14.1q1.3.7 2.6 0" fill="none" stroke="#065f46" stroke-width="1" stroke-linecap="round"/><path d="M12 6.6v1.8M11.1 7.5h1.8" stroke="#ecfdf5" stroke-width="1.1" stroke-linecap="round"/></svg><span>Doctor</span></a><a class="tool" href="#/numbers" title="Numbers: cutpoint & สูตร">🔢<span>Numbers</span></a><a class="tool" href="#/flows" title="Diagnosis flowchart">🩺<span>Flowchart</span></a><a class="tool" href="#/drill" title="Name drill">🧠<span>Drill</span></a>
     <a class="tool" href="#/review" title="Today's review">📅<span>Review</span><b id="reviewCount" class="pill" hidden></b></a>
     <a class="tool" href="#/notes" title="My notes">🗒️<span>Notes</span></a>
     <a class="tool" href="#/keywords" title="My keywords">🔑<span>Keywords</span></a>
@@ -63,20 +63,21 @@
   <div class="scrim" id="scrim"></div>
   <main class="main" id="view" tabindex="-1"><p class="loading">กำลังโหลด…</p></main>
 </div>
-<script src="assets/firebase-config.js?v=147"></script>
-<script src="assets/sync.js?v=147"></script>
-<script src="assets/farm/farmZonesConfig.js?v=147"></script>
-<script src="assets/farm/farmAmbientLayer.js?v=147"></script>
-<script src="assets/farm/farmZoneBadge.js?v=147"></script>
-<script src="assets/farm/skyFarmStage.js?v=147"></script>
-<script src="assets/pharmamon/antibioticsData.js?v=147"></script>
-<script src="assets/pharmamon/respiratoryData.js?v=147"></script>
-<script src="assets/pharmamon/cnsData.js?v=147"></script>
-<script src="assets/pharmamon/pharmamonArt.js?v=147"></script>
-<script src="assets/pharmamon/pharmamonMap.js?v=147"></script>
-<script src="assets/pharmamon/pharmamonView.js?v=147"></script>
-<script src="assets/doctor-mode/doctorModeData.js?v=147"></script>
-<script src="assets/doctor-mode/doctorModeView.js?v=147"></script>
-<script src="assets/app.js?v=147"></script>
+<script src="assets/firebase-config.js?v=148"></script>
+<script src="assets/sync.js?v=148"></script>
+<script src="assets/farm/farmZonesConfig.js?v=148"></script>
+<script src="assets/farm/farmAmbientLayer.js?v=148"></script>
+<script src="assets/farm/farmZoneBadge.js?v=148"></script>
+<script src="assets/farm/skyFarmStage.js?v=148"></script>
+<script src="assets/pharmamon/antibioticsData.js?v=148"></script>
+<script src="assets/pharmamon/respiratoryData.js?v=148"></script>
+<script src="assets/pharmamon/cnsData.js?v=148"></script>
+<script src="assets/pharmamon/pharmamonArt.js?v=148"></script>
+<script src="assets/pharmamon/pharmamonMap.js?v=148"></script>
+<script src="assets/pharmamon/pharmamonView.js?v=148"></script>
+<script src="assets/doctor-mode/doctorModeArt.js?v=148"></script>
+<script src="assets/doctor-mode/doctorModeData.js?v=148"></script>
+<script src="assets/doctor-mode/doctorModeView.js?v=148"></script>
+<script src="assets/app.js?v=148"></script>
 </body>
 </html>

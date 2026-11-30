@@ -20,22 +20,24 @@
   const CARDS = [
     {
       id: 'hyperthyroidism-graves',
+      artKey: 'graves',
       code: '1.1',
+      idNum: 'NLE-B10-011',
       title: "Hyperthyroidism / Graves' Disease",
       thTitle: 'ภาวะไทรอยด์เป็นพิษ / เกรฟส์',
       chapterId: 'b10',
       systemLabel: 'B10 ต่อมไร้ท่อ · Thyroid',
       box: 11,
-      accent: '#e07a5f',
+      accent: '#fb7185',
+      glowColor: '#fb7185',
+      activeOrgans: ['thyroid', 'heart'],
       symptomTags: ['goiter'],
       searchTerms: 'hyperthyroid graves tsh ft4 ft3 raiu goiter exophthalmos pretibial myxedema tremor thyrotoxicosis',
       portrait: {
-        src: 'assets/doctor-mode/hyperthyroidism-graves/id-portrait.jpg',
         cues: ['คอโตชัด (Goiter)', 'ตาโปน (Exophthalmos)', 'แก้มแดงร้อน']
       },
       fullBody: {
-        src: 'assets/doctor-mode/hyperthyroidism-graves/full-body.jpg',
-        habitus: 'ผอมเพรียว (Weight loss)',
+        habitus: 'THIN · WEIGHT LOSS',
         cues: ['มือสั่นละเอียด (Fine tremor)', 'ผื่นหนาหน้าแข้ง (Pretibial myxedema)']
       },
       labs: [
@@ -49,10 +51,6 @@
           id: 'tsh-low',
           label: 'Serum TSH (คัดกรองแรก)',
           displayValue: '< 0.4 mIU/L',
-          normalLabel: 'ปกติ 0.4–4.0',
-          abnormalLabel: 'ถูกกด (Hyperthyroid)',
-          unit: 'mIU/L',
-          direction: 'low',
           zones: [
             { type: 'abnormal', pct: 32, text: '< 0.4' },
             { type: 'normal', pct: 46, text: '0.4–4.0' },
@@ -67,10 +65,6 @@
           id: 'iodide-wait',
           label: 'Thyroid storm: ให้ Iodide หลัง Thionamide',
           displayValue: '≥ 1 ชม.',
-          normalLabel: 'ให้ PTU ก่อนเสมอ',
-          abnormalLabel: 'รออย่างน้อย 1 ชม.',
-          unit: 'ชม.',
-          direction: 'high',
           zones: [
             { type: 'abnormal', pct: 38, text: '< 1 ชม. (ห้าม)' },
             { type: 'normal', pct: 62, text: '≥ 1 ชม. จึงให้ Iodide' }
@@ -96,22 +90,24 @@
 
     {
       id: 'hypothyroidism',
+      artKey: 'hypo',
       code: '1.2',
+      idNum: 'NLE-B10-009',
       title: 'Hypothyroidism',
       thTitle: 'ภาวะพร่องไทรอยด์ฮอร์โมน',
       chapterId: 'b10',
       systemLabel: 'B10 ต่อมไร้ท่อ · Thyroid',
       box: 9,
-      accent: '#5b8fb9',
+      accent: '#38bdf8',
+      glowColor: '#38bdf8',
+      activeOrgans: ['thyroid'],
       symptomTags: ['goiter', 'edema'],
       searchTerms: 'hypothyroid hashimoto anti-tpo tsh ft4 levothyroxine puffy face weight gain myxedema',
       portrait: {
-        src: 'assets/doctor-mode/hypothyroidism/id-portrait.jpg',
         cues: ['หน้าบวมฉุ / เปลือกตาบวม', 'ผิวแห้งซีดอมเหลือง', 'คิ้วด้านนอกบาง · คอโตเล็กน้อย']
       },
       fullBody: {
-        src: 'assets/doctor-mode/hypothyroidism/full-body.jpg',
-        habitus: 'ท้วมขึ้นเล็กน้อย (Mild weight gain)',
+        habitus: 'MILD WEIGHT GAIN',
         cues: ['ผิวแขนขาแห้งกร้าน', 'ท่าทางอ่อนเพลียช้า ๆ']
       },
       labs: [
@@ -124,10 +120,6 @@
           id: 'tsh-high',
           label: 'Serum TSH (Primary Hypothyroid)',
           displayValue: '> 4.0 mIU/L',
-          normalLabel: 'ปกติ 0.4–4.0',
-          abnormalLabel: 'TSH สูง (≥ 10 รักษา)',
-          unit: 'mIU/L',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 42, text: '0.4–4.0' },
             { type: 'warn', pct: 26, text: '4–10' },
@@ -142,10 +134,6 @@
           id: 'lt4-recheck',
           label: 'เจาะ TSH ซ้ำหลังปรับ Levothyroxine',
           displayValue: '6–8 สัปดาห์',
-          normalLabel: 'รอ steady state',
-          abnormalLabel: 'ครบ 6–8 สัปดาห์',
-          unit: 'สัปดาห์',
-          direction: 'band',
           zones: [
             { type: 'warn', pct: 48, text: '< 6 wk (เร็วไป)' },
             { type: 'normal', pct: 34, text: '6–8 wk ✓' },
@@ -170,22 +158,24 @@
 
     {
       id: 'cushings-syndrome',
+      artKey: 'cushing',
       code: '1.3',
+      idNum: 'NLE-B10-020',
       title: "Cushing's Syndrome",
       thTitle: 'กลุ่มอาการคุชชิ่ง (Cortisol เกิน)',
       chapterId: 'b10',
       systemLabel: 'B10 ต่อมไร้ท่อ · Adrenal',
       box: 20,
-      accent: '#9b5de5',
+      accent: '#a855f7',
+      glowColor: '#c084fc',
+      activeOrgans: ['adrenal'],
       symptomTags: ['obesity', 'acne'],
       searchTerms: 'cushing cortisol dst dexamethasone acth ufc moon face buffalo hump striae plethora adrenal pituitary',
       portrait: {
-        src: 'assets/doctor-mode/cushings-syndrome/id-portrait.jpg',
         cues: ['หน้ากลมแดง (Moon face · Plethora)', 'สิวแดง', 'หนอกหลังคอ (Buffalo hump)']
       },
       fullBody: {
-        src: 'assets/doctor-mode/cushings-syndrome/full-body.jpg',
-        habitus: 'อ้วนลงพุง + แขนขาเรียวลีบ',
+        habitus: 'CENTRAL OBESITY + THIN LIMBS',
         cues: ['รอยแตกลายสีม่วงแดงกว้าง (Violaceous striae)', 'กล้ามเนื้อต้นแขนขาลีบ']
       },
       labs: [
@@ -200,10 +190,6 @@
           id: 'dst-1mg',
           label: '1-mg Overnight DST (8.00 น. Cortisol)',
           displayValue: '> 1.8 µg/dL',
-          normalLabel: 'กดลง ≤ 1.8 (ปกติ)',
-          abnormalLabel: 'กดไม่ลง > 1.8 (บวก)',
-          unit: 'µg/dL',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 45, text: '≤ 1.8 (กดได้)' },
             { type: 'abnormal', pct: 55, text: '> 1.8 (Hypercortisolism)' }
@@ -217,10 +203,6 @@
           id: 'plasma-acth',
           label: 'Plasma ACTH (แยกต้นเหตุ Cushing)',
           displayValue: '< 10 vs > 20 pg/mL',
-          normalLabel: '< 10 Independent',
-          abnormalLabel: '> 20 Dependent',
-          unit: 'pg/mL',
-          direction: 'band',
           zones: [
             { type: 'warn', pct: 33, text: '< 10 (Adrenal)' },
             { type: 'normal', pct: 24, text: '10–20' },
@@ -245,22 +227,24 @@
 
     {
       id: 'diabetes-dka',
+      artKey: 'dm',
       code: '1.4',
+      idNum: 'NLE-B10-024',
       title: 'Diabetes Mellitus / DKA',
       thTitle: 'เบาหวาน และภาวะเลือดเป็นกรดคีโตน',
       chapterId: 'b10',
       systemLabel: 'B10 ต่อมไร้ท่อ · Pancreas',
       box: 24,
-      accent: '#e63946',
+      accent: '#f59e0b',
+      glowColor: '#fbbf24',
+      activeOrgans: ['pancreas'],
       symptomTags: ['obesity', 'acanthosis'],
       searchTerms: 'dm diabetes dka hhs fpg ogtt hba1c glucose ketone anion gap potassium acanthosis nigricans',
       portrait: {
-        src: 'assets/doctor-mode/diabetes-dka/id-portrait.jpg',
         cues: ['อ่อนเพลีย ริมฝีปากแห้ง (Dehydration)', 'ปื้นดำคล้ำรอบคอ (Acanthosis nigricans)']
       },
       fullBody: {
-        src: 'assets/doctor-mode/diabetes-dka/full-body.svg',
-        habitus: 'อ้วนลงพุง (High BMI / Central obesity)',
+        habitus: 'HIGH BMI · CENTRAL OBESITY',
         cues: ['ปื้นดำรอบคอ', 'แผล/รอยคล้ำเรื้อรังที่เท้า (Diabetic foot)']
       },
       labs: [
@@ -274,10 +258,6 @@
           id: 'dm-fpg',
           label: 'FPG (Fasting Plasma Glucose)',
           displayValue: '≥ 126 mg/dL',
-          normalLabel: '< 100 ปกติ',
-          abnormalLabel: '≥ 126 DM',
-          unit: 'mg/dL',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 36, text: '< 100' },
             { type: 'warn', pct: 28, text: '100–125 (IFG)' },
@@ -292,10 +272,6 @@
           id: 'dm-hba1c',
           label: 'HbA1c (วินิจฉัย DM)',
           displayValue: '≥ 6.5%',
-          normalLabel: '< 5.7% ปกติ',
-          abnormalLabel: '≥ 6.5% DM',
-          unit: '%',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 36, text: '< 5.7%' },
             { type: 'warn', pct: 28, text: '5.7–6.4%' },
@@ -310,10 +286,6 @@
           id: 'dka-k',
           label: 'DKA: เกณฑ์ K⁺ ก่อนให้ Insulin',
           displayValue: 'K < 3.3 (ห้ามให้ Insulin)',
-          normalLabel: '3.3–5.3 ให้ Insulin+K',
-          abnormalLabel: '< 3.3 เติม K ก่อน!',
-          unit: 'mEq/L',
-          direction: 'low',
           zones: [
             { type: 'abnormal', pct: 34, text: '< 3.3 (เติม K ก่อน)' },
             { type: 'warn', pct: 36, text: '3.3–5.3 (Insulin+K)' },
@@ -339,23 +311,25 @@
 
     {
       id: 'pcos',
+      artKey: 'pcos',
       code: '1.5',
+      idNum: 'NLE-REP-012',
       title: 'PCOS (Polycystic Ovary Syndrome)',
       thTitle: 'กลุ่มอาการถุงน้ำรังไข่หลายใบ',
       chapterId: 'kt-repro',
       systemLabel: 'Repro / OB-GYN · Endocrine',
       box: 12,
-      accent: '#d97706',
+      accent: '#f472b6',
+      glowColor: '#f472b6',
+      activeOrgans: ['repro'],
       symptomTags: ['acne', 'acanthosis', 'obesity'],
       searchTerms: 'pcos rotterdam testosterone lh fsh 17-ohp prolactin tsh ogtt hirsutism acne acanthosis anovulation',
       portrait: {
-        src: 'assets/doctor-mode/pcos/id-portrait.jpg',
         cues: ['สิวอักเสบคาง/กราม', 'ขนเข้มเหนือริมฝีปาก/คาง (Hirsutism)', 'ปื้นดำคอ (Acanthosis)']
       },
       fullBody: {
-        src: 'assets/doctor-mode/pcos/full-body.svg',
-        habitus: 'ท้วม / อ้วนลงพุง (Insulin resistance)',
-        cues: ['อ้วนลงพุง (Central adiposity)', 'ปื้นดำคอ + สิวกราม']
+        habitus: 'CENTRAL ADIPOSITY (IR)',
+        cues: ['อ้วนลงพุง (Insulin resistance)', 'ถุงน้ำรังไข่หลายใบ (PCO)']
       },
       labs: [
         { name: 'Free / Total Testosterone', role: 'initial', note: 'ดู Hyperandrogenism' },
@@ -368,13 +342,9 @@
           id: 'pcos-rotterdam',
           label: 'Rotterdam Criteria (Diagnosis)',
           displayValue: '≥ 2 ใน 3 ข้อ',
-          normalLabel: '< 2 ข้อ',
-          abnormalLabel: '≥ 2/3 ข้อ (+ ตัดโรคอื่น)',
-          unit: 'ข้อ',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 35, text: '0–1 ข้อ' },
-            { type: 'abnormal', pct: 65, text: '≥ 2/3 ข้อ = PCOS' }
+            { type: 'abnormal', pct: 65, text: '≥ 2/3 ข้อ (+ ตัดโรคอื่น)' }
           ],
           markerPct: 35,
           markerText: '≥ 2/3',
@@ -384,10 +354,6 @@
           id: 'pcos-lhfsh',
           label: 'LH : FSH Ratio & 17-OHP (Rule out NCCAH)',
           displayValue: 'LH:FSH > 2:1 · 17-OHP < 200',
-          normalLabel: '17-OHP < 200 ng/dL',
-          abnormalLabel: 'LH:FSH > 2:1',
-          unit: 'ratio',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 48, text: 'LH:FSH ~1:1' },
             { type: 'abnormal', pct: 52, text: 'LH:FSH > 2:1 (PCOS)' }
@@ -410,22 +376,24 @@
 
     {
       id: 'preeclampsia',
+      artKey: 'preeclampsia',
       code: '1.6',
+      idNum: 'NLE-OB-013',
       title: 'Preeclampsia / HDP',
       thTitle: 'ครรภ์เป็นพิษ / ความดันสูงขณะตั้งครรภ์',
       chapterId: 'kt-repro',
       systemLabel: 'Repro / OB-GYN · Pregnancy',
       box: 13,
-      accent: '#dc2626',
+      accent: '#ef4444',
+      glowColor: '#f87171',
+      activeOrgans: ['kidneys', 'liver', 'gravid'],
       symptomTags: ['pregnancy', 'edema'],
       searchTerms: 'preeclampsia eclampsia hellp hdp gestational hypertension bp 140/90 160/110 proteinuria upcr platelet cr ast alt pregnancy edema',
       portrait: {
-        src: 'assets/doctor-mode/preeclampsia/id-portrait.jpg',
         cues: ['หน้าและเปลือกตาบวมฉุ', 'แก้มแดง · ปวดศีรษะ / ตาพร่า (Severe feature)']
       },
       fullBody: {
-        src: 'assets/doctor-mode/preeclampsia/full-body.jpg',
-        habitus: 'หญิงตั้งครรภ์ (GA ≥ 20 สัปดาห์)',
+        habitus: 'PREGNANT (GA ≥ 20 WK) + EDEMA',
         cues: ['ท้องโตตั้งครรภ์', 'ขาและข้อเท้าบวมเป่ง 2 ข้าง (Pitting edema)']
       },
       labs: [
@@ -439,10 +407,6 @@
           id: 'pe-bp',
           label: 'Blood Pressure (GA ≥ 20 สัปดาห์)',
           displayValue: '≥ 140/90 · Severe ≥ 160/110',
-          normalLabel: '< 140/90',
-          abnormalLabel: '≥ 160/110 Severe',
-          unit: 'mmHg',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 35, text: '< 140/90' },
             { type: 'warn', pct: 30, text: '≥ 140/90' },
@@ -457,10 +421,6 @@
           id: 'pe-protein',
           label: 'Proteinuria (UPCR / 24-h Urine)',
           displayValue: 'UPCR ≥ 0.3 · ≥ 300 mg/24h',
-          normalLabel: 'UPCR < 0.3',
-          abnormalLabel: 'UPCR ≥ 0.3 (Dipstick ≥ 2+)',
-          unit: 'ratio',
-          direction: 'high',
           zones: [
             { type: 'normal', pct: 46, text: 'UPCR < 0.3' },
             { type: 'abnormal', pct: 54, text: 'UPCR ≥ 0.3 / ≥ 300 mg' }
@@ -482,7 +442,6 @@
     }
   ];
 
-  /* Single-source-of-truth adapter: enriches each card with live repo numbers & flows */
   function resolveCards(chapters) {
     const chMap = {};
     (chapters || []).forEach(c => { chMap[c.id] = c; });
@@ -514,7 +473,6 @@
     });
   }
 
-  /* Helper for bidirectional lookup from Numbers / Flows views */
   function findCardByFlow(chId, flowId) {
     return CARDS.find(c =>
       c.diagnosisTree && (
