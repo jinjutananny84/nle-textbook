@@ -247,7 +247,8 @@
       { id: 'cns-phenobarb', drugId: 'cns-phenobarb', role: 'ind', code: 'P', name: 'Phenobarbital', iso: 'CYP3A4 · 2C9 · UGT', note: 'เร่งทำลาย Warfarin, COCs, Theophylline, Steroids', safeAlt: 'Levetiracetam' },
       { id: 'cyp-griseo', drugId: null, role: 'ind', code: 'G', name: 'Griseofulvin', iso: 'CYP3A4 · 2C9', note: 'ยาเชื้อราที่ดันเป็น Inducer (ตรงข้ามกับ Azoles ที่เป็น Inhibitor!) ทำ Warfarin/COCs ตก', safeAlt: 'Terbinafine (ไม่เร่ง CYP)' },
       { id: 'cyp-stjohn', drugId: null, role: 'ind', code: 'S', name: "St. John's Wort", iso: 'CYP3A4 · P-gp', note: 'สมุนไพรแก้ซึมเศร้า — ทำ COCs ล้มเหลว, Cyclosporine ตกจนสลัดอวัยวะ + เสี่ยง Serotonin syndrome', safeAlt: 'งดสมุนไพรนี้เมื่อกินยาประจำ' },
-      { id: 'cyp-alc-chr', drugId: null, role: 'ind', code: 'A', name: 'Chronic Alcohol / Smoking', iso: 'CYP2E1 (เหล้า) · CYP1A2 (บุหรี่)', note: 'เหล้าเรื้อรังเร่ง CYP2E1 → สร้าง NAPQI จาก Paracetamol พิษตับ! · บุหรี่เร่ง CYP1A2 → Theophylline/Clozapine ตก', safeAlt: 'ลดโดส Paracetamol ในคนดื่มหนัก' },
+      { id: 'cyp-alc-chr', drugId: null, role: 'ind', code: 'A', name: 'Chronic Alcohol (เหล้าเรื้อรัง)', iso: 'CYP2E1', note: 'เหล้าเรื้อรังเร่ง CYP2E1 → เปลี่ยน Paracetamol เป็น NAPQI พิษตับรุนแรง!', safeAlt: 'ลดโดส Paracetamol ≤ 2 g/วัน ในคนดื่มหนัก' },
+      { id: 'cyp-smoke', drugId: null, role: 'ind', code: 'Sm', name: 'Smoking (บุหรี่)', iso: 'CYP1A2', note: 'ควันบุหรี่ (PAH) เร่ง CYP1A2 → Theophylline/Clozapine ตก · ถ้าหยุดสูบกะทันหัน ระดับยาจะพุ่งเป็นพิษ!', safeAlt: 'ลดโดส Clozapine/Theophylline ทันทีเมื่อคนไข้เลิกบุหรี่' },
       // Inhibitors (SICKFACES.COM + Ritonavir / Amiodarone)
       { id: 'macro', drugId: 'macro', role: 'inh', code: 'E', name: 'Clarithromycin / Erythromycin', iso: 'CYP3A4 · P-gp', note: 'ห้ามชน Colchicine (พิษถึงตาย!) และ Statins (Rhabdomyolysis!)', safeAlt: 'Azithromycin (ไม่ยับยั้ง CYP3A4!)' },
       { id: 'azole', drugId: 'azole', role: 'inh', code: 'K/F', name: 'Azoles (Keto / Flu / Itra / Vori)', iso: 'CYP3A4 · 2C9', note: 'เบรก CYP แรงมาก! ดัน Warfarin เลือดออก, Cyclosporine/Colchicine/Statins พิษ', safeAlt: 'Echinocandins (ไม่ยุ่ง CYP)' },
@@ -261,7 +262,7 @@
       { id: 'covid', drugId: 'covid', role: 'inh', code: 'R', name: 'Ritonavir (Paxlovid)', iso: 'CYP3A4 (แรงที่สุด!)', note: 'ตั้งใจใช้เบรก CYP3A4 เพื่อบูสต์ยาต้านไวรัส → ห้ามชน Statins, Colchicine, Tacrolimus, Amiodarone', safeAlt: 'หยุด Statin ชั่วคราว หรือเปลี่ยนเป็น Molnupiravir/Remdesivir' },
       { id: 'msk-cni', drugId: 'msk-cni', role: 'inh', code: 'Cy', name: 'Cyclosporine', iso: 'CYP3A4 · P-gp', note: 'เป็นทั้งเหยื่อและตัวยับยั้ง P-gp → ห้ามชน Colchicine/Statins', safeAlt: 'ปรับโดสและเจาะระดับยาใกล้ชิด' },
       { id: 'cns-ssri', drugId: 'cns-ssri', role: 'inh', code: 'SSRI', name: 'Fluoxetine / Paroxetine / Fluvoxamine', iso: 'CYP2D6 · 1A2', note: 'เบรก CYP2D6 → ลดฤทธิ์ Tamoxifen/Codeine (Prodrug!) · Fluvoxamine ดัน Theophylline', safeAlt: 'Sertraline / Escitalopram (ชนยาน้อยสุด)' },
-      { id: 'cyp-amio', drugId: null, role: 'inh', code: 'A', name: 'Amiodarone / Grapefruit / Acute Alcohol', iso: 'CYP3A4 · 2C9 · 2D6', note: 'Amiodarone ดัน Warfarin/Digoxin พิษ (ลดโดส 30–50%) · น้ำเกรปฟรุตเบรก CYP3A4 ที่ลำไส้ → Statins/CCB พิษ', safeAlt: 'ลดโดส Warfarin/Digoxin ทันทีเมื่อเริ่ม Amiodarone' }
+      { id: 'cyp-amio', drugId: null, role: 'inh', code: 'A', name: 'Amiodarone / Grapefruit / Verapamil', iso: 'CYP3A4 · 2C9 · 2D6 · P-gp', note: 'Amiodarone ดัน Warfarin/Digoxin พิษ · Grapefruit เบรก CYP3A4 ลำไส้ → Statins/CCBs/Midazolam พิษ · Verapamil/Diltiazem เบรก CYP3A4/P-gp', safeAlt: 'ลดโดส Warfarin/Digoxin 30–50% · งดน้ำเกรปฟรุต' }
     ];
     const CYP_BY_DRUG = {};
     CYP_AGENTS.forEach(a => { if (a.drugId) CYP_BY_DRUG[a.drugId] = a; });
@@ -308,7 +309,44 @@
         inhEffect: '⚠️ กลับหัว! เพราะเป็น Prodrug → เจอ Omeprazole/CYP2C19 Inhibitor จะเปลี่ยนเป็นตัวออกฤทธิ์ไม่ได้ → ลิ่มเลือดอุด Stent!',
         topInd: ['tb-rif', 'cyp-stjohn'],
         topInh: ['gi-ppi', 'azole', 'tb-inh', 'cns-ssri']
+      },
+      {
+        id: 'codeine-tamox', name: 'Codeine / Tamoxifen (Prodrug!)', tag: 'CYP2D6 · ปลุกฤทธิ์', drugId: 'cns-opioids', isProdrug: true,
+        indEffect: 'เปลี่ยนเป็น Morphine/Endoxifen เร็วขึ้น ↑ (ใน Ultra-rapid metabolizer เด็กเสี่ยงกดการหายใจถึงตาย!)',
+        inhEffect: '⚠️ กลับหัว! เจอ Fluoxetine / Paroxetine (CYP2D6 Inhibitor) → Codeine ไม่หายปวด · Tamoxifen กันมะเร็งเต้านมไม่ได้ผล (เปลี่ยนเป็น Venlafaxine/Escitalopram)',
+        topInd: ['tb-rif'],
+        topInh: ['cns-ssri', 'cyp-amio']
+      },
+      {
+        id: 'pcm-2e1', name: 'Paracetamol (พิษตับ NAPQI!)', tag: 'CYP2E1 · เหล้าเรื้อรัง', drugId: 'cns-pcm', isProdrug: true,
+        indEffect: '⚠️ กลับหัวเป็นพิษ! Chronic Alcohol เร่ง CYP2E1 → เปลี่ยนพาราเป็นพิษ NAPQI พุ่ง + กลูตาไธโอนพร่อง → ตับวายเฉียบพลัน! (แก้ด้วย NAC)',
+        inhEffect: 'การสร้าง NAPQI ช้าลง (แต่ถ้าดื่มเหล้าเฉียบพลันร่วมกับพารา ยังต้องระวังพิษตับเมื่อเหล้าหมดฤทธิ์)',
+        topInd: ['cyp-alc-chr', 'tb-inh'],
+        topInh: ['cyp-amio']
+      },
+      {
+        id: 'ccb-bzd', name: 'CCBs (Amlodipine) / Midazolam', tag: 'CYP3A4 · เกรปฟรุต', drugId: 'cns-bzd', isProdrug: false,
+        indEffect: 'ระดับยาตก ↓ → คุมความดันไม่ได้ (CCB) หรือคลายกังวล/กันชักไม่ได้ผล',
+        inhEffect: 'ระดับยาพุ่ง ↑ → CCB ความดันตกวูบ หน้าแดง ขาบวม · Midazolam/Alprazolam ง่วงซึมลึกกดหายใจ (ใช้ LOT: Lorazepam/Oxazepam/Temazepam แทน!)',
+        topInd: ['tb-rif', 'cns-cbz', 'cns-phenytoin', 'cyp-stjohn'],
+        topInh: ['macro', 'azole', 'covid', 'cyp-amio']
+      },
+      {
+        id: 'clozapine', name: 'Clozapine / Caffeine (บุหรี่!)', tag: 'CYP1A2 · เลิกบุหรี่พุ่ง', drugId: 'cns-ap', isProdrug: false,
+        indEffect: 'คนสูบบุหรี่เร่ง CYP1A2 → ระดับ Clozapine ตก (อาการทางจิตกำเริบ) · แต่ถ้าหยุดบุหรี่กะทันหัน ยาจะพุ่งเป็นพิษ!',
+        inhEffect: 'เจอ Ciprofloxacin / Fluvoxamine เบรก CYP1A2 → ระดับ Clozapine พุ่ง → ชัก ง่วงซึมรุนแรง ความดันตก!',
+        topInd: ['cyp-smoke', 'tb-rif', 'cns-cbz'],
+        topInh: ['fq', 'cns-ssri', 'gi-h2']
       }
+    ];
+
+    const CYP_ISOFORMS = [
+      { iso: 'CYP3A4', share: '~50% ของยาทั้งหมด!', color: '#fb923c', subs: 'Statins (Simva/Atorva), Colchicine, CCBs (Amlo/Nifedipine/Verapamil), COCs, Cyclosporine/Tacrolimus, Midazolam/Alprazolam', ind: 'Rifampicin, CBZ, Phenytoin, Phenobarb, St. John\'s Wort', inh: 'Clarithro/Erythro, Azoles, Ritonavir, Grapefruit, Verapamil/Diltiazem' },
+      { iso: 'CYP2D6', share: '~25% · ยาจิตเวช/หัวใจ/แก้ปวด', color: '#c084fc', subs: 'Codeine & Tramadol (Prodrug!), Tamoxifen (Prodrug!), Metoprolol, TCAs, Haloperidol/Risperidone', ind: '(แทบไม่ถูกเหนี่ยวนำ — ขึ้นกับพันธุกรรม Poor vs Ultra-rapid!)', inh: 'Fluoxetine, Paroxetine, Bupropion, Quinidine, Amiodarone' },
+      { iso: 'CYP2C9', share: 'ยาช่วงแคบ (Narrow TI)', color: '#38bdf8', subs: 'Warfarin (S-isomer), Phenytoin, Sulfonylureas (Glipizide), NSAIDs, Losartan', ind: 'Rifampicin, CBZ, Phenobarb', inh: 'Metronidazole, TMP-SMX, Fluconazole, Amiodarone, Valproate' },
+      { iso: 'CYP2C19', share: 'Prodrug & กระเพาะ', color: '#2dd4bf', subs: 'Clopidogrel (Prodrug! สำคัญสุด), PPIs (Omeprazole), Diazepam', ind: 'Rifampicin, St. John\'s Wort', inh: 'Omeprazole / Esomeprazole (→ เปลี่ยนเป็น Pantoprazole!), Fluconazole, INH' },
+      { iso: 'CYP1A2', share: 'บุหรี่ & คาเฟอีน', color: '#fbbf24', subs: 'Theophylline, Clozapine, Olanzapine, Caffeine', ind: 'Smoking (บุหรี่ — เลิกสูบกะทันหันยาพุ่ง!), Rifampicin, CBZ', inh: 'Ciprofloxacin, Fluvoxamine, Cimetidine' },
+      { iso: 'CYP2E1', share: 'เหล้า & พาราเซตามอล', color: '#fb7185', subs: 'Paracetamol → สร้างพิษ NAPQI!, Isoniazid, Volatile anesthetics', ind: 'Chronic Alcohol (เหล้าเรื้อรัง → พิษตับพารา!), Isoniazid', inh: 'Disulfiram (Acute alcohol แย่งจับ)' }
     ];
 
     function cypBadgeHTML(drugId) {
@@ -961,16 +999,23 @@
       ui.cypVictim = victim.id;
 
       const isInd = agent.role === 'ind';
-      const isProdrugTrap = victim.isProdrug && !isInd;
-      const meterPct = victim.isProdrug
-        ? (isInd ? 82 : 14)
-        : (isInd ? 16 : 92);
-      const meterCls = victim.isProdrug
+      const isPcmTox = victim.id === 'pcm-2e1';
+      const isProdrugTrap = victim.isProdrug && !isPcmTox && !isInd;
+      const meterPct = isPcmTox
+        ? (isInd ? 94 : 45)
+        : victim.isProdrug
+          ? (isInd ? 82 : 14)
+          : (isInd ? 16 : 92);
+      const meterCls = isPcmTox
         ? (isInd ? 'is-high' : 'is-prodrug')
-        : (isInd ? 'is-low' : 'is-high');
-      const meterLabel = victim.isProdrug
-        ? (isInd ? 'Active form พุ่งขึ้น ↑ (เสี่ยงเลือดออก)' : '⚠️ Prodrug ไม่ถูกปลุกฤทธิ์! (ยาจืด / อุด Stent!)')
-        : (isInd ? '↓ ระดับยาเหยื่อตกฮวบ! (ไม่ได้ผล / ล้มเหลว)' : '↑ ระดับยาเหยื่อพุ่งทะลุขีดแดง! (เป็นพิษรุนแรง)');
+        : victim.isProdrug
+          ? (isInd ? 'is-high' : 'is-prodrug')
+          : (isInd ? 'is-low' : 'is-high');
+      const meterLabel = isPcmTox
+        ? (isInd ? '⚠️ พิษ NAPQI พุ่งทะลุขีดแดง! (ตับวายเฉียบพลัน)' : 'การสร้าง NAPQI ช้าลง (ยังต้องระวังเมื่อหยุดเหล้า)')
+        : victim.isProdrug
+          ? (isInd ? 'Active form พุ่งขึ้น ↑ (แรงเกิน/เสี่ยงพิษ)' : '⚠️ Prodrug ไม่ถูกปลุกฤทธิ์! (ยาจืด / ไม่ได้ผล!)')
+          : (isInd ? '↓ ระดับยาเหยื่อตกฮวบ! (ไม่ได้ผล / ล้มเหลว)' : '↑ ระดับยาเหยื่อพุ่งทะลุขีดแดง! (เป็นพิษรุนแรง)');
       const outcomeText = isInd ? victim.indEffect : victim.inhEffect;
       const agentDrug = agent.drugId ? D.byId[agent.drugId] : null;
       const victimDrug = victim.drugId ? D.byId[victim.drugId] : null;
@@ -1014,7 +1059,7 @@
               }).join('')}
             </div>
 
-            <div class="pm-cyp-step-lbl" style="margin-top:12px">2. เลือกยาเหยื่อ (6 Substrates ออกสอบบ่อย)</div>
+            <div class="pm-cyp-step-lbl" style="margin-top:12px">2. เลือกยาเหยื่อ (${CYP_VICTIMS.length} Substrates ออกสอบบ่อย · ครบทุก CYP หลัก)</div>
             <div class="pm-cyp-victim-row">
               ${CYP_VICTIMS.map(v => `
                 <button type="button" class="pm-cyp-vbtn ${v.id === victim.id ? 'active' : ''} ${v.isProdrug ? 'is-prodrug' : ''}" data-cyp-victim="${v.id}">
@@ -1065,11 +1110,33 @@
             </div>
           </section>
 
-          <!-- Section 2: กระดาน 6 ยาเหยื่อออกสอบบ่อย -->
+          <!-- Section 1.5: ตารางสรุป 6 CYP Isoforms หลักที่ออกสอบบ่อย -->
           <section class="pm-cyp-card">
             <div class="pm-cyp-hd">
               <div>
-                <h2 class="pm-cyp-title">กระดาน 6 ยาเหยื่อออกสอบบ่อย (Substrate Victim Board)</h2>
+                <h2 class="pm-cyp-title">แผนที่ 6 เอนไซม์ CYP หลักที่ออกสอบบ่อย (CYP3A4 · 2D6 · 2C9 · 2C19 · 1A2 · 2E1)</h2>
+                <div class="pm-cyp-sub">แยกตามเอนไซม์ให้เห็นชัดว่าตัวไหนรับผิดชอบยากลุ่มไหน และคู่กรณีตัวหลักคือใคร</div>
+              </div>
+            </div>
+            <div class="pm-cyp-iso-grid">
+              ${CYP_ISOFORMS.map(x => `
+                <div class="pm-cyp-iso-card" style="--iso-col:${x.color}">
+                  <div class="pm-cyp-iso-hd">
+                    <span class="pm-cyp-iso-pill">${esc(x.iso)}</span>
+                    <span class="pm-cyp-iso-share">${esc(x.share)}</span>
+                  </div>
+                  <div class="pm-cyp-iso-row"><strong>ยาเหยื่อ (Substrates):</strong> ${esc(x.subs)}</div>
+                  <div class="pm-cyp-iso-row is-ind"><strong>${CYP_FLAME_SVG} Inducers:</strong> ${esc(x.ind)}</div>
+                  <div class="pm-cyp-iso-row is-inh"><strong>${CYP_ICE_SVG} Inhibitors:</strong> ${esc(x.inh)}</div>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <!-- Section 2: กระดาน 10 ยาเหยื่อออกสอบบ่อย -->
+          <section class="pm-cyp-card">
+            <div class="pm-cyp-hd">
+              <div>
+                <h2 class="pm-cyp-title">กระดาน ${CYP_VICTIMS.length} ยาเหยื่อออกสอบบ่อย (Substrate Victim Board)</h2>
                 <div class="pm-cyp-sub">คลิกที่ตัวโปเกม่อนคู่กรณีเพื่อเปิดการ์ดยาได้ทันที — ฝั่งซ้าย 🔥 ทำยาจืด · ฝั่งขวา 🧊 ทำยาเป็นพิษ</div>
               </div>
             </div>
