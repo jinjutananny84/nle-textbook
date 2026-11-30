@@ -4,11 +4,25 @@
 
   const SYSTEMS = [
     { id: 'all', label: 'ทั้งหมด' },
-    { id: 'b10', label: 'B10 ต่อมไร้ท่อ (Endocrine)' },
-    { id: 'kt-repro', label: 'Repro / OB-GYN' }
+    { id: 'b3', label: 'B3 ระบบประสาท (16)' },
+    { id: 'b10', label: 'B10 ต่อมไร้ท่อ (4)' },
+    { id: 'kt-repro', label: 'Repro / OB-GYN (2)' }
+  ];
+
+  const NEURO_GROUPS = [
+    { id: 'all', label: 'ทุกกลุ่ม Neuro' },
+    { id: 'N1', label: 'N1 หลอดเลือดสมอง' },
+    { id: 'N2', label: 'N2 ติดเชื้อ CSF' },
+    { id: 'N3', label: 'N3 ลมชัก' },
+    { id: 'N4', label: 'N4 กล้ามเนื้อ/ไขสันหลัง' },
+    { id: 'N5', label: 'N5 เคลื่อนไหว/ปวดหัว' }
   ];
 
   const SYMPTOM_FILTERS = [
+    { id: 'weakness', label: 'อ่อนแรง/ปากเบี้ยว' },
+    { id: 'meningism', label: 'คอแข็ง/ไข้' },
+    { id: 'seizure', label: 'ชัก' },
+    { id: 'headache', label: 'หนังตาตก/ปวดหัว' },
     { id: 'goiter', label: 'คอโต (Goiter)' },
     { id: 'edema', label: 'หน้า/ขาบวม' },
     { id: 'obesity', label: 'อ้วนลงพุง' },
@@ -442,11 +456,14 @@
     }
   ];
 
+  /* Merge modular Neuro cards if loaded */
+  const ALL_CARDS = CARDS.concat(Array.isArray(window.DOCTOR_MODE_NEURO_CARDS) ? window.DOCTOR_MODE_NEURO_CARDS : []);
+
   function resolveCards(chapters) {
     const chMap = {};
     (chapters || []).forEach(c => { chMap[c.id] = c; });
 
-    return CARDS.map(card => {
+    return ALL_CARDS.map(card => {
       const enrichedCutpoints = (card.cutpoints || []).map(cp => {
         let repoItem = null;
         if (cp.sourceRef && chMap[cp.sourceRef.ch]) {
@@ -474,7 +491,7 @@
   }
 
   function findCardByFlow(chId, flowId) {
-    return CARDS.find(c =>
+    return ALL_CARDS.find(c =>
       c.diagnosisTree && (
         (c.diagnosisTree.flowRef && c.diagnosisTree.flowRef.ch === chId && c.diagnosisTree.flowRef.flowId === flowId) ||
         (c.diagnosisTree.altFlowRef && c.diagnosisTree.altFlowRef.ch === chId && c.diagnosisTree.altFlowRef.flowId === flowId)
@@ -484,7 +501,7 @@
 
   function findCardByNumber(chId, itemName) {
     const low = (itemName || '').toLowerCase();
-    return CARDS.find(c =>
+    return ALL_CARDS.find(c =>
       (c.cutpoints || []).some(cp =>
         cp.sourceRef && cp.sourceRef.ch === chId && low.includes((cp.sourceRef.matchName || '').toLowerCase())
       )
@@ -493,8 +510,9 @@
 
   window.DOCTOR_MODE_DATA = {
     SYSTEMS,
+    NEURO_GROUPS,
     SYMPTOM_FILTERS,
-    CARDS,
+    CARDS: ALL_CARDS,
     resolveCards,
     findCardByFlow,
     findCardByNumber

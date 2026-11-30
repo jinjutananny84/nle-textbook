@@ -28,6 +28,7 @@
 
     const ui = {
       system: 'all',
+      neuroGroup: 'all',
       symptom: 'all',
       q: '',
       blind: !!S.doctorModeBlind,
@@ -267,6 +268,7 @@
       const q = ui.q.trim().toLowerCase();
       return cards.filter(c => {
         if (ui.system !== 'all' && c.chapterId !== ui.system) return false;
+        if (ui.system === 'b3' && ui.neuroGroup !== 'all' && c.group !== ui.neuroGroup) return false;
         if (ui.symptom !== 'all' && !(c.symptomTags || []).includes(ui.symptom)) return false;
         if (q) {
           const hay = (c.title + ' ' + c.thTitle + ' ' + c.searchTerms + ' ' + c.systemLabel).toLowerCase();
@@ -289,7 +291,7 @@
           <div class="dm-hero">
             <div class="dm-hero-top">
               <div>
-                <span class="dm-pill-badge">OWNER PREVIEW · PILOT BATCH 1 (${cards.length} CARDS)</span>
+                <span class="dm-pill-badge">OWNER PREVIEW · ${cards.length} CARDS (ENDO/REPRO + NEURO B3)</span>
                 <h1>🩺 Doctor Mode</h1>
                 <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · แตะการ์ดในหน้ารวมเพื่อเปิดดู <b>Full-Body + Cutpoint Gauge + Diagnosis Tree</b></p>
               </div>
@@ -317,6 +319,12 @@
                   ${D.SYSTEMS.map(s => `<button type="button" class="dm-chip${ui.system === s.id ? ' on' : ''}" data-sys="${esc(s.id)}">${esc(s.label)}</button>`).join('')}
                 </div>
               </div>
+              ${ui.system === 'b3' && D.NEURO_GROUPS ? `
+                <div class="dm-symptom-bar">
+                  <small>กลุ่มย่อย B3 Neuro:</small>
+                  ${D.NEURO_GROUPS.map(ng => `<button type="button" class="dm-sym-chip${ui.neuroGroup === ng.id ? ' on' : ''}" data-ngrp="${esc(ng.id)}">${esc(ng.label)}</button>`).join('')}
+                </div>
+              ` : ''}
               <div class="dm-symptom-bar">
                 <small>กรองตามอาการเด่น:</small>
                 <button type="button" class="dm-sym-chip${ui.symptom === 'all' ? ' on' : ''}" data-sym="all">ทั้งหมด</button>
@@ -384,7 +392,8 @@
         };
       }
 
-      container.querySelectorAll('[data-sys]').forEach(btn => { btn.onclick = () => { ui.system = btn.dataset.sys; draw(); }; });
+      container.querySelectorAll('[data-sys]').forEach(btn => { btn.onclick = () => { ui.system = btn.dataset.sys; ui.neuroGroup = 'all'; draw(); }; });
+      container.querySelectorAll('[data-ngrp]').forEach(btn => { btn.onclick = () => { ui.neuroGroup = btn.dataset.ngrp; draw(); }; });
       container.querySelectorAll('[data-sym]').forEach(btn => { btn.onclick = () => { ui.symptom = btn.dataset.sym; draw(); }; });
 
       container.querySelectorAll('[data-open-card]').forEach(el => {
