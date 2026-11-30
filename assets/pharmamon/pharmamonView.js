@@ -270,16 +270,26 @@
     }
 
     function isMastered(id) { return !!(S.pharmamon && S.pharmamon[id] && S.pharmamon[id].done); }
+    function isStarred(id) { return !!(S.pharmamon && S.pharmamon[id] && S.pharmamon[id].star); }
     function toggleMastery(id) {
       if (!S.pharmamon) S.pharmamon = {};
-      S.pharmamon[id] = { done: !isMastered(id), updated: Date.now() };
+      const cur = S.pharmamon[id] || {};
+      S.pharmamon[id] = { ...cur, done: !cur.done, updated: Date.now() };
+      saveState();
+      if (ctx.onMasteryChange) ctx.onMasteryChange();
+    }
+    function toggleStar(id) {
+      if (!S.pharmamon) S.pharmamon = {};
+      const cur = S.pharmamon[id] || {};
+      S.pharmamon[id] = { ...cur, star: !cur.star, updated: Date.now() };
       saveState();
       if (ctx.onMasteryChange) ctx.onMasteryChange();
     }
     function masteryStats() {
       const total = D.PHARMAMONS.length;
       const done = D.PHARMAMONS.filter(p => isMastered(p.id)).length;
-      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+      const starred = D.PHARMAMONS.filter(p => isStarred(p.id)).length;
+      return { done, starred, total, pct: total ? Math.round((done / total) * 100) : 0 };
     }
     function headAvatarHTML(drugId, col) {
       const p = D.byId[drugId];
@@ -289,13 +299,15 @@
 
     function cardHTML(p) {
       const m = isMastered(p.id);
+      const st = ctx.starMode && isStarred(p.id);
       const sec = SECTOR_BY_ID[p.group] || { color: '#2dd4bf' };
       const se = (p.emblems || []).slice(0, 2).map(e => `<span class="pm-se-pill" title="${esc(e.title)}">${ART.lineIconSVG(e.type)}</span>`).join('');
       return `
-        <div class="pm-card ${m ? 'mastered' : ''}" data-open-id="${p.id}" style="--sec-color:${sec.color};--card-accent:linear-gradient(90deg,${sec.color},#38bdf8)">
+        <div class="pm-card ${m ? 'mastered' : ''} ${st ? 'starred' : ''}" data-open-id="${p.id}" style="--sec-color:${sec.color};--card-accent:linear-gradient(90deg,${sec.color},#38bdf8)">
           <div class="pm-card-top">
             <span class="pm-card-num">#${esc(p.num)}</span>
             ${m ? '<span class="pm-card-check" title="จำได้แล้ว">✓</span>' : ''}
+            ${ctx.starMode ? `<button type="button" class="pm-card-star ${st ? 'is-on' : ''}" data-star-id="${p.id}" title="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}" aria-label="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}">${st ? '★' : '☆'}</button>` : ''}
             <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: true })}</div>
           </div>
           <div class="pm-card-ft">
@@ -437,6 +449,7 @@
         if (ui.subGroup !== 'all' && p.group !== ui.subGroup) return false;
         if (ui.mastery === 'done' && !isMastered(p.id)) return false;
         if (ui.mastery === 'todo' && isMastered(p.id)) return false;
+        if (ui.mastery === 'star' && !isStarred(p.id)) return false;
         if (ui.organ !== 'all' && !(p.emblems || []).some(e => D.SE_EMBLEMS[e.type]?.organ === ui.organ)) return false;
         if (q && ![p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.pearls, ...(p.kills || []), ...(p.traps || [])].join(' ').toLowerCase().includes(q)) return false;
         return true;
@@ -469,11 +482,13 @@
           </select>
           <select class="pm-select" id="pmMastery">
             <option value="all" ${ui.mastery === 'all' ? 'selected' : ''}>สถานะ: ทั้งหมด</option>
+            ${ctx.starMode ? `<option value="star" ${ui.mastery === 'star' ? 'selected' : ''}>★ ติดดาวไว้ทวน (${D.PHARMAMONS.filter(p => isStarred(p.id)).length})</option>` : ''}
             <option value="todo" ${ui.mastery === 'todo' ? 'selected' : ''}>ยังไม่ได้จำ</option>
             <option value="done" ${ui.mastery === 'done' ? 'selected' : ''}>จำได้แล้ว</option>
           </select>
         </div>
         <div class="pm-chip-row">
+          ${ctx.starMode ? `<button type="button" class="pm-chip pm-chip-star ${ui.mastery === 'star' ? 'active' : ''}" id="pmChipStar">★ ติดดาวไว้ทวน (${D.PHARMAMONS.filter(p => isStarred(p.id)).length})</button>` : ''}
           <button type="button" class="pm-chip ${ui.subGroup === 'all' ? 'active' : ''}" data-sub="all">ทุกโซนย่อย (${list.length})</button>
           ${SECTORS.map(s => `<button type="button" class="pm-chip ${ui.subGroup === s.id ? 'active' : ''}" data-sub="${s.id}">${esc(s.short)}</button>`).join('')}
         </div>
@@ -684,6 +699,7 @@
       const p = D.byId[ui.modalId];
       if (!p) return '';
       const m = isMastered(p.id);
+      const st = ctx.starMode && isStarred(p.id);
       const sec = SECTOR_BY_ID[p.group] || { name: p.group, color: '#2dd4bf' };
       const embs = p.emblems || [];
       const activeEmb = embs[ui.activeEmbIdx] || embs[0] || null;
@@ -703,7 +719,10 @@
                 <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
                 <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
                 <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
-                <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="width:100%">${m ? '✓ จำได้แล้ว (Mastered)' : '★ ติ๊กจำได้แล้ว'}</button>
+                <div class="pm-modal-acts">
+              <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
+              ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
+            </div>
               </div>
               <div style="text-align:center">
                 <div style="width:210px;height:210px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true })}</div>
@@ -739,6 +758,7 @@
 
     /* owner draft: pmModalVScroll — เลื่อนบน-ล่างอย่างเดียว + สายวิวัฒนาการอยู่ใต้ตัวละครหลัก */
     function renderShowcaseV2(p, m, embs, activeEmb, chain) {
+      const st = ctx.starMode && isStarred(p.id);
       const evo = chain && chain.members.length > 1 ? `
         <div class="pm-v2-evo">
           <div style="font-size:.7rem;opacity:.72">สายวิวัฒนาการ (คลิกตัวที่ลอยอยู่เพื่อสลับดู)</div>
@@ -765,7 +785,10 @@
           <div class="pm-v2-info">
             <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
             <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
-            <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="width:100%">${m ? '✓ จำได้แล้ว (Mastered)' : '★ ติ๊กจำได้แล้ว'}</button>
+            <div class="pm-modal-acts">
+              <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
+              ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
+            </div>
           </div>
           <div class="pm-v2-side">
             <div class="pm-hex-row">
@@ -844,6 +867,7 @@
               <button type="button" class="pm-map-act ${ui.compact6 ? 'is-on' : ''}" id="pmToggle6">
                 ${ui.compact6 ? '⊞ ย่อการ์ด: 6 ตัว/แถว' : '⊞ การ์ดปกติ: 4 ตัว/แถว'}
               </button>
+              ${ctx.starMode ? `<button type="button" class="pm-map-act pm-hero-star ${ui.tab === 'dex' && ui.mastery === 'star' ? 'is-on' : ''}" id="pmHeroStar" title="ดูรายการยาที่ติดดาวไว้ทวนทีหลัง">★ ติดดาว <b>${st.starred}</b></button>` : ''}
               <div class="pm-progress-pill" title="ความจำ Pokedrug (ซิงก์อัตโนมัติในบัญชีของคุณ)">
                 <span>จำได้ <b>${st.done}/${st.total}</b> (${st.pct}%)</span>
                 <div class="pm-prog-bar"><div class="pm-prog-fill" style="width:${st.pct}%"></div></div>
@@ -870,6 +894,19 @@
     function bind() {
       const t6 = container.querySelector('#pmToggle6');
       if (t6) t6.onclick = () => { ui.compact6 = !ui.compact6; paint(); };
+      const hs = container.querySelector('#pmHeroStar');
+      if (hs) hs.onclick = () => {
+        if (ui.tab === 'dex' && ui.mastery === 'star') ui.mastery = 'all';
+        else { ui.tab = 'dex'; ui.mastery = 'star'; ui.system = 'all'; ui.subGroup = 'all'; }
+        paint();
+      };
+      const cs = container.querySelector('#pmChipStar');
+      if (cs) cs.onclick = () => { ui.mastery = ui.mastery === 'star' ? 'all' : 'star'; paint(); };
+      container.querySelectorAll('[data-star-id]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        toggleStar(b.dataset.starId);
+        paint();
+      });
       container.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
         ui.tab = b.dataset.tab;
         if (ui.tab === 'drill' && !ui.drillQ) buildDrillQuestion();
@@ -947,6 +984,8 @@
         if (cl) cl.onclick = () => { ui.modalId = null; paint(); };
         const tg = container.querySelector('#pmToggleMastery');
         if (tg) tg.onclick = () => { toggleMastery(ui.modalId); paint(); };
+        const ts = container.querySelector('#pmToggleStar');
+        if (ts) ts.onclick = () => { toggleStar(ui.modalId); paint(); };
         container.querySelectorAll('[data-emb-btn], .pm-emblem-btn').forEach(el => {
           el.onclick = () => { ui.activeEmbIdx = +(el.dataset.embBtn ?? el.dataset.emblemIdx ?? 0); paint(); };
         });

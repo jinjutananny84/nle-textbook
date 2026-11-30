@@ -5271,6 +5271,7 @@
             save,
             focusDrugId: params.get('drug') || '',
             modalV2: draftOn('pmModalVScroll'),
+            starMode: draftOn('pmStarBookmark'),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
         } else {
@@ -5421,6 +5422,13 @@
       area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
       added: 'v153'
+    },
+    {
+      key: 'pmStarBookmark',
+      title: 'โหมดติดดาว Pokedrug (★ ติดดาวไว้ทวนทีหลัง) + กรองดูเฉพาะตัวที่ติดดาว',
+      area: 'หน้า Pokedrug Dex & การ์ดรายละเอียดยา (แผงซ้าย + หน้าเต็ม) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เพิ่มปุ่ม ★ ติดดาวไว้ทวนทีหลัง แยกจาก ✓ จำได้แล้ว ทั้งบนมุมการ์ดและในหน้ารายละเอียดยา พร้อมปุ่มกรอง ★ ติดดาวไว้ทวน ในแถบด้านบนและตัวกรอง (ซิงก์ข้ามเครื่องอัตโนมัติ)',
+      added: 'v165'
     },
     {
       key: 'pmHeadingSprites',
@@ -9522,7 +9530,7 @@
     if (SP.kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
-        state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'),
+        state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'),
         focusDrugId: targetDrugId,
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });

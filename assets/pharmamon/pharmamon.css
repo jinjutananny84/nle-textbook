@@ -1395,3 +1395,67 @@ body.draft-mac15-fix.focus .pm-side-ico svg { width: 36px; height: 36px; }
   .pm-showcase-v2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "art" "info" "side"; grid-template-rows: auto; gap: 12px; }
   .pm-modal.pm-modal-v2 { padding: 16px 14px 22px; }
 }
+
+/* ===== owner draft: pmStarBookmark — โหมดติดดาว Pokedrug ไว้ทวนทีหลัง ===== */
+.pm-card.starred {
+  box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.55), 0 8px 20px rgba(251, 191, 36, 0.12);
+}
+.pm-card-star {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 4;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  color: rgba(251, 191, 36, 0.72);
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.pm-card.mastered .pm-card-star {
+  right: 33px;
+}
+.pm-card-star:hover {
+  transform: scale(1.15);
+  color: #fde047;
+  border-color: rgba(251, 191, 36, 0.8);
+}
+.pm-card-star.is-on {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: rgba(251, 191, 36, 0.85);
+  color: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+.pm-modal-acts {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.pm-star-btn {
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #fde68a !important;
+}
+.pm-star-btn.active {
+  background: linear-gradient(135deg, #f59e0b, #eab308) !important;
+  color: #1e1b4b !important;
+  border-color: transparent !important;
+  font-weight: 800;
+}
+.pm-hero-star {
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #fde68a !important;
+}
+.pm-hero-star.is-on,
+.pm-chip-star.active {
+  background: rgba(251, 191, 36, 0.22) !important;
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  color: #fbbf24 !important;
+}
