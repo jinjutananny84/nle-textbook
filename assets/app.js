@@ -3407,7 +3407,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v144</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v145</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5145,10 +5145,10 @@
   var DRAFT_REGISTRY = [
     {
       key: 'pharmamon',
-      title: 'Pokedrug (Antimicrobials 46 ตัว + 5 บอสเรืองแสง)',
+      title: 'Pokedrug (53 ตัว: Antimicrobials 46 + Respiratory & Allergy 7)',
       area: 'เมนู Pokedrug (#/pokedrug) + ปุ่มลัดใน Drug & Bug (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'การ์ดเกม Pokedrug ครบทุกหมวด (Antibacterials, Novel BL/BLI, TB/Leprosy, Antifungals, Antivirals, Antiparasitics) รวม 46 ตัว + 5 บอสเรืองแสง + กล่อง Evolution ทุ่งหญ้าโปเกม่อนสลับ Dark/Light อิสระ + โหมดฝึกจำ 3 แบบ',
-      added: 'v144'
+      desc: 'การ์ดเกม Pokedrug ครบ Antimicrobials 46 ตัว + ชุดที่ 1 ระบบทางเดินหายใจและภูมิแพ้ 7 ตัว (SABA/LABA, SAMA/LAMA, ICS, Montelukast, Theophylline, Antihistamines G1/G2, Epinephrine) + 9 เกาะลอยฟ้า + บอสเรืองแสง + กล่อง Evolution + โหมดฝึกจำ 3 แบบ',
+      added: 'v145'
     },
     {
       key: 'pomoMiniCastle',

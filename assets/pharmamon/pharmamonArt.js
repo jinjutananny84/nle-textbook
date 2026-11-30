@@ -31,7 +31,18 @@
     nouti:      '<path d="M12 4c4 5 5.5 8.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.5 1.5-6 5.5-11Z"/><path d="M4 4 20 20"/>',
     skin:       '<circle cx="12" cy="12" r="7"/><path d="M12 5v14M12 12h7"/>',
     cyp:        '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2"/>',
-    preg:       '<circle cx="12" cy="7" r="3"/><path d="M8 20v-6a4 4 0 0 1 8 0v6"/><path d="M4 4 20 20"/>'
+    preg:       '<circle cx="12" cy="7" r="3"/><path d="M8 20v-6a4 4 0 0 1 8 0v6"/><path d="M4 4 20 20"/>',
+    tremor:     '<path d="M4 8c1.5-2 1.5 2 3 0M17 8c1.5-2 1.5 2 3 0M4 16c1.5-2 1.5 2 3 0M17 16c1.5-2 1.5 2 3 0"/><circle cx="12" cy="12" r="3.5"/>',
+    potassium:  '<path d="M6 6v12M12 6l-5 6 5 6M17 6v12M14.5 15l2.5 3 2.5-3"/>',
+    drymouth:   '<path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3Z"/><path d="M9 13h6"/>',
+    bladder:    '<path d="M7 9a5 5 0 0 1 10 0c0 4-2.5 6.5-5 8-2.5-1.5-5-4-5-8Z"/><path d="M12 17v4"/>',
+    thrush:     '<path d="M4 13c2.5 4.5 13.5 4.5 16 0-2.5-4.5-13.5-4.5-16 0Z"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/>',
+    voice:      '<circle cx="9" cy="12" r="3.5"/><path d="M15 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>',
+    neuropsych: '<path d="M6 16a4 4 0 0 1 .5-7.9A5 5 0 0 1 16 7a3.8 3.8 0 0 1 2 7.2H6Z"/><path d="M10 19l1-2 2 2 1-2"/>',
+    oralpill:   '<rect x="7" y="4" width="10" height="16" rx="5" transform="rotate(28 12 12)"/><path d="M7.5 10.5 16.5 13.5"/>',
+    narrowti:   '<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17 15.5 10"/><path d="M9.5 9.5h5"/>',
+    sedation:   '<path d="M16 14.5A6.5 6.5 0 0 1 9.5 8c0-.9.2-1.8.5-2.5A7 7 0 1 0 18.5 14c-.7.3-1.6.5-2.5.5Z"/><path d="M15 5h4l-4 4h4"/>',
+    imthigh:    '<path d="M18 4 20 6M15 7l2 2M7 15l8-8 2 2-8 8-3 1 1-3Z"/><path d="M11 9l4 4"/>'
   };
 
   function lineIconSVG(type, cls) {
@@ -86,7 +97,14 @@
     'covid':     [{ x: 110, y: 120 }],
     'artemisinin':[{ x: 96, y: 120 }, { x: 146, y: 84 }],
     'helminth':  [{ x: 110, y: 126 }, { x: 152, y: 82 }],
-    'pcp-toxo':  [{ x: 110, y: 126 }, { x: 152, y: 118 }]
+    'pcp-toxo':  [{ x: 110, y: 126 }, { x: 152, y: 118 }],
+    'resp-beta2':         [{ x: 162, y: 102 }, { x: 64, y: 132 }],
+    'resp-antimuscarinic':[{ x: 152, y: 84 }, { x: 76, y: 76 }, { x: 116, y: 148 }],
+    'resp-ics':           [{ x: 110, y: 98 }, { x: 110, y: 136 }],
+    'resp-montelukast':   [{ x: 110, y: 40 }, { x: 156, y: 124 }],
+    'resp-theophylline':  [{ x: 154, y: 88 }, { x: 68, y: 128 }],
+    'resp-antihistamine': [{ x: 74, y: 66 }, { x: 150, y: 64 }],
+    'resp-epinephrine':   [{ x: 146, y: 152 }, { x: 110, y: 122 }]
   };
 
   // Soft complementary translucent halos ONLY for same-color cards
@@ -95,7 +113,8 @@
     'clinda': '#5eead4', 'fq': '#fef08a',
     'tb-inh': '#fef08a', 'tb-rif': '#fef08a', 'tb-pza': '#fef08a', 'tb-emb': '#fef08a',
     'teico': '#7dd3fc', 'fosfo': '#7dd3fc', 'ampho-b': '#fef08a', 'azole': '#5eead4',
-    'acyl': '#fef08a', 'foscarnet': '#fef08a', 'artemisinin': '#7dd3fc', 'helminth': '#7dd3fc', 'pcp-toxo': '#7dd3fc'
+    'acyl': '#fef08a', 'foscarnet': '#fef08a', 'artemisinin': '#7dd3fc', 'helminth': '#7dd3fc', 'pcp-toxo': '#7dd3fc',
+    'resp-beta2': '#fef08a', 'resp-ics': '#fde68a', 'resp-antihistamine': '#fef08a'
   };
 
   function pedestal(accent, isDark) {
@@ -272,6 +291,21 @@
         return `<circle cx="134" cy="138" r="18" fill="#4ade80"/><circle cx="112" cy="128" r="22" fill="#22c55e"/><circle cx="88" cy="108" r="24" fill="#4ade80"/><polygon points="88,84 72,62 88,74 104,62" fill="#ef4444"/><circle class="pm-wink" cx="78" cy="104" r="4" fill="#1e293b"/><circle cx="96" cy="104" r="4" fill="#1e293b"/>`;
       case 'pcp-toxo':
         return `<polygon points="94,64 76,34 104,58" fill="#eab308"/><polygon points="126,64 144,34 116,58" fill="#ca8a04"/><polygon points="110,78 80,162 140,162" fill="#facc15"/><polygon points="110,96 90,126 130,126" fill="#92400e" opacity="0.82"/><polygon points="110,54 88,84 132,84" fill="#fde047"/><circle cx="110" cy="64" r="3" fill="#ef4444"/><circle class="pm-wink" cx="102" cy="72" r="2.6" fill="#1e293b"/><circle cx="118" cy="72" r="2.6" fill="#1e293b"/>`;
+      // ================= RESPIRATORY & ALLERGY (SET 1) =================
+      case 'resp-beta2': // Pidgeotto -> Pidgeot (Sweeping Wind Wings + Crimson/Gold Crest)
+        return `<polygon points="104,104 20,62 42,132 88,128" fill="#d4a373"/><polygon points="104,104 34,82 54,126" fill="#fef3c7" opacity="0.72"/><polygon points="116,104 200,62 178,132 132,128" fill="#b88454"/><polygon points="116,104 186,82 166,126" fill="#fef3c7" opacity="0.65"/><polygon points="110,136 92,174 128,174" fill="#f43f5e" opacity="0.88"/><polygon points="110,72 80,156 140,156" fill="#e6be9a"/><ellipse cx="110" cy="126" rx="22" ry="28" fill="#fef9c3" opacity="0.92"/><polygon points="104,54 146,24 124,62" fill="#f43f5e"/><polygon points="110,58 158,40 126,68" fill="#fde047"/><circle cx="104" cy="70" r="21" fill="#d4a373"/><polygon points="84,70 68,76 86,80" fill="#fbbf24"/><circle class="pm-wink" cx="97" cy="68" r="3" fill="#1e293b"/>`;
+      case 'resp-antimuscarinic': // Koffing -> Weezing (Twin Violet Spheres + Pastel Mist)
+        return `<circle cx="62" cy="78" r="14" fill="#5eead4" opacity="0.42"/><circle cx="164" cy="84" r="16" fill="#a7f3d0" opacity="0.38"/><circle cx="116" cy="52" r="12" fill="#99f6e4" opacity="0.45"/><rect x="112" y="108" width="32" height="12" rx="6" fill="#7c3aed" transform="rotate(-12 128 114)"/><circle cx="148" cy="116" r="28" fill="#7c3aed"/><circle cx="148" cy="116" r="22" fill="#9333ea" opacity="0.7"/><circle cx="88" cy="112" r="40" fill="#a855f7"/><circle cx="88" cy="112" r="32" fill="#c084fc" opacity="0.55"/><circle cx="62" cy="96" r="7" fill="#7c3aed"/><circle cx="112" cy="84" r="7" fill="#7c3aed"/><circle cx="72" cy="144" r="7" fill="#7c3aed"/><circle class="pm-wink" cx="76" cy="106" r="3.6" fill="#fef9c3"/><circle cx="100" cy="106" r="3.6" fill="#fef9c3"/><circle class="pm-wink" cx="142" cy="112" r="2.8" fill="#fef9c3"/><circle cx="158" cy="112" r="2.8" fill="#fef9c3"/><path d="M78,124 Q88,131 98,124" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>`;
+      case 'resp-ics': // Butterfree (Luminous White-Teal Veined Wings + Indigo Body)
+        return `<ellipse cx="66" cy="92" rx="38" ry="30" transform="rotate(-22 66 92)" fill="#f8fafc" opacity="0.94"/><ellipse cx="154" cy="92" rx="38" ry="30" transform="rotate(22 154 92)" fill="#e2e8f0" opacity="0.92"/><ellipse cx="74" cy="134" rx="26" ry="20" transform="rotate(18 74 134)" fill="#cffafe" opacity="0.88"/><ellipse cx="146" cy="134" rx="26" ry="20" transform="rotate(-18 146 134)" fill="#bae6fd" opacity="0.86"/><path d="M48,88 L86,102 M56,74 L84,96 M172,88 L134,102 M164,74 L136,96" stroke="#6366f1" stroke-width="2.2" stroke-opacity="0.45" stroke-linecap="round"/><line x1="100" y1="62" x2="88" y2="38" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><line x1="120" y1="62" x2="132" y2="38" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="110" cy="128" rx="22" ry="30" fill="#4338ca"/><circle cx="110" cy="82" r="24" fill="#4f46e5"/><ellipse cx="99" cy="82" rx="7" ry="9" fill="#fb7185"/><ellipse cx="121" cy="82" rx="7" ry="9" fill="#f43f5e"/><circle class="pm-wink" cx="98" cy="80" r="2.2" fill="#ffffff"/><circle cx="120" cy="80" r="2.2" fill="#ffffff"/><ellipse cx="96" cy="158" rx="10" ry="6" fill="#7dd3fc"/><ellipse cx="124" cy="158" rx="10" ry="6" fill="#38bdf8"/>`;
+      case 'resp-montelukast': // Hypno (Golden Body + Fluffy White Ruff + Swinging Pendulum)
+        return `<line x1="156" y1="104" x2="174" y2="144" stroke="#e2e8f0" stroke-width="2.2"/><circle cx="174" cy="148" r="9" fill="#f8fafc"/><circle cx="174" cy="148" r="4" fill="#c084fc"/><polygon points="92,56 76,28 104,52" fill="#eab308"/><polygon points="128,56 144,28 116,52" fill="#ca8a04"/><polygon points="110,84 76,162 144,162" fill="#facc15"/><ellipse cx="110" cy="96" rx="34" ry="15" fill="#f8fafc" opacity="0.95"/><circle cx="110" cy="70" r="23" fill="#fde047"/><ellipse cx="106" cy="80" rx="10" ry="6" fill="#eab308"/><rect x="92" y="160" width="11" height="20" rx="5.5" fill="#ca8a04"/><rect x="117" y="160" width="11" height="20" rx="5.5" fill="#eab308"/><line x1="96" y1="67" x2="105" y2="69" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="124" y1="67" x2="115" y2="69" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>`;
+      case 'resp-theophylline': // Jolteon (Electric Yellow Spiky Fox + White Collar Mane)
+        return `<polygon points="134,132 178,108 158,136 176,144 134,152" fill="#fde047"/><polygon points="92,68 68,28 102,58" fill="#facc15"/><polygon points="128,68 152,28 118,58" fill="#eab308"/><polygon points="110,92 78,162 142,162" fill="#facc15"/><polygon points="110,84 74,104 92,114 110,126 128,114 146,104" fill="#ffffff" opacity="0.95"/><circle cx="110" cy="74" r="22" fill="#fde047"/><polygon points="110,44 102,58 118,58" fill="#facc15"/><rect x="92" y="160" width="10" height="20" rx="5" fill="#ca8a04"/><rect x="118" y="160" width="10" height="20" rx="5" fill="#eab308"/><circle class="pm-wink" cx="101" cy="74" r="3" fill="#1e293b"/><circle cx="119" cy="74" r="3" fill="#1e293b"/>`;
+      case 'resp-antihistamine': // Snorlax (Gen 1, Left) & Espeon (Gen 2, Right) Duo
+        return `<polygon points="56,94 48,76 68,88" fill="#334155"/><polygon points="100,94 108,76 88,88" fill="#334155"/><circle cx="78" cy="132" r="38" fill="#3b6e78"/><circle cx="78" cy="140" r="25" fill="#fef3c7" opacity="0.92"/><circle cx="78" cy="96" r="20" fill="#3b6e78"/><circle cx="78" cy="99" r="13" fill="#fef3c7" opacity="0.92"/><line x1="69" y1="97" x2="75" y2="97" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><line x1="81" y1="97" x2="87" y2="97" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="134,76 118,46 142,68" fill="#c084fc"/><polygon points="164,76 180,46 156,68" fill="#a855f7"/><polygon points="149,96 126,162 172,162" fill="#d8b4fe"/><circle cx="149" cy="84" r="19" fill="#e9d5ff"/><circle cx="149" cy="74" r="4.2" fill="#f43f5e"/><circle class="pm-wink" cx="142" cy="84" r="2.6" fill="#3b0764"/><circle cx="156" cy="84" r="2.6" fill="#3b0764"/>`;
+      case 'resp-epinephrine': // Pikachu (Iconic Electric Yellow + Rosy Cheeks + Lightning Tail)
+        return `<polygon points="130,144 164,124 152,110 184,82 162,116 174,126 134,154" fill="#facc15"/><polygon points="130,144 146,136 142,150 132,154" fill="#92400e"/><polygon points="88,70 64,26 98,60" fill="#facc15"/><polygon points="72,41 64,26 80,38" fill="#1e293b"/><polygon points="132,70 156,26 122,60" fill="#eab308"/><polygon points="148,41 156,26 140,38" fill="#1e293b"/><polygon points="110,88 76,162 144,162" fill="#fde047"/><circle cx="110" cy="80" r="27" fill="#fde047"/><circle cx="92" cy="87" r="6" fill="#f43f5e" opacity="0.88"/><circle cx="128" cy="87" r="6" fill="#f43f5e" opacity="0.88"/><circle class="pm-wink" cx="100" cy="77" r="3.2" fill="#1e293b"/><circle cx="120" cy="77" r="3.2" fill="#1e293b"/><rect x="92" y="160" width="11" height="19" rx="5.5" fill="#eab308"/><rect x="117" y="160" width="11" height="19" rx="5.5" fill="#facc15"/>`;
       default: return `<circle cx="110" cy="110" r="36" fill="#5eead4"/>`;
     }
   }
@@ -297,6 +331,10 @@
         return `<circle cx="110" cy="94" r="64" fill="#ef4444" opacity="0.28" class="pm-boss-aura"/><polygon points="110,72 64,164 156,164" fill="#0f172a"/><polygon points="110,72 88,164 132,164" fill="#991b1b"/><ellipse cx="110" cy="48" rx="22" ry="18" fill="#0f172a"/><polygon points="110,36 116,46 110,56 104,46" fill="#ef4444"/><circle cx="110" cy="72" r="16" fill="#e2b49a"/><circle cx="104" cy="71" r="5" fill="#fde047" opacity="0.55" class="pm-pulse"/><circle class="pm-wink" cx="104" cy="71" r="2.5" fill="#fde047"/><circle cx="116" cy="71" r="5" fill="#fde047" opacity="0.55" class="pm-pulse"/><circle cx="116" cy="71" r="2.5" fill="#fde047"/>`;
       case 'hook':
         return `<circle cx="110" cy="96" r="64" fill="#f97316" opacity="0.28" class="pm-boss-aura"/><polygon points="110,74 68,164 152,164" fill="#991b1b"/><path d="M62,56 Q110,24 158,56 Z" fill="#7f1d1d"/><path d="M138,44 Q168,26 164,54" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="70" r="16" fill="#fde68a"/><path d="M150,126 A12,12 0 1 1 162,138" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/><circle class="pm-wink" cx="104" cy="69" r="2.5" fill="#1e293b"/><circle cx="116" cy="69" r="2.5" fill="#1e293b"/>`;
+      case 'b-asthma-copd':
+        return `<circle cx="110" cy="96" r="66" fill="#0ea5e9" opacity="0.28" class="pm-boss-aura"/><path d="M56,120 Q110,92 164,120 Q138,158 110,166 Q82,158 56,120 Z" fill="#1e293b"/><ellipse cx="110" cy="84" rx="44" ry="26" fill="#334155"/><ellipse cx="110" cy="66" rx="30" ry="18" fill="#475569"/><circle cx="98" cy="82" r="6" fill="#38bdf8" opacity="0.6" class="pm-pulse"/><circle class="pm-wink" cx="98" cy="82" r="2.8" fill="#e0f2fe"/><circle cx="122" cy="82" r="6" fill="#38bdf8" opacity="0.6" class="pm-pulse"/><circle cx="122" cy="82" r="2.8" fill="#e0f2fe"/>`;
+      case 'b-anaphylaxis':
+        return `<circle cx="110" cy="96" r="66" fill="#f43f5e" opacity="0.32" class="pm-boss-aura"/><polygon points="110,26 132,68 172,78 136,104 146,158 110,130 74,158 84,104 48,78 88,68" fill="#881337"/><circle cx="110" cy="88" r="24" fill="#be123c"/><circle cx="101" cy="86" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="86" r="2.8" fill="#fde047"/><circle cx="119" cy="86" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="86" r="2.8" fill="#fde047"/>`;
       default:
         return `<circle cx="110" cy="110" r="36" fill="#a855f7"/>`;
     }

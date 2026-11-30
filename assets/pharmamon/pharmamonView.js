@@ -13,6 +13,7 @@
     fungal:     { grad: 'linear-gradient(135deg, #c084fc 0%, #6b21a8 100%)', ribbon: 'linear-gradient(90deg, #a855f7, #7e22ce)', rarity: 'ANTIFUNGAL' },
     viral:      { grad: 'linear-gradient(135deg, #38bdf8 0%, #1e40af 100%)', ribbon: 'linear-gradient(90deg, #0ea5e9, #1d4ed8)', rarity: 'ANTIVIRAL' },
     parasite:   { grad: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)', ribbon: 'linear-gradient(90deg, #f59e0b, #d97706)', rarity: 'ANTIPARASITIC' },
+    respiratory:{ grad: 'linear-gradient(135deg, #2dd4bf 0%, #0284c7 100%)', ribbon: 'linear-gradient(90deg, #14b8a6, #0284c7)', rarity: 'RESPIRATORY & ALLERGY' },
     boss:       { grad: 'linear-gradient(135deg, #3b0764 0%, #0f172a 100%)', ribbon: 'linear-gradient(90deg, #e11d48, #7c3aed)', rarity: 'VILLAIN BOSS' }
   };
 
@@ -173,7 +174,7 @@
       return `
         ${mapHtml}
         <div class="pm-filters">
-          <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, เชื้อ (เช่น MRSA, Pseudo, CRAB), SE…" value="${esc(ui.q)}">
+          <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, โรค/เชื้อ (เช่น MRSA, Asthma, Anaphylaxis), SE…" value="${esc(ui.q)}">
           <select class="pm-select" id="pmOrgan">
             <option value="all">อวัยวะ/SE: ทั้งหมด</option>
             ${organs.map(o => `<option value="${esc(o)}" ${ui.organ === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
@@ -494,7 +495,7 @@
         <div class="pm-wrap">
           <div class="pm-hero">
             <div>
-              <h1>Pokedrug <span class="pm-hero-sub">Antimicrobials · 46 Cards &amp; Pokémon Meadow</span></h1>
+              <h1>Pokedrug <span class="pm-hero-sub">Antimicrobials + Respiratory &amp; Allergy · ${D.PHARMAMONS.length} Cards &amp; Pokémon Meadow</span></h1>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับสีฉากหลังทุ่งหญ้าในกล่อง Evolution (ไม่เปลี่ยนพื้นหลังส่วนอื่นของเว็บ)">

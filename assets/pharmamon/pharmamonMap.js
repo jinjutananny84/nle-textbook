@@ -66,6 +66,14 @@
         { x: 72.5, y: 45.8 }, { x: 77.2, y: 44.6 }, { x: 82.5, y: 45.2 }, { x: 87.6, y: 46.8 },
         { x: 74.8, y: 53.2 }, { x: 80.5, y: 52.8 }, { x: 86.2, y: 54.4 }
       ]
+    },
+    {
+      id: 'respiratory', name: 'เกาะสายลมทางเดินหายใจ & ภูมิแพ้', island: 'เกาะลอยฟ้าใต้ · แดนสายลม',
+      color: '#2dd4bf', badge: { x: 35.5, y: 86.5 },
+      spots: [
+        { x: 29.8, y: 74.8 }, { x: 33.4, y: 72.6 }, { x: 37.2, y: 72.4 }, { x: 41.0, y: 74.6 },
+        { x: 31.8, y: 79.8 }, { x: 35.8, y: 79.2 }, { x: 39.6, y: 80.2 }
+      ]
     }
   ];
 
@@ -351,6 +359,19 @@
           <line class="pm-mv-wf" x1="1068" y1="550" x2="1074" y2="722" stroke="#caf0f8" stroke-width="2.2" stroke-opacity="0.65"/>
         </g>
 
+        <!-- Lower-Center Floating Sky-Wind Sanctuary Islet (Respiratory & Allergy) -->
+        <g class="pm-mv-isle">
+          <polygon points="392,596 516,668 640,596 592,566 440,566" fill="${p.satCliff}"/>
+          <polygon points="392,596 516,668 516,604" fill="${p.lCliffL}" opacity="0.85"/>
+          <polygon points="516,668 640,596 516,604" fill="${p.rCliffDeep}" opacity="0.78"/>
+          <polygon points="382,586 516,534 650,586 516,632" fill="${p.jade1}"/>
+          <polygon points="416,584 516,546 616,584 516,618" fill="${p.jadeTop}" opacity="0.86"/>
+          <polygon points="494,562 516,552 538,562 516,572" fill="${p.citTop}"/>
+          <rect x="502" y="516" width="28" height="44" fill="${p.citMain}"/>
+          <polygon points="502,516 516,492 530,516" fill="${p.dome}"/>
+          <path d="M509,560 L509,540 A7,7 0 0 1 523,540 L523,560 Z" fill="${p.waterHi}"/>
+        </g>
+
         <rect x="0" y="620" width="1440" height="140" fill="url(#${u}Mist)"/>
         <g class="pm-mv-cloud-2" fill="${p.cloudHi}" opacity="0.46">
           <circle cx="940" cy="734" r="62"/><circle cx="1045" cy="738" r="74"/><circle cx="1142" cy="744" r="56"/>
@@ -421,7 +442,7 @@
       <section class="pm-map-card pm-map-${mode} ${dark ? 'is-dark' : 'is-light'}" data-pm-map-card>
         <div class="pm-map-hd">
           <div class="pm-map-hd-l">
-            <span class="pm-map-pill">Pokedrug Archipelago · 8 ประเทศ</span>
+            <span class="pm-map-pill">Pokedrug Archipelago · ${COUNTRIES.length} ประเทศ</span>
             <h3>จำได้แล้ว <b>${st.done}</b> / ${st.total} ตัว (${st.pct}%) <small>· โปเกม่อนขึ้นบนเกาะตามตัวที่ติ๊กจำได้</small></h3>
           </div>
           <div class="pm-map-hd-r">
