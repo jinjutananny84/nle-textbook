@@ -28,8 +28,8 @@
   const RESPIRATORY_CARDS = [
     {
       id: 'resp-beta2', num: '47', name: 'Salbutamol / Terbutaline / Formoterol / Salmeterol',
-      nickname: 'ปีกสายลมขยายหลอดลม (SABA → LABA)',
-      pkmRef: 'Pidgeotto → Pidgeot', pkmJa: 'ピジョット', group: 'respiratory', mech: 'Beta-2 Agonist (SABA / LABA)',
+      nickname: 'มังกรสายลมขยายหลอดลม (SABA → LABA)',
+      pkmRef: 'Dragonite', pkmJa: 'カイリュー', group: 'respiratory', mech: 'Beta-2 Agonist (SABA / LABA)',
       evoChain: 'resp_broncho', evoStage: 1, evoLabel: 'SABA → LABA',
       accent: '#38bdf8', secondary: '#fde68a',
       partner: 'Inhaled Corticosteroids (ICS) — ใช้คู่ LABA ใน Asthma เสมอ',
@@ -47,7 +47,7 @@
         'ระวัง Non-selective Beta-blockers (เช่น Propranolol) ต้านฤทธิ์ขยายหลอดลม'
       ],
       pk: 'ยาพ่นสูด (MDI/DPI/Nebulizer) ออกฤทธิ์เฉพาะที่ · SABA ออกฤทธิ์ใน 5 นาที นาน 4–6 ชม. · LABA นาน ≥12 ชม.',
-      pearls: 'Pidgeotto (SABA สั้น/เร็ว) → Pidgeot (LABA ยาว/คุม) — จำแม่น 3 กิมมิค: มือสั่น + ใจสั่น + K⁺ ลด และห้ามใช้ LABA เดี่ยวใน Asthma!',
+      pearls: 'Dragonite บินเร็ว (SABA) และทน (LABA) — จำแม่น 3 กิมมิค: มือสั่น + ใจสั่น + K⁺ ลด และห้ามใช้ LABA เดี่ยวใน Asthma!',
       tagTeams: ['asthma-mart', 'acute-exac-duo'], rivals: ['laba-mono-bb']
     },
     {
@@ -147,13 +147,13 @@
     {
       id: 'resp-antihistamine', num: '52', name: 'Antihistamines (Gen 1 vs Gen 2)',
       nickname: 'คู่หูสลับขั้ว: ง่วงหลับลึก vs ตาใส',
-      pkmRef: 'Snorlax (G1) & Espeon (G2)', pkmJa: 'カビゴン & エーフィ', group: 'respiratory', mech: 'H1-Receptor Antagonist',
+      pkmRef: 'Slowpoke (G1) & Gardevoir (G2)', pkmJa: 'ヤドン & サーナイト', group: 'respiratory', mech: 'H1-Receptor Antagonist',
       evoChain: 'resp_allergy', evoStage: 2, evoLabel: 'Gen 1 vs Gen 2',
       accent: '#8b5cf6', secondary: '#99f6e4',
       partner: 'Intranasal corticosteroids (ใน Allergic rhinitis) / Epinephrine (ใน Anaphylaxis)',
       emblems: [
-        { type: 'sedation', x: 36, y: 48, title: 'Gen 1 (Snorlax): ง่วงข้าม BBB + ปากแห้ง', desc: 'Chlorpheniramine, Hydroxyzine, Diphenhydramine ผ่าน BBB ได้ดีทำให้ง่วงซึมมาก และมีฤทธิ์ Anticholinergic (ปากแห้ง ตาพร่า ฉี่คั่ง)' },
-        { type: 'eye', x: 144, y: 48, title: 'Gen 2 (Espeon): ตาใสไม่ข้าม BBB', desc: 'Cetirizine, Loratadine, Fexofenadine ผ่าน BBB น้อยมาก จึงง่วงน้อย (Cetirizine อาจง่วงเล็กน้อยในบางราย, Fexofenadine ง่วงน้อยสุด)' }
+        { type: 'sedation', x: 36, y: 48, title: 'Gen 1 (Slowpoke): ง่วงข้าม BBB + ปากแห้ง', desc: 'Chlorpheniramine, Hydroxyzine, Diphenhydramine ผ่าน BBB ได้ดีทำให้ง่วงซึมมาก และมีฤทธิ์ Anticholinergic (ปากแห้ง ตาพร่า ฉี่คั่ง)' },
+        { type: 'eye', x: 144, y: 48, title: 'Gen 2 (Gardevoir): ตาใสไม่ข้าม BBB', desc: 'Cetirizine, Loratadine, Fexofenadine ผ่าน BBB น้อยมาก จึงง่วงน้อย (Cetirizine อาจง่วงเล็กน้อยในบางราย, Fexofenadine ง่วงน้อยสุด)' }
       ],
       kills: [
         'Allergic rhinitis, Urticaria (ผื่นลมพิษ), อาการคัน จาม น้ำมูกใส',
@@ -164,13 +164,13 @@
         'Gen 1 ห้ามใช้คู่แอลกอฮอล์ / ยานอนหลับ / Opioids เพราะเสริมฤทธิ์กดประสาทรุนแรง และเลี่ยงในผู้สูงอายุ (Beers Criteria)'
       ],
       pk: 'Inverse agonist / antagonist ต่อ H1 receptor · Gen 1 ละลายในไขมันดีข้าม BBB · Gen 2 มีประจุ/เป็น substrate ของ P-gp จึงไม่เข้าสมอง',
-      pearls: 'Snorlax (Gen 1: CPM/Hydroxyzine = หลับลึก+ปากแห้ง) vs Espeon (Gen 2: Cetirizine/Loratadine/Fexofenadine = ตาใสไม่ค่อยง่วง)!',
+      pearls: 'Slowpoke (Gen 1: CPM/Hydroxyzine = ง่วงซึม+ปากแห้ง) vs Gardevoir (Gen 2: Cetirizine/Loratadine/Fexofenadine = ตาใสไม่ค่อยง่วง)!',
       tagTeams: ['anaphylaxis-rescue'], rivals: ['g1-alcohol', 'epi-delay']
     },
     {
       id: 'resp-epinephrine', num: '53', name: 'Epinephrine (Adrenaline)',
-      nickname: 'สายฟ้ากู้ชีวิต Anaphylaxis 1st-Line',
-      pkmRef: 'Pikachu', pkmJa: 'ピカチュウ', group: 'respiratory', mech: 'Non-selective α & β Agonist',
+      nickname: 'นกสายฟ้ากู้ชีวิต Anaphylaxis 1st-Line',
+      pkmRef: 'Zapdos', pkmJa: 'サンダー', group: 'respiratory', mech: 'Non-selective α & β Agonist',
       evoChain: 'resp_allergy', evoStage: 3, evoLabel: 'Anaphylaxis 1st-Line',
       accent: '#facc15', secondary: '#f43f5e',
       partner: 'IV Fluid + Oxygen · Antihistamines & Steroids (ยาเสริมทีหลัง)',
@@ -187,7 +187,7 @@
         'ไม่ฉีด SC (ดูดซึมช้ากว่า IM ที่ต้นขา) และไม่ฉีด IV bolus มั่ว (เสี่ยง Arrhythmia/HTN crisis เว้นแต่ Shock รุนแรงแบบ dilute drip)'
       ],
       pk: 'IM mid-anterolateral thigh (ความเข้มข้น 1:1,000 = 1 mg/mL) 0.3–0.5 mg ในผู้ใหญ่ · ซ้ำทุก 5–15 นาทีหากไม่ดีขึ้น',
-      pearls: 'Pikachu ตัวเอกกู้ชีวิต Anaphylaxis — จำเข็มสายฟ้าปัก "IM ต้นขาด้านนอกทันที" (0.01 mg/kg max 0.5 mg) ห้ามรอ CPM/Steroid!',
+      pearls: 'Zapdos นกสายฟ้ากู้ชีวิต Anaphylaxis — จำเข็มสายฟ้าปัก "IM ต้นขาด้านนอกทันที" (0.01 mg/kg max 0.5 mg) ห้ามรอ CPM/Steroid!',
       tagTeams: ['anaphylaxis-rescue'], rivals: ['epi-delay']
     }
   ];

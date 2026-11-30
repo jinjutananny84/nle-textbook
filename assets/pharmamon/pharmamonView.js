@@ -15,6 +15,7 @@
     parasite:   { grad: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)', ribbon: 'linear-gradient(90deg, #f59e0b, #d97706)', rarity: 'ANTIPARASITIC' },
     respiratory:{ grad: 'linear-gradient(135deg, #2dd4bf 0%, #0284c7 100%)', ribbon: 'linear-gradient(90deg, #14b8a6, #0284c7)', rarity: 'RESPIRATORY & ALLERGY' },
     cns:        { grad: 'linear-gradient(135deg, #c084fc 0%, #4c1d95 100%)', ribbon: 'linear-gradient(90deg, #a855f7, #6d28d9)', rarity: 'CNS & PSYCHIATRIC' },
+    repro_endo: { grad: 'linear-gradient(135deg, #f472b6 0%, #9d174d 100%)', ribbon: 'linear-gradient(90deg, #ec4899, #be185d)', rarity: 'REPRO & ENDOCRINE' },
     boss:       { grad: 'linear-gradient(135deg, #3b0764 0%, #0f172a 100%)', ribbon: 'linear-gradient(90deg, #e11d48, #7c3aed)', rarity: 'VILLAIN BOSS' }
   };
 
@@ -496,7 +497,7 @@
         <div class="pm-wrap">
           <div class="pm-hero">
             <div>
-              <h1>Pokedrug <span class="pm-hero-sub">Antimicrobials · Respiratory · CNS &amp; Psych · ${D.PHARMAMONS.length} Cards</span></h1>
+              <h1>Pokedrug <span class="pm-hero-sub">Antimicrobials · Resp · CNS · Repro/Endo · ${D.PHARMAMONS.length} Cards</span></h1>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับสีฉากหลังทุ่งหญ้าในกล่อง Evolution (ไม่เปลี่ยนพื้นหลังส่วนอื่นของเว็บ)">

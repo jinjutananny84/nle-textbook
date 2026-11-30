@@ -52,8 +52,8 @@
     },
     {
       id: 'cns-opioids', num: '56', name: 'Morphine / Fentanyl / Tramadol',
-      nickname: 'ยักษ์หลับระงับปวด (ไตรภาคพิษ: ม่านตาหด-กดหายใจ-ท้องผูก)',
-      pkmRef: 'Snorlax', pkmJa: 'カビゴン', group: 'cns', mech: 'Opioid Analgesics (μ-Receptor Agonist)',
+      nickname: 'จอมหลับลึกระงับปวด (ไตรภาคพิษ: ม่านตาหด-กดหายใจ-ท้องผูก)',
+      pkmRef: 'Slaking', pkmJa: 'ケッキング', group: 'cns', mech: 'Opioid Analgesics (μ-Receptor Agonist)',
       evoChain: 'cns_pain', evoStage: 3, evoLabel: 'Strong Analgesic',
       accent: '#818cf8', secondary: '#fef3c7',
       partner: 'Naloxone (Antidote แก้กดการหายใจ) · Laxatives (กันท้องผูกเมื่อใช้ระยะยาว)',
@@ -65,7 +65,7 @@
       kills: ['อาการปวดระดับปานกลางถึงรุนแรง', 'ปวดจากมะเร็ง หรือปวดหลังผ่าตัด/หัตถการ'],
       traps: ['ห้ามใช้คู่ Benzodiazepines / แอลกอฮอล์ (เสริมฤทธิ์กดการหายใจรุนแรง!)', 'Tramadol คู่ SSRI/MAOI เสี่ยง Serotonin syndrome และลด seizure threshold'],
       pk: 'Fentanyl แรงและออกฤทธิ์เร็ว · Morphine มี active metabolite สะสมในไตเสื่อม · แก้ Overdose ด้วย Naloxone',
-      pearls: 'Snorlax ระงับปวดแรงสุด — จำไตรภาคพิษ: ม่านตาหด (Miosis) + กดหายใจ (แก้ด้วย Naloxone) + ท้องผูก (ไม่เกิด tolerance)!',
+      pearls: 'Slaking ระงับปวดแรงสุด — จำไตรภาคพิษ: ม่านตาหด (Miosis) + กดหายใจ (แก้ด้วย Naloxone) + ท้องผูก (ไม่เกิด tolerance)!',
       tagTeams: ['cns-antidote-opioid'], rivals: ['cns-opioid-bzd']
     },
     {
@@ -106,8 +106,8 @@
     },
     {
       id: 'cns-valproate', num: '59', name: 'Valproic Acid (Valproate)',
-      nickname: 'เงาปีศาจกันชักกว้าง (ห้ามคนท้อง · ชน Carbapenem!)',
-      pkmRef: 'Gengar', pkmJa: 'ゲンガー', group: 'cns', mech: 'Broad-Spectrum AED (GABA↑ + Na⁺/Ca²⁺ Block)',
+      nickname: 'เงามืดกันชักกว้าง (ห้ามคนท้อง · ชน Carbapenem!)',
+      pkmRef: 'Darkrai', pkmJa: 'ダークライ', group: 'cns', mech: 'Broad-Spectrum AED (GABA↑ + Na⁺/Ca²⁺ Block)',
       evoChain: 'cns_aed', evoStage: 3, evoLabel: 'Broad-Spectrum AED',
       accent: '#a855f7', secondary: '#f43f5e',
       partner: null,
@@ -119,13 +119,13 @@
       kills: ['Generalized และ Focal seizures (สเปกตรัมกว้าง)', 'Bipolar disorder', 'ป้องกันไมเกรน'],
       traps: ['ห้ามใช้ร่วมกับ Carbapenems (Meropenem/Imipenem/Ertapenem ลดระดับ Valproate ฮวบจนชัก!)', 'ห้ามใช้ในหญิงตั้งครรภ์ (Teratogen แรงสุดในกลุ่ม AED)'],
       pk: 'CYP & UGT Inhibitor (ยับยั้งการกำจัด Lamotrigine) · โดน Carbapenem กดระดับยาลง >60–90%!',
-      pearls: 'Gengar กันชักกว้างมากแต่พิษหนัก — จำ 4 อย่าง: ห้ามคนท้อง (NTD) + ตับ/แอมโมเนีย + เกล็ดเลือดต่ำ + ห้ามชน Carbapenem/Lamotrigine!',
+      pearls: 'Darkrai กันชักกว้างมากแต่พิษหนัก — จำ 4 อย่าง: ห้ามคนท้อง (NTD) + ตับ/แอมโมเนีย + เกล็ดเลือดต่ำ + ห้ามชน Carbapenem/Lamotrigine!',
       tagTeams: [], rivals: ['cns-valp-carba', 'cns-valp-lamo']
     },
     {
       id: 'cns-lev', num: '60', name: 'Levetiracetam',
-      nickname: 'สายฟ้ากันชักคลีน (ไม่ตี CYP · ปรับตามไต)',
-      pkmRef: 'Pikachu', pkmJa: 'ピカチュウ', group: 'cns', mech: 'AED (SV2A Synaptic Vesicle Ligand)',
+      nickname: 'กระรอกสายฟ้ากันชักคลีน (ไม่ตี CYP · ปรับตามไต)',
+      pkmRef: 'Pachirisu', pkmJa: 'パチリス', group: 'cns', mech: 'AED (SV2A Synaptic Vesicle Ligand)',
       evoChain: 'cns_aed', evoStage: 4, evoLabel: 'Clean PK AED',
       accent: '#facc15', secondary: '#60a5fa',
       partner: 'ปรับขนาดยาตามค่าไต (CrCl)',
@@ -136,7 +136,7 @@
       kills: ['Focal และ Generalized seizures (เหมาะมากกับผู้ป่วยที่กินยาหลายตัวหรือโรคตับ)'],
       traps: ['ลืมปรับลดขนาดยาในผู้ป่วยไตเสื่อม (CrCl ต่ำ)', 'ไม่เฝ้าระวังอาการหงุดหงิด/อารมณ์เปลี่ยนในผู้ป่วยจิตเวช'],
       pk: 'ขับทางไตเป็นหลัก · ไม่ยับยั้งและไม่เร่ง CYP450 · ปรับโดสตาม CrCl',
-      pearls: 'Pikachu กันชักสายคลีน — ไม่มี CYP interaction ให้ปวดหัว แต่ต้องปรับโดสตามไตและระวังเมฆอารมณ์หงุดหงิด!',
+      pearls: 'Pachirisu กันชักสายคลีน — ไม่มี CYP interaction ให้ปวดหัว แต่ต้องปรับโดสตามไตและระวังเมฆอารมณ์หงุดหงิด!',
       tagTeams: [], rivals: []
     },
     {
@@ -158,8 +158,8 @@
     },
     {
       id: 'cns-ssri', num: '62', name: 'SSRIs & SNRIs (Fluoxetine, Sertraline, Escitalopram, Venlafaxine, Duloxetine)',
-      nickname: 'ริบบิ้นพลังใจ 5-HT / NE (ระวัง Serotonin Syndrome)',
-      pkmRef: 'Sylveon', pkmJa: 'ニンフィア', group: 'cns', mech: 'SSRIs / SNRIs (5-HT & NE Reuptake Inh)',
+      nickname: 'นกนางฟ้าพลังใจ 5-HT / NE (ระวัง Serotonin Syndrome)',
+      pkmRef: 'Togekiss', pkmJa: 'トゲキッス', group: 'cns', mech: 'SSRIs / SNRIs (5-HT & NE Reuptake Inh)',
       evoChain: 'cns_psych', evoStage: 1, evoLabel: '1st-Line Antidepressant',
       accent: '#f472b6', secondary: '#7dd3fc',
       partner: 'Psychotherapy + ค่อย ๆ ลดโดสเมื่อหยุดยา',
@@ -171,7 +171,7 @@
       kills: ['Major Depressive Disorder (MDD — 1st-line)', 'Anxiety disorders, OCD, PTSD', 'Duloxetine: ปวดปลายประสาทเบาหวาน / Fibromyalgia'],
       traps: ['ห้ามใช้คู่ MAOIs, Linezolid, Tramadol, Triptans (เสี่ยง Serotonin syndrome!)', 'ออกฤทธิ์เต็มที่ด้านอารมณ์ใช้เวลา 4–6 สัปดาห์ (อย่าเพิ่งคิดว่าไม่ได้ผลแล้วหยุดเอง)'],
       pk: 'ออกฤทธิ์เต็มที่หลายสัปดาห์ · ค่อย ๆ Taper เมื่อหยุดยา · ระวังเลือดออกเล็กน้อยเมื่อใช้คู่ NSAIDs/Anticoagulants',
-      pearls: 'Sylveon ยาหลักซึมเศร้า/กังวล — จำ Serotonin syndrome (ห้ามคู่ MAOI/Linezolid/Tramadol) + Venlafaxine ความดันพุ่ง + ห้ามหยุดกะทันหัน!',
+      pearls: 'Togekiss ยาหลักซึมเศร้า/กังวล — จำ Serotonin syndrome (ห้ามคู่ MAOI/Linezolid/Tramadol) + Venlafaxine ความดันพุ่ง + ห้ามหยุดกะทันหัน!',
       tagTeams: [], rivals: ['cns-ssri-sero']
     },
     {
@@ -193,8 +193,8 @@
     },
     {
       id: 'cns-lithium', num: '64', name: 'Lithium',
-      nickname: 'แม่เหล็กคุมอารมณ์ Bipolar (หิวน้ำ-มือสั่น-ชน NSAIDs)',
-      pkmRef: 'Magnemite', pkmJa: 'コイル', group: 'cns', mech: 'Mood Stabilizer (Second Messenger Modulator)',
+      nickname: 'แม่เหล็กใหญ่คุมอารมณ์ Bipolar (หิวน้ำ-มือสั่น-ชน NSAIDs)',
+      pkmRef: 'Magnezone', pkmJa: 'ジバコイル', group: 'cns', mech: 'Mood Stabilizer (Second Messenger Modulator)',
       evoChain: 'cns_psych', evoStage: 3, evoLabel: 'Bipolar Gold Standard',
       accent: '#38bdf8', secondary: '#ef4444',
       partner: 'เจาะติดตามระดับ Lithium, ค่าไต (Cr) และไทรอยด์ (TSH)',
@@ -206,13 +206,13 @@
       kills: ['Bipolar disorder (Acute mania & Maintenance — เด่นลดความเสี่ยงฆ่าตัวตาย!)'],
       traps: ['ห้ามให้ NSAIDs, ACEi/ARBs, Thiazide diuretics หรือปล่อยให้ขาดน้ำ (ระดับ Lithium พุ่งเป็นพิษทันที!)', 'ระวัง Ebstein anomaly ในหญิงตั้งครรภ์ไตรมาสแรก'],
       pk: 'ขับออกทางไต 100% เหมือน Na⁺ (ขาดน้ำ/Na⁺ ต่ำ → ไตดูด Lithium กลับเพิ่ม) · Narrow therapeutic window ต้องทำ TDM',
-      pearls: 'Magnemite แม่เหล็กดูด Na⁺/น้ำ — จำ 4 จุด: หิวน้ำฉี่เยอะ (DI) + มือสั่น + ไทรอยด์/ไต + ห้ามชน NSAIDs/ACEi/Thiazides/ขาดน้ำ!',
+      pearls: 'Magnezone แม่เหล็กดูด Na⁺/น้ำ — จำ 4 จุด: หิวน้ำฉี่เยอะ (DI) + มือสั่น + ไทรอยด์/ไต + ห้ามชน NSAIDs/ACEi/Thiazides/ขาดน้ำ!',
       tagTeams: [], rivals: ['cns-lithium-nsaids']
     },
     {
       id: 'cns-ap', num: '65', name: 'Haloperidol / Risperidone / Olanzapine / Quetiapine / Clozapine',
       nickname: 'พลังจิต D2/5-HT2A (แยกพิษ EPS vs Metabolic vs Clozapine)',
-      pkmRef: 'Mewtwo', pkmJa: 'ミュウツー', group: 'cns', mech: 'Typical & Atypical Antipsychotics',
+      pkmRef: 'Mew', pkmJa: 'ミュウ', group: 'cns', mech: 'Typical & Atypical Antipsychotics',
       evoChain: 'cns_psych', evoStage: 4, evoLabel: 'Antipsychotics',
       accent: '#a78bfa', secondary: '#e9d5ff',
       partner: 'Benztropine / Diphenhydramine (แก้ Acute dystonia)',
@@ -224,7 +224,7 @@
       kills: ['Schizophrenia / Psychosis', 'Acute agitation / Delirium', 'Adjunct ใน Bipolar / Major depression'],
       traps: ['ให้ Clozapine โดยไม่ติดตาม CBC ตามเกณฑ์!', 'ใช้ร่วมกับยาที่ยืด QT อื่น ๆ เพิ่มเสี่ยง Torsades de Pointes'],
       pk: 'แยกจุดเด่นพิษให้แม่น: Haloperidol = EPS · Risperidone = Prolactin · Olanzapine = Metabolic · Clozapine = Agranulocytosis (CBC)',
-      pearls: 'Mewtwo แยกจำ 4 ตัวท็อป: Haloperidol (EPS → แก้ด้วย Benztropine) · Risperidone (นมไหล) · Olanzapine (อ้วน/เบาหวาน) · Clozapine (เม็ดเลือดขาวต่ำ เช็ค CBC)!',
+      pearls: 'Mew แยกจำ 4 ตัวท็อป: Haloperidol (EPS → แก้ด้วย Benztropine) · Risperidone (นมไหล) · Olanzapine (อ้วน/เบาหวาน) · Clozapine (เม็ดเลือดขาวต่ำ เช็ค CBC)!',
       tagTeams: ['cns-ap-benz'], rivals: []
     },
     {

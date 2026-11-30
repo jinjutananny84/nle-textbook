@@ -83,6 +83,14 @@
         { x: 59.4, y: 78.6 }, { x: 63.0, y: 77.6 }, { x: 66.8, y: 77.0 }, { x: 70.6, y: 77.4 }, { x: 74.2, y: 78.8 },
         { x: 63.8, y: 82.6 }, { x: 70.2, y: 82.6 }
       ]
+    },
+    {
+      id: 'repro_endo', name: 'สวนฮอร์โมน & สูติกรรม', island: 'เกาะลอยฟ้าใต้ซ้าย · แดนกุหลาบ',
+      color: '#f472b6', badge: { x: 13.5, y: 88.0 },
+      spots: [
+        { x: 6.4, y: 74.2 }, { x: 10.2, y: 72.4 }, { x: 14.0, y: 72.0 }, { x: 17.8, y: 73.2 }, { x: 21.2, y: 75.2 },
+        { x: 8.2, y: 79.4 }, { x: 12.2, y: 78.6 }, { x: 16.2, y: 79.0 }, { x: 19.6, y: 80.6 }
+      ]
     }
   ];
 
@@ -392,6 +400,18 @@
           <rect x="962" y="510" width="32" height="46" fill="${p.lSpire1}"/>
           <polygon points="962,510 978,482 994,510" fill="${p.dome}"/>
           <circle cx="978" cy="534" r="7" fill="${p.crystal}" opacity="0.9"/>
+        </g>
+
+        <!-- Lower-Left Floating Rose Pavilion Islet (Reproductive & Endocrine) -->
+        <g class="pm-mv-isle">
+          <polygon points="74,600 198,672 322,600 274,568 122,568" fill="${p.citDark}"/>
+          <polygon points="74,600 198,672 198,606" fill="${p.citSide}" opacity="0.88"/>
+          <polygon points="198,672 322,600 198,606" fill="${p.lCliffDeep}" opacity="0.72"/>
+          <polygon points="62,588 198,534 334,588 198,634" fill="${p.citMain}"/>
+          <polygon points="98,586 198,546 298,586 198,620" fill="${p.citTop}" opacity="0.86"/>
+          <rect x="184" y="514" width="28" height="44" fill="${p.citSide}"/>
+          <polygon points="184,514 198,488 212,514" fill="${p.dome}"/>
+          <path d="M191,558 L191,538 A7,7 0 0 1 205,538 L205,558 Z" fill="${p.citTop}"/>
         </g>
 
         <rect x="0" y="620" width="1440" height="140" fill="url(#${u}Mist)"/>
