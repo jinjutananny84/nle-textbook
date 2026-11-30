@@ -1001,21 +1001,28 @@
       const isInd = agent.role === 'ind';
       const isPcmTox = victim.id === 'pcm-2e1';
       const isProdrugTrap = victim.isProdrug && !isPcmTox && !isInd;
-      const meterPct = isPcmTox
-        ? (isInd ? 94 : 45)
-        : victim.isProdrug
-          ? (isInd ? 82 : 14)
-          : (isInd ? 16 : 92);
-      const meterCls = isPcmTox
-        ? (isInd ? 'is-high' : 'is-prodrug')
-        : victim.isProdrug
-          ? (isInd ? 'is-high' : 'is-prodrug')
-          : (isInd ? 'is-low' : 'is-high');
+      const isTopPair = isInd ? victim.topInd.includes(agent.id) : victim.topInh.includes(agent.id);
+      const isStrongBroad = ['tb-rif', 'cns-cbz', 'cns-phenytoin', 'azole', 'macro', 'covid', 'gi-h2', 'cyp-amio'].includes(agent.id);
+      let dangerPct = 30;
+      if (isPcmTox) {
+        dangerPct = isInd ? (isTopPair ? 95 : 55) : 24;
+      } else if (victim.isProdrug) {
+        dangerPct = !isInd ? (isTopPair ? 92 : 62) : (isTopPair ? 72 : 32);
+      } else if (isTopPair) {
+        dangerPct = isInd ? 86 : 94;
+      } else if (isStrongBroad) {
+        dangerPct = isInd ? 62 : 70;
+      } else {
+        dangerPct = 28;
+      }
+      const meterCls = dangerPct >= 80 ? 'is-high' : dangerPct >= 50 ? 'is-low' : 'is-safe';
       const meterLabel = isPcmTox
-        ? (isInd ? '⚠️ พิษ NAPQI พุ่งทะลุขีดแดง! (ตับวายเฉียบพลัน)' : 'การสร้าง NAPQI ช้าลง (ยังต้องระวังเมื่อหยุดเหล้า)')
+        ? (isInd ? `อันตราย ${dangerPct}% · พิษ NAPQI พุ่ง (ตับวาย!)` : `อันตราย ${dangerPct}% · สร้าง NAPQI ช้าลง`)
         : victim.isProdrug
-          ? (isInd ? 'Active form พุ่งขึ้น ↑ (แรงเกิน/เสี่ยงพิษ)' : '⚠️ Prodrug ไม่ถูกปลุกฤทธิ์! (ยาจืด / ไม่ได้ผล!)')
-          : (isInd ? '↓ ระดับยาเหยื่อตกฮวบ! (ไม่ได้ผล / ล้มเหลว)' : '↑ ระดับยาเหยื่อพุ่งทะลุขีดแดง! (เป็นพิษรุนแรง)');
+          ? (!isInd ? `อันตราย ${dangerPct}% · Prodrug ไม่ทำงาน!` : `อันตราย ${dangerPct}% · Active form สูงขึ้น`)
+          : (dangerPct < 45
+              ? `อันตราย ${dangerPct}% · ผลต่อเอนไซม์นี้ค่อนข้างน้อย`
+              : (isInd ? `อันตราย ${dangerPct}% · ระดับยาตก (ไม่ได้ผล!)` : `อันตราย ${dangerPct}% · ระดับยาพุ่ง (เป็นพิษ!)`));
       const outcomeText = isInd ? victim.indEffect : victim.inhEffect;
       const agentDrug = agent.drugId ? D.byId[agent.drugId] : null;
       const victimDrug = victim.drugId ? D.byId[victim.drugId] : null;
@@ -1090,14 +1097,15 @@
 
               <div class="pm-cyp-meter-box">
                 <div class="pm-cyp-meter-top">
-                  <span>เกจระดับยาเหยื่อในเลือด</span>
+                  <span>ระดับความอันตราย</span>
                   <strong>${meterLabel}</strong>
                 </div>
-                <div class="pm-cyp-meter-track">
-                  <div class="pm-cyp-meter-zone is-lo">ต่ำ (จืด)</div>
-                  <div class="pm-cyp-meter-zone is-ok">ช่วงรักษา</div>
-                  <div class="pm-cyp-meter-zone is-hi">สูง (เป็นพิษ!)</div>
-                  <div class="pm-cyp-meter-pin" style="left:${meterPct}%"></div>
+                <div class="pm-cyp-meter-track" role="progressbar" aria-valuenow="${dangerPct}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="pm-cyp-meter-fill" style="--danger:${dangerPct}%"></div>
+                </div>
+                <div class="pm-cyp-meter-ends">
+                  <span>ปลอดภัย</span>
+                  <span>อันตราย</span>
                 </div>
               </div>
 

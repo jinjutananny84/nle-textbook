@@ -1697,6 +1697,7 @@ body.draft-mac15-fix.focus .pm-side-ico svg { width: 36px; height: 36px; }
 [data-theme="light"] .pm-cyp-stage { background: rgba(241, 245, 249, 0.86); }
 .pm-cyp-stage.is-high { border-color: rgba(244, 63, 94, 0.58); }
 .pm-cyp-stage.is-low { border-color: rgba(251, 146, 60, 0.58); }
+.pm-cyp-stage.is-safe { border-color: rgba(16, 185, 129, 0.5); }
 .pm-cyp-stage.is-prodrug { border-color: rgba(192, 132, 252, 0.65); }
 .pm-cyp-versus {
   display: flex;
@@ -1743,37 +1744,30 @@ body.draft-mac15-fix.focus .pm-side-ico svg { width: 36px; height: 36px; }
 }
 .pm-cyp-meter-track {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  height: 22px;
+  height: 14px;
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  font-size: 0.66rem;
-  font-weight: 700;
+  background: rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.28);
 }
-.pm-cyp-meter-zone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+[data-theme="light"] .pm-cyp-meter-track {
+  background: rgba(148, 163, 184, 0.22);
 }
-.pm-cyp-meter-zone.is-lo { background: rgba(249, 115, 22, 0.25); color: #fdba74; }
-.pm-cyp-meter-zone.is-ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-.pm-cyp-meter-zone.is-hi { background: rgba(244, 63, 94, 0.28); color: #fda4af; }
-[data-theme="light"] .pm-cyp-meter-zone.is-lo { color: #9a3412; }
-[data-theme="light"] .pm-cyp-meter-zone.is-ok { color: #065f46; }
-[data-theme="light"] .pm-cyp-meter-zone.is-hi { color: #9f1239; }
-.pm-cyp-meter-pin {
+.pm-cyp-meter-fill {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  width: 10px;
-  margin-left: -5px;
+  inset: 0;
   border-radius: 999px;
-  background: #ffffff;
-  border: 2px solid #0f172a;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
-  transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #10b981 0%, #84cc16 28%, #facc15 52%, #f97316 76%, #ef4444 100%);
+  clip-path: inset(0 calc(100% - var(--danger, 50%)) 0 0 round 999px);
+  transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pm-cyp-meter-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.78;
 }
 .pm-cyp-outcome {
   font-size: 0.78rem;
