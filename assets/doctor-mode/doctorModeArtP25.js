@@ -547,7 +547,7 @@
   }
 
   /* Small shared marks */
-  const dot = (x, y, r, c, op) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${op ? ` opacity="${op}"` : ''}/>`;
+  const dot = (x, y, r, c, op) => `<circle cx="${x}" cy="${y}" r="${r}"${c ? ` fill="${c}"` : ''}${op ? ` opacity="${op}"` : ''}/>`;
   const drop = (x, y, s) => { s = s || 1; return `<path d="M${x},${y} C${x - 2.6 * s},${y + 4.4 * s} ${x - 3.6 * s},${y + 6.8 * s} ${x - 2.9 * s},${y + 8.6 * s} C${x - 2.2 * s},${y + 10.6 * s} ${x + 2.2 * s},${y + 10.6 * s} ${x + 2.9 * s},${y + 8.6 * s} C${x + 3.6 * s},${y + 6.8 * s} ${x + 2.6 * s},${y + 4.4 * s} ${x},${y} Z" fill="#c0262f"/>`; };
   const eschar = (x, y, s) => { s = s || 1; return `<g><circle cx="${x}" cy="${y}" r="${5.2 * s}" fill="#ef4444" opacity="0.32"/><circle cx="${x}" cy="${y}" r="${3 * s}" fill="#1c1917"/><circle cx="${x - 0.9 * s}" cy="${y - 0.9 * s}" r="${0.9 * s}" fill="#57534e"/></g>`; };
   const sweat = (x, y) => `<path d="M${x},${y} C${x - 2},${y + 3.4} ${x - 2.4},${y + 5} ${x - 1.4},${y + 6.2} C${x - 0.6},${y + 7} ${x + 0.6},${y + 7} ${x + 1.4},${y + 6.2} C${x + 2.4},${y + 5} ${x + 2},${y + 3.4} ${x},${y} Z" fill="#7dd3fc" opacity="0.85"/>`;
@@ -995,12 +995,483 @@
     effusion: [portraitEffusion, bodyEffusion], pe: [portraitPE, bodyPE], ptx: [portraitPTX, bodyPTX]
   };
 
+  /* ======================= PART 4 · GI, HEPATOBILIARY & RENAL ======================= */
+  Object.assign(SKIN, {
+    deepJaund: ['#f6dd7a', '#e3ba44', '#c29224']
+  });
+
+  const scratch = (x, y, rot) => `<g transform="rotate(${rot || 0} ${x} ${y})" stroke="#dc2626" stroke-width="0.9" stroke-linecap="round" opacity="0.72"><path d="M${x - 3},${y - 2} L${x + 3},${y - 1}"/><path d="M${x - 2.5},${y + 0.4} L${x + 3.5},${y + 1.4}"/><path d="M${x - 3},${y + 2.8} L${x + 2.5},${y + 3.6}"/></g>`;
+  const dizzy = (x, y) => `<path d="M${x},${y} c4,-4 10,0 6,4 c-3,3 -7,0 -4,-2" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>`;
+  const puffyEye = (op) => `<ellipse cx="66" cy="70" rx="8.5" ry="3.4" fill="#d8b4a0" opacity="${op}"/><ellipse cx="94" cy="70" rx="8.5" ry="3.4" fill="#d8b4a0" opacity="${op}"/><ellipse cx="66" cy="81" rx="9" ry="4.2" fill="#d8b4a0" opacity="${op}"/><ellipse cx="94" cy="81" rx="9" ry="4.2" fill="#d8b4a0" opacity="${op}"/>`;
+  const bowelPath = 'M86,162 Q94,157 100,162 Q106,167 114,162 Q115,172 108,175 Q100,171 92,175 Q85,172 86,162 Z';
+  const pancreasPath = 'M88,150 Q100,145 113,150 Q114,155 104,156 Q94,157 88,154 Z';
+
+  /* --- G1.1 Upper GI Bleeding --- */
+  function portraitUGIB(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'vpale', hair: 'short', cheekOp: 0.06,
+      mouth: `<path d="M74,98 Q80,96.5 86,98" stroke="#c9a89d" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M78,96.5 L78.5,99.5 M82.5,96.5 L82,99.5" stroke="#9a7568" stroke-width="0.9" stroke-linecap="round"/>`,
+      over: dizzy(112, 34) + dizzy(44, 42)
+    });
+  }
+  function bodyUGIB(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'vpale', hair: 'short', stomach: true, act: { stomach: '#dc2626' },
+      torsoFx: spider(91, 107, 0.72) + spider(109, 105, 0.65) +
+        `<path d="M100,98 L100,138" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" opacity="0.85" class="dm-pulse"/>`
+    });
+  }
+
+  /* --- G1.3 Acute Hepatitis & Obstructive Jaundice --- */
+  function portraitHepatitis(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'deepJaund', hair: 'short', eye: '#f59e0b', eyeOp: 0.78, cheekOp: 0.14,
+      neck: scratch(74, 122, -15) + scratch(87, 128, 12),
+      mouth: `<path d="M75,99 Q80,97.5 85,99" stroke="#8a6428" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    });
+  }
+  function bodyHepatitis(card, isDark, uid, mini) {
+    const pal = SKIN.deepJaund;
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'deepJaund', hair: 'short', sclera: '#f59e0b', act: { liver: '#eab308' }, big: { liver: true },
+      arms: limb(126, 112, 142, 154, 4.5),
+      legsFx: scratch(90, 214, 10) + scratch(110, 222, -12),
+      armsFx: scratch(135, 136, 18),
+      torsoFx: `<ellipse cx="89" cy="153" rx="3.8" ry="2.6" fill="#16a34a" opacity="0.9" class="dm-pulse"/>`,
+      after: `${limb(74, 112, 82, 146, 4.5)}${fist(86, 147, pal)}`
+    });
+  }
+
+  /* --- G1.4 Acute Pancreatitis --- */
+  function portraitPancreatitis(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'pjaund', hair: 'short', eye: '#f3c623', eyeOp: 0.42, cheekOp: 0.16,
+      mouth: `<path d="M73,100 Q80,95.5 87,100" stroke="#9a684a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+      over: sweat(57, 56) + sweat(102, 52) + sweat(109, 72) + sweat(52, 76)
+    });
+  }
+  function bodyPancreatitis(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    const pal = SKIN.pjaund;
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'pjaund', hair: 'short', sclera: '#f3c623',
+      arms: '',
+      torsoFx: `${organ(true, '#f97316', uid, pancreasPath, t)}
+        ${bruise(100, 166, 6.2, 4.8, 0)}
+        ${bruise(77, 164, 4.8, 7.5, -10)}${bruise(123, 164, 4.8, 7.5, 10)}
+        <circle cx="100" cy="166" r="1.5" fill="#4c1d95" opacity="0.8"/>`,
+      after: `${limb(74, 112, 92, 149, 4.5)}${limb(126, 112, 108, 149, 4.5)}${fist(95, 150, pal)}${fist(105, 150, pal)}`
+    });
+  }
+
+  /* --- G1.5 Acute Appendicitis & Acute Cholecystitis --- */
+  function portraitAppendicitis(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'flushed', hair: 'short', cheek: '#ef4444', cheekOp: 0.46,
+      mouth: `<path d="M73,100 Q80,95.5 87,100" stroke="#9a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+      over: heat(114, 42) + heat(122, 50) + sweat(58, 58)
+    });
+  }
+  function bodyAppendicitis(card, isDark, uid, mini) {
+    const pal = SKIN.flushed;
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'flushed', hair: 'short',
+      arms: limb(126, 112, 142, 154, 4.5),
+      torsoFx: `<circle cx="88" cy="171" r="6" fill="#ef4444" opacity="0.82" filter="url(#gl-${uid})" class="dm-pulse"/>
+        <circle cx="88" cy="171" r="2.2" fill="#fef2f2"/>
+        <ellipse cx="89" cy="151" rx="4.2" ry="3" fill="#16a34a" opacity="0.72" class="dm-pulse"/>`,
+      after: `${limb(74, 112, 82, 169, 4.5)}${fist(86, 171, pal)}`
+    });
+  }
+
+  /* --- G1.6 Inflammatory Bowel Disease (UC vs Crohn's) --- */
+  function portraitIBD(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'vpale', hair: 'long', thin: true, cheekOp: 0.1,
+      mouth: `<path d="M72,96 Q80,93.5 88,96 Q87,104 80,104.5 Q73,104 72,96 Z" fill="#e11d48" opacity="0.85"/>
+        <circle cx="76.5" cy="99.5" r="2.1" fill="#ffffff" stroke="#dc2626" stroke-width="0.8"/>
+        <circle cx="83.5" cy="100.5" r="1.8" fill="#ffffff" stroke="#dc2626" stroke-width="0.8"/>`
+    });
+  }
+  function bodyIBD(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    const en = (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#e11d48" opacity="0.78"/><circle cx="${x - 0.9}" cy="${y - 0.9}" r="1.1" fill="#fecdd3"/>`;
+    const pg = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="4.2" ry="5.5" fill="#6b21a8" opacity="0.85"/><ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.4" fill="#ef4444" opacity="0.85"/>`;
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'vpale', hair: 'long', legW: 3.8, armW: 3.4, torsoW: 27,
+      legsFx: en(90, 210) + en(89.6, 222) + pg(110.2, 218),
+      torsoFx: organ(true, '#e11d48', uid, bowelPath, t)
+    });
+  }
+
+  /* --- K1.1 Acute Kidney Injury --- */
+  function portraitAKI(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'pale', hair: 'short', cheekOp: 0.12,
+      under: puffyEye(0.32),
+      mouth: `<path d="M74,99 Q80,97.5 86,99" stroke="#b89184" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M78,97.5 L78.5,100.5 M82,97.5 L81.5,100.5" stroke="#8a6357" stroke-width="0.85"/>`
+    });
+  }
+  function bodyAKI(card, isDark, uid, mini) {
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'pale', hair: 'short', act: { kidneys: '#f97316' },
+      legsFx: swell(90.2, 224, 90, 236, 8) + swell(109.8, 224, 110, 236, 8)
+    });
+  }
+
+  /* --- K1.2 Chronic Kidney Disease & Uremia --- */
+  function portraitCKD(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'sallow', hair: 'grey', cheekOp: 0.12,
+      under: puffyEye(0.45) + `<ellipse cx="66" cy="82" rx="7" ry="2.6" fill="#7c5a46" opacity="0.22"/><ellipse cx="94" cy="82" rx="7" ry="2.6" fill="#7c5a46" opacity="0.22"/>`,
+      mouth: `<path d="M75,99 Q80,97.5 85,99" stroke="#8a6a50" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    });
+  }
+  function bodyCKD(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    const smallKL = 'M88,158 C86,158 85.4,160.5 85.4,162 C85.4,164 86,166 88,166 C90,166 90.6,164 90.6,162 C90.6,160 90,158 88,158 Z';
+    const smallKR = 'M112,158 C110,158 109.4,160.5 109.4,162 C109.4,164 110,166 112,166 C114,166 114.6,164 114.6,162 C114.6,160 114,158 112,158 Z';
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'sallow', hair: 'grey',
+      legsFx: swell(90.4, 212, 90, 236, 10.5) + swell(109.6, 212, 110, 236, 10.5) + pit(89, 224) + pit(111, 228) + scratch(90, 206, 12) + scratch(110, 216, -15),
+      armsFx: scratch(65, 136, -18) + scratch(135, 138, 16),
+      torsoFx: organ(true, '#a855f7', uid, smallKL, t) + organ(true, '#a855f7', uid, smallKR, t)
+    });
+  }
+
+  /* --- K1.3 Nephrotic Syndrome --- */
+  function portraitNephrotic(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'pale', hair: 'long', cheekOp: 0.14,
+      under: `<ellipse cx="66" cy="70" rx="10" ry="5" fill="#e2cfc4" opacity="0.9"/>
+        <ellipse cx="94" cy="70" rx="10" ry="5" fill="#e2cfc4" opacity="0.9"/>
+        <ellipse cx="66" cy="81.5" rx="11" ry="6" fill="#d8c0b4" opacity="0.88"/>
+        <ellipse cx="94" cy="81.5" rx="11" ry="6" fill="#d8c0b4" opacity="0.88"/>
+        <ellipse cx="52" cy="88" rx="11" ry="12" fill="url(#sk-${uid})"/>
+        <ellipse cx="108" cy="88" rx="11" ry="12" fill="url(#sk-${uid})"/>`,
+      mouth: `<path d="M75,99 Q80,100.5 85,99" stroke="#b08c80" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    });
+  }
+  function bodyNephrotic(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'pale', hair: 'long', legW: 7.5, armW: 6, torsoW: 35, act: { kidneys: '#eab308' },
+      belly: `<ellipse cx="100" cy="166" rx="31" ry="22" fill="${t.glassL}" stroke="${t.glassLine}" stroke-opacity="0.45" stroke-width="1.1"/>
+        <path d="M100,144 A31,22 0 0 1 100,188 Z" fill="${t.glassR}"/>
+        <ellipse cx="100" cy="171" rx="25" ry="13" fill="#bae6fd" opacity="0.34"/>`,
+      legsFx: swell(90.4, 200, 90, 236, 13.5) + swell(109.6, 200, 110, 236, 13.5) + pit(88.6, 220) + pit(111.4, 224) + pit(90.6, 230)
+    });
+  }
+
+  /* --- K1.4 Acute Glomerulonephritis (Nephritic / PSGN) --- */
+  function portraitAGN(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'ruddy', hair: 'short', cheek: '#ef4444', cheekOp: 0.42,
+      under: puffyEye(0.55),
+      mouth: `<path d="M75,99 L85,99" stroke="#9a4a3a" stroke-width="1.8" stroke-linecap="round"/>`
+    });
+  }
+  function bodyAGN(card, isDark, uid, mini) {
+    const crust = (x, y) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#d97706" opacity="0.82"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fef08a" opacity="0.85"/>`;
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'ruddy', hair: 'short', act: { kidneys: '#e11d48' },
+      legsFx: swell(90.2, 226, 90, 236, 8.5) + swell(109.8, 226, 110, 236, 8.5) + crust(90, 210) + crust(110.4, 218),
+      torsoFx: `<ellipse cx="100" cy="180" rx="5.5" ry="4" fill="#991b1b" opacity="0.78"/>`
+    });
+  }
+
+  /* --- K1.5 Electrolyte & Acid-Base Emergencies --- */
+  function portraitElectrolyte(card, isDark, uid) {
+    return portraitP2(card, isDark, uid, {
+      pal: 'ashen', hair: 'short', cheekOp: 0.1,
+      mouth: `<ellipse cx="80" cy="99" rx="5" ry="4.5" fill="#7f1d1d" opacity="0.82"/><ellipse cx="80" cy="97.5" rx="3" ry="1.4" fill="#fca5a5" opacity="0.5"/>`,
+      over: dizzy(112, 34) + puff(88, 102, 1.05)
+    });
+  }
+  function bodyElectrolyte(card, isDark, uid, mini) {
+    return bodyP2(card, isDark, uid, mini, {
+      pal: 'ashen', hair: 'short', act: { heart: '#ef4444', kidneys: '#38bdf8' },
+      arms: limb(74, 112, 66, 160, 4.5) + limb(126, 112, 134, 160, 4.5),
+      torsoFx: `<path d="M92,126 l3,0 l2,-8 l2,8 l3,0" fill="none" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="dm-pulse"/>`
+    });
+  }
+
+  /* ======================= PART 5 · PEDIATRICS, GROWTH & EXANTHEMS ======================= */
+  function portraitChild(card, isDark, uid, o) {
+    const t = theme(isDark);
+    const pal = SKIN[o.pal] || SKIN.baby;
+    const rx = o.rx || 36, ry = o.ry || 35, cy = o.cy || 84;
+    return `
+      <svg viewBox="0 0 160 200" class="dm-svg" aria-hidden="true">
+        <defs>${skinDefs(uid, pal)}</defs>
+        <rect width="160" height="200" fill="${t.bg}"/>
+        <polygon points="80,0 150,200 10,200" fill="${card.accent}" opacity="${isDark ? 0.09 : 0.06}"/>
+        <path d="M34,200 L50,156 Q80,146 110,156 L126,200 Z" fill="${t.glassL}"/>
+        <path d="M80,150 Q98,151 110,156 L126,200 L80,200 Z" fill="${t.glassR}"/>
+        <path d="M50,156 Q80,146 110,156 L109,161 Q80,152 51,161 Z" fill="${t.glassHi}"/>
+        <rect x="69" y="116" width="22" height="36" rx="9" fill="url(#sk-${uid})"/>
+        ${o.neck || ''}
+        <ellipse cx="80" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#sk-${uid})"/>
+        <path d="M80,${cy - ry + 2} A${rx - 2},${ry - 2} 0 0 1 80,${cy + ry - 2} Z" fill="#7c5a46" opacity="${t.shade}"/>
+        <ellipse cx="72" cy="${cy - 16}" rx="20" ry="14" fill="url(#hl-${uid})"/>
+        ${o.hair != null ? o.hair : `<path d="M46,${cy - 10} C46,${cy - 38} 64,${cy - 42} 80,${cy - 42} C96,${cy - 42} 114,${cy - 38} 114,${cy - 10} C106,${cy - 22} 96,${cy - 26} 86,${cy - 23} C80,${cy - 26} 70,${cy - 25} 62,${cy - 20} C55,${cy - 18} 50,${cy - 14} 46,${cy - 10} Z" fill="${t.hair}" opacity="${t.hairOp}"/>`}
+        ${o.under || ''}
+        ${o.eye ? `<ellipse cx="66" cy="${cy + 2}" rx="8" ry="5" fill="${o.eye}" opacity="${o.eyeOp || 0.55}"/><ellipse cx="94" cy="${cy + 2}" rx="8" ry="5" fill="${o.eye}" opacity="${o.eyeOp || 0.55}"/>` : ''}
+        <circle cx="66" cy="${cy + 2}" r="3.4" fill="#0f172a"/>
+        <circle cx="94" cy="${cy + 2}" r="3.4" fill="#0f172a"/>
+        <ellipse cx="55" cy="${cy + 13}" rx="7.5" ry="4.5" fill="${o.cheek || '#fb7185'}" opacity="${o.cheekOp != null ? o.cheekOp : 0.28}"/>
+        <ellipse cx="105" cy="${cy + 13}" rx="7.5" ry="4.5" fill="${o.cheek || '#fb7185'}" opacity="${o.cheekOp != null ? o.cheekOp : 0.28}"/>
+        ${o.mouth || `<path d="M74,${cy + 21} Q80,${cy + 24} 86,${cy + 21}" stroke="#b5654f" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}
+        ${o.over || ''}
+      </svg>`;
+  }
+
+  /* Child full body on toddler height scale (shorter trunk/limbs, cuter head ratio) */
+  function bodyChild(card, isDark, uid, mini, o) {
+    const t = theme(isDark);
+    const pal = SKIN[o.pal] || SKIN.baby;
+    const dy = o.dy || 0; /* shift vertically for shorter/infant stature */
+    const legW = o.legW || 5, armW = o.armW || 4, tw = o.torsoW || 22;
+    const inner = `
+      ${o.backFx || ''}
+      ${o.legs != null ? o.legs : limb(94, 198 + dy, 93, 236, legW) + limb(106, 198 + dy, 107, 236, legW)}
+      ${o.legsFx || ''}
+      ${o.arms != null ? o.arms : limb(83, 152 + dy, 72, 184 + dy, armW) + limb(117, 152 + dy, 128, 184 + dy, armW)}
+      ${o.armsFx || ''}
+      <polygon points="100,${136 + dy} ${100 + tw},${200 + dy} ${100 - tw},${200 + dy}" fill="${t.glassL}" stroke="${t.glassLine}" stroke-opacity="0.45" stroke-width="1.1"/>
+      <polygon points="100,${136 + dy} ${100 + tw},${200 + dy} 100,${200 + dy}" fill="${t.glassR}"/>
+      ${o.belly || ''}
+      ${o.torsoFx || ''}
+      <rect x="96" y="${127 + dy}" width="8" height="11" rx="3.5" fill="url(#sk-${uid})"/>
+      <ellipse cx="100" cy="${111 + dy}" rx="20" ry="20.5" fill="url(#sk-${uid})" stroke="${t.glassLine}" stroke-opacity="0.35" stroke-width="0.8"/>
+      <path d="M100,${90.5 + dy} A20,20.5 0 0 1 100,${131.5 + dy} Z" fill="#7c5a46" opacity="${t.shade}"/>
+      ${o.hair != null ? o.hair : `<path d="M81,${107 + dy} C81,${89 + dy} 119,${89 + dy} 119,${107 + dy} C113,${98 + dy} 105,${96 + dy} 100,${97 + dy} C95,${96 + dy} 87,${98 + dy} 81,${107 + dy} Z" fill="${t.hair}" opacity="${t.hairOp}"/>`}
+      ${o.sclera ? `<ellipse cx="93" cy="${113 + dy}" rx="3.4" ry="2.3" fill="${o.sclera}" opacity="0.65"/><ellipse cx="107" cy="${113 + dy}" rx="3.4" ry="2.3" fill="${o.sclera}" opacity="0.65"/>` : ''}
+      <circle cx="93" cy="${113 + dy}" r="1.9" fill="${t.ink}"/>
+      <circle cx="107" cy="${113 + dy}" r="1.9" fill="${t.ink}"/>
+      <ellipse cx="88" cy="${118.5 + dy}" rx="3.2" ry="2" fill="${o.cheek || '#fb7185'}" opacity="0.3"/>
+      <ellipse cx="112" cy="${118.5 + dy}" rx="3.2" ry="2" fill="${o.cheek || '#fb7185'}" opacity="0.3"/>
+      ${o.face || ''}
+      ${o.after || ''}`;
+    return frame(card, isDark, uid, mini, pal, inner, true);
+  }
+
+  /* --- P1.2 Malnutrition (Marasmus vs Kwashiorkor) --- */
+  function portraitMalnutrition(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'sallow', rx: 39, ry: 35, cheekOp: 0.12,
+      /* Flag sign: pale reddish-copper bands alternating in sparse hair */
+      hair: `<path d="M46,72 C46,44 64,40 80,40 C96,40 114,44 114,72 C106,60 96,56 86,58 C80,55 70,56 62,60 Z" fill="#57534e" opacity="0.85"/>
+        <path d="M52,58 Q80,48 108,58" stroke="#d97706" stroke-width="5" fill="none" opacity="0.85"/>
+        <path d="M58,48 Q80,42 102,48" stroke="#fbbf24" stroke-width="3.2" fill="none" opacity="0.8"/>`,
+      mouth: `<path d="M75,105 Q80,103.5 85,105" stroke="#8a6a50" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    });
+  }
+  function bodyMalnutrition(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    const flake = (x, y) => `<polygon points="${x - 2.6},${y - 1.5} ${x + 2.4},${y - 2} ${x + 3},${y + 2} ${x - 2},${y + 2.2}" fill="#b45309" opacity="0.72"/>`;
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'sallow', dy: 14, legW: 3.4, armW: 2.8, torsoW: 20,
+      hair: `<path d="M81,120 C81,102 119,102 119,120 C112,112 104,110 100,111 C95,110 88,112 81,120 Z" fill="#57534e" opacity="0.85"/><path d="M84,113 Q100,107 116,113" stroke="#d97706" stroke-width="3" fill="none" opacity="0.85"/>`,
+      belly: `<ellipse cx="100" cy="196" rx="25" ry="18" fill="${t.glassL}" stroke="${t.glassLine}" stroke-opacity="0.45" stroke-width="1.1"/>
+        <ellipse cx="100" cy="200" rx="20" ry="11" fill="#fde68a" opacity="0.34"/>`,
+      legsFx: swell(93.4, 224, 93, 236, 8) + swell(106.6, 224, 107, 236, 8) + flake(93.5, 214) + flake(106.5, 218) + flake(93, 226)
+    });
+  }
+
+  /* --- P1.3 Short Stature (GHD vs Familial / CDGP) --- */
+  function portraitShortStat(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'baby', rx: 38, ry: 36, cheekOp: 0.38,
+      mouth: `<path d="M74,104 Q80,108 86,104" stroke="#c26a5a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    });
+  }
+  function bodyShortStat(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'baby', dy: 28, legW: 4.6, armW: 3.8, torsoW: 19,
+      /* Reference standard height dashed line + subtle ghost silhouette above */
+      backFx: `<line x1="28" y1="84" x2="172" y2="84" stroke="#eab308" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.85"/>
+        <ellipse cx="100" cy="102" rx="17" ry="17.5" fill="${card.accent}" opacity="${isDark ? 0.14 : 0.08}"/>
+        <line x1="140" y1="86" x2="140" y2="117" stroke="#eab308" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>`,
+      torsoFx: `<circle cx="100" cy="135" r="3.4" fill="#38bdf8" filter="url(#gl-${uid})" class="dm-pulse"/>`
+    });
+  }
+
+  /* --- P1.4 Scurvy & Severe Dental Caries --- */
+  function portraitScurvy(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'pale', cheekOp: 0.16,
+      /* Open mouth showing swollen bleeding gums + dark brown-black dental caries */
+      mouth: `<path d="M68,99 Q80,96 92,99 Q91,112 80,113 Q69,112 68,99 Z" fill="#dc2626"/>
+        <rect x="71" y="100.5" width="18" height="5.5" rx="2" fill="#f8fafc"/>
+        <rect x="73" y="101" width="3.2" height="4.5" rx="0.8" fill="#451a03"/>
+        <rect x="78.2" y="101" width="3.8" height="4.5" rx="0.8" fill="#1c1917"/>
+        <rect x="84" y="101" width="3" height="4.5" rx="0.8" fill="#451a03"/>
+        <path d="M70,100.5 Q80,98 90,100.5" stroke="#b91c1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        ${drop(75, 105, 0.45)}${drop(85, 105.5, 0.4)}`
+    });
+  }
+  function bodyScurvy(card, isDark, uid, mini) {
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'pale', dy: 8,
+      /* Slightly flexed painful legs (frog-leg / pseudoparalysis hint) */
+      legs: limb(94, 206, 89, 221, 5) + limb(89, 221, 93, 236, 5) + limb(106, 206, 111, 221, 5) + limb(111, 221, 107, 236, 5),
+      legsFx: `<circle cx="89" cy="221" r="4.8" fill="#f97316" opacity="0.48" class="dm-pulse"/><circle cx="111" cy="221" r="4.8" fill="#f97316" opacity="0.48" class="dm-pulse"/>
+        <g fill="#dc2626">${dot(91, 212, 1.5)}${dot(89.5, 226, 1.5)}${dot(92.5, 231, 1.4)}${dot(109, 213, 1.5)}${dot(110.5, 226, 1.5)}${dot(107.5, 231, 1.4)}</g>`
+    });
+  }
+
+  /* --- P1.5 Kawasaki Disease --- */
+  function portraitKawasaki(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'flushed', eye: '#ef4444', eyeOp: 0.55, cheek: '#ef4444', cheekOp: 0.45,
+      /* Unilateral cervical lymphadenopathy */
+      neck: `<ellipse cx="64" cy="128" rx="7.5" ry="9" fill="${SKIN.flushed[1]}"/><ellipse cx="64" cy="128" rx="7.5" ry="9" fill="#ef4444" opacity="0.18"/>`,
+      /* Cracked red lips + strawberry tongue */
+      mouth: `<path d="M71,100 Q80,97 89,100 Q88,111 80,112.5 Q72,111 71,100 Z" fill="#dc2626"/>
+        <g fill="#fecdd3">${dot(76, 104, 0.9)}${dot(80, 105, 0.9)}${dot(84, 104, 0.9)}${dot(78, 108, 0.9)}${dot(82, 108, 0.9)}</g>`,
+      over: heat(116, 42) + heat(124, 50)
+    });
+  }
+  function bodyKawasaki(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'flushed', dy: 8,
+      /* Swollen red palms & soles + polymorphous trunk/leg rash + glowing coronary/heart */
+      armsFx: `<circle cx="72" cy="193" r="4.6" fill="#dc2626" opacity="0.9"/><circle cx="128" cy="193" r="4.6" fill="#dc2626" opacity="0.9"/>`,
+      legsFx: `<ellipse cx="93" cy="236" rx="5" ry="3.2" fill="#dc2626" opacity="0.9"/><ellipse cx="107" cy="236" rx="5" ry="3.2" fill="#dc2626" opacity="0.9"/>
+        <g fill="#ef4444" opacity="0.72">${dot(93, 214, 1.8)}${dot(107, 218, 1.8)}${dot(94, 224, 1.6)}</g>`,
+      torsoFx: `${organ(true, '#dc2626', uid, 'M100,162 C99,159 95,160 95.5,164 C96,168 100,171 101.5,172 C104,170 106,166 105.5,163 C105,159 101,159 100,162 Z', t)}
+        <g fill="#ef4444" opacity="0.58">${dot(92, 178, 2)}${dot(107, 182, 2.2)}${dot(98, 188, 1.9)}${dot(104, 194, 1.8)}${dot(90, 192, 1.7)}</g>`
+    });
+  }
+
+  /* --- P1.6 Pediatric Exanthems (Measles / Rubella / Scarlet Fever) --- */
+  function portraitExanthem(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'flushed', eye: '#ef4444', eyeOp: 0.45, cheek: '#ef4444', cheekOp: 0.5,
+      /* Circumoral pallor + Koplik spots inside cheek + rhinorrhea */
+      under: `<ellipse cx="80" cy="103" rx="14" ry="9" fill="#fdf2ea" opacity="0.72"/>`,
+      mouth: `<path d="M73,101 Q80,98 87,101 Q86,108 80,109 Q74,108 73,101 Z" fill="#e11d48"/>
+        <g fill="#ffffff">${dot(76, 103.5, 1.1)}${dot(78.5, 105, 1)}${dot(83.5, 103.5, 1.1)}</g>`,
+      over: `<path d="M81,92 C81,95 82,97 81.5,98.5" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#ef4444" opacity="0.68">${dot(56, 72, 1.8)}${dot(104, 72, 1.8)}${dot(52, 92, 1.9)}${dot(108, 92, 1.9)}${dot(62, 62, 1.6)}${dot(98, 62, 1.6)}</g>`
+    });
+  }
+  function bodyExanthem(card, isDark, uid, mini) {
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'flushed', dy: 8,
+      torsoFx: `<g fill="#ef4444" opacity="0.65">${dot(94, 162, 2.2)}${dot(105, 166, 2.1)}${dot(90, 174, 2.2)}${dot(102, 178, 2.3)}${dot(109, 184, 2)}${dot(93, 188, 2.1)}${dot(100, 195, 2)}${dot(108, 196, 1.9)}</g>`,
+      armsFx: `<g fill="#ef4444" opacity="0.7">${dot(78, 174, 1.8)}${dot(74, 184, 1.7)}${dot(122, 174, 1.8)}${dot(126, 184, 1.7)}</g>`,
+      legsFx: `<g fill="#ef4444" opacity="0.7">${dot(93, 212, 1.8)}${dot(94, 224, 1.7)}${dot(107, 216, 1.8)}${dot(106, 228, 1.7)}</g>`,
+      face: `<g fill="#ef4444" opacity="0.65">${dot(87, 114, 1.2)}${dot(113, 114, 1.2)}${dot(90, 121, 1.1)}${dot(110, 121, 1.1)}</g>`
+    });
+  }
+
+  /* --- P1.7 Neonatal Jaundice (Hyperbilirubinemia) --- */
+  function portraitNeoJaundice(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'deepJaund', rx: 38, ry: 36, eye: '#f59e0b', eyeOp: 0.78, cheek: '#f59e0b', cheekOp: 0.25,
+      /* Newborn wisps of hair */
+      hair: `<path d="M72,49 Q76,42 80,47 Q85,41 89,49" fill="none" stroke="${theme(isDark).hair}" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>`,
+      mouth: `<path d="M75,105 Q80,108 85,105" stroke="#a16207" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    });
+  }
+  function bodyNeoJaundice(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'deepJaund', dy: 24, legW: 4.8, armW: 4, torsoW: 20, sclera: '#f59e0b',
+      hair: `<path d="M95,115 Q98,110 100,113 Q103,110 105,115" fill="none" stroke="${t.hair}" stroke-opacity="0.65" stroke-width="1.3" stroke-linecap="round"/>`,
+      /* Kramer progression gradient overlay: deepest yellow at head/chest fading down to legs */
+      torsoFx: `<polygon points="100,160 119,224 81,224" fill="#facc15" opacity="0.34"/>
+        ${organ(true, '#d97706', uid, 'M89,192 Q96,188 104,192 Q102,198 95,199 Q89,198 89,192 Z', t)}`,
+      legsFx: `<line x1="94" y1="222" x2="93" y2="236" stroke="#facc15" stroke-width="6.5" stroke-linecap="round" opacity="0.42"/>
+        <line x1="106" y1="222" x2="107" y2="236" stroke="#facc15" stroke-width="6.5" stroke-linecap="round" opacity="0.42"/>`
+    });
+  }
+
+  /* --- P1.8 Pediatric Airway Emergencies (Croup / Epiglottitis / AOM) --- */
+  function portraitPedsAirway(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'flushed', cheek: '#ef4444', cheekOp: 0.45,
+      /* Open mouth + drooling (epiglottitis) */
+      mouth: `<ellipse cx="80" cy="104" rx="5.5" ry="4.8" fill="#7f1d1d" opacity="0.85"/>
+        <path d="M82,107 C82,113 84,117 82.5,121 C81.4,123 84.5,123.5 84.5,120.5 C84.5,117 83.5,112 83.2,107 Z" fill="#7dd3fc" opacity="0.9"/>`,
+      over: heat(116, 42) + heat(124, 50)
+    });
+  }
+  function bodyPedsAirway(card, isDark, uid, mini) {
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'flushed', dy: 12,
+      /* Tripod posture: arms bracing forward toward knees */
+      arms: limb(84, 166, 90, 214, 4) + limb(116, 166, 110, 214, 4),
+      torsoFx: `<path d="M100,148 L100,172" stroke="#f97316" stroke-width="4" stroke-linecap="round" filter="url(#gl-${uid})" class="dm-pulse"/>
+        <ellipse cx="100" cy="153" rx="4.5" ry="3.2" fill="#ef4444" opacity="0.9" class="dm-pulse"/>`
+    });
+  }
+
+  /* --- P1.9 Acute Diarrhea & Pediatric Dehydration --- */
+  function portraitPedsDiarrhea(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'pale', cheekOp: 0.1,
+      /* Sunken eyes + dry cracked lips + crying without tears */
+      under: `<ellipse cx="66" cy="87" rx="8.5" ry="6" fill="#64748b" opacity="0.34"/><ellipse cx="94" cy="87" rx="8.5" ry="6" fill="#64748b" opacity="0.34"/>`,
+      mouth: `<ellipse cx="80" cy="105" rx="5.5" ry="4" fill="#9f1239" opacity="0.8"/>
+        <path d="M76,102 L76.5,104.5 M84,102 L83.5,104.5" stroke="#fde2e2" stroke-width="0.9"/>`
+    });
+  }
+  function bodyPedsDiarrhea(card, isDark, uid, mini) {
+    const t = theme(isDark);
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'pale', dy: 10, torsoW: 19,
+      arms: limb(84, 164, 80, 198, 3.8) + limb(116, 164, 120, 198, 3.8),
+      torsoFx: organ(true, '#38bdf8', uid, 'M90,188 Q100,183 110,188 Q110,198 100,200 Q90,198 90,188 Z', t)
+    });
+  }
+
+  /* --- P1.10 Pediatric UTI & Intussusception --- */
+  function portraitPedsUTI(card, isDark, uid) {
+    return portraitChild(card, isDark, uid, {
+      pal: 'flushed', cheek: '#ef4444', cheekOp: 0.44,
+      mouth: `<path d="M73,106 Q80,101.5 87,106" stroke="#9a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+      over: heat(116, 42) + heat(124, 50)
+    });
+  }
+  function bodyPedsUTI(card, isDark, uid, mini) {
+    const pal = SKIN.flushed;
+    return bodyChild(card, isDark, uid, mini, {
+      pal: 'flushed', dy: 10,
+      arms: '',
+      torsoFx: `<circle cx="94" cy="192" r="5.5" fill="#ef4444" opacity="0.82" filter="url(#gl-${uid})" class="dm-pulse"/>
+        <circle cx="94" cy="192" r="2.6" fill="#fef08a" opacity="0.9"/>
+        <ellipse cx="100" cy="202" rx="4.5" ry="3.5" fill="#f59e0b" opacity="0.85" class="dm-pulse"/>`,
+      after: `${limb(84, 164, 92, 192, 3.8)}${limb(116, 164, 108, 192, 3.8)}${fist(95, 193, pal)}${fist(105, 193, pal)}`
+    });
+  }
+
+  const P45_ART = {
+    ugib: [portraitUGIB, bodyUGIB], hepatitis: [portraitHepatitis, bodyHepatitis],
+    pancreatitis: [portraitPancreatitis, bodyPancreatitis], appendicitis: [portraitAppendicitis, bodyAppendicitis],
+    ibd: [portraitIBD, bodyIBD], aki: [portraitAKI, bodyAKI], ckd: [portraitCKD, bodyCKD],
+    nephrotic: [portraitNephrotic, bodyNephrotic], agn: [portraitAGN, bodyAGN],
+    electrolyte: [portraitElectrolyte, bodyElectrolyte],
+    malnutrition: [portraitMalnutrition, bodyMalnutrition], shortstat: [portraitShortStat, bodyShortStat],
+    scurvy: [portraitScurvy, bodyScurvy], kawasaki: [portraitKawasaki, bodyKawasaki],
+    exanthem: [portraitExanthem, bodyExanthem], neonataljaundice: [portraitNeoJaundice, bodyNeoJaundice],
+    pedsairway: [portraitPedsAirway, bodyPedsAirway], pedsdiarrhea: [portraitPedsDiarrhea, bodyPedsDiarrhea],
+    pedsuti: [portraitPedsUTI, bodyPedsUTI]
+  };
+
   const P2_ART = {
     ida: [portraitIDA, bodyIDA], b12: [portraitB12, bodyB12], hemolysis: [portraitHemo, bodyHemo],
     leukemia: [portraitLeuk, bodyLeuk], sepsis: [portraitSepsis, bodySepsis], dengue: [portraitDengue, bodyDengue],
     tb: [portraitTB, bodyTB], hiv: [portraitHIV, bodyHIV], tropical: [portraitTropical, bodyTropical]
   };
-  Object.assign(P2_ART, P3_ART);
+  Object.assign(P2_ART, P3_ART, P45_ART);
   Object.keys(P2_ART).forEach(k => P25_KEYS.add(k));
 
   /* ---------- Router: wrap original engine ---------- */

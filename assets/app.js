@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v164</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v165</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3962,12 +3962,68 @@
   // แถบความคืบหน้าการอ่านใต้แถบบน (ฉากท้องฟ้า + สนามหญ้า + น้องหมอวิ่งตามตำแหน่งที่อ่าน)
   const rwrap = document.createElement('div'); rwrap.className = 'readbar-wrap'; rwrap.hidden = true;
   const rbar = document.createElement('div'); rbar.className = 'readbar'; rwrap.appendChild(rbar);
+  // น้อง Ida สายรุ้ง (Pastel Prism — เฉพาะเจ้าของผ่าน draftOn('rainbowIdaReadbar'))
+  const idaRunner = document.createElement('span');
+  idaRunner.className = 'ida-rb-runner';
+  idaRunner.setAttribute('aria-hidden', 'true');
+  idaRunner.innerHTML = `<svg viewBox="0 0 86 34" width="86" height="34" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="idaRbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FF85A1"/>
+        <stop offset="20%" stop-color="#FFB677"/>
+        <stop offset="40%" stop-color="#FFE58F"/>
+        <stop offset="60%" stop-color="#80ED99"/>
+        <stop offset="80%" stop-color="#7CC6FE"/>
+        <stop offset="100%" stop-color="#C8A2FF"/>
+      </linearGradient>
+      <linearGradient id="idaRbFade" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="35%" stop-color="#fff" stop-opacity=".75"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="1"/>
+      </linearGradient>
+      <mask id="idaRbMask"><rect x="0" y="0" width="68" height="34" fill="url(#idaRbFade)"/></mask>
+      <radialGradient id="idaRbAura" cx="50%" cy="60%" r="50%">
+        <stop offset="0%" stop-color="#C8A2FF" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#7CC6FE" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g mask="url(#idaRbMask)" class="ida-rb-trail">
+      <path d="M4 17 Q22 14 38 17 T66 17" fill="none" stroke="#FF85A1" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 18.8 Q22 15.8 38 18.8 T66 18.8" fill="none" stroke="#FFB677" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 20.6 Q22 17.6 38 20.6 T66 20.6" fill="none" stroke="#FFE58F" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 22.4 Q22 19.4 38 22.4 T66 22.4" fill="none" stroke="#80ED99" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 24.2 Q22 21.2 38 24.2 T66 24.2" fill="none" stroke="#7CC6FE" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 26 Q22 23 38 26 T66 26" fill="none" stroke="#C8A2FF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <polygon class="ida-rb-sp1" points="48,11 49.4,13 48,15 46.6,13" fill="#FFE58F"/>
+    <polygon class="ida-rb-sp2" points="30,24 31.2,25.8 30,27.6 28.8,25.8" fill="#7CC6FE"/>
+    <ellipse cx="70" cy="28" rx="9" ry="4" fill="url(#idaRbAura)"/>
+    <g class="ida-rb-body">
+      <path class="ida-rb-cape" d="M68 17.5 Q61 18.5 56 22.5 Q61 25 68 23.2 Z" fill="url(#idaRbGrad)"/>
+      <path class="ida-rb-leg-b" d="M70 24 L70 30 L72 30" fill="none" stroke="#2D2747" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="ida-rb-leg-f" d="M70 24 L70 30 L72 30" fill="none" stroke="#2D2747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="ida-rb-torso">
+        <polygon points="70,14.8 64.5,25.2 70,25.2" fill="#ECE9FA"/>
+        <polygon points="70,14.8 70,25.2 75.5,25.2" fill="#FFFFFF"/>
+        <line x1="64.9" y1="24.9" x2="75.1" y2="24.9" stroke="url(#idaRbGrad)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="70.3" cy="13.4" r="2.5" fill="#25213B"/>
+        <polygon points="69.8,3.2 65.5,13 70.1,13" fill="#E9E7F7"/>
+        <polygon points="69.8,3.2 70.1,13 74.6,13" fill="#FFFFFF"/>
+        <polygon points="69.8,3.2 65.5,13 74.6,13" fill="none" stroke="#5A508C" stroke-opacity=".24" stroke-width=".55"/>
+        <line x1="66.1" y1="11.7" x2="74" y2="11.7" stroke="url(#idaRbGrad)" stroke-width="1.45" stroke-linecap="round"/>
+        <polygon class="ida-rb-star" points="69.8,0.4 71.1,2.1 69.8,3.8 68.5,2.1" fill="#FFE58F"/>
+      </g>
+    </g>
+  </svg>`;
+  rbar.appendChild(idaRunner);
   document.body.appendChild(rwrap);
   const topbarEl = document.querySelector('.topbar');
+  let _rbLastY = scrollY, _rbScrollTm = null;
   function syncReadbar() {
     const onSec = /^#\/[^/]+\/\d+$/.test(location.hash);
     rwrap.hidden = !onSec;
     document.body.classList.toggle('has-readbar', onSec);
+    document.body.classList.toggle('draft-rainbow-ida', typeof draftOn === 'function' && draftOn('rainbowIdaReadbar'));
     if (!onSec) { rbar.style.width = '0%'; return; }
     if (topbarEl) rwrap.style.top = topbarEl.offsetHeight + 'px';
     const h = document.documentElement.scrollHeight - innerHeight;
@@ -3977,6 +4033,14 @@
   addEventListener('resize', syncReadbar, { passive: true });
   addEventListener('hashchange', () => setTimeout(syncReadbar, 40));
   addEventListener('scroll', () => {
+    const dy = scrollY - _rbLastY;
+    _rbLastY = scrollY;
+    if (Math.abs(dy) > 0.5) {
+      rbar.classList.add('is-scrolling');
+      rbar.classList.toggle('is-rev', dy < 0);
+      clearTimeout(_rbScrollTm);
+      _rbScrollTm = setTimeout(() => rbar.classList.remove('is-scrolling'), 180);
+    }
     syncReadbar();
     const onSec = /^#\/[^/]+\/\d+$/.test(location.hash);
     if (onSec) trackRead();
@@ -5338,6 +5402,13 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
+      key: 'rainbowIdaReadbar',
+      title: 'น้อง Ida สายรุ้ง (Pastel Prism) วิ่งตามตำแหน่งที่อ่านบนแถบเดิม',
+      area: 'แถบความคืบหน้าการอ่านด้านบน (.readbar-wrap) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เปลี่ยนตัววิ่งบนแถบอ่านด้านบนเป็นน้อง Ida หมวกกรวยขาวสไตล์ Monument Valley พร้อมริบบิ้นสายรุ้งพาสเทล 6 เฉด ผ้าคลุมรุ้ง และประกายดาว วิ่งตามจังหวะที่เลื่อนอ่านบนพื้นหลังแถบเดิม (เฉพาะเจ้าของ ส่วนเพื่อนเห็นตัวเดิม)',
+      added: 'v165'
+    },
+    {
       key: 'homeTwinCastleHub',
       title: 'หน้าหลักโฉมใหม่: Sanctuary Tabs + แถบเลือกบทด่วน + ปราสาทคู่ (Twin Staircase)',
       area: 'หน้าหลัก (#/) (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -5374,7 +5445,7 @@
     },
     {
       key: 'doctorMode',
-      title: 'Doctor Mode (การ์ดคนไข้ Cutpoint & Diagnosis Tree · 49 การ์ด Endo/Repro + Neuro B3 + MSK B5 + Heme & ID)',
+      title: 'Doctor Mode (การ์ดคนไข้ Cutpoint & Diagnosis Tree · ครบ 82 การ์ด: Endo/Repro + Neuro B3 + MSK B5 + Heme/ID + Cardio/Resp + GI/Renal + Pediatrics)',
       area: 'เมนู Doctor (#/doctor) + ปุ่มลัดใน Numbers & Flowchart (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'การ์ดคนไข้แนวนอน 3 โซน (ID Portrait + Full-Body บนแท่น Ida สีคลินิกจริง + แลป + แถบสี Visual Cutpoint Gauge & Mini Diagnosis Tree เชื่อมตรงกับข้อมูลเดิมในเว็บ) พร้อม Blind Cutpoint Mode และกรองตามระบบ/อาการ',
       added: 'v148'
@@ -9299,6 +9370,7 @@
     document.body.classList.toggle('draft-home-hub', draftOn('homeTwinCastleHub'));
     document.body.classList.toggle('draft-mac15-fix', draftOn('mac15LayoutDockFix'));
     document.body.classList.toggle('draft-pm-hd-sprites', draftOn('pmHeadingSprites'));
+    document.body.classList.toggle('draft-rainbow-ida', draftOn('rainbowIdaReadbar'));
   }
   function syncPokedrugDockUI() {
     syncLayoutDraftClasses();
