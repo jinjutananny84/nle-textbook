@@ -148,7 +148,21 @@
     'msk-nsaid-potent':   [{ x: 148, y: 88 }, { x: 74, y: 128 }],
     'msk-cox2':           [{ x: 148, y: 88 }, { x: 74, y: 130 }],
     'msk-topical':        [{ x: 148, y: 96 }, { x: 74, y: 130 }],
-    'msk-neuropathic':    [{ x: 148, y: 86 }, { x: 74, y: 132 }]
+    'msk-neuropathic':    [{ x: 148, y: 86 }, { x: 74, y: 132 }],
+    'gi-ppi':             [{ x: 148, y: 86 }, { x: 72, y: 126 }, { x: 146, y: 138 }],
+    'gi-h2':              [{ x: 148, y: 88 }, { x: 74, y: 130 }],
+    'gi-antacid':         [{ x: 74, y: 126 }, { x: 148, y: 90 }],
+    'gi-mucosal':         [{ x: 74, y: 128 }, { x: 148, y: 92 }],
+    'gi-misoprostol':     [{ x: 148, y: 86 }, { x: 74, y: 130 }],
+    'gi-ondansetron':     [{ x: 74, y: 106 }, { x: 148, y: 106 }],
+    'gi-prokinetic':      [{ x: 74, y: 106 }, { x: 148, y: 106 }],
+    'gi-antispasmodic':   [{ x: 74, y: 126 }, { x: 148, y: 92 }],
+    'gi-laxative':        [{ x: 148, y: 90 }, { x: 74, y: 130 }],
+    'gi-ors-loperamide':  [{ x: 74, y: 110 }, { x: 148, y: 110 }],
+    'gi-he-lactulose':    [{ x: 74, y: 106 }, { x: 148, y: 106 }],
+    'gi-variceal':        [{ x: 74, y: 106 }, { x: 148, y: 106 }],
+    'gi-bile':            [{ x: 74, y: 110 }, { x: 148, y: 110 }],
+    'gi-ibd':             [{ x: 74, y: 126 }, { x: 148, y: 92 }]
   };
 
   // Soft complementary translucent halos ONLY for same-color cards
@@ -161,7 +175,8 @@
     'resp-beta2': '#fef08a', 'resp-ics': '#fde68a', 'resp-antihistamine': '#fef08a',
     'cns-valproate': '#5eead4', 'cns-bzd': '#fef08a', 'cns-ap': '#5eead4', 'cns-lamo': '#7dd3fc',
     'repro-cocs': '#7dd3fc', 'repro-ovulation': '#5eead4', 'endo-antithyroid': '#fef08a', 'endo-dm': '#fef08a',
-    'msk-colchicine': '#7dd3fc', 'msk-xoi': '#7dd3fc', 'msk-ssz-lef': '#7dd3fc', 'heme-gcsf': '#7dd3fc'
+    'msk-colchicine': '#7dd3fc', 'msk-xoi': '#7dd3fc', 'msk-ssz-lef': '#7dd3fc', 'heme-gcsf': '#7dd3fc',
+    'gi-ppi': '#fef08a', 'gi-h2': '#fde68a', 'gi-mucosal': '#7dd3fc', 'gi-ondansetron': '#fef08a', 'gi-prokinetic': '#fef08a', 'gi-he-lactulose': '#5eead4'
   };
 
   function pedestal(accent, isDark) {
@@ -440,6 +455,35 @@
         return `<ellipse cx="110" cy="126" rx="36" ry="38" fill="#fde047"/><ellipse cx="110" cy="136" rx="22" ry="24" fill="#fef9c3"/><circle cx="110" cy="82" r="24" fill="#facc15"/><path d="M88,108 L132,108 M84,124 L136,124" stroke="#ca8a04" stroke-width="2" stroke-opacity="0.45"/><circle class="pm-wink" cx="100" cy="80" r="3.2" fill="#1e293b"/><circle cx="120" cy="80" r="3.2" fill="#1e293b"/>`;
       case 'msk-neuropathic': // Magneton
         return `<circle cx="110" cy="74" r="22" fill="#cbd5e1"/><circle cx="80" cy="124" r="22" fill="#94a3b8"/><circle cx="140" cy="124" r="22" fill="#cbd5e1"/><circle cx="110" cy="74" r="9" fill="#ffffff"/><circle class="pm-wink" cx="110" cy="74" r="3.2" fill="#1e293b"/><circle cx="80" cy="124" r="9" fill="#ffffff"/><circle cx="80" cy="124" r="3.2" fill="#1e293b"/><circle cx="140" cy="124" r="9" fill="#ffffff"/><circle cx="140" cy="124" r="3.2" fill="#1e293b"/>`;
+      // ================= GASTROINTESTINAL & HEPATOBILIARY (SET 6) =================
+      case 'gi-ppi': // Suicune
+        return `<polygon points="110,42 94,76 126,76" fill="#38bdf8"/><polygon points="104,48 110,28 116,48" fill="#e0f2fe"/><path d="M84,94 Q48,116 62,150" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/><path d="M136,94 Q172,116 158,150" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/><polygon points="110,82 76,162 144,162" fill="#38bdf8"/><polygon points="110,98 90,148 130,148" fill="#e0f2fe" opacity="0.9"/><circle cx="110" cy="76" r="20" fill="#7dd3fc"/><polygon points="94,70 72,56 96,60" fill="#a855f7"/><polygon points="126,70 148,56 124,60" fill="#9333ea"/><circle class="pm-wink" cx="101" cy="76" r="3" fill="#dc2626"/><circle cx="119" cy="76" r="3" fill="#dc2626"/>`;
+      case 'gi-h2': // Piplup
+        return `<ellipse cx="110" cy="128" rx="34" ry="36" fill="#0284c7"/><ellipse cx="110" cy="134" rx="22" ry="24" fill="#e0f2fe"/><circle cx="98" cy="118" r="5.5" fill="#f8fafc"/><circle cx="122" cy="118" r="5.5" fill="#f8fafc"/><circle cx="110" cy="78" r="24" fill="#38bdf8"/><path d="M90,78 Q110,64 130,78 L124,96 Q110,104 96,96 Z" fill="#f8fafc"/><polygon points="110,80 103,88 117,88" fill="#fbbf24"/><circle class="pm-wink" cx="99" cy="79" r="3" fill="#0f172a"/><circle cx="121" cy="79" r="3" fill="#0f172a"/>`;
+      case 'gi-antacid': // Geodude
+        return `<circle cx="110" cy="112" r="32" fill="#94a3b8"/><polygon points="88,92 110,80 132,92 122,126 98,126" fill="#cbd5e1" opacity="0.55"/><rect x="44" y="96" width="32" height="12" rx="6" fill="#78716c" transform="rotate(-14 60 102)"/><rect x="144" y="96" width="32" height="12" rx="6" fill="#64748b" transform="rotate(14 160 102)"/><polygon class="pm-wink" points="94,104 106,108 96,111" fill="#1e293b"/><polygon points="126,104 114,108 124,111" fill="#1e293b"/><circle cx="52" cy="138" r="10" fill="#cbd5e1" opacity="0.8"/><circle cx="168" cy="138" r="10" fill="#a8a29e" opacity="0.8"/>`;
+      case 'gi-mucosal': // Lickitung
+        return `<ellipse cx="110" cy="116" rx="44" ry="44" fill="#f9a8d4"/><ellipse cx="110" cy="126" rx="28" ry="22" fill="#fef3c7" opacity="0.88"/><path d="M100,118 Q110,162 122,118 Z" fill="#f43f5e"/><circle class="pm-wink" cx="94" cy="86" r="4" fill="#1e293b"/><circle cx="126" cy="86" r="4" fill="#1e293b"/><ellipse cx="64" cy="114" rx="14" ry="9" fill="#f472b6"/><ellipse cx="156" cy="114" rx="14" ry="9" fill="#f472b6"/>`;
+      case 'gi-misoprostol': // Fennekin
+        return `<polygon points="86,68 48,30 96,56" fill="#ef4444"/><polygon points="74,56 54,36 86,52" fill="#fb923c"/><polygon points="134,68 172,30 124,56" fill="#dc2626"/><polygon points="146,56 166,36 134,52" fill="#f97316"/><polygon points="110,94 82,162 138,162" fill="#fef3c7"/><circle cx="110" cy="78" r="24" fill="#fef9c3"/><ellipse cx="110" cy="86" rx="14" ry="10" fill="#ffffff"/><circle class="pm-wink" cx="100" cy="76" r="3" fill="#dc2626"/><circle cx="120" cy="76" r="3" fill="#dc2626"/>`;
+      case 'gi-ondansetron': // Celebi
+        return `<ellipse cx="70" cy="108" rx="20" ry="12" transform="rotate(-24 70 108)" fill="#e0f2fe" opacity="0.85"/><ellipse cx="150" cy="108" rx="20" ry="12" transform="rotate(24 150 108)" fill="#bae6fd" opacity="0.85"/><polygon points="110,92 84,162 136,162" fill="#4ade80"/><polygon points="110,36 92,70 128,70" fill="#86efac"/><circle cx="110" cy="78" r="22" fill="#bbf7d0"/><circle class="pm-wink" cx="101" cy="78" r="4" fill="#0284c7"/><circle cx="119" cy="78" r="4" fill="#0284c7"/>`;
+      case 'gi-prokinetic': // Poliwag
+        return `<circle cx="110" cy="118" r="42" fill="#3b82f6"/><circle cx="110" cy="126" r="24" fill="#ffffff"/><path d="M110,126 m-12,0 a12,12 0 1,0 24,0 a8,8 0 1,0 -16,0" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><circle cx="96" cy="86" r="8" fill="#ffffff"/><circle cx="124" cy="86" r="8" fill="#ffffff"/><circle class="pm-wink" cx="96" cy="86" r="3.5" fill="#1e293b"/><circle cx="124" cy="86" r="3.5" fill="#1e293b"/><ellipse cx="110" cy="104" rx="10" ry="6" fill="#f9a8d4"/>`;
+      case 'gi-antispasmodic': // Ekans
+        return `<ellipse cx="110" cy="144" rx="46" ry="18" fill="#7c3aed"/><ellipse cx="110" cy="126" rx="36" ry="16" fill="#a855f7"/><ellipse cx="110" cy="108" rx="26" ry="14" fill="#c084fc"/><rect x="94" y="88" width="32" height="10" rx="5" fill="#fde047"/><circle cx="110" cy="76" r="22" fill="#a855f7"/><circle class="pm-wink" cx="101" cy="74" r="3.2" fill="#fde047"/><circle cx="119" cy="74" r="3.2" fill="#fde047"/>`;
+      case 'gi-laxative': // Pichu
+        return `<polygon points="88,72 60,30 100,62" fill="#1e293b"/><polygon points="82,62 66,38 92,58" fill="#fde047"/><polygon points="132,72 160,30 120,62" fill="#0f172a"/><polygon points="138,62 154,38 128,58" fill="#facc15"/><polygon points="110,94 82,162 138,162" fill="#fef08a"/><polygon points="94,96 110,112 126,96" fill="#1e293b"/><circle cx="110" cy="80" r="24" fill="#fef08a"/><circle cx="92" cy="86" r="5" fill="#f472b6"/><circle cx="128" cy="86" r="5" fill="#f472b6"/><circle class="pm-wink" cx="101" cy="78" r="3" fill="#1e293b"/><circle cx="119" cy="78" r="3" fill="#1e293b"/>`;
+      case 'gi-ors-loperamide': // Wooper
+        return `<path d="M54,82 L78,90 M54,96 L78,96 M166,82 L142,90 M166,96 L142,96" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/><ellipse cx="110" cy="134" rx="28" ry="30" fill="#7dd3fc"/><path d="M96,126 L124,126 M98,138 L122,138" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="88" r="28" fill="#7dd3fc"/><circle class="pm-wink" cx="98" cy="86" r="3" fill="#0f172a"/><circle cx="122" cy="86" r="3" fill="#0f172a"/>`;
+      case 'gi-he-lactulose': // Sableye
+        return `<polygon points="84,74 52,52 80,92" fill="#7c3aed"/><polygon points="136,74 168,52 140,92" fill="#6d28d9"/><polygon points="110,88 76,162 144,162" fill="#5b21b6"/><polygon points="110,112 100,124 110,136 120,124" fill="#f43f5e"/><circle cx="110" cy="78" r="26" fill="#7c3aed"/><polygon class="pm-wink" points="94,76 104,70 104,84" fill="#bae6fd"/><polygon points="126,76 116,70 116,84" fill="#bae6fd"/>`;
+      case 'gi-variceal': // Aegislash
+        return `<polygon points="110,36 126,74 110,164 94,74" fill="#cbd5e1"/><polygon points="110,72 150,104 134,154 86,154 70,104" fill="#eab308"/><polygon points="110,86 134,108 124,142 96,142 86,108" fill="#1e293b"/><circle cx="110" cy="112" r="9" fill="#a855f7"/><circle class="pm-wink" cx="110" cy="112" r="4" fill="#fde047"/>`;
+      case 'gi-bile': // Wooloo
+        return `<circle cx="88" cy="108" r="26" fill="#f8fafc"/><circle cx="132" cy="108" r="26" fill="#f1f5f9"/><circle cx="110" cy="92" r="26" fill="#ffffff"/><circle cx="110" cy="130" r="28" fill="#f8fafc"/><circle cx="110" cy="112" r="20" fill="#334155"/><circle cx="78" cy="102" r="9" fill="#e2e8f0"/><circle cx="142" cy="102" r="9" fill="#cbd5e1"/><circle class="pm-wink" cx="102" cy="110" r="3" fill="#fde047"/><circle cx="118" cy="110" r="3" fill="#fde047"/>`;
+      case 'gi-ibd': // Torchic
+        return `<polygon points="110,34 100,60 112,56 122,38 118,62" fill="#fde047"/><ellipse cx="110" cy="128" rx="30" ry="32" fill="#f97316"/><ellipse cx="110" cy="112" rx="34" ry="14" fill="#fde047"/><circle cx="110" cy="78" r="24" fill="#fb923c"/><polygon points="110,82 104,90 116,90" fill="#fde047"/><circle class="pm-wink" cx="100" cy="76" r="3" fill="#1e293b"/><circle cx="120" cy="76" r="3" fill="#1e293b"/>`;
       default: return `<circle cx="110" cy="110" r="36" fill="#5eead4"/>`;
     }
   }
@@ -481,6 +525,10 @@
         return `<circle cx="110" cy="96" r="66" fill="#fb923c" opacity="0.3" class="pm-boss-aura"/><polygon points="110,48 64,162 156,162" fill="#451a03"/><polygon points="110,72 84,162 136,162" fill="#b45309" opacity="0.85"/><circle cx="110" cy="74" r="22" fill="#78350f"/><circle cx="101" cy="73" r="5.5" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="73" r="2.6" fill="#fde047"/><circle cx="119" cy="73" r="5.5" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="73" r="2.6" fill="#fde047"/>`;
       case 'b-heme-anemia':
         return `<circle cx="110" cy="96" r="66" fill="#f43f5e" opacity="0.32" class="pm-boss-aura"/><polygon points="110,42 150,92 134,162 86,162 70,92" fill="#881337"/><circle cx="110" cy="82" r="22" fill="#be123c"/><circle cx="101" cy="80" r="6" fill="#5eead4" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="80" r="2.6" fill="#e0f2fe"/><circle cx="119" cy="80" r="6" fill="#5eead4" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="80" r="2.6" fill="#e0f2fe"/>`;
+      case 'b-gi-ulcer-bleed':
+        return `<circle cx="110" cy="96" r="66" fill="#38bdf8" opacity="0.3" class="pm-boss-aura"/><polygon points="110,36 154,84 136,162 84,162 66,84" fill="#0c4a6e"/><polygon points="110,58 136,92 110,152 84,92" fill="#0284c7" opacity="0.85"/><circle cx="110" cy="76" r="22" fill="#0369a1"/><circle cx="101" cy="75" r="5.5" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="75" r="2.6" fill="#fde047"/><circle cx="119" cy="75" r="5.5" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="75" r="2.6" fill="#fde047"/>`;
+      case 'b-cirrhosis-portal':
+        return `<circle cx="110" cy="96" r="66" fill="#c084fc" opacity="0.32" class="pm-boss-aura"/><polygon points="110,44 60,162 160,162" fill="#3b0764"/><polygon points="110,66 82,162 138,162" fill="#6b21a8" opacity="0.88"/><circle cx="110" cy="74" r="22" fill="#4c1d95"/><circle cx="101" cy="73" r="6" fill="#f43f5e" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="73" r="2.6" fill="#fda4af"/><circle cx="119" cy="73" r="6" fill="#f43f5e" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="73" r="2.6" fill="#fda4af"/>`;
       default:
         return `<circle cx="110" cy="110" r="36" fill="#a855f7"/>`;
     }

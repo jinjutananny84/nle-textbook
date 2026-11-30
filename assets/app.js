@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v155</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v156</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5354,10 +5354,10 @@
     },
     {
       key: 'pharmamon',
-      title: 'Pokedrug (95 ตัวไม่ซ้ำ: Abx 46 + Resp 7 + CNS 13 + Repro/Endo 9 + MSK/Immuno/Heme 20)',
+      title: 'Pokedrug (109 ตัวไม่ซ้ำ: Abx 46 + Resp 7 + CNS 13 + Repro/Endo 9 + MSK 20 + GI 14)',
       area: 'เมนู Pokedrug (#/pokedrug) + ปุ่มลัดใน Drug & Bug (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'การ์ดเกม Pokedrug ครบ 95 ตัว (ไม่ซ้ำโปเกม่อน 100%) ครอบคลุม 5 ระบบใหญ่ + แตกสาย NSAIDs + 12 ประเทศบนแผนที่ + 17 บอสเรืองแสง + กล่อง Evolution + โหมดฝึกจำ 3 แบบ',
-      added: 'v154'
+      desc: 'การ์ดเกม Pokedrug ครบ 109 ตัว (ไม่ซ้ำโปเกม่อน 100%) ครอบคลุม 6 ระบบใหญ่ (Antimicrobials, Respiratory, CNS/Psych, Repro/Endo, MSK/Immuno/Heme, GI/Hepatobiliary) + 13 ประเทศบนแผนที่ + 19 บอสเรืองแสง + กล่อง Evolution + โหมดฝึกจำ 3 แบบ',
+      added: 'v156'
     },
     {
       key: 'pomoMiniCastle',

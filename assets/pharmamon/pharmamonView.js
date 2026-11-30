@@ -10,7 +10,8 @@
     { id: 'respiratory', label: 'S2 · Respiratory', short: 'S2 · Respiratory', color: '#38bdf8', groups: ['respiratory'] },
     { id: 'cns', label: 'S3 · CNS & Psych', short: 'S3 · CNS & Psych', color: '#a78bfa', groups: ['cns'] },
     { id: 'repro_endo', label: 'S4 · Repro & Endo', short: 'S4 · Repro & Endo', color: '#f472b6', groups: ['repro_endo'] },
-    { id: 'msk_immuno', label: 'S5 · MSK · Immuno · Heme', short: 'S5 · MSK/Immuno/Heme', color: '#fb923c', groups: ['msk_immuno'] }
+    { id: 'msk_immuno', label: 'S5 · MSK · Immuno · Heme', short: 'S5 · MSK/Immuno/Heme', color: '#fb923c', groups: ['msk_immuno'] },
+    { id: 'gi_hepato', label: 'S6 · GI & Hepato', short: 'S6 · GI & Hepato', color: '#38bdf8', groups: ['gi_hepato'] }
   ];
 
   // Master Antibiotic Spectrum Table (23 Core Drugs × 14 Pathogen Columns)
@@ -751,7 +752,7 @@
         <div class="pm-wrap pm-nexus-theme">
           <div class="pm-hero">
             <div>
-              <h1>POKEDRUG NEXUS <span class="pm-hero-sub">${D.PHARMAMONS.length} Drugs · 11 Countries + 5 Standby · Spectrum &amp; Armored Villains</span></h1>
+              <h1>POKEDRUG NEXUS <span class="pm-hero-sub">${D.PHARMAMONS.length} Drugs · ${SECTORS.length} Countries + ${MAP && MAP.FUTURE_CHAPTERS ? MAP.FUTURE_CHAPTERS.length : 0} Standby · Spectrum &amp; Armored Villains</span></h1>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="pm-map-act ${ui.compact6 ? 'is-on' : ''}" id="pmToggle6">

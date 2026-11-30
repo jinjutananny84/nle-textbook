@@ -16,14 +16,14 @@
     { id: 'repro_endo',  sys: 'repro_endo',     name: 'สวนกุหลาบฮอร์โมน',     short: 'Repro & Endo', color: '#f472b6', x: 16.8, y: 74.5, champ: 'repro-cocs' },
     { id: 'respiratory', sys: 'respiratory',    name: 'วิหารสายลมหายใจ',      short: 'Respiratory',  color: '#2dd4bf', x: 42.2, y: 72.5, champ: 'resp-beta2' },
     { id: 'cns',         sys: 'cns',            name: 'วิหารดาราประสาท',      short: 'CNS & Psych',  color: '#a78bfa', x: 68.2, y: 73.5, champ: 'cns-pcm' },
-    { id: 'msk_immuno',  sys: 'msk_immuno',     name: 'ป้อมกระดูก ภูมิฯ & โลหิต', short: 'MSK · Immuno · Heme', color: '#fb923c', x: 88.5, y: 69.5, champ: 'msk-colchicine' }
+    { id: 'msk_immuno',  sys: 'msk_immuno',     name: 'ป้อมกระดูก ภูมิฯ & โลหิต', short: 'MSK · Immuno · Heme', color: '#fb923c', x: 88.5, y: 69.5, champ: 'msk-colchicine' },
+    { id: 'gi_hepato',   sys: 'gi_hepato',      name: 'อ่าวทางเดินอาหาร & ตับ', short: 'GI & Hepato',  color: '#38bdf8', x: 84.5, y: 87.5, champ: 'gi-ppi' }
   ];
   const COUNTRY_BY_ID = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
 
   const FUTURE_CHAPTERS = [
     { code: 'CVS', x: 30.2, y: 89.0 },
-    { code: 'Renal', x: 53.5, y: 89.0 },
-    { code: 'GI', x: 84.5, y: 87.5 }
+    { code: 'Renal', x: 53.5, y: 89.0 }
   ];
 
   let _uid = 0;
@@ -579,7 +579,7 @@
       <section class="pm-map-card pm-map-${mode} ${dark ? 'is-dark' : 'is-light'}" data-pm-map-card>
         <div class="pm-map-hd">
           <div class="pm-map-hd-l">
-            <span class="pm-map-pill">Pokedrug Fantasy Archipelago · ${COUNTRIES.length} ประเทศ + 5 บทในอนาคต</span>
+            <span class="pm-map-pill">Pokedrug Fantasy Archipelago · ${COUNTRIES.length} ประเทศ + ${FUTURE_CHAPTERS.length} บทในอนาคต</span>
             <h3>จำได้แล้ว <b>${st.done}</b> / ${st.total} ตัว (${st.pct}%) <small>· โชว์ตัวแทนสายละ 1 ตัว · ลากเมาส์ชี้เพื่อส่องทุกตัว · คลิกเพื่อซูมเข้าปราสาท</small></h3>
           </div>
           <div class="pm-map-hd-r">
