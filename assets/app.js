@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v162</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v163</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5202,6 +5202,7 @@
             state: S,
             save,
             focusDrugId: params.get('drug') || '',
+            modalV2: draftOn('pmModalVScroll'),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
         } else {
@@ -5345,6 +5346,13 @@
       area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
       added: 'v153'
+    },
+    {
+      key: 'pmModalVScroll',
+      title: 'การ์ดยา Pokedrug อ่านง่าย: เลื่อนบน-ล่างอย่างเดียว + สายวิวัฒนาการอยู่ใต้ตัวละคร',
+      area: 'หน้าต่างรายละเอียดยาใน Pokedrug (แผงซ้าย + หน้าเต็ม) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ในแผงซ้ายที่แคบ การ์ดรายละเอียดยาจะเรียงเป็นคอลัมน์เดียวพอดีกรอบ ไม่ต้องเลื่อนซ้าย-ขวา (ชื่อยา → ตัวละคร + สายวิวัฒนาการ → จุดจำออกสอบ/PK → SE/ข้อบ่งใช้/กับดัก) และบนจอกว้างย้ายสายวิวัฒนาการมาอยู่ใต้ตัวละครหลัก',
+      added: 'v163'
     },
     {
       key: 'studySidePanel',
@@ -9429,7 +9437,7 @@
     if (SP.kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
-        state: S, save, remember: true,
+        state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'),
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });
     } else {

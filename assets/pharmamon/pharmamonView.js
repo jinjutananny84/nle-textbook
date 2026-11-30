@@ -690,11 +690,12 @@
       const chain = D.EVO_CHAINS.find(c => c.id === p.evoChain);
       return `
         <div class="pm-modal-backdrop" id="pmBackdrop">
-          <div class="pm-modal" role="dialog" aria-modal="true">
+          <div class="pm-modal${ctx.modalV2 ? ' pm-modal-v2' : ''}" role="dialog" aria-modal="true">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
               <span style="font-size:.75rem;font-weight:800;letter-spacing:.06em;color:${sec.color}">#${esc(p.num)} · ${esc(sec.name)}</span>
               <button class="pm-map-act" id="pmCloseModal" aria-label="ปิด">✕ ปิด</button>
             </div>
+            ${ctx.modalV2 ? renderShowcaseV2(p, m, embs, activeEmb, chain) : `
             <div class="pm-showcase-grid">
               <div>
                 <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
@@ -731,7 +732,52 @@
                     </div>
                   </div>` : ''}
               </div>
+            </div>`}
+          </div>
+        </div>`;
+    }
+
+    /* owner draft: pmModalVScroll — เลื่อนบน-ล่างอย่างเดียว + สายวิวัฒนาการอยู่ใต้ตัวละครหลัก */
+    function renderShowcaseV2(p, m, embs, activeEmb, chain) {
+      const evo = chain && chain.members.length > 1 ? `
+        <div class="pm-v2-evo">
+          <div style="font-size:.7rem;opacity:.72">สายวิวัฒนาการ (คลิกตัวที่ลอยอยู่เพื่อสลับดู)</div>
+          <div class="pm-evo-float-row">
+            ${chain.members.map((id, idx) => {
+              const sib = D.byId[id];
+              if (!sib) return '';
+              return `<button type="button" class="pm-evo-float-mon ${id === p.id ? 'is-cur' : ''}" data-jump-id="${id}" style="animation-delay:-${(idx * 0.45).toFixed(2)}s" title="${esc(sib.name)} (${esc(sib.pkmRef)})">${ART.renderPharmamonSVG(sib, { isDark: true, showEmblems: false, showHalo: false })}</button>`;
+            }).join('')}
+          </div>
+        </div>` : '';
+      return `
+        <div class="pm-showcase-grid pm-showcase-v2">
+          <div class="pm-v2-head">
+            <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
+            <div style="font-size:.75rem;color:#5eead4;margin:3px 0 7px">${esc(p.mech)} · ${esc(p.evoLabel)}</div>
+            <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+          </div>
+          <div class="pm-v2-art">
+            <div class="pm-v2-art-svg">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true })}</div>
+            <div style="font-size:.72rem;opacity:.75;margin-top:4px">คลิกอวัยวะลายเส้นบนตัวน้อง หรือปุ่มสัญลักษณ์</div>
+            ${evo}
+          </div>
+          <div class="pm-v2-info">
+            <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
+            <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
+            <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="width:100%">${m ? '✓ จำได้แล้ว (Mastered)' : '★ ติ๊กจำได้แล้ว'}</button>
+          </div>
+          <div class="pm-v2-side">
+            <div class="pm-hex-row">
+              ${embs.map((e, i) => `
+                <button class="pm-hex-btn ${i === ui.activeEmbIdx ? 'active' : ''}" data-emb-btn="${i}" title="${esc(e.title)}">
+                  ${ART.lineIconSVG(e.type)}
+                  <span style="font-size:8.5px;font-weight:700;max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(D.SE_EMBLEMS[e.type]?.short || e.type)}</span>
+                </button>`).join('')}
             </div>
+            ${activeEmb ? `<div class="pm-stat-panel" style="border-color:rgba(253,224,71,0.45)"><strong style="color:#fcd34d">${esc(activeEmb.title)}</strong><div>${esc(activeEmb.desc)}</div></div>` : ''}
+            <div class="pm-stat-panel" style="border-color:rgba(52,211,153,0.4)"><strong style="color:#34d399">✓ เชื้อที่ฆ่าได้ / ข้อบ่งใช้เด่น</strong><ul>${(p.kills || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>
+            <div class="pm-stat-panel" style="border-color:rgba(244,63,94,0.4)"><strong style="color:#fb7185">✕ ไม่คลุม / กับดักข้อสอบ</strong><ul>${(p.traps || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
           </div>
         </div>`;
     }
