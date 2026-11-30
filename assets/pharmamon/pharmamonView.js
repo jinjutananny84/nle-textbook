@@ -231,6 +231,28 @@
       openEvo: {}
     };
 
+    /* จำตำแหน่งล่าสุด (owner draft: studySidePanel) — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิม */
+    const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId'];
+    if (ctx.remember && S.pokedrugLast && typeof S.pokedrugLast === 'object') {
+      REMEMBER_KEYS.forEach(k => { if (k in S.pokedrugLast) ui[k] = S.pokedrugLast[k]; });
+      if (ui.modalId && !D.byId[ui.modalId]) ui.modalId = null;
+      if (ui.bossModalId && !(D.bossById && D.bossById[ui.bossModalId])) ui.bossModalId = null;
+      if (ui.tab === 'drill') buildDrillQuestion();
+    }
+    let _lastSnap = '';
+    function rememberUI() {
+      if (!ctx.remember) return;
+      const snap = {};
+      REMEMBER_KEYS.forEach(k => { snap[k] = ui[k]; });
+      const js = JSON.stringify(snap);
+      if (js === _lastSnap) return;
+      const first = !_lastSnap;
+      _lastSnap = js;
+      if (first && JSON.stringify(S.pokedrugLast || {}) === js) return;
+      S.pokedrugLast = snap;
+      saveState();
+    }
+
     function isMastered(id) { return !!(S.pharmamon && S.pharmamon[id] && S.pharmamon[id].done); }
     function toggleMastery(id) {
       if (!S.pharmamon) S.pharmamon = {};
@@ -780,6 +802,7 @@
           ${renderBossModal()}
         </div>`;
       bind();
+      rememberUI();
     }
 
     function bind() {
