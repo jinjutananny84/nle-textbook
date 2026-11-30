@@ -42,7 +42,9 @@
     oralpill:   '<rect x="7" y="4" width="10" height="16" rx="5" transform="rotate(28 12 12)"/><path d="M7.5 10.5 16.5 13.5"/>',
     narrowti:   '<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17 15.5 10"/><path d="M9.5 9.5h5"/>',
     sedation:   '<path d="M16 14.5A6.5 6.5 0 0 1 9.5 8c0-.9.2-1.8.5-2.5A7 7 0 1 0 18.5 14c-.7.3-1.6.5-2.5.5Z"/><path d="M15 5h4l-4 4h4"/>',
-    imthigh:    '<path d="M18 4 20 6M15 7l2 2M7 15l8-8 2 2-8 8-3 1 1-3Z"/><path d="M11 9l4 4"/>'
+    imthigh:    '<path d="M18 4 20 6M15 7l2 2M7 15l8-8 2 2-8 8-3 1 1-3Z"/><path d="M11 9l4 4"/>',
+    lungs:      '<path d="M12 4v10M12 9c-3 0-6 2.5-6 7 0 2 1.5 3 3.5 3 1.5 0 2.5-1 2.5-2.5M12 9c3 0 6 2.5 6 7 0 2-1.5 3-3.5 3-1.5 0-2.5-1-2.5-2.5"/>',
+    sodium:     '<path d="M12 3c4.5 6 6 10 6 12a6 6 0 0 1-12 0c0-2 1.5-6 6-12Z"/><path d="M9.5 15h5"/>'
   };
 
   function lineIconSVG(type, cls) {
@@ -104,7 +106,20 @@
     'resp-montelukast':   [{ x: 110, y: 40 }, { x: 156, y: 124 }],
     'resp-theophylline':  [{ x: 154, y: 88 }, { x: 68, y: 128 }],
     'resp-antihistamine': [{ x: 74, y: 66 }, { x: 150, y: 64 }],
-    'resp-epinephrine':   [{ x: 146, y: 152 }, { x: 110, y: 122 }]
+    'resp-epinephrine':   [{ x: 146, y: 152 }, { x: 110, y: 122 }],
+    'cns-pcm':            [{ x: 98, y: 134 }, { x: 154, y: 92 }],
+    'cns-nsaids':         [{ x: 110, y: 126 }, { x: 146, y: 142 }, { x: 74, y: 94 }],
+    'cns-opioids':        [{ x: 110, y: 74 }, { x: 150, y: 116 }, { x: 110, y: 146 }],
+    'cns-phenytoin':      [{ x: 110, y: 126 }, { x: 152, y: 86 }, { x: 68, y: 122 }],
+    'cns-cbz':            [{ x: 148, y: 88 }, { x: 72, y: 130 }, { x: 144, y: 140 }],
+    'cns-valproate':      [{ x: 148, y: 82 }, { x: 96, y: 134 }, { x: 146, y: 140 }],
+    'cns-lev':            [{ x: 110, y: 44 }, { x: 146, y: 138 }],
+    'cns-lamo':           [{ x: 148, y: 92 }, { x: 72, y: 134 }],
+    'cns-ssri':           [{ x: 148, y: 82 }, { x: 98, y: 138 }, { x: 70, y: 94 }],
+    'cns-bzd':            [{ x: 148, y: 84 }, { x: 74, y: 132 }],
+    'cns-lithium':        [{ x: 152, y: 84 }, { x: 68, y: 86 }, { x: 110, y: 148 }],
+    'cns-ap':             [{ x: 70, y: 102 }, { x: 150, y: 94 }, { x: 110, y: 142 }],
+    'cns-ldopa':          [{ x: 150, y: 96 }, { x: 74, y: 126 }]
   };
 
   // Soft complementary translucent halos ONLY for same-color cards
@@ -114,7 +129,8 @@
     'tb-inh': '#fef08a', 'tb-rif': '#fef08a', 'tb-pza': '#fef08a', 'tb-emb': '#fef08a',
     'teico': '#7dd3fc', 'fosfo': '#7dd3fc', 'ampho-b': '#fef08a', 'azole': '#5eead4',
     'acyl': '#fef08a', 'foscarnet': '#fef08a', 'artemisinin': '#7dd3fc', 'helminth': '#7dd3fc', 'pcp-toxo': '#7dd3fc',
-    'resp-beta2': '#fef08a', 'resp-ics': '#fde68a', 'resp-antihistamine': '#fef08a'
+    'resp-beta2': '#fef08a', 'resp-ics': '#fde68a', 'resp-antihistamine': '#fef08a',
+    'cns-valproate': '#5eead4', 'cns-bzd': '#fef08a', 'cns-ap': '#5eead4', 'cns-lamo': '#7dd3fc'
   };
 
   function pedestal(accent, isDark) {
@@ -306,6 +322,33 @@
         return `<polygon points="56,94 48,76 68,88" fill="#334155"/><polygon points="100,94 108,76 88,88" fill="#334155"/><circle cx="78" cy="132" r="38" fill="#3b6e78"/><circle cx="78" cy="140" r="25" fill="#fef3c7" opacity="0.92"/><circle cx="78" cy="96" r="20" fill="#3b6e78"/><circle cx="78" cy="99" r="13" fill="#fef3c7" opacity="0.92"/><line x1="69" y1="97" x2="75" y2="97" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><line x1="81" y1="97" x2="87" y2="97" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="134,76 118,46 142,68" fill="#c084fc"/><polygon points="164,76 180,46 156,68" fill="#a855f7"/><polygon points="149,96 126,162 172,162" fill="#d8b4fe"/><circle cx="149" cy="84" r="19" fill="#e9d5ff"/><circle cx="149" cy="74" r="4.2" fill="#f43f5e"/><circle class="pm-wink" cx="142" cy="84" r="2.6" fill="#3b0764"/><circle cx="156" cy="84" r="2.6" fill="#3b0764"/>`;
       case 'resp-epinephrine': // Pikachu (Iconic Electric Yellow + Rosy Cheeks + Lightning Tail)
         return `<polygon points="130,144 164,124 152,110 184,82 162,116 174,126 134,154" fill="#facc15"/><polygon points="130,144 146,136 142,150 132,154" fill="#92400e"/><polygon points="88,70 64,26 98,60" fill="#facc15"/><polygon points="72,41 64,26 80,38" fill="#1e293b"/><polygon points="132,70 156,26 122,60" fill="#eab308"/><polygon points="148,41 156,26 140,38" fill="#1e293b"/><polygon points="110,88 76,162 144,162" fill="#fde047"/><circle cx="110" cy="80" r="27" fill="#fde047"/><circle cx="92" cy="87" r="6" fill="#f43f5e" opacity="0.88"/><circle cx="128" cy="87" r="6" fill="#f43f5e" opacity="0.88"/><circle class="pm-wink" cx="100" cy="77" r="3.2" fill="#1e293b"/><circle cx="120" cy="77" r="3.2" fill="#1e293b"/><rect x="92" y="160" width="11" height="19" rx="5.5" fill="#eab308"/><rect x="117" y="160" width="11" height="19" rx="5.5" fill="#facc15"/>`;
+      // ================= CNS & PSYCHIATRIC (SET 2) =================
+      case 'cns-pcm': // Chansey
+        return `<ellipse cx="64" cy="112" rx="18" ry="10" transform="rotate(-24 64 112)" fill="#f9a8d4"/><ellipse cx="156" cy="112" rx="18" ry="10" transform="rotate(24 156 112)" fill="#f472b6"/><ellipse cx="64" cy="86" rx="16" ry="7" transform="rotate(-38 64 86)" fill="#fbcfe8"/><ellipse cx="156" cy="86" rx="16" ry="7" transform="rotate(38 156 86)" fill="#f9a8d4"/><circle cx="110" cy="116" r="46" fill="#fbcfe8"/><path d="M84,126 Q110,156 136,126 Z" fill="#f472b6" opacity="0.82"/><ellipse cx="110" cy="126" rx="13" ry="16" fill="#ffffff"/><circle class="pm-wink" cx="96" cy="96" r="3.2" fill="#1e293b"/><circle cx="124" cy="96" r="3.2" fill="#1e293b"/><ellipse cx="88" cy="164" rx="14" ry="7" fill="#db2777"/><ellipse cx="132" cy="164" rx="14" ry="7" fill="#be185d"/>`;
+      case 'cns-nsaids': // Golem
+        return `<polygon points="110,56 154,76 164,122 138,160 82,160 56,122 66,76" fill="#64748b"/><polygon points="110,56 154,76 110,110" fill="#94a3b8" opacity="0.72"/><polygon points="56,122 110,110 82,160" fill="#475569" opacity="0.8"/><rect x="44" y="106" width="26" height="14" rx="7" fill="#d6b494" transform="rotate(-18 57 113)"/><rect x="150" y="106" width="26" height="14" rx="7" fill="#c49a74" transform="rotate(18 163 113)"/><circle cx="110" cy="76" r="20" fill="#e2c2a4"/><circle class="pm-wink" cx="102" cy="74" r="3" fill="#dc2626"/><circle cx="118" cy="74" r="3" fill="#dc2626"/><rect x="86" y="156" width="14" height="18" rx="6" fill="#b88b64"/><rect x="120" y="156" width="14" height="18" rx="6" fill="#c49a74"/>`;
+      case 'cns-opioids': // Snorlax (Pinpoint Pupils)
+        return `<polygon points="76,76 66,54 90,68" fill="#334155"/><polygon points="144,76 154,54 130,68" fill="#334155"/><circle cx="110" cy="122" r="50" fill="#3b6e78"/><circle cx="110" cy="132" r="34" fill="#fef3c7" opacity="0.92"/><circle cx="110" cy="78" r="25" fill="#3b6e78"/><circle cx="110" cy="82" r="17" fill="#fef3c7" opacity="0.92"/><circle class="pm-wink" cx="101" cy="79" r="1.7" fill="#0f172a"/><circle cx="119" cy="79" r="1.7" fill="#0f172a"/><ellipse cx="78" cy="166" rx="14" ry="9" fill="#fef3c7"/><ellipse cx="142" cy="166" rx="14" ry="9" fill="#fef3c7"/>`;
+      case 'cns-phenytoin': // Electrode
+        return `<circle cx="110" cy="112" r="46" fill="#ef4444"/><path d="M64,112 A46,46 0 0 1 156,112 Z" fill="#f8fafc"/><polygon class="pm-wink" points="88,98 104,104 90,108" fill="#1e293b"/><polygon points="132,98 116,104 130,108" fill="#1e293b"/><path d="M84,124 Q110,138 136,124 Q110,132 84,124 Z" fill="#ffffff"/>`;
+      case 'cns-cbz': // Arcanine
+        return `<circle cx="154" cy="118" r="22" fill="#fef3c7" opacity="0.9"/><polygon points="110,88 76,162 144,162" fill="#f97316"/><polygon points="86,122 104,128 84,136" fill="#1e293b" opacity="0.75"/><polygon points="134,122 116,128 136,136" fill="#1e293b" opacity="0.75"/><circle cx="110" cy="96" r="28" fill="#fef3c7" opacity="0.95"/><polygon points="90,66 72,34 102,58" fill="#ea580c"/><polygon points="130,66 148,34 118,58" fill="#c2410c"/><circle cx="110" cy="74" r="22" fill="#fb923c"/><circle class="pm-wink" cx="102" cy="74" r="3" fill="#1e293b"/><circle cx="118" cy="74" r="3" fill="#1e293b"/><rect x="92" y="160" width="11" height="19" rx="5" fill="#c2410c"/><rect x="117" y="160" width="11" height="19" rx="5" fill="#f97316"/>`;
+      case 'cns-valproate': // Gengar
+        return `<polygon points="74,84 56,42 94,68" fill="#7c3aed"/><polygon points="146,84 164,42 126,68" fill="#6d28d9"/><polygon points="96,68 110,44 124,68" fill="#8b5cf6"/><circle cx="110" cy="116" r="46" fill="#7c3aed"/><polygon class="pm-wink" points="86,102 102,110 88,112" fill="#f43f5e"/><polygon points="134,102 118,110 132,112" fill="#f43f5e"/><path d="M84,124 Q110,138 136,124 Q110,131 84,124 Z" fill="#f8fafc"/><rect x="84" y="156" width="14" height="18" rx="7" fill="#5b21b6"/><rect x="122" y="156" width="14" height="18" rx="7" fill="#6d28d9"/>`;
+      case 'cns-lev': // Pikachu (Electric Clean AED)
+        return `<polygon points="130,144 164,124 152,110 184,82 162,116 174,126 134,154" fill="#facc15"/><polygon points="88,70 64,26 98,60" fill="#facc15"/><polygon points="72,41 64,26 80,38" fill="#1e293b"/><polygon points="132,70 156,26 122,60" fill="#eab308"/><polygon points="148,41 156,26 140,38" fill="#1e293b"/><polygon points="110,88 76,162 144,162" fill="#fde047"/><circle cx="110" cy="80" r="27" fill="#fde047"/><circle cx="92" cy="87" r="6" fill="#f43f5e" opacity="0.88"/><circle cx="128" cy="87" r="6" fill="#f43f5e" opacity="0.88"/><circle class="pm-wink" cx="100" cy="77" r="3.2" fill="#1e293b"/><circle cx="120" cy="77" r="3.2" fill="#1e293b"/><rect x="92" y="160" width="11" height="19" rx="5.5" fill="#eab308"/><rect x="117" y="160" width="11" height="19" rx="5.5" fill="#facc15"/>`;
+      case 'cns-lamo': // Clefairy
+        return `<ellipse cx="64" cy="112" rx="18" ry="12" fill="#fbcfe8" opacity="0.8"/><ellipse cx="156" cy="112" rx="18" ry="12" fill="#f9a8d4" opacity="0.8"/><polygon points="82,76 66,44 96,68" fill="#f9a8d4"/><polygon points="72,56 66,44 79,52" fill="#7c2d12"/><polygon points="138,76 154,44 124,68" fill="#f472b6"/><polygon points="148,56 154,44 141,52" fill="#7c2d12"/><circle cx="110" cy="116" r="42" fill="#fbcfe8"/><circle cx="110" cy="72" r="14" fill="#f9a8d4"/><circle class="pm-wink" cx="97" cy="108" r="3.4" fill="#1e293b"/><circle cx="123" cy="108" r="3.4" fill="#1e293b"/><circle cx="88" cy="116" r="4.5" fill="#f43f5e" opacity="0.5"/><circle cx="132" cy="116" r="4.5" fill="#f43f5e" opacity="0.5"/>`;
+      case 'cns-ssri': // Sylveon
+        return `<path d="M88,98 Q44,82 54,132" fill="none" stroke="#f9a8d4" stroke-width="8" stroke-linecap="round"/><path d="M132,98 Q176,82 166,132" fill="none" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/><polygon points="92,70 68,28 102,60" fill="#f9a8d4"/><polygon points="128,70 152,28 118,60" fill="#f472b6"/><polygon points="110,92 78,162 142,162" fill="#ffffff"/><polygon points="110,94 94,132 126,132" fill="#f472b6" opacity="0.72"/><circle cx="110" cy="78" r="22" fill="#ffffff"/><circle class="pm-wink" cx="101" cy="78" r="3" fill="#2563eb"/><circle cx="119" cy="78" r="3" fill="#2563eb"/><rect x="92" y="160" width="10" height="18" rx="5" fill="#f9a8d4"/><rect x="118" y="160" width="10" height="18" rx="5" fill="#f472b6"/>`;
+      case 'cns-bzd': // Wigglytuff
+        return `<ellipse cx="90" cy="54" rx="11" ry="28" transform="rotate(-14 90 54)" fill="#f9a8d4"/><ellipse cx="130" cy="54" rx="11" ry="28" transform="rotate(14 130 54)" fill="#f472b6"/><ellipse cx="110" cy="120" rx="40" ry="44" fill="#fbcfe8"/><ellipse cx="110" cy="134" rx="26" ry="28" fill="#ffffff" opacity="0.92"/><circle cx="110" cy="84" r="12" fill="#f9a8d4"/><circle class="pm-wink" cx="96" cy="106" r="5.5" fill="#14b8a6"/><circle cx="124" cy="106" r="5.5" fill="#14b8a6"/>`;
+      case 'cns-lithium': // Magnemite
+        return `<path d="M56,94 A18,18 0 0 0 56,126" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/><path d="M164,94 A18,18 0 0 1 164,126" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/><rect x="104" y="64" width="12" height="14" rx="3" fill="#94a3b8"/><circle cx="110" cy="110" r="32" fill="#cbd5e1"/><circle cx="110" cy="110" r="14" fill="#ffffff"/><circle class="pm-wink" cx="110" cy="110" r="5" fill="#1e293b"/>`;
+      case 'cns-ap': // Mewtwo
+        return `<path d="M120,150 Q168,158 164,100" fill="none" stroke="#a855f7" stroke-width="13" stroke-linecap="round"/><polygon points="100,52 93,32 108,50" fill="#d8b4fe"/><polygon points="120,52 127,32 112,50" fill="#c084fc"/><polygon points="110,68 78,162 142,162" fill="#e9d5ff"/><ellipse cx="110" cy="138" rx="22" ry="26" fill="#a855f7" opacity="0.8"/><circle cx="110" cy="64" r="21" fill="#e9d5ff"/><polygon class="pm-wink" points="98,62 106,64 98,66" fill="#7e22ce"/><polygon points="122,62 114,64 122,66" fill="#7e22ce"/>`;
+      case 'cns-ldopa': // Machop
+        return `<rect x="52" y="100" width="34" height="13" rx="6.5" fill="#94a3b8" transform="rotate(-18 69 106)"/><rect x="134" y="100" width="34" height="13" rx="6.5" fill="#64748b" transform="rotate(18 151 106)"/><polygon points="110,74 78,162 142,162" fill="#94a3b8"/><polygon points="98,52 103,36 108,52" fill="#fde047"/><polygon points="106,50 110,33 114,50" fill="#fbbf24"/><polygon points="112,52 117,36 122,52" fill="#f59e0b"/><circle cx="110" cy="70" r="21" fill="#cbd5e1"/><circle class="pm-wink" cx="102" cy="69" r="3" fill="#e11d48"/><circle cx="118" cy="69" r="3" fill="#e11d48"/><rect x="92" y="160" width="12" height="19" rx="6" fill="#64748b"/><rect x="116" y="160" width="12" height="19" rx="6" fill="#94a3b8"/>`;
       default: return `<circle cx="110" cy="110" r="36" fill="#5eead4"/>`;
     }
   }
@@ -335,6 +378,10 @@
         return `<circle cx="110" cy="96" r="66" fill="#0ea5e9" opacity="0.28" class="pm-boss-aura"/><path d="M56,120 Q110,92 164,120 Q138,158 110,166 Q82,158 56,120 Z" fill="#1e293b"/><ellipse cx="110" cy="84" rx="44" ry="26" fill="#334155"/><ellipse cx="110" cy="66" rx="30" ry="18" fill="#475569"/><circle cx="98" cy="82" r="6" fill="#38bdf8" opacity="0.6" class="pm-pulse"/><circle class="pm-wink" cx="98" cy="82" r="2.8" fill="#e0f2fe"/><circle cx="122" cy="82" r="6" fill="#38bdf8" opacity="0.6" class="pm-pulse"/><circle cx="122" cy="82" r="2.8" fill="#e0f2fe"/>`;
       case 'b-anaphylaxis':
         return `<circle cx="110" cy="96" r="66" fill="#f43f5e" opacity="0.32" class="pm-boss-aura"/><polygon points="110,26 132,68 172,78 136,104 146,158 110,130 74,158 84,104 48,78 88,68" fill="#881337"/><circle cx="110" cy="88" r="24" fill="#be123c"/><circle cx="101" cy="86" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="86" r="2.8" fill="#fde047"/><circle cx="119" cy="86" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="119" cy="86" r="2.8" fill="#fde047"/>`;
+      case 'b-cns-overdose':
+        return `<circle cx="110" cy="96" r="66" fill="#f43f5e" opacity="0.28" class="pm-boss-aura"/><polygon points="110,64 62,162 158,162" fill="#312e81"/><polygon points="110,82 84,162 136,162" fill="#be123c" opacity="0.85"/><circle cx="110" cy="70" r="22" fill="#1e1b4b"/><circle cx="101" cy="69" r="5.5" fill="#5eead4" opacity="0.6" class="pm-pulse"/><circle class="pm-wink" cx="101" cy="69" r="2.4" fill="#5eead4"/><circle cx="119" cy="69" r="5.5" fill="#5eead4" opacity="0.6" class="pm-pulse"/><circle cx="119" cy="69" r="2.4" fill="#5eead4"/>`;
+      case 'b-status-epilepticus':
+        return `<circle cx="110" cy="96" r="66" fill="#a855f7" opacity="0.3" class="pm-boss-aura"/><polygon points="110,32 148,76 128,162 92,162 72,76" fill="#4c1d95"/><polygon points="110,48 134,82 110,148 86,82" fill="#7c3aed" opacity="0.85"/><circle cx="110" cy="78" r="20" fill="#c084fc"/><circle cx="102" cy="77" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle class="pm-wink" cx="102" cy="77" r="2.6" fill="#fde047"/><circle cx="118" cy="77" r="6" fill="#fde047" opacity="0.65" class="pm-pulse"/><circle cx="118" cy="77" r="2.6" fill="#fde047"/>`;
       default:
         return `<circle cx="110" cy="110" r="36" fill="#a855f7"/>`;
     }

@@ -74,6 +74,15 @@
         { x: 29.8, y: 74.8 }, { x: 33.4, y: 72.6 }, { x: 37.2, y: 72.4 }, { x: 41.0, y: 74.6 },
         { x: 31.8, y: 79.8 }, { x: 35.8, y: 79.2 }, { x: 39.6, y: 80.2 }
       ]
+    },
+    {
+      id: 'cns', name: 'วิหารดาราประสาท & จิตเวช', island: 'เกาะลอยฟ้าใต้ขวา · แดนจิตและสมอง',
+      color: '#c084fc', badge: { x: 67.5, y: 87.5 },
+      spots: [
+        { x: 58.0, y: 73.2 }, { x: 61.6, y: 71.4 }, { x: 65.4, y: 70.6 }, { x: 69.2, y: 71.2 }, { x: 73.0, y: 72.8 }, { x: 76.6, y: 74.6 },
+        { x: 59.4, y: 78.6 }, { x: 63.0, y: 77.6 }, { x: 66.8, y: 77.0 }, { x: 70.6, y: 77.4 }, { x: 74.2, y: 78.8 },
+        { x: 63.8, y: 82.6 }, { x: 70.2, y: 82.6 }
+      ]
     }
   ];
 
@@ -370,6 +379,19 @@
           <rect x="502" y="516" width="28" height="44" fill="${p.citMain}"/>
           <polygon points="502,516 516,492 530,516" fill="${p.dome}"/>
           <path d="M509,560 L509,540 A7,7 0 0 1 523,540 L523,560 Z" fill="${p.waterHi}"/>
+        </g>
+
+        <!-- Lower-Right Floating Violet Sanctuary Islet (CNS & Psychiatric) -->
+        <g class="pm-mv-isle">
+          <polygon points="824,598 978,676 1132,598 1076,564 880,564" fill="${p.lCliffDeep}"/>
+          <polygon points="824,598 978,676 978,606" fill="${p.lSpire1}" opacity="0.9"/>
+          <polygon points="978,676 1132,598 978,606" fill="${p.lCliffR}" opacity="0.82"/>
+          <polygon points="810,586 978,526 1146,586 978,638" fill="${p.lSpire2}"/>
+          <polygon points="848,584 978,540 1108,584 978,622" fill="${p.lSpireHi}" opacity="0.72"/>
+          <polygon points="954,558 978,546 1002,558 978,570" fill="${p.citTop}"/>
+          <rect x="962" y="510" width="32" height="46" fill="${p.lSpire1}"/>
+          <polygon points="962,510 978,482 994,510" fill="${p.dome}"/>
+          <circle cx="978" cy="534" r="7" fill="${p.crystal}" opacity="0.9"/>
         </g>
 
         <rect x="0" y="620" width="1440" height="140" fill="url(#${u}Mist)"/>
