@@ -7,7 +7,13 @@
     'status', 'febrile', 'mg', 'gbs', 'cord', 'parkinson', 'dementia', 'bells'
   ]);
 
-  function heightChartSVG(isDark, isToddler) {
+  const MSK_KEYS = new Set([
+    'septic', 'gout', 'cppd', 'ra', 'oa', 'as', 'psa',
+    'sle', 'ssc', 'dmpm', 'gca', 'anca', 'osteo', 'rickets',
+    'compartment', 'hnp', 'necfasc'
+  ]);
+
+  function heightChartSVG(isDark, isToddler, isShort) {
     const line = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(30,41,59,0.18)';
     const major = isDark ? 'rgba(226,232,240,0.42)' : 'rgba(15,23,42,0.48)';
     const txt = isDark ? 'rgba(203,213,225,0.68)' : 'rgba(30,41,59,0.62)';
@@ -21,6 +27,9 @@
         rows += `<text x="21" y="${y + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="${txt}" font-family="ui-monospace,monospace">${cm}</text>`;
         rows += `<text x="179" y="${y + 3}" text-anchor="start" font-size="7.5" font-weight="700" fill="${txt}" font-family="ui-monospace,monospace">${cm}</text>`;
       }
+    }
+    if (isShort) {
+      rows += `<line x1="25" y1="62" x2="175" y2="62" stroke="#eab308" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.8"/>`;
     }
     return rows;
   }
@@ -217,11 +226,167 @@
     `;
   }
 
-  /* Left ID Portrait: Routes Neuro vs Endo/Repro */
+  /* MSK & Rheumatology ID Portrait (17 cards) */
+  function mskPortraitSVG(card, isDark, uid) {
+    const id = card.artKey;
+    const bg = isDark ? '#11182c' : '#f3efe9';
+    const bodyL = isDark ? 'rgba(186,230,253,0.2)' : 'rgba(255,255,255,0.92)';
+    const bodyR = isDark ? 'rgba(125,211,252,0.1)' : 'rgba(203,213,225,0.65)';
+    const glassStroke = isDark ? '#67e8f9' : '#94a3b8';
+    const isElder = id === 'cppd' || id === 'oa' || id === 'gca' || id === 'osteo';
+    const isFemale = id === 'sle' || id === 'ssc' || id === 'osteo' || id === 'ra';
+    const headRx = id === 'rickets' ? 35 : (id === 'ssc' ? 26 : 30);
+    const headRy = id === 'rickets' ? 36 : 33;
+    const hairCol = isElder ? '#cbd5e1' : (isDark ? '#38bdf8' : '#334155');
+    const hairOp = isElder ? 0.85 : (isDark ? 0.36 : 0.84);
+    const skin0 = id === 'ra' || id === 'necfasc' ? (isDark ? '#f1e4dc' : '#f7ece4') : (isDark ? '#f8e3d6' : '#fce5d4');
+    const skin1 = id === 'ra' || id === 'necfasc' ? (isDark ? '#d5c4ba' : '#e0d2c8') : (isDark ? '#dfb49b' : '#e6bda3');
+
+    return `
+      <svg viewBox="0 0 160 200" class="dm-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="ps-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${skin0}"/><stop offset="100%" stop-color="${skin1}"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="200" fill="${bg}"/>
+        <polygon points="80,0 148,200 12,200" fill="${card.accent}" opacity="${isDark ? 0.08 : 0.05}"/>
+
+        <path d="M26,200 L48,136 Q80,126 112,136 L134,200 Z" fill="${bodyL}" stroke="${glassStroke}" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M80,131 Q98,132 112,136 L134,200 L80,200 Z" fill="${bodyR}"/>
+        <rect x="66" y="106" width="28" height="32" rx="12" fill="url(#ps-${uid})"/>
+
+        ${id === 'dmpm' ? `<polygon points="58,136 80,174 102,136 92,134 80,158 68,134" fill="#c026d3" opacity="0.52"/>` : ''}
+        ${isFemale ? `<path d="M42,78 C40,42 60,34 80,34 C100,34 120,42 118,78 L115,114 C104,118 92,118 80,118 C68,118 56,118 45,114 Z" fill="${hairCol}" opacity="${id === 'sle' ? 0.55 : 0.8}"/>` : ''}
+
+        <ellipse cx="48" cy="78" rx="4.5" ry="8" fill="url(#ps-${uid})"/>
+        <ellipse cx="112" cy="78" rx="4.5" ry="8" fill="url(#ps-${uid})"/>
+        ${id === 'gout' ? `<circle cx="46" cy="72" r="4" fill="#fefce8" stroke="#eab308" stroke-width="1"/><circle cx="114" cy="74" r="3.5" fill="#fefce8" stroke="#eab308" stroke-width="1"/>` : ''}
+
+        <ellipse cx="80" cy="76" rx="${headRx}" ry="${headRy}" fill="url(#ps-${uid})" stroke="${glassStroke}" stroke-opacity="${isDark ? 0.48 : 0.18}" stroke-width="1"/>
+        <path d="M80,${76 - headRy} A${headRx},${headRy} 0 0 1 80,${76 + headRy} Z" fill="#0f172a" opacity="${isDark ? 0.14 : 0.06}"/>
+
+        <path d="M${80 - headRx + 2},67 C${80 - headRx + 4},38 64,34 80,34 C96,34 ${80 + headRx - 4},38 ${80 + headRx - 2},67 C98,52 90,48 80,49 C70,48 62,52 ${80 - headRx + 2},67 Z" fill="${hairCol}" fill-opacity="${hairOp}"/>
+        ${id === 'psa' ? `<path d="M54,54 Q66,46 78,52 Q92,46 106,54" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" opacity="0.8"/><path d="M56,53 Q68,47 78,51 Q90,47 104,53" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-dasharray="3 3"/>` : ''}
+        ${id === 'sle' ? `<path d="M53,82 Q63,78 74,82 L86,82 Q97,78 107,82 Q105,92 94,91 Q84,89 80,85 Q76,89 66,91 Q55,92 53,82 Z" fill="#e11d48" opacity="0.65"/>` : ''}
+        ${id === 'dmpm' ? `<ellipse cx="67" cy="73" rx="9" ry="4.5" fill="#9333ea" opacity="0.58"/><ellipse cx="93" cy="73" rx="9" ry="4.5" fill="#9333ea" opacity="0.58"/>` : ''}
+        ${id === 'gca' ? `<path d="M52,66 Q56,62 53,58 Q57,54 54,50" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" class="dm-pulse"/>` : ''}
+        ${id === 'anca' ? `<path d="M77,78 Q80,85 83,78" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/><circle cx="80" cy="87" r="2" fill="#dc2626"/>` : ''}
+        ${id === 'ssc' ? `<g fill="#e11d48" opacity="0.72"><circle cx="62" cy="86" r="1.4"/><circle cx="98" cy="84" r="1.4"/><circle cx="95" cy="90" r="1.2"/></g>` : ''}
+        ${id === 'septic' || id === 'necfasc' ? `<ellipse cx="59" cy="85" rx="8" ry="4.5" fill="#ef4444" opacity="0.42"/><ellipse cx="101" cy="85" rx="8" ry="4.5" fill="#ef4444" opacity="0.42"/>` : ''}
+
+        ${id === 'as' || id === 'ra' ? `
+          <circle cx="67" cy="76" r="5.5" fill="#fecdd3" stroke="#e11d48" stroke-width="1.2"/>
+          <circle cx="67" cy="76" r="2.8" fill="#0f172a"/>
+          <circle cx="93" cy="76" r="3" fill="#0f172a"/>
+        ` : `
+          <circle cx="67" cy="76" r="3.1" fill="#0f172a"/>
+          <circle cx="93" cy="76" r="3.1" fill="#0f172a"/>
+        `}
+
+        ${id === 'ssc' ? `<ellipse cx="80" cy="95" rx="4.5" ry="2" fill="#9f5f53"/>`
+          : (id === 'septic' || id === 'compartment' || id === 'hnp' || id === 'gout')
+          ? `<path d="M73,97 Q80,93 87,97" fill="none" stroke="#9f5f53" stroke-width="1.9" stroke-linecap="round"/>`
+          : `<path d="M74,95 Q80,98 86,95" fill="none" stroke="#9f5f53" stroke-width="1.8" stroke-linecap="round"/>`}
+      </svg>
+    `;
+  }
+
+  /* MSK & Rheumatology Full-Body SVG (17 cards) */
+  function mskFullBodySVG(card, isDark, uid, mini) {
+    const id = card.artKey;
+    const bg = isDark ? '#0e1528' : '#f7f4ef';
+    const glassFillL = isDark ? 'rgba(186,230,253,0.18)' : 'rgba(255,255,255,0.88)';
+    const glassFillR = isDark ? 'rgba(56,189,248,0.11)' : 'rgba(203,213,225,0.52)';
+    const glassStroke = isDark ? '#67e8f9' : '#94a3b8';
+    const glowColor = card.glowColor || card.accent || '#fb7185';
+
+    const isAct = org => (card.activeOrgans || []).includes(org);
+    const wFill = isDark ? 'rgba(248,250,252,0.22)' : 'rgba(100,116,139,0.18)';
+    const wStroke = isDark ? 'rgba(248,250,252,0.42)' : 'rgba(100,116,139,0.38)';
+    const orgS = (org, col) => isAct(org)
+      ? `fill="${col}" fill-opacity="0.92" stroke="#ffffff" stroke-width="0.9" filter="url(#og-${uid})"`
+      : `fill="${wFill}" stroke="${wStroke}" stroke-width="0.7"`;
+
+    const isBowed = id === 'oa' || id === 'rickets';
+    const isKyph = id === 'as' || id === 'osteo';
+    const isShort = id === 'osteo';
+    const isWide = id === 'gout' || id === 'oa';
+    const bodyTransform = isShort ? 'translate(0, 22) scale(0.9)' : '';
+
+    return `
+      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 270'}" class="dm-svg" aria-hidden="true">
+        <defs>
+          <filter id="og-${uid}" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        ${mini ? '' : `<rect width="200" height="270" fill="${bg}"/>${heightChartSVG(isDark, false, isShort)}`}
+        ${idaPedestalSVG(card.accent, isDark)}
+        ${rainbowWinksSVG()}
+
+        <g class="dm-float">
+          <g transform="${bodyTransform}" style="transform-origin:100px 236px">
+            ${isBowed ? `
+              <path d="M90,184 Q78,210 90,236" fill="none" stroke="${isDark ? '#cbd5e1' : '#64748b'}" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M110,184 Q122,210 110,236" fill="none" stroke="${isDark ? '#94a3b8' : '#475569'}" stroke-width="5.5" stroke-linecap="round"/>
+            ` : `
+              <line x1="90" y1="184" x2="90" y2="${id === 'septic' ? 228 : 236}" stroke="${isDark ? '#cbd5e1' : '#64748b'}" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="110" y1="184" x2="110" y2="236" stroke="${isDark ? '#94a3b8' : '#475569'}" stroke-width="5.5" stroke-linecap="round"/>
+            `}
+
+            ${id === 'septic' || id === 'cppd' ? `<circle cx="90" cy="208" r="8.5" fill="${card.accent}" fill-opacity="0.72" filter="url(#og-${uid})" class="dm-pulse"/>` : ''}
+            ${id === 'gout' ? `<circle cx="88" cy="236" r="7" fill="#ef4444" fill-opacity="0.85" filter="url(#og-${uid})" class="dm-pulse"/>` : ''}
+            ${id === 'as' ? `<circle cx="90" cy="234" r="5.5" fill="#f43f5e" fill-opacity="0.72"/><circle cx="110" cy="234" r="5.5" fill="#f43f5e" fill-opacity="0.72"/>` : ''}
+            ${id === 'anca' ? `<g fill="#9f1239"><circle cx="88" cy="206" r="2.2"/><circle cx="92" cy="216" r="2"/><circle cx="111" cy="210" r="2.2"/><circle cx="108" cy="222" r="2"/><circle cx="90" cy="226" r="1.8"/></g>` : ''}
+            ${id === 'compartment' ? `<ellipse cx="90" cy="218" rx="8.5" ry="15" fill="#dc2626" fill-opacity="0.65" filter="url(#og-${uid})" class="dm-pulse"/>` : ''}
+            ${id === 'necfasc' ? `<ellipse cx="90" cy="220" rx="8" ry="14" fill="#7f1d1d" fill-opacity="0.82"/><circle cx="88" cy="218" r="3" fill="#a855f7"/><circle cx="93" cy="224" r="2.5" fill="#ef4444"/>` : ''}
+            ${id === 'hnp' ? `<path d="M104,174 Q116,196 112,234" fill="none" stroke="#f97316" stroke-width="2.6" stroke-dasharray="4 2" class="dm-pulse"/>` : ''}
+            ${id === 'sle' ? `<ellipse cx="90" cy="232" rx="6.5" ry="4" fill="#fb7185" fill-opacity="0.48"/><ellipse cx="110" cy="232" rx="6.5" ry="4" fill="#fb7185" fill-opacity="0.48"/>` : ''}
+
+            <line x1="74" y1="112" x2="56" y2="154" stroke="${isDark ? '#cbd5e1' : '#64748b'}" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="126" y1="112" x2="144" y2="154" stroke="${isDark ? '#94a3b8' : '#475569'}" stroke-width="4.5" stroke-linecap="round"/>
+            ${id === 'ra' || id === 'psa' || id === 'dmpm' ? `
+              <circle cx="55" cy="156" r="6" fill="${card.accent}" fill-opacity="0.78" filter="url(#og-${uid})" class="dm-pulse"/>
+              <circle cx="145" cy="156" r="6" fill="${card.accent}" fill-opacity="0.78" filter="url(#og-${uid})" class="dm-pulse"/>
+            ` : ''}
+            ${id === 'ssc' ? `
+              <circle cx="55" cy="156" r="5" fill="#a855f7" stroke="#f8fafc" stroke-width="1.5"/>
+              <circle cx="145" cy="156" r="5" fill="#a855f7" stroke="#f8fafc" stroke-width="1.5"/>
+            ` : ''}
+            ${id === 'gout' ? `<circle cx="64" cy="134" r="4" fill="#fefce8" stroke="#eab308" stroke-width="1"/>` : ''}
+
+            <polygon points="100,90 ${isWide ? 136 : 130},188 ${isWide ? 64 : 70},188" fill="${glassFillL}" stroke="${glassStroke}" stroke-opacity="0.45" stroke-width="1.2"/>
+            <polygon points="100,90 ${isWide ? 136 : 130},188 100,188" fill="${glassFillR}"/>
+
+            ${id === 'rickets' ? `<g fill="#2dd4bf" filter="url(#og-${uid})"><circle cx="88" cy="122" r="2.3"/><circle cx="87" cy="130" r="2.3"/><circle cx="88" cy="138" r="2.3"/><circle cx="112" cy="122" r="2.3"/><circle cx="113" cy="130" r="2.3"/><circle cx="112" cy="138" r="2.3"/></g>` : ''}
+
+            <line x1="100" y1="90" x2="100" y2="178" stroke="${isAct('spine') ? glowColor : wStroke}" stroke-width="${isAct('spine') ? 3.8 : 1.6}" stroke-dasharray="${isAct('spine') ? '' : '3 3'}" filter="${isAct('spine') ? `url(#og-${uid})` : ''}"/>
+
+            <path d="M97,114 C88,113 82,122 83,134 C84,139 92,138 97,134 Z" ${orgS('lungs', glowColor)} class="${isAct('lungs') ? 'dm-pulse' : ''}"/>
+            <path d="M103,114 C112,113 118,122 117,134 C116,139 108,138 103,134 Z" ${orgS('lungs', glowColor)} class="${isAct('lungs') ? 'dm-pulse' : ''}"/>
+            <path d="M101,123 C100,119 94,120 95,126 C96,132 102,136 104,138 C107,135 110,130 109,125 C108,120 102,120 101,123 Z" ${orgS('heart', '#fb7185')} class="${isAct('heart') ? 'dm-pulse' : ''}"/>
+            <path d="M84,142 Q93,137 104,142 Q100,149 95,151 Q87,152 84,148 Z" ${orgS('liver', '#f87171')}/>
+            <ellipse cx="88" cy="162" rx="4" ry="6" ${orgS('kidneys', glowColor)} class="${isAct('kidneys') ? 'dm-pulse' : ''}"/>
+            <ellipse cx="112" cy="162" rx="4" ry="6" ${orgS('kidneys', glowColor)} class="${isAct('kidneys') ? 'dm-pulse' : ''}"/>
+
+            <ellipse cx="${isKyph ? 105 : 100}" cy="${isKyph ? 72 : 68}" rx="${id === 'rickets' ? 19 : 16}" ry="17" fill="${isDark ? '#f8fafc' : '#fce5d4'}" stroke="${glassStroke}" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M${(isKyph ? 105 : 100) - 9},${isKyph ? 68 : 64} C${(isKyph ? 105 : 100) - 10},${isKyph ? 58 : 54} ${(isKyph ? 105 : 100) + 10},${isKyph ? 58 : 54} ${(isKyph ? 105 : 100) + 9},${isKyph ? 68 : 64} Z" ${orgS('brain', glowColor)}/>
+            <circle cx="${(isKyph ? 105 : 100) - 5}" cy="${isKyph ? 73 : 69}" r="2" fill="#0f172a"/>
+            <circle cx="${(isKyph ? 105 : 100) + 5}" cy="${isKyph ? 73 : 69}" r="2" fill="#0f172a"/>
+          </g>
+        </g>
+      </svg>
+    `;
+  }
+
+  /* Left ID Portrait: Routes Neuro vs MSK vs Endo/Repro */
   function portraitSVG(card, isDark, uidSuffix) {
     const id = card.artKey || card.id;
     const uid = id + '-' + (uidSuffix || 'p');
     if (NEURO_KEYS.has(id)) return neuroPortraitSVG(card, isDark, uid);
+    if (MSK_KEYS.has(id)) return mskPortraitSVG(card, isDark, uid);
 
     const bg = isDark ? '#11182c' : '#f3efe9';
     const bodyL = isDark ? 'rgba(186,230,253,0.2)' : 'rgba(255,255,255,0.92)';
@@ -328,11 +493,12 @@
     `;
   }
 
-  /* Full-Body SVG: Routes Neuro vs Endo/Repro */
+  /* Full-Body SVG: Routes Neuro vs MSK vs Endo/Repro */
   function fullBodySVG(card, isDark, uidSuffix, mini) {
     const id = card.artKey || card.id;
     const uid = id + '-' + (uidSuffix || (mini ? 'm' : 'b'));
     if (NEURO_KEYS.has(id)) return neuroFullBodySVG(card, isDark, uid, mini);
+    if (MSK_KEYS.has(id)) return mskFullBodySVG(card, isDark, uid, mini);
 
     const bg = isDark ? '#0e1528' : '#f7f4ef';
     const glassFillL = isDark ? 'rgba(186,230,253,0.18)' : 'rgba(255,255,255,0.88)';

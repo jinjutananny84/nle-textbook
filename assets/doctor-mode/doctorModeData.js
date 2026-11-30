@@ -3,7 +3,8 @@
   'use strict';
 
   const SYSTEMS = [
-    { id: 'all', label: 'ทั้งหมด' },
+    { id: 'all', label: 'ทั้งหมด (39)' },
+    { id: 'b5', label: 'B5 กระดูกและข้อ (17)' },
     { id: 'b3', label: 'B3 ระบบประสาท (16)' },
     { id: 'b10', label: 'B10 ต่อมไร้ท่อ (4)' },
     { id: 'kt-repro', label: 'Repro / OB-GYN (2)' }
@@ -18,7 +19,19 @@
     { id: 'N5', label: 'N5 เคลื่อนไหว/ปวดหัว' }
   ];
 
+  const MSK_GROUPS = [
+    { id: 'all', label: 'ทุกกลุ่ม MSK' },
+    { id: 'M1', label: 'M1 ข้อเฉียบพลัน/ผลึก' },
+    { id: 'M2', label: 'M2 ข้อเรื้อรัง/SpA' },
+    { id: 'M3', label: 'M3 Autoimmune/Vasculitis' },
+    { id: 'M4', label: 'M4 กระดูก' },
+    { id: 'M5', label: 'M5 Ortho ฉุกเฉิน/หลัง' }
+  ];
+
   const SYMPTOM_FILTERS = [
+    { id: 'joint', label: 'ปวด/ข้อบวม' },
+    { id: 'rash', label: 'ผื่นแพ้ภูมิ/จ้ำเลือด' },
+    { id: 'back', label: 'ปวดหลัง/ขาโก่ง' },
     { id: 'weakness', label: 'อ่อนแรง/ปากเบี้ยว' },
     { id: 'meningism', label: 'คอแข็ง/ไข้' },
     { id: 'seizure', label: 'ชัก' },
@@ -456,8 +469,10 @@
     }
   ];
 
-  /* Merge modular Neuro cards if loaded */
-  const ALL_CARDS = CARDS.concat(Array.isArray(window.DOCTOR_MODE_NEURO_CARDS) ? window.DOCTOR_MODE_NEURO_CARDS : []);
+  /* Merge modular Neuro & MSK cards if loaded */
+  const ALL_CARDS = CARDS
+    .concat(Array.isArray(window.DOCTOR_MODE_NEURO_CARDS) ? window.DOCTOR_MODE_NEURO_CARDS : [])
+    .concat(Array.isArray(window.DOCTOR_MODE_MSK_CARDS) ? window.DOCTOR_MODE_MSK_CARDS : []);
 
   function resolveCards(chapters) {
     const chMap = {};
@@ -511,6 +526,7 @@
   window.DOCTOR_MODE_DATA = {
     SYSTEMS,
     NEURO_GROUPS,
+    MSK_GROUPS,
     SYMPTOM_FILTERS,
     CARDS: ALL_CARDS,
     resolveCards,
