@@ -40,6 +40,28 @@
       zoomType: ''
     };
 
+    /* จำตำแหน่งล่าสุด (owner draft: studySidePanel) — เปิดใหม่กลับไปที่การ์ดโรค/ตัวกรองเดิม */
+    const REMEMBER_KEYS = ['system', 'neuroGroup', 'mskGroup', 'subGroup', 'symptom', 'q', 'openCardId'];
+    if (ctx.remember && S.doctorLast && typeof S.doctorLast === 'object') {
+      REMEMBER_KEYS.forEach(k => { if (k in S.doctorLast) ui[k] = S.doctorLast[k]; });
+      if (ui.openCardId && !cards.some(c => c.id === ui.openCardId)) ui.openCardId = '';
+      if (focusCardId && cards.some(c => c.id === focusCardId)) ui.openCardId = focusCardId;
+    }
+    let _lastSnap = '';
+    function rememberUI() {
+      if (!ctx.remember) return;
+      const snap = {};
+      REMEMBER_KEYS.forEach(k => { snap[k] = ui[k]; });
+      const js = JSON.stringify(snap);
+      if (js === _lastSnap) return;
+      const first = !_lastSnap;
+      _lastSnap = js;
+      if (first && JSON.stringify(S.doctorLast || {}) === js) return;
+      S.doctorLast = snap;
+      saveState();
+    }
+    const scrollTopFn = ctx.scrollTop || (() => scrollTo({ top: 0, behavior: 'smooth' }));
+
     const isDmDark = () => S.doctorModeTheme === 'dark';
 
     function isMastered(id) {
@@ -371,6 +393,7 @@
       `;
 
       bindEvents();
+      rememberUI();
     }
 
     function bindEvents() {
@@ -419,7 +442,7 @@
           ui.openCardId = el.dataset.openCard;
           ui.revealed = {};
           draw();
-          scrollTo({ top: 0, behavior: 'smooth' });
+          scrollTopFn();
         };
       });
 
