@@ -3407,7 +3407,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v150</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v151</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -9104,16 +9104,39 @@
     dock.hidden = _pmDrawerOpen;
     drawer.hidden = !_pmDrawerOpen;
     if (!_pmDrawerOpen) {
-      const recent = MAP.getRecentMastered(S, 4);
-      let slots = '';
-      for (let i = 0; i < 4; i++) {
-        const p = recent[i];
-        slots += p
-          ? `<span class="pm-side-ico" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: false, showEmblems: false, showHalo: false })}</span>`
-          : `<span class="pm-side-ico empty" title="ติ๊กจำยาใน Pokedrug">+</span>`;
+      const mastered = MAP.getRecentMastered(S);
+      const dockBgStyle = S.pokedrugDockBg || 'meadow';
+      const bgSvg = MAP.renderDockBgSVG ? MAP.renderDockBgSVG(dockBgStyle) : (ART.renderDockGrassSVG ? ART.renderDockGrassSVG() : '');
+      const bgChoices = [
+        ['meadow', '#4ade80', 'ทุ่งหญ้าสว่าง'],
+        ['lantern', '#7c3aed', 'โคมไฟราตรี'],
+        ['crystal', '#14b8a6', 'ผิวน้ำคริสตัล'],
+        ['obsidian', '#0f172a', 'วิหารออบซิเดียน']
+      ];
+      const pickerHtml = `<div class="pm-dock-bg-picker">${bgChoices.map(([k, col, lbl]) =>
+        `<span role="button" tabindex="0" class="pm-dock-dot${dockBgStyle === k ? ' active' : ''}" data-pm-dockbg="${k}" style="background:${col}" title="พื้นหลังแถบ: ${lbl}"></span>`
+      ).join('')}</div>`;
+      if (!mastered.length) {
+        dock.innerHTML = `${bgSvg}${pickerHtml}<div class="pm-side-icons">${'<span class="pm-side-ico empty" title="ติ๊กจำยาใน Pokedrug">+</span>'.repeat(4)}</div>`;
+      } else {
+        const list = mastered.length <= 4 ? mastered : [...mastered, ...mastered];
+        const heads = list.map(p =>
+          `<span class="pm-dock-head" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: false, showEmblems: false, showHalo: false })}</span>`
+        ).join('');
+        // 2x slower smooth marquee when > 4 mastered
+        const dur = Math.max(28, mastered.length * 4.8).toFixed(1) + 's';
+        const trackCls = mastered.length <= 4 ? 'pm-side-icons' : 'pm-dock-track';
+        const trackStyle = mastered.length <= 4 ? '' : ` style="--mq-dur:${dur}"`;
+        dock.innerHTML = `${bgSvg}${pickerHtml}<div class="pm-dock-viewport"><div class="${trackCls}"${trackStyle}>${heads}</div></div>`;
       }
-      const grassBg = ART.renderDockGrassSVG ? ART.renderDockGrassSVG() : '';
-      dock.innerHTML = `${grassBg}<div class="pm-side-icons">${slots}</div>`;
+      dock.querySelectorAll('[data-pm-dockbg]').forEach(dot => {
+        dot.onclick = e => {
+          e.stopPropagation();
+          S.pokedrugDockBg = dot.dataset.pmDockbg;
+          save();
+          syncPokedrugDockUI();
+        };
+      });
       return;
     }
     $('#pmSideTitle', pmSideHost).textContent = `Pokedrug Map (${st.done}/${st.total})`;

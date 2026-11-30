@@ -1,27 +1,197 @@
-/* Pharmamon / Drug-Mon — Brawl-Style Battle Cards, Equal 4-Col Evolution Tree, 3-Col Showcase & Active Recall Drills (v137) */
+/* Pokedrug / Pharmamon — Futuristic × Monument Valley Dark Cockpit, Spectrum Tables, 6-Col Compact, Armored Villains & 4 Evo Themes (v151) */
 (function () {
   function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  const GROUP_STYLE = {
-    cellwall:   { grad: 'linear-gradient(135deg, #fb923c 0%, #c2410c 100%)', ribbon: 'linear-gradient(90deg, #f97316, #ea580c)', rarity: 'EPIC · CELL WALL' },
-    protein:    { grad: 'linear-gradient(135deg, #a78bfa 0%, #5b21b6 100%)', ribbon: 'linear-gradient(90deg, #8b5cf6, #6d28d9)', rarity: 'MYTHIC · 30S / 50S' },
-    dna_folate: { grad: 'linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%)', ribbon: 'linear-gradient(90deg, #0ea5e9, #2563eb)', rarity: 'LEGENDARY · DNA / FOLATE' },
-    abx_extra:  { grad: 'linear-gradient(135deg, #fb923c 0%, #9a3412 100%)', ribbon: 'linear-gradient(90deg, #f97316, #c2410c)', rarity: 'ANTIBACTERIAL · NOVEL' },
-    tb:         { grad: 'linear-gradient(135deg, #34d399 0%, #0f766e 100%)', ribbon: 'linear-gradient(90deg, #10b981, #0d9488)', rarity: 'TB & LEPROSY' },
-    fungal:     { grad: 'linear-gradient(135deg, #c084fc 0%, #6b21a8 100%)', ribbon: 'linear-gradient(90deg, #a855f7, #7e22ce)', rarity: 'ANTIFUNGAL' },
-    viral:      { grad: 'linear-gradient(135deg, #38bdf8 0%, #1e40af 100%)', ribbon: 'linear-gradient(90deg, #0ea5e9, #1d4ed8)', rarity: 'ANTIVIRAL' },
-    parasite:   { grad: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)', ribbon: 'linear-gradient(90deg, #f59e0b, #d97706)', rarity: 'ANTIPARASITIC' },
-    respiratory:{ grad: 'linear-gradient(135deg, #2dd4bf 0%, #0284c7 100%)', ribbon: 'linear-gradient(90deg, #14b8a6, #0284c7)', rarity: 'RESPIRATORY & ALLERGY' },
-    cns:        { grad: 'linear-gradient(135deg, #c084fc 0%, #4c1d95 100%)', ribbon: 'linear-gradient(90deg, #a855f7, #6d28d9)', rarity: 'CNS & PSYCHIATRIC' },
-    repro_endo: { grad: 'linear-gradient(135deg, #f472b6 0%, #9d174d 100%)', ribbon: 'linear-gradient(90deg, #ec4899, #be185d)', rarity: 'REPRO & ENDOCRINE' },
-    boss:       { grad: 'linear-gradient(135deg, #3b0764 0%, #0f172a 100%)', ribbon: 'linear-gradient(90deg, #e11d48, #7c3aed)', rarity: 'VILLAIN BOSS' }
+  const SYSTEMS = [
+    { id: 'all', label: 'ทุกบท', short: 'All', color: '#2dd4bf', groups: null },
+    { id: 'antimicrobials', label: 'S1 · Antimicrobials', short: 'S1 · Antimicrobials', color: '#10b981', groups: ['cellwall','protein','dna_folate','abx_extra','tb','fungal','viral','parasite'] },
+    { id: 'respiratory', label: 'S2 · Respiratory', short: 'S2 · Respiratory', color: '#38bdf8', groups: ['respiratory'] },
+    { id: 'cns', label: 'S3 · CNS & Psych', short: 'S3 · CNS & Psych', color: '#a78bfa', groups: ['cns'] },
+    { id: 'repro_endo', label: 'S4 · Repro & Endo', short: 'S4 · Repro & Endo', color: '#f472b6', groups: ['repro_endo'] }
+  ];
+
+  // Master Antibiotic Spectrum Table (23 Core Drugs × 14 Pathogen Columns)
+  const MASTER_COLS = [
+    { k: 'mssa', lbl: 'MSSA' }, { k: 'mrsa', lbl: 'MRSA' }, { k: 'strep', lbl: 'Strep' },
+    { k: 'faecalis', lbl: 'E. faecalis' }, { k: 'vre', lbl: 'VRE' },
+    { k: 'oralAn', lbl: 'Oral An.' }, { k: 'gutAn', lbl: 'Gut (Bact.)' }, { k: 'cdiff', lbl: 'C. diff' },
+    { k: 'ecoli', lbl: 'E.coli/Kleb' }, { k: 'hflu', lbl: 'H.flu/Prot' }, { k: 'pseudo', lbl: 'Pseudomonas' },
+    { k: 'esbl', lbl: 'ESBL/AmpC' }, { k: 'cre', lbl: 'CRE/CRAB' },
+    { k: 'atyp', lbl: 'Atypicals' }
+  ];
+  const MASTER_ROWS = [
+    { id: 'pen-gv',    cat: 'beta', col: '#fb923c', note: 'Syphilis · Actinomyces',      v: [0,0,2,1,0, 2,0,0, 0,0,0,0,0, 0] },
+    { id: 'cloxa',     cat: 'beta', col: '#f97316', note: 'DOC MSSA',                    v: [2,0,1,0,0, 0,0,0, 0,0,0,0,0, 0] },
+    { id: 'amoxi',     cat: 'beta', col: '#38bdf8', note: '+BLI คลุม MSSA/Gut/PA',       v: [1,0,2,2,0, 2,1,0, 1,2,1,0,1, 0] },
+    { id: 'ceph1',     cat: 'beta', col: '#fb923c', note: 'Surg Proph · MSSA',           v: [2,0,2,0,0, 1,0,0, 1,1,0,0,0, 0] },
+    { id: 'ceph2',     cat: 'beta', col: '#f59e0b', note: 'Cefoxitin คลุม Gut An.',      v: [1,0,2,0,0, 1,2,0, 2,2,0,0,0, 0] },
+    { id: 'ceph3',     cat: 'beta', col: '#eab308', note: 'Ceftazidime คลุม PA',         v: [1,0,2,0,0, 1,0,0, 2,2,2,0,0, 0] },
+    { id: 'ceph45',    cat: 'beta', col: '#ef4444', note: 'Cefepime(PA) · Ceftar(MRSA)', v: [2,2,2,0,0, 1,0,0, 2,2,2,1,0, 0] },
+    { id: 'mero-imi',  cat: 'beta', col: '#10b981', note: 'Broadest · ESBL DOC',         v: [2,0,2,1,0, 2,2,0, 2,2,2,2,0, 0] },
+    { id: 'erta',      cat: 'beta', col: '#14b8a6', note: 'ไม่คลุม Pseudomonas!',        v: [2,0,2,0,0, 2,2,0, 2,2,0,2,0, 0] },
+    { id: 'vanco',     cat: 'gp',   col: '#a855f7', note: 'MRSA IV · C.diff PO',         v: [2,2,2,2,0, 1,0,2, 0,0,0,0,0, 0] },
+    { id: 'linezolid', cat: 'gp',   col: '#c084fc', note: 'MRSA + VRE (50S)',            v: [2,2,2,2,2, 1,0,0, 0,0,0,0,0, 0] },
+    { id: 'clinda',    cat: 'ana',  col: '#ec4899', note: 'Above Diaphragm · CA-MRSA',   v: [2,1,2,0,0, 2,1,0, 0,0,0,0,0, 0] },
+    { id: 'metro',     cat: 'ana',  col: '#22c55e', note: 'Below Diaphragm · C.diff',    v: [0,0,0,0,0, 1,2,2, 0,0,0,0,0, 0] },
+    { id: 'ag',        cat: 'gn',   col: '#8b5cf6', note: 'Gram- Synergy (ห้ามเดี่ยว)',  v: [1,0,0,1,0, 0,0,0, 2,2,2,1,0, 0] },
+    { id: 'fq',        cat: 'gn',   col: '#0ea5e9', note: 'Cipro(PA) · Moxi(An/No UTI)', v: [1,0,2,1,0, 1,1,0, 2,2,2,0,0, 2] },
+    { id: 'macro',     cat: 'ana',  col: '#38bdf8', note: 'Atypicals · CAP',             v: [1,0,2,0,0, 1,0,0, 0,2,0,0,0, 2] },
+    { id: 'tetra',     cat: 'gp',   col: '#f59e0b', note: 'Doxy: CA-MRSA · Atypical',    v: [2,2,1,0,0, 1,0,0, 1,2,0,0,0, 2] },
+    { id: 'tmpsmx',    cat: 'gp',   col: '#6366f1', note: 'CA-MRSA · S.malto · PCP',     v: [2,2,1,0,0, 0,0,0, 2,2,0,0,0, 0] },
+    { id: 'ctol-tazo', cat: 'icu',  col: '#f97316', note: 'DTR-Pseudomonas!',            v: [0,0,1,0,0, 0,0,0, 2,2,2,2,0, 0] },
+    { id: 'caz-avi',   cat: 'icu',  col: '#a855f7', note: 'KPC & OXA-48 (ไม่คลุม NDM)',  v: [0,0,0,0,0, 0,0,0, 2,2,2,2,2, 0] },
+    { id: 'sul-durlo', cat: 'icu',  col: '#ec4899', note: 'CRAB Targeted!',              v: [0,0,0,0,0, 0,0,0, 1,1,0,0,2, 0] },
+    { id: 'colistin',  cat: 'icu',  col: '#64748b', note: 'Last Resort CRE/CRAB',        v: [0,0,0,0,0, 0,0,0, 2,2,2,2,2, 0] },
+    { id: 'tige',      cat: 'icu',  col: '#10b981', note: 'CRAB/VRE (ไม่คลุม PA!)',      v: [2,2,2,2,2, 2,2,0, 2,2,0,2,2, 2] }
+  ];
+
+  // Focused Resistance & Common Exam Pathogens Sub-Tables
+  const SUB_TABLES = {
+    cre_gn: {
+      id: 'cre_gn',
+      title: '1. เชื้อดื้อยา Gram-Negative (ESBL · AmpC · KPC · OXA-48 · NDM · DTR-PA · CRAB)',
+      desc: 'ตารางเลือกยาเมื่อดื้อ 1st-line — จำแม่นว่าตัวไหนแก้ KPC/OXA-48 ตัวไหนโดน NDM ตีแตก และตัวไหนปราบ CRAB!',
+      cols: ['ESBL', 'AmpC', 'KPC', 'OXA-48', 'NDM (MBL)', 'P. aeruginosa (DTR)', 'CRAB (Acineto)'],
+      rows: [
+        { id: 'mero-imi',  vals: ['g:DOC', 'g:ดีมาก', 'r:ดื้อ', 'r:ดื้อ', 'r:ดื้อ', 'y:ถ้าไม่ DTR', 'r:ดื้อ'] },
+        { id: 'ceph45',    vals: ['y:ไม่แนะนำ', 'g:DOC', 'r:ดื้อ', 'r:ดื้อ', 'r:ดื้อ', 'g:1st-line', 'r:ดื้อ'] },
+        { id: 'ctol-tazo', vals: ['g:ดี', 'y:พอได้', 'r:ดื้อ', 'r:ดื้อ', 'r:ดื้อ', 'g:DOC DTR-PA', 'r:ดื้อ'] },
+        { id: 'caz-avi',   vals: ['g:ดีมาก', 'g:ดีมาก', 'g:DOC KPC', 'g:DOC OXA', 'r:ดื้อ (+ATM)', 'g:ดี', 'r:ดื้อ'] },
+        { id: 'sul-durlo', vals: ['y:ไม่เด่น', 'r:ไม่ใช้', 'r:ไม่ใช้', 'r:ไม่ใช้', 'r:ไม่ใช้', 'r:ดื้อ', 'g:DOC CRAB'] },
+        { id: 'amoxi',     vals: ['r:ดื้อ', 'r:ดื้อ', 'r:ดื้อ', 'r:ดื้อ', 'r:ดื้อ', 'r:ไม่คลุม', 'g:HD Ampi-Sul'] },
+        { id: 'tige',      vals: ['g:ดี', 'g:ดี', 'g:ดี', 'g:ดี', 'g:ดี', 'r:ดื้อธรรมชาติ', 'g:ใช้ร่วม'] },
+        { id: 'colistin',  vals: ['g:สำรอง', 'g:สำรอง', 'g:สำรอง', 'g:สำรอง', 'g:สำรอง', 'g:สำรอง', 'g:สำรองพิษไต'] }
+      ]
+    },
+    staph_gp: {
+      id: 'staph_gp',
+      title: '2. ขั้นบันได Gram-Positive (MSSA → MRSA → VRSA / VRE · C. diff)',
+      desc: 'เจอ MSSA ต้องรีบ De-escalate จาก Vanco กลับมา Cloxacillin/Cefazolin · ดื้อ Vanco (VRE/VRSA) ขยับไป Linezolid!',
+      cols: ['MSSA (1st-line)', 'MRSA (IV รุนแรง)', 'MRSA (ผิวหนัง PO)', 'E. faecalis', 'VRE (faecium)', 'C. diff (PO)'],
+      rows: [
+        { id: 'cloxa',     vals: ['g:DOC #1', 'r:ดื้อ PBP2a', 'r:ดื้อ', 'r:ไม่คลุม', 'r:ดื้อ', 'r:ไม่ใช้'] },
+        { id: 'ceph1',     vals: ['g:DOC #1', 'r:ดื้อ PBP2a', 'r:ดื้อ', 'r:LAME rule', 'r:ดื้อ', 'r:ไม่ใช้'] },
+        { id: 'vanco',     vals: ['y:ด้อยกว่า Cloxa', 'g:DOC #1', 'r:IV เท่านั้น', 'g:ดี', 'r:ดื้อ VRE', 'g:DOC PO'] },
+        { id: 'teico',     vals: ['y:สำรอง', 'g:ใช้แทน Vanco', 'r:IV/IM', 'g:ดี', 'r:ดื้อ VanA', 'y:PO ได้'] },
+        { id: 'linezolid', vals: ['y:เก็บไว้ก่อน', 'g:Pneumonia ดี', 'g:PO ได้', 'g:ดี', 'g:DOC VRE', 'r:ไม่ใช้'] },
+        { id: 'ceph45',    vals: ['g:ดี', 'g:Ceftaroline', 'r:IV เท่านั้น', 'r:ไม่คลุม', 'r:ดื้อ', 'r:ไม่ใช้'] },
+        { id: 'tmpsmx',    vals: ['g:ดี', 'y:ไม่ใช้ติดเชื้อเลือด', 'g:DOC CA-MRSA', 'r:ดื้อในร่างกาย', 'r:ดื้อ', 'r:ไม่ใช้'] },
+        { id: 'tetra',     vals: ['g:Doxy', 'y:ไม่ใช้ติดเชื้อเลือด', 'g:DOC CA-MRSA', 'r:ดื้อมาก', 'y:Tige ได้', 'r:ไม่ใช้'] }
+      ]
+    },
+    common_traps: {
+      id: 'common_traps',
+      title: '3. เชื้อออกสอบบ่อย & กับดัก (Pseudomonas · Anaerobes · Atypicals · Listeria · Actinomyces · S. malto)',
+      desc: 'รวมจุดที่ข้อสอบชอบหลอก — เช่น Ertapenem ไม่คลุม PA, Actinomyces ใช้ Penicillin ห้ามใช้ Metro, S. maltophilia ใช้ TMP-SMX!',
+      cols: ['P. aeruginosa', 'Oral Anaerobe', 'Gut Anaerobe', 'Atypicals', 'Actinomyces', 'Listeria', 'S. maltophilia'],
+      rows: [
+        { id: 'pen-gv',   vals: ['r:ไม่คลุม', 'g:ดีมาก', 'r:ไม่คลุม', 'r:ไม่มีผนัง', 'g:DOC!', 'y:Ampi ดีกว่า', 'r:ดื้อ'] },
+        { id: 'amoxi',    vals: ['y:Pip-Tazo คลุม', 'g:ดีมาก', 'g:Amoxi-Clav', 'r:ไม่คลุม', 'g:DOC!', 'g:DOC Ampi!', 'r:ดื้อ'] },
+        { id: 'ceph3',    vals: ['g:Ceftazidime', 'y:อ่อน', 'r:ไม่คลุม', 'r:ไม่คลุม', 'r:ไม่ใช้', 'r:LAME rule!', 'r:ดื้อ'] },
+        { id: 'erta',     vals: ['r:กับดัก! ไม่คลุม', 'g:ดีมาก', 'g:ดีมาก', 'r:ไม่คลุม', 'y:เกินจำเป็น', 'r:ไม่คลุม', 'r:ดื้อ'] },
+        { id: 'metro',    vals: ['r:ไม่คลุม', 'y:อ่อนกว่า Clinda', 'g:DOC Gut!', 'r:ไม่คลุม', 'r:กับดัก! ดื้อ', 'r:ไม่คลุม', 'r:ดื้อ'] },
+        { id: 'clinda',   vals: ['r:ไม่คลุม', 'g:DOC Oral!', 'y:ดื้อมากขึ้น', 'r:ไม่คลุม', 'y:ทางเลือก', 'r:ไม่คลุม', 'r:ดื้อ'] },
+        { id: 'fq',       vals: ['g:Cipro/Levo', 'y:Moxi ดี', 'y:Moxi ดี', 'g:DOC', 'r:ไม่ใช้', 'r:ไม่ใช้', 'y:Levo ทางเลือก'] },
+        { id: 'tmpsmx',   vals: ['r:ดื้อธรรมชาติ', 'r:ไม่คลุม', 'r:ไม่คลุม', 'r:ไม่คลุม', 'r:ไม่ใช้', 'y:ทางเลือก', 'g:DOC #1!'] }
+      ]
+    }
   };
+
+  // Villain Resistance Armor Progression & Sub-Table Links
+  const BOSS_PROGRESSION = {
+    evilqueen: {
+      subTable: 'staph_gp',
+      tiers: [
+        { lbl: 'MSSA', sub: 'Base Form · แพ้ Cloxacillin/Cefazolin', armor: 0 },
+        { lbl: 'MRSA', sub: 'เกราะ PBP2a + โล่เงิน · ใช้ Vancomycin', armor: 1 },
+        { lbl: 'VRSA / VISA', sub: 'เกราะผลึกดำเต็มตัว + ดาบคู่ · ต้อง Linezolid!', armor: 2 }
+      ]
+    },
+    hades: {
+      subTable: 'cre_gn',
+      tiers: [
+        { lbl: 'Wild E.coli', sub: 'Base Form · แพ้ Ceftriaxone', armor: 0 },
+        { lbl: 'ESBL / AmpC', sub: 'เกราะเอนไซม์เพลิง · ใช้ Meropenem / Cefepime', armor: 1 },
+        { lbl: 'CRE (KPC/NDM)', sub: 'เกราะนรกเต็มยศ + ตรีศูล · CAZ-AVI / Colistin!', armor: 2 }
+      ]
+    },
+    ursula: {
+      subTable: 'cre_gn',
+      tiers: [
+        { lbl: 'Wild PA', sub: 'Base Form · แพ้ Cefepime / Pip-Tazo', armor: 0 },
+        { lbl: 'MDR-PA', sub: 'เกราะ Efflux Pump · ใช้ Meropenem / Ceftolozane', armor: 1 },
+        { lbl: 'DTR-PA', sub: 'เกราะเลวีอาธานเต็มตัว + คทา · Ceftolozane-Tazo!', armor: 2 }
+      ]
+    },
+    maleficent: {
+      subTable: 'cre_gn',
+      tiers: [
+        { lbl: 'Acinetobacter', sub: 'Base Form · แพ้ Ampi-Sulbactam', armor: 0 },
+        { lbl: 'MDR-AB', sub: 'เกราะปีกเหล็ก · ใช้ High-dose Ampi-Sulbactam', armor: 1 },
+        { lbl: 'CRAB', sub: 'เกราะคริสตัลมืด + คทามังกร · Sulbactam-Durlo!', armor: 2 }
+      ]
+    },
+    facilier: {
+      subTable: 'common_traps',
+      tiers: [
+        { lbl: 'Actinomyces', sub: 'ตัวลวงห้าม Metro · ใช้ Penicillin!', armor: 0 },
+        { lbl: 'Listeria', sub: 'เกราะกัน Ceph (LAME) · ใช้ Ampicillin!', armor: 1 },
+        { lbl: 'S. maltophilia', sub: 'เกราะกัน Carbapenem · ต้อง TMP-SMX!', armor: 2 }
+      ]
+    }
+  };
+
+  function renderArmoredBossSVG(ART, boss, armorTier) {
+    const base = ART.renderBossSVG(boss, { isDark: true });
+    if (!armorTier || armorTier === 0) return base;
+    let overlay = '';
+    if (armorTier === 1) {
+      overlay = `
+        <g pointer-events="none">
+          <path d="M46,118 Q62,102 78,118 L72,134 L50,130 Z" fill="#475569" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M154,118 Q138,102 122,118 L128,134 L150,130 Z" fill="#475569" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M24,106 L48,100 L48,138 Q36,154 24,138 Z" fill="rgba(15,23,42,0.88)" stroke="#38bdf8" stroke-width="2.6"/>
+          <path d="M36,108 L36,142 M28,122 L44,122" stroke="#7dd3fc" stroke-width="2"/>
+          <polygon points="164,90 176,126 160,126" fill="#cbd5e1" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="164" y="126" width="8" height="14" rx="2" fill="#f59e0b"/>
+        </g>`;
+    } else if (armorTier >= 2) {
+      overlay = `
+        <g pointer-events="none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.8"/>
+          <polygon points="36,116 58,92 80,118 68,142 42,136" fill="#1e1b4b" stroke="#fb7185" stroke-width="2.4"/>
+          <polygon points="164,116 142,92 120,118 132,142 158,136" fill="#1e1b4b" stroke="#fb7185" stroke-width="2.4"/>
+          <polygon points="100,118 112,132 100,146 88,132" fill="#f43f5e" stroke="#fde047" stroke-width="2"/>
+          <polygon points="74,46 84,22 100,38 116,22 126,46" fill="#fbbf24" stroke="#f43f5e" stroke-width="2"/>
+          <line x1="26" y1="42" x2="26" y2="170" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <path d="M12,56 L26,28 L40,56 M26,28 L26,64" fill="none" stroke="#fb7185" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="174,34 184,126 164,126" fill="#f43f5e" stroke="#fde047" stroke-width="2"/>
+          <rect x="160" y="124" width="28" height="7" rx="3" fill="#fbbf24"/>
+          <rect x="170" y="131" width="8" height="20" rx="2" fill="#9f1239"/>
+        </g>`;
+    }
+    return base.replace('</svg>', overlay + '</svg>');
+  }
+
+  function renderEvoBgSVG(style) {
+    if (style === 'emerald') {
+      return `<svg class="pm-meadow-svg" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="300" fill="#04191e"/><g fill="#030f12"><path d="M0,300 L0,40 L70,80 L70,300 Z"/><path d="M1100,300 L1100,30 L1020,80 L1020,300 Z"/></g><rect x="512" y="34" width="46" height="220" fill="#34d399" opacity="0.35"/><path d="M512,34 Q535,4 558,34 Z" fill="#e0f2fe" opacity="0.7"/><polygon points="140,255 550,220 960,255 550,290" fill="#0c3b3a" stroke="#2dd4bf" stroke-opacity="0.45"/><path d="M562,22 A14,14 0 1,1 550,44 A11,11 0 1,0 562,22 Z" fill="#ccfbf1" opacity="0.8"/></svg>`;
+    }
+    if (style === 'sunlit') {
+      return `<svg class="pm-meadow-svg" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="evSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fee7"/><stop offset="55%" stop-color="#d9f99d"/><stop offset="100%" stop-color="#86efac"/></linearGradient></defs><rect width="1100" height="300" fill="url(#evSun)"/><path d="M0,210 Q180,120 360,200 T720,190 T1100,205 L1100,300 L0,300 Z" fill="#a7f3d0" opacity="0.7"/><path d="M0,248 Q260,185 550,235 T1100,230 L1100,300 L0,300 Z" fill="#4ade80" opacity="0.45"/><rect x="940" y="68" width="42" height="175" fill="#d6c5a3"/><polygon points="940,68 961,44 982,68" fill="#ef4444"/><path d="M961,44 Q982,36 998,48 Q982,56 961,52 Z" fill="#dc2626"/></svg>`;
+    }
+    if (style === 'pastel') {
+      return `<svg class="pm-meadow-svg" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="evPas" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#ccfbf1"/></linearGradient></defs><rect width="1100" height="300" fill="url(#evPas)"/><g fill="#ffffff" opacity="0.65"><circle cx="160" cy="80" r="46"/><circle cx="210" cy="70" r="56"/><circle cx="910" cy="72" r="52"/></g><polygon points="120,255 550,218 980,255 550,290" fill="#ffffff" opacity="0.78" stroke="#5eead4"/><rect x="78" y="96" width="38" height="160" fill="#fbcfe8"/><path d="M78,96 Q97,68 116,96 Z" fill="#f472b6"/></svg>`;
+    }
+    return `<svg class="pm-meadow-svg" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="evTw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="52%" stop-color="#581c87" stop-opacity="0.75"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="1100" height="300" fill="url(#evTw)"/><path d="M895,38 A15,15 0 1,1 882,62 A12,12 0 1,0 895,38 Z" fill="#fef9c3" opacity="0.85"/><g fill="#1e293b" opacity="0.85"><rect x="46" y="88" width="48" height="212"/><path d="M46,88 Q70,58 94,88 Z" fill="#334155"/><rect x="64" y="132" width="12" height="20" rx="6" fill="#fde047"/><rect x="975" y="72" width="56" height="228"/><path d="M975,72 Q1003,38 1031,72 Z" fill="#334155"/><rect x="996" y="122" width="14" height="22" rx="7" fill="#fde047"/></g></svg>`;
+  }
 
   function renderPharmamonPage(container, ctx) {
     const D = window.PHARMAMON_DATA;
     const ART = window.PHARMAMON_ART;
+    const MAP = window.PHARMAMON_MAP;
     if (!D || !ART) {
       container.innerHTML = '<p class="empty">กำลังโหลดข้อมูล Pharmamon…</p>';
       return;
@@ -29,20 +199,26 @@
 
     const S = ctx.state;
     if (!S.pharmamon || typeof S.pharmamon !== 'object') S.pharmamon = {};
-    if (S.pokedrugTheme !== 'light' && S.pokedrugTheme !== 'dark') {
-      S.pokedrugTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    }
+    if (!S.pokedrugEvoBg) S.pokedrugEvoBg = 'twilight';
     const saveState = ctx.save;
-    const isPmDark = () => S.pokedrugTheme === 'dark';
+    const SECTORS = (MAP && MAP.COUNTRIES) || [];
+    const SECTOR_BY_ID = (MAP && MAP.COUNTRY_BY_ID) || {};
 
     const ui = {
-      tab: 'dex',          // dex | evo | bosses | drill
-      group: 'all',
+      tab: 'map',           // map | dex | evo | bosses | drill
+      compact6: true,
+      specFilter: 'all',
+      subTable: 'cre_gn',
+      zoomCountry: null,
+      system: 'all',
+      subGroup: 'all',
       organ: 'all',
       mastery: 'all',
       q: '',
+      collapsed: {},
       modalId: null,
       activeEmbIdx: 0,
+      bossModalId: null,
       drillMode: 'guess',
       drillScore: 0,
       drillTotal: 0,
@@ -63,120 +239,188 @@
       const done = D.PHARMAMONS.filter(p => isMastered(p.id)).length;
       return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
     }
+    function headAvatarHTML(drugId, col) {
+      const p = D.byId[drugId];
+      if (!p) return '';
+      return `<span class="pm-head-av" data-open-id="${p.id}" style="--head-col:${col || '#2dd4bf'}" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: true, showEmblems: false, showHalo: false })}</span>`;
+    }
 
-    function battleCardHTML(p) {
+    function cardHTML(p) {
       const m = isMastered(p.id);
-      const gm = GROUP_STYLE[p.group] || GROUP_STYLE.cellwall;
-      const sePills = (p.emblems || []).slice(0, 2).map(e => {
-        const meta = D.SE_EMBLEMS[e.type];
-        return `<span class="pm-bc-mini-pill" title="${esc(meta ? meta.label : e.title)}">${ART.lineIconSVG(e.type)}</span>`;
-      }).join('');
+      const sec = SECTOR_BY_ID[p.group] || { color: '#2dd4bf' };
+      const se = (p.emblems || []).slice(0, 2).map(e => `<span class="pm-se-pill" title="${esc(e.title)}">${ART.lineIconSVG(e.type)}</span>`).join('');
       return `
-        <div class="pm-battle-card ${m ? 'mastered' : ''}" data-open-id="${p.id}">
-          <span class="pm-bc-crest">${esc(p.num)}</span>
-          ${m ? '<span class="pm-bc-check" title="จำได้แล้ว">✓</span>' : ''}
-          <div class="pm-bc-art-bg" style="background:${gm.grad}">
-            <div class="pm-bc-pattern"></div>
-            <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: isPmDark() })}</div>
+        <div class="pm-card ${m ? 'mastered' : ''}" data-open-id="${p.id}" style="--sec-color:${sec.color};--card-accent:linear-gradient(90deg,${sec.color},#38bdf8)">
+          <div class="pm-card-top">
+            <span class="pm-card-num">#${esc(p.num)}</span>
+            ${m ? '<span class="pm-card-check" title="จำได้แล้ว">✓</span>' : ''}
+            <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: true })}</div>
           </div>
-          <div class="pm-bc-footer">
-            <div style="min-width:0;text-align:left">
-              <div class="pm-bc-name">${esc(p.name)}</div>
-              <div class="pm-bc-sub">${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
+          <div class="pm-card-ft">
+            <div style="min-width:0">
+              <div class="pm-card-name">${esc(p.name)}</div>
+              <div class="pm-card-sub">${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
             </div>
-            <div class="pm-bc-pills">${sePills}</div>
+            <div style="display:flex;gap:2px;flex-shrink:0">${se}</div>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
-    function bossCardHTML(b, idx) {
-      const gm = GROUP_STYLE.boss;
-      const labs = b.labCircles || [];
+    function renderMasterSpectrumHTML() {
+      const rows = MASTER_ROWS.filter(r => ui.specFilter === 'all' || r.cat === ui.specFilter);
       return `
-        <div class="pm-battle-card pm-boss-card" data-drill-boss="${b.id}" title="คลิกเพื่อลองสู้บอสนี้">
-          <span class="pm-bc-crest">B${idx + 1}</span>
-          <div class="pm-bc-art-bg" style="background:${gm.grad}">
-            <div class="pm-bc-pattern"></div>
-            <div class="pm-card-art">${ART.renderBossSVG(b, { isDark: isPmDark() })}</div>
-          </div>
-          <div class="pm-bc-footer">
-            <div style="min-width:0;text-align:left">
-              <div class="pm-bc-name">${esc(b.name)}</div>
-              <div class="pm-bc-sub">${esc(b.bug)}</div>
+        <section class="pm-spec-panel">
+          <div class="pm-spec-hd">
+            <div>
+              <span class="pm-map-pill">MASTER ANTIBIOTIC SPECTRUM CHART</span>
+              <h3 style="margin:4px 0 0;font-size:0.9rem">ตารางรวม Spectrum ยาปฏิชีวนะทั้งหมด <small style="opacity:.75;font-weight:400">· มีหัวโปเกม่อนประจำยาทุกแถว (คลิกเพื่อเปิดโปรไฟล์)</small></h3>
             </div>
-            <div class="pm-bc-pills"><span class="pm-bc-mini-pill">${ART.lineIconSVG('lightning')}</span></div>
-          </div>
-          ${labs.length ? `
-            <div class="pm-lab-strip">
-              ${labs.map(l => `
-                <div class="pm-lab-item" title="${esc(l.label)} — ${esc(l.sub)}">
-                  ${ART.renderLabCircleSVG ? ART.renderLabCircleSVG(l) : ''}
-                  <div class="pm-lab-lbl">${esc(l.label)}</div>
-                  <div class="pm-lab-sub">${esc(l.sub)}</div>
-                </div>
-              `).join('')}
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              ${[['all','ทั้งหมด'],['beta','Beta-Lactams'],['gp','MRSA / Gram+'],['gn','Gram- / PA'],['ana','Anaerobes / Atyp'],['icu','ICU Reserve']].map(([k,l]) =>
+                `<button type="button" class="pm-chip ${ui.specFilter === k ? 'active' : ''}" data-spec-f="${k}">${l}</button>`
+              ).join('')}
             </div>
-          ` : ''}
+          </div>
+          <div class="pm-spec-scroll">
+            <table class="pm-spec-tbl">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="td-drug" style="text-align:center;color:#5eead4">ยา &amp; หัวโปเกม่อน</th>
+                  <th colspan="5" class="th-gp">GRAM POSITIVE COCCI</th>
+                  <th colspan="3" class="th-an">ANAEROBES</th>
+                  <th colspan="5" class="th-gn">GRAM NEGATIVE BACILLI</th>
+                  <th colspan="1" class="th-at">ATYP</th>
+                </tr>
+                <tr>${MASTER_COLS.map(c => `<th class="th-sub">${c.lbl}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => {
+                  const p = D.byId[r.id];
+                  if (!p) return '';
+                  return `
+                    <tr>
+                      <td class="td-drug" data-open-id="${p.id}">
+                        <div class="pm-drug-cell">
+                          ${headAvatarHTML(p.id, r.col)}
+                          <div><strong>${esc(p.name.split('/')[0].trim())}</strong><small>${esc(r.note)}</small></div>
+                        </div>
+                      </td>
+                      ${r.v.map(val => {
+                        if (val === 2) return `<td class="pm-cov-2" style="--bar-col:${r.col}cc">●</td>`;
+                        if (val === 1) return `<td class="pm-cov-1">◐</td>`;
+                        return `<td class="pm-cov-0">·</td>`;
+                      }).join('')}
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:0.72rem;opacity:.8">
+            <span><b style="color:#34d399">● สีเต็ม:</b> คลุมดี / Drug of Choice</span>
+            <span><b style="color:#fde68a">◐ แถบลาย:</b> คลุมบางส่วน / ต้องมีคู่หู (BLI) หรือใช้เฉพาะตัวในกลุ่ม</span>
+            <span><b>· ว่าง:</b> ไม่คลุม / กับดักข้อสอบ</span>
+          </div>
+        </section>`;
+    }
+
+    function renderSubTableBodyHTML(subKey) {
+      const st = SUB_TABLES[subKey];
+      if (!st) return '';
+      return `
+        <div style="font-size:0.78rem;opacity:.85;margin-bottom:8px">${esc(st.desc)}</div>
+        <div class="pm-spec-scroll">
+          <table class="pm-spec-tbl" style="min-width:680px">
+            <thead>
+              <tr>
+                <th class="td-drug" style="text-align:center;color:#5eead4">ยา &amp; หัวโปเกม่อน</th>
+                ${st.cols.map(c => `<th class="th-sub" style="padding:6px 5px;color:#fff">${esc(c)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${st.rows.map(r => {
+                const p = D.byId[r.id];
+                if (!p) return '';
+                return `
+                  <tr>
+                    <td class="td-drug" data-open-id="${p.id}">
+                      <div class="pm-drug-cell">
+                        ${headAvatarHTML(p.id, '#38bdf8')}
+                        <div><strong>${esc(p.name)}</strong><small>${esc(p.pkmRef)}</small></div>
+                      </div>
+                    </td>
+                    ${r.vals.map(code => {
+                      const [lvl, txt] = code.split(':');
+                      const cls = lvl === 'g' ? 'pm-tl-g' : (lvl === 'y' ? 'pm-tl-y' : 'pm-tl-r');
+                      return `<td class="${cls}">${esc(txt)}</td>`;
+                    }).join('')}
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
         </div>
-      `;
+        <div style="display:flex;gap:12px;margin-top:6px;font-size:0.7rem;opacity:.8">
+          <span><b style="color:#4ade80">■ เขียว:</b> 1st-Line / คลุมดีมาก</span>
+          <span><b style="color:#fbbf24">■ เหลือง:</b> ทางเลือก / ใช้เฉพาะเงื่อนไข</span>
+          <span><b style="color:#f87171">■ แดง:</b> ดื้อยา / ห้ามใช้ (กับดักข้อสอบ)</span>
+        </div>`;
     }
 
-    function filteredDrugs() {
-      const q = ui.q.trim().toLowerCase();
-      return D.PHARMAMONS.filter(p => {
-        if (ui.group !== 'all' && p.group !== ui.group) return false;
-        if (ui.mastery === 'done' && !isMastered(p.id)) return false;
-        if (ui.mastery === 'todo' && isMastered(p.id)) return false;
-        if (ui.organ !== 'all') {
-          const hasOrg = (p.emblems || []).some(e => {
-            const meta = D.SE_EMBLEMS[e.type];
-            return meta && meta.organ === ui.organ;
-          });
-          if (!hasOrg) return false;
-        }
-        if (q) {
-          const hay = [
-            p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.pearls,
-            ...(p.kills || []), ...(p.traps || []),
-            ...(p.emblems || []).map(e => e.title + ' ' + e.desc)
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function buildDrillQuestion() {
-      ui.drillAnswered = null;
-      if (ui.drillMode === 'guess') {
-        const target = D.PHARMAMONS[Math.floor(Math.random() * D.PHARMAMONS.length)];
-        const pool = D.PHARMAMONS.filter(p => p.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        ui.drillQ = { kind: 'guess', target, opts: [target, ...pool].sort(() => Math.random() - 0.5) };
-      } else if (ui.drillMode === 'boss') {
-        const boss = D.BOSSES[Math.floor(Math.random() * D.BOSSES.length)];
-        const rightId = boss.counters[Math.floor(Math.random() * boss.counters.length)];
-        const rightDrug = D.byId[rightId];
-        const traps = (boss.trapIds || []).map(id => D.byId[id]).filter(Boolean);
-        const others = D.PHARMAMONS.filter(p => !boss.counters.includes(p.id) && !boss.trapIds.includes(p.id)).sort(() => Math.random() - 0.5);
-        ui.drillQ = { kind: 'boss', boss, rightDrug, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
-      } else {
-        const rival = D.RIVALS[Math.floor(Math.random() * D.RIVALS.length)];
-        const others = D.RIVALS.filter(r => r.id !== rival.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        ui.drillQ = { kind: 'rival', rival, opts: [rival, ...others].sort(() => Math.random() - 0.5) };
-      }
+    function renderMapTab() {
+      const mapHtml = MAP ? MAP.renderMapCardHTML(S, { mode: 'dex', zoomCountry: ui.zoomCountry }) : '';
+      return `
+        ${mapHtml}
+        ${renderMasterSpectrumHTML()}
+        <section class="pm-spec-panel">
+          <div class="pm-spec-hd">
+            <div>
+              <span class="pm-map-pill" style="color:#fbbf24;border-color:rgba(251,191,36,0.45)">FOCUSED RESISTANCE &amp; COMMON BUG SUB-TABLES</span>
+              <h3 style="margin:4px 0 0;font-size:0.9rem">ตารางย่อยเจาะลึกเชื้อดื้อยา &amp; การขยับยาเมื่อดื้อ 1st-Line</h3>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="pm-map-act ${ui.subTable === 'cre_gn' ? 'is-on' : ''}" data-subtbl="cre_gn">1. CRE / MDR Gram-</button>
+              <button type="button" class="pm-map-act ${ui.subTable === 'staph_gp' ? 'is-on' : ''}" data-subtbl="staph_gp">2. MSSA → MRSA → VRE</button>
+              <button type="button" class="pm-map-act ${ui.subTable === 'common_traps' ? 'is-on' : ''}" data-subtbl="common_traps">3. เชื้อออกสอบ &amp; กับดัก</button>
+            </div>
+          </div>
+          ${renderSubTableBodyHTML(ui.subTable)}
+        </section>`;
     }
 
     function renderDexTab() {
       const organs = Array.from(new Set(Object.values(D.SE_EMBLEMS).map(e => e.organ)));
-      const list = filteredDrugs();
-      const mapHtml = window.PHARMAMON_MAP
-        ? window.PHARMAMON_MAP.renderMapCardHTML(S, { mode: 'dex' })
-        : '';
+      const sys = SYSTEMS.find(s => s.id === ui.system);
+      const q = ui.q.trim().toLowerCase();
+      const list = D.PHARMAMONS.filter(p => {
+        if (sys && sys.groups && !sys.groups.includes(p.group)) return false;
+        if (ui.subGroup !== 'all' && p.group !== ui.subGroup) return false;
+        if (ui.mastery === 'done' && !isMastered(p.id)) return false;
+        if (ui.mastery === 'todo' && isMastered(p.id)) return false;
+        if (ui.organ !== 'all' && !(p.emblems || []).some(e => D.SE_EMBLEMS[e.type]?.organ === ui.organ)) return false;
+        if (q && ![p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.pearls, ...(p.kills || []), ...(p.traps || [])].join(' ').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grouped = SECTORS.map(sec => {
+        const items = list.filter(p => p.group === sec.id);
+        if (!items.length) return '';
+        const isCol = !!ui.collapsed[sec.id];
+        const done = items.filter(p => isMastered(p.id)).length;
+        return `
+          <div class="pm-sec-block">
+            <button type="button" class="pm-sec-hdr" data-tog-sec="${sec.id}" style="--sec-color:${sec.color}">
+              <strong>${esc(sec.name)} <span style="font-weight:400;opacity:.72">(${items.length} ตัว)</span></strong>
+              <span style="font-family:monospace;font-size:0.78rem;color:#5eead4">${done}/${items.length} ${isCol ? '▸' : '▾'}</span>
+            </button>
+            ${isCol ? '' : `<div class="pm-grid-6 ${ui.compact6 ? '' : 'is-relaxed'}">${items.map(cardHTML).join('')}</div>`}
+          </div>`;
+      }).join('');
+
       return `
-        ${mapHtml}
+        <div class="pm-session-bar">
+          ${SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
+        </div>
         <div class="pm-filters">
-          <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, โรค/เชื้อ (เช่น MRSA, Asthma, Anaphylaxis), SE…" value="${esc(ui.q)}">
+          <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, เชื้อ/โรค (MRSA, Asthma, VTE), SE…" value="${esc(ui.q)}">
           <select class="pm-select" id="pmOrgan">
             <option value="all">อวัยวะ/SE: ทั้งหมด</option>
             ${organs.map(o => `<option value="${esc(o)}" ${ui.organ === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
@@ -188,57 +432,83 @@
           </select>
         </div>
         <div class="pm-chip-row">
-          ${D.DRUG_GROUPS.map(g => `<button class="pm-chip ${ui.group === g.id ? 'active' : ''}" data-group="${g.id}">${esc(g.label)}</button>`).join('')}
+          <button type="button" class="pm-chip ${ui.subGroup === 'all' ? 'active' : ''}" data-sub="all">ทุกโซนย่อย (${list.length})</button>
+          ${SECTORS.map(s => `<button type="button" class="pm-chip ${ui.subGroup === s.id ? 'active' : ''}" data-sub="${s.id}">${esc(s.short)}</button>`).join('')}
         </div>
-        ${list.length
-          ? `<div class="pm-grid">${list.map(battleCardHTML).join('')}</div>`
-          : `<p class="empty">ไม่พบ Pharmamon ที่ตรงกับตัวกรอง ลองล้างคำค้นหาดูครับ</p>`}
-      `;
+        ${grouped || '<p class="empty">ไม่พบ Pharmamon ที่ตรงกับตัวกรอง ลองล้างคำค้นหาดูครับ</p>'}`;
     }
 
     function renderEvoTab() {
-      const dark = isPmDark();
-      return D.EVO_CHAINS.map(ch => {
-        const isOpen = !!ui.openEvo[ch.id];
-        return `
-        <div class="pm-evo-chain" data-meadow="${dark ? 'dark' : 'light'}">
-          <div class="pm-meadow-bg" aria-hidden="true">${ART.renderMeadowBackdropSVG ? ART.renderMeadowBackdropSVG(dark) : ''}</div>
-          <div class="pm-evo-head">
-            <div class="pm-evo-title-wrap">
-              <strong>${esc(ch.title)}</strong>
-              <span class="pm-hero-sub">${esc(ch.desc)}</span>
-            </div>
-            ${ch.moa ? `<button type="button" class="pm-moa-btn ${isOpen ? 'open' : ''}" data-evo-toggle="${ch.id}">${isOpen ? '− ซ่อนกลไก' : '+ กลไก & จุดจำ'}</button>` : ''}
+      const evoBg = S.pokedrugEvoBg || 'twilight';
+      const isLight = evoBg === 'sunlit' || evoBg === 'pastel';
+      const sys = SYSTEMS.find(s => s.id === ui.system);
+      const chains = D.EVO_CHAINS.filter(ch => !sys || !sys.groups || ch.members.some(id => D.byId[id] && sys.groups.includes(D.byId[id].group)));
+
+      return `
+        <div class="pm-session-bar" style="justify-content:space-between">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            ${SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
           </div>
-          ${isOpen && ch.moa ? `
-            <div class="pm-moa-panel">
-              <div class="pm-moa-row"><strong>กลไกการออกฤทธิ์ (MOA):</strong> ${esc(ch.moa)}</div>
-              ${(ch.keyPoints && ch.keyPoints.length) ? `
-                <div class="pm-moa-pts">
-                  <strong>สิ่งที่ควรรู้ / จุดออกสอบ:</strong>
-                  <ul>${ch.keyPoints.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
-                </div>
-              ` : ''}
-            </div>
-          ` : ''}
-          <div class="pm-evo-grid-4">
-            ${ch.members.map((id, i) => {
-              const p = D.byId[id];
-              if (!p) return '';
-              const hasNext = i < ch.members.length - 1;
-              return `<div class="pm-evo-slot">${battleCardHTML(p)}${hasNext ? '<span class="pm-evo-arrow">→</span>' : ''}</div>`;
-            }).join('')}
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+            <span style="font-size:0.72rem;opacity:.75">ฉากหลัง:</span>
+            ${[['twilight','Twilight (มืด)'],['emerald','Emerald Spire (มืด)'],['sunlit','Sunlit Valley (สว่าง)'],['pastel','Pastel Sky (สว่าง)']].map(([k,l]) =>
+              `<button type="button" class="pm-chip ${evoBg === k ? 'active' : ''}" data-evobg="${k}">${l}</button>`
+            ).join('')}
           </div>
         </div>
-      `;
-      }).join('');
+        ${chains.map(ch => {
+          const isOpen = !!ui.openEvo[ch.id];
+          return `
+            <div class="pm-evo-chain ${isLight ? 'is-light-bg' : ''}" data-meadow="${isLight ? 'light' : 'dark'}">
+              <div class="pm-meadow-bg" aria-hidden="true">${renderEvoBgSVG(evoBg)}</div>
+              <div class="pm-evo-head">
+                <div class="pm-evo-title-wrap">
+                  <strong>${esc(ch.title)}</strong>
+                  <span class="pm-hero-sub">${esc(ch.desc)}</span>
+                </div>
+                ${ch.moa ? `<button type="button" class="pm-moa-btn ${isOpen ? 'open' : ''}" data-evo-toggle="${ch.id}">${isOpen ? '− ซ่อนกลไก' : '+ กลไก & จุดจำ'}</button>` : ''}
+              </div>
+              ${isOpen && ch.moa ? `
+                <div class="pm-moa-panel">
+                  <div class="pm-moa-row"><strong>กลไก (MOA):</strong> ${esc(ch.moa)}</div>
+                  ${(ch.keyPoints && ch.keyPoints.length) ? `<div class="pm-moa-pts"><strong>จุดออกสอบ:</strong><ul>${ch.keyPoints.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul></div>` : ''}
+                </div>` : ''}
+              <div class="pm-evo-grid-6 ${ui.compact6 ? '' : 'is-relaxed'}">
+                ${ch.members.map((id, i) => {
+                  const p = D.byId[id];
+                  if (!p) return '';
+                  return `<div class="pm-evo-slot">${cardHTML(p)}${i < ch.members.length - 1 ? '<span class="pm-evo-arrow">→</span>' : ''}</div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('')}`;
     }
 
     function renderBossesTab() {
       return `
-        <h2 class="pm-section-title">บอสเชื้อดื้อยา (Disney Villains · ${D.BOSSES.length} ตัว พร้อมกล้องจุลทรรศน์ &amp; จานเพาะเชื้อ)</h2>
-        <div class="pm-boss-grid">
-          ${D.BOSSES.map((b, i) => bossCardHTML(b, i)).join('')}
+        <h2 class="pm-section-title">บอสเชื้อดื้อยา (Disney Villains · ${D.BOSSES.length} ตัว · คลิกดูเกราะดื้อยา 3 ขั้น &amp; ตารางย่อย)</h2>
+        <div class="pm-grid-6 ${ui.compact6 ? '' : 'is-relaxed'}">
+          ${D.BOSSES.map((b, i) => {
+            const prog = BOSS_PROGRESSION[b.id];
+            return `
+              <div class="pm-card" data-open-boss="${b.id}" style="--sec-color:#f43f5e;--card-accent:linear-gradient(90deg,#f43f5e,#a855f7)">
+                <div class="pm-card-top">
+                  <span class="pm-card-num">B${i + 1}</span>
+                  <div class="pm-boss-stage">
+                    ${prog ? `<div class="pm-boss-flank left" title="${esc(prog.tiers[0].lbl)}">${renderArmoredBossSVG(ART, b, 0)}</div>` : ''}
+                    <div class="pm-boss-main">${renderArmoredBossSVG(ART, b, prog ? 1 : 0)}</div>
+                    ${prog ? `<div class="pm-boss-flank right" title="${esc(prog.tiers[2].lbl)}">${renderArmoredBossSVG(ART, b, 2)}</div>` : ''}
+                    ${prog ? `<span class="pm-boss-tier-badge">${esc(prog.tiers.map(t => t.lbl.split(' ')[0]).join(' → '))}</span>` : ''}
+                  </div>
+                </div>
+                <div class="pm-card-ft">
+                  <div style="min-width:0">
+                    <div class="pm-card-name">${esc(b.name)}</div>
+                    <div class="pm-card-sub" style="color:#fda4af">${esc(b.bug)}</div>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
         </div>
 
         <h2 class="pm-section-title">Tag-Team (จับคู่ลงสนามปราบบอส)</h2>
@@ -254,11 +524,10 @@
                   <span class="pm-vs-badge">VS</span>
                   <div class="pm-mini-svg">${boss ? ART.renderBossSVG(boss) : ''}</div>
                 </div>
-                <div style="font-weight:700;font-size:.9rem">${esc(t.drugNames)}</div>
-                <div class="pm-hero-sub" style="margin:2px 0 6px">${esc(t.title)}</div>
-                <div style="font-size:.82rem;line-height:1.45">${esc(t.why)}</div>
-              </div>
-            `;
+                <div style="font-weight:700;font-size:.88rem">${esc(t.drugNames)}</div>
+                <div class="pm-hero-sub" style="margin:2px 0 5px">${esc(t.title)}</div>
+                <div style="font-size:.8rem;line-height:1.45">${esc(t.why)}</div>
+              </div>`;
           }).join('')}
         </div>
 
@@ -271,105 +540,88 @@
                 <div class="pm-duo-visual">
                   <div class="pm-mini-svg">${d ? ART.renderPharmamonSVG(d, { showHalo: false }) : ''}</div>
                   <span class="pm-vs-badge">ห้ามคู่!</span>
-                  <div style="font-weight:700;font-size:.88rem;max-width:130px;text-align:center">${esc(r.rightLabel)}</div>
+                  <div style="font-weight:700;font-size:.85rem;max-width:130px;text-align:center">${esc(r.rightLabel)}</div>
                 </div>
-                <div style="font-weight:700;font-size:.9rem;color:#f43f5e">${esc(r.danger)}</div>
-                <div class="pm-hero-sub" style="margin:2px 0 6px">${esc(r.leftLabel)} vs ${esc(r.rightLabel)} · ${esc(r.type)}</div>
-                <div style="font-size:.82rem;line-height:1.45">${esc(r.why)}</div>
-              </div>
-            `;
+                <div style="font-weight:700;font-size:.88rem;color:#fb7185">${esc(r.danger)}</div>
+                <div class="pm-hero-sub" style="margin:2px 0 5px">${esc(r.leftLabel)} vs ${esc(r.rightLabel)}</div>
+                <div style="font-size:.8rem;line-height:1.45">${esc(r.why)}</div>
+              </div>`;
           }).join('')}
-        </div>
-      `;
+        </div>`;
+    }
+
+    function buildDrillQuestion() {
+      ui.drillAnswered = null;
+      if (ui.drillMode === 'guess') {
+        const target = D.PHARMAMONS[Math.floor(Math.random() * D.PHARMAMONS.length)];
+        const pool = D.PHARMAMONS.filter(p => p.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        ui.drillQ = { kind: 'guess', target, opts: [target, ...pool].sort(() => Math.random() - 0.5) };
+      } else if (ui.drillMode === 'boss') {
+        const boss = D.BOSSES[Math.floor(Math.random() * D.BOSSES.length)];
+        const rightDrug = D.byId[boss.counters[0]];
+        const traps = (boss.trapIds || []).map(id => D.byId[id]).filter(Boolean);
+        const others = D.PHARMAMONS.filter(p => !boss.counters.includes(p.id) && !boss.trapIds.includes(p.id)).sort(() => Math.random() - 0.5);
+        ui.drillQ = { kind: 'boss', boss, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
+      } else {
+        const rival = D.RIVALS[Math.floor(Math.random() * D.RIVALS.length)];
+        const others = D.RIVALS.filter(r => r.id !== rival.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        ui.drillQ = { kind: 'rival', rival, opts: [rival, ...others].sort(() => Math.random() - 0.5) };
+      }
     }
 
     function renderDrillTab() {
       if (!ui.drillQ) buildDrillQuestion();
       const q = ui.drillQ;
       let body = '';
-
       if (q.kind === 'guess') {
         const p = q.target;
         body = `
           <div style="text-align:center">
             <div style="font-size:.84rem;color:var(--muted)">ทายชื่อยาจากรูปร่าง &amp; อวัยวะ/SE เรืองแสงบนตัวน้อง</div>
-            <div style="width:200px;height:200px;margin:8px auto">${ART.renderPharmamonSVG(p)}</div>
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px">
-              ${(p.emblems || []).map(e => `<span class="pm-se-dot">${esc(e.title)}</span>`).join('')}
-            </div>
+            <div style="width:190px;height:190px;margin:8px auto">${ART.renderPharmamonSVG(p, { isDark: true })}</div>
           </div>
           <div class="pm-drill-opts">
             ${q.opts.map(o => {
               let cls = '';
-              if (ui.drillAnswered) {
-                if (o.id === p.id) cls = 'correct';
-                else if (o.id === ui.drillAnswered) cls = 'wrong';
-              }
+              if (ui.drillAnswered) { if (o.id === p.id) cls = 'correct'; else if (o.id === ui.drillAnswered) cls = 'wrong'; }
               return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.name)}<div style="font-size:.74rem;font-weight:400;color:var(--muted)">${esc(o.mech)}</div></button>`;
             }).join('')}
           </div>
-          ${ui.drillAnswered ? `
-            <div class="pm-feedback ${ui.drillAnswered === p.id ? 'ok' : 'bad'}">
-              <strong>${ui.drillAnswered === p.id ? 'ถูกต้อง!' : 'ยังไม่ถูก — คำตอบคือ ' + esc(p.name)}</strong><br>
-              ${esc(p.pearls)}
-            </div>
-          ` : ''}
-        `;
+          ${ui.drillAnswered ? `<div class="pm-feedback ${ui.drillAnswered === p.id ? 'ok' : 'bad'}"><strong>${ui.drillAnswered === p.id ? 'ถูกต้อง!' : 'คำตอบคือ ' + esc(p.name)}</strong><br>${esc(p.pearls)}</div>` : ''}`;
       } else if (q.kind === 'boss') {
         const b = q.boss;
-        const isCorrect = ui.drillAnswered && b.counters.includes(ui.drillAnswered);
-        const isTrap = ui.drillAnswered && b.trapIds.includes(ui.drillAnswered);
+        const ok = ui.drillAnswered && b.counters.includes(ui.drillAnswered);
         body = `
           <div style="text-align:center">
-            <div style="font-weight:700;color:${b.accent}">BOSS: ${esc(b.name)} — ${esc(b.bug)}</div>
-            <div style="width:180px;height:180px;margin:6px auto">${ART.renderBossSVG(b)}</div>
-            <div style="font-size:.86rem;line-height:1.5;margin-bottom:8px">${esc(b.scenario)}</div>
+            <div style="font-weight:700;color:${b.accent || '#fb7185'}">BOSS: ${esc(b.name)} — ${esc(b.bug)}</div>
+            <div style="width:175px;height:175px;margin:6px auto">${ART.renderBossSVG(b, { isDark: true })}</div>
+            <div style="font-size:.85rem;line-height:1.5;margin-bottom:8px">${esc(b.scenario)}</div>
           </div>
           <div class="pm-drill-opts">
             ${q.opts.map(o => {
               let cls = '';
-              if (ui.drillAnswered) {
-                if (b.counters.includes(o.id)) cls = 'correct';
-                else if (o.id === ui.drillAnswered) cls = 'wrong';
-              }
+              if (ui.drillAnswered) { if (b.counters.includes(o.id)) cls = 'correct'; else if (o.id === ui.drillAnswered) cls = 'wrong'; }
               return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.name)}<div style="font-size:.74rem;font-weight:400;color:var(--muted)">${esc(o.pkmRef)} · ${esc(o.mech)}</div></button>`;
             }).join('')}
           </div>
-          ${ui.drillAnswered ? `
-            <div class="pm-feedback ${isCorrect ? 'ok' : 'bad'}">
-              <strong>${isCorrect ? 'ปราบบอสสำเร็จ!' : (isTrap ? 'ติดกับดักข้อสอบ!' : 'ยังไม่ตรงจุดอ่อนบอส')}</strong><br>
-              ตัวแก้ทาง: <b>${esc(b.counterLabel)}</b><br>
-              ${esc(b.trapReason)}
-            </div>
-          ` : ''}
-        `;
+          ${ui.drillAnswered ? `<div class="pm-feedback ${ok ? 'ok' : 'bad'}"><strong>${ok ? 'ปราบบอสสำเร็จ!' : 'ยังไม่ตรงจุดอ่อนบอส'}</strong><br>ตัวแก้ทาง: <b>${esc(b.counterLabel)}</b><br>${esc(b.trapReason)}</div>` : ''}`;
       } else {
         const r = q.rival;
         const d = D.byId[r.drugId];
         body = `
           <div style="text-align:center">
             <div style="font-size:.84rem;color:var(--muted)">คู่ปรับ / ข้อห้ามใช้ร่วมกันของ <b>${esc(r.leftLabel)}</b> คือข้อใด?</div>
-            <div style="width:175px;height:175px;margin:8px auto">${d ? ART.renderPharmamonSVG(d) : ''}</div>
+            <div style="width:170px;height:170px;margin:8px auto">${d ? ART.renderPharmamonSVG(d, { isDark: true }) : ''}</div>
           </div>
           <div class="pm-drill-opts">
             ${q.opts.map(o => {
               let cls = '';
-              if (ui.drillAnswered) {
-                if (o.id === r.id) cls = 'correct';
-                else if (o.id === ui.drillAnswered) cls = 'wrong';
-              }
+              if (ui.drillAnswered) { if (o.id === r.id) cls = 'correct'; else if (o.id === ui.drillAnswered) cls = 'wrong'; }
               return `<button class="pm-opt-btn ${cls}" data-ans="${o.id}" ${ui.drillAnswered ? 'disabled' : ''}>${esc(o.rightLabel)}<div style="font-size:.74rem;font-weight:400;color:var(--muted)">${esc(o.danger)}</div></button>`;
             }).join('')}
           </div>
-          ${ui.drillAnswered ? `
-            <div class="pm-feedback ${ui.drillAnswered === r.id ? 'ok' : 'bad'}">
-              <strong>${ui.drillAnswered === r.id ? 'แม่นมาก!' : 'คำตอบคือ ' + esc(r.rightLabel) + ' (' + esc(r.danger) + ')'}</strong><br>
-              ${esc(r.why)}
-            </div>
-          ` : ''}
-        `;
+          ${ui.drillAnswered ? `<div class="pm-feedback ${ui.drillAnswered === r.id ? 'ok' : 'bad'}"><strong>${ui.drillAnswered === r.id ? 'แม่นมาก!' : 'คำตอบคือ ' + esc(r.rightLabel)}</strong><br>${esc(r.why)}</div>` : ''}`;
       }
-
       return `
         <div class="pm-chip-row" style="justify-content:center">
           <button class="pm-chip ${ui.drillMode === 'guess' ? 'active' : ''}" data-dmode="guess">1. ทายยาจากภาพ &amp; SE</button>
@@ -382,8 +634,7 @@
             <button class="pm-chip" id="pmNextQ">ข้อถัดไป →</button>
           </div>
           ${body}
-        </div>
-      `;
+        </div>`;
     }
 
     function renderModal() {
@@ -391,117 +642,119 @@
       const p = D.byId[ui.modalId];
       if (!p) return '';
       const m = isMastered(p.id);
-      const gm = GROUP_STYLE[p.group] || GROUP_STYLE.cellwall;
+      const sec = SECTOR_BY_ID[p.group] || { name: p.group, color: '#2dd4bf' };
       const embs = p.emblems || [];
       const activeEmb = embs[ui.activeEmbIdx] || embs[0] || null;
       const chain = D.EVO_CHAINS.find(c => c.id === p.evoChain);
-      const teams = (p.tagTeams || []).map(id => D.TAG_TEAMS.find(t => t.id === id)).filter(Boolean);
-      const rivals = (p.rivals || []).map(id => D.RIVALS.find(r => r.id === id)).filter(Boolean);
-
       return `
         <div class="pm-modal-backdrop" id="pmBackdrop">
           <div class="pm-modal" role="dialog" aria-modal="true">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-              <span style="font-size:.75rem;font-weight:800;letter-spacing:.08em;color:#fcd34d">#${esc(p.num)} · ${esc(gm.rarity)}</span>
-              <button class="pm-tab" id="pmCloseModal" aria-label="ปิด">✕</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span style="font-size:.75rem;font-weight:800;letter-spacing:.06em;color:${sec.color}">#${esc(p.num)} · ${esc(sec.name)}</span>
+              <button class="pm-map-act" id="pmCloseModal" aria-label="ปิด">✕ ปิด</button>
             </div>
-
             <div class="pm-showcase-grid">
-              <!-- LEFT: Tilted Name Ribbon + Mastery + Exam Pearl -->
               <div>
-                <div class="pm-ribbon" style="background:${gm.ribbon}">
-                  <div style="font-size:1.1rem;font-weight:800;line-height:1.2">${esc(p.name)}</div>
-                  <div style="font-size:.72rem;font-weight:700;opacity:.92">${esc(p.mech)} · ${esc(p.evoLabel)}</div>
-                </div>
-                <div style="margin:8px 0 12px;font-size:.8rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
-
-                <div class="pm-stat-panel">
-                  <div style="font-weight:700;margin-bottom:4px">จุดจำออกสอบ</div>
-                  <div>${esc(p.pearls)}</div>
-                </div>
-
-                <div class="pm-stat-panel">
-                  <strong>PK / ปรับโดส:</strong> ${esc(p.pk)}
-                  ${p.partner ? `<div style="margin-top:6px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}
-                </div>
-
+                <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
+                <div style="font-size:.75rem;color:#5eead4;margin:3px 0 7px">${esc(p.mech)} · ${esc(p.evoLabel)}</div>
+                <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+                <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
+                <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
                 <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="width:100%">${m ? '✓ จำได้แล้ว (Mastered)' : '★ ติ๊กจำได้แล้ว'}</button>
               </div>
-
-              <!-- CENTER: Large Character Stage with Clickable On-Body SE -->
               <div style="text-align:center">
-                <div style="width:230px;height:230px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true, isDark: isPmDark() })}</div>
-                <div style="font-size:.74rem;opacity:.75;margin-top:4px">คลิกที่อวัยวะลายเส้นบนตัวน้อง หรือปุ่มฝั่งขวา</div>
+                <div style="width:210px;height:210px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true })}</div>
+                <div style="font-size:.72rem;opacity:.75;margin-top:4px">คลิกอวัยวะลายเส้นบนตัวน้อง หรือปุ่มขวา</div>
               </div>
-
-              <!-- RIGHT: Hex SE Ability Slots + Spectrum & Traps -->
               <div>
-                <div style="font-size:.74rem;font-weight:800;letter-spacing:.06em;opacity:.75;margin-bottom:6px">HALLMARK SE / PK GIMMICKS</div>
                 <div class="pm-hex-row">
                   ${embs.map((e, i) => `
                     <button class="pm-hex-btn ${i === ui.activeEmbIdx ? 'active' : ''}" data-emb-btn="${i}" title="${esc(e.title)}">
                       ${ART.lineIconSVG(e.type)}
-                      <span style="font-size:9px;font-weight:700;max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(D.SE_EMBLEMS[e.type]?.short || e.type)}</span>
-                    </button>
-                  `).join('')}
+                      <span style="font-size:8.5px;font-weight:700;max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(D.SE_EMBLEMS[e.type]?.short || e.type)}</span>
+                    </button>`).join('')}
                 </div>
-                ${activeEmb ? `
-                  <div class="pm-stat-panel" style="border-color:rgba(253,224,71,0.45)">
-                    <div style="display:flex;align-items:center;gap:6px;font-weight:800;color:#fcd34d;margin-bottom:3px">
-                      ${ART.lineIconSVG(activeEmb.type)}<span>${esc(activeEmb.title)}</span>
-                    </div>
-                    <div>${esc(activeEmb.desc)}</div>
-                  </div>
-                ` : ''}
-
-                <div class="pm-stat-panel" style="border-color:rgba(52,211,153,0.4)">
-                  <strong style="color:#34d399">✓ เชื้อที่ฆ่าได้ / ข้อบ่งใช้เด่น</strong>
-                  <ul>${(p.kills || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul>
-                </div>
-                <div class="pm-stat-panel" style="border-color:rgba(244,63,94,0.4)">
-                  <strong style="color:#fb7185">✕ ไม่คลุม / กับดักข้อสอบ</strong>
-                  <ul>${(p.traps || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-                </div>
-
+                ${activeEmb ? `<div class="pm-stat-panel" style="border-color:rgba(253,224,71,0.45)"><strong style="color:#fcd34d">${esc(activeEmb.title)}</strong><div>${esc(activeEmb.desc)}</div></div>` : ''}
+                <div class="pm-stat-panel" style="border-color:rgba(52,211,153,0.4)"><strong style="color:#34d399">✓ เชื้อที่ฆ่าได้ / ข้อบ่งใช้เด่น</strong><ul>${(p.kills || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>
+                <div class="pm-stat-panel" style="border-color:rgba(244,63,94,0.4)"><strong style="color:#fb7185">✕ ไม่คลุม / กับดักข้อสอบ</strong><ul>${(p.traps || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
                 ${chain && chain.members.length > 1 ? `
-                  <div style="margin-top:8px">
-                    <div style="font-size:.74rem;font-weight:700;opacity:.75;margin-bottom:4px">สายวิวัฒนาการ (${esc(chain.title)})</div>
-                    <div class="pm-chip-row" style="margin:0">
-                      ${chain.members.map(id => {
+                  <div style="margin-top:6px">
+                    <div style="font-size:.7rem;opacity:.72">สายวิวัฒนาการ (คลิกตัวที่ลอยอยู่เพื่อสลับดู)</div>
+                    <div class="pm-evo-float-row">
+                      ${chain.members.map((id, idx) => {
                         const sib = D.byId[id];
-                        return sib ? `<button class="pm-chip ${id === p.id ? 'active' : ''}" data-jump-id="${id}">${esc(sib.name)}</button>` : '';
+                        if (!sib) return '';
+                        return `<button type="button" class="pm-evo-float-mon ${id === p.id ? 'is-cur' : ''}" data-jump-id="${id}" style="animation-delay:-${(idx * 0.45).toFixed(2)}s" title="${esc(sib.name)} (${esc(sib.pkmRef)})">${ART.renderPharmamonSVG(sib, { isDark: true, showEmblems: false, showHalo: false })}</button>`;
                       }).join('')}
                     </div>
-                  </div>
-                ` : ''}
-
-                ${teams.length ? `<div style="margin-top:8px;font-size:.78rem"><strong>Tag-Team:</strong> ${teams.map(t => `<span class="pm-se-dot">${esc(t.drugNames)}</span>`).join(' ')}</div>` : ''}
-                ${rivals.length ? `<div style="margin-top:4px;font-size:.78rem"><strong>Rivals:</strong> ${rivals.map(r => `<span class="pm-se-dot" style="color:#fb7185">${esc(r.rightLabel)} (${esc(r.danger)})</span>`).join(' ')}</div>` : ''}
+                  </div>` : ''}
               </div>
             </div>
           </div>
-        </div>
-      `;
+        </div>`;
+    }
+
+    function renderBossModal() {
+      if (!ui.bossModalId) return '';
+      const b = D.bossById[ui.bossModalId];
+      if (!b) return '';
+      const prog = BOSS_PROGRESSION[b.id];
+      const labs = b.labCircles || [];
+      return `
+        <div class="pm-modal-backdrop" id="pmBossBackdrop">
+          <div class="pm-modal" style="max-width:940px" role="dialog" aria-modal="true">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+              <span style="font-size:.82rem;font-weight:800;color:#fb7185">VILLAIN PROFILE · ${esc(b.name)} — ${esc(b.bug)}</span>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="pm-map-act is-on" data-drill-this-boss="${b.id}">ลองสู้บอสนี้ใน Drill →</button>
+                <button type="button" class="pm-map-act" id="pmCloseBossModal">✕ ปิด</button>
+              </div>
+            </div>
+            ${prog ? `
+              <div style="font-size:.78rem;color:#5eead4;font-weight:700;margin-bottom:6px">วิวัฒนาการความดื้อยา (ยิ่งดื้อยา เกราะ &amp; อาวุธยิ่งแกร่ง)</div>
+              <div class="pm-armor-row">
+                ${prog.tiers.map(t => `
+                  <div class="pm-armor-tier ${t.armor === 2 ? 'is-max' : ''}">
+                    <div class="pm-armor-svg">${renderArmoredBossSVG(ART, b, t.armor)}</div>
+                    <div style="font-weight:800;font-size:.82rem">${esc(t.lbl)}</div>
+                    <div style="font-size:.7rem;opacity:.8;margin-top:2px">${esc(t.sub)}</div>
+                  </div>`).join('')}
+              </div>` : `<div style="width:140px;height:140px;margin:0 auto 10px">${ART.renderBossSVG(b, { isDark: true })}</div>`}
+            <div class="pm-stat-panel">
+              <strong style="color:#fbbf24">สถานการณ์ข้อสอบ:</strong> ${esc(b.scenario)}<br>
+              <strong style="color:#34d399">ตัวแก้ทาง:</strong> ${esc(b.counterLabel)} · <strong style="color:#fb7185">กับดัก:</strong> ${esc(b.trapReason)}
+            </div>
+            ${labs.length ? `
+              <div class="pm-lab-strip" style="border-radius:10px;margin-bottom:10px">
+                ${labs.map(l => `<div class="pm-lab-item">${ART.renderLabCircleSVG ? ART.renderLabCircleSVG(l) : ''}<div class="pm-lab-lbl">${esc(l.label)}</div><div class="pm-lab-sub">${esc(l.sub)}</div></div>`).join('')}
+              </div>` : ''}
+            ${prog && prog.subTable ? `
+              <div style="margin-top:8px">
+                <div style="font-size:.78rem;color:#38bdf8;font-weight:700;margin-bottom:6px">ตารางย่อยเปรียบเทียบยาแก้ทางสำหรับบอสนี้ (พร้อมหัวโปเกม่อน)</div>
+                ${renderSubTableBodyHTML(prog.subTable)}
+              </div>` : ''}
+          </div>
+        </div>`;
     }
 
     function paint() {
       const st = masteryStats();
       let content = '';
-      if (ui.tab === 'dex') content = renderDexTab();
+      if (ui.tab === 'map') content = renderMapTab();
+      else if (ui.tab === 'dex') content = renderDexTab();
       else if (ui.tab === 'evo') content = renderEvoTab();
       else if (ui.tab === 'bosses') content = renderBossesTab();
       else content = renderDrillTab();
 
-      const pmDark = isPmDark();
       container.innerHTML = `
-        <div class="pm-wrap">
+        <div class="pm-wrap pm-nexus-theme">
           <div class="pm-hero">
             <div>
-              <h1>Pokedrug <span class="pm-hero-sub">Antimicrobials · Resp · CNS · Repro/Endo · ${D.PHARMAMONS.length} Cards</span></h1>
+              <h1>POKEDRUG NEXUS <span class="pm-hero-sub">${D.PHARMAMONS.length} Drugs · 11 Countries + 5 Standby · Spectrum &amp; Armored Villains</span></h1>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <button type="button" class="pm-tab" id="pmThemeToggle" title="สลับสีฉากหลังทุ่งหญ้าในกล่อง Evolution (ไม่เปลี่ยนพื้นหลังส่วนอื่นของเว็บ)">
-                ${pmDark ? 'Box: Dark Meadow' : 'Box: Light Meadow'}
+              <button type="button" class="pm-map-act ${ui.compact6 ? 'is-on' : ''}" id="pmToggle6">
+                ${ui.compact6 ? '⊞ ย่อการ์ด: 6 ตัว/แถว' : '⊞ การ์ดปกติ: 4 ตัว/แถว'}
               </button>
               <div class="pm-progress-pill" title="ความจำ Pokedrug (ซิงก์อัตโนมัติในบัญชีของคุณ)">
                 <span>จำได้ <b>${st.done}/${st.total}</b> (${st.pct}%)</span>
@@ -511,40 +764,49 @@
           </div>
 
           <div class="pm-tabs">
+            <button class="pm-tab ${ui.tab === 'map' ? 'active' : ''}" data-tab="map">Map &amp; Spectrum</button>
             <button class="pm-tab ${ui.tab === 'dex' ? 'active' : ''}" data-tab="dex">Pokedrug Dex (${D.PHARMAMONS.length})</button>
-            <button class="pm-tab ${ui.tab === 'evo' ? 'active' : ''}" data-tab="evo">Evolution Tree</button>
-            <button class="pm-tab ${ui.tab === 'bosses' ? 'active' : ''}" data-tab="bosses">Boss · Tag-Team · Rivals</button>
+            <button class="pm-tab ${ui.tab === 'evo' ? 'active' : ''}" data-tab="evo">Evolution Tree (${D.EVO_CHAINS.length})</button>
+            <button class="pm-tab ${ui.tab === 'bosses' ? 'active' : ''}" data-tab="bosses">Villains · Tag-Team · Rivals</button>
             <button class="pm-tab ${ui.tab === 'drill' ? 'active' : ''}" data-tab="drill">Active Recall Drills</button>
           </div>
 
           ${content}
           ${renderModal()}
-        </div>
-      `;
+          ${renderBossModal()}
+        </div>`;
       bind();
     }
 
     function bind() {
-      const thBtn = container.querySelector('#pmThemeToggle');
-      if (thBtn) {
-        thBtn.onclick = () => {
-          S.pokedrugTheme = isPmDark() ? 'light' : 'dark';
-          saveState();
-          paint();
-        };
-      }
+      const t6 = container.querySelector('#pmToggle6');
+      if (t6) t6.onclick = () => { ui.compact6 = !ui.compact6; paint(); };
       container.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
         ui.tab = b.dataset.tab;
         if (ui.tab === 'drill' && !ui.drillQ) buildDrillQuestion();
         paint();
       });
+      container.querySelectorAll('[data-spec-f]').forEach(b => b.onclick = () => { ui.specFilter = b.dataset.specF; paint(); });
+      container.querySelectorAll('[data-subtbl]').forEach(b => b.onclick = () => { ui.subTable = b.dataset.subtbl; paint(); });
+      container.querySelectorAll('[data-sys]').forEach(b => b.onclick = () => { ui.system = b.dataset.sys; ui.subGroup = 'all'; paint(); });
+      container.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { ui.subGroup = b.dataset.sub; paint(); });
+      container.querySelectorAll('[data-tog-sec]').forEach(b => b.onclick = () => { ui.collapsed[b.dataset.togSec] = !ui.collapsed[b.dataset.togSec]; paint(); });
+      container.querySelectorAll('[data-evobg]').forEach(b => b.onclick = () => {
+        S.pokedrugEvoBg = b.dataset.evobg;
+        saveState();
+        paint();
+      });
+      container.querySelectorAll('[data-evo-toggle]').forEach(b => b.onclick = () => {
+        ui.openEvo[b.dataset.evoToggle] = !ui.openEvo[b.dataset.evoToggle];
+        paint();
+      });
 
-      if (window.PHARMAMON_MAP) {
-        window.PHARMAMON_MAP.bindMapCard(container, S, {
+      if (MAP) {
+        MAP.bindMapCard(container, S, {
           save: saveState,
           onThemeChange: () => { paint(); if (ctx.onMasteryChange) ctx.onMasteryChange(); },
-          onPickCountry: cid => { ui.group = ui.group === cid ? 'all' : cid; paint(); },
-          onPickDrug: id => { ui.modalId = id; ui.activeEmbIdx = 0; paint(); }
+          onZoomCountry: cid => { ui.zoomCountry = cid; paint(); },
+          onPickDrug: id => { ui.modalId = id; ui.bossModalId = null; ui.activeEmbIdx = 0; paint(); }
         });
       }
 
@@ -563,27 +825,28 @@
       const masSel = container.querySelector('#pmMastery');
       if (masSel) masSel.onchange = e => { ui.mastery = e.target.value; paint(); };
 
-      container.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { ui.group = b.dataset.group; paint(); });
-      container.querySelectorAll('[data-evo-toggle]').forEach(b => b.onclick = () => {
-        const id = b.dataset.evoToggle;
-        ui.openEvo[id] = !ui.openEvo[id];
-        paint();
-      });
-      container.querySelectorAll('[data-open-id]').forEach(card => card.onclick = () => {
-        ui.modalId = card.dataset.openId;
+      container.querySelectorAll('[data-open-id]').forEach(el => el.onclick = e => {
+        e.stopPropagation();
+        ui.modalId = el.dataset.openId;
+        ui.bossModalId = null;
         ui.activeEmbIdx = 0;
         paint();
       });
-
-      container.querySelectorAll('[data-drill-boss]').forEach(card => card.onclick = () => {
-        const b = D.bossById[card.dataset.drillBoss];
+      container.querySelectorAll('[data-open-boss]').forEach(el => el.onclick = () => {
+        ui.bossModalId = el.dataset.openBoss;
+        ui.modalId = null;
+        paint();
+      });
+      container.querySelectorAll('[data-drill-this-boss]').forEach(el => el.onclick = () => {
+        const b = D.bossById[el.dataset.drillThisBoss];
         if (!b) return;
+        ui.bossModalId = null;
         ui.tab = 'drill';
         ui.drillMode = 'boss';
         const rightDrug = D.byId[b.counters[0]];
         const traps = (b.trapIds || []).map(id => D.byId[id]).filter(Boolean);
         const others = D.PHARMAMONS.filter(p => !b.counters.includes(p.id) && !b.trapIds.includes(p.id)).sort(() => Math.random() - 0.5);
-        ui.drillQ = { kind: 'boss', boss: b, rightDrug, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
+        ui.drillQ = { kind: 'boss', boss: b, opts: [rightDrug, ...traps, ...others].slice(0, 4).sort(() => Math.random() - 0.5) };
         ui.drillAnswered = null;
         paint();
       });
@@ -591,10 +854,10 @@
       const bd = container.querySelector('#pmBackdrop');
       if (bd) {
         bd.onclick = e => { if (e.target === bd) { ui.modalId = null; paint(); } };
-        const closeBtn = container.querySelector('#pmCloseModal');
-        if (closeBtn) closeBtn.onclick = () => { ui.modalId = null; paint(); };
-        const togBtn = container.querySelector('#pmToggleMastery');
-        if (togBtn) togBtn.onclick = () => { toggleMastery(ui.modalId); paint(); };
+        const cl = container.querySelector('#pmCloseModal');
+        if (cl) cl.onclick = () => { ui.modalId = null; paint(); };
+        const tg = container.querySelector('#pmToggleMastery');
+        if (tg) tg.onclick = () => { toggleMastery(ui.modalId); paint(); };
         container.querySelectorAll('[data-emb-btn], .pm-emblem-btn').forEach(el => {
           el.onclick = () => { ui.activeEmbIdx = +(el.dataset.embBtn ?? el.dataset.emblemIdx ?? 0); paint(); };
         });
@@ -603,10 +866,16 @@
         });
       }
 
-      container.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => { ui.drillMode = b.dataset.dmode; buildDrillQuestion(); paint(); });
-      const nextBtn = container.querySelector('#pmNextQ');
-      if (nextBtn) nextBtn.onclick = () => { buildDrillQuestion(); paint(); };
+      const bbd = container.querySelector('#pmBossBackdrop');
+      if (bbd) {
+        bbd.onclick = e => { if (e.target === bbd) { ui.bossModalId = null; paint(); } };
+        const cl = container.querySelector('#pmCloseBossModal');
+        if (cl) cl.onclick = () => { ui.bossModalId = null; paint(); };
+      }
 
+      container.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => { ui.drillMode = b.dataset.dmode; buildDrillQuestion(); paint(); });
+      const nq = container.querySelector('#pmNextQ');
+      if (nq) nq.onclick = () => { buildDrillQuestion(); paint(); };
       container.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
         if (ui.drillAnswered) return;
         const ans = b.dataset.ans;
