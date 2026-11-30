@@ -17,7 +17,9 @@
     { id: 'respiratory', sys: 'respiratory',    name: 'วิหารสายลมหายใจ',      short: 'Respiratory',  color: '#2dd4bf', x: 42.2, y: 72.5, champ: 'resp-beta2' },
     { id: 'cns',         sys: 'cns',            name: 'วิหารดาราประสาท',      short: 'CNS & Psych',  color: '#a78bfa', x: 68.2, y: 73.5, champ: 'cns-pcm' },
     { id: 'msk_immuno',  sys: 'msk_immuno',     name: 'ป้อมกระดูก ภูมิฯ & โลหิต', short: 'MSK · Immuno · Heme', color: '#fb923c', x: 88.5, y: 69.5, champ: 'msk-colchicine' },
-    { id: 'gi_hepato',   sys: 'gi_hepato',      name: 'อ่าวทางเดินอาหาร & ตับ', short: 'GI & Hepato',  color: '#38bdf8', x: 84.5, y: 87.5, champ: 'gi-ppi' }
+    { id: 'gi_hepato',   sys: 'gi_hepato',      name: 'อ่าวทางเดินอาหาร & ตับ', short: 'GI & Hepato',  color: '#38bdf8', x: 84.5, y: 87.5, champ: 'gi-ppi' },
+    { id: 'derm_eye',    sys: 'derm_eye',       name: 'สวนกระจกผิวหนัง & ดวงตา', short: 'Derm & Eye',   color: '#a3e635', x: 42.0, y: 89.5, champ: 'eye-glaucoma' },
+    { id: 'er_anes',     sys: 'er_anes',        name: 'ป้อมกู้ชีพ ER & วิสัญญี', short: 'ER & Anesthesia', color: '#f97316', x: 66.5, y: 90.0, champ: 'er-op-antidote' }
   ];
   const COUNTRY_BY_ID = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
 

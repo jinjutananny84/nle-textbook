@@ -11,7 +11,9 @@
     { id: 'cns', label: 'S3 · CNS & Psych', short: 'S3 · CNS & Psych', color: '#a78bfa', groups: ['cns'] },
     { id: 'repro_endo', label: 'S4 · Repro & Endo', short: 'S4 · Repro & Endo', color: '#f472b6', groups: ['repro_endo'] },
     { id: 'msk_immuno', label: 'S5 · MSK · Immuno · Heme', short: 'S5 · MSK/Immuno/Heme', color: '#fb923c', groups: ['msk_immuno'] },
-    { id: 'gi_hepato', label: 'S6 · GI & Hepato', short: 'S6 · GI & Hepato', color: '#38bdf8', groups: ['gi_hepato'] }
+    { id: 'gi_hepato', label: 'S6 · GI & Hepato', short: 'S6 · GI & Hepato', color: '#38bdf8', groups: ['gi_hepato'] },
+    { id: 'derm_eye', label: 'S7A · Derm & Eye', short: 'S7A · Derm & Eye', color: '#a3e635', groups: ['derm_eye'] },
+    { id: 'er_anes', label: 'S7B · ER & Anesthesia', short: 'S7B · ER & Anes', color: '#f97316', groups: ['er_anes'] }
   ];
 
   // Master Antibiotic Spectrum Table (23 Core Drugs × 14 Pathogen Columns)
