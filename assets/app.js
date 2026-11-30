@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v169</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v170</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5404,6 +5404,13 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
+      key: 'featAnnounce',
+      title: 'ป๊อปอัป "ฟีเจอร์ใหม่" ตอนเพื่อนเปิดเว็บ/แอป (เปิดตัว Pokedrug + วิธีเล่น 4 ขั้น + ปุ่มลองเล่นเลย)',
+      area: 'กล่องลอยกลางจอตอนเปิดเว็บ/แอป (ขึ้นครั้งเดียวต่อคน · ขึ้นเมื่อ Publish ทั้งข้อนี้และ Pokedrug แล้ว)',
+      desc: 'กล่อง Monument Valley ไร้ขอบ มีน้อง Pokedrug ลอยตัว 3 ตัว แนะนำฟีเจอร์และวิธีเล่นคร่าว ๆ 4 ขั้น ปุ่ม "ลองเล่นเลย" พาไปหน้า Pokedrug และ "ไว้ทีหลัง" · กดแล้วไม่ขึ้นอีก (จำข้ามเครื่องเมื่อล็อกอิน) · ใช้ซ้ำกับฟีเจอร์ถัดไปได้โดยเพิ่มรายการใน FEATURE_ANNOUNCE',
+      added: 'v170'
+    },
+    {
       key: 'rainbowIdaReadbar',
       title: 'น้อง Ida สายรุ้ง (Pastel Prism) วิ่งตามตำแหน่งที่อ่านบนแถบเดิม',
       area: 'แถบความคืบหน้าการอ่านด้านบน (.readbar-wrap) (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -5838,6 +5845,7 @@
         <button type="button" class="btn${_friendPreview ? ' primary' : ''}" id="owPreviewBtn">${_friendPreview ? '👑 กลับสู่มุมมองเจ้าของ' : '👁️ ทดลองดูมุมมองเพื่อน'}</button>
         ${unpubList.length ? `<button type="button" class="btn primary" id="owPubAll"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ทั้งหมด (${unpubList.length})</button>` : ''}
         <button type="button" class="btn" id="owCopyList">📋 คัดลอกรายการ Unpublished</button>
+        <button type="button" class="btn" id="owAnnPreview">🎉 ดูตัวอย่างป๊อปอัปฟีเจอร์ใหม่</button>
       </div>
       ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
       ${needRules ? `<div class="owner-rules">
@@ -5849,6 +5857,8 @@
       <div class="owner-list">
         ${DRAFT_REGISTRY.length ? DRAFT_REGISTRY.map(itemHtml).join('') : '<p class="empty">ตอนนี้ไม่มีฟีเจอร์ค้างอยู่ในรายการ Draft แล้วครับ 🎉</p>'}
       </div>`;
+    const annPv = $('#owAnnPreview', view);
+    if (annPv) annPv.onclick = () => showFeatureAnnounce(FEATURE_ANNOUNCE[0], true);
     const pvBtn = $('#owPreviewBtn', view);
     if (pvBtn) pvBtn.onclick = () => { _friendPreview = !_friendPreview; notifyOwnerUI(); vOwner(); };
     const cpRules = $('#owCopyRules', view);
@@ -5891,6 +5901,105 @@
       };
     });
   }
+  /* 🎉 ป๊อปอัป "ฟีเจอร์ใหม่" — ขึ้นครั้งเดียวต่อคน หลัง Publish ฟีเจอร์นั้นให้เพื่อนแล้ว
+     ใช้ซ้ำได้: เพิ่มรายการใน FEATURE_ANNOUNCE (ใหม่สุดไว้บนสุด) · จำว่าเห็นแล้วใน S.featSeen (ซิงก์ข้ามเครื่อง) */
+  var FEATURE_ANNOUNCE = [
+    {
+      key: 'pokedrug-launch',
+      flag: 'pharmamon',
+      kicker: 'ฟีเจอร์ใหม่',
+      title: 'Pokedrug',
+      tagline: 'จำยาแบบเก็บโปเกม่อน · 126 ตัว ครบ 8 ระบบ',
+      art: ['amoxi', 'vanco', 'mero-imi'],
+      steps: [
+        { ic: 'map', h: 'เลือกประเทศบนแผนที่', p: '1 ประเทศ = 1 กลุ่มยา ดู Spectrum ว่าครอบคลุมเชื้ออะไร' },
+        { ic: 'spark', h: 'กดตัวน้องดูการ์ด', p: 'กลไก ข้อบ่งใช้ และจุดเรืองแสงบนตัว = SE / PK ที่ออกสอบ' },
+        { ic: 'check', h: 'ติ๊ก “จำได้แล้ว”', p: 'สะสมตัวที่จำได้ใน Dex แล้วต่อด้วย Evolution Tree' },
+        { ic: 'sword', h: 'สู้บอส + ฝึกจำ', p: 'บอสเชื้อดื้อยา ต้องเลือกยาแก้ทางให้ถูก และ Active Recall Drills' }
+      ],
+      cta: { label: 'ลองเล่นเลย', href: '#/pokedrug' }
+    }
+  ];
+  var FA_IC = {
+    map: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    spark: '<path d="M12 3 14 10l7 2-7 2-2 7-2-7-7-2 7-2Z"/>',
+    check: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12.5 3 3 5-6"/>',
+    sword: '<path d="M14.5 4H20v5.5L10 19.5 4.5 14Z"/><path d="m3 21 3-3M7.5 16.5 5 14M16 8l-6 6"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  var _faOpen = false, _faTimer = 0;
+  function faSeen(a) { return !!(S.featSeen && S.featSeen[a.key]); }
+  function faMarkSeen(a, how) {
+    S.featSeen = Object.assign({}, S.featSeen || {}, { [a.key]: { at: Date.now(), how } });
+    save();
+  }
+  function faEligible(a) {
+    return isPublished(a.flag) && isPublished('featAnnounce') && !faSeen(a);
+  }
+  function showFeatureAnnounce(a, preview) {
+    if (!a || _faOpen) return;
+    _faOpen = true;
+    const PA = window.PHARMAMON_ART, PD = window.PHARMAMON_DATA;
+    const mons = (a.art || []).map(id => PD && PD.byId && PD.byId[id]).filter(Boolean);
+    const art = PA && mons.length
+      ? mons.map((d, i) => `<div class="fa-mon fa-mon-${i}">${PA.renderPharmamonSVG(d, { showEmblems: i === 1 })}</div>`).join('')
+      : '';
+    const ov = document.createElement('div');
+    ov.className = 'fa-ov';
+    ov.innerHTML = `<div class="fa-card" role="dialog" aria-modal="true" aria-labelledby="faTitle">
+        <button type="button" class="fa-x" aria-label="ปิด" data-fa="later"><svg viewBox="0 0 24 24">${FA_IC.close}</svg></button>
+        <div class="fa-stage" aria-hidden="true"><i class="fa-sun"></i><i class="fa-g g1"></i><i class="fa-g g2"></i><i class="fa-g g3"></i><i class="fa-g g4"></i><i class="fa-g g5"></i>${art}<i class="fa-floor"></i></div>
+        <div class="fa-body">
+          <p class="fa-kicker">${esc(a.kicker)}${preview ? ' · ตัวอย่าง (เจ้าของ)' : ''}</p>
+          <h2 id="faTitle">${esc(a.title)}</h2>
+          <p class="fa-tag">${esc(a.tagline)}</p>
+          <p class="fa-how">เล่นยังไง</p>
+          <ol class="fa-steps">${a.steps.map((st, i) => `<li><span class="fa-ic"><svg viewBox="0 0 24 24">${FA_IC[st.ic] || FA_IC.spark}</svg><b>${i + 1}</b></span><div><h3>${esc(st.h)}</h3><p>${esc(st.p)}</p></div></li>`).join('')}</ol>
+          <div class="fa-act">
+            <button type="button" class="fa-go" data-fa="go">${esc(a.cta.label)}</button>
+            <button type="button" class="fa-later" data-fa="later">ไว้ทีหลัง</button>
+          </div>
+          <p class="fa-note">กล่องนี้จะขึ้นแค่ครั้งเดียว · เปิด Pokedrug ได้ตลอดจากปุ่มบนแถบด้านบน</p>
+        </div>
+      </div>`;
+    const close = how => {
+      if (!_faOpen) return;
+      _faOpen = false;
+      document.removeEventListener('keydown', onKey);
+      if (!preview) faMarkSeen(a, how);
+      ov.classList.add('out');
+      setTimeout(() => ov.remove(), 260);
+      if (how === 'go') location.hash = a.cta.href;
+    };
+    const onKey = e => { if (e.key === 'Escape') close('later'); };
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('[data-fa]');
+      if (b) close(b.dataset.fa);
+      else if (e.target === ov) close('later');
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => ov.classList.add('in'));
+    const go = $('.fa-go', ov); if (go) go.focus({ preventScroll: true });
+  }
+  // รอให้ flags + ข้อมูลซิงก์จาก Cloud มาก่อน กันขึ้นซ้ำบนเครื่องที่เคยกดไปแล้ว
+  function maybeFeatureAnnounce() {
+    clearTimeout(_faTimer);
+    _faTimer = setTimeout(() => {
+      if (_faOpen) return;
+      const a = FEATURE_ANNOUNCE.find(faEligible);
+      if (!a) return;
+      const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
+      if (st && (st.status === 'connecting' || st.status === 'syncing')) { maybeFeatureAnnounce(); return; }
+      const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
+      if (cur === 'pokedrug' || cur === 'pharmamon' || cur === 'owner') {
+        if (cur !== 'owner') faMarkSeen(a, 'visited');
+        return;
+      }
+      showFeatureAnnounce(a, false);
+    }, 2200);
+  }
+  maybeFeatureAnnounce();
   notifyOwnerUI();
   if (window.NLE_SYNC) {
     window.NLE_SYNC.init({
@@ -5918,10 +6027,12 @@
       },
       onFlagsChange: () => {
         notifyOwnerUI();
+        maybeFeatureAnnounce();
         if (INDEX && location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') vOwner();
       },
       onChange: st => {
         syncOwnerPreview(st);
+        maybeFeatureAnnounce();
         updateAuthBtn(st);
         const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
         if (INDEX && cur === 'sync') vSync();
