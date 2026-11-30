@@ -470,9 +470,24 @@
   ];
 
   /* Merge modular Neuro & MSK cards if loaded */
-  const ALL_CARDS = CARDS
+  const BASE_CARDS = CARDS
     .concat(Array.isArray(window.DOCTOR_MODE_NEURO_CARDS) ? window.DOCTOR_MODE_NEURO_CARDS : [])
     .concat(Array.isArray(window.DOCTOR_MODE_MSK_CARDS) ? window.DOCTOR_MODE_MSK_CARDS : []);
+
+  /* Parts 2–5 register through window.DOCTOR_MODE_PARTS:
+     { system: {id,label}, groupLabel, groups: [{id,label}], symptoms: [{id,label}], cards: [...] }
+     Each card carries systemId (filter chip); chapterId/box may be null when the web has no chapter yet. */
+  const PARTS = Array.isArray(window.DOCTOR_MODE_PARTS) ? window.DOCTOR_MODE_PARTS : [];
+  const ALL_CARDS = BASE_CARDS.concat(...PARTS.map(p => p.cards || []));
+
+  const SUB_GROUPS = {};
+  PARTS.forEach(p => {
+    const n = (p.cards || []).length;
+    SYSTEMS.splice(1, 0, { id: p.system.id, label: `${p.system.label} (${n})` });
+    if (p.groups) SUB_GROUPS[p.system.id] = { label: p.groupLabel || 'กลุ่มย่อย:', groups: p.groups };
+    (p.symptoms || []).forEach(sf => { if (!SYMPTOM_FILTERS.some(x => x.id === sf.id)) SYMPTOM_FILTERS.push(sf); });
+  });
+  SYSTEMS[0] = { id: 'all', label: `ทั้งหมด (${ALL_CARDS.length})` };
 
   function resolveCards(chapters) {
     const chMap = {};
@@ -528,6 +543,7 @@
     NEURO_GROUPS,
     MSK_GROUPS,
     SYMPTOM_FILTERS,
+    SUB_GROUPS,
     CARDS: ALL_CARDS,
     resolveCards,
     findCardByFlow,
