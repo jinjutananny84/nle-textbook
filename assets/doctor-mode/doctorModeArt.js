@@ -34,17 +34,23 @@
     return rows;
   }
 
+  /* 3-face shaded isometric Ida pedestal (lit top, left face, shaded right face) + accent rim */
   function idaPedestalSVG(accent, isDark) {
-    const t1 = isDark ? '#232946' : '#e7dfd8';
-    const t2 = isDark ? '#171b31' : '#d6c9bf';
+    const top = isDark ? '#2a3156' : '#ece4dc';
+    const top2 = isDark ? '#222846' : '#e2d7cc';
+    const left = isDark ? '#1b2040' : '#d8cabd';
+    const right = isDark ? '#12162c' : '#c4b3a4';
     return `
-      <g transform="translate(0, 10)">
-        <polygon points="100,220 160,238 100,256 40,238" fill="${t1}"/>
-        <polygon points="100,225 144,238 100,251 56,238" fill="${t2}"/>
-        <polyline points="40,238 100,256 160,238" fill="none" stroke="${accent}" stroke-width="2" stroke-opacity="0.9"/>
-        <ellipse cx="100" cy="238" rx="28" ry="6.5" fill="${isDark ? '#020617' : '#64748b'}" opacity="${isDark ? 0.5 : 0.2}"/>
-      </g>
-    `;
+      <g>
+        <ellipse cx="100" cy="262" rx="62" ry="7" fill="#0f172a" opacity="${isDark ? 0.35 : 0.08}"/>
+        <polygon points="40,246 100,264 100,272 40,254" fill="${left}"/>
+        <polygon points="160,246 100,264 100,272 160,254" fill="${right}"/>
+        <polygon points="100,228 160,246 100,264 40,246" fill="${top}"/>
+        <polygon points="100,233 143,246 100,259 57,246" fill="${top2}"/>
+        <polygon points="40,246 100,264 100,266.5 40,248.5" fill="${accent}" opacity="0.55"/>
+        <polygon points="160,246 100,264 100,266.5 160,248.5" fill="${accent}" opacity="0.32"/>
+        <ellipse cx="100" cy="246" rx="27" ry="6" fill="${isDark ? '#020617' : '#64748b'}" opacity="${isDark ? 0.45 : 0.16}"/>
+      </g>`;
   }
 
   function rainbowWinksSVG() {
@@ -175,14 +181,14 @@
     const bodyTransform = isToddler ? 'translate(0, 56) scale(0.76)' : '';
 
     return `
-      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 270'}" class="dm-svg" aria-hidden="true">
+      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 274'}" class="dm-svg" aria-hidden="true">
         <defs>
           <filter id="og-${uid}" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3.5" result="b"/>
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        ${mini ? '' : `<rect width="200" height="270" fill="${bg}"/>${heightChartSVG(isDark, isToddler)}`}
+        ${mini ? '' : `<rect width="200" height="274" fill="${bg}"/>${heightChartSVG(isDark, isToddler)}`}
         ${idaPedestalSVG(card.accent, isDark)}
         ${rainbowWinksSVG()}
 
@@ -315,14 +321,14 @@
     const bodyTransform = isShort ? 'translate(0, 22) scale(0.9)' : '';
 
     return `
-      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 270'}" class="dm-svg" aria-hidden="true">
+      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 274'}" class="dm-svg" aria-hidden="true">
         <defs>
           <filter id="og-${uid}" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3.5" result="b"/>
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        ${mini ? '' : `<rect width="200" height="270" fill="${bg}"/>${heightChartSVG(isDark, false, isShort)}`}
+        ${mini ? '' : `<rect width="200" height="274" fill="${bg}"/>${heightChartSVG(isDark, false, isShort)}`}
         ${idaPedestalSVG(card.accent, isDark)}
         ${rainbowWinksSVG()}
 
@@ -518,14 +524,14 @@
     const isThin = id === 'graves';
 
     return `
-      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 270'}" class="dm-svg" aria-hidden="true">
+      <svg viewBox="${mini ? '26 30 148 242' : '0 0 200 274'}" class="dm-svg" aria-hidden="true">
         <defs>
           <filter id="orgGlow-${uid}" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3.5" result="b"/>
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        ${mini ? '' : `<rect width="200" height="270" fill="${bg}"/>${heightChartSVG(isDark, false)}`}
+        ${mini ? '' : `<rect width="200" height="274" fill="${bg}"/>${heightChartSVG(isDark, false)}`}
         ${idaPedestalSVG(card.accent, isDark)}
         ${rainbowWinksSVG()}
 
@@ -600,6 +606,9 @@
 
   window.DOCTOR_MODE_ART = {
     portraitSVG,
-    fullBodySVG
+    fullBodySVG,
+    heightChartSVG,
+    idaPedestalSVG,
+    rainbowWinksSVG
   };
 })();

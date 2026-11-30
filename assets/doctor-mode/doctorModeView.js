@@ -30,6 +30,7 @@
       system: 'all',
       neuroGroup: 'all',
       mskGroup: 'all',
+      subGroup: 'all',
       symptom: 'all',
       q: '',
       blind: !!S.doctorModeBlind,
@@ -95,7 +96,7 @@
       if (!dt) return '';
       const flowLink = dt.flowRef
         ? `<a class="dm-tree-link" href="#/flows?ch=${esc(dt.flowRef.ch)}&flow=${esc(dt.flowRef.flowId)}">เปิด Flowchart เต็ม ↗</a>`
-        : `<a class="dm-tree-link" href="#/flows?ch=${esc(card.chapterId)}">ดู Flowchart บทนี้ ↗</a>`;
+        : card.chapterId ? `<a class="dm-tree-link" href="#/flows?ch=${esc(card.chapterId)}">ดู Flowchart บทนี้ ↗</a>` : '';
 
       const branchesHtml = (dt.branches || []).map((b, idx) => {
         const rev = isRevealed(card.id, 'dx-' + idx);
@@ -213,7 +214,7 @@
             </div>
             <div class="dm-id-head-right">
               ${ui.blind ? `<button type="button" class="dm-hbtn" data-reveal-all="${esc(card.id)}">👁 เฉลยการ์ดนี้</button>` : ''}
-              <a class="dm-hbtn" href="#/${esc(card.chapterId)}/${card.box}" title="อ่านเนื้อหาในตำรา">📖 กล่อง ${card.box}</a>
+              ${card.chapterId && card.box ? `<a class="dm-hbtn" href="#/${esc(card.chapterId)}/${card.box}" title="อ่านเนื้อหาในตำรา">📖 กล่อง ${card.box}</a>` : ''}
               <button type="button" class="dm-hbtn dm-hbtn-master${mastered ? ' on' : ''}" data-master="${esc(card.id)}">${mastered ? '✓ จำได้แล้ว' : '○ ยังไม่แม่น'}</button>
               <div class="dm-holo-seal" title="Case ${esc(card.code)}"><span>${esc(card.code)}</span></div>
             </div>
@@ -268,7 +269,8 @@
     function filteredCards() {
       const q = ui.q.trim().toLowerCase();
       return cards.filter(c => {
-        if (ui.system !== 'all' && c.chapterId !== ui.system) return false;
+        if (ui.system !== 'all' && (c.systemId || c.chapterId) !== ui.system) return false;
+        if (D.SUB_GROUPS && D.SUB_GROUPS[ui.system] && ui.subGroup !== 'all' && c.group !== ui.subGroup) return false;
         if (ui.system === 'b3' && ui.neuroGroup !== 'all' && c.group !== ui.neuroGroup) return false;
         if (ui.system === 'b5' && ui.mskGroup !== 'all' && c.group !== ui.mskGroup) return false;
         if (ui.symptom !== 'all' && !(c.symptomTags || []).includes(ui.symptom)) return false;
@@ -293,7 +295,7 @@
           <div class="dm-hero">
             <div class="dm-hero-top">
               <div>
-                <span class="dm-pill-badge">OWNER PREVIEW · ${cards.length} CARDS (ENDO/REPRO + NEURO B3 + MSK B5)</span>
+                <span class="dm-pill-badge">OWNER PREVIEW · ${cards.length} CARDS</span>
                 <h1>🩺 Doctor Mode</h1>
                 <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · แตะการ์ดในหน้ารวมเพื่อเปิดดู <b>Full-Body + Cutpoint Gauge + Diagnosis Tree</b></p>
               </div>
@@ -331,6 +333,12 @@
                 <div class="dm-symptom-bar">
                   <small>กลุ่มย่อย B5 MSK/Rheum:</small>
                   ${D.MSK_GROUPS.map(mg => `<button type="button" class="dm-sym-chip${ui.mskGroup === mg.id ? ' on' : ''}" data-mgrp="${esc(mg.id)}">${esc(mg.label)}</button>`).join('')}
+                </div>
+              ` : ''}
+              ${D.SUB_GROUPS && D.SUB_GROUPS[ui.system] ? `
+                <div class="dm-symptom-bar">
+                  <small>${esc(D.SUB_GROUPS[ui.system].label)}</small>
+                  ${D.SUB_GROUPS[ui.system].groups.map(g => `<button type="button" class="dm-sym-chip${ui.subGroup === g.id ? ' on' : ''}" data-sgrp="${esc(g.id)}">${esc(g.label)}</button>`).join('')}
                 </div>
               ` : ''}
               <div class="dm-symptom-bar">
@@ -400,8 +408,9 @@
         };
       }
 
-      container.querySelectorAll('[data-sys]').forEach(btn => { btn.onclick = () => { ui.system = btn.dataset.sys; ui.neuroGroup = 'all'; ui.mskGroup = 'all'; draw(); }; });
+      container.querySelectorAll('[data-sys]').forEach(btn => { btn.onclick = () => { ui.system = btn.dataset.sys; ui.neuroGroup = 'all'; ui.mskGroup = 'all'; ui.subGroup = 'all'; draw(); }; });
       container.querySelectorAll('[data-ngrp]').forEach(btn => { btn.onclick = () => { ui.neuroGroup = btn.dataset.ngrp; draw(); }; });
+      container.querySelectorAll('[data-sgrp]').forEach(btn => { btn.onclick = () => { ui.subGroup = btn.dataset.sgrp; draw(); }; });
       container.querySelectorAll('[data-mgrp]').forEach(btn => { btn.onclick = () => { ui.mskGroup = btn.dataset.mgrp; draw(); }; });
       container.querySelectorAll('[data-sym]').forEach(btn => { btn.onclick = () => { ui.symptom = btn.dataset.sym; draw(); }; });
 
