@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v165</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v166</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5406,7 +5406,7 @@
       title: 'น้อง Ida สายรุ้ง (Pastel Prism) วิ่งตามตำแหน่งที่อ่านบนแถบเดิม',
       area: 'แถบความคืบหน้าการอ่านด้านบน (.readbar-wrap) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'เปลี่ยนตัววิ่งบนแถบอ่านด้านบนเป็นน้อง Ida หมวกกรวยขาวสไตล์ Monument Valley พร้อมริบบิ้นสายรุ้งพาสเทล 6 เฉด ผ้าคลุมรุ้ง และประกายดาว วิ่งตามจังหวะที่เลื่อนอ่านบนพื้นหลังแถบเดิม (เฉพาะเจ้าของ ส่วนเพื่อนเห็นตัวเดิม)',
-      added: 'v165'
+      added: 'v166'
     },
     {
       key: 'homeTwinCastleHub',
