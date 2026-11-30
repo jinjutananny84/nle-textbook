@@ -5405,9 +5405,9 @@
   var DRAFT_REGISTRY = [
     {
       key: 'featAnnounce',
-      title: 'ป๊อปอัป "ฟีเจอร์ใหม่" ตอนเพื่อนเปิดเว็บ/แอป (เปิดตัว Pokedrug + วิธีเล่น 4 ขั้น + ปุ่มลองเล่นเลย)',
+      title: 'ป๊อปอัป "ฟีเจอร์ใหม่" ตอนเพื่อนเปิดเว็บ/แอป (เปิดตัว Pokedrug + วิธีเล่น 4–5 ขั้น + ปุ่มลองเล่นเลย)',
       area: 'กล่องลอยกลางจอตอนเปิดเว็บ/แอป (ขึ้นครั้งเดียวต่อคน · ขึ้นเมื่อ Publish ทั้งข้อนี้และ Pokedrug แล้ว)',
-      desc: 'กล่อง Monument Valley ไร้ขอบ มีน้อง Pokedrug ลอยตัว 3 ตัว แนะนำฟีเจอร์และวิธีเล่นคร่าว ๆ 4 ขั้น ปุ่ม "ลองเล่นเลย" พาไปหน้า Pokedrug และ "ไว้ทีหลัง" · กดแล้วไม่ขึ้นอีก (จำข้ามเครื่องเมื่อล็อกอิน) · ใช้ซ้ำกับฟีเจอร์ถัดไปได้โดยเพิ่มรายการใน FEATURE_ANNOUNCE',
+      desc: 'กล่อง Monument Valley ไร้ขอบ มีน้อง Pokedrug ลอยตัว 3 ตัว แนะนำฟีเจอร์และวิธีเล่นคร่าว ๆ 4 ขั้น (+ขั้นกดตัวน้องจากหน้าเนื้อหา ขึ้นเมื่อ Publish pmHeadingSprites ด้วย) ปุ่ม "ลองเล่นเลย" พาไปหน้า Pokedrug และ "ไว้ทีหลัง" · กดแล้วไม่ขึ้นอีก (จำข้ามเครื่องเมื่อล็อกอิน) · ใช้ซ้ำกับฟีเจอร์ถัดไปได้โดยเพิ่มรายการใน FEATURE_ANNOUNCE',
       added: 'v170'
     },
     {
@@ -5914,6 +5914,7 @@
       steps: [
         { ic: 'map', h: 'เลือกประเทศบนแผนที่', p: '1 ประเทศ = 1 กลุ่มยา ดู Spectrum ว่าครอบคลุมเชื้ออะไร' },
         { ic: 'spark', h: 'กดตัวน้องดูการ์ด', p: 'กลไก ข้อบ่งใช้ และจุดเรืองแสงบนตัว = SE / PK ที่ออกสอบ' },
+        { ic: 'book', flag: 'pmHeadingSprites', h: 'กดตัวน้องจากหน้าเนื้อหาได้เลย', p: 'อ่านบทอยู่ เจอตัวน้องลอยข้างหัวข้อ กดแล้วเปิดการ์ดยานั้นทันที (จอคอมเปิดเป็นแผงซ้ายคู่กับเนื้อหา)' },
         { ic: 'check', h: 'ติ๊ก “จำได้แล้ว”', p: 'สะสมตัวที่จำได้ใน Dex แล้วต่อด้วย Evolution Tree' },
         { ic: 'sword', h: 'สู้บอส + ฝึกจำ', p: 'บอสเชื้อดื้อยา ต้องเลือกยาแก้ทางให้ถูก และ Active Recall Drills' }
       ],
@@ -5924,6 +5925,7 @@
     map: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/>',
     spark: '<path d="M12 3 14 10l7 2-7 2-2 7-2-7-7-2 7-2Z"/>',
     check: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12.5 3 3 5-6"/>',
+    book: '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5Z"/><path d="M12 6v13.5"/>',
     sword: '<path d="M14.5 4H20v5.5L10 19.5 4.5 14Z"/><path d="m3 21 3-3M7.5 16.5 5 14M16 8l-6 6"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
@@ -5954,7 +5956,7 @@
           <h2 id="faTitle">${esc(a.title)}</h2>
           <p class="fa-tag">${esc(a.tagline)}</p>
           <p class="fa-how">เล่นยังไง</p>
-          <ol class="fa-steps">${a.steps.map((st, i) => `<li><span class="fa-ic"><svg viewBox="0 0 24 24">${FA_IC[st.ic] || FA_IC.spark}</svg><b>${i + 1}</b></span><div><h3>${esc(st.h)}</h3><p>${esc(st.p)}</p></div></li>`).join('')}</ol>
+          <ol class="fa-steps">${a.steps.filter(st => !st.flag || isPublished(st.flag) || (preview && draftOn(st.flag))).map((st, i) => `<li><span class="fa-ic"><svg viewBox="0 0 24 24">${FA_IC[st.ic] || FA_IC.spark}</svg><b>${i + 1}</b></span><div><h3>${esc(st.h)}</h3><p>${esc(st.p)}</p></div></li>`).join('')}</ol>
           <div class="fa-act">
             <button type="button" class="fa-go" data-fa="go">${esc(a.cta.label)}</button>
             <button type="button" class="fa-later" data-fa="later">ไว้ทีหลัง</button>
