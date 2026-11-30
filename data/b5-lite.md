@@ -843,3 +843,161 @@ card: Hyperventilation → tetany ทำไม :: Alkalosis → albumin จั�
 ?? ทำไมชิ้นเนื้อของ dermatomyositis จึงฝ่อที่ขอบมัดกล้ามเนื้อ (perifascicular atrophy) :: เพราะเป็นโรคของหลอดเลือดฝอยใน perimysium เมื่อ capillary ถูกทำลายด้วย complement เส้นใยที่อยู่ไกลจากแหล่งเลือดที่สุดคือเส้นใยขอบนอกของมัดจะขาดเลือดและฝ่อก่อน
 ?? ผู้ป่วย PMR ที่กำลังลดยา steroid เริ่มปวดศีรษะที่ขมับและเคี้ยวแล้วปวดกราม ควรทำอะไรทันที :: สงสัย giant cell arteritis ต้องเพิ่ม prednisolone เป็นขนาดสูง 40–60 มก./วัน ทันทีโดยไม่รอผลชิ้นเนื้อหลอดเลือด temporal เพื่อป้องกันตาบอดถาวร
 
+## 14 | Reflex · nerve root · disc herniation
+freq: 2/6
+stars: 3
+kw: C6 brachioradialis/นิ้วโป้ง | L4 knee jerk | L5 dorsum foot | S1 ankle jerk | ระดับล่าง | Ia spindle vs Ib GTO | หัวข้อ 3.3 | หัวข้อ 6.6
+card: Brachioradialis reflex root :: C6 (biceps C5–6 · triceps C7)
+card: Knee jerk / ankle jerk :: L4 (L3–4) / S1
+card: Posterolateral disc L4–L5 กด root ใด :: L5 (root ระดับล่าง) · far lateral กด root ระดับเดียวกัน (L4)
+card: L5 radiculopathy อาการ :: ชาหลังเท้า · dorsiflex/EHL อ่อน · hip abduction อ่อน · ไม่มี reflex เฉพาะ
+card: S1 radiculopathy อาการ :: ชาฝ่าเท้า/lateral foot · plantarflex (เขย่ง) อ่อน · ankle jerk ลด
+card: Muscle spindle vs Golgi tendon organ :: Spindle (Ia) รับการยืด → stretch reflex (monosynaptic) · GTO (Ib) รับแรงตึง → autogenic inhibition
+card: Cauda equina red flags :: Saddle anesthesia, ปัสสาวะ/อุจจาระผิดปกติ, อ่อนแรงสองข้าง → ผ่าตัดด่วน
+
+!! หลังเท้า = L5 · ฝ่าเท้า/lateral foot = S1 · hip abduction อ่อน (Trendelenburg) = L5
+!! คำว่า "tendon reflex" ในตัวเลือก มักหมายถึง deep tendon reflex (= stretch reflex) — ระวังอ่านโจทย์ (ข้อ 77/119)
+>> อาจารย์เน้น: ตั้งครรภ์ปวดหลัง → paracetamol · spondylolisthesis L5–S1 → S1 (เขย่งไม่ได้)
+
+#### 3.3 Spinal reflexes
+
+| | Muscle spindle | Golgi tendon organ |
+|---|---|---|
+| วัด | ==ความยาว/ความเร็วการยืด== | ==แรงตึง== |
+| afferent | **Ia** (+ II) | **Ib** |
+| reflex | **stretch reflex — monosynaptic** | **autogenic inhibition — disynaptic** |
+| ผล | กล้ามที่ถูกยืดหด + antagonist คลาย | กล้ามคลาย ==ป้องกันเอ็น/กล้ามฉีก== |
+| ปรับความไว | **γ motor neuron** | — |
+
+- α–γ coactivation · clasp-knife ใน UMN · withdrawal (polysynaptic) + crossed extensor
+- DTR root: **biceps C5** · ==**brachioradialis C6**== · **triceps C7** · finger flexor C8 · **knee L4** · **ankle S1** (จำ: ข้อเท้า S1–2 → เข่า L3–4 → biceps C5–6 → triceps C7–8)
+- DTR ลด = reflex arc (LMN/root/nerve) เสีย · ไวเกิน + clonus + Babinski = UMN
+
+!! กับดักข้อสอบ: "ป้องกันกล้ามเนื้อ/เอ็นบาดเจ็บจากแรงดึงมหาศาล" = GTO (tendon reflex/inverse myotatic) ไม่ใช่ stretch reflex ซึ่งกลับทำให้หดต้าน · brachioradialis = C6 ไม่ใช่ C5
+?? ทำไม stretch reflex จึงเร็วที่สุด :: เป็น monosynaptic (Ia ไซแนปส์กับ α motor neuron โดยตรง)
+
+#### 6.6 Spine: disc · dermatome · spondylolisthesis · stenosis · cauda equina
+
+- Conus medullaris **L1–L2** (ทารก L3) · LP ที่ L3–4/L4–5 · nucleus pulposus มาจาก **notochord**
+- PLL บางด้านข้าง → ปลิ้น **posterolateral** → กด ==**traversing root (ระดับล่าง)**== · far lateral → กด exiting root (ระดับเดียวกัน)
+- Disc herniation: L4–5, L5–S1 · ยกของแล้วปวดร้าว ==**ต่ำกว่าเข่า**== · ไอจามแย่ลง · **SLR 30–70°** (ไว), **crossed SLR** (จำเพาะ) · ส่วนใหญ่ conservative 6–12 สัปดาห์
+
+| Disc | Root | Motor อ่อน | Reflex | ชา |
+|---|---|---|---|---|
+| L3–4 | **L4** | quadriceps | **knee** | medial leg |
+| L4–5 | **L5** | **EHL, dorsiflex, hip abduction** | — | **lateral leg + หลังเท้า** |
+| L5–S1 | **S1** | **plantarflex (เขย่งไม่ได้)**, eversion | **ankle** | **lateral foot, ฝ่าเท้า** |
+| C5–6 | C6 | wrist ext, biceps | brachioradialis | นิ้วโป้ง |
+| C6–7 | C7 | triceps | triceps | นิ้วกลาง |
+| C7–T1 | C8 | grip | — | นิ้วก้อย |
+
+- Dermatome: **L4** เข่า → medial leg · **L5** lateral leg → ==**หลังเท้า**== · **S1** ==**ขอบนอกเท้า/ฝ่าเท้า**== · S2–S4 saddle
+
+::: fig ภาพตัดหมอนรองกระดูก L4–L5 มองจากบน แสดง posterolateral herniation กดราก L5 (traversing) เทียบ far lateral กดราก L4 คู่กับแผนที่ dermatome ขาด้านหน้า-หลัง (L1–S2 และ saddle S3–S5) · ที่มา: วาดใหม่ (b5-fig-39)
+<img src="data/img/b5/b5-fig-39.svg" alt="ภาพตัดหมอนรองกระดูก L4–L5 มองจากบน แสดง posterolateral herniation กดราก L5 (traversing) เทียบ far lateral กดราก L4 คู่กับแผนที่ dermatome ขาด้านหน้า-หลัง (L1–S2 และ saddle S3–S5)" loading="lazy" width="1000" height="640" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+- **Spondylolysis** = **pars interarticularis** แตก (วัยรุ่นแอ่นหลังซ้ำ, L5, Scottie dog collar) · **Spondylolisthesis** = vertebra เลื่อนไปหน้า (step-off, hamstring ตึง) · isthmic L5–S1 วัยรุ่น · degenerative **L4–L5** หญิงสูงอายุ
+- อาจารย์: L5–S1 เลื่อน → ==**S1**== → gastrocnemius อ่อน (**knee flexion + plantarflexion**) ankle reflex ลด ⚠️ตรวจทาน (ตำรา isthmic มักบีบ L5 — ตัดสินจากอาการในโจทย์)
+- **Lumbar stenosis** (>60): ==**neurogenic claudication**== ดีขึ้นเมื่อ **นั่ง/ก้มตัว** (shopping cart sign, ปั่นจักรยานได้) · vascular claudication ดีขึ้นเมื่อหยุดเดิน ชีพจรเท้าลด
+- ==**Cauda equina**==: saddle anesthesia, ปัสสาวะคั่ง/ล้น, anal tone ลด, sciatica 2 ข้าง, LMN areflexia → **MRI ด่วน + decompression ภายใน 48 ชม.** · conus medullaris = เริ่มทันที สมมาตร ปัสสาวะเสียเร็ว ปวดร้าวน้อย UMN+LMN
+- Red flags ปวดหลัง: >50/<20 ปี, มะเร็ง [[9]] [[7]], ไข้/IVDU (Pott [[10]]), ล้มเบา ๆ + steroid (compression fracture [[6]]) · หนุ่มปวดเช้าดีขึ้นเมื่อออกกำลัง → AS [[3]]
+- **Scoliosis**: adolescent idiopathic หญิง โค้งขวา thoracic · **Adam forward bend** · brace 25–40° ผ่าตัด >45–50° · โค้งซ้าย/ปวด → หาสาเหตุ
+
+!! กับดักข้อสอบ: หมอนรอง **L4–L5 กดราก L5** ไม่ใช่ L4 และ **L5–S1 กดราก S1** · ชาหลังเท้า + กระดกนิ้วโป้งเท้า/ข้อเท้าไม่ขึ้น + hip abduction อ่อน = **L5** (ใช้ hip abduction แยก L5 radiculopathy จาก common peroneal palsy — peroneal palsy hip abduction ปกติ) · ankle reflex ลด = **S1** · ปวดเฉียบพลันหลังยกของ + ร้าวลงขา = disc herniation ไม่ใช่ stenosis (เรื้อรัง ผู้สูงอายุ) หรือ strain (ไม่ร้าว)
+>> อาจารย์เน้น: ปวดร้าวลงหลังต้นขาถึง lateral calf และหลังเท้า = radicular pain ราก L5 จาก L4–L5 disc · ถ้าร้าวถึงขอบนอกเท้า/ฝ่าเท้า = S1 · spondylolisthesis = pars interarticularis หักแล้ว vertebral body เลื่อนไปหน้า L5–S1 กดราก S1 → gastrocnemius อ่อน (knee flexion + plantarflexion) ankle reflex ลด
+
+?? ชาย 40 ปี ยกของแล้วปวดหลังร้าวลงขาขวา ชาขอบนอกเท้า ankle jerk ขวาหาย หมอนรองระดับใด :: L5–S1 (ราก S1)
+?? หญิง 70 ปี เดินได้ 100 เมตรต้องนั่งพัก แต่เดินเข็นรถในซูเปอร์มาร์เก็ตได้นาน ชีพจรเท้าปกติ วินิจฉัย :: lumbar spinal stenosis (neurogenic claudication) — ก้มตัวทำให้ช่องกว้างขึ้น
+
+## 15 | ยาคลายกล้ามเนื้อ / NM blocker
+freq: 2/6
+stars: 1
+kw: succinylcholine hyperK | MH → dantrolene | sugammadex | atracurium Hofmann | baclofen GABA-B | organophosphate | หัวข้อ 3.4 | หัวข้อ 3.6
+card: Succinylcholine SE สำคัญ :: HyperK (ห้ามใน burn/crush/denervation/DMD) · malignant hyperthermia · ออกฤทธิ์นานใน pseudocholinesterase deficiency
+card: Reverse non-depolarizing NMB :: Neostigmine + glycopyrrolate/atropine หรือ sugammadex (จับ rocuronium)
+card: NMB ที่ใช้ได้ใน liver/renal failure :: Atracurium/cisatracurium (Hofmann elimination)
+card: Malignant hyperthermia กลไก/ยา :: RyR1 mutation + succinylcholine/volatile → Ca ออกจาก SR ไม่หยุด → dantrolene
+card: Baclofen / tizanidine ออกฤทธิ์ที่ :: GABA-B agonist / α2 agonist ในไขสันหลัง
+card: Organophosphate poisoning กลไก/ยา :: ยับยั้ง AChE irreversible → atropine + pralidoxime (ก่อน aging)
+
+!! Succinylcholine phase I block ไม่มียา reverse — neostigmine ทำให้แย่ลง
+!! Dantrolene บล็อก RyR1 → ใช้ทั้ง MH และ NMS
+
+#### 3.4 NMJ physiology & NMJ drugs
+
+`AP → P/Q VGCC → Ca เข้า → SNARE → ปล่อย ACh → Nm receptor (ligand-gated) → EPP → AP กล้ามเนื้อ` · ACh ถูก **AChE** ทำลาย · safety factor ลด = โรค NMJ
+
+| ยา | กลไก | จุดออกสอบ |
+|---|---|---|
+| **Succinylcholine** (depolarizing) | ==agonist ที่ Nm== depolarize ค้าง (phase I: fasciculation → อัมพาต) | onset เร็วสุด → **RSI** · **hyperK**, **MH**, pseudocholinesterase deficiency · phase I ห้าม neostigmine |
+| **Rocuronium, vecuronium, atracurium** (non-depolarizing) | ==competitive antagonist== | atracurium/cisatracurium = **Hofmann** (ไต/ตับวาย) · reverse ด้วย neostigmine หรือ sugammadex |
+| **Sugammadex** | cyclodextrin ==ห่อหุ้ม rocuronium/vecuronium== | reverse แม้ block ลึก ไม่มีผล muscarinic · ไม่ได้ผลกับ succinylcholine/atracurium |
+| **Neostigmine** | AChE inhibitor (quaternary ไม่เข้า CNS) | reverse NMB ต้องคู่ **glycopyrrolate/atropine** · ceiling effect |
+| **Pyridostigmine** | AChE inhibitor | ==MG ระยะยาว== |
+| **Physostigmine** | AChE inhibitor (tertiary เข้า CNS) | ==anticholinergic toxicity== |
+
+- **Train-of-four**: non-depolarizing/phase II มี **fade** · phase I ไม่มี fade · diaphragm อัมพาตช้าสุดฟื้นก่อน → ถอดท่อเมื่อ TOF ratio ≥0.9
+- Block ลึกขึ้น: volatile, aminoglycoside, Mg, hypothermia, hypoK, acidosis
+
+### Organophosphate poisoning
+- ==ยับยั้ง AChE irreversible== (aging) → ACh คั่ง
+- **Muscarinic**: น้ำลาย น้ำตา เหงื่อ ==**bronchorrhea + bronchospasm (ตายบ่อยสุด)**== ท้องเดิน ปัสสาวะราด ==**miosis**== bradycardia
+- **Nicotinic**: fasciculation → อ่อนแรง → อัมพาตหายใจ · CNS: ชัก โคม่า
+- รักษา: ล้างตัว → **atropine** ไทเทรตจน ==หลอดลมแห้ง== → **pralidoxime** (==ก่อน aging==, แก้ nicotinic) → BZD · intermediate syndrome 1–4 วัน
+
+### ข้อห้าม succinylcholine
+- ==**Hyperkalemia**== จาก receptor upregulation: **burn** (หลัง 24–48 ชม.), **crush**, **spinal cord injury/stroke/GBS**, ติดเตียงนาน, ==**muscular dystrophy**== (เด็กชาย DMD ที่ยังไม่วินิจฉัย)
+- **MH** · ==ความดันลูกตาสูง (open globe)== · **pseudocholinesterase deficiency** → apnea 2–6 ชม. ช่วยหายใจจนหมดฤทธิ์ · ตรวจ ==**dibucaine number**== (ต่ำ = เอนไซม์ผิดปกติ)
+
+!! กับดักข้อสอบ: succinylcholine เป็น **agonist** ที่ nicotinic receptor (depolarizing) ไม่ใช่ antagonist — แต่ "ผลสุทธิ" คือปิดกั้นการส่งสัญญาณ ถ้าโจทย์ให้เลือกระหว่าง nicotinic antagonist กับ muscarinic agonist ให้ตอบ nicotinic antagonist (หมายถึง NMB โดยรวม)
+!! กับดักข้อสอบ: **phase I block ห้ามให้ neostigmine** (ยิ่งแย่) ส่วน non-depolarizing จึงใช้ neostigmine ได้ · ยาที่ reverse rocuronium ได้ลึกสุดคือ **sugammadex** และห้ามคาดหวังให้มันแก้ succinylcholine
+!! กับดักข้อสอบ: organophosphate มี **miosis** (ไม่ใช่ mydriasis) และ ==ไทเทรต atropine ตามเสียงปอด/สารคัดหลั่ง ไม่ใช่ตามรูม่านตาหรือชีพจร== · pralidoxime เป็นตัวที่แก้อาการ nicotinic (อ่อนแรง กระตุก) ซึ่ง atropine แก้ไม่ได้
+!! กับดักข้อสอบ: **physostigmine** (tertiary, เข้า CNS) ใช้แก้พิษ anticholinergic ส่วน **neostigmine/pyridostigmine** (quaternary) ไม่เข้า CNS จึงใช้กับ NMJ ที่อยู่รอบนอก
+
+?? ทำไมผู้ป่วยที่ถูกตัดไขสันหลังเมื่อ 3 เดือนก่อนจึงห้ามให้ succinylcholine :: กล้ามเนื้อที่ขาดเส้นประสาทเพิ่มจำนวน nicotinic receptor กระจายทั่วผิวเซลล์ (immature receptor) การกระตุ้นพร้อมกันทั้งหมดปล่อย K⁺ ออกมามากจนเกิด hyperkalemic cardiac arrest
+
+#### 3.6 Malignant hyperthermia · dantrolene · spasmolytics · botulinum toxin
+
+### Malignant hyperthermia
+- ==**AD · RYR1**== (CACNA1S) · ตัวกระตุ้น ==**volatile anesthetic + succinylcholine เท่านั้น**== (propofol, ketamine, N2O, opioid, non-depolarizing ใช้ได้ → TIVA)
+- `RyR1 เปิดค้าง → Ca ทะลักจาก SR → contracture + ATP หมด → hypermetabolic` → hypercarbia, mixed acidosis, rhabdo, hyperK
+- ลำดับ: ==**ETCO₂ สูงขึ้นอธิบายไม่ได้ = สัญญาณแรก**== + tachycardia → **masseter spasm** → ==rigidity แม้ให้ NMB== → ไข้ (มาท้าย)
+- รักษา: หยุดยากระตุ้น → hyperventilate O₂ 100% → ==**dantrolene 2.5 mg/kg ซ้ำ**== → ลดอุณหภูมิ → แก้ hyperK (เลี่ยง CCB) → ICU 24–48 ชม. + ตรวจญาติ
+
+### Dantrolene
+- ==จับ **RyR1** ยับยั้งการปล่อย Ca จาก SR== → ==ออกฤทธิ์ที่กล้ามเนื้อโดยตรง== ไม่แตะ NMJ
+- ใช้: ==**MH**==, **NMS**, spasticity · ADR: อ่อนแรง, ==**พิษต่อตับ**== (กินนาน)
+
+| ภาวะ | ตัวกระตุ้น | ลักษณะ | รักษา |
+|---|---|---|---|
+| **MH** | volatile + succinylcholine | ห้องผ่าตัด, ETCO₂ ↑, masseter spasm | **dantrolene** |
+| **NMS** | antipsychotic / หยุด levodopa | วัน–สัปดาห์, **lead-pipe rigidity + ซึม** | dantrolene, **bromocriptine** |
+| **Serotonin syndrome** | SSRI + MAOI/tramadol/linezolid | <24 ชม., **clonus + hyperreflexia**, pupil โต ท้องเดิน | **cyproheptadine** |
+
+- Anticholinergic: ผิวแห้งแดง ไม่มีเหงื่อ → physostigmine
+
+### Spasmolytics
+| ยา | กลไก | ใช้ / จุดจำ |
+|---|---|---|
+| **Baclofen** | ==GABA-B agonist== (ไขสันหลัง) | spasticity (MS, SCI) · ==หยุดทันที → withdrawal รุนแรง== |
+| **Tizanidine** | ==α2 agonist== | spasticity · ง่วง ความดันต่ำ |
+| **Cyclobenzaprine** | คล้าย TCA | ปวดเกร็งเฉียบพลัน · ==anticholinergic เลี่ยงผู้สูงอายุ== |
+| **Diazepam** | ==GABA-A== (เพิ่มความถี่เปิด Cl⁻) | spasm ใน **tetanus** |
+| **Dantrolene** | ==RyR1 (peripheral)== | MH, NMS |
+| **Botulinum toxin** | ตัด SNARE เฉพาะที่ | focal spasticity, dystonia |
+
+- ==**dantrolene ตัวเดียวที่ออกฤทธิ์ที่กล้ามเนื้อ**== · ==baclofen = GABA-B, diazepam = GABA-A==
+
+### Botulinum toxin therapy
+- ฤทธิ์อยู่ ~3–4 เดือน · ใช้: cervical dystonia, blepharospasm, focal spasticity (CP, stroke), **hyperhidrosis**, **achalasia** (เสี่ยงผ่าตัดสูง), overactive bladder, **chronic migraine**
+- ADR: กระจายมัดข้างเคียง (ptosis, dysphagia) · ==**ข้อห้าม: MG, LEMS, ALS**== · ระวังร่วม aminoglycoside
+
+!! กับดักข้อสอบ: สัญญาณแรกสุดของ MH คือ ==ETCO₂ สูงขึ้น== ไม่ใช่ไข้ (ไข้มาทีหลัง) · ==rigidity ที่ไม่หายแม้ให้ non-depolarizing NMB== คือเบาะแสว่าปัญหาอยู่ในเซลล์กล้ามเนื้อ ไม่ใช่ที่ NMJ
+!! กับดักข้อสอบ: MH ==ไม่== ถูกกระตุ้นโดย propofol, ketamine, nitrous oxide, opioid, non-depolarizing NMB หรือยาชาเฉพาะที่ · ถ้าโจทย์ให้ "ผู้ป่วยที่มีประวัติครอบครัวจะดมยาอย่างไร" ให้เลือก total intravenous anesthesia
+!! กับดักข้อสอบ: ==dantrolene ไม่ใช่ยาคลายกล้ามเนื้อที่ออกฤทธิ์ส่วนกลาง== และ ==ไม่ใช่ยาที่ใช้ช่วยใส่ท่อช่วยหายใจ== (ตัวนั้นคือ succinylcholine หรือ rocuronium)
+!! กับดักข้อสอบ: ผู้ป่วยกิน antipsychotic แล้วแข็งแบบท่อตะกั่ว ไข้ ซึม = NMS · ผู้ป่วยเพิ่งเพิ่ม SSRI หรือได้ tramadol ร่วมกับ SSRI แล้วมี clonus และ reflex ไวมาก = serotonin syndrome ให้ ==cyproheptadine==
+!! กับดักข้อสอบ: จะฉีด botulinum toxin ให้ผู้ป่วย ==ต้องถามโรค NMJ ก่อนเสมอ== — MG เป็นข้อห้าม
+
+?? ทำไม dantrolene แก้ MH ได้ แต่ NMB อย่าง rocuronium แก้ไม่ได้ :: ความผิดปกติอยู่ที่ RyR1 ภายในเซลล์กล้ามเนื้อซึ่งอยู่ "ปลายน้ำ" ของ NMJ การปิดกั้น NMJ จึงไม่หยุดการปล่อย Ca ขณะที่ dantrolene ปิดช่องปล่อย Ca โดยตรง
+
