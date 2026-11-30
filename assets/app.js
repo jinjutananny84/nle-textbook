@@ -2030,7 +2030,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a><a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -3407,7 +3407,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v145</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v146</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4837,9 +4837,11 @@
     const f = S.flf || (S.flf = { cover: 0 });
     const sel = params.get('ch') && chs.some(c => c.id === params.get('ch')) ? params.get('ch') : '';
     const total = chs.reduce((a, c) => a + c.flows.length, 0);
+    const targetFlow = params.get('flow') || '';
+    const useDoctor = draftOn('doctorMode') && !!window.DOCTOR_MODE_DATA;
     view.innerHTML = `<div class="hero"><h1>🩺 Diagnosis flowchart</h1><p>ขั้นตอนวินิจฉัยของทุกบทเป็นภาพ ${total} แผนภาพ · เปิด Cover แล้วแตะกล่องผลเพื่อท่องทีละขั้น · กดเลขกล่องเพื่อกลับไปอ่านเนื้อหา</p></div>
       <div class="db-bar"><input id="flq" type="search" placeholder="ค้น เช่น cortisol, Cushing, Ca…">
-        <label class="db-cv"><input type="checkbox" id="flCover" ${f.cover ? 'checked' : ''}> Cover ผลวินิจฉัย</label></div>
+        <label class="db-cv"><input type="checkbox" id="flCover" ${f.cover ? 'checked' : ''}> Cover ผลวินิจฉัย</label>${useDoctor ? '<a class="btn small" href="#/doctor">🩺 Doctor Mode</a>' : ''}</div>
       ${chs.length > 1 ? `<div class="db-chs-wrap"><div class="sel-bar"><small class="bar-label">กรองตามบท</small>${selActs('flChs')}</div><div class="db-chs" id="flChs">${chs.map(c => `<label><input type="checkbox" value="${c.id}" ${!sel || sel === c.id ? 'checked' : ''}> ${esc(c.id.toUpperCase())} <small>(${c.flows.length})</small></label>`).join('')}</div></div>` : ''}
       <div class="dt-gs" id="flGs"></div><div id="flBody"></div>`;
     const body = $('#flBody'), gs = $('#flGs');
@@ -4857,7 +4859,9 @@
         let cat = null;
         for (const x of fs) {
           if (x.cat && x.cat !== cat) { cat = x.cat; html += `<h3 class="fl-cat" id="flc-${esc(ch.id)}-${esc(cat).replace(/[^\w\u0E00-\u0E7F]+/g, '')}" data-n="${esc(single ? cat : ch.id.toUpperCase() + ' · ' + cat)}">${esc(cat)}</h3>`; }
-          html += flowHTML(x, '', `<a class="fl-box" href="#/${ch.id}/${x.box}" title="ไปที่กล่อง ${x.box}">${ch.id.toUpperCase()}·${x.box}</a>`);
+          const dmCard = useDoctor ? window.DOCTOR_MODE_DATA.findCardByFlow(ch.id, x.id) : null;
+          const dmBtn = dmCard ? `<a class="fl-box" href="#/doctor?card=${esc(dmCard.id)}" title="ดูการ์ดคนไข้ใน Doctor Mode">🩺 การ์ดคนไข้</a>` : '';
+          html += flowHTML(x, '', `${dmBtn}<a class="fl-box" href="#/${ch.id}/${x.box}" title="ไปที่กล่อง ${x.box}">${ch.id.toUpperCase()}·${x.box}</a>`);
         }
       }
       body.innerHTML = html || `<p class="empty">${anyCh ? 'ไม่เจอที่ค้น' : 'ยังไม่ได้เลือกบท — ติ๊กเลือกบทที่ต้องการด้านบน'}</p>`;
@@ -4876,6 +4880,15 @@
     gs.onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.g); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' }); };
     body.addEventListener('click', e => { const n = e.target.closest('.fl-covering .fn.k-dx, .fl-covering .fn.k-out'); if (n) n.classList.toggle('shown'); });
     draw();
+    if (targetFlow) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('fl-' + targetFlow);
+        if (el) {
+          el.classList.add('dm-flow-hl');
+          scrollTo({ top: el.getBoundingClientRect().top + scrollY - 100, behavior: 'smooth' });
+        }
+      });
+    }
   }
   /* ---------- Numbers: cutpoint · ค่าปกติ · สูตร ของทุกบท (data/<id>-numbers.json) ---------- */
   async function vNumbers(params) {
@@ -4884,10 +4897,11 @@
     const f = S.nuf || (S.nuf = { k: 'all', cover: 0 });
     const chs = [...new Set(all.map(x => x.ch))];
     const n = k => all.filter(x => k === 'all' || x.t === k).length;
+    const useDoctor = draftOn('doctorMode') && !!window.DOCTOR_MODE_DATA;
     view.innerHTML = `<div class="hero"><h1>🔢 Numbers</h1><p>ตัวเลข cutpoint ค่าปกติ และสูตรคำนวณของทุกบทในหน้าเดียว · เปิด Cover mode แล้วแตะทีละช่องเพื่อท่อง · เพิ่มบทใหม่แล้วหน้านี้อัปเดตเอง</p></div>
       <div class="db-bar"><div class="seg">${[['all', 'All'], ['cut', 'Cutpoints'], ['f', 'Formulas']].map(([k, l]) => `<button class="${f.k === k ? 'on' : ''}" data-k="${k}">${l} <small>${n(k)}</small></button>`).join('')}</div>
         <input id="nuq" type="search" placeholder="ค้น เช่น PaO2, Light, FEV1…">
-        <label class="db-cv"><input type="checkbox" id="nuCover" ${f.cover ? 'checked' : ''}> Cover mode</label></div>
+        <label class="db-cv"><input type="checkbox" id="nuCover" ${f.cover ? 'checked' : ''}> Cover mode</label>${useDoctor ? '<a class="btn small" href="#/doctor">🩺 Doctor Mode</a>' : ''}</div>
       ${chs.length > 1 ? `<div class="db-chs-wrap"><div class="sel-bar"><small class="bar-label">กรองตามบท</small>${selActs('nuChs')}</div><div class="db-chs" id="nuChs">${chs.map(c => `<label><input type="checkbox" value="${c}" checked> ${c.toUpperCase()}</label>`).join('')}</div></div>` : ''}
       <div class="nu-grid" id="nuGrid"></div>`;
     const grid = $('#nuGrid');
@@ -4897,7 +4911,7 @@
       const anyCh = !view.querySelector('#nuChs') || on.size > 0;
       const list = all.filter(x => (f.k === 'all' || x.t === f.k) && (!view.querySelector('#nuChs') || on.has(x.ch)) && (!q || (x.cat + ' ' + x.name + ' ' + x.v + ' ' + (x.note || '')).toLowerCase().includes(q)));
       const groups = {}; list.forEach(x => (groups[(x.t === 'f' ? 'สูตร · ' : '') + x.cat] = groups[(x.t === 'f' ? 'สูตร · ' : '') + x.cat] || []).push(x));
-      grid.innerHTML = Object.entries(groups).map(([g, xs]) => `<section class="nu-card ${xs[0].t === 'f' ? 'f' : ''}"><h3>${esc(g)}</h3>${xs.map(x => `<div class="nu-row"><div class="nu-n">${esc(x.name)} <a href="#/${x.ch}/${x.box}" title="ไปที่กล่อง ${x.box}">${x.ch.toUpperCase()}·${x.box}</a></div><div class="nu-v${x.t === 'f' ? ' flow' : ''}">${inline(esc(x.v))}</div>${x.note ? `<div class="nu-note">${inline(esc(x.note))}</div>` : ''}</div>`).join('')}</section>`).join('') || `<p class="empty">${anyCh ? 'ไม่เจอที่ค้น' : 'ยังไม่ได้เลือกบท — ติ๊กเลือกบทที่ต้องการด้านบน'}</p>`;
+      grid.innerHTML = Object.entries(groups).map(([g, xs]) => `<section class="nu-card ${xs[0].t === 'f' ? 'f' : ''}"><h3>${esc(g)}</h3>${xs.map(x => { const dmCard = useDoctor ? window.DOCTOR_MODE_DATA.findCardByNumber(x.ch, x.name) : null; return `<div class="nu-row"><div class="nu-n">${esc(x.name)} <a href="#/${x.ch}/${x.box}" title="ไปที่กล่อง ${x.box}">${x.ch.toUpperCase()}·${x.box}</a>${dmCard ? ` <a href="#/doctor?card=${esc(dmCard.id)}" title="ดูการ์ดคนไข้ใน Doctor Mode">🩺 การ์ด</a>` : ''}</div><div class="nu-v${x.t === 'f' ? ' flow' : ''}">${inline(esc(x.v))}</div>${x.note ? `<div class="nu-note">${inline(esc(x.note))}</div>` : ''}</div>`; }).join('')}</section>`).join('') || `<p class="empty">${anyCh ? 'ไม่เจอที่ค้น' : 'ยังไม่ได้เลือกบท — ติ๊กเลือกบทที่ต้องการด้านบน'}</p>`;
       grid.classList.toggle('covering', !!f.cover);
     };
     view.querySelectorAll('.seg button').forEach(b => b.onclick = () => { f.k = b.dataset.k; save(); view.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
@@ -5037,6 +5051,23 @@
         }
         return;
       }
+      if (parts[0] === 'doctor' || parts[0] === 'doctormode') {
+        if (!draftOn('doctorMode')) { location.hash = '#/numbers'; return; }
+        await loadAll();
+        renderSidebar();
+        document.title = 'Doctor Mode — nannie compre website';
+        if (window.DOCTOR_MODE_VIEW && window.DOCTOR_MODE_VIEW.renderDoctorModePage) {
+          window.DOCTOR_MODE_VIEW.renderDoctorModePage(view, {
+            state: S,
+            save,
+            chapters: loadedCH(),
+            focusCardId: params.get('card') || ''
+          });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'numbers') return vNumbers(params);
       if (parts[0] === 'flows') return vFlows(params);
       if (parts[0] === 'drugs') return vDrugs(parts[1], params);
@@ -5143,6 +5174,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'doctorMode',
+      title: 'Doctor Mode (การ์ดคนไข้ Cutpoint & Diagnosis Tree · Pilot 6 โรค)',
+      area: 'เมนู Doctor (#/doctor) + ปุ่มลัดใน Numbers & Flowchart (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'การ์ดคนไข้แนวนอน 3 โซน (ID Portrait + Full-Body บนแท่น Ida สีคลินิกจริง + แลป + แถบสี Visual Cutpoint Gauge & Mini Diagnosis Tree เชื่อมตรงกับข้อมูลเดิมในเว็บ) พร้อม Blind Cutpoint Mode และกรองตามระบบ/อาการ',
+      added: 'v146'
+    },
     {
       key: 'pharmamon',
       title: 'Pokedrug (53 ตัว: Antimicrobials 46 + Respiratory & Allergy 7)',
@@ -5355,6 +5393,8 @@
     document.documentElement.classList.toggle('owner-preview', on);
     const pmBtn = $('#pharmamonBtn');
     if (pmBtn) pmBtn.hidden = !draftOn('pharmamon');
+    const dmBtn = $('#doctorModeBtn');
+    if (dmBtn) dmBtn.hidden = !draftOn('doctorMode');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eceff3"/>
+      <stop offset="100%" stop-color="#dfe4eb"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5b899"/>
+      <stop offset="100%" stop-color="#d29c7a"/>
+    </linearGradient>
+    <linearGradient id="skinShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9916f"/>
+      <stop offset="100%" stop-color="#dca988"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4dae2"/>
+      <stop offset="100%" stop-color="#b5c0cd"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="stoneTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="stoneLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="stoneRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b0becf"/>
+      <stop offset="100%" stop-color="#7c8ea6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean studio backdrop -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- Subtle numberless height-chart lines -->
+  <g stroke="#94a3b8" stroke-opacity="0.28" stroke-width="1">
+    <line x1="36" y1="90" x2="364" y2="90"/>
+    <line x1="36" y1="160" x2="364" y2="160"/>
+    <line x1="36" y1="230" x2="364" y2="230"/>
+    <line x1="36" y1="300" x2="364" y2="300"/>
+    <line x1="36" y1="370" x2="364" y2="370"/>
+    <line x1="36" y1="440" x2="364" y2="440"/>
+  </g>
+
+  <!-- Ida-style Monument Valley geometric stone pedestal -->
+  <g transform="translate(0, 10)">
+    <ellipse cx="200" cy="548" rx="126" ry="18" fill="#94a3b8" fill-opacity="0.28"/>
+    <!-- Lower tier -->
+    <polygon points="90,516 200,492 310,516 200,540" fill="url(#stoneTop)"/>
+    <polygon points="90,516 200,540 200,564 90,540" fill="url(#stoneLeft)"/>
+    <polygon points="310,516 200,540 200,564 310,540" fill="url(#stoneRight)"/>
+    <!-- Upper tier -->
+    <polygon points="118,488 200,468 282,488 200,508" fill="#e2e8f0"/>
+    <polygon points="118,488 200,508 200,524 118,504" fill="url(#stoneLeft)"/>
+    <polygon points="282,488 200,508 200,524 282,504" fill="url(#stoneRight)"/>
+  </g>
+
+  <!-- Legs & bare feet -->
+  <rect x="158" y="384" width="32" height="92" rx="15" fill="url(#skinShade)"/>
+  <rect x="210" y="384" width="32" height="92" rx="15" fill="url(#skin)"/>
+  <!-- Bare feet -->
+  <ellipse cx="171" cy="480" rx="22" ry="11" fill="url(#skinShade)"/>
+  <ellipse cx="229" cy="480" rx="22" ry="11" fill="url(#skin)"/>
+  <!-- Chronic diabetic foot ulcer / dark reddish-brown spot on right forefoot -->
+  <ellipse cx="164" cy="481" rx="7.5" ry="4.5" fill="#7f1d1d" fill-opacity="0.85"/>
+  <ellipse cx="164" cy="481" rx="4" ry="2.3" fill="#b91c1c"/>
+
+  <!-- Shorts -->
+  <path d="M138,342 L262,342 L254,404 L208,404 L200,378 L192,404 L146,404 Z" fill="url(#shorts)"/>
+
+  <!-- Arms -->
+  <rect x="102" y="218" width="28" height="122" rx="14" fill="url(#skinShade)"/>
+  <rect x="270" y="218" width="28" height="122" rx="14" fill="url(#skin)"/>
+
+  <!-- Central abdominal obesity torso (high BMI) -->
+  <ellipse cx="200" cy="290" rx="78" ry="82" fill="url(#shirt)"/>
+  <!-- Subtle belly volume shading -->
+  <ellipse cx="200" cy="312" rx="68" ry="52" fill="#cbd5e1" fill-opacity="0.45"/>
+  <!-- Short sleeves -->
+  <ellipse cx="122" cy="236" rx="26" ry="22" fill="url(#shirt)"/>
+  <ellipse cx="278" cy="236" rx="26" ry="22" fill="url(#shirt)"/>
+
+  <!-- Neck with realistic dark brown-black velvety Acanthosis Nigricans band -->
+  <rect x="176" y="182" width="48" height="36" rx="14" fill="url(#skin)"/>
+  <path d="M174,198 Q200,214 226,198 L226,210 Q200,224 174,210 Z" fill="#3b2316" fill-opacity="0.88"/>
+  <path d="M178,203 Q200,215 222,203" fill="none" stroke="#1f120b" stroke-width="2.5" stroke-opacity="0.55"/>
+
+  <!-- Cute minimalist Pokémon-inspired geometric head -->
+  <ellipse cx="200" cy="134" rx="54" ry="56" fill="url(#skin)"/>
+  <!-- Hair cap -->
+  <path d="M146,126 C146,84 172,72 200,72 C228,72 254,84 254,126 C244,104 224,96 200,96 C176,96 156,104 146,126 Z" fill="#334155"/>
+  <!-- Sunken tired eyes (dehydration / fatigue) -->
+  <ellipse cx="180" cy="136" rx="8.5" ry="6" fill="#9a6b54" fill-opacity="0.35"/>
+  <ellipse cx="220" cy="136" rx="8.5" ry="6" fill="#9a6b54" fill-opacity="0.35"/>
+  <circle cx="180" cy="135" r="4.2" fill="#1e293b"/>
+  <circle cx="220" cy="135" r="4.2" fill="#1e293b"/>
+  <!-- Dry chapped lips -->
+  <ellipse cx="200" cy="162" rx="10" ry="3.8" fill="#b4695d"/>
+  <line x1="194" y1="162" x2="206" y2="162" stroke="#7f3b32" stroke-width="1.2" stroke-dasharray="2 2"/>
+</svg>
