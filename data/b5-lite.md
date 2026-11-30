@@ -1221,3 +1221,384 @@ Glenoid ตื้น → ความมั่นคงมาจาก **rotator
 
 ?? ทารกอายุ 3 สัปดาห์ คลำได้ก้อนแข็งที่คอซ้าย ศีรษะเอียงซ้าย ควรตรวจอะไรเพิ่ม :: ตรวจสะโพกหา DDH เพราะ congenital muscular torticollis เกิดร่วมกันบ่อย (ทั้งคู่สัมพันธ์กับท่าในครรภ์)
 
+## 19 | Forearm & hand: tendon · bursa · elbow
+freq: 0/6
+stars: 2
+kw: APL + EPB | A1 pulley | ECRB tennis | FDP = DIP | ulnar bursa | radial head subluxation | median cubital v. | หัวข้อ 5.3 | หัวข้อ 5.4
+card: De Quervain tenosynovitis tendon ใด :: APL + EPB (1st dorsal compartment) · Finkelstein test +
+card: Trigger finger :: Stenosing tenosynovitis ที่ A1 pulley
+card: Tennis elbow / golfer's elbow :: Lateral epicondylitis = ECRB · medial = common flexor origin (FCR/pronator teres)
+card: งอ DIP ไม่ได้ / งอ PIP ไม่ได้ :: FDP (jersey finger = FDP avulsion) / FDS
+card: Mallet finger :: Extensor tendon ขาดที่ DIP
+card: Flexor tendon sheath นิ้วก้อย / นิ้วโป้ง ต่อกับ :: Ulnar bursa / radial bursa → horseshoe abscess (space of Parona)
+card: เด็กถูกดึงแขน แล้วไม่ยอมใช้แขน :: Pulled elbow = radial head subluxation ใต้ annular ligament
+card: เจาะเลือด median cubital v. แทงลึกเกิน :: โดน brachial a. + median n. (ใต้ bicipital aponeurosis)
+
+>> อาจารย์เน้น: De Quervain = ปวด radial styloid ในแม่ลูกอ่อน/อุ้มเด็ก · golfer's elbow ถ้ามีทั้งคู่ให้เลือก FCR
+!! ชา 3½ นิ้ว ≠ De Quervain (นั่นคือ carpal tunnel [[16]])
+
+#### 5.3 Arm & elbow (ต่อ): epicondylitis · pulled elbow
+### Epicondylitis
+| | Golfer's elbow (medial) | Tennis elbow (lateral, พบบ่อยกว่า) |
+|---|---|---|
+| จุดเกาะ | **common flexor origin**: PT, FCR, PL, FCU | **common extensor origin**: **ECRB**, ED, EDM, ECU |
+| ตัวที่อักเสบบ่อยสุด | pronator teres + **FCR** | **ECRB** |
+| ปวดขึ้นเมื่อ | งอข้อมือ/คว่ำมือต้านแรง | กระดกข้อมือต้านแรง บิดลูกบิด ยกกระเป๋า |
+| ตัวที่ "ไม่เกี่ยว" | FDP, brachioradialis | **ECRL** (เกาะ supracondylar ridge) |
+| เส้นประสาทใกล้ | **ulnar n.** หลัง medial epicondyle | radial n./PIN |
+
+- กลไก: **overuse tendinopathy** (micro-tear ซ่อมไม่สมบูรณ์ เป็น degeneration มากกว่าอักเสบ)
+- Medial epicondyle หัก → **ulnar n.** → กล้ามใน forearm ที่ได้รับผลคือ **FCU** (+ FDP ครึ่ง medial)
+
+### Pulled elbow (Nursemaid's elbow) = radial head subluxation
+- เด็ก **1–4 ปี** ถูกกระชากแขนขณะศอกเหยียด+คว่ำมือ → radial head หลุดลงจาก **annular ligament**
+- อาการ: ไม่ยอมใช้แขน ศอกงอเล็กน้อย+คว่ำมือ **หงายมือไม่ได้** ไม่บวม X-ray ปกติ
+- รักษา: supination + flexion (หรือ hyperpronation) ได้ยิน "คลิก"
+- ข้อต่อที่เกี่ยว: **proximal radioulnar joint** (อาจารย์ตอบ radiohumeral — ถ้ามีตัวเลือก proximal radioulnar ให้เลือกตัวนั้น) ⚠️ตรวจทาน
+
+::: fig ข้อศอกขวามองด้านหน้า: common flexor origin ที่ medial epicondyle (ulnar n. ลอดหลัง), common extensor origin ที่ lateral epicondyle (ECRB ระบายเด่น, ECRL เกาะสูงกว่า) และภาพขยาย annular ligament กับ radial head ก่อน-หลังถูกดึง · ที่มา: วาดใหม่ (b5-fig-29)
+<img src="data/img/b5/b5-fig-29.svg" alt="ข้อศอกขวามองด้านหน้า: common flexor origin ที่ medial epicondyle (ulnar n. ลอดหลัง), common extensor origin ที่ lateral epicondyle (ECRB ระบายเด่น, ECRL เกาะสูงกว่า) และภาพขยาย annular ligament กับ radial head ก่อน-หลังถูกดึง" loading="lazy" width="1000" height="580" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: wrist drop = **radial** ไม่ใช่ median/ulnar · "triceps ปกติแต่ wrist drop" = spiral groove · "finger drop แต่ไม่มี wrist drop และไม่ชา" = PIN · ใน supracondylar fracture ถ้าโจทย์ถามกล้ามเนื้อ ตอบ **FPL** (AIN) ไม่ใช่ deltoid หรือ interossei · tennis elbow ถามตัวที่ไม่เกี่ยว = **ECRL**
+>> อาจารย์เน้น: midshaft humerus/spiral groove → radial n. + profunda brachii a. → wrist drop · tennis elbow ตอบ ECRB ("ตอบชื่อยาวสุด") · medial epicondyle → ulnar n. → FCU
+⚠️ตรวจทาน: อาจารย์เฉลยโจทย์ "tendon ใดปกติเมื่อ medial epicondyle หัก" ว่า **FDS** — ในข้อสอบจริงให้ดูตัวเลือกเทียบกับ 4 มัด (PT, FCR, PL, FCU)
+
+?? ผู้ป่วยกระดกนิ้วไม่ได้ แต่กระดกข้อมือได้ (เอียงไปทางนิ้วโป้ง) และไม่ชา รอยโรคอยู่ไหน :: posterior interosseous n. ที่ supinator — ECRL ได้แขนงก่อนจึงยังกระดกข้อมือได้
+
+#### 5.4 Forearm, wrist, hand (ต่อ): De Quervain · tendon sheath infection
+### De Quervain tenosynovitis
+- ปลอกเอ็นหนาตัวใน **1st dorsal compartment** ที่ radial styloid = **APL + EPB**
+- เสี่ยง: **แม่หลังคลอดอุ้มลูก** ใช้นิ้วโป้ง/มือถือมาก
+- **Finkelstein test**: กำนิ้วโป้งในฝ่ามือแล้ว **ulnar deviation** → ปวดที่ radial styloid
+- รักษา: splint รวบนิ้วโป้ง NSAIDs ฉีด steroid
+- ใกล้เคียง: **trigger finger** = stenosing tenosynovitis ที่ **A1 pulley** · **Dupuytren** = palmar fascia หนาตัว (alcohol, DM)
+
+### Flexor tendon sheath infection และ bursa ฝ่ามือ
+- sheath **นิ้วโป้ง** ต่อกับ **radial bursa** · **นิ้วก้อย** ต่อกับ **ulnar bursa** · นิ้วชี้-กลาง-นาง จบที่โคนนิ้ว
+- radial กับ ulnar bursa มักติดต่อกันที่ข้อมือ → นิ้วก้อยลามไปนิ้วโป้งได้ = **horseshoe abscess** และลามขึ้น Parona space
+- **Pyogenic flexor tenosynovitis**: *S. aureus*, *Streptococcus* · แมว/สุนัขกัด → *Pasteurella multocida* · **Kanavel signs**: นิ้วบวมทั้งนิ้ว, งอค้าง, กดเจ็บตาม sheath, **ปวดมากเมื่อ passive extension** → เร่งด่วน
+
+::: fig ภาพตัดขวางข้อมือ (carpal tunnel กับ Guyon's canal) และฝ่ามือแสดง radial bursa–ulnar bursa ต่อกับ sheath นิ้วโป้งและนิ้วก้อย (horseshoe) · ที่มา: วาดใหม่ (b5-fig-31)
+<img src="data/img/b5/b5-fig-31.svg" alt="ภาพตัดขวางข้อมือ (carpal tunnel กับ Guyon's canal) และฝ่ามือแสดง radial bursa–ulnar bursa ต่อกับ sheath นิ้วโป้งและนิ้วก้อย (horseshoe)" loading="lazy" width="1000" height="600" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+#### Venipuncture ที่ข้อพับศอก {S}
+- **Median cubital vein** อยู่ตื้นเหนือ ==bicipital aponeurosis== · แทงลึกเกิน → **brachial a.** + **median n.**
+
+## 20 | Head–neck & trunk ที่อาจารย์ติวยกมา
+freq: 0/6
+stars: 1
+kw: UMN vs LMN facial | recurrent laryngeal | thyroglossal duct cyst | emissary vein | McBurney | pudendal block | PSIS marrow
+card: หน้าเบี้ยวแต่ย่นหน้าผากได้ :: UMN lesion (corticobulbar ข้างตรงข้าม) — หน้าผากได้เส้นประสาทสองข้าง
+card: หน้าเบี้ยวทั้งซีกรวมหน้าผาก :: LMN lesion (CN VII เช่น Bell palsy)
+card: เสียงแหบหลัง thyroidectomy :: Recurrent laryngeal n.
+card: ก้อนกลางคอเคลื่อนตามการกลืน/แลบลิ้น :: Thyroglossal duct cyst
+card: Cleft lip เกิดจาก :: Maxillary prominence ไม่เชื่อมกับ medial nasal prominence
+card: Scalp infection ลามเข้า venous sinus ทาง :: Emissary vein ในชั้น loose areolar tissue (danger zone)
+card: Pudendal nerve block คลำที่ :: Ischial spine
+card: Bone marrow aspiration ผู้ใหญ่ / เด็กเล็ก :: Posterior superior iliac spine / proximal tibia
+
+>> อาจารย์ติวยกมาในคลิป MSK แม้เป็นเนื้อหาข้ามบท (ประสาท หัวคอ ท้อง) — ทบทวนแบบจำคำตอบ
+
+#### Facial palsy: UMN vs LMN {X}
+- หน้าผาก (frontalis) ได้ใยประสาทจาก cortex **ทั้งสองข้าง** → lesion UMN (stroke, corticobulbar) ข้างเดียว ==ยังย่นหน้าผากได้== เสียเฉพาะครึ่งล่างของหน้า **ข้างตรงข้าม**
+- lesion ที่ CN VII เอง (LMN เช่น Bell palsy) → เสีย **ทั้งซีกรวมหน้าผาก** ข้างเดียวกัน
+?? ผู้ป่วย stroke มุมปากขวาตก แต่ย่นหน้าผากได้ทั้งสองข้าง lesion อยู่ที่ไหน :: UMN (corticobulbar) ซีกซ้าย
+
+#### คอและหัว {X}
+- **Recurrent laryngeal n.** บาดเจ็บหลัง thyroidectomy → เสียงแหบ (เลี้ยงกล้ามเนื้อกล่องเสียงทั้งหมดยกเว้น cricothyroid)
+- **Hangman fracture** = bilateral pars fracture ของ C2 (hyperextension) — ดู [[18]]
+- **Thyroglossal duct cyst**: ก้อน midline เคลื่อนขึ้นเมื่อกลืนหรือแลบลิ้น (ติดกับ hyoid/foramen cecum)
+- **Cleft lip** = maxillary prominence ไม่เชื่อมกับ medial nasal prominence (cleft palate = palatine shelves ไม่เชื่อม)
+- หนังศีรษะ 5 ชั้น (SCALP) · ชั้น ==loose areolar tissue== มี **emissary vein** ทะลุกะโหลกไป dural venous sinus → ติดเชื้อลามเข้าในกะโหลกได้
+
+#### ลำตัว {X}
+- กระดูกซี่โครง 9–11 ซ้ายหัก → ระวัง **spleen** ฉีก
+- **McBurney point** = 1/3 ของระยะจาก ASIS ถึง umbilicus (ฐานของ appendix)
+- **Pudendal nerve block** ฉีดใกล้ ==ischial spine== (เส้นประสาทอ้อม sacrospinous ligament)
+- มะเร็งเต้านม quadrant บน-ใน → กระจายไป **internal mammary (parasternal) node** (quadrant ส่วนใหญ่ไป axillary node)
+- **Bone marrow aspiration** ผู้ใหญ่ = posterior superior iliac spine · เด็กเล็ก = proximal tibia
+
+
+## 21 | Nerve injury ขา: peroneal · femoral · obturator · gluteal
+freq: 5/6
+stars: 3
+kw: fibular neck | foot drop | PED/TIP | femoral = quadriceps | obturator = adduct | Trendelenburg superior gluteal | หัวข้อ 6.1 | หัวข้อ 6.2 | หัวข้อ 6.3 | หัวข้อ 6.7 | หัวข้อ 10.3
+card: กระแทกด้านข้างเข่า fibular neck หัก :: Common peroneal n. → foot drop + evert ไม่ได้ + ชาหลังเท้า (steppage gait)
+card: Foot drop แต่ eversion ปกติ :: Deep peroneal n. (ชา 1st web space)
+card: PED / TIP :: Peroneal = Eversion, Dorsiflex · Tibial = Inversion, Plantarflex
+card: เหยียดเข่าไม่ได้ knee jerk ลด :: Femoral n. (L2–4) → quadriceps
+card: หุบต้นขาไม่ได้ ชา medial thigh :: Obturator n. (L2–4)
+card: Trendelenburg sign :: Superior gluteal n. (glut medius/minimus) ข้างที่ยืน — สะโพกข้างที่ยกขาตก
+card: ลุกจากเก้าอี้/ขึ้นบันไดลำบาก :: Inferior gluteal n. → gluteus maximus
+card: ชา lateral thigh จากเข็มขัด/กางเกงรัด :: Lateral femoral cutaneous n. (meralgia paresthetica)
+card: Wallerian degeneration :: ส่วน distal ของ axon ที่ขาดเสื่อม · Schwann cell ช่วย regenerate ใน PNS (~1 mm/วัน)
+
+!! Trendelenburg: lesion อยู่ข้างที่ยืน · สะโพกข้างที่ยกขาเป็นฝั่งที่ตก
+!! Foot drop ทั้งที่ evert ได้ = deep peroneal · evert ไม่ได้ด้วย = common peroneal · ไม่ใช่ sciatic ถ้า plantarflex ปกติ
+>> อาจารย์เน้น: Gunshot ที่ popliteal fossa → popliteal artery + tibial n. · ยิงด้านข้าง → common fibular n.
+
+#### 6.1 Lumbar plexus & abdominal wall nerves (iliohypogastric, ilioinguinal, femoral, obturator, LFCN)
+หลักจำ: lumbar plexus (T12–L4) อยู่ใน **psoas** · **L1 = ขาหนีบ/อวัยวะเพศภายนอก · L2–L4 = ต้นขา** (femoral ด้านหน้า obturator ด้านใน)
+
+| เส้นประสาท | ราก | Motor | Sensory | บาดเจ็บจาก |
+|---|---|---|---|---|
+| Iliohypogastric | T12–L1 | IO, TA | **เหนือหัวหน่าว** | แผลผ่าตัดท้องน้อย |
+| Ilioinguinal | L1 | IO, TA ส่วนล่าง | **anterior scrotum/labium, root of penis, upper medial thigh** | **ผ่าตัด inguinal hernia**, appendectomy |
+| Genitofemoral | L1–L2 | **cremaster** | scrotum + ผิวเหนือ femoral triangle | hernia repair → **cremasteric reflex หาย** |
+| LFCN | L2–L3 | ไม่มี | lateral thigh | **meralgia paresthetica** (เข็มขัดรัด อ้วน ตั้งครรภ์ ใกล้ ASIS) |
+| **Femoral** | **L2–L4** | iliacus, sartorius, **quadriceps** | anterior thigh + **saphenous** (medial leg) | pelvic/hip surgery, lithotomy, iliacus hematoma |
+| **Obturator** | **L2–L4** | **adductors + gracilis** | แผ่นเล็กด้านในต้นขา | **pelvic fracture**, คลอดยาก, obturator hernia |
+
+- **Femoral**: เหยียดเข่าไม่ได้ เข่าทรุด **knee jerk หาย**
+- **Obturator**: **หุบขาไม่ได้** · obturator hernia หญิงสูงอายุผอม → ปวดร้าวด้านในต้นขา (Howship–Romberg) · ปวดสะโพกในเด็กร้าวมาเข่า (obturator เลี้ยงทั้งสองข้อ)
+- **Cremasteric reflex (L1–L2)**: efferent = genital br. ของ genitofemoral → reflex ปกติ + ชา scrotum = **ilioinguinal**
+- **Femoral triangle** (inguinal lig. · sartorius · adductor longus) lateral → medial = **NAVEL** · femoral sheath ไม่หุ้ม nerve
+
+::: fig lumbar plexus ในกล้าม psoas กับแขนง 6 เส้น และแผนที่ผิวหนังด้านหน้าต้นขา–ขาหนีบที่แต่ละเส้นเลี้ยง · ที่มา: วาดใหม่ (b5-fig-34)
+<img src="data/img/b5/b5-fig-34.svg" alt="lumbar plexus ในกล้าม psoas กับแขนง 6 เส้น และแผนที่ผิวหนังด้านหน้าต้นขา–ขาหนีบที่แต่ละเส้นเลี้ยง" loading="lazy" width="1000" height="670" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: quadriceps อ่อน = **femoral** ไม่ใช่ sciatic · หุบขาไม่ได้ = **obturator** · ชา scrotum หลังผ่าตัด hernia + cremasteric reflex ปกติ = **ilioinguinal** (ถ้า reflex หายด้วย = genitofemoral) · ชาด้านข้างต้นขาอย่างเดียว ไม่อ่อนแรง = LFCN
+>> อาจารย์เน้น: femoral และ obturator มาจาก L2–L4 ทั้งคู่ — femoral = งอสะโพก เหยียดเข่า ชาหน้าต้นขาและด้านในขา (saphenous) · obturator = หุบต้นขา ชาเฉพาะแผ่นเล็กด้านในต้นขา · หลัง pelvic fracture หุบขาไม่ได้ → obturator n.
+
+?? หญิงหลังผ่าตัดมดลูกท่า lithotomy นาน เดินแล้วเข่าทรุด knee jerk หาย ชาด้านในขาท่อนล่าง เส้นประสาทใด :: femoral n. (ถูกกดใต้ inguinal ligament จากท่างอสะโพกมาก) — ชาด้านในขามาจากแขนง saphenous
+
+#### 6.2 Gluteal region & posterior thigh (gluteal nerves, IM injection, Trendelenburg)
+- **เหนือ piriformis** มีแค่ superior gluteal n. · **ใต้ piriformis**: inferior gluteal, **sciatic**, pudendal ฯลฯ
+
+| กล้ามเนื้อ | เส้นประสาท | หน้าที่ | เสียแล้ว |
+|---|---|---|---|
+| **Gluteus maximus** | **inferior gluteal (L5–S2)** | hip extension แรง ๆ | **ขึ้นบันได/ลุกจากเก้าอี้ลำบาก** เดินพื้นราบเกือบปกติ |
+| **Gluteus medius + minimus**, TFL | **superior gluteal (L4–S1)** | hip abduction · ยึดเชิงกรานตอนยืนขาเดียว | **Trendelenburg sign** |
+
+- **Trendelenburg**: ยืนบนขาข้างที่เสีย → **เชิงกรานฝั่งที่ยกขาตก** · "สะโพกซ้ายตกตอนยืนขาขวา" = superior gluteal n. **ขวา**
+- **Sciatic (L4–S3)**: เลี้ยง hamstrings (short head biceps = ส่วน peroneal) + ทุกกล้ามใต้เข่า · สาเหตุบ่อยสุด **posterior hip dislocation** + ฉีดยาผิดที่ · ส่วน peroneal ไวกว่า → foot drop เด่น · ankle reflex หาย knee jerk ปกติ
+- **IM injection ที่ก้น**: ฉีด **upper outer quadrant** (หรือ ventrogluteal) · lower quadrant = sciatic · upper inner = superior gluteal · ทารกฉีด vastus lateralis
+
+#### 6.3 Leg & foot nerves, compartment syndrome
+| Compartment | หน้าที่ | เส้นประสาท |
+|---|---|---|
+| Anterior (TA, EHL, EDL) | **dorsiflexion**, เหยียดนิ้วเท้า | **deep peroneal** |
+| Lateral (fibularis longus/brevis) | **eversion** | **superficial peroneal** |
+| Posterior (gastroc, soleus / TP, FDL, FHL) | **plantarflexion**, **inversion** | **tibial** |
+
+หลักจำ **PED / TIP**: Peroneal = Eversion + Dorsiflexion · Tibial = Inversion + Plantarflexion (peroneal = fibular)
+
+### Common peroneal n. — เส้นที่บาดเจ็บบ่อยสุดของขา
+- พันรอบ **neck of fibula** ใต้ผิวหนัง → สาเหตุ: **fracture fibular neck**, กระแทกข้างเข่า (bumper), เฝือกรัดใต้เข่า, นั่งไขว่ห้าง, lithotomy
+- อาการ: **foot drop + steppage gait** + **เสีย eversion** + ชา lateral leg และหลังเท้า · **ankle reflex ปกติ** และ inversion ปกติ (แยกจาก L5 root/sciatic)
+
+| รอยโรค | dorsiflexion | eversion | ชา |
+|---|---|---|---|
+| Common peroneal | เสีย | เสีย | lateral leg + หลังเท้า + first web space |
+| Deep peroneal | เสีย | **ปกติ** | **first web space** เท่านั้น |
+| Superficial peroneal | ปกติ | เสีย | lateral leg + หลังเท้า |
+
+### Tibial n. และ popliteal fossa
+- Tibial เสีย → plantarflex/inversion อ่อน **ยืนเขย่งไม่ได้** ankle reflex หาย ชาฝ่าเท้า · **tarsal tunnel** หลัง medial malleolus (หน้า→หลัง: TP, FDL, posterior tibial a./v., tibial n., FHL)
+- Popliteal fossa ตื้น→ลึก: **tibial n.** → popliteal vein → **popliteal artery** · ถูกยิง/แทงด้านหลัง → **tibial n.** · **knee dislocation** → **popliteal artery** (ตรวจชีพจรเท้าทุกราย)
+- Sural n. = nerve biopsy · saphenous n. คู่ great saphenous v. หน้า medial malleolus
+
+### Compartment syndrome
+- กลไก: ความดันในช่อง fascia สูง → **venous outflow อุดก่อน** → ความดันยิ่งสูง → microcirculation ขาดเลือด (**ชีพจรยังคลำได้**)
+- สาเหตุ: **fracture shaft tibia** (บ่อยสุด), supracondylar humerus (→ Volkmann), crush, reperfusion, เฝือกรัด, burn eschar · บ่อยสุด **anterior compartment** → ชา first web space ก่อน
+- อาการ: **pain out of proportion + ปวดมากเมื่อ passive stretch** (ไวสุด) → ชา → อ่อนแรง → 5P ท้าย ๆ
+- ความดัน **> 30 mmHg** หรือ **delta pressure < 30** · รักษา: ตัดเฝือกทันที ไม่ยกสูง → **emergency fasciotomy**
+- แทรกซ้อน: **rhabdomyolysis** → myoglobinuria → AKI, hyperkalemia [[13]]
+
+::: fig เข่าขวาด้านข้าง: common peroneal n. พันรอบ fibular neck แยก superficial/deep พร้อมพื้นที่ชา และภาพตัดขวางขาท่อนล่าง 4 compartment ระบายสีตามเส้นประสาท · ที่มา: วาดใหม่ (b5-fig-36)
+<img src="data/img/b5/b5-fig-36.svg" alt="เข่าขวาด้านข้าง: common peroneal n. พันรอบ fibular neck แยก superficial/deep พร้อมพื้นที่ชา และภาพตัดขวางขาท่อนล่าง 4 compartment ระบายสีตามเส้นประสาท" loading="lazy" width="1000" height="720" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: foot drop + **eversion ปกติ** = **deep** peroneal ไม่ใช่ common · foot drop + eversion เสีย + ชาหลังเท้า = **common** peroneal (fibular neck) · ถูกยิงที่ popliteal fossa ถามเส้นที่โดน = **tibial** (ตื้นและอยู่กลาง) แต่ถ้าถามหลอดเลือดที่บาดเจ็บจาก knee dislocation = popliteal artery · compartment syndrome **ชีพจรยังคลำได้** ไม่ใช่เกณฑ์ตัดออก
+>> อาจารย์เน้น: ล้มท่า inversion แล้ว dorsiflex + evert ไม่ได้ ชา lateral leg และหลังเท้า = common peroneal (ออกประจำ) · fracture neck of fibula → common peroneal (ออกประจำ) · ถูกยิงที่ popliteal fossa → tibial n.
+
+?? ผู้ป่วยใส่เฝือกยาวถึงใต้เข่า 2 วันต่อมาเดินเท้าตบพื้น ชาหลังเท้า ทำไม :: เฝือกกดที่ fibular neck → common peroneal n. palsy
+?? ผู้ป่วย tibial shaft fracture ปวดน่องมากขึ้นเรื่อย ๆ แม้ให้ morphine ปวดมากเมื่อขยับนิ้วเท้าลง ชีพจรหลังเท้ายังคลำได้ ควรทำอะไร :: สงสัย anterior compartment syndrome → ตัดเฝือกและทำ fasciotomy ด่วน (การยืดกล้ามช่องหน้าคือการงอนิ้วเท้า/ข้อเท้าลง)
+
+#### 6.7 Peripheral nerve injury & regeneration (Seddon, Wallerian, Schwann cell)
+- ชั้นห่อหุ้ม: endoneurium (axon) → perineurium (fascicle, blood–nerve barrier) → epineurium (ชั้นที่เย็บต่อ)
+- **Schwann cell** (neural crest, S-100): 1 เซลล์ : 1 internode ของ 1 axon
+
+| Seddon | สิ่งที่เสีย | Wallerian | ฟื้นตัว | ตัวอย่าง |
+|---|---|---|---|---|
+| **Neurapraxia** | myelin เฉพาะที่ (conduction block) | **ไม่เกิด** | สมบูรณ์ วัน–สัปดาห์ | Saturday night palsy, crutch, เฝือกกด |
+| **Axonotmesis** | axon ขาด ปลอกยังต่อ | เกิด | ดี ~1 mm/วัน | crush, ดึงยืด |
+| **Neurotmesis** | ขาดทั้งเส้น | เกิด | **ไม่ฟื้นเอง** ต้องผ่าตัด | มีดบาด กระสุน |
+
+- **Wallerian degeneration** (ส่วน distal): axon+myelin สลาย → Schwann cell + **macrophage** เก็บกวาดเร็ว → Schwann cell เรียงเป็น **bands of Büngner** + หลั่ง neurotrophic factors → กล้ามเนื้อ denervation atrophy, EMG fibrillation ~2–3 สัปดาห์
+- Cell body: **central chromatolysis** (บวม Nissl หาย nucleus ไปขอบ = กำลังสร้างโปรตีนซ่อม ไม่ใช่ตาย)
+- Regeneration **1–3 mm/วัน** ตาม Tinel sign · รอยโรคยิ่ง proximal ยิ่งฟื้นไม่ดี · gap กว้าง → **traumatic neuroma** · งอกผิดท่อ → synkinesis / crocodile tears
+
+| | PNS | CNS |
+|---|---|---|
+| เซลล์สร้าง myelin | **Schwann cell** (1:1) | **Oligodendrocyte** (1:หลาย axon) |
+| ต้นกำเนิด | neural crest | neuroectoderm |
+| ท่อนำทาง/สาร | bands of Büngner + neurotrophic factors | myelin มีสารยับยั้ง (Nogo-A, MAG) |
+| เก็บกวาด/แผลเป็น | macrophage เร็ว | microglia ช้า + **astrocyte glial scar** (GFAP) |
+| ผล | งอกได้ | แทบไม่งอก |
+
+- **Schwannoma**: vestibular schwannoma ที่ **internal acoustic meatus/CPA** → หูอื้อข้างเดียว · S-100+, **Antoni A (Verocay bodies) / Antoni B** · bilateral = **NF2** (chr 22, merlin)
+
+::: fig ลำดับเหตุการณ์หลังเส้นประสาทส่วนปลายขาด: ปกติ → Wallerian degeneration + chromatolysis → bands of Büngner → axon งอกใหม่ พร้อมแถบเทียบ Seddon 3 ระดับ · ที่มา: วาดใหม่ (b5-fig-40)
+<img src="data/img/b5/b5-fig-40.svg" alt="ลำดับเหตุการณ์หลังเส้นประสาทส่วนปลายขาด: ปกติ → Wallerian degeneration + chromatolysis → bands of Büngner → axon งอกใหม่ พร้อมแถบเทียบ Seddon 3 ระดับ" loading="lazy" width="1000" height="720" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: เซลล์ที่ช่วยซ่อม**เส้นประสาทส่วนปลาย** (radial, median, sciatic) = **Schwann cell** · บาดเจ็บใน **corpus callosum/สมอง/ไขสันหลัง** เซลล์สร้าง myelin = **oligodendrocyte** · astrocyte, microglia, ependymal เป็นเซลล์ CNS ทั้งหมด · neurapraxia ไม่มี Wallerian degeneration · ก้อนที่ internal acoustic meatus = schwannoma ไม่ใช่ meningioma (meningioma มี dural tail, psammoma bodies)
+
+?? ทำไม Saturday night palsy หายสนิทใน 6 สัปดาห์ ทั้งที่ wrist drop ชัดเจน :: เป็น neurapraxia — เสียแค่ myelin เฉพาะที่ axon ต่อเนื่อง ไม่มี Wallerian degeneration เมื่อ myelin ซ่อมเสร็จการนำกระแสกลับมา
+
+#### 10.3 ตาราง nerve injury แขนและขา (ย่อ)
+| เส้นประสาท | บาดเจ็บจาก | อาการเด่น | ข้อ |
+|---|---|---|---|
+| Upper trunk C5–C6 (Erb) | shoulder dystocia ดึงศีรษะ · ตกรถกระแทกไหล่ | waiter's tip: แขน adduct medial rotate ศอกเหยียด forearm pronate · biceps reflex หาย | 74.2/53 |
+| Lower trunk C8–T1 (Klumpke) | ดึงแขนขึ้นเหนือศีรษะ · cervical rib · Pancoast tumor | total claw hand ทุกนิ้ว ± Horner syndrome | — |
+| Long thoracic (C5–C7) | mastectomy + axillary node dissection · แผล lateral chest wall | winged scapula · ยกแขนเกิน 90° ไม่ได้ | — |
+| Spinal accessory (CN XI) | ผ่าตัด/แผลใน posterior triangle ของคอ | ไหล่ตก ยักไหล่ไม่ขึ้น | — |
+| Suprascapular (C5–C6) | suprascapular notch (เสีย 2 มัด) · spinoglenoid notch (เสีย infraspinatus อย่างเดียว) | กางแขนช่วงแรกและหมุนแขนออกอ่อน infraspinatus ฝ่อ | 75.2/72, 78/172 |
+| Axillary (C5–C6) | fracture surgical neck · anterior shoulder dislocation · quadrangular space | กางแขน 15–90° ไม่ได้ ไหล่แบน ชา regimental badge | 76/27, 78/134 |
+| Musculocutaneous (C5–C7) | แผลแทงรักแร้ (พบน้อย) | งอศอก/supination อ่อน biceps reflex หาย ชา lateral forearm | — |
+| Radial ระดับ axilla | crutch palsy | wrist drop + triceps อ่อน triceps reflex หาย | — |
+| Radial ระดับ spiral groove | fracture midshaft humerus · Saturday night palsy | wrist drop finger drop ชาหลังมือ first web space · triceps มักรอด · profunda brachii a. | 74.1/32, 79/106 |
+| Posterior interosseous | Monteggia · radial head dislocation | finger drop ไม่มี wrist drop ไม่ชา | — |
+| Superficial radial | กุญแจมือ/นาฬิการัดข้อมือ | ชาหลังมือด้านนิ้วโป้งอย่างเดียว | — |
+| Median เหนือศอก | supracondylar fracture · แผลต้นแขน | hand of benediction · ape hand · ชา lateral 3½ นิ้ว · thumb opposition เสีย | 79/109 |
+| Anterior interosseous | supracondylar fracture extension type | OK sign ไม่ได้ (FPL, FDP นิ้วชี้) ไม่ชา | 77/115 |
+| Median ที่ข้อมือ | carpal tunnel syndrome · lunate dislocation · แผลบาดข้อมือ | ape hand · thumb abduction/opposition เสีย · ชากลางคืน Tinel/Phalen | 76/230 |
+| Ulnar ที่ศอก | fracture medial epicondyle · ศอกกดพื้นนาน | FCU + FDP medial อ่อน · claw ไม่ชัด (ulnar paradox) · ชา medial 1½ นิ้ว | 76/159 |
+| Ulnar ที่ข้อมือ | Guyon's canal · hook of hamate · handlebar palsy | claw ชัด · finger adduction/abduction เสีย (card test) · Froment sign | — |
+| Iliohypogastric (T12–L1) | แผลผ่าตัดท้องน้อย | ชาเหนือหัวหน่าว | 76/195 |
+| Ilioinguinal (L1) | ผ่าตัด inguinal hernia · appendectomy | ชา anterior scrotum/labium โคนองคชาต upper medial thigh · cremasteric reflex ปกติ | 76/195, 76/246 |
+| Genitofemoral (L1–L2) | hernia repair · ผ่าตัด pelvis | cremasteric reflex หาย ชา scrotum | — |
+| Lateral femoral cutaneous (L2–L3) | เข็มขัดรัด อ้วน ตั้งครรภ์ (ใต้ inguinal ligament ใกล้ ASIS) | meralgia paresthetica ชาแสบ lateral thigh ไม่อ่อนแรง | — |
+| Femoral (L2–L4) | pelvic/hip surgery · femoral catheter · iliacus hematoma · ท่า lithotomy | quadriceps อ่อน เข่าทรุด knee jerk หาย ชา anterior thigh + medial leg | 78/125 |
+| Obturator (L2–L4) | pelvic fracture · anterior hip dislocation · คลอดยาก | หุบขาไม่ได้ ชาแผ่นเล็กด้านในต้นขา | — |
+| Superior gluteal (L4–S1) | ฉีดยา upper inner quadrant · ผ่าตัดสะโพก | Trendelenburg sign (เชิงกรานฝั่งตรงข้ามตก) | — |
+| Inferior gluteal (L5–S2) | posterior hip dislocation · ผ่าตัดสะโพก | ขึ้นบันได/ลุกจากเก้าอี้ลำบาก เดินพื้นราบปกติ | — |
+| Sciatic (L4–S3) | posterior hip dislocation · ฉีดยา lower quadrant · pelvic fracture | งอเข่าอ่อน foot drop ยืนเขย่งไม่ได้ ankle reflex หาย | — |
+| Common peroneal | fracture fibular neck · กระแทกข้างเข่า · เฝือกรัด · นั่งไขว่ห้าง | foot drop + steppage gait + eversion เสีย ชา lateral leg และหลังเท้า · ankle reflex ปกติ | 77/116, 79/112 |
+| Deep peroneal | anterior compartment syndrome · fracture tibia/fibula | foot drop แต่ eversion ปกติ ชา first web space | 75.2/54, 75.2/71 |
+| Superficial peroneal | กระแทก lateral leg · ข้อเท้าพลิกรุนแรง | eversion อ่อน ชา lateral leg และหลังเท้า | — |
+| Tibial | แผล/ถูกยิงที่ popliteal fossa · knee dislocation · tarsal tunnel | plantarflexion/inversion ไม่ได้ ยืนเขย่งไม่ได้ ankle reflex หาย ชาฝ่าเท้า | — |
+| ราก L5 (หมอนรอง L4–L5) | ยกของหนัก | dorsiflexion/EHL อ่อน + hip abduction และ inversion อ่อน (แยกจาก common peroneal) ชาหลังเท้า | 77/120 |
+| ราก S1 (หมอนรอง L5–S1) | ยกของหนัก · spondylolisthesis L5–S1 | plantarflexion อ่อน ankle jerk ลด ชาขอบนอกเท้าและฝ่าเท้า | — |
+
+## 22 | Hip · knee · ankle · rehab
+freq: 2/6
+stars: 2
+kw: hamstring ischial tuberosity | Lachman ACL | LAMP | ATFL | PRICE → ROM → strength → proprioception | AVN | SCFE | หัวข้อ 6.2 | หัวข้อ 6.4 | หัวข้อ 6.5
+card: กล้ามเนื้อที่เกาะ ischial tuberosity (avulsion ในนักกีฬา) :: Hamstring (semitendinosus, semimembranosus, long head biceps femoris)
+card: ASIS / AIIS / lesser trochanter เป็นจุดเกาะของ :: Sartorius / rectus femoris / iliopsoas
+card: Anterior drawer / Lachman test :: ACL (Lachman งอเข่า 20–30°) · posterior drawer = PCL
+card: Unhappy triad :: ACL + MCL + meniscus (แรง valgus)
+card: Inversion ankle sprain เอ็นที่ขาดบ่อยสุด :: ATFL (eversion = deltoid ligament)
+card: ลำดับ rehab ankle sprain :: PRICE → ROM → strength → proprioception → กลับไปเล่น
+card: ผู้สูงอายุล้ม ขาสั้นหมุนออก :: Femoral neck fracture → เสี่ยง AVN
+card: SCFE vs Perthes :: SCFE = วัยรุ่นอ้วน epiphysis เลื่อน · Perthes = AVN femoral head เด็ก 4–8 ปี
+
+!! Ankle sprain rehab ข้อ 74.1/37, 75.2/137 ตอบ ==range of motion== (ขั้นหลัง PRICE) — วิเคราะห์ ⚠
+>> อาจารย์เน้น: LAMP — Lateral femoral condyle → Anterior tibia (ACL) · Medial → Posterior (PCL) · prepatellar bursitis = คุกเข่า
+#### 6.2 Gluteal region & posterior thigh (ต่อ): hamstring · avulsion fracture
+- **Hamstrings** (semitendinosus, semimembranosus, long head biceps) origin ร่วมที่ **ischial tuberosity** → hip extension + knee flexion · strain จาก eccentric ในนักวิ่งเร็ว
+- วัยรุ่น apophysis ยังไม่เชื่อมและอ่อนกว่า tendon → กล้ามหดแรงดึงกระดูกหลุด = **avulsion fracture**
+
+| Apophysis | กล้ามเนื้อที่ดึง |
+|---|---|
+| **Ischial tuberosity** | **hamstrings** |
+| ASIS | sartorius |
+| AIIS | rectus femoris |
+| Lesser trochanter | iliopsoas |
+| Greater trochanter (ตัวลวง) | gluteus medius/minimus |
+
+::: fig ก้นขวาแบ่ง 4 quadrant กับเส้นทาง sciatic และ superior gluteal n. (ระบาย safe zone upper outer) คู่กับภาพ Trendelenburg sign ยืนขาเดียว เชิงกรานฝั่งตรงข้ามตก · ที่มา: วาดใหม่ (b5-fig-35)
+<img src="data/img/b5/b5-fig-35.svg" alt="ก้นขวาแบ่ง 4 quadrant กับเส้นทาง sciatic และ superior gluteal n. (ระบาย safe zone upper outer) คู่กับภาพ Trendelenburg sign ยืนขาเดียว เชิงกรานฝั่งตรงข้ามตก" loading="lazy" width="1000" height="620" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: Trendelenburg sign — **เชิงกรานฝั่งที่ตก = ฝั่งตรงข้ามกับรอยโรค** · ขึ้นบันได/ลุกจากเก้าอี้ลำบาก **เดินพื้นราบปกติ** = gluteus maximus (inferior gluteal) ไม่ใช่ superior gluteal · avulsion ของ ischial tuberosity = hamstring ไม่ใช่ sartorius (ASIS) หรือ iliopsoas (lesser trochanter)
+>> อาจารย์เน้น: hip extensor หลักคือ gluteus maximus จาก inferior gluteal n. (L5–S2) · ฉีดยาต้อง upper outer quadrant — lower quadrants โดน sciatic, upper inner อาจโดน superior gluteal n. (L4–S1) → Trendelenburg sign (ออกบ่อย)
+
+?? ผู้ป่วยยืนบนขาขวาข้างเดียวแล้วสะโพกซ้ายตกลง เส้นประสาทข้างใดเสีย :: superior gluteal n. ข้างขวา (gluteus medius/minimus ขวายึดเชิงกรานไม่อยู่)
+
+#### 6.4 Hip: femoral neck fracture, femoral head blood supply, AVN, SCFE, Perthes
+### เลือดเลี้ยง femoral head
+- หลัก = **medial circumflex femoral a.** → **retinacular arteries** วิ่งตามคอ femur ภายใน capsule · artery of ligamentum teres เลี้ยงน้อยในผู้ใหญ่
+- ดังนั้น **หักที่คอ femur ภายใน capsule = ตัดเลือดไปหัว femur**
+
+### Femoral neck fracture
+- **หญิงสูงอายุ osteoporosis** ล้มเบา ๆ → ปวดขาหนีบ **ขาสั้น + หมุนออก**
+
+| | Intracapsular (femoral neck, subcapital) | Extracapsular (intertrochanteric) |
+|---|---|---|
+| เลือดไปหัว femur | **retinacular vessels ขาด** | ยังดี |
+| แทรกซ้อนเด่น | **AVN + nonunion** | malunion, เสียเลือดมากกว่า |
+| รักษา (สูงอายุ เคลื่อนมาก) | **hemiarthroplasty/THA** | sliding hip screw / IM nail |
+
+### Avascular necrosis (osteonecrosis)
+- ตำแหน่ง: **femoral head** (1) · **scaphoid proximal pole** (2) · talus, lunate (Kienböck), ขากรรไกร (bisphosphonate)
+- สาเหตุ: **trauma** · **steroid ขนาดสูง** (non-traumatic อันดับ 1) · **alcohol** · **sickle cell** · **SLE** · **Caisson disease** · Gaucher · รังสี
+- อาการ: ปวดขาหนีบเวลาลงน้ำหนัก internal rotation เสียก่อน → หัวยุบ → secondary OA
+- Imaging: X-ray ระยะแรก**ปกติ** → crescent sign · **MRI ไวที่สุด**
+- **พยาธิ**: บริเวณซีด **รูปลิ่มใต้ articular cartilage** · lacunae ว่าง (ไม่มี osteocyte) · cartilage ผิวข้อยังอยู่ (รับอาหารจากน้ำไขข้อ)
+
+### SCFE vs Perthes
+| | SCFE | Perthes |
+|---|---|---|
+| อายุ/คน | **วัยรุ่นชายอ้วน 10–16 ปี** (hypothyroidism, GH) | **เด็กชาย 4–8 ปี** |
+| กลไก | epiphysis **เลื่อนไปหลัง-ล่าง** ผ่าน physis (Salter–Harris I) | **AVN idiopathic** ของ capital epiphysis |
+| อาการ | ปวดสะโพก/**ปวดเข่า** · งอสะโพกแล้วขาหมุนออก | เดินกะเผลกเรื้อรังไม่ค่อยปวด |
+| ภาพถ่ายรังสี | frog-leg · **Klein line ไม่ตัด epiphysis** | epiphysis เล็ก แน่น แตก แบน (coxa plana) |
+| รักษา | ห้ามลงน้ำหนัก **in situ pinning** (ไม่จัดกลับ) | containment |
+
+- อายุช่วยแยก: DDH แรกเกิด [[8]] · transient synovitis 3–8 ปี [[3]] · Perthes 4–8 · SCFE 10–16
+- **Posterior hip dislocation (~90%)**: dashboard → ขา**สั้น งอ หุบ หมุนเข้า** · บาดเจ็บ **sciatic n.** + AVN → ดึงเข้าภายใน 6 ชม. · anterior: หมุนออก กาง
+
+::: fig ปลายบน femur ขวามองด้านหน้า: capsule (เส้นประ), medial circumflex femoral a. ส่ง retinacular branches ขึ้นตามคอ, เปรียบเทียบเส้นหัก intracapsular กับ extracapsular และภาพเล็ก AVN รูปลิ่มใต้ผิวข้อ + SCFE เทียบ Klein line · ที่มา: วาดใหม่ (b5-fig-37)
+<img src="data/img/b5/b5-fig-37.svg" alt="ปลายบน femur ขวามองด้านหน้า: capsule (เส้นประ), medial circumflex femoral a. ส่ง retinacular branches ขึ้นตามคอ, เปรียบเทียบเส้นหัก intracapsular กับ extracapsular และภาพเล็ก AVN รูปลิ่มใต้ผิวข้อ + SCFE เทียบ Klein line" loading="lazy" width="1000" height="580" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: เสี่ยง AVN สูงคือ **intracapsular (subcapital) fracture** ไม่ใช่ intertrochanteric · หลอดเลือดหลักคือ **medial** circumflex femoral ไม่ใช่ artery of ligamentum teres · เด็กวัยรุ่นอ้วนมาด้วยปวดเข่าแต่เข่าปกติ ให้ตรวจสะโพก (SCFE) · AVN ระยะแรก X-ray ปกติ ต้อง MRI
+>> อาจารย์เน้น: AVN อันดับ 1 = femoral head อันดับ 2 = scaphoid · หลังหกล้มแล้วเกิด AVN สาเหตุคือ fracture neck of femur แบบ intracapsular ทำลาย medial circumflex femoral a. · สาเหตุอื่น steroid ขนาดสูง alcohol · พยาธิสภาพ = บริเวณซีดรูปลิ่มใต้ articular cartilage
+
+?? ผู้ป่วย SLE ได้ prednisolone ขนาดสูงนาน 1 ปี ปวดขาหนีบเวลาเดิน X-ray ปกติ ควรส่งตรวจอะไร :: MRI สะโพก หา AVN ระยะแรก (มีปัจจัยเสี่ยงทั้ง SLE และ steroid)
+
+#### 6.5 Knee & ankle: ACL/PCL/meniscus, pes anserinus, ankle sprain & rehab, LL lymphatics
+### Ligament ของข้อเข่า
+| Ligament | กันอะไร | กลไกบาดเจ็บ | Test |
+|---|---|---|---|
+| **ACL** | **tibia เลื่อนไปหน้า** | non-contact บิดหมุน เปลี่ยนทิศ | **Lachman (ไวสุด)**, **anterior drawer** |
+| **PCL** | **tibia เลื่อนไปหลัง** | **dashboard** | **posterior drawer**, sag sign |
+| **MCL** | แรง **valgus** | กระแทก**ด้านนอก**เข่า | valgus stress |
+| **LCL** | แรง **varus** | กระแทกด้านใน (น้อย) | varus stress |
+
+- จำจุดเกาะ **LAMP**: ACL = Lateral condyle → Anterior tibia · PCL = Medial → Posterior
+- **ACL tear**: เสียง "ป๊อก" **บวมเร็วในไม่กี่ชั่วโมง = hemarthrosis** → MRI → reconstruction ด้วย hamstring graft
+- **Unhappy triad**: valgus + หมุน → **ACL + MCL + medial meniscus**
+- **Meniscus**: medial ฉีกบ่อยกว่า (ติด MCL) · บวม**ช้า**ใน 24 ชม. · กดเจ็บ joint line · **locking** · McMurray
+- **Pes anserinus = SGT** (Sartorius–femoral, Gracilis–obturator, semiTendinosus–tibial) เกาะ anteromedial tibia → pes anserine bursitis (หญิงอ้วน OA)
+- Bursa: **prepatellar = คุกเข่านาน** (housemaid's knee) · infrapatellar (clergyman's) · **Baker cyst** แตกแล้วคล้าย DVT · iliotibial tract อยู่**ด้านนอก**
+
+::: fig เข่าขวามองด้านหน้า (งอ) แสดง ACL/PCL/MCL/LCL และ meniscus กับ pes anserinus (SGT) คู่กับข้อเท้าขวาด้านนอก-ด้านใน แสดง ATFL/CFL/PTFL และ deltoid ligament · ที่มา: วาดใหม่ (b5-fig-38)
+<img src="data/img/b5/b5-fig-38.svg" alt="เข่าขวามองด้านหน้า (งอ) แสดง ACL/PCL/MCL/LCL และ meniscus กับ pes anserinus (SGT) คู่กับข้อเท้าขวาด้านนอก-ด้านใน แสดง ATFL/CFL/PTFL และ deltoid ligament" loading="lazy" width="1000" height="700" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### Ankle sprain
+- ข้อเท้าหลวมสุดในท่า **plantarflexion** → พลิกตอนปลายเท้าชี้ลง
+- **Inversion (~85–90%)** → lateral ligament: **ATFL (บ่อยสุด)** → CFL → PTFL (น้อยสุด)
+- **Eversion** → **deltoid ligament** (แข็งแรง มักดึง medial malleolus หักแทน)
+- Inversion แรง → avulsion base of 5th metatarsal (fibularis brevis) · Ottawa ankle rules ตัดสินส่ง X-ray
+- **Rehab**: **PRICE** (48–72 ชม.) → **ROM** (ขั้นแรก) → **strengthening** (peroneal) → **proprioception** (ป้องกันเป็นซ้ำดีที่สุด) → กลับไปเล่น
+- **Achilles rupture**: เหมือนถูกเตะส้นเท้า · fluoroquinolone, steroid · **Thompson test** บีบน่องเท้าไม่ plantarflex
+
+### Lymphatic drainage ของขา
+- superficial lymphatics ตาม great saphenous → **superficial inguinal nodes** → deep inguinal → external iliac
+- ยกเว้น lateral foot/posterolateral calf → **popliteal nodes** ก่อน
+- superficial inguinal รับจากผนังท้องใต้สะดือ perineum อวัยวะเพศภายนอก anal canal ใต้ pectinate · **testis → para-aortic**
+
+!! กับดักข้อสอบ: anterior drawer + ACL vs posterior drawer + PCL อย่าสลับ · ข้อเท้าพลิกมีทั้ง ATFL และ CFL ในตัวเลือก → ตอบ **ATFL** (บ่อยที่สุด) · ขั้นแรกของ rehab = **ROM** แต่สิ่งที่ป้องกันเป็นซ้ำได้ดีที่สุด = **proprioception** — อ่านคำถามให้ดี · มะเร็ง testis ไม่ไป inguinal node แต่มะเร็งผิวหนัง scrotum ไป superficial inguinal
+>> อาจารย์เน้น: ligament เข่า 4 เส้นออกประจำ — ACL ขาดบ่อยที่สุด hemarthrosis + anterior drawer · pes anserinus = Sartorius, Gracilis, semiTendinosus (SGT) ใช้ซ่อม ACL ได้ ส่วน iliotibial tract อยู่ด้านนอก · ankle sprain แบบ inversion พบบ่อยกว่า ATFL บาดเจ็บมากที่สุด · cellulitis ที่ขา → superficial inguinal node ก่อน (ออกประจำ)
+
+?? นักฟุตบอลบิดเข่าขณะวิ่งเปลี่ยนทิศ เข่าบวมตึงภายใน 2 ชั่วโมง เจาะได้เลือด โครงสร้างใดน่าจะฉีก :: ACL (บวมเร็วเป็นเลือด) — ถ้าบวมช้าข้ามวันและข้อล็อก นึกถึง meniscus
+?? นักบาสข้อเท้าพลิกครั้งที่ 4 ในปีนี้ การฟื้นฟูแบบใดจะช่วยลดการเป็นซ้ำมากที่สุด :: proprioception/neuromuscular (balance) training
+
