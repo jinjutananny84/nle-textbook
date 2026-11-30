@@ -1602,3 +1602,230 @@ card: SCFE vs Perthes :: SCFE = วัยรุ่นอ้วน epiphysis เ�
 ?? นักฟุตบอลบิดเข่าขณะวิ่งเปลี่ยนทิศ เข่าบวมตึงภายใน 2 ชั่วโมง เจาะได้เลือด โครงสร้างใดน่าจะฉีก :: ACL (บวมเร็วเป็นเลือด) — ถ้าบวมช้าข้ามวันและข้อล็อก นึกถึง meniscus
 ?? นักบาสข้อเท้าพลิกครั้งที่ 4 ในปีนี้ การฟื้นฟูแบบใดจะช่วยลดการเป็นซ้ำมากที่สุด :: proprioception/neuromuscular (balance) training
 
+## 23 | ตารางเทียบโรคข้อ + synovial fluid
+freq: 0/6
+stars: 3
+kw: synovial fluid WBC | >50,000 septic | negative vs positive birefringent | HLA-B27 | keyword → diagnosis | หัวข้อ 7.1 | หัวข้อ 10.1
+card: Synovial fluid ปกติ / non-inflammatory :: WBC < 200 / 200–2,000 (PMN < 25%) ใส
+card: Synovial fluid inflammatory :: WBC 2,000–50,000, PMN > 50%, ขุ่น หนืดลด (RA, gout, CPPD)
+card: Synovial fluid septic :: WBC > 50,000, PMN > 75%, glucose ต่ำ · ย้อม gram/เพาะเชื้อ
+card: ปวดหลังชายหนุ่ม ดีขึ้นเมื่อออกกำลัง :: Ankylosing spondylitis (HLA-B27, sacroiliitis, bamboo spine, uveitis)
+card: Arthritis + urethritis + conjunctivitis :: Reactive arthritis (HLA-B27 หลัง Chlamydia/Shigella)
+card: Monoarthritis เฉียบพลัน ต้องทำอะไรก่อน :: เจาะข้อ (arthrocentesis) แยก septic vs crystal
+
+!! ข้อเดียว บวมแดงร้อน + ไข้ ให้คิด septic ไว้ก่อนเสมอ ถึงจะเจอผลึกก็ยังติดเชื้อร่วมได้
+
+#### 7.1 แนวทางผู้ป่วยปวดข้อ และการแปลผลน้ำไขข้อ (synovial fluid analysis)
+ถาม 3 ข้อก่อนเสมอ: **(1) อักเสบไหม (2) กี่ข้อ (3) เฉียบพลันหรือเรื้อรัง** · ข้ออักเสบข้อเดียวเฉียบพลัน → ==เจาะข้อสำคัญที่สุด==
+
+| | Inflammatory (RA, SpA, gout, SLE, ติดเชื้อ) | Mechanical (OA, บาดเจ็บ) |
+|---|---|---|
+| Morning stiffness | **≥ 30–60 นาที** | **< 30 นาที** |
+| ปวดมาก | ตอนเช้า/หลังพัก **ดีขึ้นเมื่อขยับ** | เมื่อใช้งาน **ดีขึ้นเมื่อพัก** |
+| ข้อ / Lab | บวมนุ่ม ร้อน · ESR/CRP สูง | บวมแข็ง crepitus · lab ปกติ |
+
+- **Mono** เฉียบพลัน: septic, gout, CPPD, hemarthrosis → **เจาะข้อทุกราย**
+- **Oligo** ไม่สมมาตร ข้อใหญ่ขาล่าง: seronegative SpA, gonococcal
+- **Poly** สมมาตร ข้อเล็ก: RA, SLE, viral (parvovirus B19, chikungunya — หายใน 6 สัปดาห์)
+- ในมือ: DIP → OA, psoriatic · PIP → OA, RA · MCP + wrist → RA (MCP 2–3 hook osteophyte → hemochromatosis/CPPD) [[2]]
+
+| กลุ่ม | ลักษณะ | WBC (/mm³) | %PMN | ตัวอย่าง |
+|---|---|---|---|---|
+| ปกติ | ใส หนืดมาก | < 200 | < 25% | — |
+| Non-inflammatory | ใส เหลืองฟาง | 200–2,000 | < 25% | OA, บาดเจ็บ, AVN |
+| Inflammatory | ขุ่นเล็กน้อย หนืดลด | 2,000–50,000 | > 50% | RA, SpA, SLE, gout, CPPD |
+| Septic | ขุ่นข้นเป็นหนอง | **> 50,000** | **> 75%** | bacterial arthritis |
+| Hemorrhagic | แดง | แปรผัน | — | hemophilia, ACL ขาด, PVNS, anticoagulant |
+
+- ความหนืดจาก **hyaluronic acid** → อักเสบ enzyme ย่อย → ไม่หนืด · septic: **glucose ต่ำ** lactate สูง
+- ส่ง cell count, Gram/culture, crystal ทุกครั้ง — ==พบ crystal ไม่ได้ตัด septic arthritis==
+
+!! กับดักข้อสอบ: ข้ออักเสบข้อเดียวเฉียบพลันที่มีไข้ → เจาะข้อก่อนให้ยาปฏิชีวนะ ไม่ใช่ส่ง X-ray แล้วรอ · และพบ urate crystal ก็ยังต้องดูผลเพาะเชื้อ
+
+?? ผู้ป่วยปวดข้อนิ้วมือ ตื่นเช้าข้อฝืด 2 ชั่วโมง ขยับแล้วดีขึ้น บ่งถึงกลุ่มใด :: inflammatory arthritis (เช่น RA) ไม่ใช่ OA
+
+::: fig บันไดการแปลผลน้ำไขข้อ 5 กลุ่ม (ปกติ → non-inflammatory → inflammatory → septic → hemorrhagic) พร้อมหลอดสีและตัวเลข WBC · ที่มา: วาดใหม่ (b5-fig-41)
+<img src="data/img/b5/b5-fig-41.svg" alt="บันไดการแปลผลน้ำไขข้อ 5 กลุ่ม (ปกติ → non-inflammatory → inflammatory → septic → hemorrhagic) พร้อมหลอดสีและตัวเลข WBC" loading="lazy" width="1000" height="490" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+#### 10.1 คีย์เวิร์ด → วินิจฉัย → กลไก/จุดจำ
+
+### กระดูก collagen และ metabolic bone (part 1–2)
+| คีย์เวิร์ดในโจทย์ | วินิจฉัย | จุดจำ |
+|---|---|---|
+| สารที่ osteoblast สร้างแล้วกระตุ้น osteoclast ใน osteoporosis | **RANKL** | RANKL จับ RANK บน osteoclast precursor |
+| ถาม "PTH receptor อยู่ที่เซลล์ใด" กับ "เซลล์ที่ทำ lytic lesion ใน hyperPTH" | **Osteoblast** (receptor) · **mature osteoclast** (ตัวทำ) | PTH กระตุ้น osteoclast ทางอ้อมผ่าน ↑RANKL ↓OPG |
+| เซลล์ต้นกำเนิดของ connective tissue ส่วนใหญ่ | **Mesenchyme** | fibroblast เป็นเซลล์ที่ differentiate แล้ว |
+| วัยรุ่นโตเร็ว เซลล์ที่ทำให้กระดูกยาวขึ้น | **Chondrocyte ของ growth plate** | proliferative zone (FGFR3 เป็นเบรก) |
+| กระดูกหัก สิ่งแรกที่เกิด / เซลล์หลักสัปดาห์แรก | **Hematoma** / **osteoclast** (ตามที่อาจารย์เฉลย) | hematoma → soft callus → hard callus (woven bone) → remodeling ตาม Wolff's law ⚠️ ผู้ทำดัชนีสไลด์วิเคราะห์ว่าอาจเป็น fibroblast — ดูคำในโจทย์ |
+| กระดูกหักซ้ำจากแรงน้อย + blue sclera + hearing loss + dentinogenesis imperfecta | **Osteogenesis imperfecta** | type I collagen (COL1A1/COL1A2) ส่วนใหญ่ AD |
+| ฟกช้ำง่าย ผิวยืดมาก ข้อหลวม แผลเป็นบาง | **Ehlers–Danlos syndrome** | เฉลย78 ตอบ collagen crosslink |
+| เหงือกบวมเลือดออก perifollicular hemorrhage corkscrew hair แผลหายช้า | **Scurvy** | ขาด vit C → prolyl/lysyl hydroxylase ทำงานไม่ได้ → **hydroxyproline** ลด เกลียวไม่เสถียร |
+| แขนขาสั้นแบบ rhizomelic ศีรษะโต trident hand สติปัญญาปกติ | **Achondroplasia** | FGFR3 gain-of-function AD penetrance 100% ~80% de novo (อายุพ่อมาก) |
+| ยาที่ทำให้เกิด phocomelia | **Thalidomide** | ช่วงวันที่ ~20–36 หลังปฏิสนธิ |
+| muscle fiber ของ quadriceps เจริญมาจาก | **Paraxial mesoderm** (myotome ของ somite) | กระดูก เอ็น CT ของแขนขามาจาก lateral plate (somatic) |
+| ทารกหญิง ขาสั้นข้างเดียว เสียง clunk เมื่อกางสะโพกที่งอ | **DDH** | ปัจจัยหลัก = breech (+ เพศหญิง ลูกคนแรก) |
+| ผลของ PTH ต่อการดูดกลับที่ไต | **Ca ↑ ที่ DCT · phosphate ↓ ที่ PCT** | ดึง NaPi-IIa ออกจากผิวเซลล์ |
+| หลังผ่าตัดไทรอยด์ ชารอบปาก tetany Chvostek/Trousseau | **Hypocalcemia จาก hypoparathyroidism** | IV calcium gluconate ก่อน |
+| phosphate ต่ำเดี่ยว ๆ Ca และ electrolyte อื่นปกติ | **ไตรั่ว phosphate** (NaPi บกพร่อง/FGF23 สูง เช่น XLH) | hyperPTH ต้องมี Ca สูงร่วม |
+| หลังตัด terminal ileum ผลที่เกิดน้อยที่สุด | **Codfish vertebra** (osteomalacia เกิดช้าสุด) | ขาด B12 → macrocytosis glossitis neuropathy |
+| CKD กระดูกหักง่าย ขาดเอนไซม์ใด / ทำไม Ca ต่ำ | **1α-hydroxylase ของไต** / PO4 คั่งจับ Ca เป็น complex + calcitriol ต่ำ | ไม่ใช่ 25-hydroxylase (ตับ) |
+| CKD + PTH สูงมาก + Ca ปกติ/ต่ำ + lytic lesion ที่ mandible ปวดเวลาเคี้ยว | **Secondary hyperparathyroidism** (osteitis fibrosa cystica, brown tumor) | Ca สูงหลัง CKD นาน/ปลูกถ่ายไต = tertiary |
+| Ca สูง นิ่วไต ปวดกระดูก subperiosteal resorption ที่ phalanx salt-and-pepper skull | **Primary hyperparathyroidism** | adenoma ~85% |
+| ใช้ยานานแล้วกระดูกหัก osteopenia (ตัวเลือกคู่ NSAID) | **Glucocorticoid-induced osteoporosis** | ระยะยาว **ยับยั้ง osteoblast** + ↑RANKL + ลดดูด Ca เพิ่มขับ Ca |
+| หญิงหลังหมดประจำเดือน T-score ≤ −2.5 vertebral compression fracture Colles fracture | **Postmenopausal osteoporosis** | lab Ca/PO4/ALP/PTH ปกติทั้งหมด |
+| T-score −2 ถามกิจกรรมคงมวลกระดูก / ป้องกันการล้ม | **Weight-bearing** (เดินเร็ว aerobic dance) / **Tai Chi** | ว่ายน้ำและปั่นจักรยานไม่ช่วย BMD |
+| ยาที่กระตุ้นการสร้างกระดูก / กลไก PTH แบบ intermittent | **Teriparatide** / **กระตุ้น osteoblast** | PTH สูงต่อเนื่อง = สลาย |
+| เด็กขาโก่ง ข้อมือบาน rachitic rosary ฟันผุ กินนมแม่ อยู่แต่ในบ้าน | **Nutritional rickets** | ขาด vit D → เสริม **vitamin D** (Ca อย่างเดียวไม่แก้สาเหตุ) |
+| rickets Ca ปกติ PO4 ต่ำมาก มีประวัติครอบครัว ไม่ตอบสนองต่อ vit D | **X-linked hypophosphatemic rickets** | PHEX → FGF23 สูง |
+| ผู้สูงอายุ ALP สูงเดี่ยว ๆ หมวกคับขึ้น หูตึง sabre tibia | **Paget disease** | osteoclast ผิดปกติ → mosaic pattern |
+| ทารกกระดูกทึบแต่หักง่าย pancytopenia ตาบอด ตับม้ามโต | **Osteopetrosis** | osteoclast สลายกระดูกไม่ได้ (carbonic anhydrase II มี RTA ร่วม) |
+| กระดูกนิ่มแต่ ALP ต่ำ ฟันน้ำนมหลุดทั้งที่รากยังอยู่ | **Hypophosphatasia** | ALPL |
+
+### กล้ามเนื้อ NMJ และโรคกล้ามเนื้อ (part 3–4)
+| คีย์เวิร์ดในโจทย์ | วินิจฉัย | จุดจำ |
+|---|---|---|
+| ระหว่างหดตัวแถบใดยาวคงที่ แถบใดสั้นลง | **A band คงที่ · I band และ H zone สั้นลง** | filament ไม่ได้หดสั้นแต่เลื่อนซ้อนกัน |
+| ศพตายนานแขนขาแข็งขยับไม่ได้ กลไก | **ขาด ATP** | myosin head หลุดจาก actin ได้เมื่อมี ATP ใหม่มาจับ |
+| taut band หรือ trigger point ถามความสัมพันธ์ overlap กับแรง | **actin ซ้อนเกิน แรงลดลง** | length–tension: optimal ~2.0–2.2 µm |
+| ไม่มี Ca นอกเซลล์แล้วหัวใจบีบไม่ได้ แต่กล้ามเนื้อลายยังหดได้ | **DHPR ดึง RyR1 ทางกล เทียบกับ Ca-induced Ca release ของหัวใจ** | กล้ามลาย triad ที่รอยต่อ A–I |
+| histology: นิวเคลียสอยู่กลางเซลล์ / intercalated disc / เซลล์ใหญ่ซีด myofibril อยู่ชายขอบ | **Cardiac muscle / cardiac / Purkinje fiber ของ bundle of His** | skeletal นิวเคลียสหลายอันชิดขอบ |
+| วินาทีแรกของการออกตัว / วิ่ง 100 ม. / วิ่ง 400 ม. / marathon | **ATP สำรอง / phosphocreatine / anaerobic glycolysis / oxidative phosphorylation** | ATP ล้วนพอ 2–3 วินาที |
+| marathon ใช้ fiber ชนิดใด / sprint และกระโดด | **Type I / type IIx** | type I แดงเพราะ myoglobin มาก mitochondria และ capillary หนาแน่น ทนล้า recruit ก่อนตาม size principle |
+| วิ่ง endurance 6 เดือน fiber เปลี่ยนอย่างไร / ฝึกยกน้ำหนักหลายเดือน | **type I เพิ่ม IIx ลด / hypertrophy ของ type II** | endurance เพิ่ม mitochondria capillary myoglobin oxidative enzyme (IIx เปลี่ยนไปเป็น IIa) |
+| ฝึกกล้าม 2 สัปดาห์แรก แข็งแรงขึ้นแต่กล้ามยังไม่โต | **Neuromuscular adaptation** | recruit motor unit ได้มากขึ้น firing rate สูงขึ้น และ motor unit synchronization ดีขึ้น |
+| อายุ 60 ปี ใส่เฝือกหรือนอนติดเตียง 1 เดือนแล้วกล้ามลีบ | **Disuse atrophy** (ไม่ใช่ sarcopenia) | ubiquitin–proteasome และ autophagy เพิ่ม ร่วมกับการสร้างโปรตีนลด |
+| ออกกำลังที่ไม่คุ้น เดินลงเขา ปวดมากที่สุดวันรุ่งขึ้น | **DOMS** | eccentric contraction ทำ microtrauma ที่ sarcomere และ Z line แล้วอักเสบ |
+| ถูกกระชากแขนแรง reflex ใดป้องกันกล้ามเนื้อและเอ็นฉีก | **Golgi tendon organ** (Ib → inhibitory interneuron) | GTO ต่ออนุกรมกับเอ็น วัดแรงตึง ให้ autogenic inhibition กล้ามคลาย |
+| biceps / brachioradialis / triceps / finger flexor / knee / ankle reflex | **C5 / C6 / C7 / C8 / L4 / S1** | ที่แขนไล่เลขขึ้นทีละ 1 จาก biceps ถึง finger flexor |
+| ลำดับสัญญาณที่ NMJ กับตำแหน่งที่ยาและสารพิษออกฤทธิ์ | **Ca channel P/Q → SNARE → ปล่อย ACh → nicotinic Nm → AChE** | LEMS ทำลาย Ca channel |
+| ยาที่ช่วยใส่ท่อช่วยหายใจได้เร็วที่สุด และกลไก | **Succinylcholine** (depolarizing agonist ที่ Nm) | phase I ไม่มี TOF fade และห้ามให้ AChE inhibitor |
+| เกษตรกรสัมผัสยาฆ่าแมลง รูม่านตาเล็ก น้ำลายมาก เสมหะท่วม กล้ามกระตุก | **Organophosphate poisoning** | ยับยั้ง AChE แบบไม่ย้อนกลับ (aging) → ACh คั่งทั้ง muscarinic และ nicotinic |
+| หนังตาตก เห็นภาพซ้อน แย่ลงตอนเย็นและเมื่อใช้งาน + ก้อนในช่องอก | **Myasthenia gravis กับ thymoma** | anti-AChR หรือ anti-MuSK ที่ postsynaptic → safety factor ลด |
+| อ่อนแรงต้นขาสะโพก DTR ลดแต่กลับมาหลังเกร็งเต็มแรง ปากแห้ง ผู้สูงอายุสูบบุหรี่ | **LEMS กับ small cell lung carcinoma** | แอนติบอดีต่อ P/Q-type Ca channel ที่ presynaptic |
+| ทารกอายุน้อยกว่า 1 ปี ประวัติน้ำผึ้ง ท้องผูกนำ ดูดนมไม่แรง คอพับ | **Infant botulism** (floppy baby) | กินสปอร์ → งอกในลำไส้ที่ยังไม่มี flora แข่ง แล้วสร้าง toxin เอง ไม่ใช่กิน toxin สำเร็จ |
+| ผู้ใหญ่กินหน่อไม้ปี๊บหรืออาหารกระป๋องทำเอง เห็นภาพซ้อน ปากแห้ง รูม่านตาโต อ่อนแรงไล่ลงล่าง | **Foodborne botulism** | กิน toxin ที่สร้างไว้แล้ว อาการใน 12–36 ชม. |
+| ตะปูตำแผลลึก อ้าปากไม่ขึ้น ยิ้มแสยะ หลังแอ่น เกร็งเมื่อถูกกระตุ้น สติดี | **Tetanus** | tetanospasmin ย้อนขึ้นแอกซอนไปตัด SNARE ของ inhibitory interneuron → ขาด GABA และ glycine → เกร็งไม่ใช่อ่อนแรง |
+| ระหว่างดมยาสลบ ETCO₂ พุ่ง masseter spasm เกร็งแม้ให้ NMB ไข้มาทีหลัง | **Malignant hyperthermia** | RYR1 (หรือ CACNA1S) แบบ autosomal dominant เปิดค้าง Ca ทะลักจาก SR |
+| เด็กชาย 3–5 ขวบ ลุกจากพื้นต้องไต่ตัวเอง น่องโตแข็ง CK สูงเป็นหมื่น | **Duchenne muscular dystrophy** | ขาด dystrophin (ยีน DMD ที่ Xp21 แบบ X-linked recessive จาก frameshift) → sarcolemma เปราะ |
+| แม่มีลูกชายเป็น DMD สองคน ลูกคนถัดไปเสี่ยงเท่าไร / พ่อเป็น Becker แล้วลูกสาว | **ลูกชายเสี่ยง 1/2 (ยังไม่ทราบเพศคิดเป็น 1/4) / ลูกสาวเป็นพาหะทุกคน** | ผู้ป่วยราว 1 ใน 3 เป็น de novo mutation จึงไม่มีประวัติครอบครัวก็เป็นได้ |
+| วัยรุ่นถึงผู้ใหญ่ต้น อ่อนแรง proximal เบา ยังเดินได้เลยอายุ 16 ปี มีบุตรได้ | **Becker muscular dystrophy** | ยีนเดียวกันแต่เป็น in-frame mutation → dystrophin สั้นลงแต่ยังใช้ได้บางส่วน |
+| กำมือแน่นแล้วแบออกช้า หน้ายาวผอม ตาตก หัวล้านหน้า ต้อกระจกตั้งแต่อายุน้อย | **Myotonic dystrophy type 1** | CTG repeat ที่ 3' UTR ของ DMPK บนโครโมโซม 19 แบบ autosomal dominant มี anticipation |
+| หญิงวัยกลางคน อ่อนแรงต้นขาสองข้าง + ผื่นม่วงรอบเปลือกตา ตุ่มนูนบนข้อนิ้ว | **Dermatomyositis** | heliotrope rash และ Gottron papules เป็น pathognomonic |
+| อ่อนแรง proximal สมมาตร CK สูง ไม่มีผื่น ชิ้นเนื้อพบ CD8 บุกเส้นใยใน endomysium | **Polymyositis** | DM เป็น perimysial กับ CD4 และ complement |
+| ชายอายุมากกว่า 50 ปี กำมือและงอนิ้วอ่อนแรง เข่าพับหกล้ม ไม่สมมาตร ให้ steroid แล้วไม่ดีขึ้น | **Inclusion body myositis** | เด่นที่ distal finger flexor ร่วมกับ quadriceps และกลืนลำบาก |
+| antibody: ILD + ข้ออักเสบ + mechanic's hands / ILD ลุกลามเร็วแต่ CK ปกติ / สัมพันธ์มะเร็ง | **anti-Jo-1 (antisynthetase) / anti-MDA5 / anti-TIF1-γ** | anti-Mi-2 ผื่นเด่นพยากรณ์ดี |
+| กิน statin ร่วมกับ clarithromycin หรือ gemfibrozil แล้วปวดกล้ามเนื้อต้นขาสองข้าง | **Statin-associated muscle symptoms** | ยาที่ยับยั้ง CYP3A4 และน้ำเกรปฟรุตเพิ่มระดับ simvastatin lovastatin atorvastatin |
+| ปัสสาวะสีโคล่า dipstick ให้ผล blood บวกแต่กล้องจุลทรรศน์ไม่พบเม็ดเลือดแดง CK สูงมาก | **Rhabdomyolysis** (myoglobinuria) | dipstick จับ heme peroxidase activity จึงบวกทั้ง myoglobin และ hemoglobin |
+| ผู้สูงอายุปวดตึงไหล่คอสะโพกสองข้างตอนเช้า ESR สูง แต่กำลังกล้ามเนื้อปกติและ CK ปกติ | **Polymyalgia rheumatica** | เป็นโรคของ bursa และเอ็นรอบข้อ ขยับลำบากเพราะเจ็บไม่ใช่เพราะไม่มีแรง |
+| หญิงวัยทำงานปวดทั่วตัวเกิน 3 เดือน นอนไม่หลับ จุดกดเจ็บหลายตำแหน่ง ผลตรวจปกติหมด | **Fibromyalgia** | central sensitization ไม่มีการอักเสบและไม่มีการทำลายเนื้อเยื่อ |
+| ชายเชื้อสายเอเชียอายุน้อย อ่อนแรงทั้งตัวตอนเช้าหลังกินแป้งมาก K ต่ำ | **Thyrotoxic periodic paralysis** | ไทรอยด์เป็นพิษเร่ง Na-K-ATPase ดัน K เข้าเซลล์ โดย K รวมในร่างกายไม่ได้ขาด |
+| ptosis กับ ophthalmoplegia + exercise intolerance + lactate สูง ชิ้นเนื้อพบ ragged red fiber | **Mitochondrial myopathy** | ถ่ายทอดทางแม่และมี heteroplasmy |
+| แผลลึกเปื้อนดิน ปวดรุนแรงเร็ว ผิวสีบรอนซ์ คลำได้ crepitus X-ray มีแก๊สแทรกในกล้ามเนื้อ | **Gas gangrene จาก *Clostridium perfringens*** | alpha toxin คือ lecithinase หรือ phospholipase C ย่อย lecithin ในเยื่อหุ้มเซลล์ → myonecrosis และ hemolysis |
+| ปวดรุนแรงเกินกว่าที่เห็นบนผิว ต่อมากลับชา ตุ่มน้ำเลือด หนองเหมือนน้ำล้างจาน ช็อกเร็ว | **Necrotizing fasciitis** | หลอดเลือดที่ทะลุ fascia เกิด thrombosis ทำให้เส้นประสาทผิวหนังตายจึงชา |
+| ตับแข็งหรือภาวะเหล็กเกิน กินหอยนางรมดิบหรือแผลสัมผัสน้ำทะเล ตุ่มน้ำเลือดที่ขาลุกลามเร็ว | ***Vibrio vulnificus*** | เชื้อใช้เหล็กในการเติบโตจึงรุนแรงในผู้ที่มีเหล็กเกิน |
+| ไข้กับปวดกล้ามเนื้อมัดใหญ่ คลำได้ก้อนกดเจ็บ ผิวหนังด้านนอกเกือบปกติ MRI พบโพรงหนอง | **Pyomyositis** | *Staphylococcus aureus* ราว 90% ในเขตร้อน |
+
+### กายวิภาคแขน ขา กระดูกสันหลัง (part 5–6) — การบาดเจ็บรายเส้นประสาทดู 10.3
+| คีย์เวิร์ดในโจทย์ | วินิจฉัย | จุดจำ |
+|---|---|---|
+| ปวดไหล่ช่วงกางแขน 60–120° งานยกแขนเหนือศีรษะ | **Supraspinatus tendinopathy** (subacromial impingement) | tendon ลอดใต้ acromion |
+| เด็กล้มเอามือยันพื้นแขนเหยียด ศอกบวมผิดรูป | **Supracondylar fracture of humerus** (extension type) | AIN บาดเจ็บบ่อยสุด (FPL, OK sign) |
+| ปวด lateral epicondyle เวลาบิดลูกบิด ยกกระเป๋า | **Tennis elbow** | ECRB อักเสบบ่อยสุด |
+| เด็ก 1–4 ปีถูกกระชากแขน ไม่ยอมใช้แขน หงายมือไม่ได้ X-ray ปกติ | **Pulled elbow** (radial head subluxation) | annular ligament ของ proximal radioulnar joint |
+| ชานิ้วโป้ง-ชี้-กลางตอนกลางคืน Tinel/Phalen บวก ตั้งครรภ์ hypothyroid RA | **Carpal tunnel syndrome** | median n. + 9 tendons |
+| ล้มเอามือยัน กดเจ็บ anatomical snuffbox X-ray วันแรกปกติ | **Scaphoid fracture** | เลือดเข้าจากปลาย distal → proximal pole AVN/nonunion |
+| ปวด radial styloid Finkelstein test บวก แม่หลังคลอดอุ้มลูก | **De Quervain tenosynovitis** | 1st dorsal compartment = APL + EPB |
+| แมวกัดนิ้วก้อย นิ้วบวมทั้งนิ้ว ปวดมากเมื่อเหยียดนิ้ว | **Pyogenic flexor tenosynovitis** (Kanavel signs) | sheath นิ้วก้อย → ulnar bursa → radial bursa → นิ้วโป้ง (horseshoe abscess) |
+| ชานิ้วโป้ง-ชี้ / นิ้วกลาง / นิ้วนาง-ก้อย / หัวนม / สะดือ | **C6 / C7 / C8 / T4 / T10** | dermatome แขนอาจารย์ย้ำว่าออกประจำ |
+| เด็กศีรษะเอียงขวาค้าง คางชี้ไปซ้าย | **Torticollis จาก SCM ขวา** | SCM หดข้างเดียว = เอียงข้างเดียวกัน หมุนคางไปฝั่งตรงข้าม |
+| คอหักตายทันที ชิ้นกระดูกแทงไขสันหลัง / แขวนคอ | **C2 dens fracture** / **Hangman fracture** | Hangman = pars interarticularis ของ C2 หักทั้งสองข้าง |
+| ยืนขาเดียวแล้วเชิงกรานฝั่งตรงข้ามตก | **Trendelenburg sign** → superior gluteal n. ข้างที่ยืน | gluteus medius/minimus |
+| นักฟุตบอลวัยรุ่น avulsion fracture ที่ ischial tuberosity | **Hamstrings** | ASIS = sartorius |
+| tibial shaft fracture ปวดเกินเหตุ ปวดเมื่อยืดกล้ามแบบ passive ชีพจรยังคลำได้ | **Compartment syndrome** | anterior compartment บ่อยสุด (ชา first web space) |
+| หญิงสูงอายุล้ม femoral neck fracture แบบ intracapsular ภาวะแทรกซ้อนสำคัญ | **Avascular necrosis + nonunion** | retinacular branches ของ medial circumflex femoral a. ขาด |
+| ใช้ steroid ขนาดสูง SLE alcohol sickle cell ปวดขาหนีบ X-ray ปกติ | **AVN femoral head ระยะแรก** | ส่ง MRI |
+| วัยรุ่นชายอ้วนปวดเข่า ขาหมุนออกเองเมื่องอสะโพก | **SCFE** | epiphysis เลื่อน posterior–inferior |
+| บิดเข่าขณะเปลี่ยนทิศ เสียงป๊อก บวมเป็นเลือดภายในไม่กี่ชั่วโมง | **ACL tear** | Lachman ไวสุด anterior drawer |
+| ข้อเท้าพลิกแบบ inversion | **ATFL ฉีก** | rehab ขั้นแรก = ROM |
+| cellulitis ที่ขา ต่อมน้ำเหลืองแรกที่รับ | **Superficial inguinal nodes** | lateral foot/posterolateral calf → popliteal ก่อน |
+| ยกของหนักแล้วปวดหลังร้าวลงขา ชาหลังเท้า dorsiflexion/EHL/hip abduction อ่อน | **Disc herniation L4–L5 → ราก L5** | hip abduction อ่อนแยกจาก common peroneal palsy |
+| saddle anesthesia ปัสสาวะคั่ง sciatica สองข้าง | **Cauda equina syndrome** | MRI ด่วน + decompression ภายใน 48 ชม. |
+| ผู้สูงอายุเดินแล้วปวดขาสองข้าง ดีขึ้นเมื่อนั่ง/ก้ม เข็นรถในห้างได้ไกล ชีพจรเท้าปกติ | **Lumbar spinal stenosis** (neurogenic claudication) | vascular claudication หายเมื่อหยุดเดินแม้ยังยืน และชีพจรลด |
+| เส้นประสาทส่วนปลายบาดเจ็บ เซลล์ช่วยซ่อม / corpus callosum เสียหาย | **Schwann cell** / **oligodendrocyte** | bands of Büngner นำ axon งอก ~1 mm/วัน |
+| ก้อนที่ internal acoustic meatus หูอื้อข้างเดียว | **Vestibular schwannoma** | S-100 |
+
+### โรคข้อ (part 7)
+| คีย์เวิร์ดในโจทย์ | วินิจฉัย | จุดจำ |
+|---|---|---|
+| ข้ออักเสบข้อเดียวเฉียบพลันมีไข้ | **ต้องเจาะข้อก่อนให้ antibiotic** | septic: WBC > 50,000 PMN > 75–90% |
+| ผู้สูงอายุปวดข้อนิ้ว/เข่า แย่ลงเมื่อยืนเดินระหว่างวัน crepitus ไม่บวมไม่แดง Heberden node | **Osteoarthritis** | เริ่มที่ articular cartilage |
+| OA + CKD ใช้ NSAID อยู่ Cr คงที่ ควรทำอย่างไร | **ดูแลให้ได้น้ำเพียงพอ** | ไตพึ่ง PG ขยาย afferent |
+| หญิง ปวดบวม MCP PIP wrist สมมาตร ไม่เป็น DIP ฝืดเช้า ≥ 1 ชม. ดีขึ้นเมื่อขยับ | **Rheumatoid arthritis** | กลไกในข้อ = **pannus + synovial hyperplasia** |
+| autoantibody จำเพาะที่สุดของ RA / rheumatoid factor คืออะไร | **Anti-CCP** / IgM ที่จับ Fc ของ IgG | anti-CCP specificity ~95% ทำนาย erosion |
+| PIP hyperextension + DIP flexion / PIP flexion + DIP hyperextension | **Swan-neck / Boutonnière** (RA) | boutonnière = central slip ฉีก lateral band เลื่อนต่ำ |
+| ผู้ป่วย RA ซีด MCV ต่ำเล็กน้อย iron ต่ำ TIBC ต่ำ ferritin ปกติ/สูง | **Anemia of chronic disease** | IL-6 → hepcidin → ferroportin ถูกทำลาย |
+| ผู้ป่วย RA ตาพร่า / แผลในปาก ซีด MCV สูงหลังหยุด folic acid | **Hydroxychloroquine** / **methotrexate** | HCQ = bull's-eye maculopathy |
+| ยาที่จับ CD80/86 กันไม่ให้จับ CD28 | **Abatacept** → T cell anergy | ปิด signal 2 = peripheral tolerance ไม่ใช่ negative selection |
+| ผู้ป่วย TB ได้ยาสูตรมาตรฐานไม่กี่สัปดาห์ ปวดข้อ uric acid สูง | **Pyrazinamide** | pyrazinoic acid เพิ่มดูดกลับ urate ผ่าน URAT1 |
+| ชายวัยกลางคน ปวดบวมแดงร้อนที่ 1st MTP ตอนกลางคืนหลังดื่มเหล้า | **Acute gout** (podagra) | MSU รูปเข็ม negative birefringent สีเหลืองเมื่อขนานแกน |
+| gout ถามกลไก colchicine / ยาที่ห้ามเมื่อมี HLA-B*58:01 / เกิด SJS หลังเริ่มยา | **ยับยั้ง microtubule polymerization** / **allopurinol** / หยุดถาวร ห้ามใช้ซ้ำ | ตรวจ HLA ก่อนเริ่มยา |
+| ผู้สูงอายุ เข่า/ข้อมือ ผลึกสั้น rhomboid หักเหแสงอ่อน สีฟ้าเมื่อขนาน chondrocalcinosis | **CPPD (pseudogout)** | positive birefringence |
+| เข่าบวมแดงร้อนเฉียบพลัน ผู้ใหญ่ เบาหวาน ไม่มีประวัติบาดเจ็บ | **Septic arthritis จาก *Staphylococcus aureus*** | สาเหตุอันดับ 1 ทุกกลุ่ม |
+| วัยรุ่น sexually active migratory polyarthralgia + tenosynovitis + pustule ที่แขนขา | **Disseminated gonococcal infection** | เพาะจากข้อมักไม่ขึ้น |
+| 3 เดือนหลังเปลี่ยนข้อเข่า ข้อบวมแดง ย้อมพบ cocci เป็นกลุ่มพวงองุ่น | **Prosthetic joint infection — biofilm formation** | *Staphylococcus epidermidis*/*S. aureus* เกาะวัสดุ |
+| ปวดหลังเรื้อรัง ไข้ต่ำ น้ำหนักลด หลังค่อมเป็นมุม ก้อนที่ขาหนีบ | **Pott disease (TB spine)** | thoracolumbar junction |
+| ชายหนุ่มปวดหลังตอนเช้า ดีขึ้นเมื่อออกกำลัง ตาแดงข้างเดียว | **Ankylosing spondylitis** | HLA-B27 |
+| ข้อ DIP + เล็บเป็นหลุม + นิ้วบวมทั้งนิ้ว | **Psoriatic arthritis** | dactylitis |
+| หญิงสาว malar rash ปวดข้อ — ตรวจคัดกรอง / จำเพาะที่สุด / ติดตามไต / complement | **ANA / anti-Sm / anti-dsDNA / C3 ↓ C4 ↓ CH50 ↓** | immune complex กระตุ้น classical pathway |
+
+### เนื้องอก (part 8)
+| คีย์เวิร์ดในโจทย์ | วินิจฉัย | จุดจำ |
+|---|---|---|
+| ก้อนที่ metaphysis รอบเข่า hyaline cartilage cap medullary cavity ต่อเนื่องกับกระดูกเดิม | **Osteochondroma** | benign บ่อยสุด |
+| วัยรุ่น metaphysis รอบเข่า Codman triangle sunburst | **Osteosarcoma** | malignant cell สร้าง osteoid โดยตรง |
+| เด็ก diaphysis onion-skin small round blue cell มีไข้คล้าย osteomyelitis | **Ewing sarcoma** | t(11;22) EWSR1–FLI1 |
+| ผู้ใหญ่ 20–40 ปี epiphysis lytic แบบ soap-bubble giant cell เต็ม | **Giant cell tumor** | ตัวเนื้องอกคือ stromal cell ที่สร้าง RANKL → denosumab |
+| อายุ 70 ปี pelvis/proximal femur ก้อน lobulated สีขาวมันวาวในโพรงไขกระดูก | **Chondrosarcoma** | endosteal scalloping |
+| ปวดกระดูกตอนกลางคืน หายด้วย aspirin/NSAID nidus < 2 cm | **Osteoid osteoma** | nidus สร้าง PGE2 |
+| ผู้ใหญ่มี lytic/blastic lesion หลายจุดที่กระดูกสันหลัง | **Bone metastasis** | มะเร็งกระดูกที่พบบ่อยสุดในผู้ใหญ่ |
+| กระดูกหัก rouleaux punched-out skull ปวดหลัง Ca สูง Cr สูง ซีด | **Multiple myeloma** | CRAB |
+| ก้อนตื้นที่หลัง/คอ มีแคปซูล ขอบเขตชัด ผิวหน้าตัดสีเหลือง | **Lipoma** → adipocyte | ผิวตัดแดงฟองน้ำ = hemangioma |
+| เด็กก้อนที่ศีรษะลำคอ เบ้าตา ช่องคลอด small round blue cell desmin myogenin บวก | **Rhabdomyosarcoma** | soft tissue sarcoma ที่พบบ่อยสุดในเด็ก |
+| high-grade sarcoma ข้อใดใช้ใน staging | **Tumor size** (TNM) | mitotic count differentiation necrosis = grading |
+
+### พิษยาและผลข้างเคียงของยาต้านอักเสบ (part 9)
+| คีย์เวิร์ดในโจทย์ | วินิจฉัย | จุดจำ |
+|---|---|---|
+| หัวใจวายกินยาขับปัสสาวะและ ACE inhibitor อยู่ ซื้อ ibuprofen กินแก้ปวด 3 วันแล้ว Cr ขึ้นเท่าตัว | **Prerenal AKI จาก triple whammy** | ปกติ PGE2 และ PGI2 ขยาย afferent arteriole เพื่อพยุง GFR |
+| กิน ibuprofen ต่อเนื่องหลายเดือนแล้วปวดลิ้นปี่ ถ่ายดำ ถามกลไกการเกิดแผล | **prostaglandin ที่ปกป้องเยื่อบุลดลง** | PGE2 ลด → mucus และ bicarbonate ลด เลือดที่เยื่อบุลด กรดเพิ่ม |
+| หืดร่วมริดสีดวงจมูก กินยาแก้ปวดแล้วหายใจไม่ออกภายในชั่วโมงแรก | **Aspirin-exacerbated respiratory disease** | ปิด COX → arachidonic acid ไหลไปสาย lipoxygenase → cysteinyl leukotriene เพิ่ม |
+| กลไกที่ celecoxib เพิ่มความเสี่ยงกล้ามเนื้อหัวใจตาย | **PGI2 ลดแต่ TXA2 ไม่ลด** | endothelium สร้าง PGI2 ผ่าน COX-2 ส่วนเกล็ดเลือดมีแต่ COX-1 จึงยังสร้าง TXA2 |
+| NSAID ตัวใดมีอาการทางระบบประสาท / ตัวใดใช้ปิด ductus arteriosus | **Indomethacin** | ปวดหัวบริเวณหน้าผาก มึนงง สับสนจนถึงอาการทางจิต เพราะผ่าน blood–brain barrier ได้ดี |
+| เด็กเป็นไข้หวัดใหญ่หรืออีสุกอีใสแล้วได้ aspirin ต่อมาอาเจียนรุนแรง ซึม ตับโต | **Reye syndrome** | salicylate ทำลาย mitochondria ของ hepatocyte และยับยั้ง β-oxidation → microvesicular fatty liver ร่วม encephalopathy |
+| กิน aspirin เกินขนาด หูอื้อ หายใจเร็วลึก ไข้ เหงื่อท่วม | **Salicylate toxicity** | ระยะแรกกระตุ้นศูนย์หายใจเกิด respiratory alkalosis ตามด้วย uncoupling ของ oxidative phosphorylation เกิด high anion gap metabolic acidosis จึงเป็นภาพกรดด่างแบบผสม |
+| พิษ salicylate ให้ยาใด ห้ามยาใด / ข้อใดพบน้อยที่สุด | **sodium bicarbonate ทำให้ปัสสาวะเป็นเบส ห้าม acetazolamide / hyperprothrombinemia** | ion trapping ของกรดอ่อนในท่อไต และ pH เลือดที่สูงขึ้นผลักยาออกจากสมอง |
+| กินพาราเซตามอลเกินขนาด ตับวาย ถามสารก่อพิษ ตำแหน่งเนื้อตาย และยาแก้พิษ | **NAPQI → zone 3 centrilobular necrosis → ให้ N-acetylcysteine** | ทางหลักคือ glucuronidation และ sulfation เมื่ออิ่มตัว CYP2E1 สร้าง NAPQI จน glutathione หมด |
+| กลไกจำเพาะที่พาราเซตามอลลดไข้ และเหตุที่ไม่ต้านอักเสบ | **ยับยั้ง COX ในระบบประสาทส่วนกลาง ลด PGE2 ที่ hypothalamus** | ที่เนื้อเยื่ออักเสบมี peroxide สูงจึงลบฤทธิ์ยา ฤทธิ์ส่วนปลายจึงอ่อนมาก |
+| ยาที่ตัดทั้งสาย prostaglandin และ leukotriene พร้อมกัน ยับยั้งเอนไซม์ใด | **Glucocorticoid ยับยั้ง phospholipase A2** | ผ่าน annexin A1 จาก transactivation ร่วมกับ transrepression ของ NF-κB และ AP-1 ที่ลด COX-2 และ cytokine |
+| ได้ prednisolone อยู่ แล้ว WBC 16,000 neutrophil เด่น ไม่มีไข้ | **Neutrophilia จากสเตียรอยด์ ไม่ใช่หลักฐานการติดเชื้อ** | ลด L-selectin ทำให้ marginated pool หลุดเข้ากระแสเลือด บวกการปล่อยจากไขกระดูกและอายุเซลล์ยาวขึ้น |
+| ผู้ป่วย polymyositis กิน steroid จน CK ปกติแต่ยังลุกจากเก้าอี้ไม่ได้ | **Steroid myopathy → ลดขนาดยา** | type II fiber atrophy โดยไม่มี necrosis และไม่มีเซลล์อักเสบ |
+| จะใช้ prednisolone นาน ≥ 3 เดือน ต้องป้องกันอะไรตั้งแต่เริ่มยา | **Steroid-induced osteoporosis** | ยับยั้ง osteoblast และเร่ง apoptosis ของ osteocyte + เพิ่ม RANKL ลด OPG + ลดดูด Ca เพิ่มขับ Ca |
+| ใช้ steroid ขนาดสูงแล้วปวดขาหนีบเวลาลงน้ำหนัก X-ray ปกติ | **Avascular necrosis ของหัวกระดูกต้นขา** | เซลล์ไขมันในไขกระดูกโตเพิ่มความดันในกระดูก ร่วมไขมันอุดหลอดเลือดเล็กและ osteocyte ตาย |
+| ใช้ prednisolone นานแล้วหยุดเอง ความดันตกไม่ตอบสนองสารน้ำ Na ต่ำ K สูง น้ำตาลต่ำ | **Adrenal crisis จาก adrenal suppression** | prednisolone เกิน 5–7.5 มก./วัน นานเกินราว 3 สัปดาห์กดแกน HPA จนต่อมหมวกไตฝ่อ |
+
+
+#### ตารางเทียบโรคข้อ (จากชีท)
+| โรค | ข้อ/ลักษณะ | Lab / ภาพ | ข้อสอบ |
+|---|---|---|---|
+| OA | เข่า สะโพก DIP/PIP · ไม่สมมาตร · แย่ลงเมื่อใช้ | osteophyte, sclerosis, ช่องข้อแคบไม่เท่ากัน | 74.2/71 · 76/244 |
+| RA | MCP/PIP/wrist สมมาตร · morning stiffness | RF, anti-CCP, erosion, osteopenia | 77/121 · 78/154 · 79/108 |
+| SLE | arthralgia ไม่ erosive + ผื่น + ไต | ANA, anti-dsDNA/Sm, C3/C4 ↓ | 74.1/73 · 76/165 |
+| Gout | 1st MTP เฉียบพลัน · tophi | MSU needle −birefringent · punched-out erosion overhanging edge | 78/111 · 79/104 |
+| CPPD | เข่า/ข้อมือ ผู้สูงอายุ | rhomboid +birefringent · chondrocalcinosis | 78/142 |
+| Septic | ข้อเดียวบวมแดงร้อน ไข้ | WBC > 50,000 PMN · S. aureus / gonococcus | 78/153 · 78/170 |
+| ARF | migratory ข้อใหญ่ หลังเจ็บคอ | ASO · Jones criteria | 79/153 · 78/171 |
+| AS {S} | ปวดหลังชายหนุ่ม ดีขึ้นเมื่อออกกำลัง · sacroiliitis | HLA-B27 · bamboo spine · uveitis | – |
+| Reactive {S} | arthritis + urethritis + conjunctivitis | HLA-B27 · หลัง Chlamydia/Shigella | – |
+
+
