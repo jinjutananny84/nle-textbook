@@ -1,0 +1,589 @@
+<!-- B5 ฉบับย่อ (owner-only draft: b5LiteMsk) — แทนกล่อง 6–25 ของ b5.md ตามเลขกล่อง · กล่องไหนไม่มีในไฟล์นี้จะใช้ของเดิม -->
+
+## 6 | Bone growth · remodeling · osteoporosis + ยา
+freq: 4/6
+stars: 3
+kw: growth plate chondrocyte | RANKL/OPG | bisphosphonate P-C-P | denosumab | teriparatide intermittent | steroid ↓osteoblast | หัวข้อ 1.1 | หัวข้อ 1.2 | หัวข้อ 2.3 | หัวข้อ 2.4
+card: เซลล์ใดทำให้กระดูกยาวขึ้น :: Chondrocyte ของ growth plate (endochondral) · หนาขึ้น = periosteal osteoblast (appositional)
+card: สารจาก osteoblast ที่กระตุ้น osteoclast :: RANKL (+ M-CSF) · RANK = receptor บน osteoclast
+card: OPG คืออะไร :: Decoy receptor ที่ osteoblast หลั่งมาจับ RANKL → ยับยั้ง osteoclast
+card: PTH receptor อยู่บนเซลล์ใด :: Osteoblast (กระตุ้น osteoclast ทางอ้อมผ่าน RANKL)
+card: PTH ต่อเนื่อง vs ฉีดวันละครั้ง :: ต่อเนื่อง = สลายกระดูก · intermittent (teriparatide) = กระตุ้น osteoblast สร้างกระดูก
+card: Bisphosphonate กลไก + วิธีกิน :: P-C-P analog เกาะกระดูก → osteoclast กินแล้ว apoptosis · กินตอนท้องว่าง ยืนตรง 30 นาที (esophagitis)
+card: Denosumab คือ :: mAb ต่อ RANKL (เลียนแบบ OPG) — ไม่ใช่ decoy receptor
+card: Osteoporosis: T-score / lab :: T-score ≤ −2.5 · Ca, PO4, PTH, ALP ปกติ
+
+!! Bisphosphonate ตอบ "↓ osteoclast function" ไม่ใช่ผลต่อ osteoblast · denosumab ไม่ใช่ decoy receptor (decoy = OPG/etanercept)
+!! PTH ต่อเนื่อง (hyperPTH) = สลาย · PTH ฉีดวันละครั้ง = สร้าง
+!! Osteoporosis ALP ปกติ — ถ้า ALP สูงมาก ผู้สูงอายุ ปวดกระดูก/หัก → คิด Paget [[7]]
+>> อาจารย์เน้น: BMD −2 SD ให้ออกกำลังแบบ low-impact weight-bearing (เดิน) · วิ่ง aerobic เพิ่ม VO2max ไม่เพิ่ม bone/muscle mass
+
+#### 1.1 เซลล์กระดูกและแกน RANKL–RANK–OPG
+
+| เซลล์ | มาจาก | จุดออกสอบ |
+|---|---|---|
+| **Osteoblast** | mesenchymal (ต้องมี **RUNX2**) | สร้าง osteoid (type I collagen), ALP, osteocalcin · มี **PTH receptor** + VDR · หลั่ง **RANKL, M-CSF, OPG** = ตัวสั่ง osteoclast |
+| **Osteocyte** | osteoblast ที่ถูก matrix ล้อม | mechanosensor · หลั่ง **sclerostin** (เบรก Wnt) และ **FGF23** |
+| **Osteoclast** | **monocyte/macrophage** (หลายนิวเคลียส) | Howship lacuna, ruffled border · H+ + **cathepsin K** · มี **RANK** + calcitonin receptor · marker TRAP |
+
+- `osteoblast RANKL → RANK บน precursor → mature osteoclast → resorption` · **OPG** = decoy จับ RANKL (denosumab เลียนแบบ)
+- ↑RANKL/↓OPG: PTH ต่อเนื่อง, IL-1/IL-6/TNF (RA, myeloma, menopause), steroid · ↑OPG: **estrogen**
+- Calcitonin ออกฤทธิ์ที่ osteoclast ตรง ไม่ผ่าน RANKL · Wnt/β-catenin (LRP5) = สายสร้าง
+- Trabecular bone turnover เร็ว → resorption เพิ่มกระทบ **vertebra, distal radius, femoral neck** ก่อน
+- Marker: สร้าง = bone ALP, osteocalcin, P1NP · สลาย = CTX, NTX, TRAP · osteopetrosis (osteoclast เสีย) รักษาด้วย BMT ได้
+
+::: fig Basic multicellular unit: osteoblast ส่ง RANKL ไปจับ RANK บน osteoclast precursor, OPG เป็นตัวดัก, PTH/estrogen/calcitonin ออกฤทธิ์ตรงไหน · ที่มา: วาดใหม่ (b5-fig-01)
+<img src="data/img/b5/b5-fig-01.svg" alt="Basic multicellular unit: osteoblast ส่ง RANKL ไปจับ RANK บน osteoclast precursor, OPG เป็นตัวดัก, PTH/estrogen/calcitonin ออกฤทธิ์ตรงไหน" loading="lazy" width="1000" height="650" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+>> อาจารย์เน้น: อ่านโจทย์ให้ดีว่าถาม "receptor" (PTH → **osteoblast**) หรือ "เซลล์ที่ทำ effect" (lytic lesion → **mature osteoclast**)
+
+!! กับดักข้อสอบ: ข้อ "RANK" กับ "RANKL" มักวางคู่กัน — RANK เป็น **receptor บน osteoclast** ส่วนสารที่ osteoblast สร้างคือ **RANKL** · osteocalcin เป็น marker ของการ "สร้าง" ไม่ได้กระตุ้น osteoclast
+
+?? estrogen ลด bone resorption ผ่านกลไกอะไรบ้าง :: เพิ่ม OPG, ลด RANKL และ cytokine (IL-1, IL-6, TNF) และเร่ง osteoclast apoptosis
+
+#### 1.2 Ossification และ growth plate
+
+| | Intramembranous | Endochondral |
+|---|---|---|
+| ขั้นตอน | mesenchyme → osteoblast ตรง | แม่แบบ hyaline cartilage → กระดูก |
+| ตัวอย่าง | calvaria, กระดูกหน้า, mandible, clavicle | long bone, vertebra, pelvis, ฐานกะโหลก |
+| โรค | cleidocranial dysplasia (**RUNX2**) | achondroplasia (**FGFR3**) |
+
+- Growth plate 5 โซน: reserve → **proliferative** (ตัวทำให้ยาว · GH/IGF-1 กระตุ้น · **FGFR3 = เบรก**) → **hypertrophic** (ยืดใน rickets) → calcification → ossification
+- ยาว = chondrocyte ของ growth plate · กว้าง = periosteal osteoblast (appositional)
+- ==**Estrogen ปิด growth plate ทั้งหญิงและชาย**== (ชายผ่าน aromatase) · steroid ขนาดสูงกด growth → เตี้ย
+- Salter–Harris: **II พบบ่อยสุด** · III–V (ผ่าน epiphysis/กดอัด) เสี่ยง growth arrest
+
+::: fig โซนของ growth plate ตั้งแต่ reserve ถึง ossification พร้อมตำแหน่งที่ GH/IGF-1, FGFR3 และ rickets ไปออกฤทธิ์ · ที่มา: วาดใหม่ (b5-fig-02)
+<img src="data/img/b5/b5-fig-02.svg" alt="โซนของ growth plate ตั้งแต่ reserve ถึง ossification พร้อมตำแหน่งที่ GH/IGF-1, FGFR3 และ rickets ไปออกฤทธิ์" loading="lazy" width="1000" height="710" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: "เซลล์ที่ทำให้กระดูกยาวขึ้น" คือ **chondrocyte ของ growth plate** ไม่ใช่ osteoblast ของ periosteum (นั่นคือ "กว้างขึ้น")
+
+?? ทำไม achondroplasia ศีรษะใหญ่ได้ปกติแต่แขนขาสั้น :: กะโหลกส่วน calvaria สร้างแบบ intramembranous ไม่ผ่าน growth plate ที่ FGFR3 ไปกดไว้
+
+#### 2.3 Osteoporosis
+
+==มวลกระดูกลด แต่ **แร่ยังลงปกติ**== → **Ca, PO4, ALP, PTH ปกติ** (ต่างจาก osteomalacia)
+
+- **Postmenopausal (type I)**: estrogen ต่ำ → ↑RANKL/cytokine ↓OPG → trabecular → **vertebra, distal radius (Colles)**
+- **Senile (type II, ≥70)**: osteoblast ทำงานลด → cortical + trabecular → **hip fracture**
+- **Secondary**: **glucocorticoid** (พบบ่อยสุด), heparin, phenytoin, PPI, aromatase inhibitor, thyroxine เกิน · Cushing, **hyperthyroid**, hyperPTH, hypogonadism · **multiple myeloma** [[7]]
+
+### Glucocorticoid-induced osteoporosis (GIOP)
+- กลไกเด่น ==**ยับยั้ง osteoblast**== (+ ↓ดูด Ca ลำไส้ ↑ขับทางไต, กด sex hormone, myopathy → ล้ม)
+- เสี่ยงหักเร็วตั้งแต่ **3–6 เดือนแรก** → **vertebral compression fracture** · prednisolone ≥2.5–7.5 mg/วัน ≥3 เดือน → Ca + vit D ± bisphosphonate
+
+>> อาจารย์เน้น: steroid มี 2 ระยะ — ระยะสั้นกระตุ้น osteoclast · **ระยะยาวยับยั้ง osteoblast** · ข้อสอบส่วนใหญ่ให้ steroid มานาน (6 เดือน–ปี) แล้วเกิด osteoporosis → ตอบ **block osteoblast activity**
+
+### กระดูกหัก + การวินิจฉัย
+- **Vertebral compression** (บ่อยสุด): ปวดหลังเฉียบพลันจากแรงน้อย, **ตัวเตี้ยลง**, **kyphosis** · หักที่ ≥T4 คิดมะเร็ง
+- **Hip**: ขาสั้นหมุนออก ตายใน 1 ปีสูง [[22]] · **Colles** (FOOSH, dinner-fork)
+- **DEXA** ที่ lumbar spine + hip · **T-score** (เทียบคนหนุ่มสาว): ≥−1 ปกติ · −1 ถึง −2.5 osteopenia · **≤−2.5 osteoporosis**
+- **Z-score** (เทียบอายุเดียวกัน) ใช้ในเด็ก/หญิงก่อนหมดประจำเดือน/ชาย <50 · ≤−2.0 → หาสาเหตุ secondary
+- มี fragility fracture ที่ hip/vertebra = วินิจฉัยได้เลย · FRAX ใช้ตัดสินให้ยาใน osteopenia
+
+::: fig แถบ T-score (ปกติ/osteopenia/osteoporosis) คู่กับภาพโครงกระดูกชี้ 3 ตำแหน่งหักบ่อย และภาพ trabecular ปกติเทียบพรุน · ที่มา: วาดใหม่ (b5-fig-10)
+<img src="data/img/b5/b5-fig-10.svg" alt="แถบ T-score (ปกติ/osteopenia/osteoporosis) คู่กับภาพโครงกระดูกชี้ 3 ตำแหน่งหักบ่อย และภาพ trabecular ปกติเทียบพรุน" loading="lazy" width="960" height="720" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### ไม่ใช้ยา
+- **Ca + vit D** คู่กันเสมอ (ผู้สูงอายุ Ca ~1,000–1,200 mg, vit D 800–1,000 IU/วัน)
+- คง BMD → **weight-bearing** (เดินเร็ว, low-impact aerobic dance) · ป้องกันล้ม → **Tai Chi** · ว่ายน้ำ/ปั่นจักรยาน **ไม่ช่วย** มวลกระดูก
+
+>> อาจารย์เน้น: MCQ T-score −2 (osteopenia) ถามกิจกรรมเพื่อ maintain bone → **weight-bearing (walking, aerobic dance)** · ถ้าถามป้องกันล้ม → **Tai Chi** · cycling/ว่ายน้ำไม่ใช่ weight-bearing · เดิน 5 นาทีแล้วหยุดไม่ได้ผล
+
+!! กับดักข้อสอบ: osteoporosis lab **ปกติทั้งหมด** — ถ้า ALP สูง/Ca ต่ำ/PO4 ต่ำ ให้คิดถึง osteomalacia, Paget, hyperPTH หรือ metastasis
+!! กับดักข้อสอบ: ยาที่ทำให้กระดูกบางในตัวเลือกคู่กับ NSAID มักเป็น **glucocorticoid** · กลไกระยะยาวคือ **ยับยั้ง osteoblast**
+
+?? หญิงอายุ 35 ปีกระดูกบาง ใช้ T-score หรือ Z-score :: Z-score (ยังไม่หมดประจำเดือน) ถ้า ≤ −2.0 ให้หาสาเหตุ secondary
+
+#### 2.4 ยารักษา osteoporosis
+
+==**Antiresorptive** ยับยั้ง osteoclast== (bisphosphonate, denosumab, SERM, estrogen, calcitonin) vs ==**anabolic** กระตุ้น osteoblast== (teriparatide, abaloparatide, romosozumab)
+
+### ตารางยา
+| ยา | กลไก | ADR / จุดออกสอบ |
+|---|---|---|
+| **Bisphosphonate** (alendronate, zoledronate IV) | analog ของ pyrophosphate เกาะกระดูก → osteoclast กลืน → ยับยั้ง farnesyl pyrophosphate synthase → apoptosis | **first-line** · **pill esophagitis**, **ONJ**, atypical femoral fracture, hypocalcemia · ห้ามใน CrCl <30–35 |
+| **Denosumab** | **mAb ต่อ RANKL** (เหมือน OPG) | **hypocalcemia** (CKD), ONJ · **หยุดแล้ว rebound vertebral fracture** → ต่อ bisphosphonate · ใช้ได้ใน CKD |
+| **Teriparatide** (PTH 1–34) | ฉีด SC วันละครั้ง → **กระตุ้น osteoblast** (anabolic) | osteosarcoma ในหนู → ห้ามใน Paget, growth plate เปิด, เคยฉายแสง |
+| **Romosozumab** | anti-**sclerostin** → สร้าง↑ สลาย↓ | **MI/stroke** เพิ่ม |
+| **Raloxifene** (SERM) | agonist กระดูก · antagonist เต้านม/มดลูก | **VTE** · ลด vertebral fracture + มะเร็งเต้านม · ไม่เพิ่ม endometrial cancer |
+| **Calcitonin** | ยับยั้ง osteoclast ตรง | ฤทธิ์อ่อน tachyphylaxis · **ลดปวด** vertebral fracture |
+
+- PTH **ต่อเนื่อง** → RANKL ค้าง → **สลาย** · PTH **พัลส์วันละครั้ง** → osteoblast ตอบก่อน → **สร้าง > สลาย**
+
+### วิธีกิน bisphosphonate
+- ตื่นเช้า **ท้องว่าง** + **น้ำเปล่าเต็มแก้ว** + **ห้ามนอนราบ ≥30 นาที** และรอ 30 นาทีก่อนกินอาหาร/ยาอื่น · ทำฟันให้เสร็จก่อน (ONJ)
+- Drug holiday หลัง ~5 ปี (IV ~3 ปี) · ข้อบ่งชี้อื่น: Paget, hypercalcemia of malignancy, myeloma, OI
+
+>> อาจารย์เน้น: bisphosphonate = **first-line** ตัวหลักคือ **alendronate** กลไก **ยับยั้ง osteoclast** · ADR สำคัญคือ **ระคายหลอดอาหาร/กระเพาะ** · วิธีกิน: ตื่นเช้าท้องว่าง ดื่มน้ำตาม ห้ามนอนหลังกิน
+
+::: fig แผนที่ยา osteoporosis วางบน remodeling unit: ยา antiresorptive ชี้ไปที่ osteoclast/RANKL ยา anabolic ชี้ไปที่ osteoblast/sclerostin · ที่มา: วาดใหม่ (b5-fig-11)
+<img src="data/img/b5/b5-fig-11.svg" alt="แผนที่ยา osteoporosis วางบน remodeling unit: ยา antiresorptive ชี้ไปที่ osteoclast/RANKL ยา anabolic ชี้ไปที่ osteoblast/sclerostin" loading="lazy" width="1000" height="690" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+- เลือกยา: ส่วนใหญ่ **oral bisphosphonate** · เสี่ยงสูงมาก (T ≤−3, หักหลายจุด) → **anabolic ก่อน** แล้วต่อ antiresorptive
+
+!! กับดักข้อสอบ: ยา "กระตุ้นการสร้างกระดูก" = **teriparatide** (และ abaloparatide, romosozumab) · alendronate, raloxifene, calcitonin, denosumab เป็น antiresorptive ทั้งหมด
+!! กับดักข้อสอบ: กลไกของ intermittent PTH = **กระตุ้น osteoblast** · "ยับยั้ง RANKL" = denosumab · "เพิ่ม OPG" = estrogen/SERM · "ยับยั้ง osteoclast ตรง" = calcitonin/bisphosphonate
+!! กับดักข้อสอบ: ผู้ป่วย CKD ระยะท้ายที่ได้ denosumab เสี่ยง **hypocalcemia รุนแรง** · หยุด denosumab แล้วต้องต่อ bisphosphonate
+
+?? ทำไมต้องห้ามนอนราบหลังกิน alendronate :: ยาค้างในหลอดอาหารแล้วทำให้เยื่อบุอักเสบเป็นแผล (pill esophagitis)
+?? หยุด denosumab แล้วเกิด vertebral fracture หลายระดับเพราะอะไร :: RANKL ถูกปลดล็อกพร้อมกัน osteoclast เกิดใหม่จำนวนมาก resorption เด้งกลับ (rebound)
+
+## 7 | Ca · vitamin D · PTH · rickets · Paget · myeloma
+freq: 6/6
+stars: 3
+kw: 1α-hydroxylase ไต | 25(OH)D วัดระดับ | rickets | tertiary HPT | Paget mosaic ALP↑↑ | myeloma punched-out | FHH CaSR | หัวข้อ 2.1 | หัวข้อ 2.2 | หัวข้อ 2.5 | หัวข้อ 2.6 | หัวข้อ 8.2
+card: วัดระดับ vitamin D ในร่างกายด้วยอะไร :: 25(OH)D (ตัว active = 1,25(OH)2D สร้างที่ไต PCT)
+card: CKD กระดูกหักง่าย ขาดเอนไซม์ใด :: 1α-hydroxylase ที่ไต
+card: PTH สูงลิบ + Ca ปกติ/สูง ใน CKD นาน :: Tertiary hyperparathyroidism (PTH autonomous)
+card: Ca สูง + urine Ca ต่ำมาก + CaSR inactivating mutation :: FHH — CaSR ไวลดลง → PTH ↑ (urine Ca/Cr clearance < 0.01 ไม่ต้องผ่าตัด)
+card: เด็ก 2 ขวบ ขาโก่ง ข้อมือบาน กินนมแม่ อยู่แต่ในบ้าน :: Nutritional rickets → ให้ vitamin D
+card: Paget disease lab + พยาธิ :: ALP ↑↑↑ (Ca, PO4 ปกติ) · mosaic pattern lamellar bone · หมวกคับ หูตึง
+card: Myeloma: ALP? lesion? :: ALP ปกติ (ไม่มี osteoblast ตอบ) · punched-out lytic · Rouleaux · free light chain
+card: Sarcoidosis/lymphoma ทำ hyperCa อย่างไร :: Macrophage สร้าง 1α-hydroxylase นอกไต → 1,25(OH)2D ↑
+
+!! ระดับ vitamin D วัด 25(OH)D · ตัว active คือ 1,25 (สร้างที่ไต; sarcoid/lymphoma สร้างนอกไตได้ → hyperCa)
+!! Tertiary = PTH ไม่ลดแม้ Ca สูง/ปกติ · secondary = Ca ต่ำ PTH ตอบสนอง
+!! Myeloma ALP ปกติ — ตัวหลอก "ALP ↑" (ข้อ 79/47)
+
+#### 2.1 PTH · vitamin D · calcitonin · FGF23
+
+==ฮอร์โมนทุกตัวมอง 3 อวัยวะ: กระดูก ไต ลำไส้== แล้วถามว่า Ca/PO4 ขึ้นหรือลง
+
+- Ca ในเลือด ~45% ionized · albumin ต่ำ → total Ca ต่ำแต่ ionized ปกติ · **alkalosis** → albumin จับ Ca มากขึ้น → ionized ↓ → ชา/เกร็ง
+- **PTH** (หลั่งเมื่อ ionized Ca ต่ำผ่าน **CaSR** · ต้องมี **Mg** จึงหลั่งได้)
+
+| อวัยวะ | ฤทธิ์ PTH |
+|---|---|
+| กระดูก | PTH1R บน **osteoblast** → ↑RANKL → osteoclast สลาย (Ca↑ PO4↑) |
+| ไต DCT | **↑ Ca reabsorption** |
+| ไต PCT | **↓ phosphate reabsorption** (phosphaturia) + **↑ 1α-hydroxylase** |
+| **รวม** | **Ca ↑ · PO4 ↓** |
+
+>> อาจารย์เน้น: PTH "รัก Ca เกลียด phosphate" — กระดูกที่สลายปล่อยทั้ง Ca และ PO4 ออกมา แต่ถ้า PO4 สูงค้างจะไปจับ Ca ตกผลึกตาม soft tissue ทำให้ Ca ในเลือดลดซ้ำ PTH จึงต้องขับ phosphate ทิ้งโดย **ยับยั้ง phosphate reabsorption ที่ proximal tubule**
+
+- **Vitamin D**: ผิว 7-dehydrocholesterol + UVB → D3 → **ตับ 25-hydroxylase → 25(OH)D** (==ใช้วัดระดับ==) → **ไต 1α-hydroxylase → 1,25(OH)2D** (active) · ฤทธิ์หลัก = ลำไส้ดูด Ca + PO4
+- ยากระตุ้น CYP (phenytoin, phenobarbital, rifampin) เร่งทำลาย vit D → osteomalacia
+- **Sarcoidosis/TB/lymphoma**: macrophage มี 1α-hydroxylase นอกไต → calcitriol ↑ → hyperCa + PTH ต่ำ
+- **Calcitonin** (C cell) ยับยั้ง osteoclast ตรง · marker ของ medullary thyroid CA
+- **FGF23** (osteocyte, ต้องมี klotho) → phosphaturia + ↓ calcitriol · เกิน → XLH, tumor-induced osteomalacia
+
+::: fig แผนผังอวัยวะ ผิวหนัง → ตับ → ไต → ลำไส้/กระดูก พร้อมลูกศร PTH, calcitriol, FGF23, calcitonin และผลต่อ Ca/PO4 · ที่มา: วาดใหม่ (b5-fig-08)
+<img src="data/img/b5/b5-fig-08.svg" alt="แผนผังอวัยวะ ผิวหนัง → ตับ → ไต → ลำไส้/กระดูก พร้อมลูกศร PTH, calcitriol, FGF23, calcitonin และผลต่อ Ca/PO4" loading="lazy" width="1000" height="730" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+### Hypocalcemia / hypophosphatemia / ileal resection
+- Hypocalcemia: ชารอบปาก ตะคริว **tetany** ชัก QT ยาว · **Chvostek** (เคาะหน้าหู) · **Trousseau** (cuff 3 นาที)
+- สาเหตุบ่อยสุดของ hypoPTH = **หลังผ่าตัดไทรอยด์** · อื่น: DiGeorge, Mg ต่ำ, pancreatitis, citrate, hungry bone
+- รักษาเฉียบพลัน: **IV calcium gluconate** → Ca กิน + calcitriol · แก้ Mg · ห้าม calcitonin/bisphosphonate/denosumab
+- PO4 ต่ำเดี่ยว ๆ (Ca ปกติ) → ไตรั่วจาก FGF23/NaPi · refeeding, insulin ใน DKA ทำ PO4 ย้ายเข้าเซลล์
+- ตัด **terminal ileum** → B12 ขาด + bile acid หาย → ขาด vit A D E K, Ca จับไขมันเป็นสบู่ → tetany/osteomalacia (+ นิ่ว oxalate)
+
+!! กับดักข้อสอบ: PTH ต่อไต = **Ca reabsorption ↑ (DCT)** แต่ **phosphate reabsorption ↓ (PCT)** — ห้ามตอบว่า PO4 reabsorption เพิ่ม
+!! กับดักข้อสอบ: ระดับ vit D ที่บอกภาวะขาดคือ **25(OH)D** ส่วนใน CKD ที่ขาดคือ **1,25(OH)2D**
+!! กับดักข้อสอบ: tetany หลังผ่าตัดไทรอยด์ → ให้ **IV calcium** ก่อน ไม่ใช่ PTH และห้ามยาที่ลด Ca
+
+?? ทำไม hypomagnesemia ทำให้ Ca ต่ำ :: Mg ต่ำมากยับยั้งการหลั่ง PTH และทำให้อวัยวะดื้อต่อ PTH
+?? หายใจหอบเร็ว (panic) แล้วชามือรอบปาก กลไกคืออะไร :: respiratory alkalosis → albumin จับ Ca มากขึ้น → ionized Ca ลด
+
+#### 2.2 Hyperparathyroidism และ CKD–MBD
+
+==**"PTH สูงเพราะต่อมผิดปกติเอง หรือเพราะ Ca ต่ำมากระตุ้น"**== แล้วดู Ca
+| | Primary | Secondary | Tertiary |
+|---|---|---|---|
+| สาเหตุ | **adenoma** (~85%), MEN1/2A | **CKD**, ขาด vit D | secondary นานจนหลั่ง **อัตโนมัติ** (หลังปลูกถ่ายไต) |
+| Ca | **↑** | **↓/ปกติ** | **↑** |
+| PO4 | ↓ | **↑ ใน CKD** (↓ ใน vit D ขาด) | ↑/ปกติ |
+| รักษา | parathyroidectomy | คุม PO4, active vit D, cinacalcet | parathyroidectomy |
+
+- **Primary**: "stones, bones, groans, psychiatric overtones" · สลาย cortical → BMD ต่ำที่ **distal 1/3 radius**
+- **FHH**: CaSR loss-of-function → Ca สูงเล็กน้อย **urine Ca ต่ำมาก** → ห้ามผ่าตัด · malignancy → **PTH ต่ำ** (PTHrP)
+- **Osteitis fibrosa cystica**: ==เซลล์ตัวการ **mature osteoclast**== · **subperiosteal resorption** ด้าน radial ของ middle phalanx, **salt-and-pepper skull**, **brown tumor** (giant cell + hemosiderin, ยุบเองเมื่อ PTH ลด)
+- **CKD**: ขาด **1α-hydroxylase** → calcitriol ↓ → Ca ↓ + ขับ PO4 ไม่ได้ → PO4 จับ Ca + กระตุ้น FGF23 → PTH ↑ → parathyroid hyperplasia → **renal osteodystrophy**
+- CKD-MBD: osteitis fibrosa (high turnover) · **adynamic bone** (PTH ถูกกดเกิน) · osteomalacia (aluminum) · calciphylaxis
+- รักษา CKD: **phosphate binder** (Ca carbonate, sevelamer, lanthanum) → **active vit D** → **cinacalcet** → parathyroidectomy
+
+::: fig วงจรของ secondary hyperparathyroidism ใน CKD: 1α-hydroxylase ↓ และ PO4 คั่ง → Ca ↓ → PTH ↑ → กระดูกสลาย → PO4 ↑ วนซ้ำ · ที่มา: วาดใหม่ (b5-fig-09)
+<img src="data/img/b5/b5-fig-09.svg" alt="วงจรของ secondary hyperparathyroidism ใน CKD: 1α-hydroxylase ↓ และ PO4 คั่ง → Ca ↓ → PTH ↑ → กระดูกสลาย → PO4 ↑ วนซ้ำ" loading="lazy" width="960" height="780" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+>> อาจารย์เน้น: จุดเริ่มของ secondary hyperPTH คือ **hypovitaminosis D จากขาด 1α-hydroxylase** · ศัพท์ **renal osteodystrophy** = กระดูกผิดปกติจากโรคไต · tertiary = ต่อมหลั่งเองไม่ฟัง Ca → **Ca สูง**
+>> อาจารย์เน้น: MCQ ในคลิป — CKD + PTH สูง + lytic lesion ขอบชัดที่ซี่โครง/clavicle ถามเซลล์ตัวการ → **mature osteoclast** (ไม่ใช่ osteoblast ซึ่งเป็นที่อยู่ของ receptor)
+
+!! กับดักข้อสอบ: ใน CKD เอนไซม์ที่ขาดคือ **1α-hydroxylase (ไต)** ไม่ใช่ 25-hydroxylase (ตับ) และสารที่ลดคือ **1,25(OH)2D** ไม่ใช่ 25(OH)D
+!! กับดักข้อสอบ: CKD + PTH สูงมาก + **Ca ปกติ/ต่ำ** = secondary · ถ้า **Ca สูง** หลัง CKD นาน/หลังปลูกถ่ายไต = tertiary · Ca สูงโดยไม่มีโรคไต = primary
+
+?? ทำไม secondary hyperPTH จาก CKD มี PO4 สูง แต่จากขาด vit D กลับมี PO4 ต่ำ :: CKD ขับ PO4 ไม่ได้ ส่วนในขาด vit D ไตปกติ PTH ที่สูงขับ PO4 ทิ้งได้เต็มที่ร่วมกับลำไส้ดูด PO4 น้อย
+
+#### 2.5 Rickets และ osteomalacia
+
+==**mineralize osteoid บกพร่อง**== · rickets = เด็ก (growth plate เปิด) · osteomalacia = ผู้ใหญ่ · ตัวการสุดท้าย = **PO4 ต่ำ** ที่ growth plate
+
+| สาเหตุ | Lab เด่น |
+|---|---|
+| **ขาด vit D** (บ่อยสุด: **กินนมแม่ล้วนไม่เสริม vit D, ไม่โดนแดด**) | 25(OH)D ↓, Ca ↓/N, PO4 ↓, **ALP ↑↑**, PTH ↑ |
+| VDDR type 1 (**1α-hydroxylase**) | 25(OH)D ปกติ calcitriol ↓ → ให้ calcitriol |
+| VDDR type 2 (**VDR** ดื้อ) | calcitriol สูงมาก + ผมร่วง |
+| **XLH** (PHEX → **FGF23 ↑**) | **Ca ปกติ**, PO4 ↓↓ → phosphate + calcitriol/burosumab · ไม่หายด้วย vit D |
+| Hypophosphatasia | **ALP ต่ำ** |
+
+- Rickets: **craniotabes**, frontal bossing, ฟันขึ้นช้า/ผุ · **rachitic rosary**, **Harrison sulcus** · **ข้อมือบาน**, **ขาโก่ง** · X-ray metaphysis **splaying, cupping, fraying**
+- Osteomalacia: ปวดกระดูก กล้ามเนื้อต้นขาอ่อนแรง (waddling) · **Looser zone (pseudofracture)** · **ALP สูง** แยกจาก osteoporosis
+- รักษา: **vitamin D + Ca** · ป้องกัน: ทารกกินนมแม่ให้ **vit D 400 IU/วัน**
+
+::: fig เด็ก rickets: craniotabes, rachitic rosary, Harrison sulcus, ข้อมือบาน, ขาโก่ง คู่กับ X-ray ข้อมือ metaphysis บาน เว้า ขอบรุ่ย เทียบกระดูกปกติ · ที่มา: วาดใหม่ (b5-fig-12)
+<img src="data/img/b5/b5-fig-12.svg" alt="เด็ก rickets: craniotabes, rachitic rosary, Harrison sulcus, ข้อมือบาน, ขาโก่ง คู่กับ X-ray ข้อมือ metaphysis บาน เว้า ขอบรุ่ย เทียบกระดูกปกติ" loading="lazy" width="960" height="700" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+!! กับดักข้อสอบ: เด็กขาโก่ง ข้อมือบาน ฟันผุ กินนมแม่อยู่แต่ในบ้าน → เสริม **vitamin D** ไม่ใช่ Ca อย่างเดียว (Ca ไม่แก้สาเหตุ) และไม่ใช่ phosphate (ใช้ใน XLH)
+!! กับดักข้อสอบ: rickets ที่ **Ca ปกติ PO4 ต่ำมาก มีประวัติครอบครัว ไม่ตอบสนองต่อ vit D** = XLH (FGF23 สูง)
+!! กับดักข้อสอบ: rachitic rosary (มน กดไม่เจ็บ) ≠ scorbutic rosary ใน scurvy (แหลมเป็นขั้น กดเจ็บ — ดูหัวข้อ 1.4 [[8]])
+
+?? ผู้ป่วยกินยากันชัก phenytoin หลายปีแล้วปวดกระดูก ALP สูง กลไกคืออะไร :: phenytoin กระตุ้น CYP450 ที่ตับเร่งทำลาย vit D → osteomalacia
+
+#### 2.6 Paget · osteopetrosis · fibrous dysplasia · hypophosphatasia
+
+- **Paget**: >50 ปี · ==**osteoclast ผิดปกติ** (นิวเคลียสหลายสิบ)== → lytic → mixed → sclerotic · พยาธิ **mosaic pattern** · **ALP สูงเดี่ยว ๆ** (Ca/PO4/PTH ปกติ) · **หมวกคับ, หูตึง, sabre tibia** · แทรกซ้อน **high-output HF**, **osteosarcoma** · X-ray cotton-wool skull, picture-frame vertebra · รักษา **zoledronate**
+- **Osteopetrosis**: **osteoclast สลายไม่ได้** (carbonic anhydrase II + RTA, CLCN7) → กระดูกทึบแต่เปราะ · ทารก: **pancytopenia**, ตับม้ามโต, **ตาบอด/หูหนวก** · Erlenmeyer flask, bone-in-bone · รักษา **HSCT**
+- **Fibrous dysplasia**: **GNAS** activating (mosaic ไม่ถ่ายทอด) · woven bone "**Chinese letters**" ไม่มี osteoblast rimming · **ground-glass** · shepherd's crook · **McCune–Albright** = polyostotic FD + café-au-lait ขอบหยัก (coast of Maine) + **precocious puberty**
+- **Hypophosphatasia**: **ALPL** → ==**ALP ต่ำ**== + pyrophosphate สะสม · ฟันน้ำนมหลุดเร็ว · รักษา asfotase alfa · **ห้าม bisphosphonate**
+
+!! กับดักข้อสอบ: ผู้สูงอายุ **ALP สูงเดี่ยว ๆ Ca/PO4 ปกติ** + หมวกคับ/หูตึง → **Paget** · ALP **ต่ำ** + กระดูกนิ่ม → **hypophosphatasia**
+!! กับดักข้อสอบ: กระดูก "หนาทึบแต่หักง่าย + ซีด ตับม้ามโต ตาบอด" ในทารก = **osteopetrosis** (osteoclast เสีย) ไม่ใช่ osteoporosis
+!! กับดักข้อสอบ: precocious puberty + café-au-lait ขอบหยัก + กระดูกผิดรูป = **McCune–Albright** (GNAS, mosaic ไม่ถ่ายทอด)
+
+?? ทำไม Paget ทำให้หัวใจล้มเหลวได้ :: กระดูกที่ remodel เร็วมีหลอดเลือดและ AV shunt มาก ทำให้ cardiac output ต้องสูงตลอด (high-output failure)
+
+#### 8.2 Multiple myeloma — ด้านกระดูกและ lab
+
+มะเร็ง **plasma cell monoclonal** ผู้สูงอายุ: ==**(1) หลั่ง M protein (2) ทำลายกระดูกโดยไม่ให้สร้างใหม่**==
+
+- `IL-6/MIP-1α → ↑RANKL ↓OPG → osteoclast ↑` + `DKK1/sclerostin → osteoblast ถูกกด`
+- ==**punched-out lytic**== (กะโหลก, vertebra, ซี่โครง, pelvis) · ==**ALP ปกติ, bone scan ลบ**== → ใช้ skeletal survey/low-dose CT/MRI/PET
+- **CRAB**: hyper**C**alcemia (PTH ต่ำ) · **R**enal (**light chain cast nephropathy**: Bence Jones + Tamm–Horsfall) · **A**nemia (normocytic) · **B**one lytic
+- ติดเชื้อบ่อย (immunoparesis), hyperviscosity, AL amyloidosis · เกณฑ์: plasma cell **≥10%** + CRAB หรือ SLiM (≥60%, FLC ratio ≥100, MRI >1 จุด)
+- Lab: **SPEP M spike** + immunofixation · **serum free light chain** · **Bence Jones** (dipstick ไม่เจอ) · globulin สูง A/G กลับ · ==**Rouleaux**== → **ESR สูงมาก** · anion gap ต่ำ
+- **MGUS**: M <3 g/dL, plasma cell <10%, **ไม่มี CRAB** · smoldering 10–59% ไม่มี CRAB
+- รักษา: bortezomib + lenalidomide + dexamethasone ± daratumumab → ASCT · กระดูก: **zoledronate/denosumab** · เลี่ยง NSAID/contrast
+
+!! กับดักข้อสอบ: Rouleaux → เกิดจาก **globulin/M protein สูง** · ไม่ใช่ ALP/AST/ALT/bilirubin
+!! กับดักข้อสอบ: myeloma ทำ lytic ล้วน **ALP ปกติ** bone scan ลบ — ถ้าตัวเลือกบอก "ALP เพิ่ม" มักเป็นตัวลวง · "bone resorption ลดลง" ผิด (เพิ่มขึ้น) · "EPO เพิ่ม" ผิด (ไตเสียจึงต่ำ)
+!! กับดักข้อสอบ: กระดูกหัก + rouleaux + punched-out skull = **multiple myeloma** · **MGUS ไม่มี end-organ damage** · hyperPTH ให้ **salt-and-pepper skull** และ subperiosteal resorption · metastasis ไม่ทำ rouleaux
+!! กับดักข้อสอบ: ผู้สูงอายุปวดหลัง + Ca สูง + Cr สูง + ซีด (+ total protein สูง albumin ต่ำ) = CRAB → ตรวจ **serum free light chain / SPEP**
+
+?? ทำไม bone scan ปกติทั้งที่ myeloma ทำลายกระดูกทั่วตัว :: bone scan แสดงตำแหน่งที่ osteoblast สร้างกระดูก แต่ myeloma กด osteoblast ผ่าน DKK1 จึงมีแต่การสลาย ไม่มีการสร้างให้สารรังสีจับ
+?? ทำไม dipstick ไม่พบโปรตีนในปัสสาวะของผู้ป่วยที่มี Bence Jones protein มาก :: แถบ dipstick ไวต่อ albumin เป็นหลัก ไม่จับ free light chain
+
+::: fig กลไก multiple myeloma: plasma cell ในไขกระดูก → M protein (rouleaux, SPEP spike, Bence Jones → cast nephropathy) และ IL-6/RANKL/DKK1 → osteoclast ↑ osteoblast ↓ → punched-out lesion, hypercalcemia, ALP ปกติ (CRAB) · ที่มา: วาดใหม่ (b5-fig-52)
+<img src="data/img/b5/b5-fig-52.svg" alt="กลไก multiple myeloma: plasma cell ในไขกระดูก → M protein (rouleaux, SPEP spike, Bence Jones → cast nephropathy) และ IL-6/RANKL/DKK1 → osteoclast ↑ osteoblast ↓ → punched-out lesion, hypercalcemia, ALP ปกติ (CRAB)" loading="lazy" width="1000" height="700" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+#### ตารางแยก metabolic bone disease จาก lab (จากชีท)
+| ภาวะ | Ca | PO4 | PTH | ALP |
+|---|---|---|---|---|
+| Osteoporosis | N | N | N | N |
+| Osteomalacia/rickets (vit D ↓) | ↓/N | ↓ | ↑ | ↑ |
+| Primary HPT (adenoma) | ↑ | ↓ | ↑ | ↑/N |
+| Secondary HPT (CKD) | ↓/N | ↑ | ↑ | ↑ |
+| Tertiary HPT (CKD นาน) | ↑/N | ↑ | ↑↑↑ | ↑ |
+| Paget | N | N | N | ↑↑↑ |
+| FHH (CaSR inactivating) | ↑ | N | N/↑ | N · urine Ca ↓↓ |
+
+
+## 8 | Collagen & genetic skeletal: OI · EDS · achondroplasia · DDH
+freq: 4/6
+stars: 2
+kw: BITE | COL1 OI | COL5 EDS | COL3 vascular | FGFR3 de novo | germline mosaicism | breech DDH | หัวข้อ 1.4 | หัวข้อ 1.5 | หัวข้อ 1.6
+card: OI ผิด collagen type ใด / อาการ BITE :: Type I (COL1A1/A2) · Bones หักซ้ำ, I = blue sclera, Teeth dentinogenesis imperfecta, Ear หูตึง
+card: EDS classic vs vascular :: Classic = COL5 (ผิวยืด ข้อหลวม แผลเป็น cigarette paper) · vascular = COL3 (เส้นเลือด ลำไส้ มดลูกแตก)
+card: Vitamin C ใช้ในขั้นไหนของ collagen synthesis :: Hydroxylation ของ proline/lysine ใน RER · Cu ใช้ใน lysyl oxidase (cross-link)
+card: Collagen type II / IV :: Type II = cartilage, vitreous · type IV = basement membrane (Alport)
+card: Achondroplasia ยีน/กลไก :: FGFR3 gain-of-function (AD) → เบรก chondrocyte ใน growth plate · > 80% de novo (พ่ออายุมาก)
+card: พ่อแม่ปกติ ลูกชาย achondroplasia: โอกาสน้องคนต่อไป / ลูกของลูกชาย :: < 1% (de novo) / 50% (AD)
+card: ทารก OI เสียชีวิต พ่อแม่ปกติ ควรตรวจอะไร :: Sperm ของพ่อ (germline/gonadal mosaicism)
+card: DDH ปัจจัยเสี่ยง / การตรวจ :: Breech, หญิง, ลูกคนแรก, oligohydramnios · Ortolani (reduce clunk) / Barlow (dislocate)
+
+!! OI = type I (กระดูก/sclera/ฟัน) · type II = cartilage/vitreous · type III = เส้นเลือด/reticular · type IV = basement membrane
+!! Achondroplasia พ่อแม่ปกติ → de novo → พี่น้องเสี่ยงต่ำ แต่ผู้ป่วยถ่ายทอดให้ลูก 50%
+!! OI ระวังสับสนกับ child abuse (กระดูกหักหลายที่หลายระยะ)
+
+#### 1.4 Collagen และโรค connective tissue
+
+==ผูกแต่ละโรคเข้ากับขั้นที่เสียในการสร้าง collagen== (triple helix ต้องมี **Gly-X-Y**)
+
+| ขั้น | เกิดอะไร | โรคเมื่อเสีย |
+|---|---|---|
+| Synthesis (RER) | pre-pro-α chain | **Osteogenesis imperfecta** (COL1A1/A2) |
+| **Hydroxylation** (RER) | prolyl/lysyl hydroxylase ต้องใช้ **vitamin C** | **Scurvy** · EDS kyphoscoliotic |
+| Triple helix | procollagen | OI (glycine ถูกแทน) |
+| Propeptide cleavage (นอกเซลล์) | → tropocollagen | EDS dermatosparaxis/arthrochalasia |
+| **Cross-linking** | **lysyl oxidase** (ต้องใช้ **Cu**) | **Menkes** (ATP7A) · EDS บางชนิด |
+
+::: fig เส้นทางสร้าง collagen ในและนอกเซลล์ พร้อมป้ายโรคที่เสียแต่ละขั้น (OI, scurvy, EDS, Menkes) · ที่มา: วาดใหม่ (b5-fig-04)
+<img src="data/img/b5/b5-fig-04.svg" alt="เส้นทางสร้าง collagen ในและนอกเซลล์ พร้อมป้ายโรคที่เสียแต่ละขั้น (OI, scurvy, EDS, Menkes)" loading="lazy" width="1000" height="745" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+- Collagen type: **I** กระดูก ผิว tendon dentin sclera (OI) · **II** cartilage, vitreous, nucleus pulposus · **III** หลอดเลือด มดลูก ลำไส้ (vascular EDS) · **IV** basement membrane (Alport, Goodpasture) · **V** classic EDS
+
+### Osteogenesis imperfecta
+- ส่วนใหญ่ **AD** · **COL1A1/A2** → type I collagen น้อย/ผิดรูป · glycine substitution = **dominant negative** (หนักกว่า null allele)
+- **BITE**: **B**ones หักซ้ำจากแรงน้อย · **I** = blue sclera · **T**eeth dentinogenesis imperfecta · **E**ar หูตึง
+- Lab Ca/PO4/ALP/PTH **ปกติ** · รักษา bisphosphonate (pamidronate) · type II ตายปริกำเนิด
+- แยกจาก **child abuse** (หักต่างระยะ, metaphyseal corner, posterior rib, ไม่มี blue sclera)
+
+>> อาจารย์เน้น: ทารก/เด็กกระดูกหักหลายที่ + **blue sclera** → นึกถึง OI ทันที · ถ่ายทอดแบบ **AD** · defect คือ **type I collagen synthesis** · ถามอาการนอกกระดูก → hearing loss, dentinogenesis imperfecta
+
+### EDS · Scurvy · Marfan
+- **EDS**: ผิวยืด ข้อหลวม ช้ำง่าย แผลเป็น cigarette-paper · hypermobile พบบ่อยสุด · **classic = COL5** · **vascular = COL3** (หลอดเลือด/ลำไส้/มดลูกแตก อันตรายสุด) · kyphoscoliotic = lysyl hydroxylase (AR)
+- **Scurvy**: ขาด vit C → hydroxylation ไม่ได้ → หลอดเลือดเปราะ: เหงือกเลือดออก, **perifollicular hemorrhage + corkscrew hair**, แผลหายช้า · กระดูก: subperiosteal hemorrhage, pseudoparalysis, scorbutic rosary (แหลม กดเจ็บ)
+- **Marfan** (ไม่ใช่ collagen): **FBN1/fibrillin-1** (AD, TGF-β เกิน) · สูง แขนขายาว arachnodactyly · **lens เคลื่อนขึ้นบน-นอก** (homocystinuria ลงล่าง-ใน) · **aortic root dilation/dissection** (cystic medial degeneration) · β-blocker/losartan
+
+!! กับดักข้อสอบ: สามโรคนี้ตัวเลือกวางคู่กันเสมอ — **COL1 mutation = OI** · **hydroxylation proline/lysine บกพร่อง = scurvy** · **ผิวยืด ข้อหลวม ช้ำง่าย = EDS** · **cross-link (lysyl oxidase/Cu) = Menkes** · fibrillin = Marfan
+!! กับดักข้อสอบ: พ่อแม่ปกติแต่ลูกเป็นโรค AD ที่ penetrance สมบูรณ์ (OI, achondroplasia) → **de novo / gonadal mosaicism** ไม่ใช่ incomplete penetrance
+
+::: fig Pedigree เทียบ 3 แบบ: de novo ในลูก, gonadal mosaicism ในพ่อ (ลูกเป็นซ้ำ 2 คน พ่อปกติ), และลูกที่เป็นโรคส่งต่อรุ่นถัดไป 50% · ที่มา: วาดใหม่ (b5-fig-05)
+<img src="data/img/b5/b5-fig-05.svg" alt="Pedigree เทียบ 3 แบบ: de novo ในลูก, gonadal mosaicism ในพ่อ (ลูกเป็นซ้ำ 2 คน พ่อปกติ), และลูกที่เป็นโรคส่งต่อรุ่นถัดไป 50%" loading="lazy" width="960" height="520" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+?? ใน OI ถ้าพ่อแม่ปกติแล้วอยากประเมินโอกาสลูกคนถัดไป ตรวจอะไรถึงจะสะท้อน gonadal mosaicism :: เซลล์สืบพันธุ์ที่เข้าถึงได้คือ sperm ของพ่อ (WBC ไม่สะท้อน gonad)
+
+#### 1.5 Achondroplasia และ skeletal dysplasia
+
+==**FGFR3 gain-of-function**== (G380R) = เบรก chondrocyte ใน proliferative zone ค้าง → endochondral บกพร่อง (intramembranous ปกติ)
+
+- **Rhizomelic** แขนขาสั้น · ศีรษะโต frontal bossing ดั้งแบน · **trident hand** · lumbar lordosis · **สติปัญญาปกติ**
+- แทรกซ้อน: **foramen magnum แคบ** (ทารกหยุดหายใจ), spinal stenosis, hydrocephalus · ยา vosoritide (CNP analog)
+- **AD penetrance 100%** · **~80% de novo** สัมพันธ์ **อายุพ่อมาก** · homozygous ตาย
+
+| สถานการณ์ | โอกาสลูกเป็นโรค |
+|---|---|
+| พ่อแม่ปกติ มีลูกเป็น 1 คน | ลูกคนถัดไป **<1%** (gonadal mosaicism) |
+| ผู้ป่วย × คนปกติ | **50%** |
+| ผู้ป่วย × ผู้ป่วย | ในเด็กที่รอด **2/3** |
+
+- **Gonadal mosaicism** = mutation เฉพาะเซลล์ gonad (เลือดปกติ) · ต่างจาก incomplete penetrance, anticipation (trinucleotide repeat), variable expressivity (NF1)
+- อื่น: thanatophoric (FGFR3 รุนแรง ตายแรกคลอด) · cleidocranial (**RUNX2**: ไม่มี clavicle) · SED (**COL2A1**)
+
+!! กับดักข้อสอบ: "พ่อแม่ปกติ ลูกเป็น achondroplasia" → อธิบายด้วย **de novo/gonadal mosaicism** และโอกาสลูกคนถัดไป **<1%** ไม่ใช่ 25% (ไม่ใช่ AR) และไม่ใช่ 50%
+!! กับดักข้อสอบ: ลูกของ "ผู้ป่วย achondroplasia" กับคนปกติ = **50%** แม้ตัวผู้ป่วยเองจะเกิดจาก de novo
+
+?? ผู้ป่วย achondroplasia แต่งงานกันเอง ลูกที่คลอดรอดมีโอกาสเป็นโรคเท่าไร :: 2/3 (เพราะ homozygote 1/4 เสียชีวิต)
+
+#### 1.6 คัพภะวิทยาแขนขา · DDH · clubfoot
+
+- ==กล้ามเนื้อลายลำตัว/แขนขา มาจาก **paraxial mesoderm (somite → myotome)**== · ==กระดูก/เอ็น/CT ของแขนขา มาจาก **lateral plate (somatic)**==
+- Sclerotome → vertebra, ซี่โครง, annulus fibrosus · **notochord → nucleus pulposus** · epaxial → กล้ามหลังลึก (dorsal ramus) · hypaxial → ผนังลำตัว/แขนขา (ventral ramus)
+- Limb bud ปลายสัปดาห์ 4 · ==**critical period สัปดาห์ 4–8**==
+- **AER → FGF** (ต้น–ปลาย, เสีย = truncation) · **ZPA → SHH** (หน้า–หลัง, ผิดที่ = **mirror polydactyly**) · dorsal ectoderm → **Wnt7a** · **HOX** = เอกลักษณ์ตำแหน่ง · apoptosis ระหว่างนิ้วไม่เกิด = syndactyly
+- สัปดาห์ 7–8: **แขนหมุนออก 90°** (extensor อยู่หลัง) · **ขาหมุนเข้า 90°** (extensor อยู่หน้า)
+
+::: fig ภาพตัดขวางตัวอ่อนแสดง somite (sclerotome/myotome/dermatome) กับ lateral plate mesoderm และภาพ limb bud พร้อม AER, ZPA, แกนสามแกน · ที่มา: วาดใหม่ (b5-fig-06)
+<img src="data/img/b5/b5-fig-06.svg" alt="ภาพตัดขวางตัวอ่อนแสดง somite (sclerotome/myotome/dermatome) กับ lateral plate mesoderm และภาพ limb bud พร้อม AER, ZPA, แกนสามแกน" loading="lazy" width="1000" height="640" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+- **Thalidomide** (วันที่ ~20–36) → **phocomelia** · ตัวลวง: phenytoin (fetal hydantoin), valproate (NTD), warfarin (nasal hypoplasia), maternal DM (caudal regression)
+
+### DDH
+- ปัจจัยเสี่ยง: ==**breech**== (สำคัญสุด), **หญิง**, ลูกคนแรก, ประวัติครอบครัว, oligohydramnios · หัว femur หลุด **posterior–superior**
+- ทารก <3 เดือน: **Barlow** (หุบ+ดันหลัง → หลุด) · **Ortolani** (กาง+ยก → **clunk** เข้า) · หลัง 3 เดือน: **limited abduction** (เชื่อถือได้สุด), **Galeazzi**
+- ภาพ: **US** <4–6 เดือน · X-ray หลังจากนั้น · รักษา <6 เดือน **Pavlik harness** → closed reduction + spica → open · แทรกซ้อน AVN [[22]]
+
+::: fig การตรวจ Barlow (หุบ+ดันหลัง → หลุด) เทียบ Ortolani (กาง+ยก → clunk เข้า) และ Galeazzi sign · ที่มา: วาดใหม่ (b5-fig-07)
+<img src="data/img/b5/b5-fig-07.svg" alt="การตรวจ Barlow (หุบ+ดันหลัง → หลุด) เทียบ Ortolani (กาง+ยก → clunk เข้า) และ Galeazzi sign" loading="lazy" width="980" height="520" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+- **Clubfoot (CAVE)**: Cavus, Adductus, Varus, Equinus · หา spina bifida/arthrogryposis · รักษา **Ponseti** (เฝือก + Achilles tenotomy + brace) · metatarsus adductus = hindfoot ปกติ หายเอง
+
+!! กับดักข้อสอบ: quadriceps "muscle fiber" มาจาก **paraxial mesoderm** (myotome) ไม่ใช่ lateral plate — lateral plate ให้ **กระดูก/เอ็น/CT** ของขา
+!! กับดักข้อสอบ: DDH ที่มีเสียง clunk เมื่อกางสะโพก = **Ortolani positive** · ปัจจัยหลักคือ breech · capsule ที่ถูกยืดคือด้าน posterior ไม่ใช่ anterior
+
+?? SHH จาก ZPA ถ้าถูกย้ายไปด้าน anterior ของตุ่มแขนจะเกิดอะไร :: นิ้วเกินแบบภาพสะท้อน (mirror polydactyly)
+?? ทารก 1 เดือน ตรวจ Ortolani ได้ clunk ควรรักษาอย่างไร :: Pavlik harness (ต่ำกว่า 6 เดือน)
+
+## 9 | Bone & soft-tissue tumor
+freq: 6/6
+stars: 3
+kw: cartilage cap continuity | Codman/sunburst | t(11;22) CD99 | soap bubble GCT | popcorn chondrosarcoma | lipoma | หัวข้อ 8.1 | หัวข้อ 8.3
+card: Osteochondroma ลักษณะจำเพาะ :: ก้อนยื่นออกนอกผิวกระดูก มี hyaline cartilage cap + medulla ต่อเนื่องกับกระดูกเดิม (EXT gene)
+card: Osteosarcoma ตำแหน่ง/X-ray :: Metaphysis รอบเข่า (distal femur/proximal tibia) · Codman triangle, sunburst · malignant cell สร้าง osteoid
+card: Ewing sarcoma ตำแหน่ง/genetics :: Diaphysis เด็กชาย · onion skin · small round blue cell CD99 · t(11;22) EWS-FLI1
+card: Giant cell tumor :: อายุ 20–40 · epiphysis (เข่า) · soap-bubble · osteoclast-like giant cell (RANKL+ stromal) → denosumab
+card: Chondrosarcoma :: ผู้ใหญ่ 40–70 · pelvis/proximal femur · cartilage lobule ใน marrow · popcorn calcification
+card: เนื้องอกกระดูกที่พบบ่อยที่สุดในผู้ใหญ่ :: Metastasis (lytic: lung kidney thyroid breast · blastic: prostate)
+card: ปัจจัยสำคัญที่สุดใน staging sarcoma :: Tumor grade (+ size + metastasis)
+card: Soft tissue tumor พบบ่อยที่สุด :: Lipoma (encapsulated ผิวตัดสีเหลือง) · เด็ก head-neck = rhabdomyosarcoma (desmin, myogenin)
+
+!! Osteochondroma ยื่นออกนอกผิว · enchondroma อยู่ใน medulla (มือ/เท้า; Ollier, Maffucci)
+!! Osteosarcoma = metaphysis · Ewing = diaphysis · GCT = epiphysis (หลัง plate ปิด) · chondroblastoma = epiphysis ก่อน plate ปิด
+!! ข้อที่ต้องดูรูป (77/117, 76/273) ตอบจากเฉลย/บริบท — ทบทวนภาพ X-ray เนื้องอกกระดูก
+
+#### 8.1 เนื้องอกกระดูก
+
+==**อายุ · ตำแหน่ง (epiphysis/metaphysis/diaphysis) · X-ray**== แล้วยืนยันด้วยพยาธิ · malignant ของกระดูกที่พบบ่อยสุด = **metastasis** > myeloma [[7]] · primary malignant อันดับ 1 = **osteosarcoma** · benign อันดับ 1 = **osteochondroma**
+
+| เนื้องอก | อายุ / ตำแหน่ง | X-ray | พยาธิ / พันธุกรรม |
+|---|---|---|---|
+| **Osteochondroma** | 10–30 · metaphysis ชี้หนีข้อ | **cortex + medulla ต่อเนื่อง** กับกระดูกเดิม | **hyaline cartilage cap** · หลายก้อน = EXT1/2 (AD) · cap >2 cm สงสัย chondrosarcoma |
+| **Enchondroma** | 20–50 · **medulla กระดูกมือเท้า** | lytic มี calcification | Ollier · Maffucci (+hemangioma) |
+| **Osteoid osteoma** | 10–20 · cortex | **nidus <2 cm** + sclerosis | ==ปวดกลางคืน หายด้วย aspirin/NSAID== (PGE2) |
+| **Osteosarcoma** | **10–20** (+ >65 จาก Paget) · ==**metaphysis รอบเข่า**== | ==**Codman triangle, sunburst**== | ==**malignant cell สร้าง osteoid**== · RB1, TP53, Paget, รังสี · ไป **ปอด** |
+| **Ewing sarcoma** | **5–20 ชาย** · ==**diaphysis**==, pelvis | moth-eaten + ==**onion-skin**== | ==**small round blue cell · t(11;22) EWSR1–FLI1 · CD99**== · ไข้ ESR สูง คล้าย osteomyelitis |
+| **Giant cell tumor** | **20–40** (plate ปิดแล้ว) · ==**epiphysis**== | ==**soap-bubble**== | osteoclast-like giant cell · stromal cell สร้าง **RANKL** → **denosumab** |
+| Chondroblastoma | 10–20 · epiphysis | ขอบ sclerotic | chicken-wire calcification |
+| **Chondrosarcoma** | **40–70** · ==**pelvis, proximal femur, shoulder**== | endosteal scalloping, **popcorn** | ก้อน lobulated สีขาวฟ้ามันวาว · ดื้อเคมี/รังสี |
+
+- Benign อื่น: simple bone cyst (fallen fragment) · ABC (fluid–fluid level) · NOF · **LCH** (punched-out กะโหลกเด็ก, CD1a, S-100, **Birbeck granule**)
+- **Metastasis**: เต้านม ต่อมลูกหมาก ปอด ไต ไทรอยด์ → **vertebra** (Batson plexus) · **blastic = prostate** · **lytic = RCC, thyroid**, lung, myeloma · PTHrP/IL-6 → RANKL (vicious cycle) · แทรกซ้อน: pathologic fracture, hyperCa, **cord compression** (dexamethasone + รังสี)
+- Gross: lobule สีขาวฟ้ามันวาวในผู้สูงอายุ = chondrosarcoma · ก้อนแข็งทะลุ cortex วัยรุ่นรอบเข่า = osteosarcoma · น้ำตาลแดงนุ่มมีเลือดที่ปลายกระดูก = GCT
+
+>> อาจารย์เน้น: MCQ เด็กชาย 10 ขวบ ก้อนที่ **diaphysis** ของกระดูกยาว พบ small round blue cell → **Ewing sarcoma** · เทียบ **osteosarcoma ชอบ metaphysis**, Ewing ชอบ **diaphysis** · จำ **t(11;22)** และ periosteal reaction แบบ **onion-skin** ⚠️ตรวจทาน: ในคลิปไม่ชัดว่าเป็น femur หรือซี่โครง
+
+!! กับดักข้อสอบ: medullary cavity **ต่อเนื่อง** กับกระดูกเดิม + cartilage cap = **osteochondroma** · cartilage อยู่ **ใน** โพรงกระดูกมือ = **enchondroma** · ผู้สูงอายุ pelvis/femur ก้อน cartilage ทำ scalloping = **chondrosarcoma**
+!! กับดักข้อสอบ: epiphysis ผู้ใหญ่ soap-bubble = GCT · metaphysis วัยรุ่น Codman/sunburst = osteosarcoma · diaphysis เด็ก onion-skin = Ewing
+!! กับดักข้อสอบ: ปวดกระดูกตอนกลางคืน กิน aspirin หาย = **osteoid osteoma** ไม่ใช่มะเร็ง
+!! กับดักข้อสอบ: ผู้ใหญ่ที่มี lytic lesion หลายจุดในกระดูก ให้นึก **metastasis/myeloma** ก่อน primary bone tumor
+
+?? ทำไม Ewing sarcoma มักถูกวินิจฉัยผิดเป็น osteomyelitis :: มีไข้ ปวดบวม ESR และ WBC สูง และเกิดในเด็กเหมือนกัน
+?? ทำไม denosumab ได้ผลใน giant cell tumor :: stromal cell ซึ่งเป็นตัวเนื้องอกสร้าง RANKL ดึง osteoclast-like giant cell มาสลายกระดูก การปิด RANKL จึงหยุดการทำลาย
+
+::: fig แผนที่กระดูกยาว (distal femur) แบ่ง epiphysis/metaphysis/diaphysis/medulla พร้อมตำแหน่งเนื้องอกแต่ละชนิดและช่วงอายุ · ที่มา: วาดใหม่ (b5-fig-50)
+<img src="data/img/b5/b5-fig-50.svg" alt="แผนที่กระดูกยาว (distal femur) แบ่ง epiphysis/metaphysis/diaphysis/medulla พร้อมตำแหน่งเนื้องอกแต่ละชนิดและช่วงอายุ" loading="lazy" width="1000" height="690" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+::: fig X-ray signs ของเนื้องอกกระดูก 5 ช่อง: Codman triangle, sunburst, onion-skin, soap-bubble, osteochondroma (cortex/medulla ต่อเนื่อง + cartilage cap) · ที่มา: วาดใหม่ (b5-fig-51)
+<img src="data/img/b5/b5-fig-51.svg" alt="X-ray signs ของเนื้องอกกระดูก 5 ช่อง: Codman triangle, sunburst, onion-skin, soap-bubble, osteochondroma (cortex/medulla ต่อเนื่อง + cartilage cap)" loading="lazy" width="1000" height="620" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+#### 8.3 Soft tissue tumors และ sarcoma staging
+
+- ส่วนใหญ่ benign · ==sarcoma แพร่ทาง **เลือด** ไป **ปอด**== ไม่ค่อยไปต่อมน้ำเหลือง
+- Red flag: **>5 cm, ลึกใต้ fascia, โตเร็ว** → MRI + **core needle biopsy ก่อนผ่าตัด**
+
+| เนื้องอก | จุดออกสอบ |
+|---|---|
+| **Lipoma** | ==benign soft tissue บ่อยสุดในผู้ใหญ่== · หลัง คอ ไหล่ · **มีแคปซูล ผิวตัดสีเหลือง** mature adipocyte |
+| **Liposarcoma** | ต้นขา, retroperitoneum · **lipoblast** · MDM2 amplification |
+| **Rhabdomyosarcoma** | ==sarcoma บ่อยสุดในเด็ก== · ศีรษะลำคอ เบ้าตา (sarcoma botryoides) · **desmin, myogenin, MyoD1** · alveolar t(2;13) |
+| Leiomyosarcoma | retroperitoneum มดลูก · SMA, desmin |
+| **Synovial sarcoma** | 15–40 ใกล้เข่า · **t(X;18) SS18–SSX** |
+| Desmoid | ผนังท้องหลังคลอด · Gardner (APC/β-catenin) |
+| DFSP | t(17;22) COL1A1–PDGFB · CD34 · imatinib |
+| Kaposi | **HHV-8** |
+
+- **Grading** = differentiation, **mitotic count**, **necrosis** · **Staging** = TNM: **T = tumor size**, N, M → ==staging พยากรณ์ดีกว่า grading==
+
+!! กับดักข้อสอบ: ก้อนตื้นที่หลัง/คอ ขอบเขตชัด มีแคปซูล **ผิวตัดสีเหลือง** → **lipoma จาก adipocyte** · ผิวตัดแดงฟองน้ำ = hemangioma (endothelium) · ขาวเป็นวง whorled = leiomyoma (smooth muscle) · ขาวแข็ง = fibroma (fibroblast)
+!! กับดักข้อสอบ: "ใช้ใน staging" = **tumor size** (ขอบเขตโรค) · "mitotic count/differentiation" = **grading**
+!! กับดักข้อสอบ: เด็กมีก้อนที่ศีรษะลำคอ/เบ้าตา/ช่องคลอด พบ small round blue cell desmin+ myogenin+ → **rhabdomyosarcoma** (ไม่ใช่ rhabdomyoma ซึ่งเป็นก้อนในหัวใจของ tuberous sclerosis)
+
+?? ก้อนที่ต้นขาลึก 12 cm โตเร็ว ควรทำอะไรก่อนผ่าตัด :: MRI และ core needle biopsy ตามแนวที่จะตัดออกภายหลัง เพื่อวินิจฉัยและวางแผนผ่าตัดกว้าง
+
+## 10 | Osteomyelitis · fracture healing · AVN · soft tissue infection
+freq: 1/6
+stars: 2
+kw: metaphysis | Salmonella sickle | Pseudomonas puncture | medial circumflex femoral | scaphoid proximal pole | C. perfringens | หัวข้อ 1.3 | หัวข้อ 7.8 | หัวข้อ 4.3
+card: Osteomyelitis เด็กเริ่มที่ส่วนไหนของกระดูก ทำไม :: Metaphysis — sinusoid ขด เลือดไหลช้า
+card: Osteomyelitis: sickle cell / เหยียบตะปู / แมวกัด :: Salmonella / Pseudomonas / Pasteurella
+card: Sequestrum vs involucrum :: Sequestrum = กระดูกตาย · involucrum = กระดูกใหม่ห่อรอบ
+card: ลำดับ fracture healing :: Hematoma + inflammation → soft callus (fibrocartilage) → hard callus (woven bone) → remodeling (lamellar)
+card: Femoral neck fracture ภาวะแทรกซ้อนสำคัญ :: AVN ของ femoral head (ตัด medial circumflex femoral a.)
+card: Scaphoid fracture → AVN ส่วนไหน :: Proximal pole (เลือดจาก radial a. เข้าทาง distal)
+card: Gas gangrene เชื้อ/toxin :: Clostridium perfringens · α-toxin (lecithinase/phospholipase C)
+card: Pott disease คือ :: TB spine (มัก thoracolumbar)
+
+!! เส้นเลือดหลักเลี้ยง femoral head ผู้ใหญ่ = ==medial circumflex femoral== (ไม่ใช่ a. of ligamentum teres)
+!! อ.ติวว่าคอกระดูก humerus หัก → head ขาดเลือดจาก posterior circumflex humeral (ตำรา: anterior circumflex/arcuate a. เลี้ยง head เป็นหลัก)
+
+#### 1.3 Fracture healing
+
+- **Secondary healing** (เฝือก, IM nail) ผ่าน callus · **primary healing** (compression plate แน่น) ไม่มี callus
+
+| ระยะ | เวลา | เกิดอะไร |
+|---|---|---|
+| 1. Inflammatory | ชม.–1 สัปดาห์ | **hematoma** (สิ่งแรก) + osteoclast เก็บกวาดปลายกระดูกตาย |
+| 2. Soft callus | ~2–3 สัปดาห์ | granulation → **fibrocartilage** |
+| 2. Hard callus | ~3–12 สัปดาห์ | **woven bone** (endochondral) → clinical union |
+| 3. Remodeling | เดือน–ปี | **lamellar bone** ตามแนวแรง (**Wolff's law**) |
+
+>> อาจารย์เน้น: ถาม "สิ่งแรกที่เกิด" → **hematoma** · ถาม "เซลล์หลักในสัปดาห์แรก" → อาจารย์ตอบ **osteoclast** (เข้ามาตัดแต่งปลายกระดูกที่หักก่อน "สลายก่อนแล้วค่อยสร้าง") ⚠️ ผู้ทำดัชนีสไลด์วิเคราะห์ว่าอาจเป็น fibroblast (สร้าง granulation tissue) — ถ้าตัวเลือกมีทั้งสองตัว ให้ดูคำในโจทย์: เน้น "เก็บกวาด/resorb ปลายกระดูก" → osteoclast · เน้น "สร้าง granulation/soft callus" → fibroblast
+
+- หายช้า: เลือดน้อย (**scaphoid** proximal pole, **femoral neck** [[22]], distal tibia), ขยับมาก, ติดเชื้อ, บุหรี่, DM, steroid · delayed union / nonunion / malunion
+- **Fat embolism**: 24–72 ชม. หลังกระดูกยาวหัก → **hypoxemia + สับสน + petechiae**
+
+::: fig 4 ภาพเรียงต่อกันของ secondary fracture healing: hematoma → soft callus → hard callus → remodeling · ที่มา: วาดใหม่ (b5-fig-03)
+<img src="data/img/b5/b5-fig-03.svg" alt="4 ภาพเรียงต่อกันของ secondary fracture healing: hematoma → soft callus → hard callus → remodeling" loading="lazy" width="1000" height="560" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+#### 7.8 Osteomyelitis · TB spine
+
+- **Hematogenous** เด็ก: ==**metaphysis**== (sinusoid เลือดไหลช้า) · ทารก <18 เดือนลามเข้าข้อได้ · ผู้ใหญ่: **vertebral osteomyelitis/discitis**
+- **Contiguous**: diabetic foot (**probe-to-bone บวก** = osteomyelitis), open fracture
+- **Sequestrum** (กระดูกตาย) · **involucrum** (กระดูกใหม่ห่อ) · sinus tract (Marjolin) · Brodie abscess
+- **MRI** ไวสุด · X-ray เปลี่ยนช้า ~10–14 วัน · มาตรฐาน = **bone biopsy + culture** · ยา IV 4–6 สัปดาห์ + debride
+
+| เชื้อ | บริบท |
+|---|---|
+| ***S. aureus*** | ==อันดับ 1 ทั้ง septic arthritis และ osteomyelitis== |
+| ***S. epidermidis*** | **ข้อเทียม** (==**biofilm**==) |
+| ***Salmonella*** | ==**sickle cell**== |
+| ***Pseudomonas*** | ==ตะปูตำทะลุรองเท้าผ้าใบ==, IVDU |
+| ***Kingella kingae*** | ==เด็ก <4 ปี== |
+| *N. gonorrhoeae* | วัยรุ่น sexually active |
+| ***Pasteurella multocida*** | **แมว/สุนัขกัด** → amoxicillin–clavulanate |
+| *Eikenella corrodens* | **คนกัด/fight bite** |
+| ***B. pseudomallei*** | ==อีสาน ชาวนา เบาหวาน== |
+| *M. tuberculosis* | **Pott disease** |
+
+- **Pott disease**: Batson plexus → vertebral body ด้านหน้า ==**T10–L2**== · **gibbus** · **cold psoas abscess** (ก้อนขาหนีบ) · Pott paraplegia · ยา TB 9–12 เดือน
+
+!! กับดักข้อสอบ: septic arthritis ผู้ใหญ่ทั่วไป/เบาหวาน → ***S. aureus*** · ข้อเทียม → ***S. epidermidis*** (biofilm) · เด็ก < 4 ปี → *Kingella kingae* · วัยรุ่น sexually active → *N. gonorrhoeae* · sickle cell → *Salmonella* (osteomyelitis)
+!! กับดักข้อสอบ: กลไกสำคัญของ PJI คือ **biofilm formation** · streptolysin O = *S. pyogenes* · LPS = gram-negative ไม่ใช่เชื้อรูปกลุ่มพวงองุ่นในโจทย์
+!! กับดักข้อสอบ: osteomyelitis ในเด็กอยู่ที่ **metaphysis** (เลือดไหลช้า) · ผู้ใหญ่ hematogenous → **vertebra** · X-ray ปกติในสัปดาห์แรกไม่ตัดโรค → MRI
+
+::: fig แผงซ้าย: กระดูกยาวของเด็กแสดง hematogenous osteomyelitis ที่ metaphysis, sequestrum, involucrum, sinus tract, Brodie abscess · แผงขวา: กระดูกสันหลังด้านข้างใน Pott disease (vertebral body ด้านหน้ายุบ gibbus, psoas cold abscess) · ที่มา: วาดใหม่ (b5-fig-47)
+<img src="data/img/b5/b5-fig-47.svg" alt="แผงซ้าย: กระดูกยาวของเด็กแสดง hematogenous osteomyelitis ที่ metaphysis, sequestrum, involucrum, sinus tract, Brodie abscess · แผงขวา: กระดูกสันหลังด้านข้างใน Pott disease (vertebral body ด้านหน้ายุบ gibbus, psoas cold abscess)" loading="lazy" width="1000" height="640" style="width:100%;height:auto;border-radius:8px;display:block;background:#fff">
+:::
+
+#### 4.3 Soft tissue infection
+
+==ยิ่งลึกยิ่งต้อง "มีด" ไม่ใช่แค่ "ยา"== · `impetigo (epidermis) → erysipelas (dermis บน + lymphatic) → cellulitis (dermis ลึก/fat) → necrotizing fasciitis (fascia) → pyomyositis/gas gangrene (กล้ามเนื้อ)`
+
+- **Impetigo**: honey-colored crust · *S. aureus* > *S. pyogenes* · ทำ PSGN ได้ แต่ **ไม่ทำ rheumatic fever**
+- **Erysipelas**: ขอบ **ชัด ยกนูน** · *S. pyogenes* → penicillin · **Cellulitis**: ขอบ **ไม่ชัด** · strep/staph (MRSA ถ้ามีหนอง) · cellulitis แท้มัก **ข้างเดียว**
+
+### Necrotizing fasciitis
+- ==**ปวดเกินกว่าที่เห็น (pain out of proportion)**== → ผิวคล้ำ, **hemorrhagic bullae**, **ชา** (เส้นประสาทตาย) · crepitus · **dishwater pus** · ช็อกเร็ว
+- **Type I (polymicrobial)**: เบาหวาน อ้วน PAD หลังผ่าตัด · มีแก๊ส · **Fournier gangrene** (ถุงอัณฑะ/ฝีเย็บ)
+- **Type II**: ***S. pyogenes*** ในคนแข็งแรง · superantigen → **strep TSS**
+- ***Vibrio vulnificus***: **ตับแข็ง/เหล็กเกิน + หอยดิบ/น้ำทะเล** → doxycycline + ceftriaxone · ***Aeromonas***: **น้ำจืด/น้ำท่วม** → ciprofloxacin/ceftriaxone
+- วินิจฉัย = ==**ผ่าสำรวจ**== (ไม่รอ CT/MRI) · LRINEC ต่ำไม่ตัดโรค
+- รักษา: **debridement ด่วน + ซ้ำใน 12–24 ชม.** + carbapenem/pip-tazo + vancomycin + ==**clindamycin (หยุด toxin, ไม่มี Eagle effect)**== ± IVIG ใน strep TSS
+
+### Gas gangrene (clostridial myonecrosis)
+- ==***C. perfringens***== gram-positive anaerobe · ==**ไม่เห็น spore ในเนื้อเยื่อ**== · แผลลึกปน **ดิน/โคลน/อุจจาระ** เนื้อตายขาดเลือด
+- ==**alpha toxin = lecithinase = phospholipase C**== → myonecrosis, hemolysis · เนื้อตายแต่ **เซลล์อักเสบน้อย** (theta toxin) · Nagler reaction, double zone hemolysis
+- **crepitus**, ตุ่มน้ำเลือด, ผิวสีบรอนซ์ กลิ่นเหม็นหวาน · *C. septicum* เกิดเองไม่มีแผล → หา **มะเร็งลำไส้ใหญ่**
+- รักษา: **debridement ด่วน + penicillin G + clindamycin** (HBO เสริม ไม่ให้ช้า)
+
+### Pyomyositis · TSS · tetanus
+- **Pyomyositis**: ***S. aureus*** ~90% · quadriceps/gluteus/**iliopsoas** · ไข้ + ปวดกล้ามเฉพาะที่ + ก้อน **ผิวเกือบปกติ** · **CK ปกติ/สูงเล็กน้อย** · **MRI** · ระบายหนอง + anti-staph (MRSA) · อีสาน+DM → melioidosis (ceftazidime/meropenem)
+- **TSS**: superantigen จับ MHC II + TCR Vβ ตรง · *S. aureus* TSST-1 (tampon, nasal packing) ผื่นแดงทั่วตัวลอกที่ฝ่ามือ เพาะเลือดมักลบ · strep TSS เพาะเลือดมักบวก
+- **Tetanus**: tetanospasmin ยับยั้ง GABA/glycine (Renshaw) → trismus, risus sardonicus, opisthotonos · TIG + metronidazole + BZD
+
+!! กับดักข้อสอบ: แผลปนเปื้อนดิน + ตุ่มน้ำเลือด + **crepitus** + ย้อมพบ bacilli ติดสีม่วง (gram-positive) **ไม่เห็น spore** → *Clostridium perfringens* และ virulence factor ที่ตอบคือ ==**lecithinase (alpha toxin/phospholipase C)**== · **teichoic acid** เป็นเพียงองค์ประกอบผนังเซลล์ของแบคทีเรียที่ย้อมติดสีม่วง ไม่ใช่สารพิษหลัก · **lipopolysaccharide** เป็นของแบคทีเรียที่ย้อมติดสีแดง (gram-negative) จึงเป็นไปไม่ได้ในโจทย์นี้
+!! กับดักข้อสอบ: "ไม่เห็น spore ในชิ้นเนื้อ" ไม่ตัด *Clostridium* ออก เพราะเชื้อสร้าง spore ในสิ่งแวดล้อม ไม่ใช่ขณะก่อโรคในเนื้อเยื่อ
+!! กับดักข้อสอบ: ==**ปวดรุนแรงเกินกว่าที่เห็นบนผิวหนัง**== เป็นสัญญาณเตือนของการติดเชื้อชั้นลึกที่กำลังทำให้เนื้อตาย ไม่ใช่ cellulitis ธรรมดา · ถ้าตามด้วย **ผิวชา** ยิ่งยืนยัน
+!! กับดักข้อสอบ: ขั้นตอนแรกของ necrotizing fasciitis คือ ==**ผ่าสำรวจและตัดเนื้อตายในห้องผ่าตัด**== ไม่ใช่ส่ง MRI ไม่ใช่รอผลเพาะเชื้อ ไม่ใช่ให้ยาปฏิชีวนะแล้วสังเกตอาการ · LRINEC ที่ต่ำไม่ตัดโรคออก
+!! กับดักข้อสอบ: เหตุผลที่ต้องเพิ่ม **clindamycin** คือยับยั้งการสร้าง **exotoxin** ที่ ribosome ไม่ใช่เพียงเพื่อคลุม anaerobe — และแก้ปัญหา Eagle effect ที่ทำให้ penicillin ออกฤทธิ์ได้ไม่ดีเมื่อเชื้อหนาแน่น
+!! กับดักข้อสอบ: ผู้ป่วย **ตับแข็งกินหอยนางรมดิบ** → *Vibrio vulnificus* ให้ doxycycline + ceftriaxone · แผล **แช่น้ำจืด/น้ำท่วม** → *Aeromonas* · ผิดกันที่บริบทน้ำ
+!! กับดักข้อสอบ: **pyomyositis มี CK ปกติหรือสูงเล็กน้อย** และผิวหนังด้านนอกเกือบปกติ — อย่าตัดโรคออกเพราะ "ไม่แดง" และอย่าคิดว่าเป็น rhabdomyolysis เพราะ CK ไม่สูงมาก · การตรวจที่ควรสั่งคือ **MRI**
+!! กับดักข้อสอบ: *Clostridium septicum* ที่เกิด gas gangrene **โดยไม่มีแผล** = ต้องไปหา **มะเร็งลำไส้ใหญ่**
+
+?? ทำไม alpha toxin ของ Clostridium perfringens ทำลายทั้งกล้ามเนื้อและเม็ดเลือดแดงได้ :: เพราะเป็น phospholipase C ที่ย่อย lecithin (phosphatidylcholine) ซึ่งเป็นองค์ประกอบของเยื่อหุ้มเซลล์ทุกชนิด จึงทำให้ทั้งเส้นใยกล้ามเนื้อตายและเม็ดเลือดแดงแตกพร้อมกัน
+?? ผู้ป่วยเบาหวานมีแผลที่ฝีเย็บ ปวดมาก บวมถึงถุงอัณฑะ คลำได้ crepitus ควรทำอะไร :: วินิจฉัย Fournier gangrene ต้องเข้าห้องผ่าตัดตัดเนื้อตายอย่างกว้างทันที พร้อมให้ยาปฏิชีวนะครอบคลุมกว้างและกู้ภาวะช็อก โดยคาดว่าต้องผ่าซ้ำหลายครั้ง
+

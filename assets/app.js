@@ -57,7 +57,14 @@
         fetch(`data/${id}.md`, fOpt).then(r => r.text()),
         j(`data/${id}-exams.json`), gaP, j(`data/${id}-abbr.json`), j(`data/${id}-numbers.json`), j(`data/${id}-flows.json`)
       ]);
-      const ch = parseChapter(md, meta);
+      // 🔒 owner-only draft: B5 ฉบับย่อ (กล่อง 6–25 จาก data/b5-lite.md) — เพื่อนยังเห็น b5.md เดิม
+      let mdUse = md, lite = false;
+      if (id === 'b5' && typeof draftOn === 'function' && draftOn('b5LiteMsk')) {
+        const lt = await fetch('data/b5-lite.md', fOpt).then(r => r.ok ? r.text() : '').catch(() => '');
+        if (lt) { mdUse = spliceLiteBoxes(md, lt); lite = true; }
+      }
+      const ch = parseChapter(mdUse, meta);
+      ch._lite = lite;
       ch.abbr = Object.assign({}, ga, ca);
       ch.numbers = nu.items || [];
       ch.flows = fl.flows || [];
@@ -85,6 +92,12 @@
       job.finally(() => { delete CH_PROM[id]; });
     }
     return job;
+  }
+  // แทนกล่อง "## N | ..." ใน md เดิมด้วยกล่องเลขเดียวกันจากไฟล์ฉบับย่อ (หัว # PAGE และกล่องที่ไม่มีในไฟล์ย่อคงเดิม)
+  function spliceLiteBoxes(md, lite) {
+    const chunks = txt => { const out = {}; const re = /^## (\d+) \|[\s\S]*?(?=^## \d+ \||^# |(?![\s\S]))/gm; let m; while ((m = re.exec(txt))) out[m[1]] = m[0]; return out; };
+    const alt = chunks(lite);
+    return md.replace(/^## (\d+) \|[\s\S]*?(?=^## \d+ \||^# |(?![\s\S]))/gm, (blk, n) => alt[n] ? alt[n].replace(/\s*$/, '\n\n') : blk);
   }
   async function loadAll() { await loadIndex(); return Promise.all(INDEX.filter(c => c.ready).map(c => loadChapter(c.id))); }
   function yearNum(id) { const y = parseFloat(id.split('/')[0]); return isNaN(y) ? 0 : y; }
@@ -5404,6 +5417,13 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
+      key: 'b5LiteMsk',
+      title: 'B5 กระดูกและกล้ามเนื้อ ฉบับย่อ กล่อง 6–25 (เน้นจุดออกสอบ + กลไกหลัก)',
+      area: 'หน้าอ่านบท B5 กล่อง 6–25 (กล่อง 1–5 เหมือนเดิม)',
+      desc: 'โหลดเนื้อหากล่อง 6–25 จาก data/b5-lite.md แทน b5.md: เก็บกับดักข้อสอบ อาจารย์เน้น ตารางยา รูป flashcard และคำถามหยุดคิดไว้ครบ ตัดคำบรรยายยาว/รายละเอียดนอกข้อสอบออก เลขกล่องเดิมทั้งหมด (ข้อสอบ flowchart การ์ด Doctor Mode ยังลิงก์ถูก) · เพื่อนยังเห็นฉบับเต็มเดิม · Publish = เพื่อนเห็นฉบับย่อ',
+      added: 'v171'
+    },
+    {
       key: 'featAnnounce',
       title: 'ป๊อปอัป "ฟีเจอร์ใหม่" ตอนเพื่อนเปิดเว็บ/แอป (เปิดตัว Pokedrug + วิธีเล่น 4–5 ขั้น + ปุ่มลองเล่นเลย)',
       area: 'กล่องลอยกลางจอตอนเปิดเว็บ/แอป (ขึ้นครั้งเดียวต่อคน · ขึ้นเมื่อ Publish ทั้งข้อนี้และ Pokedrug แล้ว)',
@@ -9882,6 +9902,13 @@
   addEventListener('hashchange', () => setTimeout(syncStudyPanel, 30));
   addEventListener('resize', () => { if (!spEl.hidden) spApplyWidth(); });
   spWideMQ.addEventListener('change', syncStudyPanel);
+  // B5 ฉบับย่อ: สลับเนื้อหาทันทีเมื่อสถานะเจ้าของ/โหมดดูแบบเพื่อนเปลี่ยน
+  _onOwnerChange.push(() => {
+    if (CH.b5 && !!CH.b5._lite !== draftOn('b5LiteMsk')) {
+      delete CH.b5;
+      if (/^#\/b5(\/|$|\?)/.test(location.hash)) route();
+    }
+  });
   _onOwnerChange.push(() => {
     syncStudyPanel();
     const art = $('article.content', view);
