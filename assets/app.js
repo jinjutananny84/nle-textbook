@@ -1358,24 +1358,76 @@
     </svg>`;
   }
 
+  function mvTwinStairSpineSVG(rowIdx, totalRows, thL, thR, dark, hasCur, doneL, doneR) {
+    const th = thL || thR;
+    const hasNext = rowIdx < totalRows - 1;
+    const walkFill = dark ? th.wl : th.top;
+    const stepColL = doneL ? th.trail : (dark ? '#5f70a8' : th.wr);
+    const stepColR = thR ? (doneR ? thR.trail : (dark ? '#5f70a8' : thR.wr)) : stepColL;
+    const wallL = th.wl, wallR = th.wr;
+    const drawVSteps = (y0, y1, n = 5) => {
+      let s = '';
+      for (let k = 0; k < n; k++) {
+        const ay = y0 + (y1 - y0) * (k / n);
+        const by = y0 + (y1 - y0) * ((k + 1) / n);
+        s += `<polygon points="74,${ay} 106,${ay} 106,${by} 74,${by}" fill="${k % 2 ? walkFill : th.top}" opacity=".94"/>
+              <polygon points="74,${by} 106,${by} 106,${by + 5} 74,${by + 5}" fill="${wallR}"/>`;
+      }
+      return s;
+    };
+    const heroChar = hasCur
+      ? `<g class="mv-traveler" transform="translate(90,78)">
+          <circle cx="0" cy="-9" r="13" fill="${th.trail}" opacity=".34" class="mv-pulse"/>
+          <polygon points="0,-13 4.4,-1 -4.4,-1" fill="#ffffff"/>
+          <circle cx="0" cy="-14.6" r="1.8" fill="#1e2745"/>
+          <polygon points="0,-22 3.5,-14.4 -3.5,-14.4" fill="#ffffff"/>
+        </g>`
+      : (rowIdx % 2 === 0
+          ? `<g transform="translate(90,78)">${mvCrowSVG(1)}</g>`
+          : `<g transform="translate(90,78)">${mvCharSVG(rowIdx + 1, th.trail, th.gem, false)}</g>`);
+    return `<svg class="mv-spine-svg mv-spine-twin" viewBox="0 0 180 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polygon points="74,-20 90,-12 106,-20 106,176 74,176" fill="${wallR}" opacity=".82"/>
+      <polygon points="74,-20 90,-12 90,176 74,176" fill="${wallL}" opacity=".82"/>
+      ${drawVSteps(-10, 56, 5)}
+      <!-- Left bridge -->
+      <polygon points="-12,86 64,86 64,102 -12,102" fill="${wallR}"/>
+      <path d="M16 102v-9a8 8 0 0 1 16 0v9z" fill="${th.arch}"/>
+      <polygon points="-12,68 66,68 82,78 66,88 -12,88" fill="${th.top}"/>
+      <polyline points="-12,78 62,78" stroke="${stepColL}" stroke-width="2.2" stroke-dasharray="4 4" opacity=".88"/>
+      <!-- Right bridge (if paired) -->
+      ${thR ? `
+        <polygon points="116,86 192,86 192,102 116,102" fill="${thR.wr}"/>
+        <path d="M148 102v-9a8 8 0 0 1 16 0v9z" fill="${thR.arch}"/>
+        <polygon points="192,68 114,68 98,78 114,88 192,88" fill="${thR.top}"/>
+        <polyline points="118,78 192,78" stroke="${stepColR}" stroke-width="2.2" stroke-dasharray="4 4" opacity=".88"/>
+      ` : ''}
+      <!-- Central isometric landing -->
+      <polygon points="90,58 128,78 90,98 52,78" fill="${th.top}"/>
+      <polygon points="52,78 90,98 90,114 52,94" fill="${wallL}"/>
+      <polygon points="128,78 90,98 90,114 128,94" fill="${wallR}"/>
+      <polygon points="90,64 116,78 90,92 64,78" fill="none" stroke="${stepColL}" stroke-width="1.3" opacity=".82"/>
+      ${hasNext ? drawVSteps(100, 166, 5) : `<path d="M82 164v-28a8 8 0 0 1 16 0v28z" fill="${th.arch}"/>`}
+      ${heroChar}
+    </svg>`;
+  }
+
   function mvCastleGroupHTML(groupTitle, chList, isClip) {
     const dark = isDark();
     const lastCh = (S.lastRead && S.lastRead.h && S.lastRead.h.match(/^#\/([^/]+)/)) ? S.lastRead.h.match(/^#\/([^/]+)/)[1] : '';
+    const useTwin = draftOn('homeTwinCastleHub');
     let totD = 0, totN = 0;
-    const rows = chList.map((c, idx) => {
+    const renderCard = (c, idx) => {
       const ch = CH[c.id];
       const th = mvThemeOf(c.id);
-      const isL = idx % 2 === 0;
       const isCur = c.id === lastCh;
       if (!c.ready || !ch) {
-        return `<div class="mv-stair-row ${isL ? 'mv-row-l' : 'mv-row-r'}">
-          <div class="tile soon mv-step-card ${grpCls(c)}" style="--mv-step-c:${th.trail};--mv-step-g:${th.gem}">
-            <div class="mv-step-top"><span class="mv-step-no">STEP ${String(idx + 1).padStart(2, '0')}</span><span class="mv-step-realm">${esc(th.name)}</span>${mvCastleLogoSVG(c.id, 24)}</div>
+        return {
+          th, isCur: false, doneAny: false, p: { d: 0, n: 0 }, pct: 0,
+          html: `<div class="tile soon mv-step-card ${grpCls(c)}" style="--mv-step-c:${th.trail};--mv-step-g:${th.gem}">
+            <div class="mv-step-top"><span class="mv-step-no">STEP ${String(idx + 1).padStart(2, '0')}</span><span class="mv-step-realm">${esc(th.name)}</span>${mvCastleLogoSVG(c.id, 22)}</div>
             <h3>${esc(c.title)}</h3><p>${esc(c.desc || 'เร็ว ๆ นี้')}</p>
-          </div>
-          <div class="mv-stair-spine">${mvStairSpineSVG(idx, chList.length, th, dark, false, false)}</div>
-          <div class="mv-stair-wing"></div>
-        </div>`;
+          </div>`
+        };
       }
       const p = chProgress(ch);
       totD += p.d; totN += p.n;
@@ -1383,23 +1435,45 @@
       const rt = readToday(c.id);
       const lh = lastOf(c.id); const lm = lh && lh.match(/\/(\d+)$/);
       const todayLine = `<div class="today-line"><b>Today</b> ${rt.done} boxes read · ${Math.round(rt.done * 100 / p.n)}% of chapter${rt.seen > rt.done ? ` · ${rt.seen - rt.done} in progress` : ''}<i style="width:${Math.round(rt.done * 100 / p.n)}%"></i></div>`;
-      const card = `<div class="tile mv-step-card ${grpCls(c)}${rt.done ? ' read-today' : ''}${isCur ? ' is-cur' : ''}" style="--mv-step-c:${th.trail};--mv-step-g:${th.gem};--mv-step-top:${th.top}">
+      const html = `<div class="tile mv-step-card ${grpCls(c)}${rt.done ? ' read-today' : ''}${isCur ? ' is-cur' : ''}" style="--mv-step-c:${th.trail};--mv-step-g:${th.gem};--mv-step-top:${th.top}">
         <div class="mv-step-top">
           <span class="mv-step-no">STEP ${String(idx + 1).padStart(2, '0')}</span>
           <span class="mv-step-realm">✦ ${esc(th.name)}</span>
-          ${mvCastleLogoSVG(c.id, 26)}
+          ${mvCastleLogoSVG(c.id, useTwin ? 22 : 26)}
         </div>
         <a class="tile-main" href="#/${c.id}">${homeCoverVisual(c, ch, p)}<div class="tile-txt"><h3>${esc(c.title)}</h3><p>${esc(c.desc || '')}</p></div></a>
         <div class="tile-acts"><a class="btn small primary" href="${lh || '#/' + c.id + '/' + (ch.sections[0] ? ch.sections[0].no : 1)}">${lm ? `📖 อ่านต่อ กล่อง ${lm[1]}` : '📖 เริ่มอ่าน'}</a><a class="btn small" href="#/quiz?ch=${c.id}">📝 Quiz</a>${rt.done ? `<span class="tile-today">วันนี้ ${rt.done} กล่อง</span>` : ''}</div>
         <details class="tile-more"><summary>สถิติ</summary>${todayLine}${lvBar(p, true)}<div class="bar-label">ประเมินแล้ว ${p.d}/${p.n} หัวข้อ · มั่นใจ ${p.c[4]} หัวข้อ · ข้อสอบ ${Object.keys(ch.exams).length} ข้อ</div>${lvLegend(p)}</details>
       </div>`;
-      const spine = `<div class="mv-stair-spine">${mvStairSpineSVG(idx, chList.length, th, dark, isCur, p.d > 0)}</div>`;
-      const wing = `<div class="mv-stair-wing">${mvWingDecorSVG(idx, th, dark, p, pct, c)}</div>`;
-      const mobConn = idx < chList.length - 1 ? mvMobStairSVG(th, idx, isCur) : '';
-      return `<div class="mv-stair-row ${isL ? 'mv-row-l' : 'mv-row-r'}">${card}${spine}${wing}</div>${mobConn}`;
-    }).join('');
+      return { th, isCur, doneAny: p.d > 0, p, pct, html };
+    };
+    let rows = '';
+    if (useTwin) {
+      const totalRows = Math.ceil(chList.length / 2);
+      const parts = [];
+      for (let i = 0; i < chList.length; i += 2) {
+        const rIdx = i / 2;
+        const cL = chList[i], cR = chList[i + 1];
+        const left = renderCard(cL, i);
+        const right = cR ? renderCard(cR, i + 1) : null;
+        const spine = `<div class="mv-stair-spine">${mvTwinStairSpineSVG(rIdx, totalRows, left.th, right ? right.th : null, dark, left.isCur || (right && right.isCur), left.doneAny, right ? right.doneAny : false)}</div>`;
+        const rightSlot = right ? right.html : `<div class="mv-stair-wing">${mvWingDecorSVG(i, left.th, dark, left.p, left.pct, cL)}</div>`;
+        const mobConn = rIdx < totalRows - 1 ? mvMobStairSVG(left.th, rIdx, left.isCur) : '';
+        parts.push(`<div class="mv-stair-row mv-row-twin">${left.html}${spine}${rightSlot}</div>${mobConn}`);
+      }
+      rows = parts.join('');
+    } else {
+      rows = chList.map((c, idx) => {
+        const isL = idx % 2 === 0;
+        const item = renderCard(c, idx);
+        const spine = `<div class="mv-stair-spine">${mvStairSpineSVG(idx, chList.length, item.th, dark, item.isCur, item.doneAny)}</div>`;
+        const wing = c.ready && CH[c.id] ? `<div class="mv-stair-wing">${mvWingDecorSVG(idx, item.th, dark, item.p, item.pct, c)}</div>` : '<div class="mv-stair-wing"></div>';
+        const mobConn = c.ready && CH[c.id] && idx < chList.length - 1 ? mvMobStairSVG(item.th, idx, item.isCur) : '';
+        return `<div class="mv-stair-row ${isL ? 'mv-row-l' : 'mv-row-r'}">${item.html}${spine}${wing}</div>${mobConn}`;
+      }).join('');
+    }
     const grpPct = totN ? Math.round(totD * 100 / totN) : 0;
-    return `<section class="mv-castle-realm ${isClip ? 'g-clip' : 'g-main'}">
+    return `<section class="mv-castle-realm${useTwin ? ' is-twin' : ''} ${isClip ? 'g-clip' : 'g-main'}">
       <div class="mv-realm-head">
         <div class="mv-realm-title">
           <h2>${esc(groupTitle)}</h2>
@@ -3407,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v152</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v153</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3666,14 +3740,97 @@
     const useHomeGarden = draftOn('chapterTreeGarden');
     const homeFarmHtml = useHomeFarm ? hdFarmCardHTML({ mode: 'home' }) : '';
     const homeGardenHtml = useHomeGarden ? homeTreeGardenCardHTML(lr ? lr[1] : '') : '';
-    const homeFarmBlock = (useHomeFarm && useHomeGarden)
-      ? `<div class="home-dual-sanctuary"><div class="home-dual-farm">${homeFarmHtml}</div><div class="home-dual-garden">${homeGardenHtml}</div></div>`
-      : (homeFarmHtml + homeGardenHtml);
     const useHomePokedrugMap = draftOn('pharmamon') && !!window.PHARMAMON_MAP;
     const homePokedrugMapHtml = useHomePokedrugMap ? window.PHARMAMON_MAP.renderMapCardHTML(S, { mode: 'home' }) : '';
-    view.innerHTML = `${heroHtml}${dashBlock}${homeFarmBlock}${homePokedrugMapHtml}
+    const useHomeHub = draftOn('homeTwinCastleHub');
+    let homeSanctuaryBlock = '';
+    if (useHomeHub) {
+      const tabs = [];
+      if (useHomeFarm) tabs.push({ id: 'farm', label: 'Sky Farm', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l5-3 5 3M6 14l6-3 6 3"/></svg>', html: homeFarmHtml });
+      if (useHomeGarden) tabs.push({ id: 'garden', label: 'สวนต้นไม้', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8M12 13c-4 0-7-3-7-7 4 0 7 3 7 7zM12 13c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg>', html: homeGardenHtml });
+      if (useHomePokedrugMap) tabs.push({ id: 'map', label: 'Pokedrug Map', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>', html: homePokedrugMapHtml });
+      if (tabs.length >= 2) {
+        const activeTab = tabs.some(t => t.id === S.homeHubTab) ? S.homeHubTab : tabs[0].id;
+        homeSanctuaryBlock = `<section class="home-sanctuary-hub" id="homeSanctuaryHub">
+          <div class="home-hub-bar" role="tablist" aria-label="Sanctuary Hub">
+            <div class="home-hub-tabs">${tabs.map(t => `<button type="button" role="tab" class="home-hub-tab${t.id === activeTab ? ' on' : ''}" data-hub-tab="${t.id}" aria-selected="${t.id === activeTab}">${t.ic}<span>${t.label}</span></button>`).join('')}</div>
+            <button type="button" class="home-hub-fold" id="homeHubFold" title="พับ/ขยายโซน Sanctuary">${S.homeHubFold ? 'ขยาย ▾' : 'พับเก็บ ▴'}</button>
+          </div>
+          <div class="home-hub-body"${S.homeHubFold ? ' hidden' : ''}>
+            ${tabs.map(t => `<div class="home-hub-pane" data-hub-pane="${t.id}"${t.id === activeTab ? '' : ' hidden'}>${t.html}</div>`).join('')}
+          </div>
+        </section>`;
+      } else if (tabs.length === 1) {
+        homeSanctuaryBlock = tabs[0].html;
+      }
+    } else {
+      const homeFarmBlock = (useHomeFarm && useHomeGarden)
+        ? `<div class="home-dual-sanctuary"><div class="home-dual-farm">${homeFarmHtml}</div><div class="home-dual-garden">${homeGardenHtml}</div></div>`
+        : (homeFarmHtml + homeGardenHtml);
+      homeSanctuaryBlock = homeFarmBlock + homePokedrugMapHtml;
+    }
+    const lastChId = lr ? lr[1] : '';
+    const homeQuickRibbon = useHomeHub ? (() => {
+      const pillFor = c => {
+        const ch = CH[c.id];
+        const th = mvThemeOf(c.id);
+        const p = ch ? chProgress(ch) : { d: 0, n: 0 };
+        const pct = p.n ? Math.round(p.d * 100 / p.n) : 0;
+        const isCur = c.id === lastChId;
+        const href = c.ready && ch ? `#/${c.id}` : '#/';
+        const shortName = c.short || c.title.replace(/^B\d+\s*/i, '');
+        return `<a class="hqr-pill${isCur ? ' is-cur' : ''}${!c.ready ? ' is-soon' : ''}" href="${href}" style="--hqr-c:${th.trail}" title="${esc(c.title)} · พิชิตแล้ว ${p.d}/${p.n} (${pct}%)">
+          <i class="hqr-dot"></i><span class="hqr-t">${esc(shortName)}</span>${c.ready ? `<b class="hqr-p">${pct}%</b>` : ''}
+          ${c.ready ? `<em class="hqr-bar" style="width:${pct}%"></em>` : ''}
+        </a>`;
+      };
+      const mainList = INDEX.filter(c => !c.group);
+      const clipList = INDEX.filter(c => !!c.group);
+      return `<nav class="home-ch-ribbon" aria-label="เลือกบทด่วน">
+        <div class="hqr-hd">
+          <span class="hqr-lbl"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> เลือกบทด่วน</span>
+          <small>กด 1 ครั้งเพื่อเข้าอ่านทันที · หรือเลื่อนชมปราสาทด้านล่าง</small>
+        </div>
+        <div class="hqr-row">${mainList.map(pillFor).join('')}</div>
+        ${clipList.length ? `<div class="hqr-row hqr-row-clip">${clipList.map(pillFor).join('')}</div>` : ''}
+      </nav>`;
+    })() : '';
+    view.innerHTML = `${heroHtml}${dashBlock}${homeSanctuaryBlock}${homeQuickRibbon}
     <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${tiles}
     <details class="panel legend-panel"><summary>สัญลักษณ์ในเนื้อหา</summary><div class="card think" style="margin:8px 0"><div class="lbl">🤔 หยุดคิดก่อน</div>คำถามสั้นให้ลองตอบในใจก่อนกดดูเฉลย</div><div class="card trap" style="margin:8px 0"><div class="lbl">⚠️ กับดักข้อสอบ</div>จุดที่ข้อสอบชอบหลอก</div><div class="card note" style="margin:8px 0"><div class="lbl">📌 อาจารย์เน้น</div>สิ่งที่อาจารย์ติวย้ำ</div><div class="card hint" style="margin:8px 0"><div class="lbl">🎯 อาจารย์บอกข้อสอบ</div>ข้อที่อาจารย์ผู้ออกข้อสอบยกมาหรือบอกว่าออก กด ▶ เวลา เพื่อเปิดคลิปตรงจุดนั้น</div><p style="margin:8px 0 0"><span class="tag e">ออกสอบ</span> <span class="tag s">เสริม</span> นอกคลิป <span class="tag x">ข้ามบท</span></p><div class="content legend-row"><span><b>คำสำคัญ</b> ไฮไลต์เหลือง</span><span class="hl-exam" style="display:inline-block;background:var(--hl-exam);border-left:3px solid var(--exam);padding:0 8px">ประโยคที่เคยออกสอบ</span><span><mark class="user-hl c-y">ไฮไลต์</mark> <mark class="user-hl c-g">ของ</mark> <mark class="user-hl c-b">ฉัน</mark> <mark class="user-hl c-p">มี</mark> <mark class="user-hl c-v">6</mark> <mark class="user-hl c-r">สี</mark> เลือกข้อความเอง</span></div><p class="bar-label">ปิดไฮไลต์อัตโนมัติได้ที่เมนูด้านข้าง</p></details>`;
+    if (useHomeHub) {
+      const hub = $('#homeSanctuaryHub', view);
+      if (hub) {
+        hub.querySelectorAll('[data-hub-tab]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.hubTab;
+            S.homeHubTab = id;
+            S.homeHubFold = false;
+            save();
+            hub.querySelectorAll('[data-hub-tab]').forEach(b => {
+              const on = b.dataset.hubTab === id;
+              b.classList.toggle('on', on);
+              b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            hub.querySelectorAll('[data-hub-pane]').forEach(p => { p.hidden = p.dataset.hubPane !== id; });
+            const body = $('.home-hub-body', hub);
+            if (body) body.hidden = false;
+            const fold = $('#homeHubFold', hub);
+            if (fold) fold.textContent = 'พับเก็บ ▴';
+          };
+        });
+        const fold = $('#homeHubFold', hub);
+        if (fold) {
+          fold.onclick = () => {
+            S.homeHubFold = !S.homeHubFold;
+            save();
+            const body = $('.home-hub-body', hub);
+            if (body) body.hidden = !!S.homeHubFold;
+            fold.textContent = S.homeHubFold ? 'ขยาย ▾' : 'พับเก็บ ▴';
+          };
+        }
+      }
+    }
     if (useHomeFarm) bindHdFarmClicks(view);
     if (useHomeGarden) bindHomeTreeGarden(view, lr ? lr[1] : '');
     if (useHomePokedrugMap) {
@@ -5174,6 +5331,20 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'homeTwinCastleHub',
+      title: 'หน้าหลักโฉมใหม่: Sanctuary Tabs + แถบเลือกบทด่วน + ปราสาทคู่ (Twin Staircase)',
+      area: 'หน้าหลัก (#/) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ยุบฟาร์ม/สวนต้นไม้/แผนที่ Pokedrug เป็นแท็บสลับในกล่องเดียว + แถบ Quick-Jump กดเข้าอ่านบทได้ใน 1 คลิก + ปราสาท Monument Valley วางบทคู่ซ้าย–ขวา (2 บท/ชั้น) กระชับสวยไม่ต้องเลื่อนไกล',
+      added: 'v153'
+    },
+    {
+      key: 'mac15LayoutDockFix',
+      title: 'จัดหน้าสมดุลจอ MacBook Air 15" + Pokedrug 6 คอลัมน์ + กันแถบ Pokémon/ต้นไม้/Ida ทับกัน',
+      area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
+      added: 'v153'
+    },
     {
       key: 'doctorMode',
       title: 'Doctor Mode (การ์ดคนไข้ Cutpoint & Diagnosis Tree · 22 การ์ด Endo/Repro + Neuro B3)',
@@ -8559,6 +8730,12 @@
     const collapsed = !!S.chTreeHidden;
     const expanded = gardenOn && !collapsed && !!S.chTreeExpanded;
     document.body.classList.toggle('has-chtree', enabled && !collapsed && !expanded);
+    document.body.classList.toggle('has-chtree-mini', enabled && collapsed);
+    document.body.classList.toggle('has-chtree-garden', enabled && expanded);
+    if (expanded && draftOn('mac15LayoutDockFix') && typeof _pmDrawerOpen !== 'undefined' && _pmDrawerOpen) {
+      _pmDrawerOpen = false;
+      if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI();
+    }
     if (!enabled) return;
     const ch = _chTreeCur;
     const treeId = chTreePickOf(ch.id);
@@ -9091,9 +9268,16 @@
     </div>`;
   document.body.appendChild(pmSideHost);
   let _pmDrawerOpen = false;
+  function syncLayoutDraftClasses() {
+    document.body.classList.toggle('draft-home-hub', draftOn('homeTwinCastleHub'));
+    document.body.classList.toggle('draft-mac15-fix', draftOn('mac15LayoutDockFix'));
+  }
   function syncPokedrugDockUI() {
+    syncLayoutDraftClasses();
     const enabled = draftOn('pharmamon') && !!window.PHARMAMON_MAP && !!window.PHARMAMON_ART;
     pmSideHost.hidden = !enabled;
+    document.body.classList.toggle('has-pm-dock', enabled && !_pmDrawerOpen);
+    document.body.classList.toggle('has-pm-drawer', enabled && _pmDrawerOpen);
     if (!enabled) return;
     const MAP = window.PHARMAMON_MAP;
     const ART = window.PHARMAMON_ART;
@@ -9150,7 +9334,15 @@
       onPickDrug: () => { _pmDrawerOpen = false; syncPokedrugDockUI(); location.hash = '#/pokedrug'; }
     });
   }
-  $('#pmSideDock', pmSideHost).onclick = () => { _pmDrawerOpen = true; syncPokedrugDockUI(); };
+  $('#pmSideDock', pmSideHost).onclick = () => {
+    _pmDrawerOpen = true;
+    if (draftOn('mac15LayoutDockFix') && S.chTreeExpanded) {
+      S.chTreeExpanded = false;
+      save();
+      if (typeof syncChapterTreeUI === 'function') syncChapterTreeUI();
+    }
+    syncPokedrugDockUI();
+  };
   $('#pmSdClose', pmSideHost).onclick = () => { _pmDrawerOpen = false; syncPokedrugDockUI(); };
   $('#pmSdGo', pmSideHost).onclick = () => { _pmDrawerOpen = false; syncPokedrugDockUI(); };
   $('#pmSdTheme', pmSideHost).onclick = () => {

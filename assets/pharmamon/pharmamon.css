@@ -1286,3 +1286,89 @@
 .pm-dock-head { width: 60px; height: 46px; flex-shrink: 0; overflow: hidden; display: inline-flex; align-items: flex-start; justify-content: center; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); transition: transform 0.16s; }
 .pm-dock-head:hover { transform: translateY(-3px) scale(1.1); }
 .pm-dock-head svg { width: 74px; height: 74px; transform: translateY(-2px); overflow: visible; pointer-events: none; }
+
+/* ==================== v153 Owner Draft: MacBook Air 15" 6-Col Dex + Non-Overlapping Responsive Dock ==================== */
+body.draft-mac15-fix .pm-wrap.pm-nexus-theme { max-width: 1280px; }
+body.draft-mac15-fix .pm-map-stage { max-height: 460px; }
+body.draft-mac15-fix .pm-grid-6,
+body.draft-mac15-fix .pm-evo-grid-6,
+body.draft-mac15-fix .pm-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px 10px;
+}
+body.draft-mac15-fix .pm-grid-6.is-relaxed,
+body.draft-mac15-fix .pm-evo-grid-6.is-relaxed {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+@media (max-width: 1359px) {
+  body.draft-mac15-fix .pm-grid-6,
+  body.draft-mac15-fix .pm-evo-grid-6,
+  body.draft-mac15-fix .pm-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 1119px) {
+  body.draft-mac15-fix .pm-grid-6,
+  body.draft-mac15-fix .pm-evo-grid-6,
+  body.draft-mac15-fix .pm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  body.draft-mac15-fix .pm-grid-6,
+  body.draft-mac15-fix .pm-grid-6.is-relaxed,
+  body.draft-mac15-fix .pm-evo-grid-6,
+  body.draft-mac15-fix .pm-evo-grid-6.is-relaxed,
+  body.draft-mac15-fix .pm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  body.draft-mac15-fix .pm-grid-6,
+  body.draft-mac15-fix .pm-grid-6.is-relaxed,
+  body.draft-mac15-fix .pm-evo-grid-6,
+  body.draft-mac15-fix .pm-evo-grid-6.is-relaxed,
+  body.draft-mac15-fix .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 3a: Shrink Pokemon dock proportionally on smaller windows & focus mode so it never covers content */
+body.draft-mac15-fix { --pm-dock-h: 58px; }
+body.draft-mac15-fix:not(.has-pm-dock) { --pm-dock-h: 0px; }
+body.draft-mac15-fix .pm-side-dock {
+  height: var(--pm-dock-h, 58px) !important;
+  transition: width 0.2s ease, height 0.2s ease, filter 0.16s ease;
+}
+body.draft-mac15-fix.focus .pm-side-dock {
+  width: min(210px, 34vw);
+  height: 46px !important;
+  border-radius: 0 12px 0 0;
+}
+body.draft-mac15-fix.focus { --pm-dock-h: 46px; }
+body.draft-mac15-fix.focus .pm-dock-head { width: 44px; height: 34px; }
+body.draft-mac15-fix.focus .pm-dock-head svg { width: 54px; height: 54px; }
+body.draft-mac15-fix.focus .pm-side-ico { width: 36px; height: 36px; }
+body.draft-mac15-fix.focus .pm-side-ico svg { width: 36px; height: 36px; }
+
+@media (max-width: 960px) {
+  body.draft-mac15-fix { --pm-dock-h: 44px; }
+  body.draft-mac15-fix:not(.has-pm-dock) { --pm-dock-h: 0px; }
+  body.draft-mac15-fix .pm-side-dock {
+    width: min(200px, 44vw);
+    height: 44px !important;
+    border-radius: 0 12px 0 0;
+  }
+  body.draft-mac15-fix .pm-dock-head { width: 40px; height: 32px; }
+  body.draft-mac15-fix .pm-dock-head svg { width: 50px; height: 50px; }
+  body.draft-mac15-fix .pm-side-ico { width: 34px; height: 34px; }
+  body.draft-mac15-fix .pm-side-ico svg { width: 34px; height: 34px; }
+  body.draft-mac15-fix .pm-dock-bg-picker { top: 2px; right: 4px; gap: 2px; }
+  body.draft-mac15-fix .pm-dock-dot { width: 9px; height: 9px; }
+}
+@media (max-width: 620px) {
+  body.draft-mac15-fix { --pm-dock-h: 38px; }
+  body.draft-mac15-fix:not(.has-pm-dock) { --pm-dock-h: 0px; }
+  body.draft-mac15-fix .pm-side-dock {
+    width: min(156px, 42vw);
+    height: 38px !important;
+  }
+  body.draft-mac15-fix .pm-dock-head { width: 34px; height: 28px; }
+  body.draft-mac15-fix .pm-dock-head svg { width: 42px; height: 42px; }
+  body.draft-mac15-fix .pm-side-ico { width: 28px; height: 28px; }
+  body.draft-mac15-fix .pm-side-ico svg { width: 28px; height: 28px; }
+}
+
