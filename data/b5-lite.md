@@ -587,3 +587,259 @@ card: Pott disease คือ :: TB spine (มัก thoracolumbar)
 ?? ทำไม alpha toxin ของ Clostridium perfringens ทำลายทั้งกล้ามเนื้อและเม็ดเลือดแดงได้ :: เพราะเป็น phospholipase C ที่ย่อย lecithin (phosphatidylcholine) ซึ่งเป็นองค์ประกอบของเยื่อหุ้มเซลล์ทุกชนิด จึงทำให้ทั้งเส้นใยกล้ามเนื้อตายและเม็ดเลือดแดงแตกพร้อมกัน
 ?? ผู้ป่วยเบาหวานมีแผลที่ฝีเย็บ ปวดมาก บวมถึงถุงอัณฑะ คลำได้ crepitus ควรทำอะไร :: วินิจฉัย Fournier gangrene ต้องเข้าห้องผ่าตัดตัดเนื้อตายอย่างกว้างทันที พร้อมให้ยาปฏิชีวนะครอบคลุมกว้างและกู้ภาวะช็อก โดยคาดว่าต้องผ่าซ้ำหลายครั้ง
 
+## 11 | Skeletal muscle physiology
+freq: 5/6
+stars: 3
+kw: RyR1/DHPR | troponin C | ATP = detach | rigor | creatine phosphate | Cori cycle | Type I marathon | length-tension | หัวข้อ 3.1 | หัวข้อ 3.2
+card: E-C coupling ของ skeletal muscle :: AP → T-tubule → DHP receptor (voltage sensor) ดึง RyR1 → Ca2+ จาก SR → troponin C → tropomyosin เลื่อน
+card: Rigor mortis กลไก :: ขาด ATP → myosin head ปล่อย actin ไม่ได้
+card: Sarcomere หดตัว ส่วนใดยาวคงที่ :: A band (ความยาว myosin) · H zone และ I band สั้นลง
+card: Taut band / กล้ามเนื้อหดสั้น แรงลดเพราะ :: Excessive overlap ของ actin-myosin (length–tension)
+card: ออกกำลังหนัก กล้ามเนื้อส่ง lactate ไปตับ แปลงเป็น :: Glucose (Cori cycle)
+card: วิ่งมาราธอนใช้ใยกล้ามเนื้อชนิดใด :: Type I (slow oxidative, mitochondria + myoglobin มาก)
+card: ยกน้ำหนัก 2 สัปดาห์แรก แรงเพิ่มเพราะ :: Neural adaptation (motor unit recruitment/synchronization) ไม่ใช่ hypertrophy
+card: กล้ามเนื้อแขนขามาจาก / กระดูกแขนขามาจาก :: Paraxial mesoderm (somite → dermomyotome) / lateral plate mesoderm
+
+!! Rigor mortis = ขาด ATP (myosin ปล่อย actin ไม่ได้) ไม่ใช่ Ca ค้าง
+!! ยกน้ำหนัก 2 สัปดาห์ แรงเพิ่มแต่ขนาดไม่เพิ่ม → ตอบ neural (synchronization/recruitment)
+!! Cori cycle: lactate คือตัวที่ส่งไป · ตับแปลงเป็น ==glucose== (ข้อ 79/43)
+>> อาจารย์เน้น: ระบบพลังงาน 1–2 วินาที = ATP สำรอง → ถึง ~10 วิ = creatine phosphate → glycolysis → aerobic
+
+
+#### 3.1 Sarcomere · E-C coupling · length–tension · histology
+
+- Skeletal fiber = **multinucleated syncytium** นิวเคลียส ==ชิดขอบ==
+- หดตัว: ==**A band ยาวคงที่**== · **H zone และ I band สั้นลง** · Z line เข้าใกล้ (sliding filament) · titin = สปริง · dystrophin ยึด actin กับ sarcolemma [[13]]
+- `AP ลง T-tubule → DHPR (voltage sensor) ดึง RyR1 ทางกล → Ca²⁺ จาก SR → troponin C → tropomyosin เลื่อน → cross-bridge`
+- กล้ามลาย ==ไม่ต้องพึ่ง Ca นอกเซลล์== · หัวใจ = **Ca-induced Ca release** (L-type → RyR2) · คลายตัวใช้ **SERCA (ใช้ ATP)**
+- Cross-bridge: power stroke → myosin ค้างจับ actin จน ==**ATP ใหม่มาจับจึงหลุด**== → **rigor mortis = ขาด ATP**
+- **Length–tension**: optimal ~2.0–2.2 µm · ยืดเกิน overlap น้อย · ==สั้นเกิน overlap ขัดกัน → แรงลด== (taut band/trigger point)
+
+| | Skeletal | Cardiac | Smooth |
+|---|---|---|---|
+| นิวเคลียส | หลายอัน **ชิดขอบ** | 1–2 **อยู่กลาง** | 1 กลาง กระสวย |
+| รอยต่อ | — | **intercalated disc** | gap junction, dense body |
+| Ca จับ | troponin C | troponin C | **calmodulin → MLCK** |
+| T-tubule | triad (A–I) | dyad (Z line) | caveolae |
+| regenerate | satellite cell | แทบไม่มี | ดี |
+
+- **Central nuclei ใน skeletal** = fiber กำลัง regenerate (dystrophy, myositis) · Purkinje fiber = เซลล์ใหญ่ซีด glycogen มาก
+
+!! กับดักข้อสอบ: "central nuclei" ในโจทย์ histology ปกติ → ตอบ cardiac (หรือ smooth) ไม่ใช่ skeletal · rigor ไม่ได้เกิดจาก "Ca ค้าง" แต่จาก "ไม่มี ATP ให้ myosin หลุด" · กล้ามสั้นเกินแรงก็ลด ไม่ใช่ยิ่งสั้นยิ่งแรง
+?? ระหว่างหดตัว แถบใดยาวคงที่ :: A band (ความยาว myosin)
+?? ทำไมกล้ามเนื้อหัวใจบีบไม่ได้ถ้าไม่มี Ca นอกเซลล์ แต่กล้ามเนื้อลายยังหดได้ :: หัวใจใช้ Ca-induced Ca release (Ca เข้าทาง L-type ไปเปิด RyR2) ส่วนกล้ามลาย DHPR ดึง RyR1 ทางกลโดยตรง
+
+#### 3.2 Energy systems · fiber types · training · atrophy · DOMS
+
+| ระบบ | นานราว | ตัวอย่าง |
+|---|---|---|
+| ATP สะสม | ==2–3 วินาทีแรก== | ก้าวแรก |
+| **Phosphocreatine** (creatine kinase) | ~10 วินาที | ==วิ่ง 100 ม.== |
+| Anaerobic glycolysis → lactate | 30 วิ–2 นาที | วิ่ง 400 ม. |
+| Aerobic | นาที–ชั่วโมง | ==marathon== |
+
+- **Type I** (slow oxidative): แดง myoglobin/mitochondria มาก ==ทนล้า== recruit ก่อน (soleus, marathon) · **Type IIx**: ขาว glycolytic เร็ว แรง ล้าเร็ว (sprint)
+- **Size principle**: motor neuron เล็ก (type I) recruit ก่อน
+- Endurance → mitochondria/capillary ↑, type I ↑ · Resistance → hypertrophy type II
+- ==2–4 สัปดาห์แรกแรงเพิ่มก่อนกล้ามโต = **neural adaptation**== (recruitment, synchronization) · hypertrophy ~6–8 สัปดาห์
+
+>> อาจารย์เน้น: ยกน้ำหนัก 2 สัปดาห์ แข็งแรงขึ้นแต่กล้ามยังไม่โต → ตอบ motor unit synchronization (neural adaptation) — strength มาก่อน mass
+
+- **Atrophy**: ubiquitin–proteasome ↑ + synthesis ↓ · disuse (เฝือก, ติดเตียง) เด่น type I · sarcopenia (70–80 ปี) เสีย type II
+
+>> อาจารย์เน้น: อายุ 60 นอนติดเตียง/ใส่เฝือก 1 เดือนแล้วกล้ามลีบ → **disuse atrophy** ไม่ใช่ senile atrophy (อายุ 60 ยังน้อยไปสำหรับ sarcopenia)
+
+- **DOMS**: หลัง ==eccentric contraction== (ลงเขา) · ==peak 24–72 ชม.== หาย 5–7 วัน · ==ไม่ใช่ lactic acid== · ปัสสาวะสีโคล่า → rhabdomyolysis [[13]]
+
+!! กับดักข้อสอบ: วิ่ง 100 ม. ตอบ phosphocreatine ไม่ใช่ ATP (ATP ล้วนพอแค่ 2–3 วินาที) แต่ "วินาทีแรกสุด" ตอบ ATP · marathon ตอบ type I · DOMS ไม่ใช่ lactic acid
+?? ทำไม type I ถูก recruit ก่อนเสมอ :: motor neuron ของ type I ตัวเล็ก input resistance สูง ถึง threshold ก่อน (size principle)
+
+## 12 | NMJ disorders: MG · LEMS · botulism · tetanus
+freq: 5/6
+stars: 3
+kw: AChR Ab | VGCC Ab | thymoma | SCLC | post-tetanic facilitation | honey spore | Renshaw | หัวข้อ 3.5
+card: MG: Ab ต่อ / สัมพันธ์ :: Postsynaptic AChR (type II HS) · thymoma/thymic hyperplasia
+card: LEMS: Ab ต่อ / สัมพันธ์ :: Presynaptic P/Q VGCC · small cell lung carcinoma
+card: Reflex ดีขึ้นหลังออกแรงเกร็ง :: LEMS (post-tetanic facilitation) · MG แย่ลงเมื่อใช้งาน
+card: ทารกกินน้ำผึ้ง อ่อนแรงปวกเปียก :: Infant botulism — กิน spore แล้วสร้าง toxin ในลำไส้
+card: ผู้ใหญ่อ่อนแรงหลังกินหน่อไม้ปี๊บ :: Botulism จาก preformed toxin (descending flaccid paralysis, pupil ขยาย)
+card: Tetanospasmin ออกฤทธิ์ที่ :: ย้อนขึ้นไขสันหลัง ยับยั้งการหลั่ง GABA/glycine จาก Renshaw (inhibitory interneuron) → เกร็ง
+card: ยารักษา MG / LEMS :: Pyridostigmine, thymectomy, steroid, IVIG / 3,4-diaminopyridine + รักษามะเร็ง
+
+!! "reflex ดีขึ้นหลังออกแรง/เกร็ง" = LEMS · "แย่ลงเมื่อใช้งาน" = MG (ตัวหลอก thymoma ในข้อ 79/66)
+!! ทารก botulism = กิน spore · ผู้ใหญ่ = กิน toxin สำเร็จรูป · wound botulism = IVDU
+!! Tetanus vs botulinum: ทั้งคู่ตัด SNARE แต่ต่างตำแหน่ง → เกร็ง (tetanus) vs อ่อนปวกเปียก (botulism)
+
+
+#### 3.5 NMJ disorders
+
+==สี่โรคทำลาย NMJ คนละจุด== (แผนผัง [[15]]):
+- **ปล่อย ACh เสีย** → LEMS, botulism → flaccid + ==autonomic ร่วม==
+- **รับ ACh เสีย** → MG → ==ไม่มี autonomic รูม่านตาปกติ==
+- **ไขสันหลัง (inhibitory interneuron)** → tetanus → ==เกร็ง==
+
+### Myasthenia gravis (postsynaptic)
+- IgG ต่อ **nicotinic AChR** (~85%) หรือ **MuSK** · internalize + complement + block → ==ยิ่งใช้ยิ่งอ่อน==
+- สองยอด: หญิง 20–40 (**thymic hyperplasia**) · ชาย 60–80 · ==**thymoma ~10–15%**==
+- ==เริ่มที่ตา (ptosis, diplopia)== → bulbar, proximal · แย่ตอนเย็น · ไม่ชา reflex ปกติ
+- วินิจฉัย: anti-AChR → anti-MuSK · ==**RNS 2–3 Hz decrement >10%**== · single-fiber EMG ไวสุด · **ice pack test** · ==**CT ทรวงอกทุกราย**==
+- **Crisis**: ติดตาม **FVC/NIF** (ไม่ใช่ O₂ sat) → intubate + ==**IVIG/plasma exchange**==
+- รักษา: **pyridostigmine** → steroid + azathioprine → rituximab (MuSK) · ==**thymectomy**== (thymoma ทุกราย)
+- ==ยาที่ทำให้แย่ลง==: **aminoglycoside**, macrolide, fluoroquinolone, β-blocker, ==**IV magnesium**==, penicillamine
+- Cholinergic crisis: อ่อนแรง + muscarinic (น้ำลาย ท้องเดิน รูม่านตาเล็ก) · neonatal MG หายเอง 2–4 สัปดาห์
+
+### LEMS (presynaptic)
+- Ab ต่อ ==**P/Q-type VGCC**== · ==ครึ่งถึง 2/3 เป็น paraneoplastic ของ **small cell lung cancer**== (อาการนำมะเร็งได้)
+- ==**ต้นขา/สะโพก**== เป็นหลัก · ==**ปากแห้ง**== ท้องผูก orthostatic · ==**DTR หายแต่กลับมาหลังเกร็ง 10 วิ**==
+- EMG: CMAP เล็กตอนพัก ==เพิ่ม >60–100% หลังกระตุ้นถี่== (incremental)
+- รักษา: ==**รักษามะเร็ง**== + ==**3,4-diaminopyridine**== (ปิด K channel) · ไวต่อ NMB มาก
+
+### Botulism (presynaptic)
+- *C. botulinum* · ==toxin ถูกทำลายด้วยความร้อน สปอร์ทนร้อน== · ==หน่อไม้ปี๊บ==, อาหารกระป๋องทำเอง
+- Zn protease ==ตัด SNARE== (A, E → SNAP-25 · B → synaptobrevin) → ไม่ปล่อย ACh ทั้ง NMJ และ autonomic
+- ==**descending flaccid paralysis**== · ==**รูม่านตาขยาย**== · ไม่มีไข้ ไม่เสียความรู้สึก สติดี
+- Foodborne = กิน ==toxin สำเร็จรูป== · ==**Infant** (<1 ปี) = กิน **สปอร์** (น้ำผึ้ง) → สร้าง toxin ในลำไส้== → ==**ท้องผูก**== นำ → floppy baby · wound = IVDU
+- EMG incremental เหมือน LEMS · CSF ปกติ (GBS = ascending, โปรตีนสูง)
+- รักษา: ช่วยหายใจ + ==antitoxin ม้า (ผู้ใหญ่) / BabyBIG (ทารก)== · ==ห้าม aminoglycoside== · ทารกไม่ให้ antibiotic
+
+### Tetanus (ขาดการยับยั้งในไขสันหลัง)
+- *C. tetani* (drumstick) · แผลลึกแคบมีเนื้อตาย · **neonatal tetanus** (สายสะดือ แม่ไม่ได้วัคซีน)
+- `tetanospasmin → retrograde axonal transport → Renshaw cell → ยับยั้งการหลั่ง GABA/glycine` → ==เกร็ง== + autonomic instability
+- ==**trismus** บ่อยสุด== → **risus sardonicus** → **opisthotonos** · spasm กระตุ้นด้วยเสียง/แสง สติดี
+- วินิจฉัย ==จากอาการ== · รักษา: ห้องมืดเงียบ + ==**metronidazole + TIG + benzodiazepine** ± MgSO4== · ==ป่วยแล้วไม่มีภูมิ → ให้ toxoid ครบชุด==
+- แผลสกปรก + วัคซีน <3 เข็ม/ไม่ทราบ → ==toxoid **และ** TIG== · ครบ 3 เข็มแต่เข็มสุดท้าย >5 ปี → toxoid
+
+### ตารางเทียบ 4 โรค
+| โรค | ตำแหน่ง | อ่อนแรง | pupil / autonomic | EMG / รักษา |
+|---|---|---|---|---|
+| **MG** | ==postsynaptic AChR== | ตา/bulbar ยิ่งใช้ยิ่งอ่อน | ==ปกติ== / ไม่มี | ==decrement >10%== · pyridostigmine, thymectomy |
+| **LEMS** | ==presynaptic P/Q VGCC== | ต้นขา ดีขึ้นหลังออกแรง | ปกติ / ==ปากแห้ง== | ==increment >60%== · 3,4-DAP |
+| **Botulism** | ==SNARE ถูกตัด== | descending flaccid | ==โต== / มี | incremental · antitoxin |
+| **Tetanus** | ==inhibitory interneuron== | ==เกร็ง== | ปกติ / แปรปรวนรุนแรง | วินิจฉัยจากอาการ · TIG + BZD |
+
+!! กับดักข้อสอบ: **แย่ลงเมื่อใช้ซ้ำ = MG** · **ดีขึ้นเมื่อใช้ซ้ำ/หลังออกแรง = LEMS** · ก้อนที่ mediastinum คู่กับ MG = **thymoma** · มะเร็งปอดชนิด small cell คู่กับ **LEMS**
+!! กับดักข้อสอบ: botulism กับ tetanus มาจากเชื้อสกุลเดียวกันและ toxin ตัด SNARE เหมือนกัน แต่ ==botulism ทำให้อ่อนปวกเปียก tetanus ทำให้เกร็ง== เพราะ tetanospasmin ไปออกฤทธิ์ที่ ==เซลล์ยับยั้ง== ไม่ใช่ที่ NMJ
+!! กับดักข้อสอบ: ทารก floppy + ประวัติน้ำผึ้ง → กลไกคือ ==สปอร์งอกในลำไส้แล้วสร้าง toxin เอง== ไม่ใช่การกิน toxin ที่สร้างสำเร็จมาแล้ว (ต่างจากผู้ใหญ่ที่กินอาหารกระป๋อง)
+!! กับดักข้อสอบ: ==รูม่านตาโต== ช่วยแยก botulism ออกจาก MG (รูม่านตาปกติ) และจาก organophosphate (รูม่านตาเล็ก) · botulism ไม่มีไข้และไม่เสียความรู้สึก จึงไม่ใช่ Guillain–Barré ซึ่ง ==อ่อนแรงจากล่างขึ้นบน (ascending)==
+!! กับดักข้อสอบ: ผู้ป่วย MG ที่มาด้วยปอดอักเสบ ==ห้ามให้ aminoglycoside/macrolide/fluoroquinolone== ถ้าเลือกได้ · และหญิงตั้งครรภ์ที่เป็น MG ห้ามให้ magnesium sulfate ทางหลอดเลือด
+
+?? ทำไมผู้ป่วย LEMS มีปากแห้งและท้องผูกแต่ผู้ป่วย MG ไม่มี :: P/Q-type Ca channel ที่ถูกทำลายใน LEMS ใช้ปล่อยสารสื่อที่ cholinergic autonomic synapse ด้วย ส่วน MG เสียเฉพาะ nicotinic receptor ของกล้ามเนื้อลาย ไม่กระทบ muscarinic ของอวัยวะภายใน
+?? ทำไมผู้ป่วย tetanus ที่หายแล้วยังต้องฉีดวัคซีน :: tetanospasmin ออกฤทธิ์ในปริมาณที่น้อยเกินกว่าจะกระตุ้นภูมิคุ้มกัน การเป็นโรคจึงไม่ทำให้มีภูมิป้องกันครั้งต่อไป
+
+## 13 | Muscular dystrophy · inflammatory myopathy · motor neuron
+freq: 4/6
+stars: 2
+kw: dystrophin XR | Gowers | pseudohypertrophy | heliotrope | Gottron | UMN+LMN = ALS | หัวข้อ 4.1 | หัวข้อ 4.2
+card: DMD ยีน/การถ่ายทอด :: Dystrophin (frameshift/deletion) · X-linked recessive · Becker = in-frame อาการเบากว่า
+card: Calf โตใน DMD คืออะไร :: Pseudohypertrophy — ไขมัน/fibrosis แทนที่กล้ามเนื้อ
+card: พ่อเป็น Becker (XR) ลูกเป็นอย่างไร :: ลูกสาวทุกคน carrier · ลูกชายปกติทุกคน
+card: ลูกชาย 2 คนเป็น DMD แม่ตั้งครรภ์ลูกชาย โอกาสป่วย :: 1/2 (แม่เป็น obligate carrier)
+card: Dermatomyositis pathognomonic sign :: Heliotrope rash (+ Gottron papule, shawl sign) · perifascicular atrophy (CD4, complement)
+card: Polymyositis vs inclusion body myositis :: PM = CD8 endomysial ไม่มีผื่น · IBM = ผู้สูงอายุ distal (finger flexor, quadriceps)
+card: กล้ามเนื้อลีบ + fasciculation + hyperreflexia ไม่มี sensory :: ALS (UMN + LMN) · SOD1 · riluzole
+card: Hyperventilation → tetany ทำไม :: Alkalosis → albumin จับ Ca มากขึ้น → free Ca ↓
+
+!! Calf "ใหญ่" ใน DMD = pseudohypertrophy (fat/fibrous) ไม่ใช่กล้ามเนื้อจริง
+!! Dermatomyositis = perifascicular (CD4, complement, หลอดเลือด) · polymyositis = endomysial CD8 · inclusion body = ผู้สูงอายุ distal
+
+#### ALS — motor neuron disease {X}
+เสื่อมทั้ง **UMN** (hyperreflexia, spasticity, Babinski) และ **LMN** (atrophy, fasciculation) พร้อมกัน ==ไม่มี sensory loss== · familial สัมพันธ์ **SOD1** · ยา **riluzole** (ลด glutamate) · ข้อ 79/71 ขาลีบ + reflex แขนไว → ALS · รายละเอียดดูบท B3
+?? ผู้ป่วยกล้ามเนื้อลีบ + fasciculation + hyperreflexia ทำไมไม่ใช่ myopathy :: มี UMN sign (hyperreflexia) และ fasciculation = ปัญหาที่ motor neuron ไม่ใช่ที่กล้ามเนื้อ
+
+#### 4.1 Muscular dystrophies
+
+- **Myopathy** = proximal สมมาตร ไม่ชา CK สูง · **neurogenic** = distal, fasciculation, reflex หาย · **dystrophy** = โปรตีนโครงสร้างผิดทางพันธุกรรม เลวลงเรื่อย ๆ
+- Dystrophin ยึด **F-actin ↔ dystroglycan–sarcoglycan complex ↔ laminin-2**
+- `ไม่มี dystrophin → sarcolemma ฉีกทุกครั้งที่หด → Ca²⁺ เข้า (CK ออก) → calpain → necrosis → satellite cell หมด → ==fibrofatty replacement==` (CK ลดลงปลายโรค)
+
+### Duchenne (DMD)
+- ยีน DMD ==**Xp21**== (ใหญ่สุด) · ==**X-linked recessive**== · **frameshift deletion** → ไม่มี dystrophin · ~1/3 de novo · carrier CK สูงเล็กน้อย/อาจมี DCM
+- เริ่ม ==**2–5 ขวบ**== · proximal pelvic → shoulder girdle · waddling · ==**Gower sign**== · ==**calf pseudohypertrophy**== · lordosis · รถเข็น 10–12 ปี
+- ตายจาก ==**dilated cardiomyopathy + respiratory failure**== · IQ ต่ำได้ (ไม่ลุกลาม)
+- ==**CK สูง 10–100 เท่า**== (AST/ALT สูงจากกล้ามเนื้อ) · มาตรฐาน = ==**MLPA (deletion/duplication)**== → sequencing · biopsy: ==dystrophin **ไม่ติดเลย**== (Becker ติดจาง ๆ)
+- รักษา: ==**prednisolone/deflazacort**== (เดินได้นานขึ้น 2–3 ปี) · ACEI ± β-blocker · NIV · exon-skipping (เปลี่ยน DMD → Becker) · ==เลี่ยง **succinylcholine/ยาสลบสูดดม**== (rhabdo, MH-like)
+
+### Becker
+- ยีนเดียวกัน ==**in-frame**== → dystrophin สั้นแต่ใช้ได้ → เบากว่า เดินได้เลย 16 ปี · ปัญญาปกติ · cardiomyopathy อาจรุนแรง · ==มีลูกได้ → ลูกสาวพาหะทุกคน ลูกชายปกติ==
+
+### Myotonic dystrophy type 1
+- ==**CTG repeat ใน DMPK (chr 19)** · **AD** · **anticipation**== (ผ่านแม่ → congenital DM1 floppy infant)
+- Toxic CUG RNA ดัก **MBNL1** → splicing ผิด: **CLCN1** → myotonia · insulin receptor → insulin resistance
+- ==**grip/percussion myotonia**== · อ่อนแรง ==**distal + ใบหน้า/คอ/เปลือกตา**== · ptosis, hatchet face, temporal wasting, ==**frontal balding**==
+- ==**cataract ถุงหลัง (Christmas tree)**== · ==**conduction block → sudden death**== (ECG ทุกปี) · testicular atrophy · hypersomnia · ไว opioid/ยาสลบ
+- CK ปกติ/สูงเล็กน้อย · ตรวจขนาด CTG repeat · mexiletine ลด myotonia
+- DM2: CCTG ใน **CNBP** · **proximal** · ไม่มี congenital
+
+| โรค | ถ่ายทอด | กล้ามเนื้อเด่น | นอกกล้ามเนื้อ | CK |
+|---|---|---|---|---|
+| **DMD** | XR, frameshift | proximal + calf pseudohypertrophy | DCM, หายใจ | **สูงมาก** |
+| **Becker** | XR, in-frame | proximal เบากว่า | cardiomyopathy | สูง |
+| **DM1** | **AD**, CTG, anticipation | **distal + ใบหน้า**, myotonia | conduction block, cataract, balding | ปกติ–สูงเล็กน้อย |
+
+- อื่น: **LGMD** (AR ทั้งชายหญิง) · **Emery–Dreifuss** (contracture ศอก/ข้อเท้า/คอ ก่อนอ่อนแรง + conduction block) · **FSHD** (DUX4, ใบหน้า + scapular winging)
+
+!! กับดักข้อสอบ: เด็กชายอ่อนแรง proximal + **น่องโต** + biopsy มีไขมันแทรก → ตอบ **dystrophin** · ตัวเลือก **actin, myosin, troponin, tropomyosin เป็นโปรตีนหดตัว (contractile) ไม่ใช่โปรตีนโครงยึดเยื่อหุ้มเซลล์** จึงไม่ใช่สาเหตุของ muscular dystrophy ชนิดนี้
+!! กับดักข้อสอบ: โจทย์คำนวณความเสี่ยง X-linked — ถ้า**รู้แล้วว่าทารกเป็นเพศชาย** และแม่เป็น obligate carrier ตอบ **1/2** · ถ้า**ยังไม่รู้เพศ** ตอบ **1/4** · ตัวเลข 1/3 หรือ 1/6 จะใช้เมื่อยังไม่แน่ว่าแม่เป็นพาหะจริง (ลูกชายเป็นโรคคนเดียวอาจเป็น de novo mutation) — มีลูกชายเป็นโรค 2 คนถือว่าแม่เป็นพาหะแน่
+!! กับดักข้อสอบ: พ่อเป็นโรค X-linked recessive → **ลูกสาวเป็นพาหะทุกคน ลูกชายไม่เป็นเลย** (ไม่มี male-to-male) · ถ้าโจทย์เขียน "ลูกชายเสี่ยง 50%" นั่นคือกรณี**แม่**เป็นพาหะ
+!! กับดักข้อสอบ: AST/ALT สูงในเด็กชายที่อ่อนแรง ไม่ใช่โรคตับ — เอนไซม์มาจากกล้ามเนื้อ ต้องสั่ง **CK** ไม่ใช่ตามรอยด้วยอัลตราซาวด์ตับ
+!! กับดักข้อสอบ: myotonic dystrophy อ่อนแรง **distal + ใบหน้า** ไม่ใช่ proximal และถ่ายทอด **autosomal dominant** — ถ้าโจทย์มีพ่อส่งต่อลูกชาย ตัด X-linked ออกทันที
+
+>> อาจารย์เน้น: MCQ เด็กชาย 5 ขวบ อ่อนแรงที่ shoulder และ pelvic girdle (proximal) น่องโตเด่น ชิ้นเนื้อย้อมพิเศษ**ไม่พบ dystrophin** → **Duchenne muscular dystrophy** · จำสามอย่างให้ได้: **dystrophin (Xp21, X-linked recessive) · Gower sign · calf pseudohypertrophy** และ CK สูง (⚠️ตรวจทานในโน้ตคลิป: ช่วงที่พูดถึงค่า lab เสียงไม่ชัด อาจเป็น CK/CPK หรือ aldolase — มาตรฐานคือ **CK** เป็นตัวหลัก)
+
+?? ทำไม Becker ซึ่งเป็นยีนเดียวกับ Duchenne จึงอาการเบากว่ามาก :: Becker เป็น in-frame mutation reading frame ไม่เพี้ยน จึงยังสร้าง dystrophin ที่สั้นลงแต่ยังเชื่อม actin กับ dystroglycan complex ได้บางส่วน sarcolemma จึงยังทนแรงได้ ส่วน Duchenne เป็น frameshift ไม่มีโปรตีนใช้งานเลย
+
+#### 4.2 Inflammatory & other myopathies
+
+==ถาม 4 ข้อ: อ่อนแรงจริงไหม · proximal/distal · CK สูงไหม · มีอาการนอกกล้ามเนื้อไหม==
+
+- **Dermatomyositis**: ==microangiopathy== (complement ที่ capillary ใน perimysium) → ==**perimysial CD4 + perifascicular atrophy**== · ==**heliotrope rash + Gottron papules = pathognomonic**== · shawl/V sign, mechanic's hands · ILD · ==**หามะเร็งแฝง**== (รังไข่ ปอด เต้านม GI, ไทย: **NPC**) โดยเฉพาะ anti-TIF1-γ
+- **Polymyositis**: ไม่มีผื่น · ==**endomysial CD8 บุกเส้นใยที่ MHC-I บวก**==
+- **IMNM**: รุนแรงเร็ว ==**CK สูงมาก**== · necrosis แต่ ==**อักเสบน้อย**== · ==**anti-HMGCR (statin)**== หยุดยาไม่หาย ต้องกดภูมิ · anti-SRP รุนแรง
+- **Inclusion body myositis**: ==**ชาย >50**== ไม่สมมาตร ==**finger flexor + quadriceps**== กลืนลำบาก · **rimmed vacuole** · ==**ไม่ตอบสนอง steroid**==
+
+| Antibody | ความหมาย |
+|---|---|
+| **anti-Jo-1** | **antisynthetase**: myositis + ==**ILD**== + ข้ออักเสบ + mechanic's hands + Raynaud |
+| anti-Mi-2 | DM คลาสสิก ผื่นเด่น พยากรณ์ดี |
+| **anti-MDA5** | ==**rapidly progressive ILD**== · CK ปกติได้ (amyopathic) |
+| **anti-TIF1-γ** | ==**มะเร็งแฝง**== |
+| **anti-HMGCR** | IMNM จาก statin |
+
+- ตรวจ: CK, TSH, myositis panel · **MRI ต้นขา** เลือกที่เจาะ · biopsy · HRCT ปอด
+- รักษา: ==**prednisolone ~1 mg/kg**== + steroid-sparing (MTX/azathioprine; ILD → mycophenolate/tacrolimus) · IVIG · steroid แล้วแย่ลง → คิด IBM หรือ **steroid myopathy (CK ปกติ, type 2 atrophy)**
+
+### Statin myopathy · rhabdomyolysis
+- Statin: myalgia (CK ปกติ) → myositis → rhabdo → anti-HMGCR · เสี่ยง: ขนาดสูง, ไต/ตับเสื่อม, **hypothyroid**, ==**CYP3A4 inhibitor** (macrolide, azole, ciclosporin, verapamil, เกรปฟรุต)== · ==**gemfibrozil**== (ใช้ fenofibrate แทน) · pravastatin/rosuvastatin ไม่ผ่าน CYP3A4
+- **Rhabdomyolysis**: crush, compartment, exertional, heat stroke, MH/NMS, statin, hypoK/hypoPO4, McArdle
+- ==**CK >5 เท่า**== · ==**ปัสสาวะสีโคล่า dipstick blood บวก แต่ไม่เห็น RBC**== (myoglobin)
+- แทรกซ้อน: ==**AKI**== (myoglobin + Tamm–Horsfall ในปัสสาวะกรด), ==**hyperkalemia** (อันตรายสุด)==, **hyperPO4 → hypoCa** (ระยะฟื้นกลับ hyperCa), high AG acidosis, compartment
+- รักษา: ==**IV fluid ปริมาณมากทันที**== (urine ~200–300 mL/ชม.) · ไม่ให้ Ca ถ้าไม่มีอาการ · bicarbonate/mannitol ไม่ใช่มาตรฐาน
+
+### PMR · fibromyalgia · periodic paralysis · mitochondrial
+- **PMR**: ==**>50 ปี** ปวดตึงไหล่-สะโพกสองข้าง เช้า== · ==**กำลังปกติ, CK ปกติ, ESR/CRP สูง**== · สัมพันธ์ **GCA** (ปวดขมับ, jaw claudication, ตามัว → steroid ขนาดสูงทันที) · ==**prednisolone 12.5–25 mg ตอบสนองเร็ว**== (GCA 40–60 mg)
+- **Fibromyalgia**: หญิง 20–50 ปวดทั่วตัว >3 เดือน + tender point + นอนไม่หลับ fibro fog · **lab ปกติหมด** · ==**aerobic exercise + CBT**== · amitriptyline, duloxetine, pregabalin · ไม่ใช้ opioid/steroid
+- **Periodic paralysis**: hypoK (**CACNA1S**) หลังแป้งจัด/ตื่นเช้า · hyperK (**SCN4A**) + myotonia · ==**thyrotoxic PP**: ชายเอเชีย 20–40 + ไทรอยด์เป็นพิษ K ต่ำ → **propranolol** + รักษาไทรอยด์==
+- **Mitochondrial**: ==ถ่ายทอดทางแม่ heteroplasmy== · exercise intolerance, ophthalmoplegia, lactate สูง · ==**ragged red fiber**, COX-negative== · **MELAS**, **MERRF**, Kearns–Sayre
+
+| โรค | กล้ามเนื้อ | CK | จุดจำ |
+|---|---|---|---|
+| Dermatomyositis | proximal | สูง | ผื่น, perifascicular, มะเร็ง |
+| Polymyositis | proximal | สูง | endomysial CD8 |
+| IMNM | proximal รุนแรง | **สูงมาก** | anti-HMGCR/SRP, pauci-immune |
+| IBM | **distal + quadriceps** | สูงเล็กน้อย | rimmed vacuole, ดื้อ steroid |
+| PMR | ปวด ไม่อ่อนแรง | **ปกติ** | ESR สูง, pred ขนาดต่ำ |
+| Steroid myopathy | proximal | **ปกติ** | type 2 atrophy |
+| Hypothyroid | proximal | สูงได้ | reflex คลายช้า |
+
+!! กับดักข้อสอบ: ผื่นที่ถือว่า **pathognomonic ของ dermatomyositis คือ heliotrope rash และ Gottron papules** · ส่วน **photosensitivity, alopecia, nail dystrophy, vasculitis** พบได้แต่ไม่จำเพาะ (นึกถึง SLE, psoriasis) — โจทย์มักใส่ตัวเลือกเหล่านี้มาปน
+!! กับดักข้อสอบ: ผื่นแดงที่**บนข้อนิ้ว (Gottron)** = dermatomyositis · ผื่นที่**เว้นข้อนิ้ว อยู่ระหว่างข้อ** = SLE
+!! กับดักข้อสอบ: **ปวดเมื่อยไหล่สะโพกในผู้สูงอายุ + ESR สูง + CK ปกติ + กำลังกล้ามเนื้อปกติ = PMR** ไม่ใช่ polymyositis (ซึ่ง **CK สูงและอ่อนแรงจริง**) — และ PMR ตอบสนอง prednisolone ขนาดต่ำ ส่วน polymyositis ต้องขนาดสูง
+!! กับดักข้อสอบ: ปัสสาวะสีเข้ม **dipstick blood บวก แต่กล้องจุลทรรศน์ไม่เห็นเม็ดเลือดแดง** = **myoglobinuria จาก rhabdomyolysis** (หรือ hemoglobinuria จาก intravascular hemolysis ซึ่งซีรัมจะเป็นสีชมพูด้วย) ส่วนปัสสาวะสีเข้มจาก bilirubin/porphyria/ยา จะ dipstick blood **ลบ**
+!! กับดักข้อสอบ: การรักษาแรกของ rhabdomyolysis คือ **สารน้ำปริมาณมาก** ไม่ใช่ bicarbonate หรือ mannitol และ **ไม่ให้แคลเซียมถ้า hypocalcemia ไม่มีอาการ**
+!! กับดักข้อสอบ: ผู้ป่วยอ่อนแรง proximal ที่ให้ steroid แล้วไม่ดีขึ้น/แย่ลง → คิดถึง **inclusion body myositis** (ถ้า distal+quadriceps ไม่สมมาตรในชายสูงอายุ) หรือ **steroid-induced myopathy** (CK ปกติ) หรือวินิจฉัยผิดเป็น dystrophy/hypothyroid
+!! กับดักข้อสอบ: **anti-MDA5** มีกล้ามเนื้อปกติและ CK ปกติได้ แต่ ILD รุนแรงถึงเสียชีวิต — CK ปกติไม่ได้แปลว่าโรคเบา
+!! กับดักข้อสอบ: ชายเอเชียอายุน้อย อ่อนแรงทั้งตัวเฉียบพลันตอนเช้าหลังกินข้าวมาก K⁺ ต่ำ → **thyrotoxic periodic paralysis** ต้องตรวจไทรอยด์และให้ propranolol ไม่ใช่เติมโปแตสเซียมแล้วจบ
+
+?? ทำไมชิ้นเนื้อของ dermatomyositis จึงฝ่อที่ขอบมัดกล้ามเนื้อ (perifascicular atrophy) :: เพราะเป็นโรคของหลอดเลือดฝอยใน perimysium เมื่อ capillary ถูกทำลายด้วย complement เส้นใยที่อยู่ไกลจากแหล่งเลือดที่สุดคือเส้นใยขอบนอกของมัดจะขาดเลือดและฝ่อก่อน
+?? ผู้ป่วย PMR ที่กำลังลดยา steroid เริ่มปวดศีรษะที่ขมับและเคี้ยวแล้วปวดกราม ควรทำอะไรทันที :: สงสัย giant cell arteritis ต้องเพิ่ม prednisolone เป็นขนาดสูง 40–60 มก./วัน ทันทีโดยไม่รอผลชิ้นเนื้อหลอดเลือด temporal เพื่อป้องกันตาบอดถาวร
+
