@@ -342,160 +342,147 @@
     `;
   }
 
-  // Detailed Pokémon Camp & Meadow Scenic Backdrop (for Evolution boxes & page — independent Light/Dark!)
+  // Translucent Monument Valley Architectural Portal Backdrop for Evolution Boxes (matches MV Coral-Teal Ref!)
+  let _mvBgSeq = 0;
   function renderMeadowBackdropSVG(isDark) {
     const dark = isDark != null ? isDark : (document.documentElement.dataset.theme === 'dark');
-    if (dark) {
-      return `
-        <svg class="pm-meadow-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="pmSkyD" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#131b3d"/>
-              <stop offset="48%" stop-color="#20315c"/>
-              <stop offset="76%" stop-color="#1e4d50"/>
-              <stop offset="100%" stop-color="#133836"/>
-            </linearGradient>
-            <radialGradient id="pmFireD" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fb923c" stop-opacity="0.58"/>
-              <stop offset="55%" stop-color="#fde047" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="1000" height="320" fill="url(#pmSkyD)"/>
-          <g fill="#e0f2fe" opacity="0.55">
-            <circle cx="95" cy="36" r="1.4"/><circle cx="285" cy="28" r="1.1"/><circle cx="465" cy="42" r="1.5"/>
-            <circle cx="640" cy="26" r="1.2"/><circle cx="810" cy="38" r="1.4"/><circle cx="955" cy="64" r="1.1"/>
-          </g>
-          <circle cx="912" cy="48" r="24" fill="#fef08a" opacity="0.14"/>
-          <path d="M908,34 A15,15 0 1 0 922,52 A12,12 0 1 1 908,34 Z" fill="#fef08a" opacity="0.72"/>
-          <g fill="#2e3f73" opacity="0.52">
-            <circle cx="110" cy="112" r="38"/><circle cx="158" cy="94" r="52"/><circle cx="212" cy="108" r="42"/><circle cx="255" cy="122" r="30"/>
-            <circle cx="675" cy="106" r="42"/><circle cx="732" cy="84" r="60"/><circle cx="792" cy="96" r="48"/><circle cx="842" cy="114" r="34"/>
-          </g>
-          <g fill="#425894" opacity="0.32"><circle cx="158" cy="88" r="36"/><circle cx="732" cy="78" r="44"/></g>
-          <path d="M775,54 Q790,42 802,52 Q816,40 832,50 Q816,52 802,60 Q788,53 775,54 Z" fill="#0f172a" opacity="0.45"/>
-          <path d="M0,198 Q140,126 300,178 T640,162 T900,175 L1000,158 L1000,320 L0,320 Z" fill="#18324d" opacity="0.75"/>
-          <path d="M0,214 Q210,160 440,202 T860,188 T1000,206 L1000,320 L0,320 Z" fill="#1d4057" opacity="0.72"/>
-          <ellipse cx="620" cy="226" rx="235" ry="24" fill="#2a6b86" opacity="0.55"/>
-          <g stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round">
-            <line x1="540" y1="224" x2="592" y2="224"/><line x1="635" y1="230" x2="700" y2="230"/><line x1="590" y1="235" x2="628" y2="235"/>
-          </g>
-          <path d="M0,224 Q240,188 510,236 T1000,210 L1000,320 L0,320 Z" fill="#1e594f" opacity="0.9"/>
-          <path d="M0,264 Q310,230 650,274 T1000,248 L1000,320 L0,320 Z" fill="#164740" opacity="0.95"/>
-          <g fill="#236459" opacity="0.82">
-            <polygon points="935,154 912,212 958,212"/><polygon points="935,134 918,174 952,174"/>
-            <polygon points="972,170 952,220 992,220"/><polygon points="972,152 958,186 986,186"/>
-            <polygon points="894,178 878,216 910,216"/>
-            <polygon points="36,184 18,224 54,224"/><polygon points="66,192 52,226 80,226"/>
-          </g>
-          <g transform="translate(810,204)">
-            <circle cx="52" cy="36" r="46" fill="url(#pmFireD)"/>
-            <path d="M-36,28 Q0,-22 36,28 Z" fill="#3a4f7a"/>
-            <path d="M-34,28 Q0,-20 0,28 Z" fill="#4b6396" opacity="0.6"/>
-            <path d="M-12,28 Q0,4 12,28 Z" fill="#fde047" opacity="0.72"/>
-            <line x1="-26" y1="14" x2="26" y2="14" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="2"/>
-            <circle cx="0" cy="14" r="4" fill="#e0f2fe" opacity="0.75"/>
-            <g transform="translate(52,32)">
-              <rect x="-11" y="-6" width="22" height="12" rx="4" fill="#1e293b"/>
-              <rect x="-13" y="-8" width="26" height="3" rx="1.5" fill="#475569"/>
-              <path d="M-6,12 Q0,1 6,12 Z" fill="#f97316"/><path d="M-3,12 Q0,5 3,12 Z" fill="#fef08a"/>
-              <path class="pm-spore" d="M-4,-11 Q-7,-19 -2,-25 M3,-12 Q6,-20 2,-26" fill="none" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="1.8" stroke-linecap="round"/>
-            </g>
-          </g>
-          <g transform="translate(756,258)" opacity="0.88">
-            <circle cx="0" cy="0" r="11" fill="#e2e8f0"/><circle cx="-8" cy="-3" r="6" fill="#cbd5e1"/><circle cx="7" cy="-3" r="6" fill="#f8fafc"/>
-            <circle cx="-10" cy="2" r="5" fill="#334155"/><circle cx="-12" cy="1.5" r="1" fill="#fef08a"/>
-            <circle cx="28" cy="7" r="8.5" fill="#cbd5e1"/><circle cx="22" cy="8" r="4" fill="#334155"/>
-          </g>
-          <g transform="translate(888,266)" opacity="0.82">
-            <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
-            <path d="M-6,0 A6,6 0 0 1 6,0 Z" fill="#ef4444"/>
-            <line x1="-6" y1="0" x2="6" y2="0" stroke="#1e293b" stroke-width="1.4"/>
-            <circle cx="0" cy="0" r="1.8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
-          </g>
-          <g>
-            <g class="pm-spore" transform="translate(748,136)" opacity="0.72"><circle cx="0" cy="0" r="6.5" fill="#f8fafc" opacity="0.85"/><circle cx="0" cy="2" r="2.5" fill="#4ade80"/></g>
-            <g class="pm-spore-2" transform="translate(876,112)" opacity="0.65"><circle cx="0" cy="0" r="5" fill="#fef9c3" opacity="0.85"/><circle cx="0" cy="1.5" r="2" fill="#22c55e"/></g>
-            <circle class="pm-spore" cx="932" cy="144" r="2.8" fill="#fef08a"/><circle class="pm-spore-2" cx="695" cy="168" r="2.4" fill="#fef08a"/>
-          </g>
-          <g stroke="#297567" stroke-width="2" stroke-linecap="round" opacity="0.75">
-            <path d="M24,320 Q20,298 14,288 M32,320 Q36,296 42,286 M740,320 Q736,298 730,290 M748,320 Q754,300 760,292 M840,320 Q836,295 828,286 M940,320 Q945,296 954,286"/>
-          </g>
-          <g opacity="0.75">
-            <circle cx="778" cy="296" r="2.6" fill="#fef08a"/><circle cx="816" cy="290" r="2.4" fill="#f9a8d4"/>
-            <circle cx="912" cy="298" r="2.6" fill="#5eead4"/><circle cx="62" cy="298" r="2.4" fill="#fef08a"/>
-          </g>
-        </svg>`;
-    }
+    const u = 'mvb' + (++_mvBgSeq);
+    const p = dark ? {
+      bg1: '#0c1c2c', bg2: '#132c40', bg3: '#193b4f',
+      stoneL: '#4e919e', stoneR: '#2e6375', stoneTop: '#9bd3d9', stoneDeep: '#1a4254',
+      coral: '#f46d86', coralDark: '#b83f5e', coralHi: '#ff9ab0',
+      gold: '#fbbf24', goldHi: '#fde68a', goldSh: '#ea580c',
+      water: '#1e5068', archOp: 0.38
+    } : {
+      bg1: '#d9f0ee', bg2: '#e7f6f4', bg3: '#f2faf8',
+      stoneL: '#6fb3be', stoneR: '#4b8e9c', stoneTop: '#c4eae8', stoneDeep: '#366f7d',
+      coral: '#f2788f', coralDark: '#c9506d', coralHi: '#ffb3c2',
+      gold: '#f59e0b', goldHi: '#fde68a', goldSh: '#d97706',
+      water: '#8dd0d8', archOp: 0.34
+    };
+
     return `
       <svg class="pm-meadow-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="pmSkyL" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#87cff2"/>
-            <stop offset="46%" stop-color="#d4effa"/>
-            <stop offset="74%" stop-color="#c3ecc0"/>
-            <stop offset="100%" stop-color="#7ec982"/>
+          <linearGradient id="${u}Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.bg1}"/>
+            <stop offset="55%" stop-color="${p.bg2}"/>
+            <stop offset="100%" stop-color="${p.bg3}"/>
+          </linearGradient>
+          <linearGradient id="${u}Refl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.water}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="${p.bg3}" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <rect width="1000" height="320" fill="url(#pmSkyL)"/>
-        <g fill="#ffffff" opacity="0.18">
-          <polygon points="180,0 260,0 140,320 60,320"/><polygon points="710,0 810,0 670,320 570,320"/>
-        </g>
-        <g fill="#ffffff" opacity="0.88">
-          <circle cx="115" cy="116" r="42"/><circle cx="168" cy="92" r="60"/><circle cx="226" cy="108" r="48"/><circle cx="272" cy="126" r="34"/>
-          <circle cx="680" cy="108" r="46"/><circle cx="742" cy="80" r="68"/><circle cx="808" cy="96" r="54"/><circle cx="860" cy="118" r="38"/>
-        </g>
-        <g fill="#dbeeff" opacity="0.45"><ellipse cx="188" cy="134" rx="88" ry="16"/><ellipse cx="766" cy="128" rx="98" ry="18"/></g>
-        <path d="M775,54 Q790,42 802,52 Q816,40 832,50 Q816,52 802,60 Q788,53 775,54 Z" fill="#334155" opacity="0.42"/>
-        <path d="M0,196 Q140,124 300,176 T640,160 T900,172 L1000,155 L1000,320 L0,320 Z" fill="#8bc7df" opacity="0.52"/>
-        <path d="M0,212 Q210,158 440,200 T860,186 T1000,204 L1000,320 L0,320 Z" fill="#77bdd4" opacity="0.45"/>
-        <ellipse cx="620" cy="224" rx="235" ry="24" fill="#6cc2e6" opacity="0.58"/>
-        <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">
-          <line x1="540" y1="222" x2="592" y2="222"/><line x1="635" y1="228" x2="700" y2="228"/><line x1="590" y1="233" x2="628" y2="233"/>
-        </g>
-        <path d="M0,222 Q240,186 510,234 T1000,208 L1000,320 L0,320 Z" fill="#7fd080" opacity="0.82"/>
-        <path d="M0,262 Q310,228 650,272 T1000,246 L1000,320 L0,320 Z" fill="#5eb967" opacity="0.88"/>
-        <g fill="#459d5b" opacity="0.76">
-          <polygon points="935,152 912,210 958,210"/><polygon points="935,132 918,172 952,172"/>
-          <polygon points="972,168 952,218 992,218"/><polygon points="972,150 958,184 986,184"/>
-          <polygon points="894,176 878,214 910,214"/>
-          <polygon points="36,182 18,222 54,222"/><polygon points="66,190 52,224 80,224"/>
-        </g>
-        <g transform="translate(810,202)">
-          <path d="M-36,28 Q0,-22 36,28 Z" fill="#ffffff"/>
-          <path d="M-34,28 Q0,-20 0,28 Z" fill="#e2e8f0" opacity="0.6"/>
-          <path d="M-12,28 Q0,4 12,28 Z" fill="#3b82b6" opacity="0.85"/>
-          <line x1="-26" y1="14" x2="26" y2="14" stroke="#3b82b6" stroke-opacity="0.7" stroke-width="2"/>
-          <circle cx="0" cy="14" r="4" fill="#3b82b6" opacity="0.8"/>
-          <g transform="translate(52,32)">
-            <rect x="-11" y="-6" width="22" height="12" rx="4" fill="#334155"/>
-            <rect x="-13" y="-8" width="26" height="3" rx="1.5" fill="#64748b"/>
-            <path d="M-6,12 Q0,1 6,12 Z" fill="#f97316"/><path d="M-3,12 Q0,5 3,12 Z" fill="#fde047"/>
-            <path class="pm-spore" d="M-4,-11 Q-7,-19 -2,-25 M3,-12 Q6,-20 2,-26" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+        <rect width="1000" height="320" fill="url(#${u}Bg)"/>
+
+        <!-- Translucent Monument Valley Isometric Architectural Portal (Ref: Teal-Slate + Coral Bridges + Gold Cross-Cube) -->
+        <g opacity="${p.archOp}">
+          <!-- Left Tall Monument Valley Pier + Oculi + Stairs -->
+          <polygon points="88,48 250,0 250,36 122,74" fill="${p.stoneTop}"/>
+          <polygon points="88,48 122,74 122,294 88,274" fill="${p.stoneL}"/>
+          <polygon points="122,74 166,56 166,274 122,294" fill="${p.stoneR}"/>
+          <!-- Circular oculus window on upper-left arch -->
+          <ellipse cx="144" cy="78" rx="14" ry="18" transform="rotate(-18 144 78)" fill="${p.stoneDeep}"/>
+          <ellipse cx="148" cy="76" rx="9" ry="13" transform="rotate(-18 148 76)" fill="${p.stoneL}" opacity="0.65"/>
+          <!-- Bottom-left arch & water reflection -->
+          <path d="M100,286 A22,22 0 0 1 144,286 L144,320 L100,320 Z" fill="${p.stoneDeep}"/>
+
+          <!-- Upper Isometric Bridge & Stepped Stairs -->
+          <polygon points="166,56 380,18 424,38 210,78" fill="${p.stoneTop}"/>
+          <polygon points="166,56 210,78 210,104 166,82" fill="${p.stoneR}"/>
+          <polygon points="380,18 680,18 640,42 424,38" fill="${p.stoneTop}"/>
+
+          <!-- Upper & Lower Coral-Rose Diagonal Bridges (Signature MV Ref!) -->
+          <polygon points="166,132 456,64 484,78 194,146" fill="${p.coralHi}"/>
+          <polygon points="166,132 194,146 194,166 166,152" fill="${p.coralDark}"/>
+          <polygon points="194,146 484,78 484,96 194,166" fill="${p.coral}"/>
+
+          <polygon points="210,276 544,206 574,220 240,290" fill="${p.coralHi}"/>
+          <polygon points="240,290 574,220 574,240 240,310" fill="${p.coral}"/>
+
+          <!-- Twin Slender Coral Arch Pillars flanking the Center Rotary Mechanism -->
+          <g transform="translate(332,96)">
+            <rect x="0" y="0" width="38" height="46" fill="${p.coralDark}"/>
+            <path d="M7,46 L7,14 A5,5 0 0 1 17,14 L17,46 Z" fill="${p.bg2}"/>
+            <path d="M21,46 L21,14 A5,5 0 0 1 31,14 L31,46 Z" fill="${p.bg2}"/>
+            <polygon points="0,46 19,58 38,46" fill="${p.coral}"/>
           </g>
+          <g transform="translate(332,190)">
+            <polygon points="0,12 19,0 38,12" fill="${p.coralHi}"/>
+            <rect x="0" y="12" width="38" height="46" fill="${p.coralDark}"/>
+            <path d="M7,58 L7,24 A5,5 0 0 1 17,24 L17,58 Z" fill="${p.bg2}"/>
+            <path d="M21,58 L21,24 A5,5 0 0 1 31,24 L31,58 Z" fill="${p.bg2}"/>
+          </g>
+
+          <!-- Floating Golden Geometric Cross-Cube Mechanism (Centerpiece!) -->
+          <g transform="translate(351,168)">
+            <rect x="-26" y="-5" width="52" height="10" rx="3" fill="${p.goldSh}"/>
+            <rect x="-5" y="-22" width="10" height="44" rx="3" fill="${p.goldSh}"/>
+            <polygon points="0,-13 13,-6 13,8 0,15 -13,8 -13,-6" fill="${p.gold}"/>
+            <polygon points="0,-13 13,-6 0,1 -13,-6" fill="${p.goldHi}"/>
+            <circle cx="-26" cy="0" r="6" fill="${p.gold}"/>
+            <circle cx="26" cy="0" r="6" fill="${p.gold}"/>
+            <circle cx="0" cy="-20" r="5" fill="${p.goldHi}"/>
+            <circle cx="0" cy="20" r="5" fill="${p.gold}"/>
+          </g>
+
+          <!-- Right Monument Valley Fluted Column, Grand Staircase & Coral Pressure Pads -->
+          <polygon points="620,24 892,82 856,104 584,46" fill="${p.stoneTop}"/>
+          <polygon points="856,104 892,82 892,286 856,304" fill="${p.stoneR}"/>
+          <polygon points="814,88 856,104 856,304 814,286" fill="${p.stoneL}"/>
+          <!-- Right circular oculus -->
+          <ellipse cx="770" cy="64" rx="14" ry="18" transform="rotate(18 770 64)" fill="${p.stoneDeep}"/>
+          <ellipse cx="766" cy="62" rx="9" ry="13" transform="rotate(18 766 62)" fill="${p.stoneL}" opacity="0.65"/>
+          <!-- Coral vertical stripe on right column -->
+          <rect x="862" y="106" width="16" height="92" fill="${p.coral}" opacity="0.88"/>
+          <circle cx="870" cy="144" r="3.5" fill="${p.coralHi}"/><circle cx="870" cy="160" r="3.5" fill="${p.coralHi}"/>
+
+          <!-- Stepped Isometric Staircase (Bottom-Right) -->
+          <polygon points="560,186 646,186 732,262 646,262" fill="${p.stoneTop}"/>
+          <g stroke="${p.stoneR}" stroke-width="2.2">
+            <line x1="572" y1="196" x2="652" y2="196"/><line x1="584" y1="206" x2="664" y2="206"/>
+            <line x1="596" y1="216" x2="676" y2="216"/><line x1="608" y1="226" x2="688" y2="226"/>
+            <line x1="620" y1="236" x2="700" y2="236"/><line x1="632" y1="246" x2="712" y2="246"/>
+          </g>
+          <!-- Glowing Coral Floor Pressure Pads -->
+          <ellipse cx="598" cy="178" rx="14" ry="7" fill="${p.coral}"/><ellipse cx="598" cy="178" rx="8" ry="3.8" fill="${p.coralHi}"/>
+          <ellipse cx="642" cy="126" rx="12" ry="6" fill="${p.coral}"/><ellipse cx="642" cy="126" rx="6.5" ry="3" fill="${p.coralHi}"/>
+
+          <!-- Soft Water Reflection Band at Bottom -->
+          <rect x="0" y="282" width="1000" height="38" fill="url(#${u}Refl)"/>
         </g>
-        <g transform="translate(756,256)" opacity="0.94">
-          <circle cx="0" cy="0" r="11" fill="#ffffff"/><circle cx="-8" cy="-3" r="6" fill="#f1f5f9"/><circle cx="7" cy="-3" r="6" fill="#ffffff"/>
-          <circle cx="-10" cy="2" r="5" fill="#334155"/><circle cx="-12" cy="1.5" r="1" fill="#fef08a"/>
-          <circle cx="28" cy="7" r="8.5" fill="#ffffff"/><circle cx="22" cy="8" r="4" fill="#334155"/>
+      </svg>`;
+  }
+
+  // Sunlit Light-Mode Grass Meadow SVG for the Bottom-Left 4-Pokedrug Sidebar Strip!
+  function renderDockGrassSVG() {
+    return `
+      <svg class="pm-dock-grass-svg" viewBox="0 0 300 58" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="pmDockSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c9f0ff"/>
+            <stop offset="48%" stop-color="#e5f9ef"/>
+            <stop offset="100%" stop-color="#a8e88c"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="58" fill="url(#pmDockSky)"/>
+        <!-- Soft sunlit clouds -->
+        <g fill="#ffffff" opacity="0.82">
+          <circle cx="48" cy="13" r="10"/><circle cx="60" cy="11" r="13"/><circle cx="72" cy="14" r="9"/>
+          <circle cx="222" cy="12" r="11"/><circle cx="236" cy="10" r="14"/><circle cx="250" cy="13" r="9"/>
         </g>
-        <g transform="translate(888,264)" opacity="0.9">
-          <circle cx="0" cy="0" r="6" fill="#ffffff"/>
-          <path d="M-6,0 A6,6 0 0 1 6,0 Z" fill="#ef4444"/>
-          <line x1="-6" y1="0" x2="6" y2="0" stroke="#1e293b" stroke-width="1.4"/>
-          <circle cx="0" cy="0" r="1.8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+        <!-- Rolling sunlit meadow hills -->
+        <path d="M0,34 Q68,20 148,32 T300,26 L300,58 L0,58 Z" fill="#82dc6a"/>
+        <path d="M0,42 Q96,30 198,42 T300,36 L300,58 L0,58 Z" fill="#5cc458"/>
+        <path d="M0,50 Q120,44 240,51 T300,48 L300,58 L0,58 Z" fill="#46ae49"/>
+        <!-- Tiny grass tufts & meadow wildflowers -->
+        <g stroke="#368f3c" stroke-width="1.3" stroke-linecap="round" opacity="0.65">
+          <path d="M22,56 L19,49 M25,56 L28,50 M112,56 L109,50 M116,56 L119,50 M214,56 L211,49 M280,56 L277,50"/>
         </g>
         <g>
-          <g class="pm-spore" transform="translate(748,136)" opacity="0.9"><circle cx="0" cy="0" r="7" fill="#ffffff"/><circle cx="0" cy="2" r="2.6" fill="#22c55e"/></g>
-          <g class="pm-spore-2" transform="translate(876,112)" opacity="0.85"><circle cx="0" cy="0" r="5.5" fill="#ffffff"/><circle cx="0" cy="1.5" r="2.2" fill="#4ade80"/></g>
-          <circle class="pm-spore" cx="932" cy="144" r="3.4" fill="#ffffff"/><circle class="pm-spore-2" cx="695" cy="168" r="2.8" fill="#ffffff"/>
-        </g>
-        <g stroke="#3d9950" stroke-width="2" stroke-linecap="round" opacity="0.72">
-          <path d="M24,320 Q20,298 14,288 M32,320 Q36,296 42,286 M740,320 Q736,298 730,290 M748,320 Q754,300 760,292 M840,320 Q836,295 828,286 M940,320 Q945,296 954,286"/>
-        </g>
-        <g opacity="0.9">
-          <circle cx="778" cy="296" r="2.8" fill="#fef08a"/><circle cx="816" cy="290" r="2.6" fill="#f9a8d4"/>
-          <circle cx="912" cy="298" r="2.8" fill="#ffffff"/><circle cx="62" cy="298" r="2.6" fill="#fef08a"/>
+          <circle cx="42" cy="46" r="1.9" fill="#fef08a"/><circle cx="146" cy="44" r="1.7" fill="#ffffff"/>
+          <circle cx="188" cy="49" r="1.8" fill="#fbcfe8"/><circle cx="264" cy="45" r="1.9" fill="#fef08a"/>
         </g>
       </svg>`;
   }
@@ -705,6 +692,7 @@
     renderEmblem,
     lineIconSVG,
     renderMeadowBackdropSVG,
+    renderDockGrassSVG,
     renderLabCircleSVG
   };
 })();

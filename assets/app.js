@@ -3407,7 +3407,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v143</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v144</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5148,7 +5148,7 @@
       title: 'Pokedrug (Antimicrobials 46 ตัว + 5 บอสเรืองแสง)',
       area: 'เมนู Pokedrug (#/pokedrug) + ปุ่มลัดใน Drug & Bug (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'การ์ดเกม Pokedrug ครบทุกหมวด (Antibacterials, Novel BL/BLI, TB/Leprosy, Antifungals, Antivirals, Antiparasitics) รวม 46 ตัว + 5 บอสเรืองแสง + กล่อง Evolution ทุ่งหญ้าโปเกม่อนสลับ Dark/Light อิสระ + โหมดฝึกจำ 3 แบบ',
-      added: 'v143'
+      added: 'v144'
     },
     {
       key: 'pomoMiniCastle',
@@ -9069,10 +9069,11 @@
       for (let i = 0; i < 4; i++) {
         const p = recent[i];
         slots += p
-          ? `<span class="pm-side-ico" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: dark, showEmblems: false, showHalo: false })}</span>`
+          ? `<span class="pm-side-ico" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: false, showEmblems: false, showHalo: false })}</span>`
           : `<span class="pm-side-ico empty" title="ติ๊กจำยาใน Pokedrug">+</span>`;
       }
-      dock.innerHTML = `<div class="pm-side-icons">${slots}</div><div class="pm-side-meta"><strong>Pokedrug</strong><small>${st.done}/${st.total} ⤢</small></div>`;
+      const grassBg = ART.renderDockGrassSVG ? ART.renderDockGrassSVG() : '';
+      dock.innerHTML = `${grassBg}<div class="pm-side-icons">${slots}</div>`;
       return;
     }
     $('#pmSideTitle', pmSideHost).textContent = `Pokedrug Map (${st.done}/${st.total})`;
