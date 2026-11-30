@@ -228,8 +228,97 @@
       drillTotal: 0,
       drillQ: null,
       drillAnswered: null,
-      openEvo: {}
+      openEvo: {},
+      cypFilter: 'all',
+      cypSide: 'ind',
+      cypAgent: 'tb-rif',
+      cypVictim: 'warfarin'
     };
+
+    /* ===== owner draft: pmCypLab — CYP450 Inducer/Inhibitor Data, Badges & Interactive Lab ===== */
+    const CYP_FLAME_SVG = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8.5 1.5C9.5 4.2 7 5.5 7.5 7.5c.3 1.1 1.4 1.4 2.1.6.7-.8.9-1.9.7-2.8 1.9 1.4 2.8 3.4 2.5 5.6-.4 2.3-2.3 3.8-4.8 3.8-2.7 0-4.8-1.9-4.8-4.6 0-2.5 1.5-4.7 3.7-6.8.5-.5 1.1-1.2 1.6-1.8z" fill="currentColor"/></svg>';
+    const CYP_ICE_SVG = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.5v13M2.4 4.8l11.2 6.4M13.6 4.8L2.4 11.2M6.3 2.8L8 4.4l1.7-1.6M6.3 13.2L8 11.6l1.7 1.6M3.1 6.7l2-.6-.5-2.1M12.9 9.3l-2 .6.5 2.1M12.9 6.7l-2-.6.5-2.1M3.1 9.3l2 .6-.5 2.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    const CYP_AGENTS = [
+      // Inducers (CRAP GPS)
+      { id: 'tb-rif', drugId: 'tb-rif', role: 'ind', code: 'R', name: 'Rifampicin', iso: 'CYP3A4 · 2C9 · 2C19 (แรงสุด)', note: 'เร่งทำลายยาแรงที่สุด! ทำ COCs ล้มเหลว, Warfarin/CNI/HIV ART ตกฮวบ', safeAlt: 'Rifabutin (เหนี่ยวนำน้อยกว่ามาก)' },
+      { id: 'cns-cbz', drugId: 'cns-cbz', role: 'ind', code: 'C', name: 'Carbamazepine', iso: 'CYP3A4 · Auto-inducer', note: 'เร่งทำลายทั้งยาอื่น (COCs, Warfarin) และทำลายตัวเองด้วย!', safeAlt: 'Levetiracetam (ไม่ยุ่งกับ CYP)' },
+      { id: 'cns-phenytoin', drugId: 'cns-phenytoin', role: 'ind', code: 'P', name: 'Phenytoin', iso: 'CYP3A4 · 2C9', note: 'เร่งทำลาย COCs, Warfarin, Steroids, Vitamin D (กระดูกบาง)', safeAlt: 'Levetiracetam' },
+      { id: 'cns-phenobarb', drugId: 'cns-phenobarb', role: 'ind', code: 'P', name: 'Phenobarbital', iso: 'CYP3A4 · 2C9 · UGT', note: 'เร่งทำลาย Warfarin, COCs, Theophylline, Steroids', safeAlt: 'Levetiracetam' },
+      { id: 'cyp-griseo', drugId: null, role: 'ind', code: 'G', name: 'Griseofulvin', iso: 'CYP3A4 · 2C9', note: 'ยาเชื้อราที่ดันเป็น Inducer (ตรงข้ามกับ Azoles ที่เป็น Inhibitor!) ทำ Warfarin/COCs ตก', safeAlt: 'Terbinafine (ไม่เร่ง CYP)' },
+      { id: 'cyp-stjohn', drugId: null, role: 'ind', code: 'S', name: "St. John's Wort", iso: 'CYP3A4 · P-gp', note: 'สมุนไพรแก้ซึมเศร้า — ทำ COCs ล้มเหลว, Cyclosporine ตกจนสลัดอวัยวะ + เสี่ยง Serotonin syndrome', safeAlt: 'งดสมุนไพรนี้เมื่อกินยาประจำ' },
+      { id: 'cyp-alc-chr', drugId: null, role: 'ind', code: 'A', name: 'Chronic Alcohol / Smoking', iso: 'CYP2E1 (เหล้า) · CYP1A2 (บุหรี่)', note: 'เหล้าเรื้อรังเร่ง CYP2E1 → สร้าง NAPQI จาก Paracetamol พิษตับ! · บุหรี่เร่ง CYP1A2 → Theophylline/Clozapine ตก', safeAlt: 'ลดโดส Paracetamol ในคนดื่มหนัก' },
+      // Inhibitors (SICKFACES.COM + Ritonavir / Amiodarone)
+      { id: 'macro', drugId: 'macro', role: 'inh', code: 'E', name: 'Clarithromycin / Erythromycin', iso: 'CYP3A4 · P-gp', note: 'ห้ามชน Colchicine (พิษถึงตาย!) และ Statins (Rhabdomyolysis!)', safeAlt: 'Azithromycin (ไม่ยับยั้ง CYP3A4!)' },
+      { id: 'azole', drugId: 'azole', role: 'inh', code: 'K/F', name: 'Azoles (Keto / Flu / Itra / Vori)', iso: 'CYP3A4 · 2C9', note: 'เบรก CYP แรงมาก! ดัน Warfarin เลือดออก, Cyclosporine/Colchicine/Statins พิษ', safeAlt: 'Echinocandins (ไม่ยุ่ง CYP)' },
+      { id: 'metro', drugId: 'metro', role: 'inh', code: 'M', name: 'Metronidazole', iso: 'CYP2C9', note: 'ดัน Warfarin จน INR พุ่งเลือดออกง่าย (+ ห้ามกินคู่แอลกอฮอล์ Disulfiram-like)', safeAlt: 'ติดตาม INR ใกล้ชิด / ลดโดส Warfarin' },
+      { id: 'tmpsmx', drugId: 'tmpsmx', role: 'inh', code: 'S', name: 'TMP-SMX (Sulfonamides)', iso: 'CYP2C9', note: 'ดัน Warfarin จนเลือดออก + แย่งจับโปรตีน + ดัน Phenytoin/Sulfonylurea (น้ำตาลตก)', safeAlt: 'Nitrofurantoin / Cephalexin (ถ้าใช้แทนได้)' },
+      { id: 'fq', drugId: 'fq', role: 'inh', code: 'C', name: 'Ciprofloxacin', iso: 'CYP1A2', note: 'ดัน Theophylline (ชัก/ใจสั่น), Clozapine, Warfarin', safeAlt: 'Levofloxacin (ไม่ยับยั้ง CYP1A2)' },
+      { id: 'gi-ppi', drugId: 'gi-ppi', role: 'inh', code: 'O', name: 'Omeprazole / Esomeprazole', iso: 'CYP2C19', note: 'ข้อยกเว้นออกสอบ! ขวางการเปลี่ยน Prodrug Clopidogrel → เกล็ดเลือดจับตัวอุด Stent!', safeAlt: 'Pantoprazole (ไม่ยับยั้ง CYP2C19!)' },
+      { id: 'gi-h2', drugId: 'gi-h2', role: 'inh', code: 'C', name: 'Cimetidine', iso: 'Pan-CYP Inhibitor', note: 'ยับยั้ง CYP เกือบทุกตัว (Warfarin, Theophylline, Phenytoin) + ฤทธิ์ Anti-androgen (นมโต)', safeAlt: 'Famotidine (ปลอดภัย ไม่ยับยั้ง CYP!)' },
+      { id: 'tb-inh', drugId: 'tb-inh', role: 'inh', code: 'I', name: 'Isoniazid (INH)', iso: 'CYP2C9 · 2C19 · 3A4', note: 'ตรงข้าม Rifampicin! INH เป็น Inhibitor ดัน Phenytoin/CBZ/Warfarin เป็นพิษ', safeAlt: 'เช็กระดับยา Phenytoin/INR เมื่อเริ่ม INH' },
+      { id: 'cns-valproate', drugId: 'cns-valproate', role: 'inh', code: 'S', name: 'Sodium Valproate', iso: 'UGT · CYP2C9', note: 'เบรกการกำจัด Lamotrigine จนระดับพุ่ง 2 เท่า → เสี่ยง SJS/TEN รุนแรง!', safeAlt: 'ลดโดส Lamotrigine ลงครึ่งหนึ่งและไต่ช้ามาก' },
+      { id: 'covid', drugId: 'covid', role: 'inh', code: 'R', name: 'Ritonavir (Paxlovid)', iso: 'CYP3A4 (แรงที่สุด!)', note: 'ตั้งใจใช้เบรก CYP3A4 เพื่อบูสต์ยาต้านไวรัส → ห้ามชน Statins, Colchicine, Tacrolimus, Amiodarone', safeAlt: 'หยุด Statin ชั่วคราว หรือเปลี่ยนเป็น Molnupiravir/Remdesivir' },
+      { id: 'msk-cni', drugId: 'msk-cni', role: 'inh', code: 'Cy', name: 'Cyclosporine', iso: 'CYP3A4 · P-gp', note: 'เป็นทั้งเหยื่อและตัวยับยั้ง P-gp → ห้ามชน Colchicine/Statins', safeAlt: 'ปรับโดสและเจาะระดับยาใกล้ชิด' },
+      { id: 'cns-ssri', drugId: 'cns-ssri', role: 'inh', code: 'SSRI', name: 'Fluoxetine / Paroxetine / Fluvoxamine', iso: 'CYP2D6 · 1A2', note: 'เบรก CYP2D6 → ลดฤทธิ์ Tamoxifen/Codeine (Prodrug!) · Fluvoxamine ดัน Theophylline', safeAlt: 'Sertraline / Escitalopram (ชนยาน้อยสุด)' },
+      { id: 'cyp-amio', drugId: null, role: 'inh', code: 'A', name: 'Amiodarone / Grapefruit / Acute Alcohol', iso: 'CYP3A4 · 2C9 · 2D6', note: 'Amiodarone ดัน Warfarin/Digoxin พิษ (ลดโดส 30–50%) · น้ำเกรปฟรุตเบรก CYP3A4 ที่ลำไส้ → Statins/CCB พิษ', safeAlt: 'ลดโดส Warfarin/Digoxin ทันทีเมื่อเริ่ม Amiodarone' }
+    ];
+    const CYP_BY_DRUG = {};
+    CYP_AGENTS.forEach(a => { if (a.drugId) CYP_BY_DRUG[a.drugId] = a; });
+
+    const CYP_VICTIMS = [
+      {
+        id: 'warfarin', name: 'Warfarin', tag: 'CYP2C9 · Narrow TI', drugId: null, isProdrug: false,
+        indEffect: 'INR ตก ↓ → เลือดแข็งตัวเกิดลิ่มเลือดอุดตัน (DVT / Stroke / Valve thrombosis)',
+        inhEffect: 'INR พุ่ง ↑ → เลือดออกรุนแรง (GI bleed / เลือดออกในสมอง!)',
+        topInd: ['tb-rif', 'cns-cbz', 'cns-phenytoin', 'cns-phenobarb', 'cyp-griseo'],
+        topInh: ['metro', 'tmpsmx', 'azole', 'gi-h2', 'cyp-amio', 'tb-inh']
+      },
+      {
+        id: 'cocs', name: 'COCs (ยาคุม)', tag: 'CYP3A4 · เสี่ยงท้อง', drugId: 'repro-cocs', isProdrug: false,
+        indEffect: 'ระดับ Estrogen/Progestin ตก ↓ → เลือดออกกะปริดกะปรอย + ตั้งครรภ์ไม่พึงประสงค์! (ออกสอบบ่อยมาก)',
+        inhEffect: 'ระดับ Estrogen สูงขึ้น ↑ → คลื่นไส้ คัดตึงเต้านม เสี่ยงลิ่มเลือด VTE เพิ่มขึ้น',
+        topInd: ['tb-rif', 'cns-cbz', 'cns-phenytoin', 'cns-phenobarb', 'cyp-griseo', 'cyp-stjohn'],
+        topInh: ['azole', 'macro', 'covid', 'cyp-amio']
+      },
+      {
+        id: 'colch-statin', name: 'Colchicine / Statins', tag: 'CYP3A4 · P-gp', drugId: 'msk-colchicine', isProdrug: false,
+        indEffect: 'ระดับยาตก ↓ → คุมเกาต์ / ลดไขมันไม่ได้ผล (ต้องปรับเพิ่มขนาดหรือเปลี่ยนตัว)',
+        inhEffect: 'ระดับยาพุ่ง ↑ → Colchicine พิษถึงตาย (กดไขกระดูก/อวัยวะล้มเหลว) · Statin เกิด Rhabdomyolysis!',
+        topInd: ['tb-rif', 'cns-cbz', 'cns-phenytoin', 'cyp-stjohn'],
+        topInh: ['macro', 'azole', 'msk-cni', 'covid', 'cyp-amio']
+      },
+      {
+        id: 'cni', name: 'Cyclosporine / Tacrolimus', tag: 'CYP3A4 · ปลูกถ่ายอวัยวะ', drugId: 'msk-cni', isProdrug: false,
+        indEffect: 'ระดับยากดภูมิตก ↓ → ร่างกายสลัดอวัยวะปลูกถ่าย (Acute Graft Rejection!)',
+        inhEffect: 'ระดับยาพุ่ง ↑ → พิษต่อไตเฉียบพลัน (Nephrotoxicity), มือสั่น, ความดันพุ่ง, ชัก',
+        topInd: ['tb-rif', 'cns-cbz', 'cns-phenytoin', 'cns-phenobarb', 'cyp-stjohn'],
+        topInh: ['azole', 'macro', 'covid', 'cyp-amio']
+      },
+      {
+        id: 'theo-pheny', name: 'Theophylline / Phenytoin', tag: 'CYP1A2 / 2C9 · ชัก', drugId: 'resp-theophylline', isProdrug: false,
+        indEffect: 'ระดับยาตก ↓ → หอบหืดกำเริบ (คนสูบบุหรี่ต้องเพิ่มโดส Theophylline!) หรือชักซ้ำ',
+        inhEffect: 'ระดับยาพุ่ง ↑ → Theophylline ใจสั่น/ชัก/Arrhythmia · Phenytoin ตากระตุก เดินเซ (Ataxia/Nystagmus)',
+        topInd: ['tb-rif', 'cns-phenobarb', 'cyp-alc-chr'],
+        topInh: ['fq', 'macro', 'gi-h2', 'tb-inh', 'cns-ssri']
+      },
+      {
+        id: 'clopidogrel', name: 'Clopidogrel (ข้อยกเว้น Prodrug!)', tag: 'CYP2C19 · ต้องปลุกฤทธิ์', drugId: null, isProdrug: true,
+        indEffect: 'เปลี่ยนเป็น Active form เร็วขึ้น ↑ → ฤทธิ์ต้านเกล็ดเลือดแรงขึ้น เสี่ยงเลือดออกง่ายขึ้น',
+        inhEffect: '⚠️ กลับหัว! เพราะเป็น Prodrug → เจอ Omeprazole/CYP2C19 Inhibitor จะเปลี่ยนเป็นตัวออกฤทธิ์ไม่ได้ → ลิ่มเลือดอุด Stent!',
+        topInd: ['tb-rif', 'cyp-stjohn'],
+        topInh: ['gi-ppi', 'azole', 'tb-inh', 'cns-ssri']
+      }
+    ];
+
+    function cypBadgeHTML(drugId) {
+      if (!ctx.cypLab) return '';
+      const info = CYP_BY_DRUG[drugId];
+      if (!info) return '';
+      return info.role === 'ind'
+        ? `<span class="pm-cyp-badge is-ind" title="CYP Inducer (${esc(info.iso)}): ${esc(info.note)}">${CYP_FLAME_SVG} CYP↑</span>`
+        : `<span class="pm-cyp-badge is-inh" title="CYP Inhibitor (${esc(info.iso)}): ${esc(info.note)}">${CYP_ICE_SVG} CYP↓</span>`;
+    }
 
     /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
     const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId'];
@@ -306,6 +395,7 @@
         <div class="pm-card ${m ? 'mastered' : ''} ${st ? 'starred' : ''}" data-open-id="${p.id}" style="--sec-color:${sec.color};--card-accent:linear-gradient(90deg,${sec.color},#38bdf8)">
           <div class="pm-card-top">
             <span class="pm-card-num">#${esc(p.num)}</span>
+            ${cypBadgeHTML(p.id)}
             ${m ? '<span class="pm-card-check" title="จำได้แล้ว">✓</span>' : ''}
             ${ctx.starMode ? `<button type="button" class="pm-card-star ${st ? 'is-on' : ''}" data-star-id="${p.id}" title="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}" aria-label="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}">${st ? '★' : '☆'}</button>` : ''}
             <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: true })}</div>
@@ -450,6 +540,10 @@
         if (ui.mastery === 'done' && !isMastered(p.id)) return false;
         if (ui.mastery === 'todo' && isMastered(p.id)) return false;
         if (ui.mastery === 'star' && !isStarred(p.id)) return false;
+        if (ctx.cypLab && ui.cypFilter !== 'all') {
+          const ci = CYP_BY_DRUG[p.id];
+          if (!ci || ci.role !== ui.cypFilter) return false;
+        }
         if (ui.organ !== 'all' && !(p.emblems || []).some(e => D.SE_EMBLEMS[e.type]?.organ === ui.organ)) return false;
         if (q && ![p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.pearls, ...(p.kills || []), ...(p.traps || [])].join(' ').toLowerCase().includes(q)) return false;
         return true;
@@ -489,6 +583,9 @@
         </div>
         <div class="pm-chip-row">
           ${ctx.starMode ? `<button type="button" class="pm-chip pm-chip-star ${ui.mastery === 'star' ? 'active' : ''}" id="pmChipStar">★ ติดดาวไว้ทวน (${D.PHARMAMONS.filter(p => isStarred(p.id)).length})</button>` : ''}
+          ${ctx.cypLab ? `
+            <button type="button" class="pm-chip pm-chip-cyp-ind ${ui.cypFilter === 'ind' ? 'active' : ''}" data-cyp-f="ind">${CYP_FLAME_SVG} CYP↑ Inducer (${D.PHARMAMONS.filter(p => CYP_BY_DRUG[p.id]?.role === 'ind').length})</button>
+            <button type="button" class="pm-chip pm-chip-cyp-inh ${ui.cypFilter === 'inh' ? 'active' : ''}" data-cyp-f="inh">${CYP_ICE_SVG} CYP↓ Inhibitor (${D.PHARMAMONS.filter(p => CYP_BY_DRUG[p.id]?.role === 'inh').length})</button>` : ''}
           <button type="button" class="pm-chip ${ui.subGroup === 'all' ? 'active' : ''}" data-sub="all">ทุกโซนย่อย (${list.length})</button>
           ${SECTORS.map(s => `<button type="button" class="pm-chip ${ui.subGroup === s.id ? 'active' : ''}" data-sub="${s.id}">${esc(s.short)}</button>`).join('')}
         </div>
@@ -783,6 +880,14 @@
             ${evo}
           </div>
           <div class="pm-v2-info">
+            ${ctx.cypLab && CYP_BY_DRUG[p.id] ? (() => {
+              const ci = CYP_BY_DRUG[p.id];
+              return `<div class="pm-stat-panel pm-cyp-modal-box ${ci.role === 'ind' ? 'is-ind' : 'is-inh'}">
+                <strong style="display:flex;align-items:center;gap:5px">${ci.role === 'ind' ? CYP_FLAME_SVG + ' CYP Inducer (เร่งทำลายยา → ยาเหยื่อจืด)' : CYP_ICE_SVG + ' CYP Inhibitor (เบรกเอนไซม์ → ยาเหยื่อพุ่งเป็นพิษ)'}</strong>
+                <div style="font-size:.74rem;opacity:.88;margin-top:3px">${esc(ci.iso)} · ${esc(ci.note)}</div>
+                <div style="font-size:.72rem;opacity:.78;margin-top:3px"><strong>ทางเลือกปลอดภัย:</strong> ${esc(ci.safeAlt)}</div>
+              </div>`;
+            })() : ''}
             <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
             <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
             <div class="pm-modal-acts">
@@ -848,6 +953,166 @@
         </div>`;
     }
 
+    function renderCypTab() {
+      const agents = CYP_AGENTS.filter(a => a.role === ui.cypSide);
+      let agent = CYP_AGENTS.find(a => a.id === ui.cypAgent && a.role === ui.cypSide) || agents[0];
+      ui.cypAgent = agent.id;
+      const victim = CYP_VICTIMS.find(v => v.id === ui.cypVictim) || CYP_VICTIMS[0];
+      ui.cypVictim = victim.id;
+
+      const isInd = agent.role === 'ind';
+      const isProdrugTrap = victim.isProdrug && !isInd;
+      const meterPct = victim.isProdrug
+        ? (isInd ? 82 : 14)
+        : (isInd ? 16 : 92);
+      const meterCls = victim.isProdrug
+        ? (isInd ? 'is-high' : 'is-prodrug')
+        : (isInd ? 'is-low' : 'is-high');
+      const meterLabel = victim.isProdrug
+        ? (isInd ? 'Active form พุ่งขึ้น ↑ (เสี่ยงเลือดออก)' : '⚠️ Prodrug ไม่ถูกปลุกฤทธิ์! (ยาจืด / อุด Stent!)')
+        : (isInd ? '↓ ระดับยาเหยื่อตกฮวบ! (ไม่ได้ผล / ล้มเหลว)' : '↑ ระดับยาเหยื่อพุ่งทะลุขีดแดง! (เป็นพิษรุนแรง)');
+      const outcomeText = isInd ? victim.indEffect : victim.inhEffect;
+      const agentDrug = agent.drugId ? D.byId[agent.drugId] : null;
+      const victimDrug = victim.drugId ? D.byId[victim.drugId] : null;
+
+      const renderMiniChip = id => {
+        const a = CYP_AGENTS.find(x => x.id === id);
+        if (!a) return '';
+        const p = a.drugId ? D.byId[a.drugId] : null;
+        return `
+          <button type="button" class="pm-cyp-mini ${a.role === 'ind' ? 'is-ind' : 'is-inh'}" ${p ? `data-open-id="${p.id}"` : `data-cyp-pick="${a.id}"`} title="${esc(a.name)} — ${esc(a.note)}">
+            ${p ? `<span class="pm-cyp-mini-svg">${ART.renderPharmamonSVG(p, { isDark: true, showEmblems: false, showHalo: false })}</span>` : `<span class="pm-cyp-mini-ltr">${esc(a.code)}</span>`}
+            <span>${esc(a.name)}</span>
+          </button>`;
+      };
+
+      return `
+        <div class="pm-cyp-wrap">
+          <!-- Section 1: CYP Arena — ห้องผสมยา -->
+          <section class="pm-cyp-card">
+            <div class="pm-cyp-hd">
+              <div>
+                <h2 class="pm-cyp-title">CYP450 Arena · ห้องผสมยา (Inducer vs Inhibitor)</h2>
+                <div class="pm-cyp-sub">เลือก <b>ตัวกระทำ (ฝั่งไฟ / น้ำแข็ง)</b> คู่กับ <b>ยาเหยื่อ</b> เพื่อดูว่าเกจระดับยาพุ่งเป็นพิษหรือดิ่งจนไม่ได้ผล</div>
+              </div>
+              <div class="pm-cyp-side-sw">
+                <button type="button" class="pm-cyp-sw-btn is-ind ${ui.cypSide === 'ind' ? 'active' : ''}" data-cyp-side="ind">${CYP_FLAME_SVG} เร่งเครื่อง Inducers (CRAP GPS)</button>
+                <button type="button" class="pm-cyp-sw-btn is-inh ${ui.cypSide === 'inh' ? 'active' : ''}" data-cyp-side="inh">${CYP_ICE_SVG} เบรกเอนไซม์ Inhibitors (SICKFACES.COM)</button>
+              </div>
+            </div>
+
+            <div class="pm-cyp-step-lbl">1. เลือกตัวกระทำ (${ui.cypSide === 'ind' ? '🔥 เตาไฟเร่งเผายา → ยาเหยื่อจืด' : '🧊 น้ำแข็งเบรกเอนไซม์ → ยาเหยื่อคั่งเป็นพิษ'})</div>
+            <div class="pm-cyp-agent-grid">
+              ${agents.map(a => {
+                const p = a.drugId ? D.byId[a.drugId] : null;
+                return `
+                  <button type="button" class="pm-cyp-agent ${a.role === 'ind' ? 'is-ind' : 'is-inh'} ${a.id === agent.id ? 'active' : ''}" data-cyp-agent="${a.id}">
+                    <span class="pm-cyp-code">${esc(a.code)}</span>
+                    ${p ? `<span class="pm-cyp-av">${ART.renderPharmamonSVG(p, { isDark: true, showEmblems: false, showHalo: false })}</span>` : `<span class="pm-cyp-av is-icon">${a.role === 'ind' ? CYP_FLAME_SVG : CYP_ICE_SVG}</span>`}
+                    <span class="pm-cyp-aname">${esc(a.name)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            <div class="pm-cyp-step-lbl" style="margin-top:12px">2. เลือกยาเหยื่อ (6 Substrates ออกสอบบ่อย)</div>
+            <div class="pm-cyp-victim-row">
+              ${CYP_VICTIMS.map(v => `
+                <button type="button" class="pm-cyp-vbtn ${v.id === victim.id ? 'active' : ''} ${v.isProdrug ? 'is-prodrug' : ''}" data-cyp-victim="${v.id}">
+                  <strong>${esc(v.name)}</strong>
+                  <span>${esc(v.tag)}</span>
+                </button>`).join('')}
+            </div>
+
+            <!-- Live Result Stage -->
+            <div class="pm-cyp-stage ${meterCls}">
+              <div class="pm-cyp-versus">
+                <div class="pm-cyp-actor">
+                  ${agentDrug
+                    ? `<button type="button" class="pm-cyp-actor-art" data-open-id="${agentDrug.id}" title="คลิกดูการ์ด ${esc(agentDrug.name)}">${ART.renderPharmamonSVG(agentDrug, { isDark: true, showEmblems: false, showHalo: false })}</button>`
+                    : `<div class="pm-cyp-actor-art is-badge">${isInd ? CYP_FLAME_SVG : CYP_ICE_SVG}</div>`}
+                  <div class="pm-cyp-actor-lbl">${esc(agent.name)}</div>
+                  <div class="pm-cyp-actor-sub">${isInd ? 'CYP↑ Inducer' : 'CYP↓ Inhibitor'} · ${esc(agent.iso)}</div>
+                </div>
+                <div class="pm-cyp-plus">${isInd ? '+ 🔥' : '+ 🧊'}</div>
+                <div class="pm-cyp-actor">
+                  ${victimDrug
+                    ? `<button type="button" class="pm-cyp-actor-art" data-open-id="${victimDrug.id}" title="คลิกดูการ์ด ${esc(victimDrug.name)}">${ART.renderPharmamonSVG(victimDrug, { isDark: true, showEmblems: false, showHalo: false })}</button>`
+                    : `<div class="pm-cyp-actor-art is-badge is-victim">🎯</div>`}
+                  <div class="pm-cyp-actor-lbl">${esc(victim.name)}</div>
+                  <div class="pm-cyp-actor-sub">${esc(victim.tag)}</div>
+                </div>
+              </div>
+
+              <div class="pm-cyp-meter-box">
+                <div class="pm-cyp-meter-top">
+                  <span>เกจระดับยาเหยื่อในเลือด</span>
+                  <strong>${meterLabel}</strong>
+                </div>
+                <div class="pm-cyp-meter-track">
+                  <div class="pm-cyp-meter-zone is-lo">ต่ำ (จืด)</div>
+                  <div class="pm-cyp-meter-zone is-ok">ช่วงรักษา</div>
+                  <div class="pm-cyp-meter-zone is-hi">สูง (เป็นพิษ!)</div>
+                  <div class="pm-cyp-meter-pin" style="left:${meterPct}%"></div>
+                </div>
+              </div>
+
+              <div class="pm-cyp-outcome">
+                <div><strong>ผลทางคลินิก:</strong> ${esc(outcomeText)}</div>
+                <div style="margin-top:5px"><strong>จุดจำตัวกระทำ (${esc(agent.name)}):</strong> ${esc(agent.note)}</div>
+                <div style="margin-top:5px;color:#5eead4"><strong>✓ ทางเลือกปลอดภัยกว่า:</strong> ${esc(agent.safeAlt)}</div>
+                ${isProdrugTrap ? `<div class="pm-cyp-trap-note">จำแม่น ๆ: <b>Clopidogrel</b> และ <b>Codeine / Tamoxifen</b> เป็น <b>Prodrug</b> ต้องพึ่ง CYP ปลุกฤทธิ์ → เจอ Inhibitor ฤทธิ์จะ <b>ลดลง</b> (ตรงข้ามยาอื่น!)</div>` : ''}
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: กระดาน 6 ยาเหยื่อออกสอบบ่อย -->
+          <section class="pm-cyp-card">
+            <div class="pm-cyp-hd">
+              <div>
+                <h2 class="pm-cyp-title">กระดาน 6 ยาเหยื่อออกสอบบ่อย (Substrate Victim Board)</h2>
+                <div class="pm-cyp-sub">คลิกที่ตัวโปเกม่อนคู่กรณีเพื่อเปิดการ์ดยาได้ทันที — ฝั่งซ้าย 🔥 ทำยาจืด · ฝั่งขวา 🧊 ทำยาเป็นพิษ</div>
+              </div>
+            </div>
+            <div class="pm-cyp-board">
+              ${CYP_VICTIMS.map(v => `
+                <div class="pm-cyp-vrow ${v.id === victim.id ? 'is-focus' : ''} ${v.isProdrug ? 'is-prodrug' : ''}">
+                  <div class="pm-cyp-vrow-hd">
+                    <div>
+                      <strong>${esc(v.name)}</strong>
+                      <span class="pm-cyp-vtag">${esc(v.tag)}</span>
+                    </div>
+                    <button type="button" class="pm-map-act" data-cyp-victim="${v.id}">ลองผสมใน Arena ↑</button>
+                  </div>
+                  <div class="pm-cyp-vrow-cols">
+                    <div class="pm-cyp-vcol is-ind">
+                      <div class="pm-cyp-vcol-lbl">${CYP_FLAME_SVG} ชน Inducers → ${v.isProdrug ? 'Active form สูงขึ้น' : 'ยาจืด / ไม่ได้ผล'}</div>
+                      <div class="pm-cyp-vcol-txt">${esc(v.indEffect)}</div>
+                      <div class="pm-cyp-mini-list">${v.topInd.map(renderMiniChip).join('')}</div>
+                    </div>
+                    <div class="pm-cyp-vcol is-inh">
+                      <div class="pm-cyp-vcol-lbl">${CYP_ICE_SVG} ชน Inhibitors → ${v.isProdrug ? '⚠️ Prodrug ไม่ทำงาน!' : 'ยาพุ่งเป็นพิษ!'}</div>
+                      <div class="pm-cyp-vcol-txt">${esc(v.inhEffect)}</div>
+                      <div class="pm-cyp-mini-list">${v.topInh.map(renderMiniChip).join('')}</div>
+                    </div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <!-- Section 3: สูตรท่องจำด่วน -->
+          <section class="pm-cyp-card pm-cyp-cheat">
+            <div class="pm-cyp-cheat-col is-ind">
+              <strong>${CYP_FLAME_SVG} สูตร Inducers = "CRAP GPS" (เร่งเผายา → ยาเหยื่อตก!)</strong>
+              <div><b>C</b>arbamazepine · <b>R</b>ifampicin · <b>A</b>lcohol (เรื้อรัง) · <b>P</b>henytoin · <b>G</b>riseofulvin · <b>P</b>henobarbital · <b>S</b>t. John's Wort (+ Smoking)</div>
+            </div>
+            <div class="pm-cyp-cheat-col is-inh">
+              <strong>${CYP_ICE_SVG} สูตร Inhibitors = "SICKFACES.COM" (เบรกเอนไซม์ → ยาเหยื่อเป็นพิษ!)</strong>
+              <div><b>S</b>odium valproate · <b>I</b>soniazid · <b>C</b>imetidine · <b>K</b>etoconazole · <b>F</b>luconazole · <b>A</b>lcohol (เฉียบพลัน) · <b>C</b>iprofloxacin · <b>E</b>rythromycin/Clarithro · <b>S</b>ulfonamides (TMP-SMX) · <b>C</b>yclosporine · <b>O</b>meprazole · <b>M</b>etronidazole (+ Ritonavir, Amiodarone, Grapefruit)</div>
+            </div>
+          </section>
+        </div>`;
+    }
+
     function paint() {
       const st = masteryStats();
       let content = '';
@@ -855,6 +1120,7 @@
       else if (ui.tab === 'dex') content = renderDexTab();
       else if (ui.tab === 'evo') content = renderEvoTab();
       else if (ui.tab === 'bosses') content = renderBossesTab();
+      else if (ui.tab === 'cyp' && ctx.cypLab) content = renderCypTab();
       else content = renderDrillTab();
 
       container.innerHTML = `
@@ -880,6 +1146,7 @@
             <button class="pm-tab ${ui.tab === 'dex' ? 'active' : ''}" data-tab="dex">Pokedrug Dex (${D.PHARMAMONS.length})</button>
             <button class="pm-tab ${ui.tab === 'evo' ? 'active' : ''}" data-tab="evo">Evolution Tree (${D.EVO_CHAINS.length})</button>
             <button class="pm-tab ${ui.tab === 'bosses' ? 'active' : ''}" data-tab="bosses">Villains · Tag-Team · Rivals</button>
+            ${ctx.cypLab ? `<button class="pm-tab pm-tab-cyp ${ui.tab === 'cyp' ? 'active' : ''}" data-tab="cyp">${CYP_FLAME_SVG} CYP450 Lab</button>` : ''}
             <button class="pm-tab ${ui.tab === 'drill' ? 'active' : ''}" data-tab="drill">Active Recall Drills</button>
           </div>
 
@@ -902,6 +1169,26 @@
       };
       const cs = container.querySelector('#pmChipStar');
       if (cs) cs.onclick = () => { ui.mastery = ui.mastery === 'star' ? 'all' : 'star'; paint(); };
+      container.querySelectorAll('[data-cyp-f]').forEach(b => b.onclick = () => {
+        ui.cypFilter = ui.cypFilter === b.dataset.cypF ? 'all' : b.dataset.cypF;
+        paint();
+      });
+      container.querySelectorAll('[data-cyp-side]').forEach(b => b.onclick = () => {
+        ui.cypSide = b.dataset.cypSide;
+        paint();
+      });
+      container.querySelectorAll('[data-cyp-agent]').forEach(b => b.onclick = () => {
+        ui.cypAgent = b.dataset.cypAgent;
+        paint();
+      });
+      container.querySelectorAll('[data-cyp-victim]').forEach(b => b.onclick = () => {
+        ui.cypVictim = b.dataset.cypVictim;
+        paint();
+      });
+      container.querySelectorAll('[data-cyp-pick]').forEach(b => b.onclick = () => {
+        const a = CYP_AGENTS.find(x => x.id === b.dataset.cypPick);
+        if (a) { ui.cypSide = a.role; ui.cypAgent = a.id; paint(); }
+      });
       container.querySelectorAll('[data-star-id]').forEach(b => b.onclick = e => {
         e.stopPropagation();
         toggleStar(b.dataset.starId);

@@ -1768,26 +1768,25 @@ body.draft-mac15-fix.focus.has-pm-dock:not(.has-chtree):not(.has-chtree-mini) .a
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.86;
-  filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.48)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.34));
-  animation: pmHdFloat 3.6s ease-in-out infinite;
-  transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+  opacity: 0.92;
+  filter: none;
+  animation: none;
+  transition: transform 0.16s ease, opacity 0.16s ease;
 }
 [data-theme="light"] .pm-hd-mon {
-  opacity: 0.92;
-  filter: drop-shadow(0 0 6px rgba(13, 148, 136, 0.36)) drop-shadow(0 2px 4px rgba(15, 23, 42, 0.18));
+  opacity: 0.95;
+  filter: none;
 }
 .pm-hd-mon:hover,
 .pm-hd-mon:focus-visible {
   opacity: 1;
-  transform: scale(1.28) translateY(-3px);
-  animation-play-state: paused;
-  filter: drop-shadow(0 0 11px rgba(94, 234, 212, 0.92)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.42));
+  transform: scale(1.18);
+  filter: none;
   outline: none;
 }
 [data-theme="light"] .pm-hd-mon:hover,
 [data-theme="light"] .pm-hd-mon:focus-visible {
-  filter: drop-shadow(0 0 10px rgba(13, 148, 136, 0.72)) drop-shadow(0 4px 8px rgba(15, 23, 42, 0.24));
+  filter: none;
 }
 .pm-hd-mon svg {
   width: 100%;

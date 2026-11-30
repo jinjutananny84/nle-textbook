@@ -5272,6 +5272,7 @@
             focusDrugId: params.get('drug') || '',
             modalV2: draftOn('pmModalVScroll'),
             starMode: draftOn('pmStarBookmark'),
+            cypLab: draftOn('pmCypLab'),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
         } else {
@@ -5422,6 +5423,13 @@
       area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
       added: 'v153'
+    },
+    {
+      key: 'pmCypLab',
+      title: 'CYP450 Lab (ห้องผสมยา Inducer/Inhibitor + กระดาน 6 ยาเหยื่อ + ป้ายธาตุ CYP↑/CYP↓ บนการ์ด)',
+      area: 'หน้า Pokedrug (แท็บ CYP450 Lab + การ์ดยา & ตัวกรอง Dex) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เพิ่มป้ายธาตุ CYP↑ (Inducer) / CYP↓ (Inhibitor) บนการ์ดยาและหน้ารายละเอียด + ปุ่มกรองด่วนใน Dex + แท็บใหม่ CYP450 Lab ที่มีห้องผสมยาแสดงเกจระดับยา (รวมข้อยกเว้น Prodrug Clopidogrel) และกระดาน 6 ยาเหยื่อออกสอบบ่อย',
+      added: 'v166'
     },
     {
       key: 'pmStarBookmark',
@@ -9530,7 +9538,7 @@
     if (SP.kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
-        state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'),
+        state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'), cypLab: draftOn('pmCypLab'),
         focusDrugId: targetDrugId,
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });
