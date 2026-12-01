@@ -1,4 +1,4 @@
-/* Doctor Mode — 2-Col Compact Horizontal ID Grid + Click-to-Open Full 3-Zone Clinical ID Detail */
+/* Doctor Mode — 3-Col Compact Horizontal ID Grid + 3-Level Review Aura/Wings + Click-to-Open Full 3-Zone Clinical ID Detail */
 (function () {
   'use strict';
 
@@ -6,6 +6,91 @@
     return String(s || '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+  }
+
+  /* 3-Level Review Overlays: Lv1 = soft pastel rainbow aura, Lv2 = rainbow + extra winks, Lv3 = feathered angel wings + golden halo */
+  function reviewOverlayHTML(lv, kind, uid, isChild) {
+    if (!lv || lv < 1) return '';
+    const isPortrait = kind === 'portrait';
+    const aura = `<div class="dm-rev-aura dm-rev-aura-${lv}" aria-hidden="true"></div>`;
+    const haloY = isPortrait ? 19 : (isChild ? 84 : 42);
+    const wingY = isChild ? 156 : 122;
+
+    if (isPortrait) {
+      let s = '';
+      if (lv >= 2) {
+        s += `<g>
+          <path class="dm-wink-fast" d="M24,32 l2.2,5.6 l5.6,2.2 l-5.6,2.2 l-2.2,5.6 l-2.2,-5.6 l-5.6,-2.2 l5.6,-2.2 Z" fill="#fde047" style="animation-delay:0s"/>
+          <path class="dm-wink-fast" d="M136,36 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 Z" fill="#5eead4" style="animation-delay:.6s"/>
+          <path class="dm-wink-fast" d="M22,146 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 Z" fill="#f472b6" style="animation-delay:1.2s"/>
+          <path class="dm-wink-fast" d="M138,150 l2.2,5.5 l5.5,2.2 l-5.5,2.2 l-2.2,5.5 l-2.2,-5.5 l-5.5,-2.2 l5.5,-2.2 Z" fill="#a78bfa" style="animation-delay:1.7s"/>
+          <circle class="dm-wink-fast" cx="122" cy="22" r="2.2" fill="#38bdf8" style="animation-delay:.3s"/>
+        </g>`;
+      }
+      if (lv >= 3) {
+        s += `<g class="dm-angel-halo" filter="url(#dm-hgl-${uid})">
+          <ellipse cx="80" cy="${haloY}" rx="28" ry="6.2" fill="none" stroke="#fde047" stroke-width="3.8" opacity="0.96"/>
+          <ellipse cx="80" cy="${haloY}" rx="28" ry="6.2" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.95"/>
+        </g>`;
+      }
+      return aura + (s ? `<svg class="dm-rev-over" viewBox="0 0 160 200" aria-hidden="true"><defs><filter id="dm-hgl-${uid}" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${s}</svg>` : '');
+    }
+
+    const vb = kind === 'mini' ? '26 30 148 242' : '0 0 200 274';
+    let s = '';
+    if (lv >= 3) {
+      s += `<g filter="url(#dm-hgl-${uid})">
+        <g class="dm-wing-l" style="transform-origin:86px ${wingY + 10}px">
+          <path d="M84,${wingY} C52,${wingY - 26} 28,${wingY - 30} 22,${wingY - 12} C18,${wingY + 2} 34,${wingY + 14} 52,${wingY + 18} C36,${wingY + 21} 28,${wingY + 32} 37,${wingY + 39} C46,${wingY + 46} 64,${wingY + 38} 80,${wingY + 26} Z" fill="url(#dm-wg-${uid})" opacity="0.88"/>
+          <path d="M82,${wingY + 5} C58,${wingY - 14} 40,${wingY - 16} 36,${wingY - 4} C34,${wingY + 6} 47,${wingY + 14} 62,${wingY + 18} C51,${wingY + 21} 47,${wingY + 28} 54,${wingY + 33} C61,${wingY + 36} 72,${wingY + 30} 80,${wingY + 22} Z" fill="#ffffff" opacity="0.65"/>
+        </g>
+        <g class="dm-wing-r" style="transform-origin:114px ${wingY + 10}px">
+          <path d="M116,${wingY} C148,${wingY - 26} 172,${wingY - 30} 178,${wingY - 12} C182,${wingY + 2} 166,${wingY + 14} 148,${wingY + 18} C164,${wingY + 21} 172,${wingY + 32} 163,${wingY + 39} C154,${wingY + 46} 136,${wingY + 38} 120,${wingY + 26} Z" fill="url(#dm-wg-${uid})" opacity="0.88"/>
+          <path d="M118,${wingY + 5} C142,${wingY - 14} 160,${wingY - 16} 164,${wingY - 4} C166,${wingY + 6} 153,${wingY + 14} 138,${wingY + 18} C149,${wingY + 21} 153,${wingY + 28} 146,${wingY + 33} C139,${wingY + 36} 128,${wingY + 30} 120,${wingY + 22} Z" fill="#ffffff" opacity="0.65"/>
+        </g>
+      </g>
+      <g class="dm-angel-halo" filter="url(#dm-hgl-${uid})">
+        <ellipse cx="100" cy="${haloY}" rx="22" ry="5.5" fill="none" stroke="#fde047" stroke-width="3.8" opacity="0.98"/>
+        <ellipse cx="100" cy="${haloY}" rx="22" ry="5.5" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.96"/>
+      </g>`;
+    }
+    if (lv >= 2) {
+      s += `<g>
+        <path class="dm-wink-fast" d="M44,68 l2.4,6 l6,2.4 l-6,2.4 l-2.4,6 l-2.4,-6 l-6,-2.4 l6,-2.4 Z" fill="#fde047" style="animation-delay:0s"/>
+        <path class="dm-wink-fast" d="M156,74 l2.2,5.6 l5.6,2.2 l-5.6,2.2 l-2.2,5.6 l-2.2,-5.6 l-5.6,-2.2 l5.6,-2.2 Z" fill="#5eead4" style="animation-delay:.5s"/>
+        <path class="dm-wink-fast" d="M34,126 l2.1,5.2 l5.2,2.1 l-5.2,2.1 l-2.1,5.2 l-2.1,-5.2 l-5.2,-2.1 l5.2,-2.1 Z" fill="#f472b6" style="animation-delay:1s"/>
+        <path class="dm-wink-fast" d="M166,132 l2.3,5.8 l5.8,2.3 l-5.8,2.3 l-2.3,5.8 l-2.3,-5.8 l-5.8,-2.3 l5.8,-2.3 Z" fill="#a78bfa" style="animation-delay:1.5s"/>
+        <path class="dm-wink-fast" d="M46,192 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 Z" fill="#38bdf8" style="animation-delay:.8s"/>
+        <path class="dm-wink-fast" d="M154,196 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 Z" fill="#fb7185" style="animation-delay:1.35s"/>
+        <path class="dm-wink-fast" d="M72,48 l1.6,4 l4,1.6 l-4,1.6 l-1.6,4 l-1.6,-4 l-4,-1.6 l4,-1.6 Z" fill="#6ee7b7" style="animation-delay:.3s"/>
+        <path class="dm-wink-fast" d="M130,50 l1.6,4 l4,1.6 l-4,1.6 l-1.6,4 l-1.6,-4 l-4,-1.6 l4,-1.6 Z" fill="#fde047" style="animation-delay:1.85s"/>
+        <circle class="dm-wink-fast" cx="62" cy="164" r="2.4" fill="#f9a8d4" style="animation-delay:1.1s"/>
+        <circle class="dm-wink-fast" cx="138" cy="166" r="2.4" fill="#7dd3fc" style="animation-delay:.6s"/>
+      </g>`;
+    }
+    return aura + (s ? `<svg class="dm-rev-over" viewBox="${vb}" aria-hidden="true"><defs>
+      <linearGradient id="dm-wg-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="52%" stop-color="#e0f2fe"/>
+        <stop offset="100%" stop-color="#fde68a"/>
+      </linearGradient>
+      <filter id="dm-hgl-${uid}" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="2.6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter></defs>${s}</svg>` : '');
+  }
+
+  function renderReviewDots(cardId, lv, compact) {
+    const tips = [
+      'ทวนรอบ 1: แสงสายรุ้งอ่อน',
+      'ทวนรอบ 2: แสงสายรุ้ง + วิบวับเพิ่มขึ้น',
+      'ทวนรอบ 3: ปีกและวงแหวนนางฟ้า'
+    ];
+    return `<div class="dm-rev-dots${compact ? ' is-sm' : ''}" title="ติ๊กทวน 3 รอบ (กดซ้ำเพื่อลดรอบ)">
+      ${[1, 2, 3].map(n => `
+        <button type="button" class="dm-rev-dot dm-rev-dot-${n}${lv >= n ? ' on' : ''}" data-rev-set="${esc(cardId)}|${n}" title="${tips[n - 1]}" aria-label="${tips[n - 1]}">${n === 3 && lv >= 3 ? '✦' : (lv >= n ? '✓' : n)}</button>
+      `).join('')}
+    </div>`;
   }
 
   function renderDoctorModePage(container, ctx) {
@@ -32,6 +117,7 @@
       mskGroup: 'all',
       subGroup: 'all',
       symptom: 'all',
+      reviewFilter: 'all',
       q: '',
       blind: !!S.doctorModeBlind,
       openCardId: focusCardId && cards.some(c => c.id === focusCardId) ? focusCardId : '',
@@ -41,7 +127,7 @@
     };
 
     /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่การ์ดโรค/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
-    const REMEMBER_KEYS = ['system', 'neuroGroup', 'mskGroup', 'subGroup', 'symptom', 'q', 'openCardId', 'lastCardId'];
+    const REMEMBER_KEYS = ['system', 'neuroGroup', 'mskGroup', 'subGroup', 'symptom', 'reviewFilter', 'q', 'openCardId', 'lastCardId'];
     const LP_KEY = 'nle-tb-lastpos';
     const readLP = () => { try { return JSON.parse(localStorage.getItem(LP_KEY) || '{}') || {}; } catch (_) { return {}; } };
     const remember = ctx.remember !== false;
@@ -72,13 +158,24 @@
 
     const isDmDark = () => S.doctorModeTheme === 'dark';
 
-    function isMastered(id) {
-      return !!(S.doctorMode && S.doctorMode[id] && S.doctorMode[id].done);
+    function getReviewLevel(id) {
+      const rec = S.doctorMode && S.doctorMode[id];
+      if (!rec) return 0;
+      if (typeof rec.level === 'number') return Math.max(0, Math.min(3, rec.level));
+      return rec.done ? 1 : 0;
     }
-    function toggleMastery(id) {
+    function isMastered(id) {
+      return getReviewLevel(id) >= 1;
+    }
+    function setReviewLevel(id, targetLv) {
       if (!S.doctorMode) S.doctorMode = {};
-      S.doctorMode[id] = { done: !isMastered(id), updated: Date.now() };
+      const cur = getReviewLevel(id);
+      const next = cur === targetLv ? targetLv - 1 : targetLv;
+      S.doctorMode[id] = { level: next, done: next > 0, updated: Date.now() };
       saveState();
+    }
+    function isChildCard(card) {
+      return card.systemId === 'peds' || card.artKey === 'hydro';
     }
     function isRevealed(cardId, key) {
       return !ui.blind || !!ui.revealed[cardId + '|' + key];
@@ -155,36 +252,39 @@
       `;
     }
 
-    /* Compact Horizontal ID Card for 2-Column Grid Overview */
+    /* Compact Horizontal ID Card for 3-Column Grid Overview */
     function renderCompactCard(card, dark) {
-      const mastered = isMastered(card.id);
+      const lv = getReviewLevel(card.id);
+      const child = isChildCard(card);
       const cutStr = headlineCutpoint(card);
       const cuesHtml = (card.portrait.cues || []).slice(0, 2).map(q =>
         `<span class="dm-cue-pill${ui.blind ? ' dm-blurred' : ''}">${ui.blind ? '•••' : esc(q)}</span>`
       ).join('');
 
       return `
-        <article class="dm-card dm-mini-card${mastered ? ' is-mastered' : ''}" data-open-card="${esc(card.id)}" style="--dm-accent:${card.accent}">
+        <article class="dm-card dm-mini-card${lv ? ` is-mastered is-lv${lv}` : ''}" data-open-card="${esc(card.id)}" style="--dm-accent:${card.accent}">
           <header class="dm-id-header dm-mini-header">
             <div class="dm-mini-head-l">
               <div class="dm-id-kicker">${esc(card.systemLabel)}</div>
               <h2 class="dm-mini-title${ui.blind ? ' dm-blurred' : ''}">${ui.blind ? '??? (แตะทายโรค)' : esc(card.title)}</h2>
             </div>
             <div class="dm-mini-head-r">
-              ${mastered ? '<span class="dm-mini-ok" title="จำได้แล้ว">✓</span>' : ''}
+              ${renderReviewDots(card.id, lv, true)}
               <div class="dm-holo-seal dm-holo-sm"><span>${esc(card.code)}</span></div>
             </div>
           </header>
 
           <div class="dm-mini-body">
             <!-- Left: ID Portrait -->
-            <div class="dm-art-box dm-mini-id">
+            <div class="dm-art-box dm-mini-id dm-stage">
+              ${reviewOverlayHTML(lv, 'portrait', 'gp-' + card.id, child)}
               ${ART.portraitSVG(card, dark, 'g')}
             </div>
 
-            <!-- Middle: Mini Floating Full-Body Ida + Rainbow Winks -->
+            <!-- Middle: Mini Floating Full-Body Ida + Rainbow / Angel Overlay -->
             <div class="dm-mini-float-slot">
-              <div class="dm-mini-float-inner">
+              <div class="dm-mini-float-inner dm-stage">
+                ${reviewOverlayHTML(lv, 'mini', 'gm-' + card.id, child)}
                 ${ART.fullBodySVG(card, dark, 'gm', true)}
               </div>
             </div>
@@ -206,7 +306,8 @@
 
     /* Full 3-Zone Detail Card */
     function renderDetailCard(card, dark) {
-      const mastered = isMastered(card.id);
+      const lv = getReviewLevel(card.id);
+      const child = isChildCard(card);
       const revTitle = isRevealed(card.id, 'title');
       const revCues = isRevealed(card.id, 'cues');
 
@@ -231,7 +332,7 @@
           </div>
         </div>
 
-        <article class="dm-card${mastered ? ' is-mastered' : ''}" id="dm-card-${esc(card.id)}" style="--dm-accent:${card.accent}">
+        <article class="dm-card${lv ? ` is-mastered is-lv${lv}` : ''}" id="dm-card-${esc(card.id)}" style="--dm-accent:${card.accent}">
           <header class="dm-id-header">
             <div class="dm-id-brand" data-reveal="${esc(card.id)}|title">
               <div class="dm-id-emblem">✚</div>
@@ -245,7 +346,10 @@
             <div class="dm-id-head-right">
               ${ui.blind ? `<button type="button" class="dm-hbtn" data-reveal-all="${esc(card.id)}">👁 เฉลยการ์ดนี้</button>` : ''}
               ${card.chapterId && card.box ? `<a class="dm-hbtn" href="#/${esc(card.chapterId)}/${card.box}" title="อ่านเนื้อหาในตำรา">📖 กล่อง ${card.box}</a>` : ''}
-              <button type="button" class="dm-hbtn dm-hbtn-master${mastered ? ' on' : ''}" data-master="${esc(card.id)}">${mastered ? '✓ จำได้แล้ว' : '○ ยังไม่แม่น'}</button>
+              <div class="dm-rev-wrap-det">
+                <span class="dm-rev-lbl">${lv === 3 ? 'รอบ 3 นางฟ้า' : lv === 2 ? 'รอบ 2 วิบวับ' : lv === 1 ? 'รอบ 1 สายรุ้ง' : 'ทวน 3 รอบ'}</span>
+                ${renderReviewDots(card.id, lv, false)}
+              </div>
               <div class="dm-holo-seal" title="Case ${esc(card.code)}"><span>${esc(card.code)}</span></div>
             </div>
           </header>
@@ -254,7 +358,8 @@
             <section class="dm-zone dm-zone-id">
               <div class="dm-panel dm-id-frame">
                 <div class="dm-strip-lbl"><span>ID PHOTO</span><span>#${esc(card.code)}</span></div>
-                <div class="dm-art-box dm-art-id" data-zoom-card="${esc(card.id)}" data-zoom-type="portrait" title="แตะเพื่อขยายดูชัด ๆ">
+                <div class="dm-art-box dm-art-id dm-stage" data-zoom-card="${esc(card.id)}" data-zoom-type="portrait" title="แตะเพื่อขยายดูชัด ๆ">
+                  ${reviewOverlayHTML(lv, 'portrait', 'dp-' + card.id, child)}
                   ${ART.portraitSVG(card, dark, 'd')}
                 </div>
                 <div class="dm-cues">${portraitCues}</div>
@@ -264,7 +369,8 @@
             <section class="dm-zone dm-zone-body">
               <div class="dm-panel dm-body-stage">
                 <div class="dm-strip-lbl"><span>HEIGHT SCALE (CM)</span><span>IDA PEDESTAL</span></div>
-                <div class="dm-art-box dm-art-body" data-zoom-card="${esc(card.id)}" data-zoom-type="body" title="แตะเพื่อขยายดูชัด ๆ">
+                <div class="dm-art-box dm-art-body dm-stage" data-zoom-card="${esc(card.id)}" data-zoom-type="body" title="แตะเพื่อขยายดูชัด ๆ">
+                  ${reviewOverlayHTML(lv, 'body', 'db-' + card.id, child)}
                   ${ART.fullBodySVG(card, dark, 'db', false)}
                 </div>
                 <div class="dm-habitus-bar${revCues ? '' : ' dm-blurred'}" data-reveal="${esc(card.id)}|cues">
@@ -304,6 +410,13 @@
         if (ui.system === 'b3' && ui.neuroGroup !== 'all' && c.group !== ui.neuroGroup) return false;
         if (ui.system === 'b5' && ui.mskGroup !== 'all' && c.group !== ui.mskGroup) return false;
         if (ui.symptom !== 'all' && !(c.symptomTags || []).includes(ui.symptom)) return false;
+        if (ui.reviewFilter && ui.reviewFilter !== 'all') {
+          const lv = getReviewLevel(c.id);
+          if (ui.reviewFilter === 'todo' && lv > 0) return false;
+          if (ui.reviewFilter === '1' && lv !== 1) return false;
+          if (ui.reviewFilter === '2' && lv !== 2) return false;
+          if (ui.reviewFilter === '3' && lv !== 3) return false;
+        }
         if (q) {
           const hay = (c.title + ' ' + c.thTitle + ' ' + c.searchTerms + ' ' + c.systemLabel).toLowerCase();
           if (!hay.includes(q)) return false;
@@ -315,7 +428,10 @@
     function draw() {
       const dark = isDmDark();
       const list = filteredCards();
-      const masteredCount = cards.filter(c => isMastered(c.id)).length;
+      const masteredCount = cards.filter(c => getReviewLevel(c.id) >= 1).length;
+      const lv1Count = cards.filter(c => getReviewLevel(c.id) === 1).length;
+      const lv2Count = cards.filter(c => getReviewLevel(c.id) === 2).length;
+      const lv3Count = cards.filter(c => getReviewLevel(c.id) === 3).length;
       const pct = Math.round((masteredCount / Math.max(1, cards.length)) * 100);
       const openCard = ui.openCardId ? cards.find(c => c.id === ui.openCardId) : null;
       const zoomCard = ui.zoomCardId ? cards.find(c => c.id === ui.zoomCardId) : null;
@@ -327,11 +443,11 @@
               <div>
                 <span class="dm-pill-badge">OWNER PREVIEW · ${cards.length} CARDS</span>
                 <h1>🩺 Doctor Mode</h1>
-                <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · แตะการ์ดในหน้ารวมเพื่อเปิดดู <b>Full-Body + Cutpoint Gauge + Diagnosis Tree</b></p>
+                <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · กดตุ้ม <b>1·2·3</b> เพื่อทวน 3 รอบ (สายรุ้ง → วิบวับ → นางฟ้า)</p>
               </div>
               <div class="dm-hero-controls">
                 <div class="dm-progress-box">
-                  <div class="dm-progress-txt">จำได้แล้ว <b>${masteredCount}/${cards.length}</b> (${pct}%)</div>
+                  <div class="dm-progress-txt">ทวนแล้ว <b>${masteredCount}/${cards.length}</b> (${pct}%) · รอบ1: <b>${lv1Count}</b> · รอบ2: <b>${lv2Count}</b> · ✦นางฟ้า: <b>${lv3Count}</b></div>
                   <div class="dm-progress-bar"><i style="width:${pct}%"></i></div>
                 </div>
                 <div class="dm-ctrl-row">
@@ -372,6 +488,14 @@
                 </div>
               ` : ''}
               <div class="dm-symptom-bar">
+                <small>รอบทวน:</small>
+                <button type="button" class="dm-sym-chip${ui.reviewFilter === 'all' ? ' on' : ''}" data-rvf="all">ทั้งหมด</button>
+                <button type="button" class="dm-sym-chip${ui.reviewFilter === 'todo' ? ' on' : ''}" data-rvf="todo">ยังไม่ทวน (${cards.length - masteredCount})</button>
+                <button type="button" class="dm-sym-chip${ui.reviewFilter === '1' ? ' on' : ''}" data-rvf="1">รอบ 1 สายรุ้ง (${lv1Count})</button>
+                <button type="button" class="dm-sym-chip${ui.reviewFilter === '2' ? ' on' : ''}" data-rvf="2">รอบ 2 วิบวับ (${lv2Count})</button>
+                <button type="button" class="dm-sym-chip${ui.reviewFilter === '3' ? ' on' : ''}" data-rvf="3">✦ รอบ 3 นางฟ้า (${lv3Count})</button>
+              </div>
+              <div class="dm-symptom-bar">
                 <small>กรองตามอาการเด่น:</small>
                 <button type="button" class="dm-sym-chip${ui.symptom === 'all' ? ' on' : ''}" data-sym="all">ทั้งหมด</button>
                 ${D.SYMPTOM_FILTERS.map(sf => `<button type="button" class="dm-sym-chip${ui.symptom === sf.id ? ' on' : ''}" data-sym="${esc(sf.id)}">${esc(sf.label)}</button>`).join('')}
@@ -381,7 +505,7 @@
 
           ${openCard
             ? renderDetailCard(openCard, dark)
-            : `<div class="dm-grid-2col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
+            : `<div class="dm-grid-3col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
           }
 
           ${zoomCard ? `
@@ -391,7 +515,8 @@
                   <b>${esc(zoomCard.title)} — ${ui.zoomType === 'portrait' ? 'ID Portrait' : 'Full-Body + Ida Pedestal'}</b>
                   <button type="button" class="dm-lightbox-close" id="dmCloseZoom">✕</button>
                 </div>
-                <div class="dm-lightbox-svg">
+                <div class="dm-lightbox-svg dm-stage">
+                  ${reviewOverlayHTML(getReviewLevel(zoomCard.id), ui.zoomType === 'portrait' ? 'portrait' : 'body', 'z-' + zoomCard.id, isChildCard(zoomCard))}
                   ${ui.zoomType === 'portrait' ? ART.portraitSVG(zoomCard, dark, 'z') : ART.fullBodySVG(zoomCard, dark, 'z', false)}
                 </div>
               </div>
@@ -444,9 +569,20 @@
       container.querySelectorAll('[data-sgrp]').forEach(btn => { btn.onclick = () => { ui.subGroup = btn.dataset.sgrp; draw(); }; });
       container.querySelectorAll('[data-mgrp]').forEach(btn => { btn.onclick = () => { ui.mskGroup = btn.dataset.mgrp; draw(); }; });
       container.querySelectorAll('[data-sym]').forEach(btn => { btn.onclick = () => { ui.symptom = btn.dataset.sym; draw(); }; });
+      container.querySelectorAll('[data-rvf]').forEach(btn => { btn.onclick = () => { ui.reviewFilter = btn.dataset.rvf; draw(); }; });
+
+      container.querySelectorAll('[data-rev-set]').forEach(btn => {
+        btn.onclick = e => {
+          e.stopPropagation();
+          const parts = btn.dataset.revSet.split('|');
+          setReviewLevel(parts[0], +parts[1]);
+          draw();
+        };
+      });
 
       container.querySelectorAll('[data-open-card]').forEach(el => {
-        el.onclick = () => {
+        el.onclick = e => {
+          if (e.target.closest('[data-rev-set]')) return;
           ui.openCardId = el.dataset.openCard;
           ui.revealed = {};
           draw();
@@ -479,7 +615,8 @@
         };
       }
 
-      container.querySelectorAll('[data-master]').forEach(btn => { btn.onclick = () => { toggleMastery(btn.dataset.master); draw(); }; });
+      /* Legacy master button fallback */
+      container.querySelectorAll('[data-master]').forEach(btn => { btn.onclick = () => { setReviewLevel(btn.dataset.master, 1); draw(); }; });
 
       container.querySelectorAll('[data-reveal]').forEach(el => {
         el.onclick = e => {
