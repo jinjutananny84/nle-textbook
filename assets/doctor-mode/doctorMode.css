@@ -215,10 +215,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-.study-panel-body .dm-grid-3col,
-.study-panel-body .dm-grid-2col {
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-}
 
 .dm-mini-card {
   cursor: pointer;
@@ -650,4 +646,107 @@
   .dm-branch { grid-template-columns: 1fr; gap: 3px; }
   .dm-branch-arrow { display: none; }
   .dm-hero-controls { align-items: stretch; width: 100%; }
+}
+
+/* ---------- Study Side Panel (แผงซ้ายคู่กับเนื้อหา): เลื่อนบน-ล่างอย่างเดียว อ่านง่ายเหมือน Pokedrug ---------- */
+.study-panel-body .dm-wrap {
+  max-width: none;
+  margin: 0;
+  padding-bottom: 32px;
+  overflow-x: hidden;
+}
+.study-panel-body .dm-hero {
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.study-panel-body .dm-hero-top { gap: 10px; }
+.study-panel-body .dm-hero h1 { font-size: 19px; margin: 0 0 3px; }
+.study-panel-body .dm-hero p { font-size: 12px; line-height: 1.4; }
+.study-panel-body .dm-pill-badge { font-size: 10px; padding: 2px 8px; margin-bottom: 4px; }
+.study-panel-body .dm-hero-controls {
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: 7px;
+}
+.study-panel-body .dm-progress-box { padding: 6px 10px; }
+.study-panel-body .dm-progress-txt { font-size: 11.5px; }
+.study-panel-body .dm-theme-btn,
+.study-panel-body .dm-blind-toggle { padding: 5px 10px; font-size: 11.5px; }
+.study-panel-body .dm-toolbar { margin-top: 10px; gap: 7px; }
+.study-panel-body .dm-search { flex: 1 1 100%; padding: 7px 11px; font-size: 13px; }
+.study-panel-body .dm-chip { padding: 5px 9px; font-size: 11.5px; }
+.study-panel-body .dm-symptom-bar { margin-top: 7px; gap: 5px; }
+.study-panel-body .dm-sym-chip { padding: 3px 8px; font-size: 11px; }
+
+.study-panel-body .dm-detail-nav { margin-bottom: 10px; gap: 6px; }
+.study-panel-body .dm-nav-btn { padding: 5px 10px; font-size: 11.5px; }
+
+.study-panel-body .dm-card { border-radius: 16px; }
+.study-panel-body .dm-id-header { padding: 10px 12px; gap: 8px; }
+.study-panel-body .dm-id-emblem { width: 26px; height: 26px; font-size: 11.5px; }
+.study-panel-body .dm-id-kicker { font-size: 8.5px; }
+.study-panel-body .dm-card-title { font-size: 14.5px; }
+.study-panel-body .dm-card-th { display: block; font-size: 12px; margin-top: 1px; }
+.study-panel-body .dm-id-head-right { width: 100%; justify-content: space-between; gap: 6px; }
+.study-panel-body .dm-hbtn { padding: 4px 8px; font-size: 11px; }
+
+/* Container-aware layout inside .study-panel-body (has container-type: inline-size) */
+@container (max-width: 860px) {
+  .dm-zones {
+    grid-template-columns: 44% 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+  .dm-zones > * { min-width: 0; overflow-wrap: anywhere; }
+  .dm-zone-clinical { grid-column: 1 / -1; }
+  .dm-panel { padding: 8px; gap: 6px; border-radius: 12px; }
+  .dm-sec { padding: 10px 11px; border-radius: 12px; }
+  .dm-lab-chip { font-size: 11.5px; padding: 3px 8px; }
+  .dm-gauge { padding: 8px 10px; }
+  .dm-gauge-lbl { font-size: 12px; }
+  .dm-gauge-val { font-size: 12px; }
+  .dm-gauge-bar { font-size: 10px; }
+  .dm-branch {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .dm-branch-arrow { display: none; }
+  .dm-branch-dx {
+    padding-left: 10px;
+    border-left: 2px solid rgba(56, 189, 248, 0.45);
+  }
+  .dm-grid-3col,
+  .dm-grid-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@container (max-width: 560px) {
+  .dm-grid-3col,
+  .dm-grid-2col {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .dm-mini-title { font-size: 13.5px; }
+  .dm-mini-body { grid-template-columns: 26% 24% 1fr; gap: 9px; padding: 9px 11px 11px; }
+  .dm-mini-th { font-size: 12px; }
+  .dm-mini-cut { font-size: 11px; }
+}
+
+@container (max-width: 420px) {
+  .dm-zones {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .dm-art-id,
+  .dm-art-body {
+    max-width: 220px;
+    margin: 0 auto;
+    width: 100%;
+  }
 }
