@@ -3494,7 +3494,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v177</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v178</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5526,10 +5526,10 @@
     },
     {
       key: 'rainbowIdaTreeMini',
-      title: 'ตัวย่อต้นไม้ Progress เป็นตัวละครแว่นหมวกกรวย Ida + วงแหวน % สายรุ้ง + แสงรุ้งขยับช้า ๆ',
+      title: 'ตัวย่อ % รายบทเป็นคู่ตัวละครเดินเข้าหากันในวงแหวนหัวใจสีรุ้ง + แสงรุ้งขยับช้า ๆ',
       area: 'ปุ่มย่อต้นไม้ประจำบท (.chtree-mini) (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'เปลี่ยนปุ่มย่อของฟังก์ชันต้นไม้ Progress เป็นตัวละครมินิมอลใส่แว่นหมวกกรวย Ida เสื้อฟ้าลายฟลามิงโก้-ยูนิคอร์นสายรุ้งบนแท่นขอบสายรุ้ง พร้อมวงแหวนสีรุ้งบอก % การอ่านและแสงออโรร่าสายรุ้งขยับช้า ๆ ด้านหลัง ในขนาดและตำแหน่งเดิม (เฉพาะเจ้าของ)',
-      added: 'v177'
+      desc: 'เปลี่ยนปุ่มย่อ % รายบทเป็นวงแหวนหัวใจสีรุ้งล้อมรอบคู่ตัวละครมินิมอล (ตัวซ้ายสีฟ้าใส่แว่นถือมาการองฟ้าไส้น้ำตาล + ตัวขวาชุดนักศึกษาถือช่อดอกบัวชมพู) เดินเข้าหากันเรื่อย ๆ ตามความคืบหน้าการอ่าน พร้อมแสงออโรร่าสายรุ้งขยับช้า ๆ ด้านหลัง (เฉพาะเจ้าของ)',
+      added: 'v178'
     },
     {
       key: 'rainbowIdaReadbar',
@@ -9137,12 +9137,14 @@
         _chTreeKey = key;
         if (useCustomMini) {
           const p = Math.max(0, Math.min(100, Math.round(pr.pct || 0)));
-          const r = 41, c = 2 * Math.PI * r;
-          const off = (c * (1 - p / 100)).toFixed(2);
-          const ang = (p / 100) * Math.PI * 2 - Math.PI / 2;
-          const dotX = (48 + r * Math.cos(ang)).toFixed(2);
-          const dotY = (46 + r * Math.sin(ang)).toFixed(2);
-          mini.innerHTML = `<svg viewBox="0 0 96 106" aria-hidden="true">
+          const t = p / 100;
+          const heartPath = 'M 90 146 C 52 120 18 94 18 58 C 18 32 39 16 62 16 C 75 16 85 23 90 33 C 95 23 105 16 118 16 C 141 16 162 32 162 58 C 162 94 128 120 90 146 Z';
+          const heartLen = 432;
+          const dashOff = (heartLen * (1 - t)).toFixed(1);
+          const guyX = (24 + t * 30).toFixed(1);
+          const girlX = (116 - t * 30).toFixed(1);
+          const met = p >= 96;
+          mini.innerHTML = `<svg viewBox="0 0 180 158" aria-hidden="true">
             <defs>
               <linearGradient id="ctmRb" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#FF85A1"/>
@@ -9152,39 +9154,77 @@
                 <stop offset="84%" stop-color="#7CC6FE"/>
                 <stop offset="100%" stop-color="#C8A2FF"/>
               </linearGradient>
-              <radialGradient id="ctmBg" cx="50%" cy="45%" r="52%">
-                <stop offset="0%" stop-color="#17253d" stop-opacity=".92"/>
-                <stop offset="100%" stop-color="#0b1322" stop-opacity=".95"/>
+              <radialGradient id="ctmBg" cx="50%" cy="46%" r="54%">
+                <stop offset="0%" stop-color="#182742" stop-opacity=".93"/>
+                <stop offset="100%" stop-color="#0b1324" stop-opacity=".96"/>
               </radialGradient>
             </defs>
-            <circle cx="48" cy="46" r="41" fill="url(#ctmBg)" stroke="rgba(255,255,255,.16)" stroke-width="4.5"/>
-            <circle cx="48" cy="46" r="41" fill="none" stroke="url(#ctmRb)" stroke-width="5" stroke-linecap="round"
-              stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off}" transform="rotate(-90 48 46)"/>
-            ${p > 0 ? `<circle cx="${dotX}" cy="${dotY}" r="3.4" fill="#fff7d6" stroke="#FF85A1" stroke-width="1.2"/>` : ''}
-            <g transform="translate(17.5, 4.5) scale(0.76)">
-              <polygon points="40,86 60,94 40,102 20,94" fill="#1a3b52" stroke="url(#ctmRb)" stroke-width="1.9" opacity=".95"/>
-              <g class="ctm-char-float">
-                <rect x="33.5" y="75" width="4" height="17" rx="1" fill="#e2e8f0"/>
-                <rect x="42.5" y="75" width="4" height="17" rx="1" fill="#94a3b8"/>
-                <polygon points="40,39 18,76 40,76" fill="#5ce1f6"/>
-                <polygon points="40,39 40,76 62,76" fill="#2cc7e3"/>
-                <line x1="19" y1="75.2" x2="61" y2="75.2" stroke="url(#ctmRb)" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="32.5" cy="64" r="4.2" fill="none" stroke="#ff5ca8" stroke-width="2.5"/>
-                <path d="M35.5 62 C36.5 59.5 34.5 58 33.5 59.5" fill="none" stroke="#ff5ca8" stroke-width="1.9" stroke-linecap="round"/>
-                <circle cx="47.5" cy="67" r="3.6" fill="none" stroke="#ffffff" stroke-width="2.3"/>
-                <path d="M44 65.5 L42 63.5" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="40" cy="31" r="8.8" fill="#f7d3ba"/>
-                <path d="M31.5 29.5 C32 25 36.5 24 40 24.5 C44 24 48 25.5 48.5 29.5 C46 27 43 26.8 40 27.6 C37 26.8 34 27 31.5 29.5 Z" fill="#1e2433"/>
-                <polygon points="40,8 30.5,25.5 40,25.5" fill="#7cf0de"/>
-                <polygon points="40,8 40,25.5 49.5,25.5" fill="#46d8c3"/>
-                <line x1="31.2" y1="24.2" x2="48.8" y2="24.2" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="32.4" y="29.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.45"/>
-                <rect x="41.3" y="29.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.45"/>
-                <line x1="38.7" y1="31.5" x2="41.3" y2="31.5" stroke="#1e2433" stroke-width="1.35"/>
+            <path d="${heartPath}" fill="url(#ctmBg)" stroke="rgba(255,255,255,.17)" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="${heartPath}" fill="none" stroke="url(#ctmRb)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="${heartLen}" stroke-dashoffset="${dashOff}"/>
+            <ellipse cx="90" cy="110" rx="48" ry="8" fill="url(#ctmRb)" opacity=".15"/>
+            ${t > 0.15 ? `<path class="ctm-meet-heart" d="M 90 ${met ? 42 : 50} C 90 ${met ? 38 : 47} 84 ${met ? 38 : 47} 84 ${met ? 42 : 50} C 84 ${met ? 46 : 53} 90 ${met ? 49 : 56} 90 ${met ? 49 : 56} C 90 ${met ? 49 : 56} 96 ${met ? 46 : 53} 96 ${met ? 42 : 50} C 96 ${met ? 38 : 47} 90 ${met ? 38 : 47} 90 ${met ? 42 : 50} Z" fill="${met ? '#FF85A1' : '#ffb3c6'}" opacity="${(0.38 + t * 0.62).toFixed(2)}"/>` : ''}
+            ${met ? `<polygon points="78,38 79.8,40.5 78,43 76.2,40.5" fill="#FFE58F"/><polygon points="102,38 103.8,40.5 102,43 100.2,40.5" fill="#7CC6FE"/>` : ''}
+            <g transform="translate(${guyX}, 42) scale(0.68)">
+              <polygon points="30,90 50,98 30,106 10,98" fill="#1a3b52" stroke="url(#ctmRb)" stroke-width="2" opacity=".9"/>
+              <g class="ctm-char-bob">
+                <rect class="ctm-leg-a" x="23.5" y="79" width="4" height="17" rx="1" fill="#e2e8f0"/>
+                <rect class="ctm-leg-b" x="32.5" y="79" width="4" height="17" rx="1" fill="#94a3b8"/>
+                <polygon points="30,43 8,80 30,80" fill="#5ce1f6"/>
+                <polygon points="30,43 30,80 52,80" fill="#2cc7e3"/>
+                <line x1="9" y1="79.2" x2="51" y2="79.2" stroke="url(#ctmRb)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="22" cy="68" r="4" fill="none" stroke="#ff5ca8" stroke-width="2.4"/>
+                <path d="M25 66 C26 63.5 24 62 23 63.5" fill="none" stroke="#ff5ca8" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="37" cy="71" r="3.4" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M33.5 69.5 L31.5 67.5" stroke="url(#ctmRb)" stroke-width="2" stroke-linecap="round"/>
+                <g transform="translate(49, 65) rotate(-8)">
+                  <rect x="-8" y="2.2" width="16" height="4.8" rx="2.4" fill="#93ddff" stroke="#5bbbe8" stroke-width=".7"/>
+                  <rect x="-7.4" y="-1.4" width="14.8" height="4.2" rx="1.6" fill="#6b3f26"/>
+                  <line x1="-6" y1="0.7" x2="6" y2="0.7" stroke="#8b5435" stroke-width="1" stroke-linecap="round"/>
+                  <rect x="-8" y="-5.8" width="16" height="5.2" rx="2.6" fill="#bae8ff" stroke="#5bbbe8" stroke-width=".7"/>
+                  <path d="M -4.5 -3.8 Q 0 -5.2 4.5 -3.8" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+                </g>
+                <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
+                <path d="M21.5 33.5 C22 29 26.5 28 30 28.5 C34 28 38 29.5 38.5 33.5 C36 31 33 30.8 30 31.6 C27 30.8 24 31 21.5 33.5 Z" fill="#1e2433"/>
+                <polygon points="30,12 20.5,29.5 30,29.5" fill="#7cf0de"/>
+                <polygon points="30,12 30,29.5 39.5,29.5" fill="#46d8c3"/>
+                <line x1="21.2" y1="28.2" x2="38.8" y2="28.2" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="22.4" y="33.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.4"/>
+                <rect x="31.3" y="33.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.4"/>
+                <line x1="28.7" y1="35.5" x2="31.3" y2="35.5" stroke="#1e2433" stroke-width="1.3"/>
               </g>
             </g>
-            <rect x="30" y="88" width="36" height="16" rx="8" fill="#0d1526" stroke="url(#ctmRb)" stroke-width="1.4"/>
-            <text x="48" y="99.5" text-anchor="middle" font-size="11" font-weight="800" fill="#f0fdfa" font-family="system-ui,sans-serif">${p}%</text>
+            <g transform="translate(${girlX}, 42) scale(0.68)">
+              <polygon points="30,90 50,98 30,106 10,98" fill="#1a3b52" stroke="url(#ctmRb)" stroke-width="2" opacity=".9"/>
+              <g class="ctm-char-bob-2">
+                <rect class="ctm-leg-b" x="23.5" y="79" width="3.8" height="17" rx="1" fill="#f3cbb0"/>
+                <rect class="ctm-leg-a" x="32.5" y="79" width="3.8" height="17" rx="1" fill="#cfa489"/>
+                <rect x="23" y="93.5" width="4.6" height="2.6" rx="1" fill="#1e2433"/>
+                <rect x="32.2" y="93.5" width="4.6" height="2.6" rx="1" fill="#1e2433"/>
+                <line x1="38" y1="49" x2="45" y2="61" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 1.2"/>
+                <rect x="42.5" y="60.5" width="6.5" height="9" rx="2" fill="#181c29" stroke="#334155" stroke-width=".7"/>
+                <polygon points="30,43 18.5,62 30,62" fill="#ffffff"/>
+                <polygon points="30,43 30,62 41.5,62" fill="#e8eef7"/>
+                <polygon points="30,44 26,48.5 30,50.2 34,48.5" fill="#f7d3ba"/>
+                <polygon points="18.5,62 8,80 30,80 30,62" fill="#1f2536"/>
+                <polygon points="30,62 30,80 52,80 41.5,62" fill="#141826"/>
+                <line x1="9" y1="79.2" x2="51" y2="79.2" stroke="url(#ctmRb)" stroke-width="2.4" stroke-linecap="round"/>
+                <g transform="translate(15, 63) rotate(-14)">
+                  <polygon points="0,12 -7,-3 0,-7 7,-3" fill="#7cb369"/>
+                  <polygon points="0,12 0,-7 7,-3" fill="#5b8f4a"/>
+                  <ellipse cx="-3.2" cy="-2.2" rx="2.6" ry="3.2" fill="#f472b6"/>
+                  <ellipse cx="3.0" cy="-2.0" rx="2.6" ry="3.2" fill="#ec4899"/>
+                  <ellipse cx="0" cy="-4.5" rx="2.7" ry="3.4" fill="#f9a8d4"/>
+                </g>
+                <circle cx="38.5" cy="35.5" r="3.4" fill="#1a1d29"/>
+                <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
+                <circle cx="21.6" cy="38.2" r="1.15" fill="#fff7ed"/>
+                <path d="M21.2 35.8 C20.8 29 25.5 27.5 30.2 28 C35 28.5 38.8 30.8 38.7 36 C37.4 33.2 34.8 31.6 31.2 31.2 C27.6 30.8 24.2 33.6 21.2 35.8 Z" fill="#1a1d29"/>
+                <polygon points="30,12 20.5,29.5 30,29.5" fill="#ffb3c6"/>
+                <polygon points="30,12 30,29.5 39.5,29.5" fill="#f472b6"/>
+                <line x1="21.2" y1="28.2" x2="38.8" y2="28.2" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </g>
           </svg>`;
         } else {
           mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
