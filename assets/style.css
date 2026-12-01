@@ -2048,3 +2048,45 @@ body.draft-rainbow-ida .ida-rb-sp2 {
   }
   .dm-hd-card { width: 32px; height: 38px; border-radius: 7px; }
 }
+
+/* === Owner-Only Draft: Custom Rainbow Mini Character for Chapter Tree Progress (.chtree-mini.is-custom-ida) === */
+.chtree-mini.is-custom-ida {
+  overflow: visible;
+  isolation: isolate;
+}
+.chtree-mini.is-custom-ida::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+  z-index: -1;
+  background: conic-gradient(from 0deg, #FF85A1, #FFB677, #FFE58F, #80ED99, #7CC6FE, #C8A2FF, #FF85A1);
+  filter: blur(11px);
+  opacity: .56;
+  animation: ctmRbSpin 9s linear infinite, ctmRbBreath 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.chtree-mini.is-custom-ida:hover::before {
+  opacity: .82;
+}
+.chtree-mini.is-custom-ida .ctm-char-float {
+  animation: ctmCharFloat 2.6s ease-in-out infinite;
+  transform-origin: 40px 58px;
+}
+@keyframes ctmRbSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.08); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes ctmRbBreath {
+  0%, 100% { opacity: .44; }
+  50% { opacity: .72; }
+}
+@keyframes ctmCharFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chtree-mini.is-custom-ida::before,
+  .chtree-mini.is-custom-ida .ctm-char-float { animation: none !important; }
+}

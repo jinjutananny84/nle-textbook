@@ -3494,7 +3494,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v176</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v177</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5523,6 +5523,13 @@
       area: 'กล่องลอยกลางจอตอนเปิดเว็บ/แอป (ขึ้นครั้งเดียวต่อคน · ขึ้นเมื่อ Publish ทั้งข้อนี้และ Pokedrug แล้ว)',
       desc: 'กล่อง Monument Valley ไร้ขอบ มีน้อง Pokedrug ลอยตัว 3 ตัว แนะนำฟีเจอร์และวิธีเล่นคร่าว ๆ 4 ขั้น (+ขั้นกดตัวน้องจากหน้าเนื้อหา ขึ้นเมื่อ Publish pmHeadingSprites ด้วย) ปุ่ม "ลองเล่นเลย" พาไปหน้า Pokedrug และ "ไว้ทีหลัง" · กดแล้วไม่ขึ้นอีก (จำข้ามเครื่องเมื่อล็อกอิน) · ใช้ซ้ำกับฟีเจอร์ถัดไปได้โดยเพิ่มรายการใน FEATURE_ANNOUNCE',
       added: 'v170'
+    },
+    {
+      key: 'rainbowIdaTreeMini',
+      title: 'ตัวย่อต้นไม้ Progress เป็นตัวละครแว่นหมวกกรวย Ida + วงแหวน % สายรุ้ง + แสงรุ้งขยับช้า ๆ',
+      area: 'ปุ่มย่อต้นไม้ประจำบท (.chtree-mini) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เปลี่ยนปุ่มย่อของฟังก์ชันต้นไม้ Progress เป็นตัวละครมินิมอลใส่แว่นหมวกกรวย Ida เสื้อฟ้าลายฟลามิงโก้-ยูนิคอร์นสายรุ้งบนแท่นขอบสายรุ้ง พร้อมวงแหวนสีรุ้งบอก % การอ่านและแสงออโรร่าสายรุ้งขยับช้า ๆ ด้านหลัง ในขนาดและตำแหน่งเดิม (เฉพาะเจ้าของ)',
+      added: 'v177'
     },
     {
       key: 'rainbowIdaReadbar',
@@ -9122,11 +9129,66 @@
       }
       return;
     }
-    const key = `${collapsed ? 'm' : 'f'}|${ch.id}|${treeId}|${bgId}|${pr.pct}|${isDark() ? 'd' : 'l'}|${gardenOn ? 1 : 0}`;
+    const useCustomMini = draftOn('rainbowIdaTreeMini');
+    mini.classList.toggle('is-custom-ida', useCustomMini);
+    const key = `${collapsed ? 'm' : 'f'}|${ch.id}|${treeId}|${bgId}|${pr.pct}|${isDark() ? 'd' : 'l'}|${gardenOn ? 1 : 0}|${useCustomMini ? 1 : 0}`;
     if (collapsed) {
       if (force || _chTreeKey !== key) {
         _chTreeKey = key;
-        mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
+        if (useCustomMini) {
+          const p = Math.max(0, Math.min(100, Math.round(pr.pct || 0)));
+          const r = 41, c = 2 * Math.PI * r;
+          const off = (c * (1 - p / 100)).toFixed(2);
+          const ang = (p / 100) * Math.PI * 2 - Math.PI / 2;
+          const dotX = (48 + r * Math.cos(ang)).toFixed(2);
+          const dotY = (46 + r * Math.sin(ang)).toFixed(2);
+          mini.innerHTML = `<svg viewBox="0 0 96 106" aria-hidden="true">
+            <defs>
+              <linearGradient id="ctmRb" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF85A1"/>
+                <stop offset="22%" stop-color="#FFB677"/>
+                <stop offset="44%" stop-color="#FFE58F"/>
+                <stop offset="66%" stop-color="#80ED99"/>
+                <stop offset="84%" stop-color="#7CC6FE"/>
+                <stop offset="100%" stop-color="#C8A2FF"/>
+              </linearGradient>
+              <radialGradient id="ctmBg" cx="50%" cy="45%" r="52%">
+                <stop offset="0%" stop-color="#17253d" stop-opacity=".92"/>
+                <stop offset="100%" stop-color="#0b1322" stop-opacity=".95"/>
+              </radialGradient>
+            </defs>
+            <circle cx="48" cy="46" r="41" fill="url(#ctmBg)" stroke="rgba(255,255,255,.16)" stroke-width="4.5"/>
+            <circle cx="48" cy="46" r="41" fill="none" stroke="url(#ctmRb)" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off}" transform="rotate(-90 48 46)"/>
+            ${p > 0 ? `<circle cx="${dotX}" cy="${dotY}" r="3.4" fill="#fff7d6" stroke="#FF85A1" stroke-width="1.2"/>` : ''}
+            <g transform="translate(17.5, 4.5) scale(0.76)">
+              <polygon points="40,86 60,94 40,102 20,94" fill="#1a3b52" stroke="url(#ctmRb)" stroke-width="1.9" opacity=".95"/>
+              <g class="ctm-char-float">
+                <rect x="33.5" y="75" width="4" height="17" rx="1" fill="#e2e8f0"/>
+                <rect x="42.5" y="75" width="4" height="17" rx="1" fill="#94a3b8"/>
+                <polygon points="40,39 18,76 40,76" fill="#5ce1f6"/>
+                <polygon points="40,39 40,76 62,76" fill="#2cc7e3"/>
+                <line x1="19" y1="75.2" x2="61" y2="75.2" stroke="url(#ctmRb)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="32.5" cy="64" r="4.2" fill="none" stroke="#ff5ca8" stroke-width="2.5"/>
+                <path d="M35.5 62 C36.5 59.5 34.5 58 33.5 59.5" fill="none" stroke="#ff5ca8" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="47.5" cy="67" r="3.6" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+                <path d="M44 65.5 L42 63.5" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="40" cy="31" r="8.8" fill="#f7d3ba"/>
+                <path d="M31.5 29.5 C32 25 36.5 24 40 24.5 C44 24 48 25.5 48.5 29.5 C46 27 43 26.8 40 27.6 C37 26.8 34 27 31.5 29.5 Z" fill="#1e2433"/>
+                <polygon points="40,8 30.5,25.5 40,25.5" fill="#7cf0de"/>
+                <polygon points="40,8 40,25.5 49.5,25.5" fill="#46d8c3"/>
+                <line x1="31.2" y1="24.2" x2="48.8" y2="24.2" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="32.4" y="29.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.45"/>
+                <rect x="41.3" y="29.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.45"/>
+                <line x1="38.7" y1="31.5" x2="41.3" y2="31.5" stroke="#1e2433" stroke-width="1.35"/>
+              </g>
+            </g>
+            <rect x="30" y="88" width="36" height="16" rx="8" fill="#0d1526" stroke="url(#ctmRb)" stroke-width="1.4"/>
+            <text x="48" y="99.5" text-anchor="middle" font-size="11" font-weight="800" fill="#f0fdfa" font-family="system-ui,sans-serif">${p}%</text>
+          </svg>`;
+        } else {
+          mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
+        }
       }
       mini.title = tip + ' (แตะเพื่อขยาย)';
       return;
