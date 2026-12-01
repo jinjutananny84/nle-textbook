@@ -57,7 +57,14 @@
         fetch(`data/${id}.md`, fOpt).then(r => r.text()),
         j(`data/${id}-exams.json`), gaP, j(`data/${id}-abbr.json`), j(`data/${id}-numbers.json`), j(`data/${id}-flows.json`)
       ]);
-      const ch = parseChapter(md, meta);
+      // 🔒 owner-only draft: B5 ฉบับย่อ (กล่อง 6–25 จาก data/b5-lite.md) — เพื่อนยังเห็น b5.md เดิม
+      let mdUse = md, lite = false;
+      if (id === 'b5' && typeof draftOn === 'function' && draftOn('b5LiteMsk')) {
+        const lt = await fetch('data/b5-lite.md', fOpt).then(r => r.ok ? r.text() : '').catch(() => '');
+        if (lt) { mdUse = spliceLiteBoxes(md, lt); lite = true; }
+      }
+      const ch = parseChapter(mdUse, meta);
+      ch._lite = lite;
       ch.abbr = Object.assign({}, ga, ca);
       ch.numbers = nu.items || [];
       ch.flows = fl.flows || [];
@@ -85,6 +92,12 @@
       job.finally(() => { delete CH_PROM[id]; });
     }
     return job;
+  }
+  // แทนกล่อง "## N | ..." ใน md เดิมด้วยกล่องเลขเดียวกันจากไฟล์ฉบับย่อ (หัว # PAGE และกล่องที่ไม่มีในไฟล์ย่อคงเดิม)
+  function spliceLiteBoxes(md, lite) {
+    const chunks = txt => { const out = {}; const re = /^## (\d+) \|[\s\S]*?(?=^## \d+ \||^# |(?![\s\S]))/gm; let m; while ((m = re.exec(txt))) out[m[1]] = m[0]; return out; };
+    const alt = chunks(lite);
+    return md.replace(/^## (\d+) \|[\s\S]*?(?=^## \d+ \||^# |(?![\s\S]))/gm, (blk, n) => alt[n] ? alt[n].replace(/\s*$/, '\n\n') : blk);
   }
   async function loadAll() { await loadIndex(); return Promise.all(INDEX.filter(c => c.ready).map(c => loadChapter(c.id))); }
   function yearNum(id) { const y = parseFloat(id.split('/')[0]); return isNaN(y) ? 0 : y; }
@@ -3481,7 +3494,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v171</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v172</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5479,6 +5492,13 @@
       title: 'จำความคืบหน้าข้อสอบ Quiz / Mock — รีเฟรชเว็บแล้วกลับมาทำต่อข้อเดิม',
       area: 'หน้า Quiz (#/quiz), Mock Exam (#/mock) และทวนข้อผิด/ปักหมุด (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'บันทึกชุดข้อสอบที่กำลังทำ (ข้อปัจจุบัน คำตอบที่เลือก คะแนน เวลาที่เหลือของ Mock) ไว้ในเครื่องทุกครั้งที่ตอบ/เปลี่ยนข้อ รีเฟรช ปิดแอป หรือ Cloud Sync วาดหน้าใหม่ ก็กลับมาข้อเดิมทันที · ถ้าเดินไปหน้าอื่นแล้วกลับมาหน้า Quiz/Mock จะมีแถบ "▶ ทำต่อ / ทิ้งชุดนี้" · ล้างเองเมื่อส่งข้อสอบ/ดูผล หรือค้างเกิน 14 วัน',
+      added: 'v172'
+    },
+    {
+      key: 'b5LiteMsk',
+      title: 'B5 กระดูกและกล้ามเนื้อ ฉบับย่อ กล่อง 6–25 (เน้นจุดออกสอบ + กลไกหลัก)',
+      area: 'หน้าอ่านบท B5 กล่อง 6–25 (กล่อง 1–5 เหมือนเดิม)',
+      desc: 'โหลดเนื้อหากล่อง 6–25 จาก data/b5-lite.md แทน b5.md: เก็บกับดักข้อสอบ อาจารย์เน้น ตารางยา รูป flashcard และคำถามหยุดคิดไว้ครบ ตัดคำบรรยายยาว/รายละเอียดนอกข้อสอบออก เลขกล่องเดิมทั้งหมด (ข้อสอบ flowchart การ์ด Doctor Mode ยังลิงก์ถูก) · เพื่อนยังเห็นฉบับเต็มเดิม · Publish = เพื่อนเห็นฉบับย่อ',
       added: 'v171'
     },
     {
@@ -9960,6 +9980,13 @@
   addEventListener('hashchange', () => setTimeout(syncStudyPanel, 30));
   addEventListener('resize', () => { if (!spEl.hidden) spApplyWidth(); });
   spWideMQ.addEventListener('change', syncStudyPanel);
+  // B5 ฉบับย่อ: สลับเนื้อหาทันทีเมื่อสถานะเจ้าของ/โหมดดูแบบเพื่อนเปลี่ยน
+  _onOwnerChange.push(() => {
+    if (CH.b5 && !!CH.b5._lite !== draftOn('b5LiteMsk')) {
+      delete CH.b5;
+      if (/^#\/b5(\/|$|\?)/.test(location.hash)) route();
+    }
+  });
   _onOwnerChange.push(() => {
     syncStudyPanel();
     const art = $('article.content', view);
