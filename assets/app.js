@@ -3494,7 +3494,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v172</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v173</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3944,6 +3944,7 @@
     $('#focusBtn').onclick = () => { S.focus = !S.focus; save(); syncFocusBodyClass(); $('#focusBtn').textContent = S.focus ? '⤡' : '⤢'; };
     applyAllHL(view);
     if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
+    if (typeof attachHeadingDoctorCards === 'function') attachHeadingDoctorCards($('article.content', view), id, s.no);
     let tmr; $('#noteIn').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); if (v) S.notes[k] = v; else delete S.notes[k]; save(); }, 400); });
     const ji = $('#jumpIn');
     ji.addEventListener('keydown', e => { if (e.key === 'Enter') { const n = parseInt(ji.value); if (n) location.hash = `#/${id}/${n}`; } });
@@ -4466,7 +4467,6 @@
         extraHref: '#/mock', extraLabel: '⏱️ เลือกปีอื่น'
       });
       applyAllHL(view);
-    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
       $('#mFlt').addEventListener('click', e => {
         const b = e.target.closest('button[data-f]'); if (!b) return;
         view.querySelectorAll('#mFlt button').forEach(x => x.classList.toggle('primary', x === b));
@@ -4503,7 +4503,6 @@
       box.classList.add('mock-pending');
       if (picks[cur]) { const po = box.querySelector(`.opt[data-l="${picks[cur]}"]`); if (po) po.classList.add('picked'); }
       applyAllHL(view);
-    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
       box.addEventListener('click', e => {
         if (e.target.closest('.strike')) return;
         const opt = e.target.closest('.opt');
@@ -4744,7 +4743,6 @@
     }
     view.innerHTML = h + '</div>' + (!shown ? '<p class="empty">ไม่มี keyword ที่ยังไม่ทวนในบทนี้แล้ว 🎉</p>' : '');
     applyAllHL(view);
-    if (typeof attachHeadingPokedrugSprites === 'function') attachHeadingPokedrugSprites($('article.content', view));
     view.querySelectorAll('.kw-chs button').forEach(b => b.onclick = () => { S.kwCh = b.dataset.ch; save(); vKeywords(); });
     view.querySelectorAll('.kw-ed').forEach(b => b.onclick = () => {
       const i = +b.dataset.i, x = S.kw[i], li = b.closest('li');
@@ -5528,6 +5526,13 @@
       area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
       added: 'v153'
+    },
+    {
+      key: 'dmHeadingCards',
+      title: 'ป้ายคนไข้ Doctor Mode (หน้าครึ่งตัวพร้อมกรอบย่อ) หน้าหัวข้อเนื้อหา + คลิกเปิดการ์ดโรคทันที',
+      area: 'หน้าอ่านเนื้อหาบท (#/<บท>/<กล่อง>) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แสดงป้ายภาพคนไข้หน้าครึ่งตัวพร้อมกรอบแบบย่อ (จาก Doctor Mode) ที่ขอบซ้ายหน้าหัวข้อกล่องและหัวข้อย่อยที่มีการกล่าวถึงโรคนั้น ๆ (นิ่ง คม ไม่มีแสง) คลิกแล้วเปิดการ์ดคนไข้ในแผงซ้าย (หรือหน้าเต็มบนมือถือ) ทันที',
+      added: 'v173'
     },
     {
       key: 'pmCypLab',
@@ -9597,6 +9602,7 @@
     document.body.classList.toggle('draft-home-hub', draftOn('homeTwinCastleHub'));
     document.body.classList.toggle('draft-mac15-fix', draftOn('mac15LayoutDockFix'));
     document.body.classList.toggle('draft-pm-hd-sprites', draftOn('pmHeadingSprites'));
+    document.body.classList.toggle('draft-dm-hd-sprites', draftOn('dmHeadingCards'));
     document.body.classList.toggle('draft-rainbow-ida', draftOn('rainbowIdaReadbar'));
   }
   function syncPokedrugDockUI() {
@@ -9728,8 +9734,8 @@
     const w = SP.w ? spClampW(SP.w) : spClampW(innerWidth * 0.45);
     document.body.style.setProperty('--sp-w', w + 'px');
   }
-  async function syncStudyPanel(focusDrugId) {
-    const targetDrugId = typeof focusDrugId === 'string' ? focusDrugId : '';
+  async function syncStudyPanel(focusId) {
+    const targetId = typeof focusId === 'string' ? focusId : '';
     if (!SP_KINDS[SP.kind]) SP.kind = 'pokedrug';
     const show = spActive() && SP.open && spKindOk(SP.kind) && spRouteKind() !== SP.kind;
     spEl.hidden = !show;
@@ -9743,14 +9749,14 @@
       b.hidden = !spKindOk(b.dataset.spKind);
       b.classList.toggle('active', b.dataset.spKind === SP.kind);
     });
-    if (spRendered === SP.kind && !(SP.kind === 'pokedrug' && targetDrugId)) return;
+    if (spRendered === SP.kind && !targetId) return;
     spRendered = SP.kind;
     spBody.scrollTop = 0;
     if (SP.kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
         state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'), cypLab: draftOn('pmCypLab'),
-        focusDrugId: targetDrugId,
+        focusDrugId: targetId,
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });
     } else {
@@ -9759,6 +9765,7 @@
       if (spRendered !== 'doctor' || !window.DOCTOR_MODE_VIEW) return;
       window.DOCTOR_MODE_VIEW.renderDoctorModePage(spBody, {
         state: S, save, remember: true,
+        focusCardId: targetId,
         chapters: loadedCH(),
         scrollTop: () => spBody.scrollTo({ top: 0, behavior: 'smooth' })
       });
@@ -9774,6 +9781,17 @@
       syncStudyPanel(drugId);
     } else {
       location.hash = '#/pharmamon?drug=' + encodeURIComponent(drugId);
+    }
+  }
+  function openDoctorCard(cardId) {
+    if (!cardId) return;
+    if (spActive() && spKindOk('doctor') && spRouteKind() !== 'doctor') {
+      SP.open = true;
+      SP.kind = 'doctor';
+      spSave();
+      syncStudyPanel(cardId);
+    } else {
+      location.hash = '#/doctor?card=' + encodeURIComponent(cardId);
     }
   }
 
@@ -9937,6 +9955,141 @@
       h.appendChild(wrap);
     }
   }
+
+  /* Mini Framed Doctor Mode Patient Portraits at Box & Section Headings (owner-only draft: dmHeadingCards) */
+  let _dmHeadingMatcher = null;
+  let _dmHdSeq = 0;
+  function getDmHeadingMatcher() {
+    if (_dmHeadingMatcher) return _dmHeadingMatcher;
+    const D = window.DOCTOR_MODE_DATA;
+    if (!D || !Array.isArray(D.CARDS)) return null;
+    const STOP = new Set([
+      'acute', 'chronic', 'disease', 'syndrome', 'disorder', 'primary', 'secondary', 'bacterial',
+      'viral', 'simple', 'complex', 'severe', 'mild', 'adult', 'child', 'children', 'pediatric',
+      'upper', 'lower', 'left', 'right', 'joint', 'pain', 'fever', 'rash', 'bleeding', 'failure',
+      'injury', 'infection', 'crisis', 'flare', 'type', 'stage', 'grade', 'test', 'score', 'vs',
+      'ภาวะ', 'โรค', 'กลุ่มอาการ', 'เฉียบพลัน', 'เรื้อรัง', 'ในเด็ก', 'อักเสบ', 'ติดเชื้อ'
+    ]);
+    const entries = [];
+    for (const c of D.CARDS) {
+      const terms = new Set();
+      const addT = raw => {
+        const s = String(raw || '').trim();
+        if (!s) return;
+        const low = s.toLowerCase();
+        if (low.length >= 4 && !STOP.has(low)) terms.add(low);
+        else if (/^[A-Z]{2,4}$/.test(s) && s !== 'VS' && s !== 'ID') terms.add('CS:' + s);
+      };
+      String(c.title || '').split(/[\/&,·()]+|\bvs\b/i).forEach(part => {
+        const cleaned = part.replace(/\b(acute|chronic|primary|secondary|simple|complex|type \d|stage \d)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+        addT(cleaned);
+        if (cleaned.length >= 5) addT(part.trim());
+      });
+      String(c.thTitle || '').split(/[\/&,·()]+/).forEach(part => {
+        const cleaned = part.replace(/^(ภาวะ|โรค|กลุ่มอาการ)/, '').trim();
+        if (cleaned.length >= 4 && !STOP.has(cleaned)) terms.add(cleaned);
+      });
+      if (terms.size) entries.push({ card: c, terms: [...terms].sort((a, b) => b.length - a.length) });
+    }
+    _dmHeadingMatcher = { entries, cards: D.CARDS };
+    return _dmHeadingMatcher;
+  }
+  function findDoctorCardsInText(text, chId, limit) {
+    const M = getDmHeadingMatcher();
+    if (!M || !text) return [];
+    const low = text.toLowerCase();
+    const scored = [];
+    for (const e of M.entries) {
+      let bestIdx = Infinity;
+      let bestLen = 0;
+      for (const t of e.terms) {
+        let idx = -1;
+        if (t.startsWith('CS:')) {
+          const abbr = t.slice(3);
+          const rx = new RegExp(`(?<![A-Za-z0-9])${abbr}(?![A-Za-z0-9])`);
+          const m = rx.exec(text);
+          if (m) idx = m.index;
+        } else if (/^[a-z0-9\s'-]+$/i.test(t)) {
+          const rx = new RegExp(`(?<![a-z0-9])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`, 'i');
+          const m = rx.exec(text);
+          if (m) idx = m.index;
+        } else {
+          idx = low.indexOf(t);
+        }
+        if (idx >= 0 && (idx < bestIdx || (idx === bestIdx && t.length > bestLen))) {
+          bestIdx = idx;
+          bestLen = t.length;
+        }
+      }
+      if (bestIdx < Infinity) {
+        const sameCh = chId && e.card.chapterId === chId ? 0 : 1;
+        scored.push({ card: e.card, sameCh, idx: bestIdx, len: bestLen });
+      }
+    }
+    scored.sort((a, b) => a.sameCh - b.sameCh || a.idx - b.idx || b.len - a.len);
+    return scored.slice(0, limit || 2).map(x => x.card);
+  }
+  function makeDmCardBtn(card, isDark) {
+    const ART = window.DOCTOR_MODE_ART;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dm-hd-card';
+    btn.dataset.dmCard = card.id;
+    btn.style.setProperty('--dm-ac', card.accent || '#34d399');
+    btn.title = `${card.title}${card.thTitle ? ' (' + card.thTitle + ')' : ''} · คลิกเปิดการ์ดคนไข้`;
+    btn.innerHTML = `<span class="dm-hd-art">${ART.portraitSVG(card, isDark, 'hd' + (++_dmHdSeq))}</span><span class="dm-hd-bar"></span>`;
+    btn.addEventListener('mousedown', e => { e.stopPropagation(); });
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      openDoctorCard(card.id);
+    });
+    return btn;
+  }
+  function attachHeadingDoctorCards(art, chId, secNo) {
+    if (!art || !draftOn('dmHeadingCards') || !window.DOCTOR_MODE_DATA || !window.DOCTOR_MODE_ART) return;
+    view.querySelectorAll('.dm-hd-card').forEach(n => n.remove());
+    view.querySelectorAll('.pm-hd-sprites.is-sec-hd').forEach(n => n.remove());
+    view.querySelectorAll('.has-dm-hd').forEach(n => n.classList.remove('has-dm-hd'));
+    const D = window.DOCTOR_MODE_DATA;
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+
+    // 1) ป้ายคนไข้ประจำกล่อง (ตรง .sec-head) สำหรับการ์ดที่ผูก chapterId + box ตรงกับหน้านี้
+    const secHead = $('.sec-head', view);
+    if (secHead && chId && secNo != null) {
+      const boxCards = D.CARDS.filter(c => c.chapterId === chId && Number(c.box) === Number(secNo)).slice(0, 3);
+      if (boxCards.length) {
+        secHead.classList.add('has-dm-hd');
+        const wrap = document.createElement('span');
+        wrap.className = 'pm-hd-sprites is-sec-hd';
+        wrap.setAttribute('contenteditable', 'false');
+        wrap.setAttribute('aria-label', 'การ์ดคนไข้ประจำหัวข้อนี้');
+        boxCards.forEach(c => wrap.appendChild(makeDmCardBtn(c, isDark)));
+        secHead.appendChild(wrap);
+      }
+    }
+
+    // 2) ป้ายคนไข้หน้าหัวข้อย่อย (h2, h3) ที่มีชื่อโรคตรงกับการ์ด Doctor Mode
+    const hs = [...art.querySelectorAll('h2, h3')];
+    for (const h of hs) {
+      const titleTxt = h.textContent || '';
+      const matched = findDoctorCardsInText(titleTxt, chId, 2);
+      if (!matched.length) continue;
+      h.classList.add('has-pm-hd', 'has-dm-hd');
+      let wrap = h.querySelector(':scope > .pm-hd-sprites');
+      if (!wrap) {
+        wrap = document.createElement('span');
+        wrap.className = 'pm-hd-sprites';
+        wrap.setAttribute('contenteditable', 'false');
+        wrap.setAttribute('aria-label', 'การ์ดคนไข้และยาที่กล่าวถึงในหัวข้อนี้');
+        wrap.addEventListener('mousedown', e => { e.stopPropagation(); });
+        h.appendChild(wrap);
+      }
+      // วางป้ายคนไข้ไว้ด้านบนของคอลัมน์ขอบซ้าย (ก่อนตัวโปเกม่อนยา)
+      const firstChild = wrap.firstChild;
+      matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
+    }
+  }
   [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
@@ -9993,6 +10146,9 @@
     if (art) {
       if (draftOn('pmHeadingSprites')) attachHeadingPokedrugSprites(art);
       else { art.querySelectorAll('.pm-hd-sprites').forEach(n => n.remove()); art.querySelectorAll('.has-pm-hd').forEach(n => n.classList.remove('has-pm-hd')); }
+      const hm = location.hash.match(/^#\/([^/]+)\/(\d+)/);
+      if (draftOn('dmHeadingCards') && hm) attachHeadingDoctorCards(art, hm[1], +hm[2]);
+      else { view.querySelectorAll('.dm-hd-card, .pm-hd-sprites.is-sec-hd').forEach(n => n.remove()); view.querySelectorAll('.has-dm-hd').forEach(n => n.classList.remove('has-dm-hd')); }
     }
   });
 

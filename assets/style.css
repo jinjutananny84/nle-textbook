@@ -1971,3 +1971,80 @@ body.draft-rainbow-ida .ida-rb-sp2 {
 /* 💾 แถบ "ทำต่อ" ชุดข้อสอบที่ค้างไว้ (draft: quizResume) */
 .quiz-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-left:4px solid var(--accent, #0ea5e9)}
 .quiz-resume .choice{margin:0}
+
+/* ---------- Mini Framed Doctor Mode Patient Portraits at Headings (owner draft: dmHeadingCards) ---------- */
+.sec-head.has-dm-hd {
+  position: relative;
+}
+.dm-hd-card {
+  pointer-events: auto;
+  width: 38px;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  border-radius: 9px;
+  border: 1.5px solid var(--dm-ac, #34d399);
+  background: linear-gradient(180deg, rgba(20, 26, 52, 0.92), rgba(12, 16, 34, 0.96));
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+[data-theme="light"] .dm-hd-card {
+  background: linear-gradient(180deg, #ffffff, #eef6f6);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+.dm-hd-card:hover,
+.dm-hd-card:focus-visible {
+  transform: scale(1.16);
+  outline: none;
+}
+.dm-hd-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dm-hd-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.dm-hd-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: var(--dm-ac, #34d399);
+  pointer-events: none;
+}
+.pm-hd-sprites.is-sec-hd {
+  top: 2px;
+  right: calc(100% + 10px);
+  gap: 5px;
+}
+@media (min-width: 720px) {
+  body.draft-dm-hd-sprites .main,
+  body.has-study-panel.draft-dm-hd-sprites .main { padding-left: 56px; }
+}
+@media (max-width: 719px) {
+  .sec-head.has-dm-hd { flex-wrap: wrap; }
+  .pm-hd-sprites.is-sec-hd {
+    position: static;
+    display: inline-flex;
+    flex-direction: row;
+    gap: 5px;
+    margin-left: 0;
+    margin-top: 4px;
+    width: 100%;
+  }
+  .dm-hd-card { width: 32px; height: 38px; border-radius: 7px; }
+}
