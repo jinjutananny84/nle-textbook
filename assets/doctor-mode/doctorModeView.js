@@ -505,7 +505,8 @@
 
           ${openCard
             ? renderDetailCard(openCard, dark)
-            : `<div class="dm-grid-3col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
+            : `${(ctx.showTower && window.DOCTOR_MODE_MAP) ? window.DOCTOR_MODE_MAP.renderTowerCardHTML(S, { mode: 'overview' }) : ''}
+               <div class="dm-grid-3col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
           }
 
           ${zoomCard ? `
@@ -649,6 +650,19 @@
           draw();
         };
       });
+
+      if (ctx.showTower && window.DOCTOR_MODE_MAP) {
+        window.DOCTOR_MODE_MAP.bindTowerCard(container, S, {
+          save: saveState,
+          onChange: () => draw(),
+          onPickCard: cid => {
+            ui.openCardId = cid;
+            ui.revealed = {};
+            draw();
+            scrollTopFn();
+          }
+        });
+      }
 
       const lb = container.querySelector('#dmLightbox');
       if (lb) {

@@ -3494,7 +3494,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v175</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v176</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3755,6 +3755,8 @@
     const homeGardenHtml = useHomeGarden ? homeTreeGardenCardHTML(lr ? lr[1] : '') : '';
     const useHomePokedrugMap = draftOn('pharmamon') && !!window.PHARMAMON_MAP;
     const homePokedrugMapHtml = useHomePokedrugMap ? window.PHARMAMON_MAP.renderMapCardHTML(S, { mode: 'home' }) : '';
+    const useHomeDoctorTower = draftOn('doctorMode') && draftOn('doctorTower') && !!window.DOCTOR_MODE_MAP;
+    const homeDoctorTowerHtml = useHomeDoctorTower ? window.DOCTOR_MODE_MAP.renderTowerCardHTML(S, { mode: 'home' }) : '';
     const useHomeHub = draftOn('homeTwinCastleHub');
     let homeSanctuaryBlock = '';
     if (useHomeHub) {
@@ -3762,6 +3764,7 @@
       if (useHomeFarm) tabs.push({ id: 'farm', label: 'Sky Farm', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l5-3 5 3M6 14l6-3 6 3"/></svg>', html: homeFarmHtml });
       if (useHomeGarden) tabs.push({ id: 'garden', label: 'สวนต้นไม้', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8M12 13c-4 0-7-3-7-7 4 0 7 3 7 7zM12 13c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg>', html: homeGardenHtml });
       if (useHomePokedrugMap) tabs.push({ id: 'map', label: 'Pokedrug Map', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>', html: homePokedrugMapHtml });
+      if (useHomeDoctorTower) tabs.push({ id: 'doctorTower', label: 'Doctor Tower', ic: '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 7 8 17 8 12 2"/><rect x="8.5" y="8" width="7" height="13"/><path d="M10.5 21v-4a1.5 1.5 0 0 1 3 0v4"/><circle cx="12" cy="11.5" r="1.1"/></svg>', html: homeDoctorTowerHtml });
       if (tabs.length >= 2) {
         const activeTab = tabs.some(t => t.id === S.homeHubTab) ? S.homeHubTab : tabs[0].id;
         homeSanctuaryBlock = `<section class="home-sanctuary-hub" id="homeSanctuaryHub">
@@ -3780,7 +3783,7 @@
       const homeFarmBlock = (useHomeFarm && useHomeGarden)
         ? `<div class="home-dual-sanctuary"><div class="home-dual-farm">${homeFarmHtml}</div><div class="home-dual-garden">${homeGardenHtml}</div></div>`
         : (homeFarmHtml + homeGardenHtml);
-      homeSanctuaryBlock = homeFarmBlock + homePokedrugMapHtml;
+      homeSanctuaryBlock = homeFarmBlock + homePokedrugMapHtml + homeDoctorTowerHtml;
     }
     const lastChId = lr ? lr[1] : '';
     const homeQuickRibbon = useHomeHub ? (() => {
@@ -3852,6 +3855,13 @@
         onThemeChange: () => { vHome(); if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); },
         onPickCountry: () => { location.hash = '#/pokedrug'; },
         onPickDrug: id => { location.hash = id ? '#/pokedrug?drug=' + encodeURIComponent(id) : '#/pokedrug'; }
+      });
+    }
+    if (useHomeDoctorTower) {
+      window.DOCTOR_MODE_MAP.bindTowerCard(view, S, {
+        save,
+        onChange: () => vHome(),
+        onPickCard: id => { location.hash = id ? '#/doctor?card=' + encodeURIComponent(id) : '#/doctor'; }
       });
     }
     if (!useIslands) bindPlan();
@@ -5371,7 +5381,8 @@
             state: S,
             save,
             chapters: loadedCH(),
-            focusCardId: params.get('card') || ''
+            focusCardId: params.get('card') || '',
+            showTower: draftOn('doctorTower')
           });
         } else {
           view.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
@@ -5485,6 +5496,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'doctorTower',
+      title: 'Doctor Sanctuary Tower — หอคอยคนไข้ สวรรค์ 3 ชั้น (หน้าหลัก + หน้ารวม Doctor Mode)',
+      area: 'แท็บ Doctor Tower ใน Home Hub หน้าหลัก (#/) + ด้านบนหน้ารวม Doctor Mode (#/doctor) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'หอระฆัง Monument Valley ตรงกลางพร้อมดวงจันทร์แดง ระฆังทองแกว่ง และบันไดวน Escher · คนไข้เต็มตัวโปร่งแสงของโรคที่ทวนแล้วจะลอยขึ้นสวรรค์ 3 ชั้นตามรอบทวน (รอบ 1 สายรุ้งอ่อน · รอบ 2 วิบวับ · รอบ 3 นางฟ้าปีกรุ้ง + แสงสายรุ้งเปล่งประกาย) ย่อขนาดอัตโนมัติไม่ให้เบียดกัน แตะตัวคนไข้เพื่อดูการ์ดย่อ/เปลี่ยนรอบทวน หรือกดเปิดการ์ดเต็มได้ทันที + สลับ Night/Day และขยายเต็มจอได้',
+      added: 'v176'
+    },
     {
       key: 'quizResume',
       title: 'จำความคืบหน้าข้อสอบ Quiz / Mock — รีเฟรชเว็บแล้วกลับมาทำต่อข้อเดิม',
@@ -9767,6 +9785,7 @@
         state: S, save, remember: true,
         focusCardId: targetId,
         chapters: loadedCH(),
+        showTower: draftOn('doctorTower'),
         scrollTop: () => spBody.scrollTo({ top: 0, behavior: 'smooth' })
       });
     }
