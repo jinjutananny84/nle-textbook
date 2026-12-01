@@ -1967,3 +1967,7 @@ body.draft-rainbow-ida .ida-rb-sp2 {
 .fa-note{margin:6px 0 0;font-size:11.5px;color:var(--fa-mut);opacity:.8}
 @media (max-width:420px){.fa-stage{height:150px}.fa-mon-0{left:calc(50% - 150px)}.fa-mon-2{left:calc(50% + 30px)}.fa-body{padding:4px 16px 16px}.fa-card h2{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.fa-g,.fa-mon .pm-float{animation:none}.fa-ov,.fa-card{transition:none}}
+
+/* 💾 แถบ "ทำต่อ" ชุดข้อสอบที่ค้างไว้ (draft: quizResume) */
+.quiz-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-left:4px solid var(--accent, #0ea5e9)}
+.quiz-resume .choice{margin:0}

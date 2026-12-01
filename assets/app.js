@@ -3481,7 +3481,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v170</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v171</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3844,6 +3844,7 @@
     if (!useIslands) bindPlan();
   }
   let _routeSeq = 0;
+  let _navRoute = false;   // true = route ที่เกิดจากผู้ใช้กดเปลี่ยนหน้าเอง (hashchange) · false = รีเฟรช/เปิดแอป/ซิงก์/เปลี่ยนธีม
   async function vChapter(id, seq) {
     await loadIndex();
     if (draftOn('fastSidebarNav') && !CH[id]) {
@@ -4062,7 +4063,7 @@
     const ready = INDEX.filter(c => c.ready);
     const pre = params.get('ch');
     view.innerHTML = `<div class="hero"><h1>📝 Quiz</h1><p>เลือกบทแล้วสุ่มข้อ ข้อที่ผิดจะเก็บเข้ากองข้อผิด</p></div>
-    <div class="mode-tabs"><a class="btn primary" href="#/quiz">📝 สุ่ม Quiz ตามบท</a><a class="btn" href="#/mock">⏱️ Mock Exam แยกตามปี</a></div>
+    <div class="mode-tabs"><a class="btn primary" href="#/quiz">📝 สุ่ม Quiz ตามบท</a><a class="btn" href="#/mock">⏱️ Mock Exam แยกตามปี</a></div>${quizResumeBarHTML()}
     <div class="panel"><div class="sel-bar"><h3>บท</h3>${selActs('qCh')}</div><div class="choice" id="qCh">${ready.map(c => `<label><input type="checkbox" value="${c.id}" ${!pre || pre === c.id ? 'checked' : ''}>${esc(c.title)}</label>`).join('')}</div>
     <h3>ขอบเขต</h3><div class="choice" id="qScope"><label><input type="radio" name="sc" value="all" checked>ทุกหัวข้อ</label><label><input type="radio" name="sc" value="weak">เฉพาะหัวข้อที่ยังไม่แม่น (★–★★)</label><label><input type="radio" name="sc" value="mem">เฉพาะสีชมพู (ใช้ความจำเยอะ)</label><label><input type="radio" name="sc" value="done">เฉพาะหัวข้อที่ประเมินแล้ว</label><label><input type="radio" name="sc" value="hot">เฉพาะหัวข้อออกบ่อย (★★★)</label><label><input type="radio" name="sc" value="new">ข้อที่ยังไม่เคยทำ</label></div>
     <h3>จำนวนข้อ</h3><div class="choice" id="qN">${[10, 20, 40].map((n, i) => `<label><input type="radio" name="qn" value="${n}" ${i === 0 ? 'checked' : ''}>${n} ข้อ</label>`).join('')}<label><input type="radio" name="qn" value="999">ทั้งหมด</label></div>
@@ -4084,6 +4085,7 @@
     const info = () => { const r = go(); $('#qInfo').textContent = `จะได้ ${r.items.length} ข้อ`; };
     view.querySelectorAll('input').forEach(x => x.addEventListener('change', info));
     bindSelActs(view, info); info();
+    bindQuizResumeBar();
     $('#qGo').onclick = () => { const r = go(); if (!r.items.length) { $('#qInfo').textContent = 'ไม่มีข้อในขอบเขตนี้'; return; } runQuiz(r.items, 'ผลการทำข้อสอบ'); };
   }
   /* 🏛️ หน้าสรุปผลสอบสไตล์ Monument Valley + วิเคราะห์จุดอ่อน (ใช้ร่วมกันทั้ง Mock / Quiz / ท้ายกล่อง) */
@@ -4226,12 +4228,50 @@
     });
     renderExamResult(holder, 'สรุปผลข้อสอบท้ายกล่อง', results, {});
   }
-  function runQuiz(items, title) {
+  /* 💾 จำชุดข้อสอบที่ทำค้าง (Quiz / Mock) ไว้ในเครื่อง → รีเฟรช/ปิดแอปแล้วกลับมาทำต่อข้อเดิม คำตอบเดิม (draft: quizResume)
+     เก็บแยก key ไม่ปน S เพื่อไม่ให้ Cloud Sync เขียนทับกัน · ล้างเองเมื่อส่ง/ดูผลแล้ว หรือค้างเกิน 14 วัน */
+  const QS_KEY = 'nle-tb-quiz-session';
+  function qsLoad() {
+    try {
+      const s = JSON.parse(localStorage.getItem(QS_KEY) || 'null');
+      if (!s || !Array.isArray(s.items) || !s.items.length || Date.now() - (s.t || 0) > 14 * 864e5) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function qsSave(st) { if (!draftOn('quizResume')) return; st.t = Date.now(); try { localStorage.setItem(QS_KEY, JSON.stringify(st)); } catch (e) {} }
+  function qsClear() { try { localStorage.removeItem(QS_KEY); } catch (e) {} }
+  async function resumeQuizSession(st) {
+    await loadAll();
+    if (!st.items.every(it => CH[it.ch] && CH[it.ch].exams[it.id])) { qsClear(); return false; }
+    renderSidebar();
+    if (st.kind === 'mock') runMockExam(st.items, st.title, st.timed, st.yr, st);
+    else runQuiz(st.items, st.title, st);
+    return true;
+  }
+  /* แถบ "ทำต่อ" บนหน้า Quiz / Mock เมื่อมีชุดค้างอยู่ (กรณีเดินกลับมาหน้านี้เอง ไม่ใช่รีเฟรช) */
+  function quizResumeBarHTML() {
+    if (!draftOn('quizResume')) return '';
+    const st = qsLoad(); if (!st) return '';
+    const n = st.items.length;
+    const pos = st.kind === 'mock' ? `ข้อ ${(st.cur || 0) + 1}/${n} · ตอบแล้ว ${(st.picks || []).filter(Boolean).length}` : `ข้อ ${Math.min(n, (st.i || 0) + 1)}/${n} · ถูก ${st.score || 0}`;
+    return `<div class="panel quiz-resume" id="qResumeBar"><div><b>▶ มีชุดที่ทำค้างไว้</b><br><span class="bar-label">${esc(st.title)} · ${pos}</span></div><div class="choice"><button class="btn primary" id="qResumeGo">▶ ทำต่อ</button><button class="btn" id="qResumeDrop">ทิ้งชุดนี้</button></div></div>`;
+  }
+  function bindQuizResumeBar() {
+    const go = $('#qResumeGo'), drop = $('#qResumeDrop');
+    if (go) go.onclick = () => { const st = qsLoad(); if (st) resumeQuizSession(st).then(ok => { if (!ok) toast('ชุดเดิมใช้ไม่ได้แล้ว (ข้อสอบถูกแก้)'); }); window.scrollTo(0, 0); };
+    if (drop) drop.onclick = () => { qsClear(); const b = $('#qResumeBar'); if (b) b.remove(); };
+  }
+  function runQuiz(items, title, resume) {
     let i = 0, score = 0;
-    const results = [];
-    const startMs = Date.now();
+    let results = [];
+    let startMs = Date.now();
+    const hash = resume && resume.hash || location.hash;
+    let resumeAnswered = false;
+    if (resume) { i = resume.i || 0; score = resume.score || 0; results = resume.results || []; startMs = Date.now() - (resume.el || 0); resumeAnswered = !!resume.answered; }
+    const persist = answered => qsSave({ kind: 'quiz', hash, title, items, i, score, results, answered, el: Date.now() - startMs });
     const step = () => {
       if (i >= items.length) {
+        qsClear();
         view.innerHTML = '<div id="quizRes"></div>';
         renderExamResult($('#quizRes'), title, results, {
           usedSec: Math.round((Date.now() - startMs) / 1000),
@@ -4241,13 +4281,22 @@
         return;
       }
       const it = items[i], q = CH[it.ch].exams[it.id];
-      let answered = false;
-      view.innerHTML = `<div class="qhead"><span>ข้อ ${i + 1} / ${items.length}</span><span>ถูก ${score}</span></div><div class="bar walk"><i style="width:${Math.round(i * 100 / items.length)}%"></i></div>${mcqHTML(it.ch, it.id, q, { showBox: true })}<div class="choice" style="justify-content:flex-end"><button class="btn" id="skip">Skip</button></div>`;
+      // กลับมาจากรีเฟรชตอนที่ข้อนี้ตอบไปแล้ว → โชว์เฉลยข้อเดิมค้างไว้ (ไม่นับซ้ำ)
+      let answered = resumeAnswered && !!S.ans[`${it.ch}|${it.id}`];
+      resumeAnswered = false;
+      view.innerHTML = `<div class="qhead"><span>ข้อ ${i + 1} / ${items.length}</span><span>ถูก ${score}</span></div><div class="bar walk"><i style="width:${Math.round(i * 100 / items.length)}%"></i></div>${mcqHTML(it.ch, it.id, q, { showBox: true, showSaved: answered })}<div class="choice" style="justify-content:flex-end"><button class="btn" id="skip">Skip</button></div>`;
       const box = $(".mcq", view); applyAllHL(view);
+      if (answered) {
+        delete box.dataset.savedMode; box.querySelectorAll('.mcq-redo').forEach(b => b.remove());
+        $('#skip').textContent = i + 1 < items.length ? 'Next →' : 'See result';
+        $('#skip').classList.add('primary');
+      }
+      persist(answered);
       box._onDone = ok => {
         answered = true;
         if (ok) score++;
         results.push({ ch: it.ch, id: it.id, ok, picked: S.ans[`${it.ch}|${it.id}`] || '1' });
+        persist(true);
         $('#skip').textContent = i + 1 < items.length ? 'Next →' : 'See result';
         $('#skip').classList.add('primary');
       };
@@ -4258,7 +4307,11 @@
 
   /* mock exam แยกตามปี */
   let mockTmr = null;
-  function stopMockTimer() { if (mockTmr) { clearInterval(mockTmr); mockTmr = null; } }
+  let mockPersist = null;   // บันทึกเวลาที่เหลือของ Mock ตอนปิด/สลับแอป (quizResume)
+  function stopMockTimer() { if (mockTmr) { clearInterval(mockTmr); mockTmr = null; } mockPersist = null; }
+  const flushMock = () => { if (mockPersist) mockPersist(); };
+  addEventListener('pagehide', flushMock);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushMock(); });
   function mockGroupOf(qid) { return qid.includes('/') ? qid.split('/')[0] : 'อื่นๆ'; }
   function mockGroupLabel(g) { return /^\d+(\.\d+)?$/.test(g) ? `ปี ${g}` : g === 'Mock' ? 'ชุด Mock' : `ชุด ${g}`; }
   function mockGroupOrder(a, b) {
@@ -4290,7 +4343,7 @@
       sub: mDone >= mTotal && mTotal > 0 ? '✨ ทำครบชุดนี้แล้ว! คริสตัลปลดล็อก' : `ทำไปแล้ว ${mDone}/${mTotal} ข้อ · เดินเหยียบสวิตช์สีชมพูไปให้ถึงคริสตัลกลางวิหาร!`
     }) : '';
     view.innerHTML = `<div class="hero"><h1>⏱️ Mock Exam แยกตามปี</h1><p>จำลองทำข้อสอบจริงแยกแต่ละปี ใช้หน้าตาข้อสอบเดียวกับท้ายบทและ Quiz</p></div>${mockMaze}
-    <div class="mode-tabs"><a class="btn" href="#/quiz">📝 สุ่ม Quiz ตามบท</a><a class="btn primary" href="#/mock">⏱️ Mock Exam แยกตามปี</a></div>
+    <div class="mode-tabs"><a class="btn" href="#/quiz">📝 สุ่ม Quiz ตามบท</a><a class="btn primary" href="#/mock">⏱️ Mock Exam แยกตามปี</a></div>${quizResumeBarHTML()}
     <div class="panel">
       <h3>เลือกปี / ชุดข้อสอบ</h3>
       <div class="choice" id="mYr">${keys.map(g => `<label><input type="radio" name="myr" value="${esc(g)}" ${g === preYr ? 'checked' : ''}>${esc(mockGroupLabel(g))} (${groups[g].length} ข้อ)</label>`).join('')}</div>
@@ -4336,6 +4389,7 @@
     };
     view.querySelectorAll('input').forEach(x => x.addEventListener('change', syncInfo));
     syncInfo();
+    bindQuizResumeBar();
     $('#mGo').onclick = () => {
       const { yr, items } = getItems();
       const mode = view.querySelector('#mMode input:checked').value;
@@ -4345,11 +4399,19 @@
       runMockExam(items, title, timed, yr);
     };
   }
-  function runMockExam(items, title, timed, yr) {
+  function runMockExam(items, title, timed, yr, resume) {
     stopMockTimer();
     const picks = new Array(items.length).fill('');
     let cur = 0, secLeft = timed ? items.length * 60 : 0;
-    const startMs = Date.now();
+    let startMs = Date.now();
+    const hash = resume && resume.hash || location.hash;
+    if (resume) {
+      (resume.picks || []).forEach((p, idx) => { if (idx < picks.length) picks[idx] = p || ''; });
+      cur = Math.min(items.length - 1, Math.max(0, resume.cur || 0));
+      if (timed && resume.secLeft != null) secLeft = Math.max(1, resume.secLeft);
+      startMs = Date.now() - (resume.el || 0);
+    }
+    const persist = () => qsSave({ kind: 'mock', hash, title, items, timed, yr, picks, cur, secLeft, el: Date.now() - startMs });
     const fmtT = s => { const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`; };
     const submit = auto => {
       stopMockTimer();
@@ -4358,6 +4420,7 @@
         if (timed) startTimer();
         return;
       }
+      qsClear();
       const results = items.map((it, idx) => {
         const q = CH[it.ch].exams[it.id], p = picks[idx], ok = p === q.answer;
         if (p) {
@@ -4401,9 +4464,11 @@
     };
     const startTimer = () => {
       stopMockTimer();
+      mockPersist = persist;
       if (!timed) return;
       mockTmr = setInterval(() => {
         secLeft--;
+        if (secLeft % 5 === 0) persist();
         const el = $('#mTmr');
         if (el) { el.textContent = '⏱️ ' + fmtT(Math.max(0, secLeft)); el.classList.toggle('low', secLeft <= 60); }
         if (secLeft <= 0) { toast('หมดเวลา! ระบบส่งข้อสอบให้อัตโนมัติ'); submit(true); }
@@ -4420,6 +4485,7 @@
           <button class="btn primary" id="mSub">📤 ส่งข้อสอบ (${answered}/${items.length})</button>
         </div>
         <details class="panel" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">🔢 ข้ามไปข้อที่… (${answered}/${items.length})</summary><div class="mock-nav" id="mNav">${items.map((_, idx) => `<button type="button" data-i="${idx}" class="${picks[idx] ? 'ans' : ''}${idx === cur ? ' cur' : ''}">${idx + 1}</button>`).join('')}</div></details>`;
+      persist();
       const box = $('.mcq', view);
       box.classList.add('mock-pending');
       if (picks[cur]) { const po = box.querySelector(`.opt[data-l="${picks[cur]}"]`); if (po) po.classList.add('picked'); }
@@ -4435,6 +4501,7 @@
         const cnt = picks.filter(Boolean).length;
         const nb = $(`#mNav button[data-i="${cur}"]`); if (nb) nb.classList.toggle('ans', !!picks[cur]);
         $('#mSub').textContent = `📤 ส่งข้อสอบ (${cnt}/${items.length})`;
+        persist();
       });
       $('#mPrev').onclick = () => { if (cur > 0) { cur--; draw(); window.scrollTo(0, 0); } };
       $('#mNext').onclick = () => { if (cur < items.length - 1) { cur++; draw(); window.scrollTo(0, 0); } };
@@ -5249,6 +5316,9 @@
     try {
       await loadIndex();
       if (!sidebar.innerHTML.trim()) renderSidebar();
+      // 💾 รีเฟรช/เปิดแอปใหม่/ซิงก์วาดหน้าใหม่ ระหว่างทำข้อสอบ → กลับไปข้อเดิมเลย (ไม่เริ่มชุดใหม่)
+      const fromNav = _navRoute; _navRoute = false;
+      if (!fromNav && draftOn('quizResume')) { const qst = qsLoad(); if (qst && qst.hash === location.hash && await resumeQuizSession(qst)) return; }
       if (!parts.length) return vHome();
       if (parts[0] === 'quiz') return vQuiz(params);
       if (parts[0] === 'mock') return vMock(params);
@@ -5329,6 +5399,7 @@
     if (!goingBack && curHash !== location.hash) { hist.push({ h: curHash || '#/', y: Math.round(curY) }); saveHist(); }
     goingBack = false; curHash = location.hash; hidePop();
     const y = backY; backY = null;
+    _navRoute = true;
     route().then(() => { if (y != null) setTimeout(() => scrollTo(0, y), 30); });
   });
   function goBack(e) {
@@ -5403,6 +5474,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'quizResume',
+      title: 'จำความคืบหน้าข้อสอบ Quiz / Mock — รีเฟรชเว็บแล้วกลับมาทำต่อข้อเดิม',
+      area: 'หน้า Quiz (#/quiz), Mock Exam (#/mock) และทวนข้อผิด/ปักหมุด (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'บันทึกชุดข้อสอบที่กำลังทำ (ข้อปัจจุบัน คำตอบที่เลือก คะแนน เวลาที่เหลือของ Mock) ไว้ในเครื่องทุกครั้งที่ตอบ/เปลี่ยนข้อ รีเฟรช ปิดแอป หรือ Cloud Sync วาดหน้าใหม่ ก็กลับมาข้อเดิมทันที · ถ้าเดินไปหน้าอื่นแล้วกลับมาหน้า Quiz/Mock จะมีแถบ "▶ ทำต่อ / ทิ้งชุดนี้" · ล้างเองเมื่อส่งข้อสอบ/ดูผล หรือค้างเกิน 14 วัน',
+      added: 'v171'
+    },
     {
       key: 'featAnnounce',
       title: 'ป๊อปอัป "ฟีเจอร์ใหม่" ตอนเพื่อนเปิดเว็บ/แอป (เปิดตัว Pokedrug + วิธีเล่น 4–5 ขั้น + ปุ่มลองเล่นเลย)',
