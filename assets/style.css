@@ -2051,8 +2051,30 @@ body.draft-rainbow-ida .ida-rb-sp2 {
 
 /* === Owner-Only Draft: Custom Rainbow Mini Character for Chapter Tree Progress (.chtree-mini.is-custom-ida) === */
 .chtree-mini.is-custom-ida {
+  width: 84px;
+  height: 84px;
   overflow: visible;
   isolation: isolate;
+}
+@media (max-width: 1119px) {
+  body.draft-mac15-fix .chtree-mini.is-custom-ida { width: 69px; height: 69px; }
+}
+@media (max-width: 680px) {
+  body.draft-mac15-fix .chtree-mini.is-custom-ida { width: 63px; height: 63px; }
+}
+body.draft-mac15-fix.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat-dock,
+body.draft-mac15-fix.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat-tab {
+  bottom: 118px;
+}
+body.draft-mac15-fix.focus.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat-dock,
+body.draft-mac15-fix.focus.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat-tab {
+  bottom: calc(var(--pm-dock-h, 46px) + 112px);
+}
+@media (max-width: 1119px) {
+  body.draft-mac15-fix.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat-dock,
+  body.draft-mac15-fix.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat-tab {
+    bottom: calc(var(--pm-dock-h, 44px) + 98px);
+  }
 }
 .chtree-mini.is-custom-ida::before {
   content: "";
