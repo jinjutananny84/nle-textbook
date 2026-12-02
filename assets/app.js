@@ -4803,6 +4803,37 @@
       return { flow, cap: cap.trim(), html: el.outerHTML };
     });
   }
+  // 🔗 กราฟิกย่อลิงก์ไปฟีเจอร์ภาพของเว็บ: Pokedrug (ยาที่พูดถึงในกล่อง) · Doctor Mode (การ์ดคนไข้ของกล่อง) · Kissnie / The Bone / Defizuzy (ตาม links ใน survival.json)
+  const SV_FEAT = {
+    kissnie: { on: 'kissnie', btn: '#kissnieBtn', label: 'Kissnie', href: q => '#/kissnie' + (q ? '?' + q : '') },
+    bone: { on: 'theBone', btn: '#theBoneBtn', label: 'The Bone', href: () => '#/bone' },
+    defizuzy: { on: 'defizuzy', btn: '#defizuzyBtn', label: 'Defizuzy', href: q => '#/defizuzy' + (q ? '?' + q : '') },
+    doctor: { on: 'doctorMode', btn: '#doctorModeBtn', label: 'Doctor Mode', href: () => '#/doctor' }
+  };
+  function svExplore(chId, s, links, dark) {
+    const out = [];
+    const DM = window.DOCTOR_MODE_DATA, DA = window.DOCTOR_MODE_ART;
+    if (draftOn('doctorMode') && DM && DA && Array.isArray(DM.CARDS)) {
+      for (const c of DM.CARDS.filter(c => c.chapterId === chId && +c.box === s.no).slice(0, 3)) {
+        let art = ''; try { art = DA.portraitSVG(c, dark, 'sv' + s.no); } catch (e) {}
+        out.push(`<button type="button" class="sv-ex sv-ex-dr" data-dr="${esc(c.id)}" title="Doctor Mode: ${esc(c.title)}"><span class="sv-ex-art">${art}</span><small>${esc(c.thTitle || c.title)}</small></button>`);
+      }
+    }
+    const PA = window.PHARMAMON_ART;
+    if (draftOn('pharmamon') && PA && window.PHARMAMON_DATA) {
+      for (const it of findDrugsInText((s.title || '') + ' ' + s.kw.join(' ') + ' ' + (s.text || ''), 4)) {
+        const p = it.drug, f = it.form;
+        let art = ''; try { art = PA.renderPharmamonSVG(p, { isDark: dark, showEmblems: false, showHalo: false, form: f || undefined }); } catch (e) {}
+        out.push(`<button type="button" class="sv-ex sv-ex-pm" data-pm="${esc(p.id)}"${f ? ` data-pmf="${esc(f.id)}"` : ''} title="Pokedrug: ${esc(f ? f.name : p.name)}"><span class="sv-ex-art">${art}</span><small>${esc(f ? f.name : p.name)}</small></button>`);
+      }
+    }
+    for (const L of links || []) {
+      const F = SV_FEAT[L.f]; if (!F || !draftOn(F.on)) continue;
+      const b = document.querySelector(F.btn + ' svg'); const art = b ? b.outerHTML.replace(/width="\d+" height="\d+"/, 'width="40" height="40"') : '';
+      out.push(`<a class="sv-ex sv-ex-ft" href="${F.href(L.q)}" title="${esc(F.label + (L.t ? ': ' + L.t : ''))}"><span class="sv-ex-art">${art}</span><small>${esc(L.t || F.label)}</small></a>`);
+    }
+    return out.length ? `<div class="sv-explore"><small class="sv-ex-h">ดูเป็นภาพต่อ</small><div class="sv-ex-row">${out.join('')}</div></div>` : '';
+  }
   function svHeat(s) {
     const m = /(\d+)\s*\/\s*(\d+)/.exec(s.freq || '');
     if (m) return Math.min(6, +m[1]);
@@ -4850,11 +4881,11 @@
     const secs = ch.sections.filter(svHighYield).map(s => Object.assign({}, s, { kw: s.kw.filter(k => !/^หัวข้อ\s/.test(k)) }));
     const top = (sv.chapters[cur] && sv.chapters[cur].top) || [];
     const nKw = secs.reduce((a, s) => a + s.kw.length, 0);
-    const showFig = S.svFig !== false;
+    const showFig = S.svFig === true;   // รูปจากชีทปิดไว้เป็นค่าเริ่มต้น (ผู้ใช้อยากเรียนจากกราฟิกของเว็บมากกว่า)
     const VIS = {};
     for (const s of secs) VIS[s.no] = svVisuals(s);
     const nFig = Object.values(VIS).reduce((a, v) => a + v.length, 0);
-    h += `<div class="sv-bar"><b>${esc(ch.title)}</b><small>${secs.length}/${ch.sections.length} กล่อง · ${nKw} keyword · ${nFig} ภาพ</small><span class="sv-prog" title="จำแล้ว"><i style="--p:${chProg(ch).p}%"></i><small>จำแล้ว ${chProg(ch).d}/${secs.length}</small></span><span class="sv-sp"></span><label class="db-cv"><input type="checkbox" id="svFig" ${showFig ? 'checked' : ''}> แสดงภาพ</label><label class="db-cv"><input type="checkbox" id="svCover" ${cover ? 'checked' : ''}> ปิด keyword ทวน</label>${cover ? '<button class="btn small" id="svOpenAll">เปิดทั้งหมด</button>' : ''}</div>`;
+    h += `<div class="sv-bar"><b>${esc(ch.title)}</b><small>${secs.length}/${ch.sections.length} กล่อง · ${nKw} keyword · ${nFig} ภาพ</small><span class="sv-prog" title="จำแล้ว"><i style="--p:${chProg(ch).p}%"></i><small>จำแล้ว ${chProg(ch).d}/${secs.length}</small></span><span class="sv-sp"></span><label class="db-cv"><input type="checkbox" id="svFig" ${showFig ? 'checked' : ''}> รูปจากชีท</label><label class="db-cv"><input type="checkbox" id="svCover" ${cover ? 'checked' : ''}> ปิด keyword ทวน</label>${cover ? '<button class="btn small" id="svOpenAll">เปิดทั้งหมด</button>' : ''}</div>`;
     // 🗺 แผนที่บท: ทุกกล่องเป็นช่องสีตามความถี่ที่ออกสอบ · ช่องเข้ม = high-yield (มีการ์ดด้านล่าง)
     const pages = ch.pages.length ? ch.pages : [{ no: 0, title: '' }];
     const hyNo = new Set(secs.map(s => s.no));
@@ -4869,6 +4900,7 @@
       return `<article class="sv-box${isDone ? ' done' : ''}" id="sv-b${s.no}"><h3><a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}<button class="sv-done" data-d="${s.no}" aria-pressed="${isDone}" title="ติ๊กเมื่อจำกล่องนี้ได้แล้ว">${isDone ? '✓ จำแล้ว' : 'จำแล้ว?'}</button></h3>`
         + (s.kw.length ? `<div class="sv-kws">${s.kw.map(k => `<span class="sv-kw${cover ? ' hid' : ''}">${esc(k)}</span>`).join('')}</div>` : '')
         + (tr.length ? `<ul class="sv-traps">${tr.map(x => `<li>${x}</li>`).join('')}</ul>` : '')
+        + svExplore(cur, s, ((sv.chapters[cur] || {}).links || {})[s.no], isDark())
         + (vis.length ? `<div class="sv-figs">${vis.map((v, i) => v.flow
           ? `<button class="sv-th sv-th-flow" data-v="${s.no}:${i}"><span class="sv-th-ic">${ic('flow')}</span><small>${esc(v.cap)}</small></button>`
           : `<button class="sv-th" data-v="${s.no}:${i}"><span class="sv-th-art">${v.html.replace(/<figcaption>[\s\S]*?<\/figcaption>/, '')}</span>${v.cap ? `<small>${esc(v.cap)}</small>` : ''}</button>`).join('')}</div>` : '')
@@ -4878,6 +4910,8 @@
     view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.setAttribute('href', `#/${cur}/${a.dataset.box}`));
     view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.removeAttribute('data-box'));
     $('#svCover').onchange = e => { S.svCover = e.target.checked; save(); vSurvival(params); };
+    view.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => openPokedrugDrug(b.dataset.pm, b.dataset.pmf));
+    view.querySelectorAll('[data-dr]').forEach(b => b.onclick = () => openDoctorCard(b.dataset.dr));
     view.querySelectorAll('.sv-done').forEach(b => b.onclick = () => { const k = cur + ':' + b.dataset.d; if (done[k]) delete done[k]; else done[k] = Date.now(); save(); const y = scrollY; vSurvival(params).then(() => scrollTo(0, y)); });
     $('#svFig').onchange = e => { S.svFig = e.target.checked; save(); vSurvival(params); };
     view.querySelectorAll('.sv-th').forEach(b => b.onclick = () => { const [no, i] = b.dataset.v.split(':'); const v = (VIS[no] || [])[+i]; if (v) svModal(v.html, `กล่อง ${no} · ${v.cap}`); });

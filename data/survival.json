@@ -1,5 +1,5 @@
 {
- "_note": "Top 10 ต้องจำของแต่ละบท สำหรับหน้า Survival (#/survival) · กล่อง keyword/กับดักดึงจากไฟล์บทเองอัตโนมัติ · groups = ลำดับกลุ่มบนหน้า (บทใหม่ใส่ \"plo\": 8 ใน chapters.json หรือ \"group\": \"PLO 8\" ที่นี่ก็เข้ากลุ่ม PLO 8 เอง) · t ใช้ **ตัวหนา** ==ไฮไลต์== ได้ · ใส่ \"plan\": [{day, label, chs, note}] เพื่อแสดงแผนอ่านได้ (ตอนนี้ปิดไว้)",
+ "_note": "Top 10 ต้องจำของแต่ละบท สำหรับหน้า Survival (#/survival) · กล่อง keyword/กับดักดึงจากไฟล์บทเองอัตโนมัติ · groups = ลำดับกลุ่มบนหน้า (บทใหม่ใส่ \"plo\": 8 ใน chapters.json หรือ \"group\": \"PLO 8\" ที่นี่ก็เข้ากลุ่ม PLO 8 เอง) · t ใช้ **ตัวหนา** ==ไฮไลต์== ได้ · ใส่ \"plan\": [{day, label, chs, note}] เพื่อแสดงแผนอ่านได้ (ตอนนี้ปิดไว้) · links = กราฟิกย่อลิงก์ไปฟีเจอร์อื่น {เลขกล่อง: [{f: kissnie|bone|defizuzy, q: query, t: ป้าย}]} (Pokedrug/Doctor Mode จับคู่อัตโนมัติ)",
  "groups": [
   "PLO 6",
   "PLO 8",
@@ -48,7 +48,28 @@
      "t": "Delirium = fluctuating → ข้อแรกคือ ==หาสาเหตุ/หยุดยา== (ไม่ใช่ BZD หรือผูกยึด)",
      "box": 39
     }
-   ]
+   ],
+   "links": {
+    "4": [
+     {
+      "f": "defizuzy",
+      "q": "id=b12-folate",
+      "t": "B12 vs Folate"
+     }
+    ],
+    "2": [
+     {
+      "f": "bone",
+      "t": "เส้นประสาทแขน"
+     }
+    ],
+    "3": [
+     {
+      "f": "bone",
+      "t": "เส้นประสาทขา"
+     }
+    ]
+   }
   },
   "b4": {
    "top": [
@@ -92,7 +113,23 @@
      "t": "HSP = IgA immune complex: palpable purpura + ปวดท้อง/intussusception + hematuria",
      "box": 17
     }
-   ]
+   ],
+   "links": {
+    "13": [
+     {
+      "f": "defizuzy",
+      "q": "id=vitk-vitc",
+      "t": "Scurvy vit C"
+     }
+    ],
+    "15": [
+     {
+      "f": "defizuzy",
+      "q": "",
+      "t": "ผิวกับวิตามิน"
+     }
+    ]
+   }
   },
   "b5": {
    "top": [
@@ -136,7 +173,52 @@
      "t": "Foot drop evert ได้ = deep peroneal · evert ไม่ได้ = common peroneal · Trendelenburg = superior gluteal ข้างที่ยืน",
      "box": 21
     }
-   ]
+   ],
+   "links": {
+    "6": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "8": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "9": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "16": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "18": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "21": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "7": [
+     {
+      "f": "defizuzy",
+      "q": "",
+      "t": "ขาด/เกิน vit D Ca"
+     }
+    ]
+   }
   },
   "b6": {
    "top": [
@@ -224,7 +306,23 @@
      "t": "HF: orthopnea = pulmonary capillary hydrostatic ↑ · SAAG ≥ 1.1 + protein สูง = cardiac · protein ต่ำ = cirrhosis",
      "box": 21
     }
-   ]
+   ],
+   "links": {
+    "9": [
+     {
+      "f": "kissnie",
+      "q": "tab=raas",
+      "t": "RAAS"
+     }
+    ],
+    "28": [
+     {
+      "f": "kissnie",
+      "q": "tab=raas",
+      "t": "ยาตัด RAAS"
+     }
+    ]
+   }
   },
   "b8": {
    "top": [
@@ -268,7 +366,16 @@
      "t": "Giardia: falling leaf ติดจาก mature cyst → lactose intolerance · Entamoeba กิน RBC flask-shaped ulcer",
      "box": 23
     }
-   ]
+   ],
+   "links": {
+    "30": [
+     {
+      "f": "defizuzy",
+      "q": "id=menkes-wilson",
+      "t": "Wilson / Cu"
+     }
+    ]
+   }
   },
   "b9": {
    "top": [
@@ -312,7 +419,93 @@
      "t": "BPH = ==transitional== zone · cancer = ==peripheral== · urothelial → smoking · SCC bladder → Schistosoma",
      "box": 27
     }
-   ]
+   ],
+   "links": {
+    "3": [
+     {
+      "f": "kissnie",
+      "q": "tab=map&seg=glom",
+      "t": "Glomerulus barrier"
+     }
+    ],
+    "4": [
+     {
+      "f": "kissnie",
+      "q": "tab=map",
+      "t": "ฮอร์โมนจากไต"
+     }
+    ],
+    "5": [
+     {
+      "f": "kissnie",
+      "q": "tab=map&seg=pct",
+      "t": "Nephron ทีละ segment"
+     }
+    ],
+    "6": [
+     {
+      "f": "kissnie",
+      "q": "tab=drugs",
+      "t": "ยาขับปัสสาวะบนท่อไต"
+     }
+    ],
+    "7": [
+     {
+      "f": "kissnie",
+      "q": "tab=raas",
+      "t": "RAAS"
+     }
+    ],
+    "8": [
+     {
+      "f": "kissnie",
+      "q": "tab=drugs",
+      "t": "ยากับท่อไต"
+     }
+    ],
+    "9": [
+     {
+      "f": "kissnie",
+      "q": "tab=dex",
+      "t": "Darrow-Yannet"
+     }
+    ],
+    "10": [
+     {
+      "f": "kissnie",
+      "q": "tab=drugs",
+      "t": "ยาที่ทำ K สูง/ต่ำ"
+     }
+    ],
+    "13": [
+     {
+      "f": "kissnie",
+      "q": "tab=acid",
+      "t": "Acid–base"
+     }
+    ],
+    "14": [
+     {
+      "f": "kissnie",
+      "q": "tab=acid",
+      "t": "RTA"
+     }
+    ],
+    "17": [
+     {
+      "f": "kissnie",
+      "q": "tab=map&seg=glom",
+      "t": "GN บน glomerulus"
+     }
+    ],
+    "18": [
+     {
+      "f": "kissnie",
+      "q": "tab=map&seg=glom",
+      "t": "Nephrotic บน glomerulus"
+     }
+    ]
+   }
   },
   "b10": {
    "top": [
@@ -356,7 +549,16 @@
      "t": "ลดน้ำหนักแล้ว leptin ==ลด== → หิว · ghrelin ↑ ก่อนมื้อ · TG สูงมากให้ fibrate",
      "box": 29
     }
-   ]
+   ],
+   "links": {
+    "6": [
+     {
+      "f": "kissnie",
+      "q": "tab=dex",
+      "t": "DI / SIADH"
+     }
+    ]
+   }
   },
   "kt-embryo": {
    "top": [
@@ -488,7 +690,51 @@
      "t": "ยาที่ทำให้กระดูกบางบ่อยสุด = ==glucocorticoid== (pred ≥ 5 mg/วัน ≥ 3 เดือน) · denosumab = anti-RANKL",
      "box": 8
     }
-   ]
+   ],
+   "links": {
+    "1": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "2": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "3": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "4": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "5": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "6": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ],
+    "7": [
+     {
+      "f": "bone",
+      "t": "แผนที่กระดูก/เส้นประสาท"
+     }
+    ]
+   }
   },
   "kt-parasit": {
    "top": [
