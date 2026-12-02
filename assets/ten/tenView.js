@@ -314,7 +314,16 @@
     const el = (sel) => container.querySelector(sel);
     const modalBg = el('#tnModalBg');
     const modalBox = el('#tnModalBox');
-    const hoverCard = el('#tnHoverCard');
+    let hoverCard = document.getElementById('tnHoverCardGlobal');
+    if (!hoverCard) {
+      hoverCard = document.createElement('div');
+      hoverCard.id = 'tnHoverCardGlobal';
+      hoverCard.className = 'tn-hover-card';
+      hoverCard.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(hoverCard);
+    }
+    const localHc = el('#tnHoverCard');
+    if (localHc) localHc.remove();
 
     function getFiltered() {
       return D.CARDS.filter(c => {
@@ -450,21 +459,8 @@
       }).join('');
     }
 
-    function positionHoverCard(ev) {
-      if (!hoverCard.classList.contains('show') || !ev) return;
-      const pad = 16;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const w = hoverCard.offsetWidth || 360;
-      const h = hoverCard.offsetHeight || 260;
-      let left = ev.clientX + 20;
-      if (left + w + pad > vw) left = ev.clientX - w - 20;
-      left = Math.max(pad, Math.min(vw - w - pad, left));
-      let top = ev.clientY - 24;
-      if (top + h + pad > vh) top = vh - h - pad;
-      top = Math.max(pad, top);
-      hoverCard.style.left = left + 'px';
-      hoverCard.style.top = top + 'px';
+    function positionHoverCard() {
+      // Centered via CSS (left:50%, top:50%) so it never clips off-frame
     }
 
     function showHoverCard(c, ev) {

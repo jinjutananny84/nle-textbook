@@ -1737,7 +1737,7 @@ body.draft-mac15-fix.focus.has-pm-dock:not(.has-chtree):not(.has-chtree-mini) .a
   body.has-study-panel .main{padding:22px 32px 90px 28px}
   body.has-study-panel .main>*{margin-right:0}
   /* เนื้อหา Pokedrug / Doctor ในแผงแคบ */
-  .study-panel-body .pm-wrap,.study-panel-body .dm-wrap,.study-panel-body .tb-wrap,.study-panel-body .tn-wrap,.study-panel-body .dz-wrap{max-width:none!important;margin:0!important;padding:6px 4px 28px!important}
+  .study-panel-body .pm-wrap,.study-panel-body .dm-wrap,.study-panel-body .tb-wrap,.study-panel-body .sg-wrap,.study-panel-body .tn-wrap,.study-panel-body .dz-wrap{max-width:none!important;margin:0!important;padding:6px 4px 28px!important}
   .study-panel-body .pm-grid,.study-panel-body .pm-grid-6,.study-panel-body .pm-grid-6.is-relaxed,.study-panel-body .pm-evo-grid-6,.study-panel-body .pm-evo-grid-6.is-relaxed{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important}
 }
 
