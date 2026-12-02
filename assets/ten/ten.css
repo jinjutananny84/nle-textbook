@@ -1,0 +1,450 @@
+/* TEN — Minimalist Ida Nervous System Anatomy & Exam Map (B3) */
+.tn-wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 14px 48px;
+  color: #e2e8f0;
+  font-family: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.tn-shell {
+  background: radial-gradient(ellipse at 50% 14%, #17264b 0%, #0b1122 58%, #070b16 100%);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.tn-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.16);
+}
+.tn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tn-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(99, 102, 241, 0.24));
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.26);
+  flex-shrink: 0;
+}
+.tn-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tn-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ccfbf1;
+}
+.tn-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  color: #5eead4;
+}
+.tn-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+.tn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.tn-seg {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 2px;
+}
+.tn-btn {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.78);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+.tn-btn:hover { color: #f8fafc; border-color: rgba(148, 163, 184, 0.55); }
+.tn-seg .tn-btn { border-color: transparent; background: transparent; padding: 4px 10px; }
+.tn-btn.is-on-teal { background: rgba(45, 212, 191, 0.18); border-color: rgba(94, 234, 212, 0.55); color: #ccfbf1; }
+.tn-btn.is-on-rose { background: rgba(244, 63, 94, 0.18); border-color: rgba(251, 113, 133, 0.55); color: #ffe4e6; }
+.tn-btn.is-on-amber { background: rgba(245, 158, 11, 0.2); border-color: rgba(252, 211, 77, 0.55); color: #fef3c7; }
+.tn-btn.is-on-red { background: rgba(239, 68, 68, 0.2); border-color: rgba(248, 113, 113, 0.58); color: #fee2e2; }
+
+.tn-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0 12px;
+}
+.tn-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tn-pill {
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.78);
+  color: #94a3b8;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+.tn-pill:hover { color: #e2e8f0; border-color: rgba(148, 163, 184, 0.5); }
+.tn-pill.active { background: rgba(45, 212, 191, 0.2); border-color: rgba(94, 234, 212, 0.65); color: #ccfbf1; }
+
+.tn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .tn-grid {
+    grid-template-columns: 3.1fr 5.8fr 3.1fr;
+  }
+}
+
+.tn-wing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.tn-wing-head.left { color: #5eead4; }
+.tn-wing-head.right { color: #fcd34d; }
+.tn-wing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .tn-wing-grid { grid-template-columns: 1fr; }
+}
+
+.tn-chip {
+  background: linear-gradient(145deg, rgba(20, 31, 61, 0.92), rgba(10, 16, 33, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  font-family: inherit;
+}
+.tn-chip:hover, .tn-chip.is-hovered {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(94, 234, 212, 0.8);
+  box-shadow: 0 0 16px rgba(45, 212, 191, 0.25);
+}
+.tn-chip.has-exam {
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.1);
+}
+.tn-chip.is-dim { opacity: 0.56; }
+.tn-chip-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tn-chip-txt { min-width: 0; flex: 1; }
+.tn-chip-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tn-exam-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fbbf24;
+  flex-shrink: 0;
+}
+.tn-chip-sub {
+  font-size: 10px;
+  color: #5eead4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Center Stage */
+.tn-stage {
+  background: rgba(2, 6, 23, 0.52);
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  border-radius: 22px;
+  padding: 12px;
+  position: relative;
+  box-shadow: 0 0 40px rgba(45, 212, 191, 0.1);
+}
+@media (min-width: 1024px) {
+  .tn-stage { position: sticky; top: 64px; }
+}
+.tn-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.tn-view-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  color: #99f6e4;
+  font-weight: 700;
+}
+.tn-hover-lbl {
+  color: #fcd34d;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tn-svg {
+  width: 100%;
+  max-width: 520px;
+  display: block;
+  margin: 0 auto;
+  height: auto;
+  user-select: none;
+}
+.tn-layer { transition: opacity 0.3s ease; }
+.tn-layer.hidden-layer { opacity: 0; pointer-events: none; }
+.tn-body-badge {
+  cursor: pointer;
+  transition: transform 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tn-body-badge:hover { transform: scale(1.22); }
+
+/* Layer Info Strip below Ida */
+.tn-atlas-strip {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.tn-atlas-box {
+  border-radius: 11px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.tn-atlas-box strong { display: block; margin-bottom: 2px; }
+.tn-atlas-box.base { border-color: rgba(94, 234, 212, 0.35); color: #ccfbf1; }
+.tn-atlas-box.path { border-color: rgba(251, 113, 133, 0.35); color: #ffe4e6; }
+.tn-atlas-box.cn { border-color: rgba(252, 211, 77, 0.35); color: #fef3c7; }
+.tn-atlas-box.vessel { border-color: rgba(248, 113, 113, 0.4); color: #fee2e2; }
+
+/* 3 Diagram Map Banners */
+.tn-map-stack {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.tn-tumor-banner {
+  width: 100%;
+  border-radius: 15px;
+  padding: 9px 12px;
+  background: linear-gradient(90deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.18), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: #f8fafc;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+  font-family: inherit;
+}
+.tn-tumor-banner.teal {
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.2), rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14));
+  border-color: rgba(94, 234, 212, 0.45);
+}
+.tn-tumor-banner.amber {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.16), rgba(236, 72, 153, 0.14));
+  border-color: rgba(252, 211, 77, 0.48);
+}
+.tn-tumor-banner:hover { border-color: #ffffff; transform: translateY(-1px); }
+
+/* Modal Pop-up */
+.tn-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.tn-modal-bg.open { display: flex; }
+.tn-modal {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 20px;
+  background: linear-gradient(155deg, rgba(20, 31, 60, 0.98), rgba(9, 14, 29, 0.99));
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(45, 212, 191, 0.16);
+  position: relative;
+  color: #e2e8f0;
+}
+.tn-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.9);
+  color: #cbd5e1;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tn-close:hover { background: rgba(51, 65, 85, 0.95); color: #fff; }
+.tn-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  padding-right: 36px;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.2);
+}
+.tn-modal-ic {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.9);
+  border: 2px solid #5eead4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tn-card-sec {
+  margin-top: 12px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.tn-card-sec.cause { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.25); }
+.tn-card-sec.sign { background: rgba(13, 148, 136, 0.14); border: 1px solid rgba(94, 234, 212, 0.32); }
+.tn-card-sec.trap { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(251, 191, 36, 0.38); color: #fef3c7; }
+.tn-sec-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.tn-blur { filter: blur(5px); cursor: pointer; user-select: none; transition: filter 0.2s; }
+.tn-blur:hover, .tn-blur.revealed { filter: none; }
+.tn-modal-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tn-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  color: #99f6e4;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tn-link-btn:hover { background: rgba(45, 212, 191, 0.26); color: #fff; }
+.tn-tumor-card {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(94, 234, 212, 0.26);
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.tn-tumor-card.mal { border-color: rgba(251, 113, 133, 0.42); }
+.tn-tumor-card.amb { border-color: rgba(252, 211, 77, 0.42); }
+
+@keyframes tnTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+.tn-star { animation: tnTwinkle 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
