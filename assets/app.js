@@ -4834,11 +4834,11 @@
     const ch = CH[cur];
     const cover = !!S.svCover;
     const svIc = '<svg class="ic sv-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 6.5 9 13h3l-1 4.5 4-6.5h-3z" fill="currentColor"/></svg>';
-    let h = `<div class="hero sv-hero"><h1>${svIc} Survival</h1><p>keyword · กับดักข้อสอบ · Top 10 ของทุกบท สำหรับอ่านก่อนเข้าห้องสอบ · แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3)</p></div>`;
-    h += ((sv.plan || []).length ? '<details class="sv-nav-d"><summary>บททั้งหมด (แยกตามกลุ่ม)</summary>' : '') + '<div class="sv-nav">' + groups.map(g => { const list = byG(g); if (!list.length) return ''; return `<div class="sv-grp"><small class="bar-label">${esc(g)}</small><div class="kw-chs">` + list.map(c => `<a class="btn small${c.id === cur ? ' primary' : ''}" href="#/survival?ch=${c.id}">${esc(c.title.replace(/ · .*/, ''))}</a>`).join('') + '</div></div>'; }).join('') + '</div>' + ((sv.plan || []).length ? '</details>' : '');
-    // ✓ จำแล้ว ต่อกล่อง (S.svDone['b3:12'] = เวลา) + แผนอ่านก่อนสอบจาก survival.json → plan
     const done = S.svDone || (S.svDone = {});
     const chProg = c => { const hy = c.sections.filter(svHighYield); const d = hy.filter(x => done[c.id + ':' + x.no]).length; return { d, n: hy.length, p: hy.length ? Math.round(d * 100 / hy.length) : 0 }; };
+    let h = `<div class="hero sv-hero"><h1>${svIc} Survival</h1><p>keyword · กับดักข้อสอบ · Top 10 ของทุกบท สำหรับอ่านก่อนเข้าห้องสอบ · แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3)</p></div>`;
+    h += ((sv.plan || []).length ? '<details class="sv-nav-d"><summary>บททั้งหมด (แยกตามกลุ่ม)</summary>' : '') + '<div class="sv-nav">' + groups.map(g => { const list = byG(g); if (!list.length) return ''; return `<div class="sv-grp"><small class="bar-label">${esc(g)}</small><div class="kw-chs">` + list.map(c => { const pr = chProg(c); return `<a class="btn small sv-pill${c.id === cur ? ' primary' : ''}${pr.p === 100 ? ' full' : ''}" href="#/survival?ch=${c.id}" style="--p:${pr.p}%">${esc(c.title.replace(/ · .*/, ''))}${pr.d ? ` <small>${pr.p}%</small>` : ''}</a>`; }).join('') + '</div></div>'; }).join('') + '</div>' + ((sv.plan || []).length ? '</details>' : '');
+    // ✓ จำแล้ว ต่อกล่อง (S.svDone['b3:12'] = เวลา) + แผนอ่านก่อนสอบจาก survival.json → plan
     if (window.SURVIVAL_ART && typeof window.SURVIVAL_ART.renderWorld === 'function') {
       try { h += `<div class="sv-world">${window.SURVIVAL_ART.renderWorld({ dark: isDark(), current: cur, chapters: chs.map(c => Object.assign({ id: c.id, title: c.title, group: grpOf(c), theme: mvThemeOf(c.id) }, chProg(c))) })}</div>`; } catch (e) { console.warn('SURVIVAL_ART', e); }
     }
