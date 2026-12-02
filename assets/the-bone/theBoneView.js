@@ -324,11 +324,22 @@
       <div class="tb-modal-bg" id="tbModalBg">
         <div class="tb-modal" id="tbModalBox"></div>
       </div>
+      <div class="tb-hover-card" id="tbHoverCard" aria-hidden="true"></div>
     `;
 
     const el = (sel) => container.querySelector(sel);
     const modalBg = el('#tbModalBg');
     const modalBox = el('#tbModalBox');
+    let hoverCard = document.getElementById('tbHoverCardGlobal');
+    if (!hoverCard) {
+      hoverCard = document.createElement('div');
+      hoverCard.id = 'tbHoverCardGlobal';
+      hoverCard.className = 'tb-hover-card';
+      hoverCard.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(hoverCard);
+    }
+    const localHc = el('#tbHoverCard');
+    if (localHc) localHc.remove();
 
     function getFiltered() {
       return D.CARDS.filter(c => {
@@ -344,9 +355,9 @@
       const filters = [
         { k: 'all', l: `ทั้งหมด (${D.CARDS.length})` },
         { k: 'exam', l: `ออกข้อสอบ / เน้น (${D.CARDS.filter(c => c.exam).length})` },
-        { k: 'upper', l: 'ประสาทแขน-คอ (16)' },
-        { k: 'lower', l: 'ประสาทขา-ท้อง (15)' },
-        { k: 'mvb', l: 'กระดูก/กล้าม/หลอดเลือด (8)' }
+        { k: 'upper', l: '○ ประสาทแขน-คอ (16)' },
+        { k: 'lower', l: '□ ประสาทขา-ท้อง (15)' },
+        { k: 'mvb', l: '★ กระดูก/กล้าม/หลอดเลือด (8)' }
       ];
       el('#tbFilterBar').innerHTML = filters.map(f =>
         `<button type="button" class="tb-pill${state.filter === f.k ? ' active' : ''}" data-filter="${f.k}">${esc(f.l)}</button>`
@@ -364,9 +375,8 @@
     }
 
     function makeChip(c) {
-      const onSide = c.view === 'both' || c.view === state.view;
       return `
-        <button type="button" class="tb-chip${c.exam ? ' has-exam' : ''}${onSide ? '' : ' is-dim'}${state.hoveredId === c.id ? ' is-hovered' : ''}" data-card="${esc(c.id)}">
+        <button type="button" class="tb-chip${c.exam ? ' has-exam' : ''}${state.hoveredId === c.id ? ' is-hovered' : ''}" data-card="${esc(c.id)}">
           <div class="tb-chip-ic">${iconSvg(c.icon, 32)}</div>
           <div class="tb-chip-txt">
             <div class="tb-chip-name"><span>${esc(c.short)}</span>${c.exam ? '<span class="tb-exam-dot"></span>' : ''}</div>
@@ -386,32 +396,110 @@
       el('#tbRightCount').textContent = R.length + ' โรค';
     }
 
+    function layoutPins(items) {
+      const pts = items.map(c => ({ c, x: c.bx, y: c.by }));
+      const minD = 29;
+      for (let iter = 0; iter < 8; iter++) {
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            let dx = pts[j].x - pts[i].x;
+            let dy = pts[j].y - pts[i].y;
+            let d = Math.hypot(dx, dy);
+            if (d < minD) {
+              if (d < 0.01) { dx = 0; dy = 1; d = 1; }
+              const push = (minD - d) * 0.52;
+              const ux = (dx / d) * push * 0.65;
+              const uy = (dy / d) * push;
+              pts[i].x = Math.max(24, Math.min(436, pts[i].x - ux));
+              pts[i].y = Math.max(26, Math.min(614, pts[i].y - uy));
+              pts[j].x = Math.max(24, Math.min(436, pts[j].x + ux));
+              pts[j].y = Math.max(26, Math.min(614, pts[j].y + uy));
+            }
+          }
+        }
+      }
+      return pts;
+    }
+
+    function pinFrameSvg(group, bx, by, r, strokeCol, sw) {
+      if (group === 'lower') {
+        const s = r * 1.92;
+        return `<rect x="${(bx - s / 2).toFixed(1)}" y="${(by - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(r * 0.34).toFixed(1)}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}"/>`;
+      }
+      if (group === 'mvb') {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+          const rad = i % 2 === 0 ? r * 1.24 : r * 0.78;
+          pts.push(`${(bx + Math.cos(ang) * rad).toFixed(1)},${(by + Math.sin(ang) * rad).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(' ')}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+      }
+      return `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}"/>`;
+    }
+
     function renderBodyPins() {
-      const list = getFiltered().filter(c => c.view === 'both' || c.view === state.view || state.hoveredId === c.id);
-      // Prioritize showing nerve icons cleanly when filter=all, or all filtered when specific filter
+      const list = getFiltered();
       const shown = list.filter(c => {
+        if (state.hoveredId === c.id) return true;
         if (state.filter !== 'all') return true;
         if (c.cat === 'muscle' && !state.layers.muscle) return false;
         if (c.cat === 'vessel' && !state.layers.vessel) return false;
         if (c.cat === 'nerve' && !state.layers.nerve) return false;
         return true;
       });
-      el('#tbBodyPins').innerHTML = shown.map(c => {
+      const laid = layoutPins(shown);
+      laid.sort((a, b) => (a.c.id === state.hoveredId ? 1 : b.c.id === state.hoveredId ? -1 : 0));
+      el('#tbBodyPins').innerHTML = laid.map(({ c, x: bx, y: by }) => {
         const isHov = state.hoveredId === c.id;
-        const r = isHov ? 20 : 14.5;
+        const onSide = c.view === 'both' || c.view === state.view;
+        const r = isHov ? 20 : 13.5;
         const strokeCol = isHov ? '#ffffff' : (c.exam ? '#fbbf24' : c.color);
+        const icR = c.group === 'mvb' ? r * 0.68 : r - 2.4;
         return `
-          <g class="tb-body-badge" data-card="${esc(c.id)}">
-            <line x1="${c.x}" y1="${c.y}" x2="${c.bx}" y2="${c.by}" stroke="${strokeCol}" stroke-width="${isHov ? 2 : 1.1}" stroke-dasharray="2.5 2.5" opacity="${isHov ? 0.95 : 0.65}"/>
-            <circle cx="${c.x}" cy="${c.y}" r="${isHov ? 4.2 : 2.8}" fill="${strokeCol}"/>
-            <circle cx="${c.bx}" cy="${c.by}" r="${r}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${isHov ? 2.4 : 1.6}"/>
-            <svg x="${c.bx - (r - 2.5)}" y="${c.by - (r - 2.5)}" width="${(r - 2.5) * 2}" height="${(r - 2.5) * 2}" viewBox="0 0 64 64">
+          <g class="tb-body-badge" data-card="${esc(c.id)}" opacity="${isHov ? 1 : (onSide ? 0.98 : 0.84)}">
+            <line x1="${c.x}" y1="${c.y}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${strokeCol}" stroke-width="${isHov ? 2 : 1.05}" stroke-dasharray="${onSide ? '2.5 2.5' : '1.5 3'}" opacity="${isHov ? 0.95 : 0.6}"/>
+            <circle cx="${c.x}" cy="${c.y}" r="${isHov ? 4.2 : 2.6}" fill="${strokeCol}"/>
+            ${pinFrameSvg(c.group, bx, by, r, strokeCol, isHov ? 2.4 : 1.6)}
+            <svg x="${(bx - icR).toFixed(1)}" y="${(by - icR).toFixed(1)}" width="${(icR * 2).toFixed(1)}" height="${(icR * 2).toFixed(1)}" viewBox="0 0 64 64">
               ${D.ICON_INNER[c.icon] || D.ICON_INNER.wristdrop}
             </svg>
-            ${isHov ? `<rect x="${c.bx - 54}" y="${c.by + r + 3}" width="108" height="17" rx="5" fill="#091024" stroke="${strokeCol}" stroke-width="1"/><text x="${c.bx}" y="${c.by + r + 14.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">${esc(c.short)}</text>` : ''}
+            ${isHov ? `<rect x="${(bx - 54).toFixed(1)}" y="${(by + r + 3).toFixed(1)}" width="108" height="17" rx="5" fill="#091024" stroke="${strokeCol}" stroke-width="1"/><text x="${bx.toFixed(1)}" y="${(by + r + 14.5).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">${esc(c.short)}</text>` : ''}
           </g>
         `;
       }).join('');
+    }
+
+    function positionHoverCard() {
+      // Centered via CSS (left:50%, top:50%) so it never clips off-frame
+    }
+
+    function showHoverCard(c, ev) {
+      if (!c || modalBg.classList.contains('open')) { hideHoverCard(); return; }
+      const blur = state.quizMode ? ' tb-blur' : '';
+      hoverCard.style.borderColor = c.exam ? 'rgba(251,191,36,0.75)' : c.color;
+      hoverCard.innerHTML = `
+        <div class="tb-hc-head">
+          <div class="tb-hc-ic" style="border-color:${c.color};">${iconSvg(c.icon, 38)}</div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">
+              <span class="tb-badge" style="font-size:9.5px;padding:1px 7px;">ภาพจำ: ${esc(c.sub)}</span>
+              ${c.exam ? `<span class="tb-badge" style="font-size:9.5px;padding:1px 7px;background:rgba(245,158,11,0.2);border-color:rgba(251,191,36,0.5);color:#fde68a;">ออกสอบ: ${esc(c.exam)}</span>` : ''}
+            </div>
+            <div class="tb-hc-title">${esc(c.title)}</div>
+          </div>
+        </div>
+        <div class="tb-hc-sec cause"><div class="tb-hc-lbl" style="color:#7dd3fc;">สาเหตุ / โจทย์</div><div>${esc(c.cause)}</div></div>
+        <div class="tb-hc-sec sign"><div class="tb-hc-lbl" style="color:#5eead4;">อาการเด่น &amp; Sign</div><div class="${blur}">${esc(c.sign)}</div></div>
+        <div class="tb-hc-sec trap"><div class="tb-hc-lbl" style="color:#fcd34d;">จุดออกข้อสอบ &amp; กับดัก</div><div class="${blur}">${esc(c.trap)}</div></div>
+        <div class="tb-hc-foot"><span>${esc(c.refLabel || 'B5')}</span><span>คลิกเพื่อเปิด Pop-up / อ่านบทเต็ม</span></div>
+      `;
+      hoverCard.classList.add('show');
+      positionHoverCard(ev);
+    }
+
+    function hideHoverCard() {
+      hoverCard.classList.remove('show');
     }
 
     function openCardModal(id) {
@@ -632,6 +720,7 @@
       }
       const cardEl = e.target.closest('[data-card]');
       if (cardEl) {
+        hideHoverCard();
         openCardModal(cardEl.dataset.card);
         return;
       }
@@ -661,10 +750,24 @@
       if (id !== state.hoveredId) {
         state.hoveredId = id;
         const c = D.CARDS.find(x => x.id === id);
-        el('#tbHoverLbl').textContent = c ? `${c.short} · ${c.sub}` : 'คลิกไอคอนโรคบนตัว Ida เพื่อเปิด Pop-up';
+        el('#tbHoverLbl').textContent = c ? `${c.short} · ${c.sub}` : 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
         renderBodyPins();
         container.querySelectorAll('.tb-chip').forEach(ch => ch.classList.toggle('is-hovered', ch.dataset.card === id));
+        if (c) showHoverCard(c, e);
+        else hideHoverCard();
       }
+    });
+
+    container.addEventListener('mousemove', (e) => {
+      if (state.hoveredId) positionHoverCard(e);
+    });
+
+    container.addEventListener('mouseleave', () => {
+      state.hoveredId = null;
+      hideHoverCard();
+      el('#tbHoverLbl').textContent = 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
+      container.querySelectorAll('.tb-chip.is-hovered').forEach(ch => ch.classList.remove('is-hovered'));
+      renderBodyPins();
     });
 
     renderAll();
