@@ -2143,3 +2143,27 @@ body.draft-mac15-fix.focus.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat
   .chtree-mini.is-custom-ida::before,
   .chtree-mini.is-custom-ida svg * { animation: none !important; }
 }
+
+/* Survival (#/survival) — keyword + กับดัก high-yield ก่อนเข้าห้องสอบ */
+.sv-hero h1 .sv-ic{width:.95em;height:.95em;vertical-align:-.12em;color:var(--trap)}
+.sv-nav{display:flex;flex-direction:column;gap:2px;margin:0 0 8px}
+.sv-grp .bar-label{display:block;color:var(--muted);margin:0 0 4px}
+.sv-grp .kw-chs a{text-decoration:none}
+.sv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin:0 0 12px}
+.sv-bar small{color:var(--muted)} .sv-sp{flex:1}
+.sv-top{background:var(--accent-soft);border-radius:12px;padding:12px 14px 6px;margin:0 0 16px}
+.sv-top h2{margin:0 0 6px;font-size:1.05em;color:var(--accent)}
+.sv-top ol{margin:0;padding-left:1.4em} .sv-top li{margin:0 0 6px;line-height:1.5}
+.sv-go{font-size:.78em;color:var(--muted);white-space:nowrap}
+.sv-list{columns:2 340px;column-gap:14px}
+.sv-box{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:.92em}
+.sv-box h3{margin:0 0 8px;font-size:1em;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.sv-box h3 a{color:var(--fg);text-decoration:none} .sv-box h3 b{color:var(--accent);margin-right:2px}
+.sv-freq{flex:none;font-size:.75em;font-weight:600;color:var(--trap);background:var(--trap-soft);border-radius:999px;padding:1px 8px}
+.sv-kws{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.sv-kw{background:var(--accent-soft);color:var(--fg);border-radius:6px;padding:2px 7px;font-size:.92em;cursor:default;transition:filter .15s,background .15s}
+.sv-kw.hid{color:transparent;background:var(--line);cursor:pointer;user-select:none}
+.sv-traps{margin:0;padding:6px 10px 6px 22px;background:var(--trap-soft);border-left:3px solid var(--trap);border-radius:6px;font-size:.92em}
+.sv-traps li{margin:0 0 4px;line-height:1.45} .sv-traps li:last-child{margin:0}
+@media (max-width:600px){.sv-list{columns:1}}
+.sv-kw.hid *{visibility:hidden}
