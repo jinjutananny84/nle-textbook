@@ -632,42 +632,74 @@
   const GLOM_DISEASES = [
     { id: 'mcd', power: 1, tierLbl: 'Lv.1 · เบาสุด', plant: 'Peashooter', art: 'peashooter', name: 'Minimal Change (MCD)', syn: 'Nephrotic', mode: 'nephrotic', color: '#4ade80',
       where: 'Podocyte (เสียประจุลบ · ไม่มี deposit)', lm: 'ปกติ (Normal)', ifRes: 'ลบ (Negative)', em: 'Foot process effacement',
-      clue: 'เด็ก · หลังติดเชื้อ/วัคซีน · NSAID · Hodgkin · ตอบ Steroid ดีมาก', bx: 546, by: 120 },
+      clue: 'เด็ก · หลังติดเชื้อ/วัคซีน · NSAID · Hodgkin · ตอบ Steroid ดีมาก', bx: 556, by: 118 },
     { id: 'psgn', power: 1, tierLbl: 'Lv.1 · หายเอง', plant: 'Puff-shroom', art: 'puffshroom', name: 'PSGN (Post-strep GN)', syn: 'Nephritic', mode: 'nephritic', color: '#a855f7',
       where: 'Subepithelial (ใต้ Podocyte)', lm: 'Diffuse proliferative (PMN)', ifRes: 'Granular "Starry sky / Lumpy-bumpy"', em: 'Subepithelial hump',
-      clue: 'เด็ก · เจ็บคอ 2 wk / ผิวหนัง 2–6 wk · ASO+ · C3 ต่ำ · หายเองเกือบหมด', bx: 472, by: 126 },
+      clue: 'เด็ก · เจ็บคอ 2 wk / ผิวหนัง 2–6 wk · ASO+ · C3 ต่ำ · หายเองเกือบหมด', bx: 474, by: 124 },
     { id: 'iga', power: 2, tierLbl: 'Lv.2 · เป็นซ้ำ', plant: 'Repeater', art: 'repeater', name: 'IgA (Berger) / HSP', syn: 'Nephritic', mode: 'nephritic', color: '#22c55e',
       where: 'Mesangium (IgA สะสม)', lm: 'Mesangial proliferation', ifRes: 'Mesangial IgA', em: 'Mesangial deposit',
-      clue: 'Gross hematuria 1–2 วันหลัง URI · เป็นซ้ำ · Complement ปกติ · GN พบบ่อยสุด', bx: 257, by: 316 },
+      clue: 'Gross hematuria 1–2 วันหลัง URI · เป็นซ้ำ · Complement ปกติ · GN พบบ่อยสุด', bx: 257, by: 288 },
     { id: 'membranous', power: 2, tierLbl: 'Lv.2 · หนาเรื้อรัง', plant: 'Cactus', art: 'cactus', name: 'Membranous Nephropathy', syn: 'Nephrotic', mode: 'nephrotic', color: '#f43f5e',
       where: 'Subepithelial (GBM หนา)', lm: 'GBM หนา · Silver: Spike & Dome', ifRes: 'IgG / C3 granular', em: 'Subepithelial deposit',
-      clue: 'ผู้ใหญ่ · Anti-PLA2R · คนแก่น้ำหนักลดหา Solid cancer · HBV · SLE Class V', bx: 472, by: 230 },
+      clue: 'ผู้ใหญ่ · Anti-PLA2R · คนแก่น้ำหนักลดหา Solid cancer · HBV · SLE Class V', bx: 474, by: 226 },
     { id: 'fsgs', power: 3, tierLbl: 'Lv.3 · ลุกลาม CKD', plant: 'Snow Pea', art: 'snowpea', name: 'FSGS (Focal Segmental)', syn: 'Nephrotic', mode: 'nephrotic', color: '#38bdf8',
       where: 'Podocyte + Segmental sclerosis', lm: 'Segmental sclerosis & hyalinosis', ifRes: 'ลบ (หรือ IgM/C3 เล็กน้อย)', em: 'Foot process effacement',
-      clue: 'HIV (HIVAN) · Heroin · Obesity · Sickle cell · ดื้อ Steroid แย่กว่า MCD', bx: 546, by: 230 },
+      clue: 'HIV (HIVAN) · Heroin · Obesity · Sickle cell · ดื้อ Steroid แย่กว่า MCD', bx: 556, by: 228 },
     { id: 'dn', power: 3, tierLbl: 'Lv.3 · CKD พบบ่อยสุด', plant: 'Kernel-pult', art: 'kernelpult', name: 'Diabetic Nephropathy (+ Amyloid)', syn: 'Nephrotic', mode: 'nephrotic', color: '#facc15',
       where: 'GBM หนา + Mesangium + 2 ขา', lm: 'Nodular Kimmelstiel–Wilson (K-W) + Hyaline 2 ขา', ifRes: 'Linear IgG จางๆ (ไม่จำเพาะ)', em: 'GBM หนา + Mesangial expansion',
-      clue: 'ระยะแรก: Microalbuminuria (30–300) → ACEi/SGLT2i · (*Amyloid: Congo red → Apple-green)', bx: 399, by: 300 },
+      clue: 'ระยะแรก: Microalbuminuria (30–300) → ACEi/SGLT2i · (*Amyloid: Congo red → Apple-green)', bx: 398, by: 304 },
     { id: 'mpgn', power: 3, tierLbl: 'Lv.3 · ลูกผสม 2 สาย', plant: 'Threepeater', art: 'threepeater', name: 'MPGN (Membranoproliferative)', syn: 'Nephritic + Nephrotic', mode: 'nephritic', color: '#10b981',
       where: 'Subendothelial + Mesangial interposition', lm: 'Tram-track (Double contour GBM)', ifRes: 'C3 / IgG granular', em: 'Subendothelial deposit',
-      clue: 'HCV · Cryoglobulinemia · C3 ต่ำ · มาด้วยทั้ง Nephritic + Nephrotic', bx: 326, by: 274 },
+      clue: 'HCV · Cryoglobulinemia · C3 ต่ำ · มาด้วยทั้ง Nephritic + Nephrotic', bx: 324, by: 270 },
     { id: 'lupus', power: 4, tierLbl: 'Lv.4 · รุนแรงมาก', plant: 'Gloom-shroom', art: 'gloomshroom', name: 'Lupus Nephritis (SLE IV)', syn: 'Nephritic / RPGN', mode: 'nephritic', color: '#8b5cf6',
       where: 'Subendothelial (ผนังหนาเป็นลวด)', lm: 'Wire-loop lesion (+ Crescent)', ifRes: 'Full House (IgG, IgA, IgM, C3, C1q)', em: 'Subendothelial deposit',
-      clue: 'หญิง · ผื่นหน้า · ANA / anti-dsDNA+ · C3 & C4 ต่ำทั้งคู่', bx: 326, by: 162 },
+      clue: 'หญิง · ผื่นหน้า · ANA / anti-dsDNA+ · C3 & C4 ต่ำทั้งคู่', bx: 324, by: 158 },
     { id: 'anca', power: 4, tierLbl: 'Lv.4 · ไตวายไว RPGN', plant: 'Gatling Pea', art: 'gatlingpea', name: 'Pauci-Immune RPGN (ANCA)', syn: 'RPGN', mode: 'nephritic', color: '#f97316',
       where: 'Bowman’s Space (Crescent · ไม่มี deposit)', lm: 'Crescentic GN ทำลายไว', ifRes: 'Pauci-immune (ไม่ติดสี!)', em: 'ไม่มี immune deposit',
-      clue: 'GPA (c-ANCA PR3 · ไซนัส+ปอด) · MPA (p-ANCA MPO) · EGPA (Asthma + Eosinophil)', bx: 750, by: 136 },
+      clue: 'GPA (c-ANCA PR3 · ไซนัส+ปอด) · MPA (p-ANCA MPO) · EGPA (Asthma + Eosinophil)', bx: 758, by: 148 },
     { id: 'goodpasture', power: 5, tierLbl: 'Lv.5 · บอสฉุกเฉินสุด!', plant: 'Cob Cannon', art: 'cobcannon', name: 'Anti-GBM (Goodpasture)', syn: 'RPGN + ปอดแตก', mode: 'nephritic', color: '#ef4444',
       where: 'Linear ตาม GBM (Collagen IV α3)', lm: 'Crescentic GN รุนแรง', ifRes: 'Linear IgG (โรคเดียวที่เป็น Linear!)', em: 'ไม่มีก้อน deposit',
-      clue: 'Hemoptysis (ไอเป็นเลือด) + Hematuria + RBC cast · หวัด/สูบบุหรี่นำ', bx: 399, by: 196 }
+      clue: 'Hemoptysis (ไอเป็นเลือด) + Hematuria + RBC cast · หวัด/สูบบุหรี่นำ', bx: 398, by: 186 }
   ];
 
+  // Frameless Fiery Red-Orange-Yellow Aura behind PvZ Shooters (like Receptor rainbow glow, ZERO border!)
+  function renderPvzFloatingSVG(d, cx, cy, scale, isSelected, isDark, uidPrefix) {
+    const uid = (uidPrefix || 'fire') + '_' + d.id;
+    const sc = scale || 1;
+    return `<g class="kn-sensor-hit ${isSelected ? 'selected' : ''}" data-pick-pvz="${d.id}" transform="translate(${cx},${cy})">
+      <defs>
+        <radialGradient id="${uid}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#fef08a" stop-opacity="${isDark ? 0.72 : 0.78}"/>
+          <stop offset="38%"  stop-color="#fb923c" stop-opacity="${isDark ? 0.52 : 0.56}"/>
+          <stop offset="70%"  stop-color="#ef4444" stop-opacity="${isDark ? 0.36 : 0.38}"/>
+          <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="kn-pvz-bob">
+        <circle cx="0" cy="0" r="${44 * sc}" fill="url(#${uid})"/>
+        ${isSelected ? `<circle cx="0" cy="0" r="${36 * sc}" fill="url(#${uid})" class="kn-pulse"/>` : ''}
+        <g transform="translate(${-32 * sc},${-32 * sc}) scale(${0.29 * sc})">${PVZ_BODIES[d.art]}</g>
+      </g>
+      <rect x="-34" y="${22 * sc}" width="68" height="14" rx="7" fill="${isSelected ? '#ef4444' : (isDark ? 'rgba(9,13,22,0.88)' : 'rgba(15,23,42,0.86)')}" stroke="${isSelected ? '#fef08a' : 'rgba(251,146,60,0.55)'}" stroke-width="1.1"/>
+      <text x="0" y="${22 * sc + 9.8}" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">${d.name.split(' ')[0]} · L${d.power}</text>
+    </g>`;
+  }
+
   function renderPvzStageSVG(d, isDark, size) {
-    const sz = size || 88;
-    const glow = isDark
-      ? `<circle cx="110" cy="112" r="76" fill="${d.color}" opacity="0.22"/><circle cx="110" cy="112" r="68" fill="none" stroke="${d.color}" stroke-opacity="0.4" stroke-width="1.4"/><path d="M40,42 L42,47 L47,49 L42,51 L40,56 L38,51 L33,49 L38,47 Z" fill="#fef08a" opacity="0.88"/><path d="M178,48 L179.5,52 L183.5,53.5 L179.5,55 L178,59 L176.5,55 L172.5,53.5 L176.5,52 Z" fill="#fff" opacity="0.82"/>`
-      : `<circle cx="110" cy="112" r="72" fill="${d.color}" opacity="0.14"/>`;
-    return `<svg viewBox="0 0 220 220" width="${sz}" height="${sz}" style="display:block">${glow}<g class="kn-pvz-bob">${PVZ_BODIES[d.art]}</g></svg>`;
+    const sz = size || 54;
+    const uid = 'pvzt_' + d.id;
+    return `<svg viewBox="-46 -46 92 92" width="${sz}" height="${sz}" style="display:block;flex-shrink:0">
+      <defs>
+        <radialGradient id="${uid}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#fef08a" stop-opacity="${isDark ? 0.74 : 0.78}"/>
+          <stop offset="40%"  stop-color="#fb923c" stop-opacity="${isDark ? 0.52 : 0.56}"/>
+          <stop offset="72%"  stop-color="#ef4444" stop-opacity="${isDark ? 0.34 : 0.36}"/>
+          <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="0" cy="0" r="44" fill="url(#${uid})"/>
+      <g class="kn-pvz-bob" transform="translate(-36,-36) scale(0.33)">${PVZ_BODIES[d.art]}</g>
+    </svg>`;
   }
 
   function renderGlomBarrierSVG(mode, isDark, activePvzId) {
@@ -751,18 +783,8 @@
       ${ionCircleSVG('k', 804, 328, isDark)}
       <text x="728" y="362" text-anchor="middle" font-size="9.5" font-weight="800" fill="${txtDark}">น้ำ · เกลือ · น้ำตาล ผ่านได้ 100%</text>
 
-      <!-- ACTIVE PVZ SHOOTER PINNED ON ITS EXACT LESION ZONE! -->
-      ${(() => {
-        const d = GLOM_DISEASES.find(x => x.id === activePvzId);
-        if (!d) return '';
-        return `<g transform="translate(${d.bx},${d.by})" style="cursor:pointer" data-pick-pvz="${d.id}">
-          <circle r="30" fill="${d.color}" opacity="0.28" class="kn-pulse"/>
-          <circle r="24" fill="${isDark ? '#090d16' : '#ffffff'}" stroke="${d.color}" stroke-width="3"/>
-          <g transform="translate(-22,-22) scale(0.20)">${PVZ_BODIES[d.art]}</g>
-          <rect x="-42" y="21" width="84" height="15" rx="7.5" fill="${d.color}"/>
-          <text x="0" y="31.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${d.name.split(' ')[0]} (Lv.${d.power})</text>
-        </g>`;
-      })()}
+      <!-- ALL 10 PVZ SHOOTERS PINNED ON THEIR EXACT LESION ZONES (Frameless Fiery Aura!) -->
+      ${GLOM_DISEASES.map(d => renderPvzFloatingSVG(d, d.bx, d.by, d.id === activePvzId ? 0.96 : 0.78, d.id === activePvzId, isDark, 'bar')).join('')}
     </svg>`;
   }
 
@@ -1244,7 +1266,6 @@
               </div>
 
               ${(() => {
-                const curPvz = GLOM_DISEASES.find(x => x.id === ui.pvzId) || GLOM_DISEASES[0];
                 const pvzList = ui.pvzFilter === 'all' ? GLOM_DISEASES : GLOM_DISEASES.filter(d => d.syn.includes(ui.pvzFilter));
                 const pvzF = [
                   { id: 'all', lbl: 'ทั้งหมด (10)' },
@@ -1252,48 +1273,54 @@
                   { id: 'Nephritic', lbl: 'Nephritic' },
                   { id: 'RPGN', lbl: 'RPGN (Lv.4–5)' }
                 ];
-                return `<div class="kn-card" style="border-color:rgba(74,222,128,0.4)">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                return `<div class="kn-card" style="border-color:rgba(251,146,60,0.45)">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
                     <div>
-                      <h3 style="margin:0;font-size:14px;font-weight:800">${ic('steth')} โรคกลุ่ม Glomerulus × ปืน Plants vs. Zombies (เรียงตามความแรง Lv.1 → Lv.5)</h3>
-                      <div style="font-size:11.5px;color:var(--kn-muted)">กดที่ตัวละครปืนเพื่อปักตำแหน่งที่พังบนชั้นกรองด้านบน + ดู Patho Keyword (LM / IF / EM)</div>
+                      <h3 style="margin:0;font-size:14px;font-weight:800">${ic('steth')} ตารางรวม 10 โรค Glomerulus × ปืน PvZ (เรียงความแรง Lv.1 → Lv.5)</h3>
+                      <div style="font-size:11.5px;color:var(--kn-muted)">ปืนไร้กรอบ + แสงไฟแดง-ส้ม-เหลืองปักอยู่บนชั้นกรองครบทุกตัวด้านบน · กดแถวไหนเพื่อเน้นตัวนั้นบนแผนที่</div>
                     </div>
                     <div style="display:flex;gap:5px;flex-wrap:wrap">
                       ${pvzF.map(f => `<button type="button" class="kn-mini-btn ${ui.pvzFilter === f.id ? 'pri' : ''}" data-pvz-flt="${f.id}">${f.lbl}</button>`).join('')}
                     </div>
                   </div>
 
-                  <div class="kn-pvz-hero">
-                    <div class="kn-pvz-stage">${renderPvzStageSVG(curPvz, dark, 104)}</div>
-                    <div style="flex:1;min-width:220px">
-                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
-                        <span class="kn-pt-code" style="background:${curPvz.color}">${curPvz.tierLbl}</span>
-                        <span class="kn-badge">${curPvz.syn}</span>
-                        <span style="font-size:11.5px;color:var(--kn-muted);font-weight:700">ปืน: ${curPvz.plant}</span>
-                      </div>
-                      <div style="font-size:15px;font-weight:800;margin-bottom:2px">${curPvz.name}</div>
-                      <div style="font-size:12px"><strong>จุดที่พัง / Deposit:</strong> <span style="color:#f59e0b;font-weight:800">${curPvz.where}</span></div>
-                      <div class="kn-pvz-patho">
-                        <div><strong style="color:#38bdf8">LM:</strong><div>${curPvz.lm}</div></div>
-                        <div><strong style="color:#10b981">IF:</strong><div>${curPvz.ifRes}</div></div>
-                        <div><strong style="color:#a855f7">EM:</strong><div>${curPvz.em}</div></div>
-                      </div>
-                      <div style="font-size:12px"><strong>Clue ออกสอบ:</strong> ${curPvz.clue}</div>
-                    </div>
-                  </div>
-
-                  <div class="kn-pvz-grid">
-                    ${pvzList.map(d => `
-                      <button type="button" class="kn-pvz-card ${ui.pvzId === d.id ? 'active' : ''}" data-pick-pvz="${d.id}">
-                        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800">
-                          <span class="kn-pt-code" style="background:${d.color}">Lv.${d.power}</span>
-                          <span style="color:var(--kn-muted)">${d.plant}</span>
-                        </div>
-                        <div class="kn-pvz-stage" style="width:74px;height:74px">${renderPvzStageSVG(d, dark, 68)}</div>
-                        <div style="font-size:11.5px;font-weight:800;line-height:1.25">${d.name}</div>
-                        <div style="font-size:10.5px;color:var(--kn-muted)">${d.where.split('(')[0].trim()}</div>
-                      </button>
-                    `).join('')}
+                  <div class="kn-tbl-wrap">
+                    <table class="kn-tbl">
+                      <thead>
+                        <tr>
+                          <th>ปืน PvZ &amp; โรค</th>
+                          <th>ตำแหน่งพัง / Deposit</th>
+                          <th>LM · IF · EM (Patho Keyword)</th>
+                          <th>Clue ออกสอบ NLE</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${pvzList.map(d => `
+                          <tr data-pick-pvz="${d.id}" style="cursor:pointer;${ui.pvzId === d.id ? 'background:rgba(249,115,22,0.14);' : ''}">
+                            <td>
+                              <div style="display:flex;align-items:center;gap:8px">
+                                ${renderPvzStageSVG(d, dark, 52)}
+                                <div>
+                                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px">
+                                    <span class="kn-pt-code" style="background:${d.color}">Lv.${d.power}</span>
+                                    <span style="font-size:10.5px;color:var(--kn-muted);font-weight:700">${d.plant}</span>
+                                  </div>
+                                  <div style="font-weight:800;line-height:1.25">${d.name}</div>
+                                  <div style="font-size:10.5px;color:var(--kn-muted)">${d.syn}</div>
+                                </div>
+                              </div>
+                            </td>
+                            <td style="font-weight:700;color:#f59e0b">${d.where}</td>
+                            <td style="font-size:11.5px">
+                              <div><strong style="color:#38bdf8">LM:</strong> ${d.lm}</div>
+                              <div><strong style="color:#10b981">IF:</strong> ${d.ifRes}</div>
+                              <div><strong style="color:#a855f7">EM:</strong> ${d.em}</div>
+                            </td>
+                            <td style="font-size:11.5px;max-width:220px">${d.clue}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
                   </div>
                 </div>`;
               })()}
