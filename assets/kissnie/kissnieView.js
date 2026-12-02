@@ -137,6 +137,24 @@
     </g>`;
   }
 
+  function standaloneHeartIconSVG(drug, isDark, size) {
+    const sz = size || 54;
+    const isInh = drug.kind === 'inhibit';
+    const ring = isInh ? '#ef4444' : '#10b981';
+    const bg = isDark ? '#090d16' : (isInh ? '#fef2f2' : '#ecfdf5');
+    const hp = 'M 0,21 C -2,20 -25,6 -25,-8 C -25,-20 -13,-25 -4,-18 C -1.5,-16 0,-13 0,-12 C 0,-13 1.5,-16 4,-18 C 13,-25 25,-20 25,-8 C 25,6 2,20 0,21 Z';
+    const halo = isDark
+      ? `<circle cx="0" cy="-2" r="15" fill="${ring}" opacity="0.28"/><path d="${hp}" transform="scale(0.84)" fill="none" stroke="${ring}" stroke-opacity="0.48" stroke-width="1"/>`
+      : `<circle cx="0" cy="-2" r="14" fill="${ring}" opacity="0.14"/>`;
+    return `<svg viewBox="-30 -28 60 56" width="${sz}" height="${sz}" style="display:block;flex-shrink:0">
+      <path d="${hp}" fill="${bg}" stroke="${ring}" stroke-width="3" stroke-linejoin="round"/>
+      ${halo}
+      <g transform="translate(-15,-18) scale(0.30)">${DRUG_ART[drug.art] || DRUG_ART.furo}</g>
+      <circle cx="17" cy="11" r="8" fill="${ring}" stroke="${bg}" stroke-width="1.5"/>
+      <text x="17" y="14.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${isInh ? '−' : '+'}</text>
+    </svg>`;
+  }
+
   function patientPortraitSVG(artKey, accent) {
     const skins = {
       nephrotic: { face: '#f3e5dc', shade: '#e2cfc4', hair: '#475569', bg: '#e0f2fe' },
@@ -188,9 +206,9 @@
         { id: 'efferent', wall: 'baso', y: 160, type: 'channel', name: 'Efferent Arteriole', sub: 'Ang II หด → คง GFR', dir: 'out', ions: ['h2o'] }
       ],
       drugs: [
-        { id: 'nsaid', name: 'NSAIDs', kind: 'inhibit', target: 'afferent', art: 'nsaid', x: 195, y: 78, pokedrugId: 'msk-nsaid',
+        { id: 'nsaid', name: 'NSAIDs', kind: 'inhibit', target: 'afferent', art: 'nsaid', x: 195, y: 78, pokedrugId: 'cns-nsaids',
           blood: 'หด Afferent → GFR ตกฮวบ (Triple Whammy)', urine: 'Urine output ↓ · FENa < 1%' },
-        { id: 'acei', name: 'ACEi / ARB', kind: 'inhibit', target: 'efferent', art: 'acei', x: 645, y: 145, pokedrugId: '',
+        { id: 'acei', name: 'ACEi / ARB', kind: 'inhibit', target: 'efferent', art: 'acei', x: 645, y: 145, pokedrugId: '', dbHash: '#/drugs/b9',
           blood: 'คลาย Efferent → Cr ขึ้นนิด (<30% OK) · K⁺ ↑', urine: 'ลด Proteinuria ปกป้องไตระยะยาว' }
       ],
       patients: [
@@ -607,17 +625,62 @@
     </svg>`;
   }
 
-  // 3. MAIN PAGE RENDERER (Supports Full-Page & Resizable Side Panel!)
+  const DRUG_COMPARE_ROWS = [
+    { id: 'acetaz', name: 'Acetazolamide', sub: 'CA Inhibitor', seg: 'pct', segLabel: 'PCT (CA)', kind: 'inhibit', art: 'acetaz', pokedrugId: 'eye-glaucoma',
+      k: 'K⁺ ↓', ca: 'นิ่ว CaPO₄', ab: 'NAGMA (HCO₃⁻ รั่ว)', mimic: 'Proximal RTA (Type 2)', se: 'ปัสสาวะด่าง · แพ้ Sulfa · ใช้ใน Glaucoma / ขึ้นที่สูง', tags: ['inhibit', 'hypok'] },
+    { id: 'sglt2i', name: 'SGLT2 Inhibitor', sub: 'Empa / Dapa', seg: 'pct', segLabel: 'PCT (SGLT2)', kind: 'inhibit', art: 'sglt2', pokedrugId: 'endo-dm',
+      k: 'ปกติ', ca: 'ปกติ', ab: 'Euglycemic DKA', mimic: 'Renal Glucosuria', se: 'ติดเชื้อราอวัยวะเพศ · ดีต่อหัวใจและไต', tags: ['inhibit'] },
+    { id: 'mannitol', name: 'Mannitol', sub: 'Osmotic Diuretic', seg: 'tdl', segLabel: 'PCT + TDL', kind: 'inhibit', art: 'mannitol', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'ปกติ/↓', ca: 'ปกติ', ab: 'ปกติ', mimic: '—', se: 'ห้ามใช้ใน HF / Pulmonary edema · ลด ICP/IOP', tags: ['inhibit'] },
+    { id: 'furo', name: 'Furosemide', sub: 'Loop Diuretic', seg: 'tal', segLabel: 'TAL (NKCC2)', kind: 'inhibit', art: 'furo', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'K⁺ ↓', ca: 'Ca²⁺ ↓ · Mg²⁺ ↓', ab: 'Met. Alkalosis', mimic: 'Bartter Syndrome', se: 'Ototoxic (หูดับ) · แพ้ Sulfa · ใช้ลด HyperCa / CKD บวม K สูง', tags: ['inhibit', 'hypok', 'ca'] },
+    { id: 'thiazide', name: 'HCTZ (Thiazide)', sub: 'Thiazide Diuretic', seg: 'dct', segLabel: 'Early DCT (NCC)', kind: 'inhibit', art: 'thiazide', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'K⁺ ↓', ca: 'Ca²⁺ ↑ (ห้าม HyperCa!)', ab: 'Met. Alkalosis', mimic: 'Gitelman Syndrome', se: 'HyperGLUC (Glucose/Lipid/Urate/Ca ↑) · HypoNa · กันนิ่ว Ca / รักษา NDI', tags: ['inhibit', 'hypok', 'ca'] },
+    { id: 'spiro', name: 'Spironolactone', sub: 'Aldo Antagonist', seg: 'cd', segLabel: 'CD (MR ด้านเลือด)', kind: 'inhibit', art: 'spiro', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'K⁺ ↑ (HyperK)', ca: 'ปกติ', ab: 'Met. Acidosis', mimic: 'Type 4 RTA', se: 'Gynecomastia · ใช้ใน HFrEF, Cirrhosis Ascites (100:40)', tags: ['inhibit', 'hyperk'] },
+    { id: 'amil', name: 'Amiloride / TMP-SMX', sub: 'ENaC Blocker', seg: 'cd', segLabel: 'CD (ENaC)', kind: 'inhibit', art: 'amil', pokedrugId: 'tmpsmx',
+      k: 'K⁺ ↑ (HyperK)', ca: 'ปกติ', ab: 'Met. Acidosis', mimic: 'ตรงข้าม Liddle', se: 'รักษา Liddle & Lithium-induced NDI · ระวัง TMP-SMX ทำ K สูง', tags: ['inhibit', 'hyperk'] },
+    { id: 'nsaid', name: 'NSAIDs', sub: 'COX Inhibitor', seg: 'glom', segLabel: 'Afferent (PG)', kind: 'inhibit', art: 'nsaid', pokedrugId: 'cns-nsaids',
+      k: 'K⁺ ↑', ca: 'ปกติ', ab: 'AKI', mimic: 'Prerenal AKI', se: 'หด Afferent · ห้ามชน ACEi+Diuretic (Triple Whammy)', tags: ['inhibit', 'hyperk'] },
+    { id: 'acei', name: 'ACEi / ARB', sub: 'RAAS Blocker', seg: 'glom', segLabel: 'Efferent (Ang II)', kind: 'inhibit', art: 'acei', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'K⁺ ↑ (HyperK)', ca: 'ปกติ', ab: 'Type 4 RTA', mimic: '—', se: 'ลด Proteinuria ปกป้องไต · ACEi ไอแห้ง · ห้ามหญิงท้อง / RAS 2 ข้าง', tags: ['inhibit', 'hyperk'] },
+    { id: 'adh', name: 'ADH / Desmopressin', sub: 'V2 Agonist', seg: 'cd', segLabel: 'CD (AQP2)', kind: 'enhance', art: 'adh', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'ปกติ', ca: 'ปกติ', ab: 'Na⁺ ↓ (ถ้าเกิน)', mimic: 'SIADH (ถ้าเกิน)', se: 'เปิด AQP2 ดูดน้ำกลับ · ใช้รักษา Central DI', tags: ['enhance'] },
+    { id: 'pth_dct', name: 'PTH (ฮอร์โมน)', sub: 'Parathyroid', seg: 'dct', segLabel: 'DCT (TRPV5) / PCT (NaPi)', kind: 'enhance', art: 'pth', pokedrugId: '', dbHash: '#/ch/b9',
+      k: 'ปกติ', ca: 'Ca²⁺ ↑ · PO₄³⁻ ↓', ab: '—', mimic: '—', se: 'กระตุ้นดูด Ca²⁺ ที่ DCT แต่ยับยั้ง NaPi ขับ PO₄³⁻ ที่ PCT', tags: ['enhance', 'ca'] }
+  ];
+
+  // 3. MAIN PAGE RENDERER (Supports Full-Page, Resizable Side Panel & Persistent Last State!)
+  const KN_STATE_KEY = 'nle-tb-kissnie-ui';
+  function loadSavedUI() {
+    try { return JSON.parse(localStorage.getItem(KN_STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveUI(u) {
+    try { localStorage.setItem(KN_STATE_KEY, JSON.stringify(u)); } catch (_) {}
+  }
+
   function renderKissniePage(container, opts) {
     const o = opts || {};
+    const saved = loadSavedUI();
     const ui = {
-      tab: o.focusTab || 'map',
-      seg: o.focusSeg || 'tal',
-      drugSim: null,
-      raas: 'none',
-      dy: 'diarrhea',
-      overlays: { drugs: true, osm: true, dz: true }
+      tab: o.focusTab || saved.tab || 'map',
+      seg: o.focusSeg || saved.seg || 'tal',
+      drugSim: saved.drugSim || null,
+      drugFilter: saved.drugFilter || 'all',
+      raas: saved.raas || 'none',
+      dy: saved.dy || 'diarrhea',
+      overlays: Object.assign({ drugs: true, osm: true, dz: true }, saved.overlays || {})
     };
+    saveUI(ui);
+
+    function openDrugTarget(pokedrugId, dbHash) {
+      if (pokedrugId) {
+        if (typeof o.onOpenDrug === 'function') o.onOpenDrug(pokedrugId);
+        else location.hash = '#/pokedrug?drug=' + encodeURIComponent(pokedrugId);
+      } else {
+        location.hash = dbHash || '#/drugs/b9';
+      }
+    }
 
     function draw() {
       const dark = isDarkNow();
@@ -681,13 +744,36 @@
                   <div><strong>${ic('flask')} ปัสสาวะ:</strong> ${simDrug.urine}</div>
                 </div>
                 <div class="kn-sim-acts">
-                  ${simDrug.pokedrugId ? `<button type="button" class="kn-btn-pri" data-open-drug="${simDrug.pokedrugId}">เปิดใน Pokedrug ${ic('ext')}</button>` : ''}
+                  <button type="button" class="kn-btn-pri" data-open-drug="${simDrug.pokedrugId || ''}" data-open-db="${simDrug.dbHash || '#/drugs/b9'}">${simDrug.pokedrugId ? 'เปิดใน Pokedrug' : 'เปิดหน้ายา B9'} ${ic('ext')}</button>
                   <button type="button" class="kn-btn-sec" data-clear-sim="1">ปิดการจำลอง</button>
                 </div>
               </div>
             ` : ''}
 
             <div class="kn-pearl">${ic('bulb')} <span>${seg.pearl}</span></div>
+
+            <h3 class="kn-pt-hd"><span>${ic('heart')} ยา &amp; ฮอร์โมนที่ออกฤทธิ์ตรงจุดนี้ (กดลิงก์ไปหน้ายาได้เหมือนคนไข้)</span><button type="button" class="kn-mini-btn" data-kn-tab="drugs">ดูตารางเทียบยาทั้งหมด ${ic('ext')}</button></h3>
+            <div class="kn-drug-grid">
+              ${seg.drugs.map(d => {
+                const isOn = ui.drugSim === d.id;
+                const isEnh = d.kind === 'enhance';
+                return `<div class="kn-drug-card ${isOn ? 'sim-on' : ''} ${isEnh ? 'enhance' : ''}">
+                  <div class="kn-drug-heart-ava" data-drug-sim="${d.id}" title="กดเพื่อจำลองผลบนภาพท่อ">${standaloneHeartIconSVG(d, dark, 56)}</div>
+                  <div class="kn-pt-body">
+                    <div class="kn-pt-top">
+                      <strong style="font-size:12.5px">${d.name}</strong>
+                      <span class="kn-pt-code" style="background:${isEnh ? '#10b981' : '#ef4444'}">${isEnh ? 'เสริม (+)' : 'ยับยั้ง (−)'}</span>
+                    </div>
+                    <div style="font-size:11px;margin-bottom:2px"><strong>เลือด:</strong> ${d.blood}</div>
+                    <div style="font-size:11px;color:var(--kn-muted)"><strong>ปัสสาวะ:</strong> ${d.urine}</div>
+                    <div class="kn-drug-acts">
+                      <button type="button" class="kn-mini-btn" data-drug-sim="${d.id}">${isOn ? 'ปิดจำลอง' : 'จำลองบนท่อ'}</button>
+                      <button type="button" class="kn-mini-btn pri" data-open-drug="${d.pokedrugId || ''}" data-open-db="${d.dbHash || '#/drugs/b9'}">${d.pokedrugId ? 'เปิดใน Pokedrug' : 'เปิดหน้ายา B9'} ${ic('ext')}</button>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
 
             <h3 class="kn-pt-hd"><span>${ic('steth')} การ์ดคนไข้ที่พังตรงจุดนี้ (Doctor Mode)</span><span style="font-weight:600;color:var(--kn-muted)">กดการ์ดเพื่อเปิดหน้าคนไข้</span></h3>
             <div class="kn-pt-grid">
@@ -705,6 +791,69 @@
                   </div>
                 </button>
               `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (ui.tab === 'drugs') {
+        const filters = [
+          { id: 'all', label: 'ทั้งหมด (11)' },
+          { id: 'inhibit', label: 'หัวใจแดง (−) ยับยั้ง' },
+          { id: 'enhance', label: 'หัวใจเขียว (+) เสริม/ฮอร์โมน' },
+          { id: 'hyperk', label: 'ทำ K⁺ สูง (HyperK)' },
+          { id: 'hypok', label: 'ทำ K⁺ ต่ำ (HypoK)' },
+          { id: 'ca', label: 'เทียบผล Ca²⁺' }
+        ];
+        const rows = ui.drugFilter === 'all'
+          ? DRUG_COMPARE_ROWS
+          : DRUG_COMPARE_ROWS.filter(r => r.tags.includes(ui.drugFilter));
+        bodyHtml = `
+          <div class="kn-card">
+            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('heart')} ตารางเทียบยาไต &amp; ยาขับปัสสาวะ (ไอคอนหัวใจ)</h2>
+            <p class="kn-subtxt" style="margin-bottom:10px">หัวใจแดง (−) = ยับยั้ง · หัวใจเขียว (+) = เสริม/กระตุ้น · กดตำแหน่งเพื่อซูมไปด่านนั้น หรือกดปุ่มขวาสุดเพื่อเปิดหน้ายา</p>
+            <div class="kn-pills-row">
+              ${filters.map(f => `<button type="button" class="kn-pill-btn ${ui.drugFilter === f.id ? 'active' : ''}" data-dflt="${f.id}">${f.label}</button>`).join('')}
+            </div>
+            <div class="kn-tbl-wrap">
+              <table class="kn-tbl">
+                <thead>
+                  <tr>
+                    <th>ยา / ไอคอนหัวใจ</th>
+                    <th>ตำแหน่ง / Channel</th>
+                    <th>K⁺ · Ca²⁺ · Acid-Base</th>
+                    <th>โรคที่เลียนแบบ</th>
+                    <th>SE จุดสอบ &amp; การใช้</th>
+                    <th>หน้ายา</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => `
+                    <tr>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                          ${standaloneHeartIconSVG(r, dark, 42)}
+                          <div>
+                            <div style="font-weight:800">${r.name}</div>
+                            <div style="font-size:11px;color:var(--kn-muted)">${r.sub}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <button type="button" class="kn-mini-btn" data-jump-seg="${r.seg}" data-jump-drug="${r.id}">${r.segLabel}</button>
+                      </td>
+                      <td>
+                        <div><span class="kn-tag ${r.k.includes('↑') ? 'kn-tag-up' : r.k.includes('↓') ? 'kn-tag-down' : 'kn-tag-grn'}">${r.k}</span></div>
+                        <div><span class="kn-tag ${r.ca.includes('↑') ? 'kn-tag-amb' : r.ca.includes('↓') ? 'kn-tag-down' : ''}">${r.ca}</span></div>
+                        <div style="font-size:11px;color:var(--kn-muted)">${r.ab}</div>
+                      </td>
+                      <td style="font-weight:700">${r.mimic}</td>
+                      <td style="font-size:11.5px;max-width:240px">${r.se}</td>
+                      <td>
+                        <button type="button" class="kn-mini-btn pri" data-open-drug="${r.pokedrugId || ''}" data-open-db="${r.dbHash || '#/drugs/b9'}">${r.pokedrugId ? 'Pokedrug' : 'ยา B9'} ${ic('ext')}</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
             </div>
           </div>
         `;
@@ -803,6 +952,7 @@
           </div>
           <div class="kn-tabs">
             <button type="button" class="kn-tab ${ui.tab === 'map' ? 'active' : ''}" data-kn-tab="map">${ic('map')} Nephron &amp; ท่อ</button>
+            <button type="button" class="kn-tab ${ui.tab === 'drugs' ? 'active' : ''}" data-kn-tab="drugs">${ic('heart')} เทียบยา</button>
             <button type="button" class="kn-tab ${ui.tab === 'raas' ? 'active' : ''}" data-kn-tab="raas">${ic('cycle')} RAAS</button>
             <button type="button" class="kn-tab ${ui.tab === 'acid' ? 'active' : ''}" data-kn-tab="acid">${ic('scale')} Acid-Base &amp; DY</button>
             <button type="button" class="kn-tab ${ui.tab === 'dex' ? 'active' : ''}" data-kn-tab="dex">${ic('dna')} Ion-Dex</button>
@@ -811,33 +961,35 @@
         ${bodyHtml}
       </div>`;
 
-      // Bind interactions
+      // Bind interactions + persist last state
       container.querySelectorAll('[data-kn-tab]').forEach(b => {
-        b.onclick = () => { ui.tab = b.dataset.knTab; draw(); };
+        b.onclick = () => { ui.tab = b.dataset.knTab; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-ov]').forEach(b => {
-        b.onclick = () => { const k = b.dataset.ov; ui.overlays[k] = !ui.overlays[k]; draw(); };
+        b.onclick = () => { const k = b.dataset.ov; ui.overlays[k] = !ui.overlays[k]; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-seg]').forEach(el => {
-        el.onclick = () => { ui.seg = el.dataset.seg; ui.drugSim = null; draw(); };
+        el.onclick = () => { ui.seg = el.dataset.seg; ui.drugSim = null; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-drug-sim]').forEach(el => {
-        el.onclick = () => { const id = el.dataset.drugSim; ui.drugSim = (ui.drugSim === id) ? null : id; draw(); };
+        el.onclick = () => { const id = el.dataset.drugSim; ui.drugSim = (ui.drugSim === id) ? null : id; saveUI(ui); draw(); };
       });
       const clr = container.querySelector('[data-clear-sim]');
-      if (clr) clr.onclick = () => { ui.drugSim = null; draw(); };
+      if (clr) clr.onclick = () => { ui.drugSim = null; saveUI(ui); draw(); };
+      container.querySelectorAll('[data-dflt]').forEach(b => {
+        b.onclick = () => { ui.drugFilter = b.dataset.dflt; saveUI(ui); draw(); };
+      });
+      container.querySelectorAll('[data-jump-seg]').forEach(b => {
+        b.onclick = () => { ui.tab = 'map'; ui.seg = b.dataset.jumpSeg; ui.drugSim = b.dataset.jumpDrug || null; saveUI(ui); draw(); };
+      });
       container.querySelectorAll('[data-raas]').forEach(b => {
-        b.onclick = () => { ui.raas = b.dataset.raas; draw(); };
+        b.onclick = () => { ui.raas = b.dataset.raas; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-dy]').forEach(b => {
-        b.onclick = () => { ui.dy = b.dataset.dy; draw(); };
+        b.onclick = () => { ui.dy = b.dataset.dy; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-open-drug]').forEach(b => {
-        b.onclick = () => {
-          const id = b.dataset.openDrug;
-          if (typeof o.onOpenDrug === 'function') o.onOpenDrug(id);
-          else location.hash = '#/pokedrug?drug=' + encodeURIComponent(id);
-        };
+        b.onclick = () => openDrugTarget(b.dataset.openDrug, b.dataset.openDb);
       });
       container.querySelectorAll('[data-open-pt]').forEach(b => {
         b.onclick = () => {

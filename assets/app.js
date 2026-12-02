@@ -5408,8 +5408,8 @@
         document.title = 'Kissnie — nannie compre website';
         if (window.KISSNIE_VIEW && window.KISSNIE_VIEW.renderKissniePage) {
           window.KISSNIE_VIEW.renderKissniePage(view, {
-            focusSeg: params.get('seg') || 'tal',
-            focusTab: params.get('tab') || 'map',
+            focusSeg: params.get('seg') || '',
+            focusTab: params.get('tab') || '',
             onOpenDrug: id => openPokedrugDrug(id),
             onOpenPatient: id => openDoctorCard(id)
           });
@@ -9931,7 +9931,7 @@
     } else if (SP.kind === 'kissnie') {
       if (!window.KISSNIE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Kissnie…</p>'; return; }
       window.KISSNIE_VIEW.renderKissniePage(spBody, {
-        focusSeg: targetId || 'tal',
+        focusSeg: targetId || '',
         onOpenDrug: id => openPokedrugDrug(id),
         onOpenPatient: id => openDoctorCard(id)
       });
