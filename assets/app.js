@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v194</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v195</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4794,6 +4794,31 @@
     const t = document.createElement('template'); t.innerHTML = s.html || '';
     return [...t.content.querySelectorAll('.card.trap')].flatMap(c => { const li = c.querySelectorAll('li'); return li.length ? [...li] : [...c.querySelectorAll(':scope > p')]; }).map(x => x.innerHTML);
   }
+  // รูป (::: fig) + flowchart ในกล่อง → แสดงเป็นภาพย่อในการ์ด Survival แตะขยาย
+  function svVisuals(s) {
+    const t = document.createElement('template'); t.innerHTML = s.html || '';
+    return [...t.content.querySelectorAll('figure.fig, .flow')].map(el => {
+      const flow = el.classList.contains('flow');
+      const cap = flow ? (el.querySelector('.fl-h b') || {}).textContent || 'Flowchart' : (el.querySelector('figcaption') || {}).textContent || '';
+      return { flow, cap: cap.trim(), html: el.outerHTML };
+    });
+  }
+  function svHeat(s) {
+    const m = /(\d+)\s*\/\s*(\d+)/.exec(s.freq || '');
+    if (m) return Math.min(6, +m[1]);
+    return s.stars >= 3 ? 4 : s.stars === 2 ? 2 : 0;
+  }
+  function svModal(html, cap) {
+    const old = document.getElementById('svModal'); if (old) old.remove();
+    const m = document.createElement('div'); m.id = 'svModal'; m.className = 'sv-modal';
+    m.innerHTML = `<div class="sv-modal-in"><div class="sv-modal-h"><b>${esc(cap || '')}</b><button class="btn small" data-x aria-label="ปิด">✕</button></div><div class="sv-modal-b content">${html}</div></div>`;
+    document.body.appendChild(m);
+    const close = () => { m.remove(); removeEventListener('keydown', onK); };
+    const onK = e => { if (e.key === 'Escape') close(); };
+    addEventListener('keydown', onK);
+    m.onclick = e => { if (e.target === m || e.target.closest('[data-x]')) close(); };
+    m.querySelectorAll('a[data-box]').forEach(x => x.removeAttribute('href'));
+  }
   async function vSurvival(params) {
     await loadAll(); renderSidebar();
     const sv = await loadSurvival();
@@ -4810,24 +4835,53 @@
     const cover = !!S.svCover;
     const svIc = '<svg class="ic sv-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 6.5 9 13h3l-1 4.5 4-6.5h-3z" fill="currentColor"/></svg>';
     let h = `<div class="hero sv-hero"><h1>${svIc} Survival</h1><p>keyword · กับดักข้อสอบ · Top 10 ของทุกบท สำหรับอ่านก่อนเข้าห้องสอบ · แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3)</p></div>`;
-    h += '<div class="sv-nav">' + groups.map(g => { const list = byG(g); if (!list.length) return ''; return `<div class="sv-grp"><small class="bar-label">${esc(g)}</small><div class="kw-chs">` + list.map(c => `<a class="btn small${c.id === cur ? ' primary' : ''}" href="#/survival?ch=${c.id}">${esc(c.title.replace(/ · .*/, ''))}</a>`).join('') + '</div></div>'; }).join('') + '</div>';
+    h += ((sv.plan || []).length ? '<details class="sv-nav-d"><summary>บททั้งหมด (แยกตามกลุ่ม)</summary>' : '') + '<div class="sv-nav">' + groups.map(g => { const list = byG(g); if (!list.length) return ''; return `<div class="sv-grp"><small class="bar-label">${esc(g)}</small><div class="kw-chs">` + list.map(c => `<a class="btn small${c.id === cur ? ' primary' : ''}" href="#/survival?ch=${c.id}">${esc(c.title.replace(/ · .*/, ''))}</a>`).join('') + '</div></div>'; }).join('') + '</div>' + ((sv.plan || []).length ? '</details>' : '');
+    // ✓ จำแล้ว ต่อกล่อง (S.svDone['b3:12'] = เวลา) + แผนอ่านก่อนสอบจาก survival.json → plan
+    const done = S.svDone || (S.svDone = {});
+    const chProg = c => { const hy = c.sections.filter(svHighYield); const d = hy.filter(x => done[c.id + ':' + x.no]).length; return { d, n: hy.length, p: hy.length ? Math.round(d * 100 / hy.length) : 0 }; };
+    if (window.SURVIVAL_ART && typeof window.SURVIVAL_ART.renderWorld === 'function') {
+      try { h += `<div class="sv-world">${window.SURVIVAL_ART.renderWorld({ dark: isDark(), current: cur, chapters: chs.map(c => Object.assign({ id: c.id, title: c.title, group: grpOf(c), theme: mvThemeOf(c.id) }, chProg(c))) })}</div>`; } catch (e) { console.warn('SURVIVAL_ART', e); }
+    }
+    if ((sv.plan || []).length) {
+      const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);   // เวลาไทย
+      h += `<section class="sv-plan">${sv.plan.map(pl => `<div class="sv-day${pl.day === today ? ' today' : ''}"><b>${esc(pl.label)}</b>${pl.chs.map(id => { const c = CH[id]; if (!c) return ''; const pr = chProg(c); return `<a class="sv-dch${id === cur ? ' on' : ''}${pr.p === 100 ? ' full' : ''}" href="#/survival?ch=${id}"><span>${esc(c.title.replace(/ · .*/, '').replace(/^(B\d+|PLO \d+) .*/, '$1'))}</span><i style="--p:${pr.p}%"></i><small>${pr.d}/${pr.n}</small></a>`; }).join('')}${pl.note ? `<small class="sv-dnote">${esc(pl.note)}</small>` : ''}</div>`).join('')}</section>`;
+    }
     if (!ch) { view.innerHTML = h + '<p class="empty">ยังไม่มีบท</p>'; return; }
     const secs = ch.sections.filter(svHighYield).map(s => Object.assign({}, s, { kw: s.kw.filter(k => !/^หัวข้อ\s/.test(k)) }));
     const top = (sv.chapters[cur] && sv.chapters[cur].top) || [];
     const nKw = secs.reduce((a, s) => a + s.kw.length, 0);
-    h += `<div class="sv-bar"><b>${esc(ch.title)}</b><small>${secs.length}/${ch.sections.length} กล่อง · ${nKw} keyword</small><span class="sv-sp"></span><label class="db-cv"><input type="checkbox" id="svCover" ${cover ? 'checked' : ''}> ปิด keyword ทวน</label>${cover ? '<button class="btn small" id="svOpenAll">เปิดทั้งหมด</button>' : ''}</div>`;
+    const showFig = S.svFig !== false;
+    const VIS = {};
+    for (const s of secs) VIS[s.no] = svVisuals(s);
+    const nFig = Object.values(VIS).reduce((a, v) => a + v.length, 0);
+    h += `<div class="sv-bar"><b>${esc(ch.title)}</b><small>${secs.length}/${ch.sections.length} กล่อง · ${nKw} keyword · ${nFig} ภาพ</small><span class="sv-prog" title="จำแล้ว"><i style="--p:${chProg(ch).p}%"></i><small>จำแล้ว ${chProg(ch).d}/${secs.length}</small></span><span class="sv-sp"></span><label class="db-cv"><input type="checkbox" id="svFig" ${showFig ? 'checked' : ''}> แสดงภาพ</label><label class="db-cv"><input type="checkbox" id="svCover" ${cover ? 'checked' : ''}> ปิด keyword ทวน</label>${cover ? '<button class="btn small" id="svOpenAll">เปิดทั้งหมด</button>' : ''}</div>`;
+    // 🗺 แผนที่บท: ทุกกล่องเป็นช่องสีตามความถี่ที่ออกสอบ · ช่องเข้ม = high-yield (มีการ์ดด้านล่าง)
+    const pages = ch.pages.length ? ch.pages : [{ no: 0, title: '' }];
+    const hyNo = new Set(secs.map(s => s.no));
+    h += `<section class="sv-map"><div class="sv-map-h"><b>แผนที่บท</b><small>สีเข้ม = ออกบ่อย · แตะช่องเพื่อไปกล่องนั้น</small><span class="sv-legend">${[0, 2, 4, 6].map(n => `<i class="hm${n}"></i>`).join('')}<small>${ch.sections.some(x => /\d\/\d/.test(x.freq)) ? '0 → 6/6 ปี' : '★ น้อย → มาก'}</small></span></div>`
+      + pages.map(pg => { const ss = ch.sections.filter(x => !ch.pages.length || x.page === pg.no); if (!ss.length) return ''; return `<div class="sv-map-pg">${pg.title ? `<small>${esc(pg.title)}</small>` : ''}<div class="sv-map-g">${ss.map(x => `<a class="sv-tile hm${svHeat(x)}${hyNo.has(x.no) ? ' hy' : ''}" href="#/${cur}/${x.no}" data-sv="${x.no}" title="${esc(x.no + ' ' + x.title + (x.freq ? ' · ' + x.freq : ''))}"><b>${x.no}${done[cur + ':' + x.no] ? ' ✓' : ''}</b><span>${esc(x.title.split(/[:·(]/)[0].trim())}</span></a>`).join('')}</div></div>`; }).join('')
+      + '</section>';
     if (top.length) h += `<section class="sv-top"><h2>Top ${top.length} ต้องจำ</h2><ol>${top.map(t => `<li>${inline(esc(t.t || t))}${t.box ? ` <a class="sv-go" href="#/${cur}/${t.box}">กล่อง ${t.box}</a>` : ''}</li>`).join('')}</ol></section>`;
     h += '<div class="sv-list">' + secs.map(s => {
       const tr = svTraps(s);
-      return `<article class="sv-box"><h3><a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}</h3>`
+      const vis = showFig ? VIS[s.no] : [];
+      const isDone = !!done[cur + ':' + s.no];
+      return `<article class="sv-box${isDone ? ' done' : ''}" id="sv-b${s.no}"><h3><a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}<button class="sv-done" data-d="${s.no}" aria-pressed="${isDone}" title="ติ๊กเมื่อจำกล่องนี้ได้แล้ว">${isDone ? '✓ จำแล้ว' : 'จำแล้ว?'}</button></h3>`
         + (s.kw.length ? `<div class="sv-kws">${s.kw.map(k => `<span class="sv-kw${cover ? ' hid' : ''}">${esc(k)}</span>`).join('')}</div>` : '')
         + (tr.length ? `<ul class="sv-traps">${tr.map(x => `<li>${x}</li>`).join('')}</ul>` : '')
+        + (vis.length ? `<div class="sv-figs">${vis.map((v, i) => v.flow
+          ? `<button class="sv-th sv-th-flow" data-v="${s.no}:${i}"><span class="sv-th-ic">${ic('flow')}</span><small>${esc(v.cap)}</small></button>`
+          : `<button class="sv-th" data-v="${s.no}:${i}"><span class="sv-th-art">${v.html.replace(/<figcaption>[\s\S]*?<\/figcaption>/, '')}</span>${v.cap ? `<small>${esc(v.cap)}</small>` : ''}</button>`).join('')}</div>` : '')
         + '</article>';
     }).join('') + '</div>';
     view.innerHTML = h;
     view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.setAttribute('href', `#/${cur}/${a.dataset.box}`));
     view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.removeAttribute('data-box'));
     $('#svCover').onchange = e => { S.svCover = e.target.checked; save(); vSurvival(params); };
+    view.querySelectorAll('.sv-done').forEach(b => b.onclick = () => { const k = cur + ':' + b.dataset.d; if (done[k]) delete done[k]; else done[k] = Date.now(); save(); const y = scrollY; vSurvival(params).then(() => scrollTo(0, y)); });
+    $('#svFig').onchange = e => { S.svFig = e.target.checked; save(); vSurvival(params); };
+    view.querySelectorAll('.sv-th').forEach(b => b.onclick = () => { const [no, i] = b.dataset.v.split(':'); const v = (VIS[no] || [])[+i]; if (v) svModal(v.html, `กล่อง ${no} · ${v.cap}`); });
+    view.querySelectorAll('.sv-tile.hy').forEach(a => a.onclick = e => { const el = document.getElementById('sv-b' + a.dataset.sv); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('sv-flash'); setTimeout(() => el.classList.remove('sv-flash'), 1600); });
     if ($('#svOpenAll')) $('#svOpenAll').onclick = () => view.querySelectorAll('.sv-kw.hid').forEach(k => k.classList.remove('hid'));
     view.querySelectorAll('.sv-kw').forEach(k => k.onclick = () => { if (S.svCover) k.classList.toggle('hid'); });
   }
@@ -5603,7 +5657,7 @@
       key: 'survivalMode',
       title: 'Survival — รวม keyword + กับดักข้อสอบ high-yield ทุกบท ไว้อ่านก่อนเข้าห้องสอบ',
       area: 'เมนู Survival (#/survival) บน Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'เลือกบท B3–B10 (PLO 6) และบทคลิปติวอาจารย์ แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3) พร้อม Top 10 ต้องจำของแต่ละบท keyword และกับดักข้อสอบ !! · มีโหมดปิด keyword แตะทีละคำเพื่อทวน · เพิ่มกลุ่ม PLO 8 ได้ใน data/survival.json',
+      desc: 'v195: แผนที่บทสีตามความถี่ · รูป/flowchart ของกล่องแตะขยาย · แผนอ่าน 3 วัน + ติ๊กจำแล้ว · PLO 8 แยกกลุ่ม · จุดเชื่อม window.SURVIVAL_ART สำหรับฉากจาก Antigravity · เดิม: เลือกบท B3–B10 (PLO 6) และบทคลิปติวอาจารย์ แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3) พร้อม Top 10 ต้องจำของแต่ละบท keyword และกับดักข้อสอบ !! · มีโหมดปิด keyword แตะทีละคำเพื่อทวน · เพิ่มกลุ่ม PLO 8 ได้ใน data/survival.json',
       added: 'v193'
     },
     {

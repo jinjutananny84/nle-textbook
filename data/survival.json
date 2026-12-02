@@ -1,162 +1,673 @@
 {
- "_note": "Top 10 ต้องจำของแต่ละบท สำหรับหน้า Survival (#/survival) · กล่อง keyword/กับดักดึงจากไฟล์บทเองอัตโนมัติ · groups = ลำดับกลุ่มบนหน้า (บทใหม่ใส่ \"plo\": 8 ใน chapters.json หรือ \"group\": \"PLO 8\" ที่นี่ก็เข้ากลุ่ม PLO 8 เอง) · t ใช้ **ตัวหนา** ==ไฮไลต์== ได้",
- "groups": ["PLO 6", "PLO 8", "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"],
+ "_note": "Top 10 ต้องจำของแต่ละบท สำหรับหน้า Survival (#/survival) · กล่อง keyword/กับดักดึงจากไฟล์บทเองอัตโนมัติ · groups = ลำดับกลุ่มบนหน้า (บทใหม่ใส่ \"plo\": 8 ใน chapters.json หรือ \"group\": \"PLO 8\" ที่นี่ก็เข้ากลุ่ม PLO 8 เอง) · t ใช้ **ตัวหนา** ==ไฮไลต์== ได้ · plan = แผนอ่านก่อนสอบ (day = วันที่ YYYY-MM-DD ใช้ไฮไลต์วันนี้)",
+ "groups": [
+  "PLO 6",
+  "PLO 8",
+  "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"
+ ],
  "chapters": {
-  "b3": { "top": [
-   { "t": "MG = postsynaptic ตา + fatigable · LEMS = presynaptic ขา + ==increment== หลังออกแรง (SCLC) · botulism = descending + pupil ขยาย", "box": 5 },
-   { "t": "GBS = ascending + areflexia · CSF ==albuminocytologic dissociation== · รักษา IVIG/plasma exchange (steroid = ตัวหลอก)", "box": 4 },
-   { "t": "Meningitis: glucose ต่ำ + PMN = bacteria · glucose ปกติ = virus · ทารก/คนแก่ต้องเพิ่ม ==ampicillin== (Listeria)", "box": 26 },
-   { "t": "pupil-sparing CN III = DM · pupil เสียก่อน = PComm aneurysm · INO = MLF (convergence ปกติ)", "box": 13 },
-   { "t": "มี V2 = cavernous sinus · ไม่มี V2 = SOF · unilateral hearing loss = รอยโรค ==นอก brainstem== (CPA)", "box": 12 },
-   { "t": "Stroke: MCA หน้า+แขน · ACA ขา · PCA macular sparing · rtPA ≤ 4.5 ชม. ลด BP < 185/110 ก่อน", "box": 23 },
-   { "t": "EDH = middle meningeal + lucid interval · SDH = bridging vein คนแก่ · thunderclap = SAH · pupil ขยายข้างเดียวกับก้อน", "box": 24 },
-   { "t": "BZD ↑ ==frequency== · barbiturate ↑ duration · flumazenil แก้ BZD/Z-drug เท่านั้น", "box": 32 },
-   { "t": "metoclopramide = D2 → EPS/TD · ondansetron = 5-HT3 → QT ยาว · NMS (rigidity) ≠ serotonin syndrome (clonus)", "box": 30 },
-   { "t": "Delirium = fluctuating → ข้อแรกคือ ==หาสาเหตุ/หยุดยา== (ไม่ใช่ BZD หรือผูกยึด)", "box": 39 }
-  ]},
-  "b4": { "top": [
-   { "t": "ผิวคล้ำ + อ่อนเพลีย + BP ต่ำ = ==Addison== (ออก 4/6 ปี) · Na↓ K↑ → renin สูง", "box": 15 },
-   { "t": "Syphilis: แผลไม่เจ็บ → ตรวจเชื้อโดยตรง = ==dark-field== · reverse algorithm CMIA+ → RPR · รักษา BPG", "box": 24 },
-   { "t": "HSV: latent ใน sensory ganglion · Tzanck = MNGC · ทารกตุ่มน้ำส่ง ==HSV PCR/culture==", "box": 26 },
-   { "t": "Impetigo/MSSA → ==cloxacillin/dicloxacillin== · honey crust · SSSS = exfoliatin ตัด Dsg1", "box": 23 },
-   { "t": "HLA: B*58:01 allopurinol · B*15:02 carbamazepine · B*57:01 abacavir · TEN > 30% BSA", "box": 19 },
-   { "t": "Tinea: KOH เห็น ==septate hyphae== · ผม/เล็บต้องกินยา (griseofulvin/terbinafine)", "box": 27 },
-   { "t": "Scabies: คันกลางคืน ซอกนิ้ว รักแร้ สะดือ → permethrin ทาซ้ำ 1 สัปดาห์ รักษาทั้งบ้าน", "box": 28 },
-   { "t": "Collagen: scurvy = ==hydroxyproline== · OI = type I · vascular EDS = type III · lysyl oxidase ใช้ Cu", "box": 13 },
-   { "t": "SLE คัดกรอง ==ANA== · dermatomyositis = heliotrope + Gottron · Scl-70 = diffuse SSc", "box": 16 },
-   { "t": "HSP = IgA immune complex: palpable purpura + ปวดท้อง/intussusception + hematuria", "box": 17 }
-  ]},
-  "b5": { "top": [
-   { "t": "RA: anti-CCP specific · MTX ให้ folate · anti-TNF ตรวจ TB ก่อน · HCQ ตรวจ retina", "box": 2 },
-   { "t": "ARF = Ab ต่อ ==M protein== (ASO แค่ marker) · ARF หลังคออักเสบเท่านั้น", "box": 3 },
-   { "t": "Gout: needle negative birefringent · ห้ามเริ่ม allopurinol ตอน acute · allopurinol + azathioprine = กดไขกระดูก", "box": 4 },
-   { "t": "COX-2 inhibitor ไม่ช่วยไต · NSAID หดตัว afferent · paracetamol เกิน → NAPQI ให้ NAC", "box": 5 },
-   { "t": "Bisphosphonate ↓ osteoclast · denosumab = anti-RANKL · PTH ฉีดวันละครั้ง = สร้างกระดูก", "box": 6 },
-   { "t": "วัดระดับ vit D ด้วย ==25(OH)D== · tertiary HPT = PTH ไม่ลดแม้ Ca สูง · FHH urine Ca ต่ำ", "box": 7 },
-   { "t": "Bone tumor: osteosarcoma metaphysis · Ewing diaphysis t(11;22) · GCT epiphysis soap bubble", "box": 9 },
-   { "t": "Rigor mortis = ขาด ==ATP== · DMD calf ใหญ่ = pseudohypertrophy · ALS = UMN + LMN", "box": 11 },
-   { "t": "Supracondylar ในเด็ก → ==AIN== (motor ล้วน FPL) · Saturday night = radial · claw = ulnar", "box": 16 },
-   { "t": "Foot drop evert ได้ = deep peroneal · evert ไม่ได้ = common peroneal · Trendelenburg = superior gluteal ข้างที่ยืน", "box": 21 }
-  ]},
-  "b6": { "top": [
-   { "t": "PFT: FEV1/FVC < 0.7 = obstructive · ratio ปกติ/สูง + FVC ต่ำ = restrictive · BD ≥ 12% + 200 mL", "box": 13 },
-   { "t": "ให้ O2 แล้วดีขึ้น = V/Q mismatch · ไม่ดีขึ้น = ==shunt== · PE = dead space ↑", "box": 10 },
-   { "t": "Emphysema compliance ↑ recoil ↓ · fibrosis compliance ↓ recoil ↑", "box": 7 },
-   { "t": "NRDS: DPPC ขาด · L/S > 2 = ปอดพร้อม · ให้ antenatal steroid · CDH = Bochdalek", "box": 6 },
-   { "t": "Asthma เป็น ๆ หาย ๆ ตอบ BD · SABA = β2 → ↑cAMP · exacerbation ให้ systemic steroid", "box": 16 },
-   { "t": "TB drug: ==Z = gout== · E = ตา · R = สีส้ม/CYP inducer · INH ให้ B6 · inhA → ethionamide", "box": 31 },
-   { "t": "IGRA/TST บวก ≠ active TB · Xpert MTB/RIF = เร็ว + ดื้อ RIF · gold standard = culture", "box": 28 },
-   { "t": "Pancoast = Horner + แหบ · SCLC → ACTH/ADH/LEMS · squamous → PTHrP", "box": 22 },
-   { "t": "Immunocompromised: modified AFB + = ==Nocardia== (TMP-SMX) · septate มุมแหลม = Aspergillus · PCP = GMS", "box": 29 },
-   { "t": "Asbestos → mesothelioma (แต่ lung cancer พบบ่อยกว่า) · silica → TB · eggshell node = silicosis", "box": 18 }
-  ]},
-  "b7": { "top": [
-   { "t": "ECG localize: V1–V4 LAD · I aVL V5–6 LCx · II III aVF RCA · inferior MI + HR ช้า = AV node", "box": 15 },
-   { "t": "Hyperkalemia: ==Ca gluconate== ก่อน (stabilize) · insulin + glucose ลด K เร็วสุด", "box": 11 },
-   { "t": "EF = SV / ==EDV== (ไม่ใช่ ESV) · R ∝ 1/r⁴ · Fick O2 content = 1.36 × Hb × sat", "box": 7 },
-   { "t": "Murmur: AS SEM → carotid · MR → axilla · MS opening snap · AR early diastolic · TR ดังขึ้นตอนหายใจเข้า", "box": 24 },
-   { "t": "CHD: wide fixed split S2 = ASD · machinery = PDA · boot = ToF · egg-on-a-string = TGA (ให้ PGE₁)", "box": 5 },
-   { "t": "VTE: D-dimer ใช้ ==rule out== · ยืนยัน PE = CTPA · cancer/OCP = provoked ไม่ต้องหา thrombophilia", "box": 30 },
-   { "t": "Pericarditis = diffuse ST↑ + PR↓ · tamponade = Beck triad + pulsus paradoxus (CVP สูง BP ต่ำ)", "box": 23 },
-   { "t": "IE: IVDU = S. aureus tricuspid · หลังทำฟัน = viridans · prosthetic = CoNS · RF = fibrinoid necrosis", "box": 25 },
-   { "t": "ACEI: ไอจาก bradykinin · ห้าม bilateral RAS/ตั้งครรภ์ · ครรภ์ใช้ labetalol/methyldopa/nifedipine", "box": 28 },
-   { "t": "HF: orthopnea = pulmonary capillary hydrostatic ↑ · SAAG ≥ 1.1 + protein สูง = cardiac · protein ต่ำ = cirrhosis", "box": 21 }
-  ]},
-  "b8": { "top": [
-   { "t": "Celiac T12 · SMA L1 · IMA L3 · posterior DU กัด ==GDA== · ผูก splenic → short gastric ขาดเลือด", "box": 2 },
-   { "t": "double bubble = duodenal atresia (Down) · triple = jejunal (vascular) · gastroschisis = lateral fold ไม่เชื่อม", "box": 6 },
-   { "t": "Hirschsprung = ไม่มี ganglion (ส่วน==แคบ==) · Meckel rule of 2 ใช้ Tc-99m pertechnetate", "box": 7 },
-   { "t": "ondansetron = 5-HT3 ==antagonist== (ตัวเลือก agonist = กับดัก) · metoclopramide → dystonia", "box": 14 },
-   { "t": "Gastrin สูงนาน → ECL hyperplasia · ZES ใช้ secretin test · fat → CCK บีบ gallbladder", "box": 9 },
-   { "t": "Murphy + ไข้ ไม่เหลือง = cholecystitis · เหลือง + ไข้ + ปวด = cholangitis (Charcot) · black stone = hemolysis", "box": 26 },
-   { "t": "SAAG = serum alb − ascitic alb · ≥ 1.1 = portal HT · SBP = PMN ≥ 250 · HE ให้ lactulose", "box": 29 },
-   { "t": "black center บน SS = Salmonella · bloody + หายด้วย macrolide = Campylobacter · EHEC ห้ามยาฆ่าเชื้อ", "box": 19 },
-   { "t": "polyp หลายร้อย = FAP (APC) · CRC อายุน้อยไม่มี polyp มาก = Lynch (MMR/MSI)", "box": 22 },
-   { "t": "Giardia: falling leaf ติดจาก mature cyst → lactose intolerance · Entamoeba กิน RBC flask-shaped ulcer", "box": 23 }
-  ]},
-  "b9": { "top": [
-   { "t": "nephron/glomerulus = ==metanephric blastema== · collecting duct → ureter = ==ureteric bud==", "box": 1 },
-   { "t": "ผ่าตัดมดลูกเสี่ยง ==ureter== (water under the bridge) · นิ่วติดที่ UPJ / pelvic brim / UVJ", "box": 2 },
-   { "t": "Diuretic: loop Ca↓ Mg↓ ototoxic · thiazide Ca↑ glucose↑ urate↑ · CA inhibitor = NAGMA · K-sparing = hyperK", "box": 6 },
-   { "t": "ACEI ต่อ GFR ตอบ ==ลด== (efferent dilate) · Cr ขึ้นหลัง ACEI นึกถึง RAS · ห้ามในครรภ์", "box": 7 },
-   { "t": "Na ต่ำ + Uosm < 100 = primary polydipsia ไม่ใช่ SIADH · SIAD = euvolemic · lithium → NDI", "box": 9 },
-   { "t": "K สูง + EKG เปลี่ยน → ==Ca gluconate== ก่อน · insulin + glucose · ระวัง hemolysis ปลอม", "box": 10 },
-   { "t": "Aminoglycoside/cisplatin = ATN · β-lactam = AIN · tenofovir = Fanconi (glucose AA PO4 รั่ว)", "box": 8 },
-   { "t": "GN: 2 สัปดาห์ = PSGN (hump) · 1–2 วัน = IgA (mesangial) · linear = anti-GBM · pauci-immune = ANCA", "box": 17 },
-   { "t": "Nephrotic: effacement = MCD (Hodgkin) · HIV = FSGS · PLA2R spike = membranous · K-W nodule = DM", "box": 18 },
-   { "t": "BPH = ==transitional== zone · cancer = ==peripheral== · urothelial → smoking · SCC bladder → Schistosoma", "box": 27 }
-  ]},
-  "b10": { "top": [
-   { "t": "Cushing คัดกรอง: 1 mg DST / late-night saliva / 24-h UFC (ไม่ใช้ morning cortisol)", "box": 20 },
-   { "t": "Primary AI = ผิวคล้ำ + K สูง + renin สูง · secondary = ไม่คล้ำ K ปกติ · crisis ให้ IV hydrocortisone", "box": 22 },
-   { "t": "Pheo: metanephrine · ให้ ==α-blocker ก่อน β-blocker== (phenoxybenzamine)", "box": 18 },
-   { "t": "TSH ก่อนเสมอ · TRAb = Graves · anti-TPO = Hashimoto · central hypo ติดตามด้วย FT4", "box": 9 },
-   { "t": "RLN คู่ inferior thyroid a. · EBSLN คู่ superior thyroid a. → cricothyroid (เสียงสูงไม่ได้)", "box": 7 },
-   { "t": "Ca สูง + PTH ไม่ต่ำ + urine Ca ต่ำ = ==FHH== (ไม่ผ่าตัด) · มะเร็ง → PTHrP", "box": 15 },
-   { "t": "DM: FPG ≥ 126 · A1C ≥ 6.5 · OGTT 2 ชม. ≥ 200 · T1DM = insulitis · amyloid = T2DM", "box": 24 },
-   { "t": "ยา DM: metformin = lactic acidosis · SU = hypoglycemia · SGLT2i = UTI/euglycemic DKA · GLP-1 RA ลดน้ำหนัก", "box": 26 },
-   { "t": "Prolactinoma ให้ cabergoline · acromegaly คัดกรอง IGF-1 · มองไม่เห็นด้านข้าง = bitemporal", "box": 4 },
-   { "t": "ลดน้ำหนักแล้ว leptin ==ลด== → หิว · ghrelin ↑ ก่อนมื้อ · TG สูงมากให้ fibrate", "box": 29 }
-  ]},
-  "kt-embryo": { "top": [
-   { "t": "Neural crest: DRG, autonomic ganglia, chromaffin, odontoblast, pia/arachnoid, aorticopulmonary septum (dura = mesoderm)", "box": 6 },
-   { "t": "NTD: AFP สูง · folic acid ป้องกัน · holoprosencephaly = SHH · alar = sensory · basal = motor", "box": 7 },
-   { "t": "Secundum ASD = septum primum/secundum ผิด · primum ASD/AV canal = endocardial cushion (Down)", "box": 10 },
-   { "t": "6th aortic arch → ductus arteriosus + L RLN อ้อม · umbilical vein → ligamentum teres", "box": 9 },
-   { "t": "TEF = TE septum ผิด (VACTERL) · surfactant เริ่มช่วง terminal sac → RDS ในทารกคลอดก่อนกำหนด", "box": 11 },
-   { "t": "Midgut หมุน 270° ทวนเข็ม · malrotation → volvulus · omphalocele มีถุง vs gastroschisis ไม่มีถุง", "box": 13 },
-   { "t": "Foregut = celiac · midgut = SMA · hindgut = IMA · annular pancreas / pancreas divisum = ventral bud", "box": 12 },
-   { "t": "Hirschsprung = neural crest ไม่ลงมา · Meckel = vitelline duct ค้าง", "box": 13 },
-   { "t": "nephron = metanephric blastema · collecting system = ureteric bud", "box": 15 },
-   { "t": "Heart tube: sinus venosus → smooth RA · bulbus cordis → outflow · membranous VSD พบบ่อยสุด", "box": 8 }
-  ]},
-  "kt-repro": { "top": [
-   { "t": "AIS ไม่มีทั้งมดลูกและ Wolffian · 5α-reductase def มี Wolffian แต่ภายนอกไม่เป็นชาย (ขาด DHT)", "box": 4 },
-   { "t": "CAH 21-hydroxylase = เกลือรั่ว + เพศกำกวมในหญิง · 11β = HT · Turner 45,X · Klinefelter 47,XXY", "box": 4 },
-   { "t": "Paramesonephric = มดลูก ท่อนำไข่ · mesonephric = ท่อสืบพันธุ์ชาย · Gartner cyst = เศษ mesonephric", "box": 1 },
-   { "t": "น้ำเหลือง: testis → ==para-aortic== · scrotum/shaft → superficial inguinal · glans → deep inguinal", "box": 8 },
-   { "t": "ตกไข่ = นับถอยจากรอบถัดไป 14 วัน · LH surge จาก estrogen positive feedback · Naegele +9 เดือน +7 วัน", "box": 12 },
-   { "t": "ขาดประจำเดือนวัยเจริญพันธุ์ → ตรวจ ==hCG== ก่อนเสมอ · POI = FSH สูงก่อน 40", "box": 14 },
-   { "t": "ตกขาว: BV clue cell + Amsel · Trichomonas strawberry cervix · Candida เป็นก้อนคันมาก", "box": 15 },
-   { "t": "แผลอวัยวะเพศ: chancre ไม่เจ็บ · chancroid เจ็บ · HSV ตุ่มน้ำกลุ่ม · PID → Fitz-Hugh-Curtis", "box": 16 },
-   { "t": "Mole: complete 46,XX snowstorm ไม่มีทารก · partial triploid · previa ไม่เจ็บ vs abruption เจ็บ", "box": 18 },
-   { "t": "Testis tumor: seminoma fried egg · yolk sac = AFP + Schiller-Duval · Leydig = Reinke crystal", "box": 21 }
-  ]},
-  "kt-msk": { "top": [
-   { "t": "Suprascapular notch = supra + infraspinatus เสีย · spinoglenoid = infraspinatus อย่างเดียว", "box": 1 },
-   { "t": "Axillary nerve: surgical neck หัก / quadrilateral space → deltoid + teres minor", "box": 1 },
-   { "t": "Radial: Saturday night → wrist drop · PIN = ไม่ชา · ulnar → claw · median → carpal tunnel/lunate dislocation", "box": 2 },
-   { "t": "Supracondylar extension type: posterolateral → ==median/AIN== (FPL) · posteromedial → radial", "box": 4 },
-   { "t": "เรียกทิศของ ==distal fragment เทียบ proximal== เสมอ", "box": 4 },
-   { "t": "Common peroneal ที่ fibular neck → foot drop + evert ไม่ได้ · deep peroneal = first web space ชา", "box": 3 },
-   { "t": "Disc: ==กลางกดล่าง ข้างกดบน== (paracentral → traversing root · foraminal → exiting root)", "box": 6 },
-   { "t": "Bone tumor: GCT soap bubble · chondroblastoma chicken wire · osteosarcoma Codman/sunray · chondrosarcoma popcorn", "box": 5 },
-   { "t": "OI = COL1A1/COL1A2 type I collagen AD · blue sclera · BITE", "box": 7 },
-   { "t": "ยาที่ทำให้กระดูกบางบ่อยสุด = ==glucocorticoid== (pred ≥ 5 mg/วัน ≥ 3 เดือน) · denosumab = anti-RANKL", "box": 8 }
-  ]},
-  "kt-parasit": { "top": [
-   { "t": "เห็น ==eosinophilia== → นึกถึง parasite ก่อน แล้วดูว่าอาการไประบบไหน", "box": 1 },
-   { "t": "Ascaris ผ่านปอด → Loeffler · Strongyloides + steroid → hyperinfection + GN bacteremia", "box": 4 },
-   { "t": "Capillaria (ปลาน้ำจืด) → protein-losing enteropathy ไข่ peanut-shaped", "box": 2 },
-   { "t": "Trichuris → rectal prolapse · Enterobius คันก้นกลางคืน → scotch tape รักษาทั้งบ้าน", "box": 5 },
-   { "t": "Opisthorchis (ปลาดิบ) → cholangiocarcinoma · Paragonimus → rusty sputum · ใช้ praziquantel", "box": 6 },
-   { "t": "T. solium → cysticercosis (hole-with-dot) ให้ albendazole + steroid + antiseizure", "box": 7 },
-   { "t": "Falling leaf = Giardia · ==jerky = Trichomonas== · Entamoeba กิน RBC → liver abscess", "box": 11 },
-   { "t": "HIV ท้องเสีย: modified AFB → Cryptosporidium/Cystoisospora/Cyclospora (autofluorescence)", "box": 9 },
-   { "t": "P. vivax/ovale มี hypnozoite → primaquine (ตรวจ G6PD) · falciparum รุนแรงสุด", "box": 10 },
-   { "t": "Filaria เจาะเลือดกลางคืน · Gnathostoma = migratory swelling · Trichinella = หมูป่า + myalgia", "box": 12 }
-  ]},
-  "kt-rs": { "top": [
-   { "t": "Wheeze = ==bronchiole== · crepitation = alveoli · egophony = consolidation", "box": 11 },
-   { "t": "FEV1/FVC ต่ำ = obstructive (อาจารย์ใช้ 75% · GOLD 70%) · BD response ≥ 12% + 200 mL", "box": 12 },
-   { "t": "Winter: PCO2 จริงต่ำกว่าคาด = มี ==respiratory alkalosis ร่วม== (เช่น salicylate)", "box": 13 },
-   { "t": "A–a gradient ปกติ = hypoventilation / low FiO2 · กว้าง = shunt, V/Q mismatch, diffusion", "box": 13 },
-   { "t": "Shunt ให้ O2 ไม่ดีขึ้น · dead space = PE · HPV ทำให้ V/Q match", "box": 9 },
-   { "t": "Surfactant ช่วยการขยายปอด ไม่ได้ช่วย diffusion · RDS ทารก ≠ ARDS ผู้ใหญ่", "box": 7 },
-   { "t": "Cricothyroidotomy กรีด cricothyroid membrane · posterior cricoarytenoid = ตัวเดียวที่เปิดสายเสียง", "box": 2 },
-   { "t": "Mesothelioma ตอบ asbestos แต่ asbestos ทำให้ ==มะเร็งปอดบ่อยกว่า==", "box": 16 },
-   { "t": "PCP (CD4 < 200) = GMS ให้ TMP-SMX · Nocardia = modified AFB + brain abscess", "box": 23 },
-   { "t": "TB: 2HRZE/4HR · INH ให้ B6 · Z = uric สูง · E = optic neuritis · R = สีส้ม", "box": 26 }
-  ]}
- }
+  "b3": {
+   "top": [
+    {
+     "t": "MG = postsynaptic ตา + fatigable · LEMS = presynaptic ขา + ==increment== หลังออกแรง (SCLC) · botulism = descending + pupil ขยาย",
+     "box": 5
+    },
+    {
+     "t": "GBS = ascending + areflexia · CSF ==albuminocytologic dissociation== · รักษา IVIG/plasma exchange (steroid = ตัวหลอก)",
+     "box": 4
+    },
+    {
+     "t": "Meningitis: glucose ต่ำ + PMN = bacteria · glucose ปกติ = virus · ทารก/คนแก่ต้องเพิ่ม ==ampicillin== (Listeria)",
+     "box": 26
+    },
+    {
+     "t": "pupil-sparing CN III = DM · pupil เสียก่อน = PComm aneurysm · INO = MLF (convergence ปกติ)",
+     "box": 13
+    },
+    {
+     "t": "มี V2 = cavernous sinus · ไม่มี V2 = SOF · unilateral hearing loss = รอยโรค ==นอก brainstem== (CPA)",
+     "box": 12
+    },
+    {
+     "t": "Stroke: MCA หน้า+แขน · ACA ขา · PCA macular sparing · rtPA ≤ 4.5 ชม. ลด BP < 185/110 ก่อน",
+     "box": 23
+    },
+    {
+     "t": "EDH = middle meningeal + lucid interval · SDH = bridging vein คนแก่ · thunderclap = SAH · pupil ขยายข้างเดียวกับก้อน",
+     "box": 24
+    },
+    {
+     "t": "BZD ↑ ==frequency== · barbiturate ↑ duration · flumazenil แก้ BZD/Z-drug เท่านั้น",
+     "box": 32
+    },
+    {
+     "t": "metoclopramide = D2 → EPS/TD · ondansetron = 5-HT3 → QT ยาว · NMS (rigidity) ≠ serotonin syndrome (clonus)",
+     "box": 30
+    },
+    {
+     "t": "Delirium = fluctuating → ข้อแรกคือ ==หาสาเหตุ/หยุดยา== (ไม่ใช่ BZD หรือผูกยึด)",
+     "box": 39
+    }
+   ]
+  },
+  "b4": {
+   "top": [
+    {
+     "t": "ผิวคล้ำ + อ่อนเพลีย + BP ต่ำ = ==Addison== (ออก 4/6 ปี) · Na↓ K↑ → renin สูง",
+     "box": 15
+    },
+    {
+     "t": "Syphilis: แผลไม่เจ็บ → ตรวจเชื้อโดยตรง = ==dark-field== · reverse algorithm CMIA+ → RPR · รักษา BPG",
+     "box": 24
+    },
+    {
+     "t": "HSV: latent ใน sensory ganglion · Tzanck = MNGC · ทารกตุ่มน้ำส่ง ==HSV PCR/culture==",
+     "box": 26
+    },
+    {
+     "t": "Impetigo/MSSA → ==cloxacillin/dicloxacillin== · honey crust · SSSS = exfoliatin ตัด Dsg1",
+     "box": 23
+    },
+    {
+     "t": "HLA: B*58:01 allopurinol · B*15:02 carbamazepine · B*57:01 abacavir · TEN > 30% BSA",
+     "box": 19
+    },
+    {
+     "t": "Tinea: KOH เห็น ==septate hyphae== · ผม/เล็บต้องกินยา (griseofulvin/terbinafine)",
+     "box": 27
+    },
+    {
+     "t": "Scabies: คันกลางคืน ซอกนิ้ว รักแร้ สะดือ → permethrin ทาซ้ำ 1 สัปดาห์ รักษาทั้งบ้าน",
+     "box": 28
+    },
+    {
+     "t": "Collagen: scurvy = ==hydroxyproline== · OI = type I · vascular EDS = type III · lysyl oxidase ใช้ Cu",
+     "box": 13
+    },
+    {
+     "t": "SLE คัดกรอง ==ANA== · dermatomyositis = heliotrope + Gottron · Scl-70 = diffuse SSc",
+     "box": 16
+    },
+    {
+     "t": "HSP = IgA immune complex: palpable purpura + ปวดท้อง/intussusception + hematuria",
+     "box": 17
+    }
+   ]
+  },
+  "b5": {
+   "top": [
+    {
+     "t": "RA: anti-CCP specific · MTX ให้ folate · anti-TNF ตรวจ TB ก่อน · HCQ ตรวจ retina",
+     "box": 2
+    },
+    {
+     "t": "ARF = Ab ต่อ ==M protein== (ASO แค่ marker) · ARF หลังคออักเสบเท่านั้น",
+     "box": 3
+    },
+    {
+     "t": "Gout: needle negative birefringent · ห้ามเริ่ม allopurinol ตอน acute · allopurinol + azathioprine = กดไขกระดูก",
+     "box": 4
+    },
+    {
+     "t": "COX-2 inhibitor ไม่ช่วยไต · NSAID หดตัว afferent · paracetamol เกิน → NAPQI ให้ NAC",
+     "box": 5
+    },
+    {
+     "t": "Bisphosphonate ↓ osteoclast · denosumab = anti-RANKL · PTH ฉีดวันละครั้ง = สร้างกระดูก",
+     "box": 6
+    },
+    {
+     "t": "วัดระดับ vit D ด้วย ==25(OH)D== · tertiary HPT = PTH ไม่ลดแม้ Ca สูง · FHH urine Ca ต่ำ",
+     "box": 7
+    },
+    {
+     "t": "Bone tumor: osteosarcoma metaphysis · Ewing diaphysis t(11;22) · GCT epiphysis soap bubble",
+     "box": 9
+    },
+    {
+     "t": "Rigor mortis = ขาด ==ATP== · DMD calf ใหญ่ = pseudohypertrophy · ALS = UMN + LMN",
+     "box": 11
+    },
+    {
+     "t": "Supracondylar ในเด็ก → ==AIN== (motor ล้วน FPL) · Saturday night = radial · claw = ulnar",
+     "box": 16
+    },
+    {
+     "t": "Foot drop evert ได้ = deep peroneal · evert ไม่ได้ = common peroneal · Trendelenburg = superior gluteal ข้างที่ยืน",
+     "box": 21
+    }
+   ]
+  },
+  "b6": {
+   "top": [
+    {
+     "t": "PFT: FEV1/FVC < 0.7 = obstructive · ratio ปกติ/สูง + FVC ต่ำ = restrictive · BD ≥ 12% + 200 mL",
+     "box": 13
+    },
+    {
+     "t": "ให้ O2 แล้วดีขึ้น = V/Q mismatch · ไม่ดีขึ้น = ==shunt== · PE = dead space ↑",
+     "box": 10
+    },
+    {
+     "t": "Emphysema compliance ↑ recoil ↓ · fibrosis compliance ↓ recoil ↑",
+     "box": 7
+    },
+    {
+     "t": "NRDS: DPPC ขาด · L/S > 2 = ปอดพร้อม · ให้ antenatal steroid · CDH = Bochdalek",
+     "box": 6
+    },
+    {
+     "t": "Asthma เป็น ๆ หาย ๆ ตอบ BD · SABA = β2 → ↑cAMP · exacerbation ให้ systemic steroid",
+     "box": 16
+    },
+    {
+     "t": "TB drug: ==Z = gout== · E = ตา · R = สีส้ม/CYP inducer · INH ให้ B6 · inhA → ethionamide",
+     "box": 31
+    },
+    {
+     "t": "IGRA/TST บวก ≠ active TB · Xpert MTB/RIF = เร็ว + ดื้อ RIF · gold standard = culture",
+     "box": 28
+    },
+    {
+     "t": "Pancoast = Horner + แหบ · SCLC → ACTH/ADH/LEMS · squamous → PTHrP",
+     "box": 22
+    },
+    {
+     "t": "Immunocompromised: modified AFB + = ==Nocardia== (TMP-SMX) · septate มุมแหลม = Aspergillus · PCP = GMS",
+     "box": 29
+    },
+    {
+     "t": "Asbestos → mesothelioma (แต่ lung cancer พบบ่อยกว่า) · silica → TB · eggshell node = silicosis",
+     "box": 18
+    }
+   ]
+  },
+  "b7": {
+   "top": [
+    {
+     "t": "ECG localize: V1–V4 LAD · I aVL V5–6 LCx · II III aVF RCA · inferior MI + HR ช้า = AV node",
+     "box": 15
+    },
+    {
+     "t": "Hyperkalemia: ==Ca gluconate== ก่อน (stabilize) · insulin + glucose ลด K เร็วสุด",
+     "box": 11
+    },
+    {
+     "t": "EF = SV / ==EDV== (ไม่ใช่ ESV) · R ∝ 1/r⁴ · Fick O2 content = 1.36 × Hb × sat",
+     "box": 7
+    },
+    {
+     "t": "Murmur: AS SEM → carotid · MR → axilla · MS opening snap · AR early diastolic · TR ดังขึ้นตอนหายใจเข้า",
+     "box": 24
+    },
+    {
+     "t": "CHD: wide fixed split S2 = ASD · machinery = PDA · boot = ToF · egg-on-a-string = TGA (ให้ PGE₁)",
+     "box": 5
+    },
+    {
+     "t": "VTE: D-dimer ใช้ ==rule out== · ยืนยัน PE = CTPA · cancer/OCP = provoked ไม่ต้องหา thrombophilia",
+     "box": 30
+    },
+    {
+     "t": "Pericarditis = diffuse ST↑ + PR↓ · tamponade = Beck triad + pulsus paradoxus (CVP สูง BP ต่ำ)",
+     "box": 23
+    },
+    {
+     "t": "IE: IVDU = S. aureus tricuspid · หลังทำฟัน = viridans · prosthetic = CoNS · RF = fibrinoid necrosis",
+     "box": 25
+    },
+    {
+     "t": "ACEI: ไอจาก bradykinin · ห้าม bilateral RAS/ตั้งครรภ์ · ครรภ์ใช้ labetalol/methyldopa/nifedipine",
+     "box": 28
+    },
+    {
+     "t": "HF: orthopnea = pulmonary capillary hydrostatic ↑ · SAAG ≥ 1.1 + protein สูง = cardiac · protein ต่ำ = cirrhosis",
+     "box": 21
+    }
+   ]
+  },
+  "b8": {
+   "top": [
+    {
+     "t": "Celiac T12 · SMA L1 · IMA L3 · posterior DU กัด ==GDA== · ผูก splenic → short gastric ขาดเลือด",
+     "box": 2
+    },
+    {
+     "t": "double bubble = duodenal atresia (Down) · triple = jejunal (vascular) · gastroschisis = lateral fold ไม่เชื่อม",
+     "box": 6
+    },
+    {
+     "t": "Hirschsprung = ไม่มี ganglion (ส่วน==แคบ==) · Meckel rule of 2 ใช้ Tc-99m pertechnetate",
+     "box": 7
+    },
+    {
+     "t": "ondansetron = 5-HT3 ==antagonist== (ตัวเลือก agonist = กับดัก) · metoclopramide → dystonia",
+     "box": 14
+    },
+    {
+     "t": "Gastrin สูงนาน → ECL hyperplasia · ZES ใช้ secretin test · fat → CCK บีบ gallbladder",
+     "box": 9
+    },
+    {
+     "t": "Murphy + ไข้ ไม่เหลือง = cholecystitis · เหลือง + ไข้ + ปวด = cholangitis (Charcot) · black stone = hemolysis",
+     "box": 26
+    },
+    {
+     "t": "SAAG = serum alb − ascitic alb · ≥ 1.1 = portal HT · SBP = PMN ≥ 250 · HE ให้ lactulose",
+     "box": 29
+    },
+    {
+     "t": "black center บน SS = Salmonella · bloody + หายด้วย macrolide = Campylobacter · EHEC ห้ามยาฆ่าเชื้อ",
+     "box": 19
+    },
+    {
+     "t": "polyp หลายร้อย = FAP (APC) · CRC อายุน้อยไม่มี polyp มาก = Lynch (MMR/MSI)",
+     "box": 22
+    },
+    {
+     "t": "Giardia: falling leaf ติดจาก mature cyst → lactose intolerance · Entamoeba กิน RBC flask-shaped ulcer",
+     "box": 23
+    }
+   ]
+  },
+  "b9": {
+   "top": [
+    {
+     "t": "nephron/glomerulus = ==metanephric blastema== · collecting duct → ureter = ==ureteric bud==",
+     "box": 1
+    },
+    {
+     "t": "ผ่าตัดมดลูกเสี่ยง ==ureter== (water under the bridge) · นิ่วติดที่ UPJ / pelvic brim / UVJ",
+     "box": 2
+    },
+    {
+     "t": "Diuretic: loop Ca↓ Mg↓ ototoxic · thiazide Ca↑ glucose↑ urate↑ · CA inhibitor = NAGMA · K-sparing = hyperK",
+     "box": 6
+    },
+    {
+     "t": "ACEI ต่อ GFR ตอบ ==ลด== (efferent dilate) · Cr ขึ้นหลัง ACEI นึกถึง RAS · ห้ามในครรภ์",
+     "box": 7
+    },
+    {
+     "t": "Na ต่ำ + Uosm < 100 = primary polydipsia ไม่ใช่ SIADH · SIAD = euvolemic · lithium → NDI",
+     "box": 9
+    },
+    {
+     "t": "K สูง + EKG เปลี่ยน → ==Ca gluconate== ก่อน · insulin + glucose · ระวัง hemolysis ปลอม",
+     "box": 10
+    },
+    {
+     "t": "Aminoglycoside/cisplatin = ATN · β-lactam = AIN · tenofovir = Fanconi (glucose AA PO4 รั่ว)",
+     "box": 8
+    },
+    {
+     "t": "GN: 2 สัปดาห์ = PSGN (hump) · 1–2 วัน = IgA (mesangial) · linear = anti-GBM · pauci-immune = ANCA",
+     "box": 17
+    },
+    {
+     "t": "Nephrotic: effacement = MCD (Hodgkin) · HIV = FSGS · PLA2R spike = membranous · K-W nodule = DM",
+     "box": 18
+    },
+    {
+     "t": "BPH = ==transitional== zone · cancer = ==peripheral== · urothelial → smoking · SCC bladder → Schistosoma",
+     "box": 27
+    }
+   ]
+  },
+  "b10": {
+   "top": [
+    {
+     "t": "Cushing คัดกรอง: 1 mg DST / late-night saliva / 24-h UFC (ไม่ใช้ morning cortisol)",
+     "box": 20
+    },
+    {
+     "t": "Primary AI = ผิวคล้ำ + K สูง + renin สูง · secondary = ไม่คล้ำ K ปกติ · crisis ให้ IV hydrocortisone",
+     "box": 22
+    },
+    {
+     "t": "Pheo: metanephrine · ให้ ==α-blocker ก่อน β-blocker== (phenoxybenzamine)",
+     "box": 18
+    },
+    {
+     "t": "TSH ก่อนเสมอ · TRAb = Graves · anti-TPO = Hashimoto · central hypo ติดตามด้วย FT4",
+     "box": 9
+    },
+    {
+     "t": "RLN คู่ inferior thyroid a. · EBSLN คู่ superior thyroid a. → cricothyroid (เสียงสูงไม่ได้)",
+     "box": 7
+    },
+    {
+     "t": "Ca สูง + PTH ไม่ต่ำ + urine Ca ต่ำ = ==FHH== (ไม่ผ่าตัด) · มะเร็ง → PTHrP",
+     "box": 15
+    },
+    {
+     "t": "DM: FPG ≥ 126 · A1C ≥ 6.5 · OGTT 2 ชม. ≥ 200 · T1DM = insulitis · amyloid = T2DM",
+     "box": 24
+    },
+    {
+     "t": "ยา DM: metformin = lactic acidosis · SU = hypoglycemia · SGLT2i = UTI/euglycemic DKA · GLP-1 RA ลดน้ำหนัก",
+     "box": 26
+    },
+    {
+     "t": "Prolactinoma ให้ cabergoline · acromegaly คัดกรอง IGF-1 · มองไม่เห็นด้านข้าง = bitemporal",
+     "box": 4
+    },
+    {
+     "t": "ลดน้ำหนักแล้ว leptin ==ลด== → หิว · ghrelin ↑ ก่อนมื้อ · TG สูงมากให้ fibrate",
+     "box": 29
+    }
+   ]
+  },
+  "kt-embryo": {
+   "top": [
+    {
+     "t": "Neural crest: DRG, autonomic ganglia, chromaffin, odontoblast, pia/arachnoid, aorticopulmonary septum (dura = mesoderm)",
+     "box": 6
+    },
+    {
+     "t": "NTD: AFP สูง · folic acid ป้องกัน · holoprosencephaly = SHH · alar = sensory · basal = motor",
+     "box": 7
+    },
+    {
+     "t": "Secundum ASD = septum primum/secundum ผิด · primum ASD/AV canal = endocardial cushion (Down)",
+     "box": 10
+    },
+    {
+     "t": "6th aortic arch → ductus arteriosus + L RLN อ้อม · umbilical vein → ligamentum teres",
+     "box": 9
+    },
+    {
+     "t": "TEF = TE septum ผิด (VACTERL) · surfactant เริ่มช่วง terminal sac → RDS ในทารกคลอดก่อนกำหนด",
+     "box": 11
+    },
+    {
+     "t": "Midgut หมุน 270° ทวนเข็ม · malrotation → volvulus · omphalocele มีถุง vs gastroschisis ไม่มีถุง",
+     "box": 13
+    },
+    {
+     "t": "Foregut = celiac · midgut = SMA · hindgut = IMA · annular pancreas / pancreas divisum = ventral bud",
+     "box": 12
+    },
+    {
+     "t": "Hirschsprung = neural crest ไม่ลงมา · Meckel = vitelline duct ค้าง",
+     "box": 13
+    },
+    {
+     "t": "nephron = metanephric blastema · collecting system = ureteric bud",
+     "box": 15
+    },
+    {
+     "t": "Heart tube: sinus venosus → smooth RA · bulbus cordis → outflow · membranous VSD พบบ่อยสุด",
+     "box": 8
+    }
+   ]
+  },
+  "kt-repro": {
+   "top": [
+    {
+     "t": "AIS ไม่มีทั้งมดลูกและ Wolffian · 5α-reductase def มี Wolffian แต่ภายนอกไม่เป็นชาย (ขาด DHT)",
+     "box": 4
+    },
+    {
+     "t": "CAH 21-hydroxylase = เกลือรั่ว + เพศกำกวมในหญิง · 11β = HT · Turner 45,X · Klinefelter 47,XXY",
+     "box": 4
+    },
+    {
+     "t": "Paramesonephric = มดลูก ท่อนำไข่ · mesonephric = ท่อสืบพันธุ์ชาย · Gartner cyst = เศษ mesonephric",
+     "box": 1
+    },
+    {
+     "t": "น้ำเหลือง: testis → ==para-aortic== · scrotum/shaft → superficial inguinal · glans → deep inguinal",
+     "box": 8
+    },
+    {
+     "t": "ตกไข่ = นับถอยจากรอบถัดไป 14 วัน · LH surge จาก estrogen positive feedback · Naegele +9 เดือน +7 วัน",
+     "box": 12
+    },
+    {
+     "t": "ขาดประจำเดือนวัยเจริญพันธุ์ → ตรวจ ==hCG== ก่อนเสมอ · POI = FSH สูงก่อน 40",
+     "box": 14
+    },
+    {
+     "t": "ตกขาว: BV clue cell + Amsel · Trichomonas strawberry cervix · Candida เป็นก้อนคันมาก",
+     "box": 15
+    },
+    {
+     "t": "แผลอวัยวะเพศ: chancre ไม่เจ็บ · chancroid เจ็บ · HSV ตุ่มน้ำกลุ่ม · PID → Fitz-Hugh-Curtis",
+     "box": 16
+    },
+    {
+     "t": "Mole: complete 46,XX snowstorm ไม่มีทารก · partial triploid · previa ไม่เจ็บ vs abruption เจ็บ",
+     "box": 18
+    },
+    {
+     "t": "Testis tumor: seminoma fried egg · yolk sac = AFP + Schiller-Duval · Leydig = Reinke crystal",
+     "box": 21
+    }
+   ]
+  },
+  "kt-msk": {
+   "top": [
+    {
+     "t": "Suprascapular notch = supra + infraspinatus เสีย · spinoglenoid = infraspinatus อย่างเดียว",
+     "box": 1
+    },
+    {
+     "t": "Axillary nerve: surgical neck หัก / quadrilateral space → deltoid + teres minor",
+     "box": 1
+    },
+    {
+     "t": "Radial: Saturday night → wrist drop · PIN = ไม่ชา · ulnar → claw · median → carpal tunnel/lunate dislocation",
+     "box": 2
+    },
+    {
+     "t": "Supracondylar extension type: posterolateral → ==median/AIN== (FPL) · posteromedial → radial",
+     "box": 4
+    },
+    {
+     "t": "เรียกทิศของ ==distal fragment เทียบ proximal== เสมอ",
+     "box": 4
+    },
+    {
+     "t": "Common peroneal ที่ fibular neck → foot drop + evert ไม่ได้ · deep peroneal = first web space ชา",
+     "box": 3
+    },
+    {
+     "t": "Disc: ==กลางกดล่าง ข้างกดบน== (paracentral → traversing root · foraminal → exiting root)",
+     "box": 6
+    },
+    {
+     "t": "Bone tumor: GCT soap bubble · chondroblastoma chicken wire · osteosarcoma Codman/sunray · chondrosarcoma popcorn",
+     "box": 5
+    },
+    {
+     "t": "OI = COL1A1/COL1A2 type I collagen AD · blue sclera · BITE",
+     "box": 7
+    },
+    {
+     "t": "ยาที่ทำให้กระดูกบางบ่อยสุด = ==glucocorticoid== (pred ≥ 5 mg/วัน ≥ 3 เดือน) · denosumab = anti-RANKL",
+     "box": 8
+    }
+   ]
+  },
+  "kt-parasit": {
+   "top": [
+    {
+     "t": "เห็น ==eosinophilia== → นึกถึง parasite ก่อน แล้วดูว่าอาการไประบบไหน",
+     "box": 1
+    },
+    {
+     "t": "Ascaris ผ่านปอด → Loeffler · Strongyloides + steroid → hyperinfection + GN bacteremia",
+     "box": 4
+    },
+    {
+     "t": "Capillaria (ปลาน้ำจืด) → protein-losing enteropathy ไข่ peanut-shaped",
+     "box": 2
+    },
+    {
+     "t": "Trichuris → rectal prolapse · Enterobius คันก้นกลางคืน → scotch tape รักษาทั้งบ้าน",
+     "box": 5
+    },
+    {
+     "t": "Opisthorchis (ปลาดิบ) → cholangiocarcinoma · Paragonimus → rusty sputum · ใช้ praziquantel",
+     "box": 6
+    },
+    {
+     "t": "T. solium → cysticercosis (hole-with-dot) ให้ albendazole + steroid + antiseizure",
+     "box": 7
+    },
+    {
+     "t": "Falling leaf = Giardia · ==jerky = Trichomonas== · Entamoeba กิน RBC → liver abscess",
+     "box": 11
+    },
+    {
+     "t": "HIV ท้องเสีย: modified AFB → Cryptosporidium/Cystoisospora/Cyclospora (autofluorescence)",
+     "box": 9
+    },
+    {
+     "t": "P. vivax/ovale มี hypnozoite → primaquine (ตรวจ G6PD) · falciparum รุนแรงสุด",
+     "box": 10
+    },
+    {
+     "t": "Filaria เจาะเลือดกลางคืน · Gnathostoma = migratory swelling · Trichinella = หมูป่า + myalgia",
+     "box": 12
+    }
+   ]
+  },
+  "kt-rs": {
+   "top": [
+    {
+     "t": "Wheeze = ==bronchiole== · crepitation = alveoli · egophony = consolidation",
+     "box": 11
+    },
+    {
+     "t": "FEV1/FVC ต่ำ = obstructive (อาจารย์ใช้ 75% · GOLD 70%) · BD response ≥ 12% + 200 mL",
+     "box": 12
+    },
+    {
+     "t": "Winter: PCO2 จริงต่ำกว่าคาด = มี ==respiratory alkalosis ร่วม== (เช่น salicylate)",
+     "box": 13
+    },
+    {
+     "t": "A–a gradient ปกติ = hypoventilation / low FiO2 · กว้าง = shunt, V/Q mismatch, diffusion",
+     "box": 13
+    },
+    {
+     "t": "Shunt ให้ O2 ไม่ดีขึ้น · dead space = PE · HPV ทำให้ V/Q match",
+     "box": 9
+    },
+    {
+     "t": "Surfactant ช่วยการขยายปอด ไม่ได้ช่วย diffusion · RDS ทารก ≠ ARDS ผู้ใหญ่",
+     "box": 7
+    },
+    {
+     "t": "Cricothyroidotomy กรีด cricothyroid membrane · posterior cricoarytenoid = ตัวเดียวที่เปิดสายเสียง",
+     "box": 2
+    },
+    {
+     "t": "Mesothelioma ตอบ asbestos แต่ asbestos ทำให้ ==มะเร็งปอดบ่อยกว่า==",
+     "box": 16
+    },
+    {
+     "t": "PCP (CD4 < 200) = GMS ให้ TMP-SMX · Nocardia = modified AFB + brain abscess",
+     "box": 23
+    },
+    {
+     "t": "TB: 2HRZE/4HR · INH ให้ B6 · Z = uric สูง · E = optic neuritis · R = สีส้ม",
+     "box": 26
+    }
+   ]
+  },
+  "plo8": {
+   "group": "PLO 8",
+   "top": [
+    {
+     "t": "มองผู้ป่วยแบบ bio-psycho-social-spiritual · disease vs illness · ถาม FIFE (Feeling Idea Function Expectation)",
+     "box": 1
+    },
+    {
+     "t": "แนะนำทีละเรื่องที่ผู้ป่วยทำได้จริง (5A · stages of change) ไม่ใช่สั่งทุกอย่างรวดเดียว",
+     "box": 1
+    },
+    {
+     "t": "Hierarchy of controls: elimination > substitution > engineering > administrative > ==PPE (ท้ายสุด)==",
+     "box": 2
+    },
+    {
+     "t": "ป้องกัน: primordial (ก่อนเกิดปัจจัยเสี่ยง) · primary · secondary = screening · tertiary = ลดภาวะแทรกซ้อน",
+     "box": 2
+    },
+    {
+     "t": "เกลือ ==< 5 g== (ไม่ใช่ mg) · Na < 2 g/วัน · aerobic ≥ 150 นาที/สัปดาห์ · DPP ลดน้ำหนัก ≥ 7%",
+     "box": 17
+    },
+    {
+     "t": "สูตรอาหารไทย 6:6:1 · โปรตีน CKD < 0.8 g/kg/วัน · ใยอาหาร DM 14 g/1,000 kcal",
+     "box": 17
+    },
+    {
+     "t": "เจ็บหน้าอก > 5–15 นาที → โทร ==1669== · เด็ก < 5 ปีสัมผัส TB → TPT (INH + B6)",
+     "box": 17
+    },
+    {
+     "t": "Asbestos + บุหรี่ เสี่ยง lung cancer ~50 เท่า แต่ mesothelioma ไม่เกี่ยวกับบุหรี่",
+     "box": 8
+    },
+    {
+     "t": "ผู้ป่วยมี capacity ปฏิเสธการรักษา → ==เคารพ autonomy== · เล่าเคสระบุตัวได้ = confidentiality · ใบรับรองเท็จ = veracity",
+     "box": 16
+    },
+    {
+     "t": "ทรัพยากรจำกัด: maximize benefit / worst-off · ==มาก่อนได้ก่อนไม่ใช่หลักที่ดี== · RDU: ไอมีเสมหะ/TB ห้ามกดไอ",
+     "box": 16
+    }
+   ]
+  }
+ },
+ "plan": [
+  {
+   "day": "2026-12-02",
+   "label": "พุธ ค่ำ",
+   "chs": [
+    "plo8",
+    "b9",
+    "b10"
+   ]
+  },
+  {
+   "day": "2026-12-03",
+   "label": "พฤหัส เช้า",
+   "chs": [
+    "b3",
+    "b7",
+    "b6"
+   ]
+  },
+  {
+   "day": "2026-12-03",
+   "label": "พฤหัส บ่าย–ค่ำ",
+   "chs": [
+    "b8",
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "day": "2026-12-04",
+   "label": "ศุกร์ เช้า",
+   "chs": [],
+   "note": "ไล่ Top 10 ทุกบท + กล่องที่ยังไม่ติ๊ก"
+  },
+  {
+   "day": "",
+   "label": "ถ้ามีเวลา",
+   "chs": [
+    "kt-rs",
+    "kt-repro",
+    "kt-parasit",
+    "kt-embryo",
+    "kt-msk"
+   ]
+  }
+ ]
 }
