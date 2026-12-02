@@ -1,0 +1,437 @@
+/* Kissnie — Visual Nephron Mind-Map, Tubule Cell, RAAS & Darrow-Yannet (Owner-Only Draft) */
+.kn-wrap {
+  --kn-bg: var(--bg, #f8fafc);
+  --kn-card: var(--card, #ffffff);
+  --kn-sub: var(--bg-soft, #f1f5f9);
+  --kn-border: var(--line, #e2e8f0);
+  --kn-fg: var(--ink, #0f172a);
+  --kn-muted: var(--muted, #64748b);
+  --kn-accent: #0284c7;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 14px 40px;
+  color: var(--kn-fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-theme="dark"] .kn-wrap {
+  --kn-card: #0e1c2f;
+  --kn-sub: #13253d;
+  --kn-border: #1e3550;
+  --kn-fg: #e2e8f0;
+  --kn-muted: #94a3b8;
+  --kn-accent: #38bdf8;
+}
+
+.kn-ic {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -2px;
+}
+.kn-ic-lg { width: 22px; height: 22px; }
+
+/* Header */
+.kn-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--kn-border);
+}
+.kn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kn-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kn-accent);
+  flex-shrink: 0;
+}
+.kn-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kn-title { margin: 0; font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+.kn-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--kn-accent);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.kn-subtxt { margin: 2px 0 0; font-size: 12px; color: var(--kn-muted); }
+
+/* Tabs */
+.kn-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--kn-border);
+  background: var(--kn-card);
+  color: var(--kn-fg);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.kn-tab:hover { border-color: var(--kn-accent); }
+.kn-tab.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+/* Cards */
+.kn-card {
+  background: var(--kn-card);
+  border: 1px solid var(--kn-border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.kn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--kn-card);
+  border: 1px solid var(--kn-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.kn-ov-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kn-ov-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--kn-border);
+  background: var(--kn-sub);
+  color: var(--kn-fg);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.kn-ov-btn.off { opacity: 0.38; }
+.kn-ov-btn[data-ov="drugs"] { border-color: rgba(244, 63, 94, 0.45); color: #e11d48; background: rgba(244, 63, 94, 0.1); }
+.kn-ov-btn[data-ov="osm"]   { border-color: rgba(14, 165, 233, 0.45); color: #0284c7; background: rgba(14, 165, 233, 0.1); }
+.kn-ov-btn[data-ov="dz"]    { border-color: rgba(245, 158, 11, 0.45); color: #d97706; background: rgba(245, 158, 11, 0.1); }
+html[data-theme="dark"] .kn-ov-btn[data-ov="drugs"] { color: #fda4af; }
+html[data-theme="dark"] .kn-ov-btn[data-ov="osm"]   { color: #7dd3fc; }
+html[data-theme="dark"] .kn-ov-btn[data-ov="dz"]    { color: #fcd34d; }
+
+/* Nephron Sky Box */
+.kn-sky {
+  background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 42%, #bfdbfe 72%, #93c5fd 100%);
+  border: 1px solid #93c5fd;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+html[data-theme="dark"] .kn-sky {
+  background: linear-gradient(180deg, #091a2e 0%, #0d2540 46%, #103254 78%, #123e66 100%);
+  border-color: #1e4976;
+}
+.kn-sky svg { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+.kn-seg-node { cursor: pointer; transition: filter 0.18s ease; }
+.kn-seg-node:hover { filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.45)); }
+.kn-seg-node.active rect.kn-node-pill {
+  stroke: #38bdf8 !important;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 11px rgba(56, 189, 248, 0.65));
+}
+
+.kn-seg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(56, 189, 248, 0.3);
+}
+.kn-seg-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  cursor: pointer;
+}
+html[data-theme="dark"] .kn-seg-pill {
+  background: rgba(15, 23, 42, 0.82);
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.38);
+}
+.kn-seg-pill.active {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #38bdf8 !important;
+}
+
+/* Segment Detail Header */
+.kn-seg-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--kn-border);
+}
+.kn-seg-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.kn-ch-legend { display: flex; flex-wrap: wrap; gap: 5px; }
+.kn-ch-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid;
+}
+.kn-ch-sym  { background: rgba(16, 185, 129, 0.14); border-color: #10b981; color: #047857; }
+.kn-ch-anti { background: rgba(139, 92, 246, 0.14); border-color: #8b5cf6; color: #6d28d9; }
+.kn-ch-chan { background: rgba(14, 165, 233, 0.14); border-color: #0ea5e9; color: #0369a1; }
+.kn-ch-atp  { background: rgba(245, 158, 11, 0.14); border-color: #f59e0b; color: #b45309; }
+.kn-ch-para { background: rgba(6, 182, 212, 0.14);  border-color: #06b6d4; border-style: dashed; color: #0e7490; }
+html[data-theme="dark"] .kn-ch-sym  { color: #6ee7b7; }
+html[data-theme="dark"] .kn-ch-anti { color: #d8b4fe; }
+html[data-theme="dark"] .kn-ch-chan { color: #7dd3fc; }
+html[data-theme="dark"] .kn-ch-atp  { color: #fde68a; }
+html[data-theme="dark"] .kn-ch-para { color: #67e8f9; }
+
+/* Graphic Tubule Container */
+.kn-canvas-wrap {
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid var(--kn-border);
+  background: #ffffff;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+html[data-theme="dark"] .kn-canvas-wrap {
+  background: #081525;
+  border-color: #1e3a5f;
+}
+.kn-canvas-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--kn-muted);
+  margin-bottom: 6px;
+}
+.kn-canvas-wrap svg { width: 100%; min-width: 640px; height: auto; display: block; user-select: none; }
+
+.kn-drug-svg { cursor: pointer; transition: filter 0.15s ease; }
+.kn-drug-svg:hover { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3)); }
+
+@keyframes knPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.kn-pulse { animation: knPulse 1.7s ease-in-out infinite; }
+
+/* Drug Simulation Readout */
+.kn-sim-box {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 2px solid #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+.kn-sim-box.enhance {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+.kn-sim-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-btn-pri {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #0284c7;
+  color: #ffffff;
+  cursor: pointer;
+}
+.kn-btn-sec {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--kn-border);
+  background: var(--kn-card);
+  color: var(--kn-fg);
+  cursor: pointer;
+}
+
+/* Pearl Box */
+.kn-pearl {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+/* Graphic Patient Cards */
+.kn-pt-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kn-border);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.kn-pt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.kn-pt-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--kn-border);
+  background: var(--kn-sub);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.kn-pt-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--kn-accent);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.16);
+}
+.kn-pt-ava {
+  width: 72px;
+  height: 72px;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid var(--kn-border);
+  flex-shrink: 0;
+}
+.kn-pt-body { min-width: 0; flex: 1; }
+.kn-pt-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.kn-pt-code { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; color: #fff; }
+.kn-pt-go { font-size: 11px; font-weight: 700; color: var(--kn-accent); display: inline-flex; align-items: center; gap: 3px; }
+.kn-pt-title { font-size: 12.5px; font-weight: 800; line-height: 1.3; }
+.kn-pt-sub { font-size: 11px; color: var(--kn-muted); margin-bottom: 4px; }
+.kn-pt-broken { font-size: 11px; padding-top: 4px; border-top: 1px solid var(--kn-border); margin: 0; }
+
+/* RAAS / Darrow-Yannet / Acid-Base / Ion-Dex */
+.kn-pills-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.kn-pill-btn {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--kn-border);
+  background: var(--kn-sub);
+  color: var(--kn-fg);
+  cursor: pointer;
+}
+.kn-pill-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.kn-pill-btn.active-red { background: #e11d48; color: #fff; border-color: #fb7185; }
+
+.kn-dy-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.kn-rta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.kn-rta-card {
+  border-radius: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-sub);
+  font-size: 12px;
+}
+.kn-dex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.kn-dex-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--kn-border);
+  background: var(--kn-sub);
+}
+.kn-dex-stage {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  border: 1px solid var(--kn-border);
+  background: #ffffff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .kn-dex-stage {
+  background: #090d16;
+  border-color: #1e293b;
+}
+
+/* Compact adjustments inside Resizable Side Panel */
+.study-panel .kn-wrap { padding: 8px 10px 28px; }
+.study-panel .kn-dy-grid { grid-template-columns: 1fr; }
+.study-panel .kn-rta-grid { grid-template-columns: 1fr; }
+@media (max-width: 780px) {
+  .kn-dy-grid { grid-template-columns: 1fr; }
+  .kn-rta-grid { grid-template-columns: 1fr; }
+}

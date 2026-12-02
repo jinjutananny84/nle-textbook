@@ -3494,7 +3494,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v179</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v180</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5389,6 +5389,22 @@
         }
         return;
       }
+      if (parts[0] === 'kissnie') {
+        if (!draftOn('kissnie')) { location.hash = '#/ch/b9'; return; }
+        renderSidebar();
+        document.title = 'Kissnie — nannie compre website';
+        if (window.KISSNIE_VIEW && window.KISSNIE_VIEW.renderKissniePage) {
+          window.KISSNIE_VIEW.renderKissniePage(view, {
+            focusSeg: params.get('seg') || 'tal',
+            focusTab: params.get('tab') || 'map',
+            onOpenDrug: id => openPokedrugDrug(id),
+            onOpenPatient: id => openDoctorCard(id)
+          });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Kissnie…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'numbers') return vNumbers(params);
       if (parts[0] === 'flows') return vFlows(params);
       if (parts[0] === 'drugs') return vDrugs(parts[1], params);
@@ -5593,6 +5609,13 @@
       area: 'ปุ่ม Pokedrug & Doctor บน topbar (จอคอม ≥961px) + หน้า Pokedrug/Doctor ทุกจอ (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'บนคอม กดปุ่ม Pokedrug/Doctor จะเปิดเป็นแผงด้านซ้าย ดันเนื้อหาไปทางขวา ลากเส้นแบ่งปรับความกว้างได้ (จำค่าไว้) สลับแท็บ Pokedrug/Doctor ในแผงได้ และมีปุ่ม ⤢ เปิดเต็มหน้า · ทุกจอ: เปิด Pokedrug/Doctor ใหม่จะกลับไปที่ยา/การ์ดโรค แท็บ และตัวกรองที่เปิดค้างไว้ล่าสุด (มือถือเปิดเต็มหน้าเหมือนเดิม)',
       added: 'v160'
+    },
+    {
+      key: 'kissnie',
+      title: 'Kissnie (แผนที่ไต Nephron Mind-Map · กราฟิกท่อเซลล์ · Gen 3 Ion-Mon · ยากรอบหัวใจ · การ์ดคนไข้ · RAAS · Darrow-Yannet)',
+      area: 'เมนู Kissnie (#/kissnie) + เปิดแผงข้างปรับสัดส่วนได้ (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ฟังก์ชันเรียนไตแบบเห็นภาพ: แผนที่ Nephron สีฟ้าแบ่งชั้น Cortex/Medulla, กราฟิกท่อเซลล์ตัดขวางแยกสี 5 ประเภท Channel, ไอออนกรอบวงกลม (Gen 3 Pokémon), ยา/ฮอร์โมนกรอบหัวใจแดง-เขียวกดจำลองผลเลือด-ปัสสาวะได้, การ์ดคนไข้ Doctor Mode และแท็บ RAAS + Acid-Base/Darrow-Yannet',
+      added: 'v180'
     },
     {
       key: 'doctorMode',
@@ -5815,6 +5838,8 @@
     if (pmBtn) pmBtn.hidden = !draftOn('pharmamon');
     const dmBtn = $('#doctorModeBtn');
     if (dmBtn) dmBtn.hidden = !draftOn('doctorMode');
+    const knBtn = $('#kissnieBtn');
+    if (knBtn) knBtn.hidden = !draftOn('kissnie');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }
@@ -9819,18 +9844,20 @@
   const spWideMQ = matchMedia('(min-width: 961px)');
   const SP_KINDS = {
     pokedrug: { label: 'Pokedrug', flag: 'pharmamon', full: '#/pokedrug' },
-    doctor: { label: 'Doctor', flag: 'doctorMode', full: '#/doctor' }
+    doctor: { label: 'Doctor', flag: 'doctorMode', full: '#/doctor' },
+    kissnie: { label: 'Kissnie', flag: 'kissnie', full: '#/kissnie' }
   };
   const spEl = document.createElement('aside');
   spEl.className = 'study-panel';
   spEl.id = 'studyPanel';
   spEl.hidden = true;
-  spEl.setAttribute('aria-label', 'แผง Pokedrug / Doctor');
+  spEl.setAttribute('aria-label', 'แผง Pokedrug / Doctor / Kissnie');
   spEl.innerHTML = `
     <div class="study-panel-hd">
       <div class="study-panel-tabs" role="tablist">
         <button type="button" class="sp-tab" data-sp-kind="pokedrug">Pokedrug</button>
         <button type="button" class="sp-tab" data-sp-kind="doctor">Doctor</button>
+        <button type="button" class="sp-tab" data-sp-kind="kissnie">Kissnie</button>
       </div>
       <div class="study-panel-acts">
         <button type="button" class="sp-act" id="spFull" title="เปิดเต็มหน้า">⤢</button>
@@ -9845,7 +9872,7 @@
   let spRendered = '';
   const spRouteKind = () => {
     const p = (location.hash.replace(/^#\/?/, '').split(/[?/]/)[0] || '').toLowerCase();
-    return p === 'pokedrug' || p === 'pharmamon' ? 'pokedrug' : p === 'doctor' || p === 'doctormode' ? 'doctor' : '';
+    return p === 'pokedrug' || p === 'pharmamon' ? 'pokedrug' : p === 'doctor' || p === 'doctormode' ? 'doctor' : p === 'kissnie' ? 'kissnie' : '';
   };
   const spKindOk = k => !!SP_KINDS[k] && draftOn(SP_KINDS[k].flag);
   const spActive = () => draftOn('studySidePanel') && spWideMQ.matches;
@@ -9878,6 +9905,13 @@
         state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'), cypLab: draftOn('pmCypLab'),
         focusDrugId: targetId,
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
+      });
+    } else if (SP.kind === 'kissnie') {
+      if (!window.KISSNIE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Kissnie…</p>'; return; }
+      window.KISSNIE_VIEW.renderKissniePage(spBody, {
+        focusSeg: targetId || 'tal',
+        onOpenDrug: id => openPokedrugDrug(id),
+        onOpenPatient: id => openDoctorCard(id)
       });
     } else {
       spBody.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
@@ -10211,7 +10245,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
