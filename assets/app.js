@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v195</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v198</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5658,7 +5658,7 @@
       title: 'Survival — รวม keyword + กับดักข้อสอบ high-yield ทุกบท ไว้อ่านก่อนเข้าห้องสอบ',
       area: 'เมนู Survival (#/survival) บน Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'v195: แผนที่บทสีตามความถี่ · รูป/flowchart ของกล่องแตะขยาย · แผนอ่าน 3 วัน + ติ๊กจำแล้ว · PLO 8 แยกกลุ่ม · จุดเชื่อม window.SURVIVAL_ART สำหรับฉากจาก Antigravity · เดิม: เลือกบท B3–B10 (PLO 6) และบทคลิปติวอาจารย์ แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3) พร้อม Top 10 ต้องจำของแต่ละบท keyword และกับดักข้อสอบ !! · มีโหมดปิด keyword แตะทีละคำเพื่อทวน · เพิ่มกลุ่ม PLO 8 ได้ใน data/survival.json',
-      added: 'v193'
+      added: 'v193 · v198'
     },
     {
       key: 'defizuzy',
