@@ -1,0 +1,93 @@
+/* Survival Art Animations & Responsive World Layout */
+.sv-world-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.sv-world-wrap .sv-w-mob { display: none; }
+.sv-world-wrap .sv-w-desk { display: block; width: 100%; height: auto; }
+
+@media (max-width: 600px) {
+  .sv-world-wrap .sv-w-desk { display: none; }
+  .sv-world-wrap .sv-w-mob { display: block; width: 100%; height: auto; }
+}
+
+/* Interactive floating islands */
+.sv-isle { cursor: pointer; text-decoration: none; outline: none; transition: filter 0.18s ease; }
+.sv-isle .sv-isle-float {
+  animation: sv-float 4.2s ease-in-out infinite;
+}
+.sv-isle:hover,
+.sv-isle:focus-visible {
+  filter: brightness(1.08);
+}
+.sv-isle.is-cur .sv-w-ring {
+  animation: sv-ring-pulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sv-w-ida {
+  animation: sv-ida-bob 2.2s ease-in-out infinite;
+}
+.sv-w-twinkle {
+  animation: sv-twinkle 2.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sv-w-burst {
+  animation: sv-burst 0.95s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Subtle mascot micro-motion */
+.sv-m-svg { display: block; overflow: visible; }
+.sv-m-breathe { animation: sv-breathe 3.4s ease-in-out infinite; transform-origin: 32px 34px; }
+.sv-m-beat { animation: sv-beat 2.6s ease-in-out infinite; transform-origin: 32px 32px; }
+.sv-m-spark { animation: sv-twinkle 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+@keyframes sv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes sv-ida-bob {
+  0%, 100% { transform: translate(15px, -2px); }
+  50% { transform: translate(15px, -6px); }
+}
+@keyframes sv-ring-pulse {
+  0%, 100% { opacity: 0.88; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(1.06); }
+}
+@keyframes sv-twinkle {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.72); }
+}
+@keyframes sv-burst {
+  0% { opacity: 1; transform: scale(0.35); }
+  65% { opacity: 0.95; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes sv-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035, 1.02); }
+}
+@keyframes sv-beat {
+  0%, 100%, 40% { transform: scale(1); }
+  14% { transform: scale(1.05); }
+  26% { transform: scale(0.99); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-isle .sv-isle-float,
+  .sv-isle.is-cur .sv-w-ring,
+  .sv-w-ida,
+  .sv-w-twinkle,
+  .sv-w-burst,
+  .sv-m-breathe,
+  .sv-m-beat,
+  .sv-m-spark {
+    animation: none !important;
+    transition: none !important;
+  }
+}

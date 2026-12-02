@@ -366,7 +366,8 @@
     'kt-repro':   { name: 'ปราสาทกล้วยไม้ราตรี',     shape: 'zigzag', d: { sky: ['#1b102c','#451e54','#853a7a'], wl: '#7c4685', wr: '#4a2657', top: '#f0c0ec', arch: '#1f1230', spire: '#4d225c', win: '#ffe494', trail: '#f472b6', gem: '#c084fc' }, l: { sky: ['#e5d6f5','#f5e4f3','#fde4ec'], wl: '#dca2d8', wr: '#b574b4', top: '#fff7fc', arch: '#e4d2ec', spire: '#be95c9', win: '#4f2454', trail: '#c24292', gem: '#8d5fd3' } },
     'kt-msk':     { name: 'หอคอยหยกโบราณ',          shape: 'spiral', d: { sky: ['#09171c','#17363b','#2b5c5c'], wl: '#4c857d', wr: '#2a524f', top: '#b8e3d8', arch: '#0c1f24', spire: '#1c4245', win: '#ffe38a', trail: '#6ee7b7', gem: '#fbbf24' }, l: { sky: ['#c8e8e0','#e2f3ee','#f2efe0'], wl: '#89c4b5', wr: '#5c998b', top: '#f7fffc', arch: '#c3e2da', spire: '#8ab3a8', win: '#234a42', trail: '#277d6b', gem: '#d69738' } },
     'kt-parasit': { name: 'วิหารป่ามรกต',           shape: 'forest', d: { sky: ['#061a21','#0c3842','#176158'], wl: '#4da876', wr: '#266b4e', top: '#c4f5a8', arch: '#082228', spire: '#0d3038', win: '#ff70a6', trail: '#4ade80', gem: '#f472b6' }, l: { sky: ['#bce8da','#dcf4e6','#eef8df'], wl: '#7cc994', wr: '#4d9c69', top: '#f5ffea', arch: '#b9e3d2', spire: '#6ea894', win: '#b82e67', trail: '#238a52', gem: '#d63f80' } },
-    'kt-rs':      { name: 'หอคอยหมอกออโรรา',        shape: 'forest', d: { sky: ['#081426','#142e52','#1c5f6e'], wl: '#40749c', wr: '#214566', top: '#bce8f5', arch: '#0b1a30', spire: '#16395c', win: '#ffe596', trail: '#5eead4', gem: '#818cf8' }, l: { sky: ['#c4e4f4','#dff1fa','#e6f7f4'], wl: '#8ab8dc', wr: '#5e8db8', top: '#f6fcff', arch: '#c2dff0', spire: '#89adc9', win: '#254261', trail: '#1c8c8a', gem: '#5c6bc0' } }
+    'kt-rs':      { name: 'หอคอยหมอกออโรรา',        shape: 'forest', d: { sky: ['#081426','#142e52','#1c5f6e'], wl: '#40749c', wr: '#214566', top: '#bce8f5', arch: '#0b1a30', spire: '#16395c', win: '#ffe596', trail: '#5eead4', gem: '#818cf8' }, l: { sky: ['#c4e4f4','#dff1fa','#e6f7f4'], wl: '#8ab8dc', wr: '#5e8db8', top: '#f6fcff', arch: '#c2dff0', spire: '#89adc9', win: '#254261', trail: '#1c8c8a', gem: '#5c6bc0' } },
+    'plo8':       { name: 'สวนแห่งการเยียวยา',      shape: 'forest', d: { sky: ['#081d1b','#143d38','#286b5e'], wl: '#3f917f', wr: '#21594e', top: '#c4f5e4', arch: '#0b2421', spire: '#194a42', win: '#ffe794', trail: '#34d399', gem: '#fbbf24' }, l: { sky: ['#c5efe2','#e0f7ee','#f8f3dc'], wl: '#78cbb3', wr: '#4fa38b', top: '#f7fffc', arch: '#bee6da', spire: '#7eb8a8', win: '#1e4d42', trail: '#10b981', gem: '#eab308' } }
   };
   const MV_FALLBACK_KEYS = Object.keys(MV_THEMES);
   function mvThemeOf(chId) {
@@ -3496,7 +3497,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v198</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v199</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4854,7 +4855,7 @@
   }
   function svMascot(cat, dark) {
     const C = SV_CATS[cat] || SV_CATS.care;
-    if (window.SURVIVAL_ART && typeof window.SURVIVAL_ART.mascot === 'function') {
+    if (draftOn('survivalArt') && window.SURVIVAL_ART && typeof window.SURVIVAL_ART.mascot === 'function') {
       try { const m = window.SURVIVAL_ART.mascot(cat, { dark }); if (m) return `<span class="sv-mascot" title="${esc(C.th)}">${m}</span>`; } catch (e) {}
     }
     return `<span class="sv-mascot sv-mascot-fb" style="--mc:${C.c}" title="${esc(C.th)}">${ic(C.ic)}</span>`;
@@ -4895,7 +4896,7 @@
     let h = `<div class="hero sv-hero"><h1>${svIc} Survival</h1><p>keyword · กับดักข้อสอบ · Top 10 ของทุกบท สำหรับอ่านก่อนเข้าห้องสอบ · แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3)</p></div>`;
     h += ((sv.plan || []).length ? '<details class="sv-nav-d"><summary>บททั้งหมด (แยกตามกลุ่ม)</summary>' : '') + '<div class="sv-nav">' + groups.map(g => { const list = byG(g); if (!list.length) return ''; return `<div class="sv-grp"><small class="bar-label">${esc(g)}</small><div class="kw-chs">` + list.map(c => { const pr = chProg(c); return `<a class="btn small sv-pill${c.id === cur ? ' primary' : ''}${pr.p === 100 ? ' full' : ''}" href="#/survival?ch=${c.id}" style="--p:${pr.p}%">${esc(c.title.replace(/ · .*/, ''))}${pr.d ? ` <small>${pr.p}%</small>` : ''}</a>`; }).join('') + '</div></div>'; }).join('') + '</div>' + ((sv.plan || []).length ? '</details>' : '');
     // ✓ จำแล้ว ต่อกล่อง (S.svDone['b3:12'] = เวลา) + แผนอ่านก่อนสอบจาก survival.json → plan
-    if (window.SURVIVAL_ART && typeof window.SURVIVAL_ART.renderWorld === 'function') {
+    if (draftOn('survivalArt') && window.SURVIVAL_ART && typeof window.SURVIVAL_ART.renderWorld === 'function') {
       try { h += `<div class="sv-world">${window.SURVIVAL_ART.renderWorld({ dark: isDark(), current: cur, chapters: chs.map(c => Object.assign({ id: c.id, title: c.title, group: grpOf(c), theme: mvThemeOf(c.id) }, chProg(c))) })}</div>`; } catch (e) { console.warn('SURVIVAL_ART', e); }
     }
     if ((sv.plan || []).length) {
@@ -5713,6 +5714,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'survivalArt',
+      title: 'Survival Art — Mascot 14 หมวด + ฉาก Survival World แบบ Monument Valley',
+      area: 'หน้า Survival (#/survival) · หัวการ์ดทุกกล่อง & แผนที่เกาะลอยฟ้า (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เพิ่ม Mascot วาดใหม่ 14 หมวดประจำหัวการ์ดกล่อง และฉากแผนที่เกาะลอยฟ้า Monument Valley (Survival World) แสดงหอคอยประจำบทที่สว่างตาม % การจำ + น้อง Ida + ธีม PLO 8 สวนแห่งการเยียวยา · เพื่อนยังเห็นหน้า Survival แบบเดิม',
+      added: 'v199'
+    },
     {
       key: 'survivalMode',
       title: 'Survival — รวม keyword + กับดักข้อสอบ high-yield ทุกบท ไว้อ่านก่อนเข้าห้องสอบ',
