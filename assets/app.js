@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v188</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v189</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -7694,14 +7694,24 @@
       }
       wrap.querySelectorAll('[data-pm-th]').forEach(b => b.classList.toggle('on', b.dataset.pmTh === th));
     };
+    const canCircleCollapse = () => draftOn('pomoMiniCastle') && draftOn('customPomoThemes');
     const renderMini = () => {
       const btn = $('#pmMini', wrap);
-      const useMaze = draftOn('pomoMiniCastle');
+      const allowCircle = canCircleCollapse();
+      const isCircle = allowCircle && !!S.pomoCircle;
+      const useMaze = draftOn('pomoMiniCastle') && !isCircle;
       const th = getPomoTheme();
       btn.classList.toggle('pomo-mini-maze', useMaze);
+      btn.title = isCircle ? 'ขยายเป็นการ์ดกราฟิคจับเวลา' : 'ขยายตัวจับเวลา Monument Valley';
       if (useMaze) {
-        btn.innerHTML = `<div class="pm-mini-stage${th !== 'castle' ? ' is-fullbleed' : ''}">${sceneSvg(th, 'pmM', true)}</div>
+        btn.innerHTML = `${allowCircle ? '<span class="pm-mini-shrink" id="pmShrink" role="button" tabindex="0" title="ย่อเป็นวงกลมเล็ก">–</span>' : ''}<div class="pm-mini-stage${th !== 'castle' ? ' is-fullbleed' : ''}">${sceneSvg(th, 'pmM', true)}</div>
           <div class="pm-mini-bar"><span class="pm-t" id="pmMiniT">25:00</span><span class="pm-mini-prog"><i id="pmMiniBar"></i></span></div>`;
+        const sh = $('#pmShrink', btn);
+        if (sh) {
+          const doShrink = e => { e.stopPropagation(); e.preventDefault(); S.pomoCircle = true; save(); renderMini(); sync(); };
+          sh.onclick = doShrink;
+          sh.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') doShrink(e); };
+        }
       } else {
         btn.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">
             <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(168,213,203,.24)" stroke-width="4.5"/>
@@ -7815,8 +7825,17 @@
     _onOwnerChange.push(() => { renderStage(); renderMini(); restorePomo(); sync(); syncReef(false); });
     const setOpen = v => { open = v; $('#pmMini', wrap).hidden = v; $('#pmCard', wrap).hidden = !v; };
     const doSpin = () => { spin = spin === 0 ? 12 : spin === 12 ? -12 : 0; sync(); };
-    $('#pmMini', wrap).onclick = () => setOpen(true);
-    $('#pmHide', wrap).onclick = () => setOpen(false);
+    $('#pmMini', wrap).onclick = () => {
+      if (canCircleCollapse() && S.pomoCircle) {
+        S.pomoCircle = false; save(); renderMini(); sync();
+        return;
+      }
+      setOpen(true);
+    };
+    $('#pmHide', wrap).onclick = () => {
+      if (canCircleCollapse() && S.pomoCircle) { S.pomoCircle = false; save(); renderMini(); sync(); }
+      setOpen(false);
+    };
     $('#pmSpin', wrap).onclick = e => { e.stopPropagation(); doSpin(); };
     $('#pmStage', wrap).onclick = doSpin;
     wrap.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {
