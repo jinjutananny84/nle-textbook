@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v183</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v184</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5384,7 +5384,8 @@
             save,
             chapters: loadedCH(),
             focusCardId: params.get('card') || '',
-            showTower: draftOn('doctorTower')
+            showTower: draftOn('doctorTower'),
+            showDiffRoom: draftOn('doctorDiffRoom')
           });
         } else {
           view.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
@@ -5525,6 +5526,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'doctorDiffRoom',
+      title: 'ห้องแยกโรคด่วน (Rapid Differential Room · 6 Family 32 โรค) ใน Doctor Mode',
+      area: 'แท็บ "ห้องแยกโรคด่วน" ในหน้า Doctor Mode (#/doctor) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'รวมกลุ่มโรคที่ชอบออกสอบเทียบกัน (เนื้องอกกระดูก 8.1, ข้ออักเสบ, เยื่อหุ้มสมองอักเสบ CSF, หลอดเลือดสมอง & เลือดออก, ต่อมไร้ท่อหน้าตาเด่น, แพ้ภูมิ & เส้นเลือดอักเสบ) มายืนเรียงแนวนอนตัวเต็มในกรอบเดียวกัน · ลากเมาส์ชี้ดูสรุปจุดต่าง · คลิกดูรายละเอียด 5 ช่อง + ปุ่มเปิดการ์ดคนไข้หลัก/ตำรา · มีไฟส่องกรองเฉพาะกลุ่ม, โหมดเทียบคู่ VS และโหมดสอบแยกโรคด่วน (Triage Blitz)',
+      added: 'v184'
+    },
     {
       key: 'theBone',
       title: 'The Bone — แผนที่โครงกระดูก Ida + โรค MS ทั้งร่างกาย (ครบตาราง 10.3 + Long Bone Tumor Map)',
@@ -9944,6 +9952,7 @@
         focusCardId: targetId,
         chapters: loadedCH(),
         showTower: draftOn('doctorTower'),
+        showDiffRoom: draftOn('doctorDiffRoom'),
         scrollTop: () => spBody.scrollTo({ top: 0, behavior: 'smooth' })
       });
     }

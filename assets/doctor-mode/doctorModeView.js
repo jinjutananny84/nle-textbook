@@ -112,6 +112,7 @@
     const focusCardId = ctx.focusCardId || '';
 
     const ui = {
+      mode: 'cards',
       system: 'all',
       neuroGroup: 'all',
       mskGroup: 'all',
@@ -124,6 +125,17 @@
       revealed: {},
       zoomCardId: '',
       zoomType: ''
+    };
+    const diffRoomState = {
+      famIdx: 0,
+      blind: false,
+      filters: { nature: 'all', zone: 'all', age: 'all' },
+      selectedId: 'osteosarcoma',
+      vsIds: [],
+      vsOpen: false,
+      blitzActive: false,
+      blitzQIdx: 0,
+      blitzScore: 0
     };
 
     /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่การ์ดโรค/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
@@ -462,7 +474,14 @@
               </div>
             </div>
 
-            ${!openCard ? `
+            ${!openCard && ctx.showDiffRoom && window.DOCTOR_DIFF_ROOM ? `
+              <div class="dm-mode-bar" role="tablist" aria-label="โหมด Doctor Mode">
+                <button type="button" class="dm-mode-tab${ui.mode !== 'diff' ? ' on' : ''}" data-dm-mode="cards">การ์ดคนไข้ (${cards.length})</button>
+                <button type="button" class="dm-mode-tab${ui.mode === 'diff' ? ' on' : ''}" data-dm-mode="diff">ห้องแยกโรคด่วน (${window.DOCTOR_DIFF_ROOM.FAMILIES.length} Family)</button>
+              </div>
+            ` : ''}
+
+            ${!openCard && ui.mode !== 'diff' ? `
               <div class="dm-toolbar">
                 <input type="search" id="dmSearch" class="dm-search" placeholder="ค้นชื่อโรค, แลป, cutpoint เช่น TSH, Cushing, 126, UPCR…" value="${esc(ui.q)}">
                 <div class="dm-filter-group">
@@ -505,8 +524,10 @@
 
           ${openCard
             ? renderDetailCard(openCard, dark)
-            : `${(ctx.showTower && window.DOCTOR_MODE_MAP) ? window.DOCTOR_MODE_MAP.renderTowerCardHTML(S, { mode: 'overview' }) : ''}
-               <div class="dm-grid-3col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
+            : (ui.mode === 'diff' && ctx.showDiffRoom && window.DOCTOR_DIFF_ROOM)
+              ? `<div id="dmDiffRoomHost"></div>`
+              : `${(ctx.showTower && window.DOCTOR_MODE_MAP) ? window.DOCTOR_MODE_MAP.renderTowerCardHTML(S, { mode: 'overview' }) : ''}
+                 <div class="dm-grid-3col">${list.length ? list.map(c => renderCompactCard(c, dark)).join('') : '<p class="empty">ไม่พบการ์ดคนไข้ที่ตรงกับคำค้น — ลองล้างตัวกรองดูนะครับ</p>'}</div>`
           }
 
           ${zoomCard ? `
@@ -650,6 +671,28 @@
           draw();
         };
       });
+
+      container.querySelectorAll('[data-dm-mode]').forEach(btn => {
+        btn.onclick = () => {
+          ui.mode = btn.dataset.dmMode;
+          draw();
+        };
+      });
+
+      const diffHost = container.querySelector('#dmDiffRoomHost');
+      if (diffHost && ctx.showDiffRoom && window.DOCTOR_DIFF_ROOM) {
+        window.DOCTOR_DIFF_ROOM.renderDiffRoom(diffHost, {
+          dark: isDmDark(),
+          cards,
+          roomState: diffRoomState,
+          onPickCard: cid => {
+            ui.openCardId = cid;
+            ui.revealed = {};
+            draw();
+            scrollTopFn();
+          }
+        });
+      }
 
       if (ctx.showTower && window.DOCTOR_MODE_MAP) {
         window.DOCTOR_MODE_MAP.bindTowerCard(container, S, {
