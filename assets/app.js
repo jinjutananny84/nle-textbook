@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v192</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v193</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4776,6 +4776,61 @@
       const x = pool[Math.floor(Math.random() * pool.length)]; kwFlash = x.t; location.hash = `#/${x.ch}/${x.box}`;
     };
   }
+  /* ---------- Survival: keyword + กับดัก high-yield ก่อนเข้าห้องสอบ (owner-only draft · survivalMode) ----------
+     ดึงอัตโนมัติจากกล่องในบท: freq ≥ 4/6 (บทที่ไม่มีสถิติ freq ใช้ stars 3) + Top 10 ที่คัดเองจาก data/survival.json
+     กลุ่ม (PLO 6 / คลิปติว / PLO 8 ในอนาคต) มาจาก data/survival.json → groups · บทที่ไม่ระบุกลุ่มใช้ chapters.json group หรือ PLO 6 */
+  let SV_DATA = null;
+  async function loadSurvival() {
+    if (SV_DATA) return SV_DATA;
+    SV_DATA = await fetch('data/survival.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    SV_DATA.chapters = SV_DATA.chapters || {}; SV_DATA.groups = SV_DATA.groups || [];
+    return SV_DATA;
+  }
+  function svHighYield(s) {
+    const m = /(\d+)\s*\/\s*(\d+)/.exec(s.freq || '');
+    return m ? (+m[1] >= 4) : (s.stars || 0) >= 3;
+  }
+  function svTraps(s) {
+    const t = document.createElement('template'); t.innerHTML = s.html || '';
+    return [...t.content.querySelectorAll('.card.trap')].flatMap(c => { const li = c.querySelectorAll('li'); return li.length ? [...li] : [...c.querySelectorAll(':scope > p')]; }).map(x => x.innerHTML);
+  }
+  async function vSurvival(params) {
+    await loadAll(); renderSidebar();
+    const sv = await loadSurvival();
+    document.title = 'Survival — nannie compre website';
+    const chs = loadedCH();
+    const grpOf = c => { const m = INDEX.find(x => x.id === c.id) || {}; return (sv.chapters[c.id] && sv.chapters[c.id].group) || (m.plo ? 'PLO ' + m.plo : '') || m.group || 'PLO 6'; };   // บทใหม่ใส่ "plo": 8 ใน chapters.json ก็เข้ากลุ่ม PLO 8 เอง
+    const groups = [];
+    for (const g of sv.groups.concat(chs.map(grpOf))) if (!groups.includes(g)) groups.push(g);
+    const byG = g => chs.filter(c => grpOf(c) === g);
+    let cur = params.get('ch') || S.svCh || '';
+    if (!chs.some(c => c.id === cur)) cur = (chs[0] || {}).id;
+    S.svCh = cur; save();
+    const ch = CH[cur];
+    const cover = !!S.svCover;
+    const svIc = '<svg class="ic sv-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 6.5 9 13h3l-1 4.5 4-6.5h-3z" fill="currentColor"/></svg>';
+    let h = `<div class="hero sv-hero"><h1>${svIc} Survival</h1><p>keyword · กับดักข้อสอบ · Top 10 ของทุกบท สำหรับอ่านก่อนเข้าห้องสอบ · แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3)</p></div>`;
+    h += '<div class="sv-nav">' + groups.map(g => { const list = byG(g); if (!list.length) return ''; return `<div class="sv-grp"><small class="bar-label">${esc(g)}</small><div class="kw-chs">` + list.map(c => `<a class="btn small${c.id === cur ? ' primary' : ''}" href="#/survival?ch=${c.id}">${esc(c.title.replace(/ · .*/, ''))}</a>`).join('') + '</div></div>'; }).join('') + '</div>';
+    if (!ch) { view.innerHTML = h + '<p class="empty">ยังไม่มีบท</p>'; return; }
+    const secs = ch.sections.filter(svHighYield).map(s => Object.assign({}, s, { kw: s.kw.filter(k => !/^หัวข้อ\s/.test(k)) }));
+    const top = (sv.chapters[cur] && sv.chapters[cur].top) || [];
+    const nKw = secs.reduce((a, s) => a + s.kw.length, 0);
+    h += `<div class="sv-bar"><b>${esc(ch.title)}</b><small>${secs.length}/${ch.sections.length} กล่อง · ${nKw} keyword</small><span class="sv-sp"></span><label class="db-cv"><input type="checkbox" id="svCover" ${cover ? 'checked' : ''}> ปิด keyword ทวน</label>${cover ? '<button class="btn small" id="svOpenAll">เปิดทั้งหมด</button>' : ''}</div>`;
+    if (top.length) h += `<section class="sv-top"><h2>Top ${top.length} ต้องจำ</h2><ol>${top.map(t => `<li>${inline(esc(t.t || t))}${t.box ? ` <a class="sv-go" href="#/${cur}/${t.box}">กล่อง ${t.box}</a>` : ''}</li>`).join('')}</ol></section>`;
+    h += '<div class="sv-list">' + secs.map(s => {
+      const tr = svTraps(s);
+      return `<article class="sv-box"><h3><a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}</h3>`
+        + (s.kw.length ? `<div class="sv-kws">${s.kw.map(k => `<span class="sv-kw${cover ? ' hid' : ''}">${esc(k)}</span>`).join('')}</div>` : '')
+        + (tr.length ? `<ul class="sv-traps">${tr.map(x => `<li>${x}</li>`).join('')}</ul>` : '')
+        + '</article>';
+    }).join('') + '</div>';
+    view.innerHTML = h;
+    view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.setAttribute('href', `#/${cur}/${a.dataset.box}`));
+    view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.removeAttribute('data-box'));
+    $('#svCover').onchange = e => { S.svCover = e.target.checked; save(); vSurvival(params); };
+    if ($('#svOpenAll')) $('#svOpenAll').onclick = () => view.querySelectorAll('.sv-kw.hid').forEach(k => k.classList.remove('hid'));
+    view.querySelectorAll('.sv-kw').forEach(k => k.onclick = () => { if (S.svCover) k.classList.toggle('hid'); });
+  }
   // พากลับไปจุดที่เก็บ keyword แล้วกะพริบให้เห็น
   function flashKw() {
     if (!kwFlash) return; const t = kwFlash; kwFlash = '';
@@ -5351,6 +5406,7 @@
       if (parts[0] === 'stats') return vStats();
       if (parts[0] === 'notes') return vNotes();
       if (parts[0] === 'keywords') return vKeywords();
+      if (parts[0] === 'survival') { if (!draftOn('survivalMode')) { location.hash = '#/'; return; } return vSurvival(params); }
       if (parts[0] === 'review') return vReview();
       if (parts[0] === 'drill') return vDrill(params);
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
@@ -5543,6 +5599,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'survivalMode',
+      title: 'Survival — รวม keyword + กับดักข้อสอบ high-yield ทุกบท ไว้อ่านก่อนเข้าห้องสอบ',
+      area: 'เมนู Survival (#/survival) บน Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เลือกบท B3–B10 (PLO 6) และบทคลิปติวอาจารย์ แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3) พร้อม Top 10 ต้องจำของแต่ละบท keyword และกับดักข้อสอบ !! · มีโหมดปิด keyword แตะทีละคำเพื่อทวน · เพิ่มกลุ่ม PLO 8 ได้ใน data/survival.json',
+      added: 'v193'
+    },
     {
       key: 'defizuzy',
       title: 'Defizuzy (แผนที่ขาด/เกินวิตามิน แร่ธาตุ & PEM · Ida X-Ray · Gen 6 Kalos · Evolution · คู่เทียบแยกโรค)',
@@ -5903,6 +5966,8 @@
     if (knBtn) knBtn.hidden = !draftOn('kissnie');
     const dzBtn = $('#defizuzyBtn');
     if (dzBtn) dzBtn.hidden = !draftOn('defizuzy');
+    const svBtn = $('#survivalBtn');
+    if (svBtn) svBtn.hidden = !draftOn('survivalMode');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }
