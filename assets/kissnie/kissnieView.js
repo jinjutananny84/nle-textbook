@@ -516,6 +516,142 @@
     return (isDark ? dark : light)[type] || (isDark ? dark.channel : light.channel);
   }
 
+  const GLOM_MACRO_BODIES = {
+    // #0637 Volcarona — RBC (เม็ดเลือดแดง · สีแดงเพลิง!)
+    volcarona: '<polygon points="106,108 32,34 52,92 84,116" fill="#dc2626"/><polygon points="114,108 188,34 168,92 136,116" fill="#ef4444"/><polygon points="104,114 22,102 58,136 96,128" fill="#f97316"/><polygon points="116,114 198,102 162,136 124,128" fill="#ea580c"/><polygon points="104,128 46,184 88,166 104,142" fill="#dc2626"/><polygon points="116,128 174,184 132,166 116,142" fill="#b91c1c"/><circle cx="58" cy="68" r="7" fill="#1e293b"/><circle cx="162" cy="68" r="7" fill="#1e293b"/><circle cx="52" cy="116" r="5.5" fill="#1e293b"/><circle cx="168" cy="116" r="5.5" fill="#1e293b"/><ellipse cx="110" cy="148" rx="22" ry="26" fill="#334155"/><path d="M84,132 Q110,152 136,132 Q128,162 110,168 Q92,162 84,132 Z" fill="#bae6fd" opacity="0.85"/><ellipse cx="110" cy="108" rx="26" ry="30" fill="#f8fafc"/><path d="M96,74 Q88,48 104,64 M124,74 Q132,48 116,64" fill="none" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round"/><circle cx="110" cy="82" r="14" fill="#334155"/><circle cx="104" cy="84" r="3.4" fill="#38bdf8"/><circle cx="116" cy="84" r="3.4" fill="#38bdf8"/>',
+    // #0599 Klink — WBC / Platelets (เฟืองคู่สีเงิน-ขาว!)
+    klink: '<g transform="translate(80,86)"><circle r="34" fill="#cbd5e1"/><rect x="-7" y="-44" width="14" height="88" rx="4" fill="#e2e8f0"/><rect x="-44" y="-7" width="88" height="14" rx="4" fill="#e2e8f0"/><rect x="-7" y="-44" width="14" height="88" rx="4" fill="#e2e8f0" transform="rotate(60)"/><rect x="-7" y="-44" width="14" height="88" rx="4" fill="#e2e8f0" transform="rotate(-60)"/><circle r="23" fill="#64748b"/><circle r="10" fill="#0284c7"/><circle cx="-11" cy="-9" r="5" fill="#fff"/><circle cx="-11" cy="-9" r="2.2" fill="#0f172a"/><path d="M8,-10 h8 M12,-14 v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(144,138)"><circle r="32" fill="#cbd5e1"/><rect x="-6.5" y="-41" width="13" height="82" rx="4" fill="#e2e8f0"/><rect x="-41" y="-6.5" width="82" height="13" rx="4" fill="#e2e8f0"/><rect x="-6.5" y="-41" width="13" height="82" rx="4" fill="#e2e8f0" transform="rotate(60)"/><rect x="-6.5" y="-41" width="13" height="82" rx="4" fill="#e2e8f0" transform="rotate(-60)"/><circle r="21" fill="#64748b"/><circle r="9.5" fill="#0ea5e9"/><circle cx="-10" cy="8" r="4.8" fill="#fff"/><circle cx="-10" cy="8" r="2" fill="#0f172a"/><path d="M6,-12 h8 M10,-16 v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>',
+    // #0547 Whimsicott — Albumin (−) (ปุยฝ้ายขาวฟูเหมือนไข่ขาว/อัลบูมิน!)
+    whimsicott: '<circle cx="110" cy="96" r="56" fill="#fef9c3"/><circle cx="64" cy="98" r="32" fill="#fef3c7"/><circle cx="156" cy="98" r="32" fill="#fef3c7"/><circle cx="84" cy="58" r="28" fill="#fef9c3"/><circle cx="136" cy="58" r="28" fill="#fef9c3"/><circle cx="72" cy="140" r="26" fill="#fef3c7"/><circle cx="148" cy="140" r="26" fill="#fef3c7"/><ellipse cx="110" cy="152" rx="24" ry="26" fill="#92400e"/><circle cx="110" cy="116" r="26" fill="#92400e"/><circle cx="78" cy="108" r="16" fill="#16a34a"/><circle cx="142" cy="108" r="16" fill="#15803d"/><circle cx="110" cy="94" r="22" fill="#fef9c3"/><ellipse cx="98" cy="116" rx="4" ry="7" fill="#f97316"/><ellipse cx="122" cy="116" rx="4" ry="7" fill="#f97316"/><path d="M100,126 Q110,136 120,126 Z" fill="#f43f5e"/><ellipse cx="110" cy="136" rx="18" ry="8" fill="#fef9c3"/>',
+    // #0528 Swoobat — Large Globulin / IgG (ปีกใหญ่สีน้ำเงิน-ขาว!)
+    swoobat: '<polygon points="88,100 22,42 36,118 76,124" fill="#475569"/><polygon points="132,100 198,42 184,118 144,124" fill="#334155"/><circle cx="110" cy="136" r="30" fill="#e0f2fe"/><circle cx="88" cy="138" r="16" fill="#bae6fd"/><circle cx="132" cy="138" r="16" fill="#bae6fd"/><circle cx="110" cy="98" r="28" fill="#0369a1"/><polygon points="110,48 94,78 126,78" fill="#0284c7"/><path d="M110,108 C108,107 96,98 96,90 C96,84 103,82 108,86 L110,88 L112,86 C117,82 124,84 124,90 C124,98 112,107 110,108 Z" fill="#f472b6"/><path d="M110,103 C109,102 101,96 101,91 C101,88 105,87 108,89 L110,91 L112,89 C115,87 119,88 119,91 C119,96 111,102 110,103 Z" fill="#0f172a"/><circle cx="92" cy="96" r="5" fill="#fff"/><circle cx="93" cy="96" r="2.5" fill="#0f172a"/><circle cx="128" cy="96" r="5" fill="#fff"/><circle cx="127" cy="96" r="2.5" fill="#0f172a"/>',
+    // #0577 Solosis — Small Protein (โปรตีนเล็ก · เจลเขียวใสกลม!)
+    solosis: '<circle cx="110" cy="110" r="64" fill="#bbf7d0" opacity="0.52"/><circle cx="110" cy="110" r="52" fill="#86efac" opacity="0.65"/><circle cx="92" cy="112" r="32" fill="#4ade80"/><circle cx="128" cy="112" r="32" fill="#4ade80"/><circle cx="144" cy="84" r="14" fill="#a3e635"/><polygon points="110,96 100,114 110,130 120,114" fill="#a16207"/><ellipse cx="82" cy="112" rx="6" ry="10" fill="#14532d"/><ellipse cx="132" cy="114" rx="6" ry="10" fill="#14532d"/>',
+    // #0556 Maractus — Immune Complex / Antigen-Antibody (หนามอักเสบติดค้างใน Glom!)
+    maractus: '<ellipse cx="62" cy="86" rx="18" ry="14" fill="#84cc16" transform="rotate(-28 62 86)"/><circle cx="48" cy="70" r="14" fill="#f472b6"/><circle cx="48" cy="70" r="5" fill="#fef08a"/><ellipse cx="152" cy="68" rx="18" ry="14" fill="#84cc16" transform="rotate(24 152 68)"/><circle cx="164" cy="48" r="16" fill="#f472b6"/><circle cx="164" cy="48" r="5.5" fill="#fef08a"/><ellipse cx="110" cy="148" rx="22" ry="30" fill="#65a30d"/><path d="M88,154 Q110,174 132,154 L126,184 L110,172 L94,184 Z" fill="#0f766e"/><circle cx="106" cy="96" r="24" fill="#84cc16"/><polygon points="104,64 98,82 112,82" fill="#fde047"/><circle cx="96" cy="98" r="6" fill="#fef08a"/><circle cx="116" cy="98" r="6" fill="#fef08a"/><circle cx="96" cy="98" r="2.8" fill="#ca8a04"/><circle cx="116" cy="98" r="2.8" fill="#ca8a04"/>'
+  };
+
+  const GLOM_MACROS = [
+    { id: 'volcarona', poke: 'Volcarona', num: '#0637', name: 'RBC (เม็ดเลือดแดง)', layer: 1, color: '#ef4444', bg: '#fee2e2',
+      reason: 'สีแดงเพลิงเหมือนเม็ดเลือดแดง — ตัวใหญ่เกินรู Endothelium (70 nm)',
+      blockedAt: 'ชั้น 1: Fenestrated Endothelium', leakIn: 'Nephritic / AGN (พบ RBC Cast & Dysmorphic RBC)' },
+    { id: 'klink', poke: 'Klink', num: '#0599', name: 'WBC / Platelets', layer: 1, color: '#64748b', bg: '#f1f5f9',
+      reason: 'เฟืองคู่สีเงิน-ขาวเหมือนเม็ดเลือดขาว/เกล็ดเลือด',
+      blockedAt: 'ชั้น 1: Fenestrated Endothelium', leakIn: 'การอักเสบติดเชื้อรุนแรง (Pyelonephritis / AIN → WBC Cast)' },
+    { id: 'whimsicott', poke: 'Whimsicott', num: '#0547', name: 'Albumin (ประจุลบ −)', layer: 2, color: '#eab308', bg: '#fef9c3',
+      reason: 'ปุยฝ้ายขาวฟูเหมือนไข่ขาวอัลบูมิน — ถูก GBM ประจุลบ (−) ผลักเด้งกลับ!',
+      blockedAt: 'ชั้น 2: GBM ประจุลบ (Heparan Sulfate − − −)', leakIn: 'Nephrotic / Minimal Change Disease (โปรตีนรั่ว >3.5 g/d!)' },
+    { id: 'swoobat', poke: 'Swoobat', num: '#0528', name: 'Large Globulin / IgG', layer: 2, color: '#0284c7', bg: '#e0f2fe',
+      reason: 'ปีกใหญ่สีน้ำเงิน-ขาว ผ่านตาข่าย Type IV Collagen ของ GBM ไม่ได้',
+      blockedAt: 'ชั้น 2: GBM (Size + Charge Barrier)', leakIn: 'Non-selective Proteinuria (GBM ฉีกขาดรุนแรง)' },
+    { id: 'solosis', poke: 'Solosis', num: '#0577', name: 'Small Protein (โปรตีนเล็ก)', layer: 3, color: '#22c55e', bg: '#dcfce7',
+      reason: 'เจลเขียวใสกลมเล็ก ผ่าน 2 ชั้นแรกได้บ้างแต่ถูกกั้นที่ Slit Diaphragm ด่านสุดท้าย',
+      blockedAt: 'ชั้น 3: Podocyte Slit Diaphragm (Nephrin · 4–14 nm)', leakIn: 'Podocyte effacement / Nephrotic Syndrome' },
+    { id: 'maractus', poke: 'Maractus', num: '#0556', name: 'Immune Complex', layer: 2, color: '#ec4899', bg: '#fce7f3',
+      reason: 'หนามอักเสบที่ชอบไปเกาะติดค้างใน GBM / Mesangium กระตุ้น Complement!',
+      blockedAt: 'ติดค้างใน Subendothelium / GBM / Subepithelium', leakIn: 'PSGN (Subepithelial humps) · IgA (Mesangium) · Lupus' }
+  ];
+
+  function macroCircleSVG(id, cx, cy, isDark, label) {
+    const m = GLOM_MACROS.find(x => x.id === id);
+    if (!m) return '';
+    const r = 24;
+    const discBg = isDark ? '#090d16' : '#ffffff';
+    const halo = isDark
+      ? `<circle cx="0" cy="0" r="${r - 2}" fill="${m.color}" opacity="0.28"/><circle cx="0" cy="0" r="${r - 5}" fill="none" stroke="${m.color}" stroke-opacity="0.5" stroke-width="1"/>`
+      : `<circle cx="0" cy="0" r="${r - 3}" fill="${m.color}" opacity="0.12"/>`;
+    return `<g transform="translate(${cx},${cy})">
+      <circle cx="0" cy="0" r="${r}" fill="${discBg}" stroke="${m.color}" stroke-width="2.6"/>
+      ${halo}
+      <g transform="translate(-21,-21) scale(0.19)">${GLOM_MACRO_BODIES[id]}</g>
+      <rect x="-34" y="18" width="68" height="14" rx="7" fill="${m.color}"/>
+      <text x="0" y="28" text-anchor="middle" font-size="8.4" font-weight="800" fill="#ffffff">${label || m.name.split(' ')[0]}</text>
+    </g>`;
+  }
+
+  function renderGlomBarrierSVG(mode, isDark) {
+    const isNephrotic = mode === 'nephrotic';
+    const isNephritic = mode === 'nephritic';
+    const bloodBg = isDark ? '#2f131b' : '#fee2e2';
+    const bowmanBg = isDark ? '#0b253e' : '#e0f2fe';
+    const l1Bg = isDark ? '#3f1d28' : '#fecdd3';
+    const l2Bg = isDark ? '#2e1065' : '#ede9fe';
+    const l3Bg = isDark ? '#422006' : '#fef3c7';
+    const txtDark = isDark ? '#f8fafc' : '#0f172a';
+    const subTxt = isDark ? '#cbd5e1' : '#334155';
+
+    // Bounce-back arrow helper
+    const bounce = (x1, y, x2, col) => `
+      <path d="M ${x1},${y} L ${x2},${y} Q ${x2 + 10},${y - 10} ${x2 - 12},${y - 16}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="${x2 - 16},${y - 17} ${x2 - 8},${y - 21} ${x2 - 9},${y - 12}" fill="${col}"/>`;
+    // Pass-through arrow helper
+    const pass = (x1, y, x2, col, dashed) => `
+      <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="2.8" ${dashed ? 'stroke-dasharray="5 4"' : ''} stroke-linecap="round"/>
+      <polygon points="${x2 + 5},${y} ${x2 - 5},${y - 5} ${x2 - 5},${y + 5}" fill="${col}"/>`;
+
+    return `<svg viewBox="0 0 840 385">
+      <!-- LEFT: CAPILLARY BLOOD -->
+      <rect x="10" y="14" width="172" height="357" rx="16" fill="${bloodBg}" stroke="#f87171" stroke-width="2.4"/>
+      <text x="96" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isDark ? '#fca5a5' : '#b91c1c'}">Capillary Blood (เลือด)</text>
+
+      <!-- LAYER 1: FENESTRATED ENDOTHELIUM -->
+      <rect x="196" y="42" width="122" height="329" rx="14" fill="${l1Bg}" stroke="#fb7185" stroke-width="2.2" ${isNephritic ? 'stroke-dasharray="8 6"' : ''}/>
+      <text x="257" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#fda4af' : '#9f1239'}">1. Endothelium</text>
+      <text x="257" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="${subTxt}">รู 70–100 nm</text>
+      ${[105, 165, 225, 285, 335].map(y => `<rect x="242" y="${y}" width="30" height="12" rx="6" fill="${isDark ? '#081525' : '#ffffff'}" opacity="0.75"/>`).join('')}
+
+      <!-- LAYER 2: GBM (NEGATIVE CHARGE) -->
+      <rect x="332" y="42" width="134" height="329" rx="14" fill="${l2Bg}" stroke="${isNephrotic ? '#ef4444' : '#8b5cf6'}" stroke-width="2.4" ${isNephrotic || isNephritic ? 'stroke-dasharray="7 5"' : ''}/>
+      <text x="399" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#d8b4fe' : '#5b21b6'}">2. GBM (Collagen IV)</text>
+      <text x="399" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="${isNephrotic ? '#ef4444' : '#a855f7'}">${isNephrotic ? 'เสียประจุลบ!' : 'Heparan SO₄ (− − −)'}</text>
+      ${!isNephrotic ? [112, 168, 224, 280, 336].map(y => `<g transform="translate(399,${y})"><circle r="10" fill="#7c3aed"/><text y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">−</text></g>`).join('') : '<text x="399" y="210" text-anchor="middle" font-size="11" font-weight="800" fill="#ef4444">Charge Barrier พัง!</text>'}
+
+      <!-- LAYER 3: PODOCYTE FOOT PROCESSES -->
+      <rect x="480" y="42" width="132" height="329" rx="14" fill="${l3Bg}" stroke="${isNephrotic ? '#ef4444' : '#f59e0b'}" stroke-width="2.4" ${isNephrotic ? 'stroke-dasharray="7 5"' : ''}/>
+      <text x="546" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#fde68a' : '#92400e'}">3. Podocyte Slit</text>
+      <text x="546" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="${isNephrotic ? '#ef4444' : subTxt}">${isNephrotic ? 'Foot Effacement!' : 'Nephrin (4–14 nm)'}</text>
+      ${[108, 158, 208, 258, 308].map(y => `<rect x="494" y="${y}" width="104" height="24" rx="10" fill="#f59e0b" opacity="${isNephrotic ? 0.35 : 0.78}"/>`).join('')}
+
+      <!-- RIGHT: BOWMAN'S SPACE (FILTRATE) -->
+      <rect x="626" y="14" width="204" height="357" rx="16" fill="${bowmanBg}" stroke="#38bdf8" stroke-width="2.4"/>
+      <text x="728" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isDark ? '#7dd3fc' : '#0369a1'}">Bowman’s Space (กรองผ่าน)</text>
+
+      <!-- 1. RBC (Volcarona) & WBC (Klink) — blocked at Layer 1 (unless Nephritic!) -->
+      ${macroCircleSVG('volcarona', 64, 102, isDark, 'RBC')}
+      ${isNephritic
+        ? pass(92, 102, 668, '#ef4444', true) + macroCircleSVG('volcarona', 706, 102, isDark, 'RBC รั่ว!')
+        : bounce(92, 102, 192, '#ef4444')}
+
+      ${macroCircleSVG('klink', 132, 152, isDark, 'WBC/Plt')}
+      ${bounce(160, 152, 194, '#64748b')}
+
+      <!-- 2. Albumin (Whimsicott) — blocked by GBM (-) (unless Nephrotic!) -->
+      ${macroCircleSVG('whimsicott', 64, 202, isDark, 'Albumin −')}
+      ${isNephrotic
+        ? pass(92, 202, 668, '#eab308', true) + macroCircleSVG('whimsicott', 706, 192, isDark, 'รั่ว >3.5g!')
+        : bounce(92, 202, 326, '#eab308')}
+
+      <!-- 3. Large Globulin (Swoobat) + Immune Complex (Maractus) -->
+      ${macroCircleSVG('swoobat', 132, 252, isDark, 'IgG ใหญ่')}
+      ${bounce(160, 252, 328, '#0284c7')}
+      ${isNephritic ? macroCircleSVG('maractus', 399, 140, isDark, 'Immune Cpx') : ''}
+
+      <!-- 4. Small Protein (Solosis) — blocked at Layer 3 Podocyte -->
+      ${macroCircleSVG('solosis', 64, 302, isDark, 'โปรตีนเล็ก')}
+      ${isNephrotic
+        ? pass(92, 302, 668, '#22c55e', true)
+        : bounce(92, 302, 474, '#22c55e')}
+
+      <!-- 5. SMALL IONS & WATER — PASS THROUGH ALL 3 LAYERS 100%! -->
+      ${pass(130, 344, 646, '#38bdf8', false)}
+      ${ionCircleSVG('h2o', 674, 328, isDark)}
+      ${ionCircleSVG('na', 718, 328, isDark)}
+      ${ionCircleSVG('glu', 762, 328, isDark)}
+      ${ionCircleSVG('k', 804, 328, isDark)}
+      <text x="728" y="362" text-anchor="middle" font-size="9.5" font-weight="800" fill="${txtDark}">น้ำ · เกลือ · น้ำตาล ผ่านได้ 100%</text>
+    </svg>`;
+  }
+
   function renderTubuleSVG(seg, activeDrugId, activeSensorId, isDark) {
     const simDrug = seg.drugs.find(d => d.id === activeDrugId) || null;
     const hasPara = seg.channels.some(c => c.wall === 'para');
@@ -882,6 +1018,7 @@
       seg: o.focusSeg || saved.seg || 'tal',
       drugSim: saved.drugSim || null,
       sensorId: saved.sensorId || null,
+      glomMode: saved.glomMode || 'normal',
       drugFilter: saved.drugFilter || 'all',
       raas: saved.raas || 'none',
       dy: saved.dy || 'diarrhea',
@@ -946,6 +1083,25 @@
                 <span class="kn-ch-chip kn-ch-para">Paracellular</span>
               </div>
             </div>
+
+            ${seg.id === 'glom' ? `
+              <div class="kn-canvas-wrap" style="border-color:rgba(139,92,246,0.45)">
+                <div class="kn-canvas-hint" style="align-items:center">
+                  <span style="font-weight:800;color:var(--kn-fg)">ชั้นเนื้อเยื่อการกรอง Glomerular Filtration Barrier (3 ชั้น: Endothelium · GBM ประจุลบ · Podocyte)</span>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap">
+                    <button type="button" class="kn-mini-btn ${ui.glomMode === 'normal' ? 'pri' : ''}" data-gmode="normal">ปกติ (กั้นครบ 3 ชั้น)</button>
+                    <button type="button" class="kn-mini-btn ${ui.glomMode === 'nephrotic' ? 'pri' : ''}" data-gmode="nephrotic">Nephrotic (เสียประจุลบ/Podocyte)</button>
+                    <button type="button" class="kn-mini-btn ${ui.glomMode === 'nephritic' ? 'pri' : ''}" data-gmode="nephritic">Nephritic / AGN (อักเสบ RBC รั่ว)</button>
+                  </div>
+                </div>
+                ${renderGlomBarrierSVG(ui.glomMode, dark)}
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px;font-size:11.5px">
+                  <div class="kn-rta-card" style="border-color:rgba(244,63,94,0.45)"><strong>1. Fenestrated Endothelium (70–100 nm)</strong><div>กั้นเซลล์เม็ดเลือด: <strong>Volcarona (RBC)</strong> &amp; <strong>Klink (WBC/Plt)</strong></div></div>
+                  <div class="kn-rta-card" style="border-color:rgba(139,92,246,0.45)"><strong>2. GBM ประจุลบ (Heparan SO₄ −)</strong><div>ผลัก <strong>Whimsicott (Albumin −)</strong> และกั้น <strong>Swoobat (IgG)</strong></div></div>
+                  <div class="kn-rta-card" style="border-color:rgba(245,158,11,0.45)"><strong>3. Podocyte Slit (Nephrin 4–14 nm)</strong><div>ด่านสุดท้ายกั้น <strong>Solosis (โปรตีนเล็ก)</strong> · ส่วนน้ำ/ไอออนเล็กผ่าน 100%</div></div>
+                </div>
+              </div>
+            ` : ''}
 
             <div class="kn-canvas-wrap">
               <div class="kn-canvas-hint">
@@ -1212,6 +1368,32 @@
           </div>
 
           <div class="kn-card">
+            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('drop')} Glomerular Macromolecules &amp; Blood Cells (วงกลมใหญ่ · 6 ตัว)</h2>
+            <p class="kn-subtxt" style="margin-bottom:12px">ตัวใหญ่ที่กรองไม่ผ่านชั้น Glomerulus (ถ้าหลุดลงปัสสาวะ = Nephrotic / Nephritic)</p>
+            <div class="kn-dex-grid">
+              ${GLOM_MACROS.map(m => `
+                <div class="kn-dex-card">
+                  <div class="kn-dex-stage" style="display:flex;align-items:center;justify-content:center;width:76px;height:76px">
+                    <svg viewBox="-30 -30 60 66" style="width:68px;height:68px">${macroCircleSVG(m.id, 0, -2, dark, m.name.split(' ')[0])}</svg>
+                  </div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">
+                      <span style="font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:${m.bg};color:${m.color}">${m.name}</span>
+                      <strong style="font-size:12.5px">${m.poke}</strong>
+                      <span style="font-size:10.5px;color:var(--kn-muted)">${m.num}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--kn-muted);margin-bottom:4px">${m.reason}</div>
+                    <div style="font-size:11px;padding-top:4px;border-top:1px solid var(--kn-border)">
+                      <div><strong>กั้นที่:</strong> ${m.blockedAt}</div>
+                      <div><strong>รั่วใน:</strong> ${m.leakIn}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="kn-card">
             <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('dna')} Gen 3 Ion-Mon Cast (กรอบวงกลม · 11 ตัว)</h2>
             <p class="kn-subtxt" style="margin-bottom:12px">ดีไซน์ Bauhaus Overlap Lineless SVG เดียวกับ Pokedrug (พื้นดำ + วงแสง Halo ใน Dark Mode)</p>
             <div class="kn-dex-grid">
@@ -1281,6 +1463,9 @@
       });
       const clrS = container.querySelector('[data-clear-sensor]');
       if (clrS) clrS.onclick = () => { ui.sensorId = null; saveUI(ui); draw(); };
+      container.querySelectorAll('[data-gmode]').forEach(b => {
+        b.onclick = () => { ui.glomMode = b.dataset.gmode; saveUI(ui); draw(); };
+      });
       container.querySelectorAll('[data-dflt]').forEach(b => {
         b.onclick = () => { ui.drugFilter = b.dataset.dflt; saveUI(ui); draw(); };
       });
