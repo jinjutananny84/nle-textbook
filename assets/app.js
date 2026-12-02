@@ -3497,7 +3497,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v205</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v206</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4920,15 +4920,17 @@
     h += `<section class="sv-map"><div class="sv-map-h"><b>แผนที่บท</b><small>สีเข้ม = ออกบ่อย · แตะช่องเพื่อไปกล่องนั้น</small><span class="sv-legend">${[0, 2, 4, 6].map(n => `<i class="hm${n}"></i>`).join('')}<small>${ch.sections.some(x => /\d\/\d/.test(x.freq)) ? '0 → 6/6 ปี' : '★ น้อย → มาก'}</small></span></div>`
       + pages.map(pg => { const ss = ch.sections.filter(x => !ch.pages.length || x.page === pg.no); if (!ss.length) return ''; return `<div class="sv-map-pg">${pg.title ? `<small>${esc(pg.title)}</small>` : ''}<div class="sv-map-g">${ss.map(x => `<a class="sv-tile hm${svHeat(x)}${hyNo.has(x.no) ? ' hy' : ''}" href="#/${cur}/${x.no}" data-sv="${x.no}" title="${esc(x.no + ' ' + x.title + (x.freq ? ' · ' + x.freq : ''))}"><b>${x.no}${done[cur + ':' + x.no] ? ' ✓' : ''}</b><span>${esc(x.title.split(/[:·(]/)[0].trim())}</span></a>`).join('')}</div></div>`; }).join('')
       + '</section>';
-    if (top.length) h += `<section class="sv-top"><h2>Top ${top.length} ต้องจำ</h2><ol>${top.map(t => `<li>${inline(esc(t.t || t))}${t.box ? ` <a class="sv-go" href="#/${cur}/${t.box}">กล่อง ${t.box}</a>` : ''}</li>`).join('')}</ol></section>`;
+    if (top.length) h += `<section class="sv-top"><h2>Top ${top.length} ต้องจำ</h2><ol>${top.map((t, i) => `<li><span data-hlk="${cur}/${t.box || 0}~svt${i}">${inline(esc(t.t || t))}</span>${t.box ? ` <a class="sv-go" href="#/${cur}/${t.box}">กล่อง ${t.box}</a>` : ''}</li>`).join('')}</ol></section>`;
     h += '<div class="sv-list">' + secs.map(s => {
       const tr = svTraps(s);
       const vis = showFig ? VIS[s.no] : [];
       const isDone = !!done[cur + ':' + s.no];
       const cat = svCat(cur, s);
       return `<article class="sv-box${isDone ? ' done' : ''}" id="sv-b${s.no}" data-cat="${cat}"><h3>${svMascot(cat, isDark())}<a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}<button class="sv-done" data-d="${s.no}" aria-pressed="${isDone}" title="ติ๊กเมื่อจำกล่องนี้ได้แล้ว">${isDone ? '✓ จำแล้ว' : 'จำแล้ว?'}</button></h3>`
+        + `<div class="sv-hlz" data-hlk="${cur}/${s.no}~sv">`   // ไฮไลต์/โน้ตได้เหมือนหน้าเนื้อหา · เก็บใน S.hl แยกจากกล่องจริง
         + (s.kw.length ? `<div class="sv-kws">${s.kw.map(k => `<span class="sv-kw${cover ? ' hid' : ''}">${esc(k)}</span>`).join('')}</div>` : '')
         + (tr.length ? `<ul class="sv-traps">${tr.map(x => `<li>${x}</li>`).join('')}</ul>` : '')
+        + '</div>'
         + svExplore(cur, s, ((sv.chapters[cur] || {}).links || {})[s.no], isDark())
         + (vis.length ? `<div class="sv-figs">${vis.map((v, i) => v.flow
           ? `<button class="sv-th sv-th-flow" data-v="${s.no}:${i}"><span class="sv-th-ic">${ic('flow')}</span><small>${esc(v.cap)}</small></button>`
@@ -4936,6 +4938,7 @@
         + '</article>';
     }).join('') + '</div>';
     view.innerHTML = h;
+    applyAllHL(view);
     view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.setAttribute('href', `#/${cur}/${a.dataset.box}`));
     view.querySelectorAll('.sv-box a[data-box]').forEach(a => a.removeAttribute('data-box'));
     $('#svCover').onchange = e => { S.svCover = e.target.checked; save(); vSurvival(params); };
@@ -5763,8 +5766,8 @@
       key: 'survivalMode',
       title: 'Survival — รวม keyword + กับดักข้อสอบ high-yield ทุกบท ไว้อ่านก่อนเข้าห้องสอบ',
       area: 'เมนู Survival (#/survival) บน Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'v195: แผนที่บทสีตามความถี่ · รูป/flowchart ของกล่องแตะขยาย · แผนอ่าน 3 วัน + ติ๊กจำแล้ว · PLO 8 แยกกลุ่ม · จุดเชื่อม window.SURVIVAL_ART สำหรับฉากจาก Antigravity · เดิม: เลือกบท B3–B10 (PLO 6) และบทคลิปติวอาจารย์ แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3) พร้อม Top 10 ต้องจำของแต่ละบท keyword และกับดักข้อสอบ !! · มีโหมดปิด keyword แตะทีละคำเพื่อทวน · เพิ่มกลุ่ม PLO 8 ได้ใน data/survival.json',
-      added: 'v193 · v198'
+      desc: 'v206: ไฮไลต์/โน้ตบน keyword กับดัก และ Top 10 ได้เหมือนหน้าเนื้อหา · v195: แผนที่บทสีตามความถี่ · รูป/flowchart ของกล่องแตะขยาย · แผนอ่าน 3 วัน + ติ๊กจำแล้ว · PLO 8 แยกกลุ่ม · จุดเชื่อม window.SURVIVAL_ART สำหรับฉากจาก Antigravity · เดิม: เลือกบท B3–B10 (PLO 6) และบทคลิปติวอาจารย์ แสดงเฉพาะกล่องที่ออก ≥ 4/6 ปี (บทคลิปติวใช้กล่อง ★3) พร้อม Top 10 ต้องจำของแต่ละบท keyword และกับดักข้อสอบ !! · มีโหมดปิด keyword แตะทีละคำเพื่อทวน · เพิ่มกลุ่ม PLO 8 ได้ใน data/survival.json',
+      added: 'v193 · v198 · v206'
     },
     {
       key: 'defizuzy',
