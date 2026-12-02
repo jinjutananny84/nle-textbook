@@ -2118,7 +2118,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -3497,7 +3497,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v202</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v203</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4808,6 +4808,7 @@
   const SV_FEAT = {
     kissnie: { on: 'kissnie', btn: '#kissnieBtn', label: 'Kissnie', href: q => '#/kissnie' + (q ? '?' + q : '') },
     bone: { on: 'theBone', btn: '#theBoneBtn', label: 'The Bone', href: () => '#/bone' },
+    single: { on: 'single', btn: '#singleBtn', label: 'Single', href: () => '#/single' },
     ten: { on: 'ten', btn: '#tenBtn', label: 'TEN', href: () => '#/ten' },
     defizuzy: { on: 'defizuzy', btn: '#defizuzyBtn', label: 'Defizuzy', href: q => '#/defizuzy' + (q ? '?' + q : '') },
     doctor: { on: 'doctorMode', btn: '#doctorModeBtn', label: 'Doctor Mode', href: () => '#/doctor' }
@@ -5578,6 +5579,17 @@
         }
         return;
       }
+      if (parts[0] === 'single') {
+        if (!draftOn('single')) { location.hash = '#/b7'; return; }
+        renderSidebar();
+        document.title = 'Single — nannie compre website';
+        if (window.SINGLE_VIEW && window.SINGLE_VIEW.renderSinglePage) {
+          window.SINGLE_VIEW.renderSinglePage(view);
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Single…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'ten' || parts[0] === 'brain') {
         if (!draftOn('ten')) { location.hash = '#/b3'; return; }
         renderSidebar();
@@ -5726,6 +5738,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'single',
+      title: 'Single — แผนที่หัวใจและหลอดเลือด Ida (32 โรคภาพจำ + ECG/MI · Murmur · CHD)',
+      area: 'เมนู Single (#/single) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แผนที่ระบบหัวใจและหลอดเลือดสไตล์ Ida มินิมอล สลับได้ 2 มุมมอง (มุมภายนอก / ผ่ากลาง 4 ห้อง) + 4 ชั้นโครงสร้าง (ห้องและเยื่อหุ้ม · ลิ้น 4 ลิ้นและจุดฟัง · ระบบนำไฟฟ้าและ ECG · หลอดเลือดเลี้ยงหัวใจและหลอดเลือดใหญ่) + 32 โรคภาพจำจาก B7 กดเปิด Pop-up การ์ดคนไข้พร้อมโหมดซ่อนเฉลย + 3 แผนภาพรวม (ECG Localization & MI Timeline · Valvular Murmur & Maneuvers · Congenital Heart Disease)',
+      added: 'v203'
+    },
     {
       key: 'ten',
       title: 'TEN — แผนที่สมอง ก้านสมอง ไขสันหลังสไตล์ Ida (ครบ B3 36 ภาพจำ + Cord Map · Rule of 4 · CNS Tumors)',
@@ -6103,6 +6122,8 @@
     if (dmBtn) dmBtn.hidden = !draftOn('doctorMode');
     const tbBtn = $('#theBoneBtn');
     if (tbBtn) tbBtn.hidden = !draftOn('theBone');
+    const sgBtn = $('#singleBtn');
+    if (sgBtn) sgBtn.hidden = !draftOn('single');
     const tnBtn = $('#tenBtn');
     if (tnBtn) tnBtn.hidden = !draftOn('ten');
     const knBtn = $('#kissnieBtn');
@@ -10137,6 +10158,7 @@
     doctor: { label: 'Doctor', flag: 'doctorMode', full: '#/doctor' },
     kissnie: { label: 'Kissnie', flag: 'kissnie', full: '#/kissnie' },
     thebone: { label: 'The Bone', flag: 'theBone', full: '#/bone' },
+    single: { label: 'Single', flag: 'single', full: '#/single' },
     ten: { label: 'TEN', flag: 'ten', full: '#/ten' },
     defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' }
   };
@@ -10152,6 +10174,7 @@
         <button type="button" class="sp-tab" data-sp-kind="doctor">Doctor</button>
         <button type="button" class="sp-tab" data-sp-kind="kissnie">Kissnie</button>
         <button type="button" class="sp-tab" data-sp-kind="thebone">The Bone</button>
+        <button type="button" class="sp-tab" data-sp-kind="single">Single</button>
         <button type="button" class="sp-tab" data-sp-kind="ten">TEN</button>
         <button type="button" class="sp-tab" data-sp-kind="defizuzy">Defizuzy</button>
       </div>
@@ -10172,6 +10195,7 @@
       : p === 'doctor' || p === 'doctormode' ? 'doctor'
       : p === 'kissnie' ? 'kissnie'
       : p === 'bone' || p === 'thebone' ? 'thebone'
+      : p === 'single' ? 'single'
       : p === 'ten' || p === 'brain' ? 'ten'
       : p === 'defizuzy' ? 'defizuzy'
       : '';
@@ -10222,6 +10246,9 @@
     } else if (SP.kind === 'thebone') {
       if (!window.THE_BONE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด The Bone…</p>'; return; }
       window.THE_BONE_VIEW.renderTheBonePage(spBody);
+    } else if (SP.kind === 'single') {
+      if (!window.SINGLE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Single…</p>'; return; }
+      window.SINGLE_VIEW.renderSinglePage(spBody);
     } else if (SP.kind === 'ten') {
       if (!window.TEN_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด TEN…</p>'; return; }
       window.TEN_VIEW.renderTenPage(spBody);
@@ -10587,7 +10614,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#tenBtn', 'ten'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#tenBtn', 'ten'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
