@@ -333,11 +333,13 @@
       <div class="sg-modal-bg" id="sgModalBg">
         <div class="sg-modal" id="sgModalBox"></div>
       </div>
+      <div class="sg-hover-card" id="sgHoverCard" aria-hidden="true"></div>
     `;
 
     const el = (sel) => container.querySelector(sel);
     const modalBg = el('#sgModalBg');
     const modalBox = el('#sgModalBox');
+    const hoverCard = el('#sgHoverCard');
 
     function getFiltered() {
       return D.CARDS.filter(c => {
@@ -355,11 +357,11 @@
       const filters = [
         { k: 'all', l: `ทั้งหมด (${D.CARDS.length})` },
         { k: 'exam', l: `ออกข้อสอบ MDCU แล้ว (${D.CARDS.filter(c => c.exam && c.exam !== 'B7').length})` },
-        { k: 'chd', l: 'CHD & Embryo (7)' },
-        { k: 'valve', l: 'Valve & Murmur (9)' },
-        { k: 'mi', l: 'MI & Coronary (4)' },
-        { k: 'ecg', l: 'Arrhythmia & ECG (7)' },
-        { k: 'peri', l: 'Pericardium & Vessel (5)' }
+        { k: 'chd', l: '♥ CHD & Embryo (7)' },
+        { k: 'valve', l: '◆ Valve & Murmur (9)' },
+        { k: 'mi', l: '★ MI & Coronary (4)' },
+        { k: 'ecg', l: '△ Arrhythmia & ECG (7)' },
+        { k: 'peri', l: '□ Pericardium & Vessel (5)' }
       ];
       el('#sgFilterBar').innerHTML = filters.map(f =>
         `<button type="button" class="sg-pill${state.filter === f.k ? ' active' : ''}" data-filter="${f.k}">${esc(f.l)}</button>`
@@ -377,10 +379,9 @@
     }
 
     function makeChip(c) {
-      const onSide = c.view === 'both' || c.view === state.view;
       const isExam = !!c.exam && c.exam !== 'B7';
       return `
-        <button type="button" class="sg-chip${isExam ? ' has-exam' : ''}${onSide ? '' : ' is-dim'}${state.hoveredId === c.id ? ' is-hovered' : ''}" data-card="${esc(c.id)}">
+        <button type="button" class="sg-chip${isExam ? ' has-exam' : ''}${state.hoveredId === c.id ? ' is-hovered' : ''}" data-card="${esc(c.id)}">
           <div class="sg-chip-ic">${iconSvg(c.icon, 32)}</div>
           <div class="sg-chip-txt">
             <div class="sg-chip-name"><span>${esc(c.short)}</span>${isExam ? '<span class="sg-exam-dot"></span>' : ''}</div>
@@ -400,8 +401,62 @@
       el('#sgRightCount').textContent = R.length + ' โรค';
     }
 
+    function layoutPins(items) {
+      const pts = items.map(c => ({ c, x: c.bx, y: c.by }));
+      const minD = 30;
+      for (let iter = 0; iter < 8; iter++) {
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            let dx = pts[j].x - pts[i].x;
+            let dy = pts[j].y - pts[i].y;
+            let d = Math.hypot(dx, dy);
+            if (d < minD) {
+              if (d < 0.01) { dx = 0; dy = 1; d = 1; }
+              const push = (minD - d) * 0.52;
+              const ux = (dx / d) * push * 0.65;
+              const uy = (dy / d) * push;
+              pts[i].x = Math.max(24, Math.min(436, pts[i].x - ux));
+              pts[i].y = Math.max(28, Math.min(585, pts[i].y - uy));
+              pts[j].x = Math.max(24, Math.min(436, pts[j].x + ux));
+              pts[j].y = Math.max(28, Math.min(585, pts[j].y + uy));
+            }
+          }
+        }
+      }
+      return pts;
+    }
+
+    function pinFrameSvg(group, bx, by, r, strokeCol, sw) {
+      if (group === 'chd') {
+        const s = r / 12.5;
+        return `<path d="M0,12.5 C-11,5 -15,-3 -11,-9.5 C-7.5,-14.5 -1.5,-12.5 0,-7.5 C1.5,-12.5 7.5,-14.5 11,-9.5 C15,-3 11,5 0,12.5 Z" transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${s.toFixed(2)})" fill="#0b1328" stroke="${strokeCol}" stroke-width="${(sw / s).toFixed(2)}" stroke-linejoin="round"/>`;
+      }
+      if (group === 'valve') {
+        const d = r * 1.24;
+        return `<polygon points="${bx.toFixed(1)},${(by - d).toFixed(1)} ${(bx + d).toFixed(1)},${by.toFixed(1)} ${bx.toFixed(1)},${(by + d).toFixed(1)} ${(bx - d).toFixed(1)},${by.toFixed(1)}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+      }
+      if (group === 'mi') {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+          const rad = i % 2 === 0 ? r * 1.26 : r * 0.78;
+          pts.push(`${(bx + Math.cos(ang) * rad).toFixed(1)},${(by + Math.sin(ang) * rad).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(' ')}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+      }
+      if (group === 'ecg') {
+        const d = r * 1.32;
+        const p1 = `${bx.toFixed(1)},${(by - d * 1.02).toFixed(1)}`;
+        const p2 = `${(bx + d * 1.02).toFixed(1)},${(by + d * 0.78).toFixed(1)}`;
+        const p3 = `${(bx - d * 1.02).toFixed(1)},${(by + d * 0.78).toFixed(1)}`;
+        return `<polygon points="${p1} ${p2} ${p3}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+      }
+      const s = r * 1.92;
+      return `<rect x="${(bx - s / 2).toFixed(1)}" y="${(by - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(r * 0.34).toFixed(1)}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}"/>`;
+    }
+
     function renderBodyPins() {
-      const list = getFiltered().filter(c => c.view === 'both' || c.view === state.view || state.hoveredId === c.id);
+      const list = getFiltered();
       const shown = list.filter(c => {
         if (state.hoveredId === c.id) return true;
         if (state.filter !== 'all') return true;
@@ -411,23 +466,74 @@
         if (c.cat === 'vessel' && !state.layers.vessel) return false;
         return true;
       });
-      el('#sgBodyPins').innerHTML = shown.map(c => {
+      const laid = layoutPins(shown);
+      laid.sort((a, b) => (a.c.id === state.hoveredId ? 1 : b.c.id === state.hoveredId ? -1 : 0));
+      el('#sgBodyPins').innerHTML = laid.map(({ c, x: bx, y: by }) => {
         const isHov = state.hoveredId === c.id;
+        const onSide = c.view === 'both' || c.view === state.view;
         const isExam = !!c.exam && c.exam !== 'B7';
-        const r = isHov ? 21 : 15;
+        const r = isHov ? 20.5 : 13.8;
         const strokeCol = isHov ? '#ffffff' : (isExam ? '#fbbf24' : c.color);
+        const icR = c.group === 'ecg' ? r * 0.62 : (c.group === 'mi' || c.group === 'chd') ? r * 0.68 : c.group === 'valve' ? r * 0.74 : r - 2.4;
+        const icY = c.group === 'ecg' ? by + r * 0.14 : c.group === 'chd' ? by - r * 0.06 : by;
         return `
-          <g class="sg-body-badge" data-card="${esc(c.id)}">
-            <line x1="${c.x}" y1="${c.y}" x2="${c.bx}" y2="${c.by}" stroke="${strokeCol}" stroke-width="${isHov ? 2.2 : 1.2}" stroke-dasharray="2.5 2.5" opacity="${isHov ? 0.96 : 0.65}"/>
-            <circle cx="${c.x}" cy="${c.y}" r="${isHov ? 4.4 : 3}" fill="${strokeCol}"/>
-            <circle cx="${c.bx}" cy="${c.by}" r="${r}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${isHov ? 2.5 : 1.7}"/>
-            <svg x="${c.bx - (r - 2.5)}" y="${c.by - (r - 2.5)}" width="${(r - 2.5) * 2}" height="${(r - 2.5) * 2}" viewBox="0 0 64 64">
+          <g class="sg-body-badge" data-card="${esc(c.id)}" opacity="${isHov ? 1 : (onSide ? 0.98 : 0.85)}">
+            <line x1="${c.x}" y1="${c.y}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${strokeCol}" stroke-width="${isHov ? 2.2 : 1.1}" stroke-dasharray="${onSide ? '2.5 2.5' : '1.5 3'}" opacity="${isHov ? 0.96 : 0.6}"/>
+            <circle cx="${c.x}" cy="${c.y}" r="${isHov ? 4.4 : 2.7}" fill="${strokeCol}"/>
+            ${pinFrameSvg(c.group, bx, by, r, strokeCol, isHov ? 2.4 : 1.65)}
+            <svg x="${(bx - icR).toFixed(1)}" y="${(icY - icR).toFixed(1)}" width="${(icR * 2).toFixed(1)}" height="${(icR * 2).toFixed(1)}" viewBox="0 0 64 64">
               ${D.ICON_INNER[c.icon] || D.ICON_INNER.tof}
             </svg>
-            ${isHov ? `<rect x="${c.bx - 58}" y="${c.by + r + 3}" width="116" height="18" rx="5" fill="#091024" stroke="${strokeCol}" stroke-width="1"/><text x="${c.bx}" y="${c.by + r + 15}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">${esc(c.short)}</text>` : ''}
+            ${isHov ? `<rect x="${(bx - 58).toFixed(1)}" y="${(by + r + 4).toFixed(1)}" width="116" height="18" rx="5" fill="#091024" stroke="${strokeCol}" stroke-width="1"/><text x="${bx.toFixed(1)}" y="${(by + r + 16).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">${esc(c.short)}</text>` : ''}
           </g>
         `;
       }).join('');
+    }
+
+    function positionHoverCard(ev) {
+      if (!hoverCard.classList.contains('show') || !ev) return;
+      const pad = 16;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const w = hoverCard.offsetWidth || 360;
+      const h = hoverCard.offsetHeight || 260;
+      let left = ev.clientX + 20;
+      if (left + w + pad > vw) left = ev.clientX - w - 20;
+      left = Math.max(pad, Math.min(vw - w - pad, left));
+      let top = ev.clientY - 24;
+      if (top + h + pad > vh) top = vh - h - pad;
+      top = Math.max(pad, top);
+      hoverCard.style.left = left + 'px';
+      hoverCard.style.top = top + 'px';
+    }
+
+    function showHoverCard(c, ev) {
+      if (!c || modalBg.classList.contains('open')) { hideHoverCard(); return; }
+      const blur = state.quizMode ? ' sg-blur' : '';
+      const isExam = !!c.exam && c.exam !== 'B7';
+      hoverCard.style.borderColor = isExam ? 'rgba(251,191,36,0.75)' : c.color;
+      hoverCard.innerHTML = `
+        <div class="sg-hc-head">
+          <div class="sg-hc-ic" style="border-color:${c.color};">${iconSvg(c.icon, 38)}</div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">
+              <span class="sg-badge" style="font-size:9.5px;padding:1px 7px;">ภาพจำ: ${esc(c.sub)}</span>
+              ${isExam ? `<span class="sg-badge amber" style="font-size:9.5px;padding:1px 7px;">ออกสอบ MDCU: ${esc(c.exam)}</span>` : ''}
+            </div>
+            <div class="sg-hc-title">${esc(c.title)}</div>
+          </div>
+        </div>
+        <div class="sg-hc-sec cause"><div class="sg-hc-lbl" style="color:#7dd3fc;">สาเหตุ / โจทย์</div><div>${esc(c.cause)}</div></div>
+        <div class="sg-hc-sec sign"><div class="sg-hc-lbl" style="color:#5eead4;">อาการเด่น &amp; Sign</div><div class="${blur}">${esc(c.sign)}</div></div>
+        <div class="sg-hc-sec trap"><div class="sg-hc-lbl" style="color:#fcd34d;">จุดออกข้อสอบ &amp; กับดัก</div><div class="${blur}">${esc(c.trap)}</div></div>
+        <div class="sg-hc-foot"><span>${esc(c.refLabel || 'B7')}</span><span>คลิกเพื่อเปิด Pop-up / อ่านบทเต็ม</span></div>
+      `;
+      hoverCard.classList.add('show');
+      positionHoverCard(ev);
+    }
+
+    function hideHoverCard() {
+      hoverCard.classList.remove('show');
     }
 
     function openCardModal(id) {
@@ -824,6 +930,7 @@
 
       const cardEl = e.target.closest('[data-card]');
       if (cardEl) {
+        hideHoverCard();
         openCardModal(cardEl.dataset.card);
         return;
       }
@@ -887,10 +994,24 @@
       if (id !== state.hoveredId) {
         state.hoveredId = id;
         const c = D.CARDS.find(x => x.id === id);
-        el('#sgHoverLbl').textContent = c ? `${c.short} · ${c.sub}` : 'คลิกไอคอนโรคบนหัวใจ Ida เพื่อเปิด Pop-up';
+        el('#sgHoverLbl').textContent = c ? `${c.short} · ${c.sub}` : 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
         renderBodyPins();
         container.querySelectorAll('.sg-chip').forEach(ch => ch.classList.toggle('is-hovered', ch.dataset.card === id));
+        if (c) showHoverCard(c, e);
+        else hideHoverCard();
       }
+    });
+
+    container.addEventListener('mousemove', (e) => {
+      if (state.hoveredId) positionHoverCard(e);
+    });
+
+    container.addEventListener('mouseleave', () => {
+      state.hoveredId = null;
+      hideHoverCard();
+      el('#sgHoverLbl').textContent = 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
+      container.querySelectorAll('.sg-chip.is-hovered').forEach(ch => ch.classList.remove('is-hovered'));
+      renderBodyPins();
     });
 
     renderAll();
