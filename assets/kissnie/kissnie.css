@@ -139,10 +139,12 @@ html[data-theme="dark"] .kn-wrap {
 .kn-ov-btn.off { opacity: 0.38; }
 .kn-ov-btn[data-ov="drugs"]    { border-color: rgba(244, 63, 94, 0.45); color: #e11d48; background: rgba(244, 63, 94, 0.1); }
 .kn-ov-btn[data-ov="hormones"] { border-color: rgba(245, 158, 11, 0.55); color: #d97706; background: rgba(245, 158, 11, 0.14); }
+.kn-ov-btn[data-ov="sensors"]  { border-color: rgba(236, 72, 153, 0.55); color: #db2777; background: linear-gradient(90deg, rgba(244,114,182,0.14), rgba(168,85,247,0.14), rgba(56,189,248,0.14)); }
 .kn-ov-btn[data-ov="osm"]      { border-color: rgba(14, 165, 233, 0.45); color: #0284c7; background: rgba(14, 165, 233, 0.1); }
 .kn-ov-btn[data-ov="dz"]       { border-color: rgba(168, 85, 247, 0.45); color: #7c3aed; background: rgba(168, 85, 247, 0.1); }
 html[data-theme="dark"] .kn-ov-btn[data-ov="drugs"]    { color: #fda4af; }
 html[data-theme="dark"] .kn-ov-btn[data-ov="hormones"] { color: #fde047; }
+html[data-theme="dark"] .kn-ov-btn[data-ov="sensors"]  { color: #f9a8d4; }
 html[data-theme="dark"] .kn-ov-btn[data-ov="osm"]      { color: #7dd3fc; }
 html[data-theme="dark"] .kn-ov-btn[data-ov="dz"]       { color: #d8b4fe; }
 
@@ -259,6 +261,45 @@ html[data-theme="dark"] .kn-canvas-wrap {
 
 @keyframes knPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 .kn-pulse { animation: knPulse 1.7s ease-in-out infinite; }
+
+/* Floating Rainbow Sensor Pokémon */
+@keyframes knSensorFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4.5px); }
+}
+.kn-sensor-float { animation: knSensorFloat 3.3s ease-in-out infinite; }
+@keyframes knTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.72); }
+}
+.kn-tw-1 { animation: knTwinkle 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.kn-tw-2 { animation: knTwinkle 2.7s ease-in-out 0.6s infinite; transform-box: fill-box; transform-origin: center; }
+.kn-tw-3 { animation: knTwinkle 2.4s ease-in-out 1.2s infinite; transform-box: fill-box; transform-origin: center; }
+.kn-sensor-hit { cursor: pointer; transition: filter 0.18s ease; }
+.kn-sensor-hit:hover { filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.55)); }
+.kn-sensor-hit.selected { filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.85)); }
+
+.kn-sensor-box {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(236, 72, 153, 0.48);
+  background: linear-gradient(135deg, rgba(244,114,182,0.10), rgba(168,85,247,0.10), rgba(56,189,248,0.10));
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+.kn-sensor-h-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.kn-sensor-h-card {
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: var(--kn-card);
+  font-size: 11.5px;
+}
 
 /* Drug Simulation Readout */
 .kn-sim-box {

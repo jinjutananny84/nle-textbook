@@ -15,7 +15,8 @@
     box: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="11" y1="4" x2="11" y2="20"/>',
     flask: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
     pulse: '<polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/>',
-    star: '<polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5"/>'
+    star: '<polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5"/>',
+    radar: '<circle cx="12" cy="12" r="2.2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/>'
   };
   function ic(name, cls) {
     return `<svg class="kn-ic ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${IC_PATHS[name] || IC_PATHS.kidney}</svg>`;
@@ -121,6 +122,118 @@
     { id: 'anp', name: 'ANP / BNP', poke: 'Milotic', num: '#0350', color: '#0284c7', bg: '#e0f2fe', seg: 'glom',
       reason: 'สง่างามจากหัวใจ — คลาย Afferent เพิ่ม GFR + ต้าน ENaC ขับเกลือ/น้ำเวลาบวม!', where: 'Glomerulus (+ Afferent) · Collecting Duct (− ENaC)' }
   ];
+
+  // 5 Unique Floating Rainbow-Aura Sensor Pokémon (Audino excluded: duplicate of endo-dm)
+  const SENSOR_BODIES = {
+    chingling: '<g transform="rotate(-24 146 72)"><rect x="116" y="48" width="66" height="24" rx="12" fill="#f43f5e"/><rect x="132" y="48" width="24" height="24" fill="#f8fafc"/><ellipse cx="182" cy="52" rx="12" ry="6" fill="#f43f5e" transform="rotate(-18 182 52)"/><ellipse cx="184" cy="60" rx="12" ry="6" fill="#f8fafc"/><ellipse cx="182" cy="68" rx="12" ry="6" fill="#f43f5e" transform="rotate(18 182 68)"/></g><g transform="rotate(24 146 116)"><rect x="118" y="96" width="68" height="24" rx="12" fill="#e11d48"/><rect x="134" y="96" width="24" height="24" fill="#f1f5f9"/><ellipse cx="186" cy="100" rx="12" ry="6" fill="#e11d48" transform="rotate(-18 186 100)"/><ellipse cx="188" cy="108" rx="12" ry="6" fill="#f8fafc"/><ellipse cx="186" cy="116" rx="12" ry="6" fill="#e11d48" transform="rotate(18 186 116)"/></g><circle cx="122" cy="98" r="11" fill="#eab308"/><ellipse cx="52" cy="128" rx="14" ry="8" fill="#facc15" transform="rotate(16 52 128)"/><ellipse cx="122" cy="144" rx="14" ry="8" fill="#eab308" transform="rotate(-14 122 144)"/><ellipse cx="82" cy="156" rx="13" ry="8" fill="#eab308"/><circle cx="94" cy="118" r="38" fill="#facc15"/><circle cx="88" cy="106" r="24" fill="#fef08a" opacity="0.55"/><ellipse cx="114" cy="130" rx="11" ry="7" fill="#334155" transform="rotate(-24 114 130)"/><ellipse cx="76" cy="120" rx="3.4" ry="5.5" fill="#1e293b"/><ellipse cx="98" cy="126" rx="3.4" ry="5.5" fill="#1e293b"/><circle cx="75" cy="118" r="1.2" fill="#fff"/><circle cx="97" cy="124" r="1.2" fill="#fff"/><path d="M82,132 Q87,136 92,133" fill="none" stroke="#854d0e" stroke-width="2.2" stroke-linecap="round"/>',
+    vibrava: '<polygon points="150,74 166,44 176,66 160,84" fill="#15803d" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><polygon points="126,64 128,34 146,52 138,72" fill="#22c55e" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><polygon points="94,104 68,52 106,42 120,86" fill="#22c55e" stroke="#334155" stroke-width="3.2" stroke-linejoin="round"/><polygon points="118,108 158,64 192,78 154,118" fill="#16a34a" stroke="#334155" stroke-width="3.2" stroke-linejoin="round"/><path d="M74,126 Q116,120 156,78" fill="none" stroke="#fef08a" stroke-width="22" stroke-linecap="round"/><polygon points="96,108 74,64 108,56 118,96" fill="#4ade80" stroke="#334155" stroke-width="3" stroke-linejoin="round" opacity="0.92"/><polygon points="116,112 156,74 184,88 148,122" fill="#4ade80" stroke="#334155" stroke-width="3" stroke-linejoin="round" opacity="0.92"/><circle cx="96" cy="108" r="7" fill="#f8fafc"/><circle cx="114" cy="112" r="7" fill="#f8fafc"/><path d="M82,136 L74,154 L84,160 M108,136 L114,158 L126,158 M124,130 L138,150 L148,148" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="64,122 32,116 62,130" fill="#fde047"/><polygon points="68,128 40,144 74,136" fill="#eab308"/><ellipse cx="78" cy="128" rx="22" ry="16" fill="#fef08a"/><circle cx="82" cy="128" r="10.5" fill="#22c55e"/><circle cx="84" cy="128" r="5.5" fill="#0f172a"/><circle cx="81" cy="125" r="2.2" fill="#fff"/>',
+    luvdisc: '<path d="M46,112 C46,102 106,42 138,52 C164,60 166,94 146,112 C166,130 164,164 138,172 C106,182 46,122 46,112 Z" fill="#f472b6"/><path d="M62,102 C82,78 118,54 138,60 C150,64 152,82 142,96 C124,84 94,86 62,102 Z" fill="#fbcfe8" opacity="0.48"/><path d="M46,112 C50,98 68,90 84,96 C92,102 92,122 84,128 C68,134 50,126 46,112 Z" fill="#fce7f3"/><line x1="48" y1="112" x2="60" y2="112" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/><ellipse cx="132" cy="112" rx="9" ry="12" fill="#fce7f3" opacity="0.88"/><ellipse cx="106" cy="108" rx="8.5" ry="11" fill="#0f172a"/><ellipse cx="105" cy="106" rx="3.4" ry="4.5" fill="#fff"/>',
+    dustox: '<polygon points="104,110 24,62 34,116 58,144 96,142" fill="#4ade80"/><polygon points="24,62 36,68 44,114 34,116" fill="#16a34a"/><polygon points="118,110 194,82 178,132 144,150 116,140" fill="#22c55e"/><polygon points="194,82 182,90 168,130 178,132" fill="#15803d"/><ellipse cx="68" cy="102" rx="18" ry="8" fill="none" stroke="#ec4899" stroke-width="5.5" transform="rotate(14 68 102)"/><ellipse cx="76" cy="122" rx="9" ry="3.8" fill="#ec4899"/><ellipse cx="152" cy="116" rx="14" ry="6.5" fill="none" stroke="#ec4899" stroke-width="5" transform="rotate(-14 152 116)"/><ellipse cx="114" cy="114" rx="25" ry="38" fill="#c4b5fd" transform="rotate(24 114 114)"/><path d="M96,122 Q114,132 128,128 M92,134 Q108,144 122,140" fill="none" stroke="#8b5cf6" stroke-width="2.4" opacity="0.65"/><ellipse cx="122" cy="58" rx="8" ry="18" fill="#fde047" transform="rotate(-10 122 58)"/><ellipse cx="152" cy="74" rx="8" ry="17" fill="#facc15" transform="rotate(36 152 74)"/><ellipse cx="110" cy="108" rx="10" ry="13" fill="#fde047" transform="rotate(16 110 108)"/><circle cx="107" cy="104" r="2.6" fill="#0f172a"/><circle cx="114" cy="110" r="2.6" fill="#0f172a"/><circle cx="105" cy="113" r="2.4" fill="#0f172a"/><ellipse cx="136" cy="118" rx="9" ry="11" fill="#facc15" transform="rotate(18 136 118)"/><circle cx="134" cy="115" r="2.4" fill="#0f172a"/><circle cx="140" cy="120" r="2.4" fill="#0f172a"/><path d="M116,124 Q122,132 130,126" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><circle cx="98" cy="136" r="7" fill="#f43f5e"/><circle cx="126" cy="146" r="7" fill="#f43f5e"/>',
+    roselia: '<polygon points="110,32 98,66 122,66" fill="#22c55e"/><polygon points="78,52 94,78 106,66" fill="#4ade80"/><polygon points="142,52 126,78 114,66" fill="#16a34a"/><path d="M96,112 Q74,126 62,112" fill="none" stroke="#bef264" stroke-width="5.5" stroke-linecap="round"/><path d="M124,112 Q146,126 158,112" fill="none" stroke="#bef264" stroke-width="5.5" stroke-linecap="round"/><circle cx="52" cy="104" r="20" fill="#f43f5e"/><circle cx="44" cy="96" r="11" fill="#fb7185"/><circle cx="58" cy="108" r="10" fill="#e11d48"/><circle cx="168" cy="102" r="21" fill="#0ea5e9"/><circle cx="176" cy="96" r="11" fill="#38bdf8"/><circle cx="164" cy="108" r="11" fill="#0284c7"/><ellipse cx="110" cy="144" rx="22" ry="30" fill="#d9f99d"/><path d="M88,120 Q110,114 132,120 Q122,162 110,174 Q94,160 88,120 Z" fill="#22c55e"/><polygon points="110,118 103,146 117,146" fill="#fef08a"/><polygon points="88,116 110,110 104,124" fill="#16a34a"/><polygon points="132,116 110,110 116,124" fill="#16a34a"/><circle cx="110" cy="86" r="23" fill="#d9f99d"/><path d="M88,78 Q110,58 132,78 L122,86 L110,74 L98,86 Z" fill="#22c55e"/><path d="M95,92 Q100,96 105,92 M115,92 Q120,96 125,92" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><path d="M106,100 Q110,103 114,100" fill="none" stroke="#4d7c0f" stroke-width="1.8" stroke-linecap="round"/>'
+  };
+
+  const SENSORS = [
+    {
+      id: 'chingling', poke: 'Chingling', num: '#0433', name: 'Macula Densa (Chemoreceptor)', short: 'Macula Densa',
+      primarySeg: 'tal', mapX: 590, mapY: 112,
+      site: 'ปลาย TAL / ต้น DCT ที่ชิดกับ Glomerulus (JGA)',
+      detects: 'ตรวจจับ NaCl ↓ ในน้ำปัสสาวะที่ไหลผ่าน (ผ่าน NKCC2) — กระดิ่งสั่นเตือนเมื่อเกลือมาถึงน้อย',
+      hormones: [
+        { name: 'Renin (Jirachi)', role: 'หลั่ง Prostaglandin → กระตุ้น JGA หลั่ง Renin เปิดระบบ RAAS' },
+        { name: 'Angiotensin II (Rayquaza)', role: 'หด Efferent เพื่อคง GFR + กระตุ้น Aldosterone เก็บเกลือ' }
+      ],
+      effect: 'เพิ่มการหลั่ง Renin + คลาย Afferent (Tubuloglomerular Feedback) ให้เลือดเข้าไตมากขึ้น',
+      clinical: 'Loop Diuretic (Furosemide) บล็อก NKCC2 ที่ Macula Densa ด้วย → หลอกให้ไตคิดว่า NaCl ต่ำ → Renin พุ่ง'
+    },
+    {
+      id: 'vibrava', poke: 'Vibrava', num: '#0329', name: 'JG Cells (Renal Baroreceptor)', short: 'JG Baroreceptor',
+      primarySeg: 'glom', mapX: 110, mapY: 162,
+      site: 'ผนังหลอดเลือดขาเข้า Afferent Arteriole (JGA)',
+      detects: 'ตรวจจับแรงยืด/ความดันเลือดขาเข้าตก (BP ↓) และรับสัญญาณ Sympathetic (β₁)',
+      hormones: [
+        { name: 'Renin (Jirachi)', role: 'หลั่ง Renin เข้ากระแสเลือดทันทีเพื่อเปลี่ยน Angiotensinogen → Ang I' },
+        { name: 'Aldosterone (Groudon)', role: 'ปลายทาง RAAS: เก็บ Na⁺ เข้าเลือดดึงความดันขึ้น' }
+      ],
+      effect: 'เปิดระบบ RAAS เต็มรูปแบบเพื่อกู้ความดันเลือด (BP ↑) และคง GFR',
+      clinical: 'Renal Artery Stenosis (หลอดเลือดไตตีบ) → Vibrava เข้าใจว่า BP ตกตลอด → Secondary Hyperaldosteronism + HTN'
+    },
+    {
+      id: 'luvdisc', poke: 'Luvdisc', num: '#0370', name: 'Atrial Stretch Receptor (หัวใจ)', short: 'Atrial Stretch',
+      primarySeg: 'glom', mapX: 196, mapY: 54,
+      site: 'หัวใจห้องบนขวา (Atrium) → ส่งสัญญาณตรงมาที่ Glomerulus & CD',
+      detects: 'ตรวจจับผนังหัวใจถูกยืดจากภาวะน้ำเกิน / Volume Overload (Stretch ↑)',
+      hormones: [
+        { name: 'ANP / BNP (Milotic)', role: 'หลั่งจากหัวใจเพื่อต้าน RAAS และเร่งขับเกลือ + น้ำทิ้ง' }
+      ],
+      effect: 'คลาย Afferent เพิ่ม GFR + ยับยั้ง ENaC ที่ CD + กดการหลั่ง Renin & Aldosterone',
+      clinical: 'ใน Heart Failure ค่า BNP/NT-proBNP พุ่งสูงเพราะผนังหัวใจถูกยืดหนัก'
+    },
+    {
+      id: 'dustox', poke: 'Dustox', num: '#0269', name: 'Peritubular O₂ Sensor (Hypoxia)', short: 'Peritubular O₂',
+      primarySeg: 'pct', mapX: 342, mapY: 164,
+      site: 'Peritubular Interstitial Cells ข้าง PCT (Renal Cortex)',
+      detects: 'ตรวจจับภาวะขาดออกซิเจน (Hypoxia / O₂ ↓ / ซีด) ผ่านกลไก HIF-2α',
+      hormones: [
+        { name: 'Erythropoietin (EPO)', role: 'ส่งสัญญาณไปไขกระดูกให้เร่งสร้างเม็ดเลือดแดง (RBC ↑)' }
+      ],
+      effect: 'เพิ่มการสร้างเม็ดเลือดแดงเพื่อนำออกซิเจนกลับมาเลี้ยงไตและร่างกาย',
+      clinical: 'ใน CKD เซลล์นี้ถูกทำลาย → ขาด EPO → เกิด Normocytic Anemia (ต้องฉีด EPO ทดแทน)'
+    },
+    {
+      id: 'roselia', poke: 'Roselia', num: '#0315', name: 'Osmoreceptor (ฟ้า) & CaSR (แดง)', short: 'Osm & CaSR',
+      primarySeg: 'cd', mapX: 836, mapY: 228,
+      site: 'Hypothalamus → CD (ดอกฟ้า) · Parathyroid & TAL Basolateral (ดอกแดง)',
+      detects: 'ถือ 2 ดอก: ดอกฟ้าตรวจ Serum Osm ↑ (>285) · ดอกแดงตรวจ Serum Ca²⁺ เปลี่ยนแปลง',
+      hormones: [
+        { name: 'ADH (Kyogre)', role: 'ดอกฟ้า (Osm ↑) → หลั่ง ADH เปิด AQP2 ดูดน้ำที่ Collecting Duct' },
+        { name: 'PTH (Absol) & Calcitriol', role: 'ดอกแดง (Ca²⁺ ↓) → หลั่ง PTH ดูด Ca²⁺ ที่ DCT + สร้าง Vit D ที่ PCT' }
+      ],
+      effect: 'คุมสมดุลความเข้มข้นน้ำ (Osm) และระดับแคลเซียม (Ca²⁺) คู่กัน',
+      clinical: 'ถ้า Ca²⁺ สูงเกิน → CaSR ที่ TAL สั่งหยุดดูด Ca²⁺ เพื่อขับทิ้ง · ถ้า Osm สูงแต่ขาด ADH = Central DI'
+    }
+  ];
+  const SENSOR_BY_ID = Object.fromEntries(SENSORS.map(s => [s.id, s]));
+  const SEG_SENSORS = {
+    glom: [{ id: 'vibrava', x: 425, y: 88 }, { id: 'luvdisc', x: 425, y: 245 }],
+    pct:  [{ id: 'dustox',  x: 425, y: 245 }],
+    tdl:  [],
+    tal:  [{ id: 'chingling', x: 425, y: 84 }, { id: 'roselia', x: 425, y: 232 }],
+    dct:  [{ id: 'chingling', x: 425, y: 84 }],
+    cd:   [{ id: 'roselia', x: 425, y: 250 }, { id: 'luvdisc', x: 425, y: 84 }]
+  };
+
+  function renderSensorFloatingSVG(id, cx, cy, scale, isSelected, isDark, uidPrefix, clickAttr) {
+    const s = SENSOR_BY_ID[id];
+    if (!s) return '';
+    const uid = (uidPrefix || 'rb') + '_' + id + '_' + Math.round(cx);
+    const attr = clickAttr || `data-pick-sensor="${id}"`;
+    return `<g class="kn-sensor-hit ${isSelected ? 'selected' : ''}" ${attr} transform="translate(${cx},${cy})">
+      <defs>
+        <radialGradient id="${uid}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#fef08a" stop-opacity="${isDark ? 0.65 : 0.72}"/>
+          <stop offset="32%"  stop-color="#f472b6" stop-opacity="${isDark ? 0.45 : 0.48}"/>
+          <stop offset="58%"  stop-color="#a855f7" stop-opacity="${isDark ? 0.34 : 0.36}"/>
+          <stop offset="80%"  stop-color="#38bdf8" stop-opacity="${isDark ? 0.24 : 0.28}"/>
+          <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="kn-sensor-float">
+        <circle cx="0" cy="0" r="${56 * scale}" fill="url(#${uid})"/>
+        <circle cx="0" cy="0" r="${40 * scale}" fill="url(#${uid})" opacity="0.72"/>
+        <g pointer-events="none">
+          <path class="kn-tw-1" transform="translate(${-36 * scale},${-26 * scale}) scale(${0.62 * scale})" d="M0,-10 L2.8,-2.8 L10,0 L2.8,2.8 L0,10 L-2.8,2.8 L-10,0 L-2.8,-2.8 Z" fill="#fef08a"/>
+          <path class="kn-tw-2" transform="translate(${34 * scale},${-22 * scale}) scale(${0.55 * scale})" d="M0,-10 L2.8,-2.8 L10,0 L2.8,2.8 L0,10 L-2.8,2.8 L-10,0 L-2.8,-2.8 Z" fill="#f9a8d4"/>
+          <path class="kn-tw-3" transform="translate(${38 * scale},${20 * scale}) scale(${0.60 * scale})" d="M0,-10 L2.8,-2.8 L10,0 L2.8,2.8 L0,10 L-2.8,2.8 L-10,0 L-2.8,-2.8 Z" fill="#7dd3fc"/>
+          <path class="kn-tw-2" transform="translate(${-32 * scale},${22 * scale}) scale(${0.50 * scale})" d="M0,-10 L2.8,-2.8 L10,0 L2.8,2.8 L0,10 L-2.8,2.8 L-10,0 L-2.8,-2.8 Z" fill="#6ee7b7"/>
+          <circle class="kn-tw-1" cx="${4 * scale}" cy="${-38 * scale}" r="${2.4 * scale}" fill="#ffffff"/>
+          <circle class="kn-tw-3" cx="${-42 * scale}" cy="${-2 * scale}" r="${2.0 * scale}" fill="#fde047"/>
+        </g>
+        <g transform="translate(${-46 * scale},${-46 * scale}) scale(${0.42 * scale})">${SENSOR_BODIES[id]}</g>
+      </g>
+      <rect x="-46" y="${35 * scale}" width="92" height="16" rx="8" fill="${isSelected ? '#f59e0b' : (isDark ? 'rgba(9,13,22,0.88)' : 'rgba(15,23,42,0.88)')}" stroke="${isSelected ? '#fef08a' : 'rgba(255,255,255,0.28)'}" stroke-width="1.2"/>
+      <text x="0" y="${35 * scale + 11}" text-anchor="middle" font-size="9" font-weight="800" fill="${isSelected ? '#0f172a' : '#ffffff'}">${s.short}</text>
+    </g>`;
+  }
 
   function ionCircleSVG(ionId, cx, cy, isDark) {
     const m = ION_MONS[ionId];
@@ -403,7 +516,7 @@
     return (isDark ? dark : light)[type] || (isDark ? dark.channel : light.channel);
   }
 
-  function renderTubuleSVG(seg, activeDrugId, isDark) {
+  function renderTubuleSVG(seg, activeDrugId, activeSensorId, isDark) {
     const simDrug = seg.drugs.find(d => d.id === activeDrugId) || null;
     const hasPara = seg.channels.some(c => c.wall === 'para');
     const H = hasPara ? 375 : 325;
@@ -466,6 +579,8 @@
     });
 
     const drugsSVG = seg.drugs.map(d => drugHeartSVG(d, d.x, d.y, activeDrugId === d.id, isDark)).join('');
+    const segSensors = SEG_SENSORS[seg.id] || [];
+    const sensorsSVG = segSensors.map(sp => renderSensorFloatingSVG(sp.id, sp.x, sp.y, 0.88, activeSensorId === sp.id, isDark, 'tub')).join('');
     return `<svg viewBox="0 0 820 ${H}">
       <rect x="12" y="14" width="236" height="${H - 28}" rx="18" fill="${p.lumenFill}" stroke="${p.lumenStroke}" stroke-width="2.5"/>
       <text x="130" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="${p.lumenTxt}">${seg.lumenNote}</text>
@@ -480,6 +595,7 @@
       <text x="576" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="${p.basoTxt}">BASOLATERAL (ฝั่งเลือด)</text>
       ${chSVG}
       ${drugsSVG}
+      ${sensorsSVG}
     </svg>`;
   }
 
@@ -568,6 +684,10 @@
         ${mapStarPin('pth', 'PTH (DCT)', 'dct', 756, 166)}
         ${mapStarPin('aldo', 'Aldosterone', 'cd', 918, 224)}
         ${mapStarPin('adh', 'ADH (AQP2)', 'cd', 918, 304)}
+      </g>` : ''}
+
+      ${overlays.sensors !== false ? `<g>
+        ${SENSORS.map(s => renderSensorFloatingSVG(s.id, s.mapX, s.mapY, 0.96, false, isDark, 'map', `data-map-sensor="${s.id}" data-map-seg="${s.primarySeg}"`)).join('')}
       </g>` : ''}
 
       ${overlays.dz ? `<g>
@@ -761,10 +881,11 @@
       tab: o.focusTab || saved.tab || 'map',
       seg: o.focusSeg || saved.seg || 'tal',
       drugSim: saved.drugSim || null,
+      sensorId: saved.sensorId || null,
       drugFilter: saved.drugFilter || 'all',
       raas: saved.raas || 'none',
       dy: saved.dy || 'diarrhea',
-      overlays: Object.assign({ drugs: true, hormones: true, osm: true, dz: true }, saved.overlays || {})
+      overlays: Object.assign({ drugs: true, hormones: true, sensors: true, osm: true, dz: true }, saved.overlays || {})
     };
     saveUI(ui);
 
@@ -781,6 +902,7 @@
       const dark = isDarkNow();
       const seg = SEGMENTS[ui.seg] || SEGMENTS.tal;
       const simDrug = seg.drugs.find(d => d.id === ui.drugSim) || null;
+      const activeSensor = ui.sensorId ? SENSOR_BY_ID[ui.sensorId] : null;
       const curRaas = RAAS_DRUGS.find(d => d.id === ui.raas) || RAAS_DRUGS[0];
       const curDY = DY_CASES.find(c => c.id === ui.dy) || DY_CASES[1];
 
@@ -790,12 +912,13 @@
           <div class="kn-bar">
             <div class="kn-ov-group">
               <span style="font-size:11.5px;font-weight:700;color:var(--kn-muted)">Layer แผนที่:</span>
-              <button type="button" class="kn-ov-btn ${ui.overlays.drugs ? '' : 'off'}" data-ov="drugs">${ic('heart')} ยาขับปัสสาวะ</button>
+              <button type="button" class="kn-ov-btn ${ui.overlays.sensors !== false ? '' : 'off'}" data-ov="sensors">${ic('radar')} Sensor (แสงรุ้ง)</button>
               <button type="button" class="kn-ov-btn ${ui.overlays.hormones !== false ? '' : 'off'}" data-ov="hormones">${ic('star')} ฮอร์โมน (ดาว)</button>
+              <button type="button" class="kn-ov-btn ${ui.overlays.drugs ? '' : 'off'}" data-ov="drugs">${ic('heart')} ยาขับปัสสาวะ</button>
               <button type="button" class="kn-ov-btn ${ui.overlays.osm ? '' : 'off'}" data-ov="osm">${ic('drop')} Osmolality</button>
               <button type="button" class="kn-ov-btn ${ui.overlays.dz ? '' : 'off'}" data-ov="dz">${ic('steth')} โรคพังตรงไหน</button>
             </div>
-            <span style="font-size:11.5px;color:var(--kn-muted)">คลิกด่านบน Nephron เพื่อดูกราฟิกท่อเซลล์</span>
+            <span style="font-size:11.5px;color:var(--kn-muted)">คลิกด่านหรือ Sensor บน Nephron เพื่อดูรายละเอียด</span>
           </div>
 
           <div class="kn-sky">
@@ -826,11 +949,32 @@
 
             <div class="kn-canvas-wrap">
               <div class="kn-canvas-hint">
-                <span>คลิกที่กรอบหัวใจยา หรือกรอบดาวฮอร์โมน บนภาพท่อเพื่อจำลองผลเลือด-ปัสสาวะ</span>
-                <span>วงกลม = ไอออน · หัวใจ = ยา · ดาว = ฮอร์โมน</span>
+                <span>คลิกที่ <strong>Sensor (แสงรุ้ง)</strong> · <strong>กรอบหัวใจยา</strong> · <strong>กรอบดาวฮอร์โมน</strong> บนภาพท่อเพื่อดูกลไก</span>
+                <span>วงกลม = ไอออน · หัวใจ = ยา · ดาว = ฮอร์โมน · ลอยแสงรุ้ง = Sensor</span>
               </div>
-              ${renderTubuleSVG(seg, ui.drugSim, dark)}
+              ${renderTubuleSVG(seg, ui.drugSim, ui.sensorId, dark)}
             </div>
+
+            ${activeSensor ? `
+              <div class="kn-sensor-box">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <svg viewBox="-65 -65 130 130" width="64" height="64" style="flex-shrink:0">${renderSensorFloatingSVG(activeSensor.id, 0, -4, 0.9, false, dark, 'box', '')}</svg>
+                    <div>
+                      <div style="font-weight:800;font-size:13.5px">${ic('radar')} ${activeSensor.name} <span class="kn-badge">${activeSensor.poke} ${activeSensor.num}</span></div>
+                      <div style="font-size:11.5px;color:var(--kn-muted)"><strong>ตำแหน่ง:</strong> ${activeSensor.site}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="kn-btn-sec" data-clear-sensor="1">ปิด</button>
+                </div>
+                <div style="margin-bottom:6px"><strong>ตรวจจับ:</strong> ${activeSensor.detects}</div>
+                <div style="font-weight:800;font-size:12px;color:#f59e0b">${ic('star')} กระตุ้นฮอร์โมน:</div>
+                <div class="kn-sensor-h-grid">
+                  ${activeSensor.hormones.map(h => `<div class="kn-sensor-h-card"><div style="font-weight:800;color:#f59e0b">${ic('star')} ${h.name}</div><div style="color:var(--kn-muted);margin-top:2px">${h.role}</div></div>`).join('')}
+                </div>
+                <div style="font-size:12px"><strong>จุดสอบ / คลินิก:</strong> ${activeSensor.clinical}</div>
+              </div>
+            ` : ''}
 
             ${simDrug ? `
               <div class="kn-sim-box ${simDrug.kind === 'enhance' ? 'enhance' : ''}">
@@ -1011,6 +1155,32 @@
       } else if (ui.tab === 'dex') {
         bodyHtml = `
           <div class="kn-card">
+            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('radar')} Renal Sensor-Mon (ตัวลอยแสงสีรุ้ง + ดาวล้อมรอบ · 5 ตัว)</h2>
+            <p class="kn-subtxt" style="margin-bottom:12px">ตัวตรวจจับสิ่งเร้าในไต (ไม่ซ้ำกับ Pokedrug 100%) — กดเพื่อกระโดดไปดูตำแหน่งและฮอร์โมนที่กระตุ้นบนท่อ</p>
+            <div class="kn-dex-grid">
+              ${SENSORS.map(s => `
+                <div class="kn-dex-card">
+                  <div class="kn-dex-stage" style="display:flex;align-items:center;justify-content:center;width:78px;height:78px">
+                    <svg viewBox="-65 -65 130 130" style="width:74px;height:74px">${renderSensorFloatingSVG(s.id, 0, -4, 0.92, false, dark, 'dex', '')}</svg>
+                  </div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">
+                      <span class="kn-badge">${s.short}</span>
+                      <strong style="font-size:12.5px">${s.poke}</strong>
+                      <span style="font-size:10.5px;color:var(--kn-muted)">${s.num}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--kn-muted);margin-bottom:4px">${s.detects}</div>
+                    <div style="font-size:11px;padding-top:4px;border-top:1px solid var(--kn-border);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span><strong>กระตุ้น:</strong> ${s.hormones.map(h => h.name.split(' ')[0]).join(' · ')}</span>
+                      <button type="button" class="kn-mini-btn pri" data-map-sensor="${s.id}" data-map-seg="${s.primarySeg}">ดูบนท่อ ${ic('ext')}</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="kn-card">
             <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('star')} Gen 3 Hormone-Mon Cast (กรอบดาว · 6 ตัว)</h2>
             <p class="kn-subtxt" style="margin-bottom:12px">ฮอร์โมนไตและระบบ RAAS ในกรอบดาวสีทอง (Weather Trio: Rayquaza = Ang II · Groudon = Aldosterone · Kyogre = ADH)</p>
             <div class="kn-dex-grid">
@@ -1103,6 +1273,14 @@
       });
       const clr = container.querySelector('[data-clear-sim]');
       if (clr) clr.onclick = () => { ui.drugSim = null; saveUI(ui); draw(); };
+      container.querySelectorAll('[data-pick-sensor]').forEach(el => {
+        el.onclick = () => { const id = el.dataset.pickSensor; ui.sensorId = (ui.sensorId === id) ? null : id; saveUI(ui); draw(); };
+      });
+      container.querySelectorAll('[data-map-sensor]').forEach(el => {
+        el.onclick = () => { ui.tab = 'map'; ui.seg = el.dataset.mapSeg || 'tal'; ui.sensorId = el.dataset.mapSensor; ui.drugSim = null; saveUI(ui); draw(); };
+      });
+      const clrS = container.querySelector('[data-clear-sensor]');
+      if (clrS) clrS.onclick = () => { ui.sensorId = null; saveUI(ui); draw(); };
       container.querySelectorAll('[data-dflt]').forEach(b => {
         b.onclick = () => { ui.drugFilter = b.dataset.dflt; saveUI(ui); draw(); };
       });
