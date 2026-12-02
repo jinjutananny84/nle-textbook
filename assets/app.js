@@ -3497,7 +3497,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v206</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v207</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6294,6 +6294,7 @@
         ${unpubList.length ? `<button type="button" class="btn primary" id="owPubAll"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ทั้งหมด (${unpubList.length})</button>` : ''}
         <button type="button" class="btn" id="owCopyList">📋 คัดลอกรายการ Unpublished</button>
         <button type="button" class="btn" id="owAnnPreview">🎉 ดูตัวอย่างป๊อปอัปฟีเจอร์ใหม่</button>
+        <button type="button" class="btn" id="owCheerPreview">🫀 ดูตัวอย่างป๊อปอัปให้กำลังใจ</button>
       </div>
       ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
       ${needRules ? `<div class="owner-rules">
@@ -6307,6 +6308,8 @@
       </div>`;
     const annPv = $('#owAnnPreview', view);
     if (annPv) annPv.onclick = () => showFeatureAnnounce(FEATURE_ANNOUNCE[0], true);
+    const chPv = $('#owCheerPreview', view);
+    if (chPv) chPv.onclick = () => showExamCheer(true);
     const pvBtn = $('#owPreviewBtn', view);
     if (pvBtn) pvBtn.onclick = () => { _friendPreview = !_friendPreview; notifyOwnerUI(); vOwner(); };
     const cpRules = $('#owCopyRules', view);
@@ -6449,6 +6452,119 @@
       showFeatureAnnounce(a, false);
     }, 2200);
   }
+  /* 💗 ป๊อปอัปให้กำลังใจก่อนสอบ — 2 หน้า: "มีอัปเดตใหม่" → กดยืนยัน → "คุณเก่งที่สุดในโลก"
+     ขึ้นครั้งเดียวต่อคน (S.featSeen) · หยุดขึ้นเองหลัง EXAM_CHEER.until */
+  var EXAM_CHEER = { key: 'exam-cheer-2026-12', until: new Date('2026-12-05T00:00:00+07:00').getTime(),
+    mons: ['cns-pcm', 'amoxi', 'vanco', 'mero-imi', 'cns-ssri'] };
+  var _ecTimer = 0;
+  function showExamCheer(preview) {
+    if (_faOpen) return;
+    _faOpen = true;
+    const a = EXAM_CHEER;
+    const PA = window.PHARMAMON_ART, PD = window.PHARMAMON_DATA;
+    const mons = a.mons.map(id => PD && PD.byId && PD.byId[id]).filter(Boolean);
+    const mon = (d, cls) => PA ? `<button type="button" class="ec-mon ${cls}" aria-label="น้อง ${esc(d.name || '')}">${PA.renderPharmamonSVG(d, { showEmblems: false })}</button>` : '';
+    const trio = mons.slice(1, 4);
+    const ov = document.createElement('div');
+    ov.className = 'fa-ov ec-ov';
+    ov.innerHTML = `<div class="fa-card ec-card" role="dialog" aria-modal="true" aria-labelledby="ecT1">
+        <button type="button" class="fa-x" aria-label="ปิด" data-ec="close"><svg viewBox="0 0 24 24">${FA_IC.close}</svg></button>
+        <section class="ec-page ec-p1">
+          <div class="fa-stage ec-stage" aria-hidden="true"><i class="fa-sun"></i><i class="fa-g g1"></i><i class="fa-g g2"></i><i class="fa-g g3"></i><i class="fa-g g4"></i><i class="fa-g g5"></i>
+            <div class="ec-box"><i class="ec-lid"></i><i class="ec-bow"></i><span class="ec-badge">1</span></div>
+            ${trio.map((d, i) => `<div class="fa-mon fa-mon-${i} ec-peek">${PA ? PA.renderPharmamonSVG(d, { showEmblems: false }) : ''}</div>`).join('')}<i class="fa-floor"></i></div>
+          <div class="fa-body">
+            <p class="fa-kicker">${preview ? 'ตัวอย่าง (เจ้าของ) · ' : ''}แจ้งเตือนระบบ</p>
+            <h2 id="ecT1">มีอัปเดตใหม่</h2>
+            <p class="fa-tag">อัปเดตสำคัญ 1 รายการ สำหรับคุณโดยเฉพาะ<br>กดยืนยันเพื่อติดตั้งก่อนเข้าห้องสอบ</p>
+            <div class="ec-file"><span class="ec-fic"><svg viewBox="0 0 24 24">${FA_IC.spark}</svg></span><div><b>กำลังใจก่อนสอบ.pkg</b><small>ขนาด: ใหญ่มาก · ผู้ส่ง: เพื่อน ๆ ทุกคน</small></div></div>
+            <div class="ec-prog" aria-live="polite"><i class="ec-bar"><b></b></i><span class="ec-step">เตรียมติดตั้ง…</span></div>
+            <div class="fa-act"><button type="button" class="fa-go ec-ok" data-ec="ok">ยืนยัน</button></div>
+          </div>
+        </section>
+        <section class="ec-page ec-p2" hidden>
+          <div class="fa-stage ec-stage ec-stage2" aria-hidden="false"><i class="fa-sun"></i><div class="ec-burst" aria-hidden="true"></div>
+            <div class="ec-row">${mons.map((d, i) => mon(d, 'ec-m' + i)).join('')}</div><i class="fa-floor"></i></div>
+          <div class="fa-body">
+            <p class="fa-kicker ec-done"><svg viewBox="0 0 24 24">${FA_IC.check}</svg> ติดตั้งสำเร็จ 100%</p>
+            <h2 id="ecT2">ยืนยันว่าคุณ<br><span class="ec-best">เก่งที่สุดในโลก</span></h2>
+            <p class="ec-msg">สู้ ๆ กับการสอบนะ<br>ไม่ว่าจะเป็นยังไง ทำดีที่สุดแล้ว<br><b>เก่งมาก</b></p>
+            <p class="ec-hint">แตะน้อง ๆ ด้านบนเพื่อรับกำลังใจเพิ่ม <span class="ec-count"></span></p>
+            <div class="fa-act"><button type="button" class="fa-go" data-ec="close">ไปลุยกันเลย</button></div>
+          </div>
+        </section>
+      </div>`;
+    let taps = 0, busy = false;
+    const burst = (host, n, x, y) => {
+      for (let i = 0; i < n; i++) {
+        const h = document.createElement('i');
+        h.className = 'ec-heart' + (i % 3 === 0 ? ' gold' : i % 3 === 1 ? ' teal' : '');
+        const ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 90;
+        h.style.left = x + 'px'; h.style.top = y + 'px';
+        h.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+        h.style.setProperty('--dy', Math.sin(ang) * dist - 40 + 'px');
+        h.style.setProperty('--s', (0.6 + Math.random() * 0.8).toFixed(2));
+        h.style.animationDelay = (Math.random() * 0.15).toFixed(2) + 's';
+        host.appendChild(h);
+        setTimeout(() => h.remove(), 1500);
+      }
+    };
+    const close = () => {
+      if (!_faOpen) return;
+      _faOpen = false;
+      document.removeEventListener('keydown', onKey);
+      if (!preview) faMarkSeen(a, busy ? 'install' : 'close');
+      ov.classList.add('out');
+      setTimeout(() => ov.remove(), 260);
+    };
+    const install = () => {
+      if (busy) return; busy = true;
+      const p1 = $('.ec-p1', ov), btn = $('.ec-ok', ov), bar = $('.ec-bar b', ov), stp = $('.ec-step', ov);
+      p1.classList.add('installing'); btn.disabled = true; btn.textContent = 'กำลังติดตั้ง…';
+      const steps = ['โหลดความเก่ง… 32%', 'เติมกำลังใจ… 68%', 'ติดตั้งความมั่นใจ… 100%'];
+      steps.forEach((t, i) => setTimeout(() => { stp.textContent = t; bar.style.width = [32, 68, 100][i] + '%'; }, 120 + i * 620));
+      setTimeout(() => {
+        p1.hidden = true;
+        const p2 = $('.ec-p2', ov); p2.hidden = false;
+        requestAnimationFrame(() => p2.classList.add('in'));
+        const st = $('.ec-stage2', ov), r = st.getBoundingClientRect();
+        burst($('.ec-burst', ov), 26, r.width / 2, r.height * 0.55);
+        const go = $('.ec-p2 .fa-go', ov); if (go) go.focus({ preventScroll: true });
+      }, 120 + steps.length * 620 + 250);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', e => {
+      const m = e.target.closest('.ec-mon');
+      if (m) {
+        m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop');
+        const st = $('.ec-stage2', ov).getBoundingClientRect(), mr = m.getBoundingClientRect();
+        burst($('.ec-burst', ov), 9, mr.left - st.left + mr.width / 2, mr.top - st.top + mr.height * 0.35);
+        taps++;
+        const c = $('.ec-count', ov);
+        if (c) c.textContent = '+' + taps + (taps >= 10 ? ' · เก่งขึ้นอีกแล้ว!' : '');
+        return;
+      }
+      const b = e.target.closest('[data-ec]');
+      if (b) { if (b.dataset.ec === 'ok') install(); else close(); }
+      else if (e.target === ov && !busy) close();
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => ov.classList.add('in'));
+    const ok = $('.ec-ok', ov); if (ok) ok.focus({ preventScroll: true });
+  }
+  function maybeExamCheer() {
+    clearTimeout(_ecTimer);
+    _ecTimer = setTimeout(() => {
+      const a = EXAM_CHEER;
+      if (_faOpen || Date.now() > a.until || faSeen(a)) return;
+      const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
+      if (st && (st.status === 'connecting' || st.status === 'syncing')) { maybeExamCheer(); return; }
+      if (location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') return;
+      showExamCheer(false);
+    }, 1600);
+  }
+  maybeExamCheer();
   maybeFeatureAnnounce();
   notifyOwnerUI();
   if (window.NLE_SYNC) {
@@ -6477,11 +6593,13 @@
       },
       onFlagsChange: () => {
         notifyOwnerUI();
+        maybeExamCheer();
         maybeFeatureAnnounce();
         if (INDEX && location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') vOwner();
       },
       onChange: st => {
         syncOwnerPreview(st);
+        maybeExamCheer();
         maybeFeatureAnnounce();
         updateAuthBtn(st);
         const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
