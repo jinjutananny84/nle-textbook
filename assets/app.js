@@ -4834,6 +4834,31 @@
     }
     return out.length ? `<div class="sv-explore"><small class="sv-ex-h">ดูเป็นภาพต่อ</small><div class="sv-ex-row">${out.join('')}</div></div>` : '';
   }
+  // 🐾 mascot ต่อหมวด (14 หมวด) — Antigravity วาดใน window.SURVIVAL_ART.mascot(cat, {dark}) · ยังไม่มีใช้ไอคอนลายเส้นเดิมแทน
+  const SV_CATS = {
+    nerve: { th: 'ประสาท', ic: 'brain', c: '#8b7cf6' }, heart: { th: 'หัวใจ', ic: 'heart', c: '#f43f5e' }, lung: { th: 'ปอด', ic: 'cloud', c: '#38bdf8' },
+    kidney: { th: 'ไต', ic: 'kissnie', c: '#14b8a6' }, gut: { th: 'ทางเดินอาหาร', ic: 'carrot', c: '#f59e0b' }, hormone: { th: 'ฮอร์โมน', ic: 'sun', c: '#eab308' },
+    bone: { th: 'กระดูก/กล้ามเนื้อ', ic: 'bone', c: '#94a3b8' }, skin: { th: 'ผิวหนัง', ic: 'coral', c: '#fb7185' }, repro: { th: 'สืบพันธุ์', ic: 'flower', c: '#ec4899' },
+    embryo: { th: 'Embryo', ic: 'sprout', c: '#84cc16' }, drug: { th: 'ยา', ic: 'pill', c: '#a855f7' }, bug: { th: 'เชื้อ', ic: 'bug', c: '#22c55e' },
+    tumor: { th: 'เนื้องอก', ic: 'target', c: '#ef4444' }, care: { th: 'Holistic', ic: 'users', c: '#10b981' }
+  };
+  const SV_CH_CAT = { b3: 'nerve', b4: 'skin', b5: 'bone', b6: 'lung', b7: 'heart', b8: 'gut', b9: 'kidney', b10: 'hormone', plo8: 'care', 'kt-embryo': 'embryo', 'kt-repro': 'repro', 'kt-msk': 'bone', 'kt-parasit': 'bug', 'kt-rs': 'lung' };
+  function svCat(chId, s) {
+    const t = (s.title || '') + ' ' + s.kw.join(' ');
+    if (chId === 'plo8') { const m = /\b(B\d+)\b/.exec(s.title || ''); const map = { B3: 'nerve', B4: 'skin', B6: 'lung', B7: 'heart', B8: 'gut', B9: 'kidney', B10: 'repro', B11: 'hormone', B5: 'bone', B2: 'bug' }; if (m && map[m[1]]) return map[m[1]]; }
+    if (/^(ยา|ตารางยา)|ยา[^ก-๙]*$|pharmac|drug|antibiot|diuretic|antipsych|antidepress|DMARD|NSAID|ยาเบาหวาน|ยาลด|ยากัน|ยาที่|ยารักษา|ยา ACS/i.test(s.title || '')) return 'drug';
+    if (/เนื้องอก|tumor|tumour|cancer|มะเร็ง|neoplasm|carcinoma|polyp/i.test(s.title || '')) return 'tumor';
+    if (/embryo|congenital|CHD|neural crest|ทารก|แต่กำเนิด|DSD|Müllerian/i.test(s.title || '') && chId !== 'kt-embryo') return 'embryo';
+    if (chId !== 'kt-parasit' && /ติดเชื้อ|infection|bacteria|แบคทีเรีย|virus|viral|ไวรัส|fung|เชื้อรา|parasit|พยาธิ|protozoa|helminth|meningitis|pneumonia|tubercul|วัณโรค|syphilis|scabies|ตกขาว|endocarditis/i.test(s.title || '') || /\b(TORCH|STD|STI)\b/.test(s.title || '')) return 'bug';
+    return SV_CH_CAT[chId] || (/hormone|thyroid|adrenal|DM\b/i.test(t) ? 'hormone' : 'care');
+  }
+  function svMascot(cat, dark) {
+    const C = SV_CATS[cat] || SV_CATS.care;
+    if (window.SURVIVAL_ART && typeof window.SURVIVAL_ART.mascot === 'function') {
+      try { const m = window.SURVIVAL_ART.mascot(cat, { dark }); if (m) return `<span class="sv-mascot" title="${esc(C.th)}">${m}</span>`; } catch (e) {}
+    }
+    return `<span class="sv-mascot sv-mascot-fb" style="--mc:${C.c}" title="${esc(C.th)}">${ic(C.ic)}</span>`;
+  }
   function svHeat(s) {
     const m = /(\d+)\s*\/\s*(\d+)/.exec(s.freq || '');
     if (m) return Math.min(6, +m[1]);
@@ -4897,7 +4922,8 @@
       const tr = svTraps(s);
       const vis = showFig ? VIS[s.no] : [];
       const isDone = !!done[cur + ':' + s.no];
-      return `<article class="sv-box${isDone ? ' done' : ''}" id="sv-b${s.no}"><h3><a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}<button class="sv-done" data-d="${s.no}" aria-pressed="${isDone}" title="ติ๊กเมื่อจำกล่องนี้ได้แล้ว">${isDone ? '✓ จำแล้ว' : 'จำแล้ว?'}</button></h3>`
+      const cat = svCat(cur, s);
+      return `<article class="sv-box${isDone ? ' done' : ''}" id="sv-b${s.no}" data-cat="${cat}"><h3>${svMascot(cat, isDark())}<a href="#/${cur}/${s.no}"><b>${s.no}</b> ${inline(esc(s.title))}</a>${/\d\/\d/.test(s.freq) ? `<span class="sv-freq">${esc(s.freq)}</span>` : ''}<button class="sv-done" data-d="${s.no}" aria-pressed="${isDone}" title="ติ๊กเมื่อจำกล่องนี้ได้แล้ว">${isDone ? '✓ จำแล้ว' : 'จำแล้ว?'}</button></h3>`
         + (s.kw.length ? `<div class="sv-kws">${s.kw.map(k => `<span class="sv-kw${cover ? ' hid' : ''}">${esc(k)}</span>`).join('')}</div>` : '')
         + (tr.length ? `<ul class="sv-traps">${tr.map(x => `<li>${x}</li>`).join('')}</ul>` : '')
         + svExplore(cur, s, ((sv.chapters[cur] || {}).links || {})[s.no], isDark())
