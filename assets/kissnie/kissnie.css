@@ -311,6 +311,73 @@ html[data-theme="dark"] .kn-canvas-wrap {
   filter: drop-shadow(0 0 11px rgba(254, 240, 138, 0.95));
 }
 
+/* PvZ Glomerular Disease Shooters */
+@keyframes knPvzBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.kn-pvz-bob { animation: knPvzBob 2.6s ease-in-out infinite; }
+.kn-pvz-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  background: var(--kn-sub);
+  margin: 10px 0;
+}
+.kn-pvz-stage {
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  border: 1px solid var(--kn-border);
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .kn-pvz-stage {
+  background: #090d16;
+  border-color: #1e293b;
+}
+.kn-pvz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.kn-pvz-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 9px 8px;
+  border-radius: 13px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-sub);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.kn-pvz-card:hover { transform: translateY(-2px); border-color: var(--kn-accent); }
+.kn-pvz-card.active { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3); }
+.kn-pvz-patho {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 8px 0;
+  font-size: 11.5px;
+}
+.kn-pvz-patho > div {
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--kn-card);
+  border: 1px solid var(--kn-border);
+}
+.study-panel .kn-pvz-patho { grid-template-columns: 1fr; }
+@media (max-width: 680px) { .kn-pvz-patho { grid-template-columns: 1fr; } }
+
 /* Drug Simulation Readout */
 .kn-sim-box {
   border-radius: 12px;

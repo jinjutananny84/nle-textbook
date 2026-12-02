@@ -615,7 +615,62 @@
     </g>`;
   }
 
-  function renderGlomBarrierSVG(mode, isDark) {
+  // 10 Glomerular Diseases as PvZ Shooter Plants (Ranked Lv.1 → Lv.5 by Severity)
+  const PVZ_BODIES = {
+    peashooter: '<ellipse cx="110" cy="176" rx="34" ry="10" fill="#15803d"/><ellipse cx="86" cy="172" rx="22" ry="9" fill="#22c55e" transform="rotate(-18 86 172)"/><ellipse cx="134" cy="172" rx="22" ry="9" fill="#16a34a" transform="rotate(18 134 172)"/><path d="M110,174 Q102,140 108,112" fill="none" stroke="#16a34a" stroke-width="14" stroke-linecap="round"/><polygon points="78,76 50,62 66,92" fill="#16a34a"/><circle cx="104" cy="86" r="34" fill="#4ade80"/><circle cx="96" cy="74" r="18" fill="#86efac" opacity="0.55"/><rect x="122" y="72" width="38" height="28" rx="8" fill="#22c55e"/><ellipse cx="160" cy="86" rx="12" ry="20" fill="#4ade80"/><ellipse cx="162" cy="86" rx="7" ry="13" fill="#052e16"/><ellipse cx="114" cy="78" rx="6" ry="8.5" fill="#0f172a"/><circle cx="116" cy="75" r="2.4" fill="#fff"/>',
+    puffshroom: '<ellipse cx="110" cy="154" rx="26" ry="20" fill="#e9d5ff"/><ellipse cx="110" cy="162" rx="20" ry="12" fill="#d8b4fe" opacity="0.7"/><ellipse cx="110" cy="108" rx="46" ry="34" fill="#9333ea"/><ellipse cx="96" cy="96" rx="22" ry="14" fill="#c084fc" opacity="0.55"/><circle cx="80" cy="102" r="7" fill="#a855f7"/><circle cx="136" cy="98" r="9" fill="#7e22ce"/><rect x="128" y="136" width="22" height="16" rx="6" fill="#d8b4fe"/><ellipse cx="150" cy="144" rx="5.5" ry="9" fill="#3b0764"/><circle cx="98" cy="142" r="4.5" fill="#0f172a"/><circle cx="116" cy="142" r="4.5" fill="#0f172a"/><circle cx="99.5" cy="140.5" r="1.6" fill="#fff"/><circle cx="117.5" cy="140.5" r="1.6" fill="#fff"/>',
+    repeater: '<ellipse cx="110" cy="178" rx="36" ry="10" fill="#15803d"/><ellipse cx="84" cy="174" rx="24" ry="9" fill="#22c55e" transform="rotate(-18 84 174)"/><ellipse cx="136" cy="174" rx="24" ry="9" fill="#16a34a" transform="rotate(18 136 174)"/><path d="M110,174 Q102,140 108,112" fill="none" stroke="#15803d" stroke-width="15" stroke-linecap="round"/><polygon points="78,72 44,50 66,82" fill="#15803d"/><polygon points="76,86 42,84 68,98" fill="#22c55e"/><polygon points="82,98 52,110 78,108" fill="#16a34a"/><circle cx="104" cy="86" r="35" fill="#22c55e"/><rect x="122" y="70" width="40" height="30" rx="8" fill="#16a34a"/><ellipse cx="162" cy="85" rx="12" ry="21" fill="#4ade80"/><ellipse cx="164" cy="85" rx="7" ry="14" fill="#052e16"/><ellipse cx="114" cy="80" rx="6" ry="7.5" fill="#0f172a"/><circle cx="116" cy="78" r="2.2" fill="#fff"/><path d="M98,66 L124,74" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>',
+    cactus: '<ellipse cx="110" cy="176" rx="28" ry="12" fill="#15803d"/><path d="M84,126 C56,126 56,94 64,84" fill="none" stroke="#22c55e" stroke-width="20" stroke-linecap="round"/><path d="M136,126 C164,126 164,94 156,84" fill="none" stroke="#16a34a" stroke-width="20" stroke-linecap="round"/><rect x="82" y="54" width="56" height="122" rx="28" fill="#4ade80"/><rect x="94" y="56" width="32" height="118" rx="16" fill="#22c55e" opacity="0.6"/><circle cx="110" cy="48" r="13" fill="#f43f5e"/><circle cx="102" cy="46" r="7" fill="#fb7185"/><circle cx="118" cy="46" r="7" fill="#e11d48"/><polygon points="82,78 68,72 82,84" fill="#fef08a"/><polygon points="138,78 152,72 138,84" fill="#fef08a"/><polygon points="82,112 68,110 82,118" fill="#fef08a"/><polygon points="138,112 152,110 138,118" fill="#fef08a"/><circle cx="98" cy="88" r="5" fill="#0f172a"/><circle cx="122" cy="88" r="5" fill="#0f172a"/><ellipse cx="110" cy="108" rx="9" ry="7" fill="#052e16"/>',
+    snowpea: '<ellipse cx="110" cy="178" rx="34" ry="10" fill="#0284c7"/><ellipse cx="86" cy="174" rx="22" ry="9" fill="#38bdf8" transform="rotate(-18 86 174)"/><ellipse cx="134" cy="174" rx="22" ry="9" fill="#0ea5e9" transform="rotate(18 134 174)"/><path d="M110,174 Q102,140 108,112" fill="none" stroke="#16a34a" stroke-width="14" stroke-linecap="round"/><polygon points="80,68 46,44 68,84" fill="#bae6fd"/><polygon points="74,84 38,84 68,98" fill="#7dd3fc"/><polygon points="84,100 54,116 80,110" fill="#38bdf8"/><circle cx="104" cy="86" r="34" fill="#38bdf8"/><circle cx="96" cy="74" r="18" fill="#e0f2fe" opacity="0.65"/><rect x="122" y="72" width="38" height="28" rx="8" fill="#0ea5e9"/><ellipse cx="160" cy="86" rx="12" ry="20" fill="#7dd3fc"/><ellipse cx="162" cy="86" rx="7" ry="13" fill="#082f49"/><ellipse cx="114" cy="78" rx="6" ry="8.5" fill="#0f172a"/><circle cx="116" cy="75" r="2.4" fill="#fff"/>',
+    kernelpult: '<ellipse cx="110" cy="172" rx="40" ry="13" fill="#16a34a"/><ellipse cx="78" cy="166" rx="22" ry="10" fill="#4ade80" transform="rotate(-18 78 166)"/><ellipse cx="142" cy="166" rx="22" ry="10" fill="#22c55e" transform="rotate(18 142 166)"/><path d="M74,168 C74,104 90,72 110,72 C130,72 146,104 146,168 Z" fill="#facc15"/><path d="M84,116 H136 M80,134 H140 M78,152 H142 M110,76 V166" stroke="#eab308" stroke-width="2.4" opacity="0.65"/><path d="M110,76 Q96,46 66,58" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/><rect x="44" y="42" width="28" height="22" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/><circle cx="96" cy="118" r="5" fill="#0f172a"/><circle cx="122" cy="118" r="5" fill="#0f172a"/><path d="M104,132 Q110,138 116,132" fill="none" stroke="#854d0e" stroke-width="2.6" stroke-linecap="round"/>',
+    threepeater: '<ellipse cx="110" cy="178" rx="38" ry="10" fill="#15803d"/><path d="M110,174 C110,140 72,134 62,96" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/><path d="M110,174 L110,78" fill="none" stroke="#15803d" stroke-width="11" stroke-linecap="round"/><path d="M110,174 C110,140 148,134 158,96" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/><circle cx="58" cy="92" r="22" fill="#4ade80"/><ellipse cx="82" cy="92" rx="7" ry="12" fill="#052e16"/><circle cx="64" cy="88" r="3.6" fill="#0f172a"/><circle cx="110" cy="68" r="24" fill="#22c55e"/><ellipse cx="138" cy="68" rx="8" ry="13" fill="#052e16"/><circle cx="116" cy="64" r="4" fill="#0f172a"/><circle cx="158" cy="98" r="22" fill="#4ade80"/><ellipse cx="182" cy="98" rx="7" ry="12" fill="#052e16"/><circle cx="164" cy="94" r="3.6" fill="#0f172a"/>',
+    gloomshroom: '<ellipse cx="110" cy="158" rx="34" ry="24" fill="#bae6fd"/><ellipse cx="110" cy="108" rx="54" ry="42" fill="#7c3aed"/><ellipse cx="96" cy="92" rx="26" ry="16" fill="#a855f7" opacity="0.5"/><circle cx="58" cy="104" r="14" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="162" cy="104" r="14" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="84" cy="70" r="13" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="136" cy="70" r="13" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="110" cy="112" r="13" fill="#3b0764" stroke="#e9d5ff" stroke-width="2.5"/><path d="M88,148 L104,154 M132,148 L116,154" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/><circle cx="96" cy="156" r="3.6" fill="#0f172a"/><circle cx="124" cy="156" r="3.6" fill="#0f172a"/>',
+    gatlingpea: '<ellipse cx="110" cy="178" rx="38" ry="10" fill="#14532d"/><ellipse cx="82" cy="174" rx="24" ry="9" fill="#16a34a" transform="rotate(-18 82 174)"/><ellipse cx="138" cy="174" rx="24" ry="9" fill="#15803d" transform="rotate(18 138 174)"/><path d="M110,174 Q102,140 108,112" fill="none" stroke="#15803d" stroke-width="15" stroke-linecap="round"/><circle cx="104" cy="92" r="34" fill="#22c55e"/><path d="M62,84 C64,44 138,44 146,80 L60,88 Z" fill="#166534"/><path d="M62,80 H144" stroke="#052e16" stroke-width="5"/><rect x="128" y="76" width="44" height="32" rx="6" fill="#1e293b"/><circle cx="170" cy="85" r="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="170" cy="99" r="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="158" cy="92" r="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="114" cy="92" r="5.5" fill="#0f172a"/><circle cx="116" cy="90" r="2" fill="#fff"/>',
+    cobcannon: '<rect x="40" y="138" width="140" height="24" rx="6" fill="#b45309"/><rect x="46" y="144" width="128" height="12" rx="4" fill="#d97706"/><circle cx="68" cy="166" r="16" fill="#78350f" stroke="#451a03" stroke-width="4"/><circle cx="68" cy="166" r="5" fill="#fde047"/><circle cx="152" cy="166" r="16" fill="#78350f" stroke="#451a03" stroke-width="4"/><circle cx="152" cy="166" r="5" fill="#fde047"/><path d="M42,138 C46,84 116,74 176,104 L168,142 Z" fill="#16a34a"/><path d="M46,128 C58,92 114,88 158,108 L152,136 Z" fill="#22c55e"/><g transform="rotate(-14 148 94)"><ellipse cx="148" cy="94" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/><path d="M126,84 H170 M122,94 H174 M126,104 H170 M148,74 V114" stroke="#eab308" stroke-width="2.2"/></g><circle cx="88" cy="116" r="5.5" fill="#0f172a"/><circle cx="112" cy="114" r="5.5" fill="#0f172a"/><path d="M78,106 L96,110 M122,104 L104,108" stroke="#052e16" stroke-width="3.5" stroke-linecap="round"/>'
+  };
+
+  const GLOM_DISEASES = [
+    { id: 'mcd', power: 1, tierLbl: 'Lv.1 · เบาสุด', plant: 'Peashooter', art: 'peashooter', name: 'Minimal Change (MCD)', syn: 'Nephrotic', mode: 'nephrotic', color: '#4ade80',
+      where: 'Podocyte (เสียประจุลบ · ไม่มี deposit)', lm: 'ปกติ (Normal)', ifRes: 'ลบ (Negative)', em: 'Foot process effacement',
+      clue: 'เด็ก · หลังติดเชื้อ/วัคซีน · NSAID · Hodgkin · ตอบ Steroid ดีมาก', bx: 546, by: 120 },
+    { id: 'psgn', power: 1, tierLbl: 'Lv.1 · หายเอง', plant: 'Puff-shroom', art: 'puffshroom', name: 'PSGN (Post-strep GN)', syn: 'Nephritic', mode: 'nephritic', color: '#a855f7',
+      where: 'Subepithelial (ใต้ Podocyte)', lm: 'Diffuse proliferative (PMN)', ifRes: 'Granular "Starry sky / Lumpy-bumpy"', em: 'Subepithelial hump',
+      clue: 'เด็ก · เจ็บคอ 2 wk / ผิวหนัง 2–6 wk · ASO+ · C3 ต่ำ · หายเองเกือบหมด', bx: 472, by: 126 },
+    { id: 'iga', power: 2, tierLbl: 'Lv.2 · เป็นซ้ำ', plant: 'Repeater', art: 'repeater', name: 'IgA (Berger) / HSP', syn: 'Nephritic', mode: 'nephritic', color: '#22c55e',
+      where: 'Mesangium (IgA สะสม)', lm: 'Mesangial proliferation', ifRes: 'Mesangial IgA', em: 'Mesangial deposit',
+      clue: 'Gross hematuria 1–2 วันหลัง URI · เป็นซ้ำ · Complement ปกติ · GN พบบ่อยสุด', bx: 257, by: 316 },
+    { id: 'membranous', power: 2, tierLbl: 'Lv.2 · หนาเรื้อรัง', plant: 'Cactus', art: 'cactus', name: 'Membranous Nephropathy', syn: 'Nephrotic', mode: 'nephrotic', color: '#f43f5e',
+      where: 'Subepithelial (GBM หนา)', lm: 'GBM หนา · Silver: Spike & Dome', ifRes: 'IgG / C3 granular', em: 'Subepithelial deposit',
+      clue: 'ผู้ใหญ่ · Anti-PLA2R · คนแก่น้ำหนักลดหา Solid cancer · HBV · SLE Class V', bx: 472, by: 230 },
+    { id: 'fsgs', power: 3, tierLbl: 'Lv.3 · ลุกลาม CKD', plant: 'Snow Pea', art: 'snowpea', name: 'FSGS (Focal Segmental)', syn: 'Nephrotic', mode: 'nephrotic', color: '#38bdf8',
+      where: 'Podocyte + Segmental sclerosis', lm: 'Segmental sclerosis & hyalinosis', ifRes: 'ลบ (หรือ IgM/C3 เล็กน้อย)', em: 'Foot process effacement',
+      clue: 'HIV (HIVAN) · Heroin · Obesity · Sickle cell · ดื้อ Steroid แย่กว่า MCD', bx: 546, by: 230 },
+    { id: 'dn', power: 3, tierLbl: 'Lv.3 · CKD พบบ่อยสุด', plant: 'Kernel-pult', art: 'kernelpult', name: 'Diabetic Nephropathy (+ Amyloid)', syn: 'Nephrotic', mode: 'nephrotic', color: '#facc15',
+      where: 'GBM หนา + Mesangium + 2 ขา', lm: 'Nodular Kimmelstiel–Wilson (K-W) + Hyaline 2 ขา', ifRes: 'Linear IgG จางๆ (ไม่จำเพาะ)', em: 'GBM หนา + Mesangial expansion',
+      clue: 'ระยะแรก: Microalbuminuria (30–300) → ACEi/SGLT2i · (*Amyloid: Congo red → Apple-green)', bx: 399, by: 300 },
+    { id: 'mpgn', power: 3, tierLbl: 'Lv.3 · ลูกผสม 2 สาย', plant: 'Threepeater', art: 'threepeater', name: 'MPGN (Membranoproliferative)', syn: 'Nephritic + Nephrotic', mode: 'nephritic', color: '#10b981',
+      where: 'Subendothelial + Mesangial interposition', lm: 'Tram-track (Double contour GBM)', ifRes: 'C3 / IgG granular', em: 'Subendothelial deposit',
+      clue: 'HCV · Cryoglobulinemia · C3 ต่ำ · มาด้วยทั้ง Nephritic + Nephrotic', bx: 326, by: 274 },
+    { id: 'lupus', power: 4, tierLbl: 'Lv.4 · รุนแรงมาก', plant: 'Gloom-shroom', art: 'gloomshroom', name: 'Lupus Nephritis (SLE IV)', syn: 'Nephritic / RPGN', mode: 'nephritic', color: '#8b5cf6',
+      where: 'Subendothelial (ผนังหนาเป็นลวด)', lm: 'Wire-loop lesion (+ Crescent)', ifRes: 'Full House (IgG, IgA, IgM, C3, C1q)', em: 'Subendothelial deposit',
+      clue: 'หญิง · ผื่นหน้า · ANA / anti-dsDNA+ · C3 & C4 ต่ำทั้งคู่', bx: 326, by: 162 },
+    { id: 'anca', power: 4, tierLbl: 'Lv.4 · ไตวายไว RPGN', plant: 'Gatling Pea', art: 'gatlingpea', name: 'Pauci-Immune RPGN (ANCA)', syn: 'RPGN', mode: 'nephritic', color: '#f97316',
+      where: 'Bowman’s Space (Crescent · ไม่มี deposit)', lm: 'Crescentic GN ทำลายไว', ifRes: 'Pauci-immune (ไม่ติดสี!)', em: 'ไม่มี immune deposit',
+      clue: 'GPA (c-ANCA PR3 · ไซนัส+ปอด) · MPA (p-ANCA MPO) · EGPA (Asthma + Eosinophil)', bx: 750, by: 136 },
+    { id: 'goodpasture', power: 5, tierLbl: 'Lv.5 · บอสฉุกเฉินสุด!', plant: 'Cob Cannon', art: 'cobcannon', name: 'Anti-GBM (Goodpasture)', syn: 'RPGN + ปอดแตก', mode: 'nephritic', color: '#ef4444',
+      where: 'Linear ตาม GBM (Collagen IV α3)', lm: 'Crescentic GN รุนแรง', ifRes: 'Linear IgG (โรคเดียวที่เป็น Linear!)', em: 'ไม่มีก้อน deposit',
+      clue: 'Hemoptysis (ไอเป็นเลือด) + Hematuria + RBC cast · หวัด/สูบบุหรี่นำ', bx: 399, by: 196 }
+  ];
+
+  function renderPvzStageSVG(d, isDark, size) {
+    const sz = size || 88;
+    const glow = isDark
+      ? `<circle cx="110" cy="112" r="76" fill="${d.color}" opacity="0.22"/><circle cx="110" cy="112" r="68" fill="none" stroke="${d.color}" stroke-opacity="0.4" stroke-width="1.4"/><path d="M40,42 L42,47 L47,49 L42,51 L40,56 L38,51 L33,49 L38,47 Z" fill="#fef08a" opacity="0.88"/><path d="M178,48 L179.5,52 L183.5,53.5 L179.5,55 L178,59 L176.5,55 L172.5,53.5 L176.5,52 Z" fill="#fff" opacity="0.82"/>`
+      : `<circle cx="110" cy="112" r="72" fill="${d.color}" opacity="0.14"/>`;
+    return `<svg viewBox="0 0 220 220" width="${sz}" height="${sz}" style="display:block">${glow}<g class="kn-pvz-bob">${PVZ_BODIES[d.art]}</g></svg>`;
+  }
+
+  function renderGlomBarrierSVG(mode, isDark, activePvzId) {
     const isNephrotic = mode === 'nephrotic';
     const isNephritic = mode === 'nephritic';
     const bloodBg = isDark ? '#2f131b' : '#fee2e2';
@@ -695,6 +750,19 @@
       ${ionCircleSVG('glu', 762, 328, isDark)}
       ${ionCircleSVG('k', 804, 328, isDark)}
       <text x="728" y="362" text-anchor="middle" font-size="9.5" font-weight="800" fill="${txtDark}">น้ำ · เกลือ · น้ำตาล ผ่านได้ 100%</text>
+
+      <!-- ACTIVE PVZ SHOOTER PINNED ON ITS EXACT LESION ZONE! -->
+      ${(() => {
+        const d = GLOM_DISEASES.find(x => x.id === activePvzId);
+        if (!d) return '';
+        return `<g transform="translate(${d.bx},${d.by})" style="cursor:pointer" data-pick-pvz="${d.id}">
+          <circle r="30" fill="${d.color}" opacity="0.28" class="kn-pulse"/>
+          <circle r="24" fill="${isDark ? '#090d16' : '#ffffff'}" stroke="${d.color}" stroke-width="3"/>
+          <g transform="translate(-22,-22) scale(0.20)">${PVZ_BODIES[d.art]}</g>
+          <rect x="-42" y="21" width="84" height="15" rx="7.5" fill="${d.color}"/>
+          <text x="0" y="31.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${d.name.split(' ')[0]} (Lv.${d.power})</text>
+        </g>`;
+      })()}
     </svg>`;
   }
 
@@ -1089,6 +1157,8 @@
       sensorId: saved.sensorId || null,
       khId: saved.khId || null,
       glomMode: saved.glomMode || 'normal',
+      pvzId: saved.pvzId || 'goodpasture',
+      pvzFilter: saved.pvzFilter || 'all',
       drugFilter: saved.drugFilter || 'all',
       raas: saved.raas || 'none',
       dy: saved.dy || 'diarrhea',
@@ -1165,13 +1235,68 @@
                     <button type="button" class="kn-mini-btn ${ui.glomMode === 'nephritic' ? 'pri' : ''}" data-gmode="nephritic">Nephritic / AGN (อักเสบ RBC รั่ว)</button>
                   </div>
                 </div>
-                ${renderGlomBarrierSVG(ui.glomMode, dark)}
+                ${renderGlomBarrierSVG(ui.glomMode, dark, ui.pvzId)}
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px;font-size:11.5px">
                   <div class="kn-rta-card" style="border-color:rgba(244,63,94,0.45)"><strong>1. Fenestrated Endothelium (70–100 nm)</strong><div>กั้นเซลล์เม็ดเลือด: <strong>Volcarona (RBC)</strong> &amp; <strong>Klink (WBC/Plt)</strong></div></div>
                   <div class="kn-rta-card" style="border-color:rgba(139,92,246,0.45)"><strong>2. GBM ประจุลบ (Heparan SO₄ −)</strong><div>ผลัก <strong>Whimsicott (Albumin −)</strong> และกั้น <strong>Swoobat (IgG)</strong></div></div>
                   <div class="kn-rta-card" style="border-color:rgba(245,158,11,0.45)"><strong>3. Podocyte Slit (Nephrin 4–14 nm)</strong><div>ด่านสุดท้ายกั้น <strong>Solosis (โปรตีนเล็ก)</strong> · ส่วนน้ำ/ไอออนเล็กผ่าน 100%</div></div>
                 </div>
               </div>
+
+              ${(() => {
+                const curPvz = GLOM_DISEASES.find(x => x.id === ui.pvzId) || GLOM_DISEASES[0];
+                const pvzList = ui.pvzFilter === 'all' ? GLOM_DISEASES : GLOM_DISEASES.filter(d => d.syn.includes(ui.pvzFilter));
+                const pvzF = [
+                  { id: 'all', lbl: 'ทั้งหมด (10)' },
+                  { id: 'Nephrotic', lbl: 'Nephrotic' },
+                  { id: 'Nephritic', lbl: 'Nephritic' },
+                  { id: 'RPGN', lbl: 'RPGN (Lv.4–5)' }
+                ];
+                return `<div class="kn-card" style="border-color:rgba(74,222,128,0.4)">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                    <div>
+                      <h3 style="margin:0;font-size:14px;font-weight:800">${ic('steth')} โรคกลุ่ม Glomerulus × ปืน Plants vs. Zombies (เรียงตามความแรง Lv.1 → Lv.5)</h3>
+                      <div style="font-size:11.5px;color:var(--kn-muted)">กดที่ตัวละครปืนเพื่อปักตำแหน่งที่พังบนชั้นกรองด้านบน + ดู Patho Keyword (LM / IF / EM)</div>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap">
+                      ${pvzF.map(f => `<button type="button" class="kn-mini-btn ${ui.pvzFilter === f.id ? 'pri' : ''}" data-pvz-flt="${f.id}">${f.lbl}</button>`).join('')}
+                    </div>
+                  </div>
+
+                  <div class="kn-pvz-hero">
+                    <div class="kn-pvz-stage">${renderPvzStageSVG(curPvz, dark, 104)}</div>
+                    <div style="flex:1;min-width:220px">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+                        <span class="kn-pt-code" style="background:${curPvz.color}">${curPvz.tierLbl}</span>
+                        <span class="kn-badge">${curPvz.syn}</span>
+                        <span style="font-size:11.5px;color:var(--kn-muted);font-weight:700">ปืน: ${curPvz.plant}</span>
+                      </div>
+                      <div style="font-size:15px;font-weight:800;margin-bottom:2px">${curPvz.name}</div>
+                      <div style="font-size:12px"><strong>จุดที่พัง / Deposit:</strong> <span style="color:#f59e0b;font-weight:800">${curPvz.where}</span></div>
+                      <div class="kn-pvz-patho">
+                        <div><strong style="color:#38bdf8">LM:</strong><div>${curPvz.lm}</div></div>
+                        <div><strong style="color:#10b981">IF:</strong><div>${curPvz.ifRes}</div></div>
+                        <div><strong style="color:#a855f7">EM:</strong><div>${curPvz.em}</div></div>
+                      </div>
+                      <div style="font-size:12px"><strong>Clue ออกสอบ:</strong> ${curPvz.clue}</div>
+                    </div>
+                  </div>
+
+                  <div class="kn-pvz-grid">
+                    ${pvzList.map(d => `
+                      <button type="button" class="kn-pvz-card ${ui.pvzId === d.id ? 'active' : ''}" data-pick-pvz="${d.id}">
+                        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800">
+                          <span class="kn-pt-code" style="background:${d.color}">Lv.${d.power}</span>
+                          <span style="color:var(--kn-muted)">${d.plant}</span>
+                        </div>
+                        <div class="kn-pvz-stage" style="width:74px;height:74px">${renderPvzStageSVG(d, dark, 68)}</div>
+                        <div style="font-size:11.5px;font-weight:800;line-height:1.25">${d.name}</div>
+                        <div style="font-size:10.5px;color:var(--kn-muted)">${d.where.split('(')[0].trim()}</div>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>`;
+              })()}
             ` : ''}
 
             <div class="kn-canvas-wrap">
@@ -1596,6 +1721,18 @@
       if (clrKH) clrKH.onclick = () => { ui.khId = null; saveUI(ui); draw(); };
       container.querySelectorAll('[data-gmode]').forEach(b => {
         b.onclick = () => { ui.glomMode = b.dataset.gmode; saveUI(ui); draw(); };
+      });
+      container.querySelectorAll('[data-pick-pvz]').forEach(b => {
+        b.onclick = () => {
+          ui.pvzId = b.dataset.pickPvz;
+          const d = GLOM_DISEASES.find(x => x.id === ui.pvzId);
+          if (d && d.mode) ui.glomMode = d.mode;
+          saveUI(ui);
+          draw();
+        };
+      });
+      container.querySelectorAll('[data-pvz-flt]').forEach(b => {
+        b.onclick = () => { ui.pvzFilter = b.dataset.pvzFlt; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-dflt]').forEach(b => {
         b.onclick = () => { ui.drugFilter = b.dataset.dflt; saveUI(ui); draw(); };
