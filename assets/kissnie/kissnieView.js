@@ -105,8 +105,54 @@
     aldo: '<polygon points="50,18 20,76 80,76" fill="#dc2626"/><polygon points="28,36 14,24 34,48" fill="#ef4444"/><polygon points="72,36 86,24 66,48" fill="#b91c1c"/><circle cx="50" cy="40" r="17" fill="#ef4444"/><path d="M36,56 L64,56 M40,66 L60,66" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="43" cy="39" r="2.8" fill="#fef08a"/><circle cx="57" cy="39" r="2.8" fill="#fef08a"/>',
     adh: '<ellipse cx="50" cy="56" rx="34" ry="20" fill="#1d4ed8"/><ellipse cx="22" cy="52" rx="16" ry="9" fill="#2563eb" transform="rotate(-18 22 52)"/><ellipse cx="78" cy="52" rx="16" ry="9" fill="#2563eb" transform="rotate(18 78 52)"/><path d="M28,60 Q50,74 72,60" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><circle cx="38" cy="50" r="2.8" fill="#fef08a"/><circle cx="62" cy="50" r="2.8" fill="#fef08a"/>',
     pth: '<polygon points="62,24 84,12 72,36" fill="#334155"/><circle cx="50" cy="54" r="24" fill="#f8fafc"/><circle cx="50" cy="40" r="17" fill="#e2e8f0"/><path d="M36,34 Q50,24 64,34" fill="#334155"/><circle cx="43" cy="42" r="2.8" fill="#ef4444"/><circle cx="57" cy="42" r="2.8" fill="#ef4444"/>',
-    anp: '<path d="M28,78 C24,46 68,54 64,26" fill="none" stroke="#fef3c7" stroke-width="14" stroke-linecap="round"/><ellipse cx="32" cy="76" rx="14" ry="8" fill="#38bdf8"/><circle cx="64" cy="28" r="12" fill="#fef3c7"/><path d="M54,22 Q44,12 50,32" fill="#f43f5e"/><path d="M74,22 Q84,12 78,32" fill="#f43f5e"/><circle cx="60" cy="27" r="2.2" fill="#be123c"/><circle cx="68" cy="27" r="2.2" fill="#be123c"/>'
+    anp: '<path d="M28,78 C24,46 68,54 64,26" fill="none" stroke="#fef3c7" stroke-width="14" stroke-linecap="round"/><ellipse cx="32" cy="76" rx="14" ry="8" fill="#38bdf8"/><circle cx="64" cy="28" r="12" fill="#fef3c7"/><path d="M54,22 Q44,12 50,32" fill="#f43f5e"/><path d="M74,22 Q84,12 78,32" fill="#f43f5e"/><circle cx="60" cy="27" r="2.2" fill="#be123c"/><circle cx="68" cy="27" r="2.2" fill="#be123c"/>',
+    // Kidney-Made Hormone Pokémon (Munna excluded: duplicate of anes-general)
+    // #0566 Archen — EPO (สีแดง-เหลืองเหมือนเม็ดเลือดแดง!)
+    epo: '<polygon points="74,42 96,24 84,52" fill="#0284c7"/><polygon points="22,60 44,52 38,76 14,72" fill="#fde047"/><polygon points="78,60 56,52 62,76 86,72" fill="#facc15"/><polygon points="14,72 22,64 26,80" fill="#0284c7"/><polygon points="86,72 78,64 74,80" fill="#0284c7"/><ellipse cx="50" cy="64" rx="16" ry="15" fill="#fde047"/><path d="M36,48 L64,48 L56,60 L44,60 Z" fill="#ef4444"/><ellipse cx="44" cy="34" rx="18" ry="12" fill="#ef4444"/><path d="M48,22 A14,12 0 0 1 62,34 L48,40 Z" fill="#0284c7"/><circle cx="48" cy="33" r="4.8" fill="#fff"/><circle cx="47" cy="33" r="2.2" fill="#0f172a"/><rect x="40" y="76" width="5" height="12" rx="2" fill="#ef4444"/><rect x="55" y="76" width="5" height="12" rx="2" fill="#dc2626"/>',
+    // #0558 Crustle — Calcitriol / 1α-hydroxylase (เปลือกหินแคลเซียมเหมือนกระดูก!)
+    calcitriol: '<polygon points="22,26 76,18 86,52 72,66 20,62 16,40" fill="#92400e"/><polygon points="22,26 76,18 80,32 20,38" fill="#b45309"/><path d="M18,46 L82,42" stroke="#f59e0b" stroke-width="5" opacity="0.8"/><path d="M20,56 L78,54" stroke="#451a03" stroke-width="4"/><ellipse cx="48" cy="70" rx="24" ry="12" fill="#f97316"/><circle cx="28" cy="76" r="11" fill="#475569"/><circle cx="64" cy="78" r="11" fill="#334155"/><circle cx="40" cy="64" r="4.5" fill="#fef08a"/><circle cx="40" cy="64" r="2" fill="#0f172a"/><circle cx="52" cy="64" r="4.5" fill="#fef08a"/><circle cx="52" cy="64" r="2" fill="#0f172a"/>',
+    // #0549 Lilligant — Prostaglandins (ดอกไม้ส้มบานกว้างเหมือนขยายหลอดเลือด Afferent!)
+    pg: '<ellipse cx="50" cy="74" rx="26" ry="20" fill="#86efac"/><ellipse cx="38" cy="74" rx="14" ry="18" fill="#4ade80"/><ellipse cx="62" cy="74" rx="14" ry="18" fill="#4ade80"/><path d="M22,56 Q34,48 44,58 M78,56 Q66,48 56,58" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="44" r="15" fill="#f8fafc"/><path d="M36,38 Q50,24 64,38" fill="#4ade80"/><ellipse cx="60" cy="24" rx="14" ry="9" fill="#f97316" transform="rotate(-18 60 24)"/><ellipse cx="70" cy="32" rx="12" ry="8" fill="#fb923c" transform="rotate(24 70 32)"/><circle cx="66" cy="18" r="5" fill="#facc15"/><ellipse cx="45" cy="44" rx="2.4" ry="4" fill="#ea580c"/><ellipse cx="55" cy="44" rx="2.4" ry="4" fill="#ea580c"/><polygon points="42,56 50,62 58,56 50,52" fill="#fde047"/>',
+    // #0548 Petilil — Thrombopoietin / TPO (หน่อเล็กน่ารักเหมือนเกล็ดเลือด/ส่วนน้อย!)
+    tpo: '<ellipse cx="50" cy="22" rx="7" ry="16" fill="#16a34a"/><ellipse cx="38" cy="26" rx="6" ry="13" fill="#22c55e" transform="rotate(-28 38 26)"/><ellipse cx="62" cy="26" rx="6" ry="13" fill="#22c55e" transform="rotate(28 62 26)"/><ellipse cx="50" cy="76" rx="20" ry="11" fill="#fef08a"/><circle cx="50" cy="54" r="22" fill="#ecfccb"/><circle cx="50" cy="54" r="22" fill="#d9f99d" opacity="0.65"/><ellipse cx="50" cy="58" rx="14" ry="12" fill="#ffffff"/><ellipse cx="44" cy="58" rx="2.6" ry="4.5" fill="#dc2626"/><ellipse cx="56" cy="58" rx="2.6" ry="4.5" fill="#dc2626"/>'
   };
+
+  // Mini target-organ icons placed at BOTTOM-LEFT of Kidney-Made Hormone Stars!
+  const TARGET_ORGAN_SVGS = {
+    rbc:    '<circle cx="0" cy="0" r="9.5" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1.3"/><ellipse cx="0" cy="0" rx="5.5" ry="4.5" fill="#ef4444"/><ellipse cx="0" cy="0" rx="2.5" ry="1.8" fill="#991b1b"/>',
+    bone:   '<circle cx="0" cy="0" r="9.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.3"/><path d="M-4,-3 L4,3" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><circle cx="-4.5" cy="-4.2" r="2" fill="#f8fafc"/><circle cx="-2.8" cy="-1.5" r="2" fill="#f8fafc"/><circle cx="4.5" cy="4.2" r="2" fill="#f8fafc"/><circle cx="2.8" cy="1.5" r="2" fill="#f8fafc"/>',
+    vessel: '<circle cx="0" cy="0" r="9.5" fill="#450a0a" stroke="#fda4af" stroke-width="1.3"/><path d="M-5.5,2 C-2,-4 2,-4 5.5,2" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"/><path d="M-5.5,4.5 C-2,0 2,0 5.5,4.5" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linecap="round"/>',
+    plt:    '<circle cx="0" cy="0" r="9.5" fill="#3b0764" stroke="#e9d5ff" stroke-width="1.3"/><polygon points="-4,-2 -1,-5 2,-1 -2,2" fill="#f472b6"/><polygon points="2,1 5,-1 4,4 0,4" fill="#c084fc"/><circle cx="-3" cy="4" r="1.6" fill="#fbcfe8"/>'
+  };
+
+  const KIDNEY_HORMONES = [
+    { id: 'epo', name: 'EPO (Erythropoietin)', short: 'EPO', poke: 'Archen', num: '#0566', seg: 'pct', mapX: 306, mapY: 64, organ: 'rbc', organLabel: 'ไขกระดูก / เม็ดเลือดแดง (RBC)',
+      cell: 'Peritubular Interstitial Cell (ข้าง PCT)', role: 'กระตุ้นไขกระดูกสร้างเม็ดเลือดแดง (RBC ↑)', deficit: 'ขาดใน CKD → Normocytic Anemia (ซีดเรื้อรัง)' },
+    { id: 'calcitriol', name: 'Calcitriol (Active Vit D)', short: 'Calcitriol', poke: 'Crustle', num: '#0558', seg: 'pct', mapX: 404, mapY: 164, organ: 'bone', organLabel: 'กระดูก & ลำไส้ (ดูด Ca²⁺/PO₄³⁻)',
+      cell: 'PCT (เอนไซม์ 1α-hydroxylase)', role: 'เปลี่ยน 25(OH)D → 1,25(OH)₂D เพิ่มดูด Ca²⁺/PO₄³⁻ และเสริมกระดูก', deficit: 'ขาด 1α-hydroxylase ใน CKD → CKD-MBD กระดูกบางหักง่าย (ข้อ 78/9!)' },
+    { id: 'pg', name: 'Prostaglandins (PGE₂/PGI₂)', short: 'PG (ขยายขาเข้า)', poke: 'Lilligant', num: '#0549', seg: 'glom', mapX: 60, mapY: 66, organ: 'vessel', organLabel: 'หลอดเลือด Afferent Arteriole',
+      cell: 'Renal Medulla & Vascular Endothelium', role: 'ขยายหลอดเลือดขาเข้า Afferent Arteriole เพื่อรักษา GFR', deficit: 'โดน NSAIDs ยับยั้ง → Afferent หด → Prerenal AKI!' },
+    { id: 'tpo', name: 'Thrombopoietin (TPO · ส่วนน้อย)', short: 'TPO (ส่วนน้อย)', poke: 'Petilil', num: '#0548', seg: 'pct', mapX: 244, mapY: 158, organ: 'plt', organLabel: 'ไขกระดูก / เกล็ดเลือด (Platelets)',
+      cell: 'PCT (ส่วนน้อย — ตับสร้างเป็นหลัก!)', role: 'กระตุ้น Megakaryocyte สร้างเกล็ดเลือด (Platelets)', deficit: 'จุดสอบข้อ 74.1/79: สารจากไตที่สร้างเกล็ดเลือด = TPO (แต่ตับสร้างหลัก)' },
+    { id: 'renin', name: 'Renin (จาก JGA)', short: 'Renin (JGA)', poke: 'Jirachi', num: '#0385', seg: 'glom', mapX: 72, mapY: 134, organ: 'vessel', organLabel: 'ระบบหลอดเลือด / RAAS',
+      cell: 'JG Cells (ผนัง Afferent Arteriole)', role: 'ตัด Angiotensinogen → Ang I เริ่มวงจร RAAS กู้ความดัน BP', deficit: 'กระตุ้นเมื่อ BP ตก · NaCl ต่ำที่ Macula Densa · β₁ Sympathetic' }
+  ];
+  const KIDNEY_HORMONE_BY_ID = Object.fromEntries(KIDNEY_HORMONES.map(k => [k.id, k]));
+
+  // Pale-yellow softly glowing Star SVG with target-organ mini-icon at bottom-left!
+  function kidneyStarSVG(kh, cx, cy, scale, isDark, clickAttr) {
+    const sc = scale || 0.96;
+    const fill = isDark ? '#1a1a10' : '#fefce8';
+    return `<g class="kn-kstar-glow" ${clickAttr || ''} transform="translate(${cx},${cy})">
+      <path d="${STAR_PATH}" transform="scale(${sc})" fill="${fill}" stroke="#fef08a" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="${15 * sc}" fill="#fef08a" opacity="${isDark ? 0.30 : 0.35}"/>
+      <g transform="translate(${-13 * sc},${-13 * sc}) scale(${0.26 * sc})">${DRUG_ART[kh.id]}</g>
+      <!-- Mini Target Organ Icon at Bottom-Left! -->
+      <g transform="translate(${-18 * sc},${14 * sc}) scale(${0.92 * sc})">${TARGET_ORGAN_SVGS[kh.organ] || TARGET_ORGAN_SVGS.rbc}</g>
+      <rect x="-38" y="${21 * sc}" width="76" height="14" rx="7" fill="${isDark ? '#422006' : '#fef9c3'}" stroke="#fef08a" stroke-width="1.2"/>
+      <text x="0" y="${21 * sc + 10}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${isDark ? '#fef9c3' : '#713f12'}">${kh.short}</text>
+    </g>`;
+  }
 
   const HORMONE_MONS = [
     { id: 'renin', name: 'Renin', poke: 'Jirachi', num: '#0385', color: '#eab308', bg: '#fef9c3', seg: 'glom',
@@ -652,6 +698,12 @@
     </svg>`;
   }
 
+  const SEG_KIDNEY_HORMONES = {
+    glom: [{ id: 'pg', x: 750, y: 74 }, { id: 'renin', x: 750, y: 245 }],
+    pct:  [{ id: 'epo', x: 755, y: 54 }, { id: 'calcitriol', x: 755, y: 152 }, { id: 'tpo', x: 755, y: 248 }],
+    tdl:  [], tal: [], dct: [], cd: []
+  };
+
   function renderTubuleSVG(seg, activeDrugId, activeSensorId, isDark) {
     const simDrug = seg.drugs.find(d => d.id === activeDrugId) || null;
     const hasPara = seg.channels.some(c => c.wall === 'para');
@@ -717,6 +769,11 @@
     const drugsSVG = seg.drugs.map(d => drugHeartSVG(d, d.x, d.y, activeDrugId === d.id, isDark)).join('');
     const segSensors = SEG_SENSORS[seg.id] || [];
     const sensorsSVG = segSensors.map(sp => renderSensorFloatingSVG(sp.id, sp.x, sp.y, 0.88, activeSensorId === sp.id, isDark, 'tub')).join('');
+    const segKH = SEG_KIDNEY_HORMONES[seg.id] || [];
+    const khSVG = segKH.map(kp => {
+      const kh = KIDNEY_HORMONE_BY_ID[kp.id];
+      return kh ? kidneyStarSVG(kh, kp.x, kp.y, 0.88, isDark, `data-pick-kh="${kh.id}"`) : '';
+    }).join('');
     return `<svg viewBox="0 0 820 ${H}">
       <rect x="12" y="14" width="236" height="${H - 28}" rx="18" fill="${p.lumenFill}" stroke="${p.lumenStroke}" stroke-width="2.5"/>
       <text x="130" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="${p.lumenTxt}">${seg.lumenNote}</text>
@@ -732,6 +789,7 @@
       ${chSVG}
       ${drugsSVG}
       ${sensorsSVG}
+      ${khSVG}
     </svg>`;
   }
 
@@ -813,13 +871,14 @@
       </g>` : ''}
 
       ${overlays.hormones !== false ? `<g>
-        ${mapStarPin('renin', 'Renin (JGA)', 'glom', 72, 134)}
         ${mapStarPin('anp', 'ANP', 'glom', 176, 178)}
         ${mapStarPin('ang2', 'Ang II', 'pct', 268, 178)}
         ${mapStarPin('pth', 'PTH (PCT)', 'pct', 372, 62)}
         ${mapStarPin('pth', 'PTH (DCT)', 'dct', 756, 166)}
         ${mapStarPin('aldo', 'Aldosterone', 'cd', 918, 224)}
         ${mapStarPin('adh', 'ADH (AQP2)', 'cd', 918, 304)}
+        <!-- Pale-Yellow Glowing Stars: Kidney-Made Hormones + Bottom-Left Organ Icons -->
+        ${KIDNEY_HORMONES.map(kh => kidneyStarSVG(kh, kh.mapX, kh.mapY, 0.90, isDark, `data-map-kh="${kh.id}" data-map-seg="${kh.seg}"`)).join('')}
       </g>` : ''}
 
       ${overlays.sensors !== false ? `<g>
@@ -1018,6 +1077,7 @@
       seg: o.focusSeg || saved.seg || 'tal',
       drugSim: saved.drugSim || null,
       sensorId: saved.sensorId || null,
+      khId: saved.khId || null,
       glomMode: saved.glomMode || 'normal',
       drugFilter: saved.drugFilter || 'all',
       raas: saved.raas || 'none',
@@ -1040,6 +1100,7 @@
       const seg = SEGMENTS[ui.seg] || SEGMENTS.tal;
       const simDrug = seg.drugs.find(d => d.id === ui.drugSim) || null;
       const activeSensor = ui.sensorId ? SENSOR_BY_ID[ui.sensorId] : null;
+      const activeKH = ui.khId ? KIDNEY_HORMONE_BY_ID[ui.khId] : null;
       const curRaas = RAAS_DRUGS.find(d => d.id === ui.raas) || RAAS_DRUGS[0];
       const curDY = DY_CASES.find(c => c.id === ui.dy) || DY_CASES[1];
 
@@ -1110,6 +1171,23 @@
               </div>
               ${renderTubuleSVG(seg, ui.drugSim, ui.sensorId, dark)}
             </div>
+
+            ${activeKH ? `
+              <div class="kn-sensor-box" style="border-color:rgba(254,240,138,0.65);background:rgba(254,240,138,0.10)">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <svg viewBox="-42 -36 84 78" width="66" height="62" style="flex-shrink:0">${kidneyStarSVG(activeKH, 0, -4, 0.96, dark, '')}</svg>
+                    <div>
+                      <div style="font-weight:800;font-size:13.5px">${ic('star')} ฮอร์โมนที่ไตสร้างเอง: ${activeKH.name} <span class="kn-badge">${activeKH.poke} ${activeKH.num}</span></div>
+                      <div style="font-size:11.5px;color:var(--kn-muted)"><strong>เซลล์ที่สร้าง:</strong> ${activeKH.cell} · <strong>อวัยวะเป้าหมาย:</strong> ${activeKH.organLabel}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="kn-btn-sec" data-clear-kh="1">ปิด</button>
+                </div>
+                <div style="margin-bottom:4px"><strong>หน้าที่:</strong> ${activeKH.role}</div>
+                <div style="font-size:12px"><strong>ขาดแล้วเป็นอะไร / จุดสอบ:</strong> ${activeKH.deficit}</div>
+              </div>
+            ` : ''}
 
             ${activeSensor ? `
               <div class="kn-sensor-box">
@@ -1337,6 +1415,32 @@
           </div>
 
           <div class="kn-card">
+            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('star')} ฮอร์โมนที่ไตสร้างเอง (ดาวเหลืองอ่อนเรืองแสง + อวัยวะเป้าหมาย · 5 ตัว)</h2>
+            <p class="kn-subtxt" style="margin-bottom:12px">คัด Munna ออกแล้ว (ซ้ำยาสลบ anes-general) · มุมซ้ายล่างของดาวคืออวัยวะที่ฮอร์โมนไปกระตุ้น</p>
+            <div class="kn-dex-grid">
+              ${KIDNEY_HORMONES.map(kh => `
+                <div class="kn-dex-card">
+                  <div class="kn-dex-stage" style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;background:${dark ? '#10120c' : '#fefce8'}">
+                    <svg viewBox="-42 -34 84 74" style="width:74px;height:70px">${kidneyStarSVG(kh, 0, -4, 0.96, dark, '')}</svg>
+                  </div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">
+                      <span class="kn-badge" style="background:rgba(254,240,138,0.2);color:${dark ? '#fef08a' : '#854d0e'};border-color:rgba(254,240,138,0.6)">${kh.short}</span>
+                      <strong style="font-size:12.5px">${kh.poke}</strong>
+                      <span style="font-size:10.5px;color:var(--kn-muted)">${kh.num}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--kn-muted);margin-bottom:4px"><strong>เป้าหมาย:</strong> ${kh.organLabel} · ${kh.role}</div>
+                    <div style="font-size:11px;padding-top:4px;border-top:1px solid var(--kn-border);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span><strong>ขาด/จุดสอบ:</strong> ${kh.deficit}</span>
+                      <button type="button" class="kn-mini-btn pri" data-map-kh="${kh.id}" data-map-seg="${kh.seg}">ดูบนท่อ ${ic('ext')}</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="kn-card">
             <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('star')} Gen 3 Hormone-Mon Cast (กรอบดาว · 6 ตัว)</h2>
             <p class="kn-subtxt" style="margin-bottom:12px">ฮอร์โมนไตและระบบ RAAS ในกรอบดาวสีทอง (Weather Trio: Rayquaza = Ang II · Groudon = Aldosterone · Kyogre = ADH)</p>
             <div class="kn-dex-grid">
@@ -1463,6 +1567,14 @@
       });
       const clrS = container.querySelector('[data-clear-sensor]');
       if (clrS) clrS.onclick = () => { ui.sensorId = null; saveUI(ui); draw(); };
+      container.querySelectorAll('[data-pick-kh]').forEach(el => {
+        el.onclick = () => { const id = el.dataset.pickKh; ui.khId = (ui.khId === id) ? null : id; saveUI(ui); draw(); };
+      });
+      container.querySelectorAll('[data-map-kh]').forEach(el => {
+        el.onclick = () => { ui.tab = 'map'; ui.seg = el.dataset.mapSeg || 'pct'; ui.khId = el.dataset.mapKh; ui.sensorId = null; ui.drugSim = null; saveUI(ui); draw(); };
+      });
+      const clrKH = container.querySelector('[data-clear-kh]');
+      if (clrKH) clrKH.onclick = () => { ui.khId = null; saveUI(ui); draw(); };
       container.querySelectorAll('[data-gmode]').forEach(b => {
         b.onclick = () => { ui.glomMode = b.dataset.gmode; saveUI(ui); draw(); };
       });

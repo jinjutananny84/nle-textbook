@@ -301,6 +301,16 @@ html[data-theme="dark"] .kn-canvas-wrap {
   font-size: 11.5px;
 }
 
+/* Pale-yellow softly glowing Kidney-Made Hormone Star */
+.kn-kstar-glow {
+  filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.72));
+  cursor: pointer;
+  transition: filter 0.18s ease;
+}
+.kn-kstar-glow:hover {
+  filter: drop-shadow(0 0 11px rgba(254, 240, 138, 0.95));
+}
+
 /* Drug Simulation Readout */
 .kn-sim-box {
   border-radius: 12px;
