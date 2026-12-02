@@ -1057,7 +1057,17 @@
     { id: 'pth_dct', name: 'PTH (Absol)', sub: 'Parathyroid · ฮอร์โมน', seg: 'dct', segLabel: 'DCT (TRPV5) / PCT (NaPi)', kind: 'enhance', isHormone: true, art: 'pth', pokedrugId: '', dbHash: '#/ch/b9',
       k: 'ปกติ', ca: 'Ca²⁺ ↑ · PO₄³⁻ ↓', ab: '—', mimic: 'HyperPTH', se: 'กระตุ้นดูด Ca²⁺ ที่ DCT แต่ยับยั้ง NaPi ขับ PO₄³⁻ ที่ PCT', tags: ['enhance', 'ca', 'hormone'] },
     { id: 'anp_g', name: 'ANP / BNP (Milotic)', sub: 'Natriuretic · ฮอร์โมน', seg: 'glom', segLabel: 'Afferent (+) / CD (−)', kind: 'inhibit', isHormone: true, art: 'anp', pokedrugId: '', dbHash: '#/ch/b9',
-      k: 'ปกติ', ca: 'ปกติ', ab: '—', mimic: '—', se: 'หลั่งเมื่อหัวใจบวม → คลาย Afferent เพิ่ม GFR + ยับยั้ง ENaC ขับเกลือ', tags: ['inhibit', 'hormone'] }
+      k: 'ปกติ', ca: 'ปกติ', ab: '—', mimic: '—', se: 'หลั่งเมื่อหัวใจบวม → คลาย Afferent เพิ่ม GFR + ยับยั้ง ENaC ขับเกลือ', tags: ['inhibit', 'hormone'] },
+    { id: 'epo', name: 'EPO (Archen)', sub: 'ฮอร์โมนไตสร้าง · เป้าหมาย: เม็ดเลือดแดง', seg: 'pct', segLabel: 'Peritubular (PCT)', kind: 'enhance', isHormone: true, isKidneyMade: true, art: 'epo', pokedrugId: '', dbHash: '#/ch/b9',
+      k: '—', ca: '—', ab: 'RBC ↑', mimic: 'CKD Anemia (ขาด)', se: 'สร้างที่ Peritubular cell · กระตุ้นไขกระดูกสร้าง RBC · ขาดใน CKD = ซีด', tags: ['enhance', 'hormone', 'kidney'] },
+    { id: 'calcitriol', name: 'Calcitriol (Crustle)', sub: 'ฮอร์โมนไตสร้าง · เป้าหมาย: กระดูก/ลำไส้', seg: 'pct', segLabel: 'PCT (1α-hydroxylase)', kind: 'enhance', isHormone: true, isKidneyMade: true, art: 'calcitriol', pokedrugId: '', dbHash: '#/ch/b9',
+      k: '—', ca: 'Ca²⁺ ↑ · PO₄³⁻ ↑', ab: 'เสริมกระดูก', mimic: 'CKD-MBD (ขาด)', se: 'เอนไซม์ 1α-hydroxylase ที่ PCT · ขาดใน CKD = กระดูกบางหักง่าย (ข้อ 78/9)', tags: ['enhance', 'hormone', 'kidney', 'ca'] },
+    { id: 'pg', name: 'Prostaglandins (Lilligant)', sub: 'ฮอร์โมนไตสร้าง · เป้าหมาย: หลอดเลือด', seg: 'glom', segLabel: 'Medulla → Afferent', kind: 'enhance', isHormone: true, isKidneyMade: true, art: 'pg', pokedrugId: '', dbHash: '#/ch/b9',
+      k: '—', ca: '—', ab: 'GFR ↑', mimic: 'NSAID AKI (ถูกบล็อก)', se: 'ขยายหลอดเลือดขาเข้า Afferent Arteriole · โดน NSAIDs ยับยั้ง → AKI!', tags: ['enhance', 'hormone', 'kidney'] },
+    { id: 'tpo', name: 'TPO (Petilil)', sub: 'ฮอร์โมนไตสร้าง (ส่วนน้อย) · เป้าหมาย: เกล็ดเลือด', seg: 'pct', segLabel: 'PCT (ส่วนน้อย · ตับหลัก)', kind: 'enhance', isHormone: true, isKidneyMade: true, art: 'tpo', pokedrugId: '', dbHash: '#/ch/b9',
+      k: '—', ca: '—', ab: 'Platelets ↑', mimic: '—', se: 'จุดสอบข้อ 74.1/79: สารจากไตที่สร้างเกล็ดเลือด = TPO (แต่ตับสร้างหลัก)', tags: ['enhance', 'hormone', 'kidney'] },
+    { id: 'renin', name: 'Renin (Jirachi)', sub: 'ฮอร์โมนไตสร้าง · เป้าหมาย: หลอดเลือด/RAAS', seg: 'glom', segLabel: 'JGA (Afferent)', kind: 'enhance', isHormone: true, isKidneyMade: true, art: 'renin', pokedrugId: '', dbHash: '#/ch/b9',
+      k: 'กระตุ้น RAAS → K⁺ ↓', ca: '—', ab: 'BP ↑', mimic: 'Renovascular HT', se: 'หลั่งเมื่อ BP ตก · NaCl ต่ำที่ Macula Densa · β₁ Sympathetic', tags: ['enhance', 'hormone', 'kidney'] }
   ];
 
   // 3. MAIN PAGE RENDERER (Supports Full-Page, Resizable Side Panel & Persistent Last State!)
@@ -1270,9 +1280,10 @@
         `;
       } else if (ui.tab === 'drugs') {
         const filters = [
-          { id: 'all', label: 'ทั้งหมด (14)' },
+          { id: 'all', label: 'ทั้งหมด (19)' },
           { id: 'inhibit', label: 'หัวใจแดง (−) ยับยั้ง' },
-          { id: 'hormone', label: 'กรอบดาว (ฮอร์โมนไต)' },
+          { id: 'hormone', label: 'กรอบดาว (ฮอร์โมนทั้งหมด)' },
+          { id: 'kidney', label: 'ดาวเหลืองอ่อน (ไตสร้างเอง)' },
           { id: 'hyperk', label: 'ทำ K⁺ สูง (HyperK)' },
           { id: 'hypok', label: 'ทำ K⁺ ต่ำ (HypoK)' },
           { id: 'ca', label: 'เทียบผล Ca²⁺' }
@@ -1300,11 +1311,19 @@
                   </tr>
                 </thead>
                 <tbody>
-                  ${rows.map(r => `
+                  ${rows.map(r => {
+                    const khObj = r.isKidneyMade ? KIDNEY_HORMONE_BY_ID[r.id] : null;
+                    const iconHtml = khObj
+                      ? `<svg viewBox="-34 -32 68 62" width="46" height="44" style="display:block;flex-shrink:0">${kidneyStarSVG(khObj, 0, -4, 0.85, dark, '')}</svg>`
+                      : standaloneHeartIconSVG(r, dark, 42);
+                    const jumpAttr = khObj
+                      ? `data-map-kh="${khObj.id}" data-map-seg="${khObj.seg}"`
+                      : `data-jump-seg="${r.seg}" data-jump-drug="${r.id}"`;
+                    return `
                     <tr>
                       <td>
                         <div style="display:flex;align-items:center;gap:8px">
-                          ${standaloneHeartIconSVG(r, dark, 42)}
+                          ${iconHtml}
                           <div>
                             <div style="font-weight:800">${r.name}</div>
                             <div style="font-size:11px;color:var(--kn-muted)">${r.sub}</div>
@@ -1312,7 +1331,7 @@
                         </div>
                       </td>
                       <td>
-                        <button type="button" class="kn-mini-btn" data-jump-seg="${r.seg}" data-jump-drug="${r.id}">${r.segLabel}</button>
+                        <button type="button" class="kn-mini-btn" ${jumpAttr}>${r.segLabel}</button>
                       </td>
                       <td>
                         <div><span class="kn-tag ${r.k.includes('↑') ? 'kn-tag-up' : r.k.includes('↓') ? 'kn-tag-down' : 'kn-tag-grn'}">${r.k}</span></div>
@@ -1322,10 +1341,10 @@
                       <td style="font-weight:700">${r.mimic}</td>
                       <td style="font-size:11.5px;max-width:240px">${r.se}</td>
                       <td>
-                        <button type="button" class="kn-mini-btn pri" data-open-drug="${r.pokedrugId || ''}" data-open-db="${r.dbHash || '#/drugs/b9'}">${r.pokedrugId ? 'Pokedrug' : 'ยา B9'} ${ic('ext')}</button>
+                        <button type="button" class="kn-mini-btn pri" data-open-drug="${r.pokedrugId || ''}" data-open-db="${r.dbHash || '#/drugs/b9'}">${r.pokedrugId ? 'Pokedrug' : (khObj ? 'เนื้อหา B9' : 'ยา B9')} ${ic('ext')}</button>
                       </td>
-                    </tr>
-                  `).join('')}
+                    </tr>`;
+                  }).join('')}
                 </tbody>
               </table>
             </div>
