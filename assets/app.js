@@ -5742,13 +5742,6 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
-      key: 'examCheer',
-      title: 'ป๊อปอัปให้กำลังใจก่อนสอบ ("มีอัปเดตใหม่" → กดยืนยัน → "คุณเก่งที่สุดในโลก")',
-      area: 'กล่องลอยกลางจอตอนเปิดเว็บ/แอป (ขึ้นครั้งเดียวต่อคน · หยุดขึ้นเองหลังวันสอบ 4 ธ.ค.)',
-      desc: 'หน้า 1 แกล้งเป็นกล่อง "มีอัปเดตใหม่" ให้กดยืนยัน → แถบติดตั้งวิ่ง (โหลดความเก่ง / เติมกำลังใจ / ติดตั้งความมั่นใจ) → หน้า 2 พลุหัวใจ น้อง Pokedrug 5 ตัวกระโดดเชียร์ (แตะตัวน้องได้) ข้อความ "ยืนยันว่าคุณเก่งที่สุดในโลก สู้ ๆ กับการสอบนะ…" · จำว่าเห็นแล้วใน S.featSeen',
-      added: 'v207'
-    },
-    {
       key: 'single',
       title: 'Single — แผนที่หัวใจและหลอดเลือด Ida (32 โรคภาพจำ + ECG/MI · Murmur · CHD)',
       area: 'เมนู Single (#/single) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -6461,7 +6454,7 @@
   }
   /* 💗 ป๊อปอัปให้กำลังใจก่อนสอบ — 2 หน้า: "มีอัปเดตใหม่" → กดยืนยัน → "คุณเก่งที่สุดในโลก"
      ขึ้นครั้งเดียวต่อคน (S.featSeen) · หยุดขึ้นเองหลัง EXAM_CHEER.until */
-  var EXAM_CHEER = { key: 'exam-cheer-2026-12', flag: 'examCheer', until: new Date('2026-12-05T00:00:00+07:00').getTime(),
+  var EXAM_CHEER = { key: 'exam-cheer-2026-12', until: new Date('2026-12-05T00:00:00+07:00').getTime(),
     mons: ['cns-pcm', 'amoxi', 'vanco', 'mero-imi', 'cns-ssri'] };
   var _ecTimer = 0;
   function showExamCheer(preview) {
@@ -6564,7 +6557,7 @@
     clearTimeout(_ecTimer);
     _ecTimer = setTimeout(() => {
       const a = EXAM_CHEER;
-      if (_faOpen || Date.now() > a.until || faSeen(a) || !draftOn(a.flag)) return;
+      if (_faOpen || Date.now() > a.until || faSeen(a)) return;
       const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
       if (st && (st.status === 'connecting' || st.status === 'syncing')) { maybeExamCheer(); return; }
       if (location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') return;
