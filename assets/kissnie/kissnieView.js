@@ -626,8 +626,69 @@
     threepeater: '<ellipse cx="110" cy="178" rx="38" ry="10" fill="#15803d"/><path d="M110,174 C110,140 72,134 62,96" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/><path d="M110,174 L110,78" fill="none" stroke="#15803d" stroke-width="11" stroke-linecap="round"/><path d="M110,174 C110,140 148,134 158,96" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/><circle cx="58" cy="92" r="22" fill="#4ade80"/><ellipse cx="82" cy="92" rx="7" ry="12" fill="#052e16"/><circle cx="64" cy="88" r="3.6" fill="#0f172a"/><circle cx="110" cy="68" r="24" fill="#22c55e"/><ellipse cx="138" cy="68" rx="8" ry="13" fill="#052e16"/><circle cx="116" cy="64" r="4" fill="#0f172a"/><circle cx="158" cy="98" r="22" fill="#4ade80"/><ellipse cx="182" cy="98" rx="7" ry="12" fill="#052e16"/><circle cx="164" cy="94" r="3.6" fill="#0f172a"/>',
     gloomshroom: '<ellipse cx="110" cy="158" rx="34" ry="24" fill="#bae6fd"/><ellipse cx="110" cy="108" rx="54" ry="42" fill="#7c3aed"/><ellipse cx="96" cy="92" rx="26" ry="16" fill="#a855f7" opacity="0.5"/><circle cx="58" cy="104" r="14" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="162" cy="104" r="14" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="84" cy="70" r="13" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="136" cy="70" r="13" fill="#581c87" stroke="#c084fc" stroke-width="3"/><circle cx="110" cy="112" r="13" fill="#3b0764" stroke="#e9d5ff" stroke-width="2.5"/><path d="M88,148 L104,154 M132,148 L116,154" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/><circle cx="96" cy="156" r="3.6" fill="#0f172a"/><circle cx="124" cy="156" r="3.6" fill="#0f172a"/>',
     gatlingpea: '<ellipse cx="110" cy="178" rx="38" ry="10" fill="#14532d"/><ellipse cx="82" cy="174" rx="24" ry="9" fill="#16a34a" transform="rotate(-18 82 174)"/><ellipse cx="138" cy="174" rx="24" ry="9" fill="#15803d" transform="rotate(18 138 174)"/><path d="M110,174 Q102,140 108,112" fill="none" stroke="#15803d" stroke-width="15" stroke-linecap="round"/><circle cx="104" cy="92" r="34" fill="#22c55e"/><path d="M62,84 C64,44 138,44 146,80 L60,88 Z" fill="#166534"/><path d="M62,80 H144" stroke="#052e16" stroke-width="5"/><rect x="128" y="76" width="44" height="32" rx="6" fill="#1e293b"/><circle cx="170" cy="85" r="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="170" cy="99" r="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="158" cy="92" r="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="114" cy="92" r="5.5" fill="#0f172a"/><circle cx="116" cy="90" r="2" fill="#fff"/>',
-    cobcannon: '<rect x="40" y="138" width="140" height="24" rx="6" fill="#b45309"/><rect x="46" y="144" width="128" height="12" rx="4" fill="#d97706"/><circle cx="68" cy="166" r="16" fill="#78350f" stroke="#451a03" stroke-width="4"/><circle cx="68" cy="166" r="5" fill="#fde047"/><circle cx="152" cy="166" r="16" fill="#78350f" stroke="#451a03" stroke-width="4"/><circle cx="152" cy="166" r="5" fill="#fde047"/><path d="M42,138 C46,84 116,74 176,104 L168,142 Z" fill="#16a34a"/><path d="M46,128 C58,92 114,88 158,108 L152,136 Z" fill="#22c55e"/><g transform="rotate(-14 148 94)"><ellipse cx="148" cy="94" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/><path d="M126,84 H170 M122,94 H174 M126,104 H170 M148,74 V114" stroke="#eab308" stroke-width="2.2"/></g><circle cx="88" cy="116" r="5.5" fill="#0f172a"/><circle cx="112" cy="114" r="5.5" fill="#0f172a"/><path d="M78,106 L96,110 M122,104 L104,108" stroke="#052e16" stroke-width="3.5" stroke-linecap="round"/>'
+    cobcannon: '<rect x="40" y="138" width="140" height="24" rx="6" fill="#b45309"/><rect x="46" y="144" width="128" height="12" rx="4" fill="#d97706"/><circle cx="68" cy="166" r="16" fill="#78350f" stroke="#451a03" stroke-width="4"/><circle cx="68" cy="166" r="5" fill="#fde047"/><circle cx="152" cy="166" r="16" fill="#78350f" stroke="#451a03" stroke-width="4"/><circle cx="152" cy="166" r="5" fill="#fde047"/><path d="M42,138 C46,84 116,74 176,104 L168,142 Z" fill="#16a34a"/><path d="M46,128 C58,92 114,88 158,108 L152,136 Z" fill="#22c55e"/><g transform="rotate(-14 148 94)"><ellipse cx="148" cy="94" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/><path d="M126,84 H170 M122,94 H174 M126,104 H170 M148,74 V114" stroke="#eab308" stroke-width="2.2"/></g><circle cx="88" cy="116" r="5.5" fill="#0f172a"/><circle cx="112" cy="114" r="5.5" fill="#0f172a"/><path d="M78,106 L96,110 M122,104 L104,108" stroke="#052e16" stroke-width="3.5" stroke-linecap="round"/>',
+    // Non-Glomerular PvZ & PvZ 2 Plants (14 unique)
+    sunshroom: '<ellipse cx="110" cy="156" rx="28" ry="22" fill="#fef08a"/><ellipse cx="110" cy="108" rx="48" ry="36" fill="#f59e0b"/><ellipse cx="96" cy="96" rx="24" ry="16" fill="#fde047" opacity="0.72"/><circle cx="80" cy="104" r="8" fill="#fbbf24"/><circle cx="140" cy="102" r="9" fill="#d97706"/><circle cx="96" cy="148" r="5" fill="#0f172a"/><circle cx="124" cy="148" r="5" fill="#0f172a"/><path d="M103,158 Q110,164 117,158" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>',
+    jalapeno: '<path d="M120,44 C132,32 146,38 144,50" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/><path d="M126,50 C148,74 148,144 102,174 C78,186 64,174 74,154 C96,124 98,84 112,52 Z" fill="#ef4444"/><path d="M96,96 L112,104 M134,96 L118,104" stroke="#450a0a" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="108" r="5.5" fill="#fff"/><circle cx="105" cy="108" r="2.6" fill="#0f172a"/><circle cx="124" cy="108" r="5.5" fill="#fff"/><circle cx="123" cy="108" r="2.6" fill="#0f172a"/><path d="M98,128 Q114,120 128,130 L124,142 Q112,134 98,140 Z" fill="#fef08a" stroke="#7f1d1d" stroke-width="2"/>',
+    cherrybomb: '<path d="M84,116 Q104,54 120,48 Q128,74 146,118" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/><ellipse cx="134" cy="48" rx="18" ry="8" fill="#22c55e" transform="rotate(-20 134 48)"/><circle cx="80" cy="138" r="34" fill="#dc2626"/><circle cx="144" cy="144" r="30" fill="#b91c1c"/><circle cx="72" cy="138" r="4" fill="#0f172a"/><circle cx="88" cy="138" r="4" fill="#0f172a"/><path d="M68,152 Q80,144 92,152" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/><circle cx="136" cy="142" r="3.6" fill="#0f172a"/><circle cx="152" cy="142" r="3.6" fill="#0f172a"/>',
+    doomshroom: '<ellipse cx="110" cy="154" rx="34" ry="26" fill="#64748b"/><ellipse cx="110" cy="102" rx="58" ry="42" fill="#1e293b"/><path d="M84,136 L104,144 M136,136 L116,144" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><circle cx="94" cy="146" r="7" fill="#ef4444"/><circle cx="126" cy="146" r="7" fill="#ef4444"/><circle cx="95" cy="146" r="2.6" fill="#fef08a"/><circle cx="127" cy="146" r="2.6" fill="#fef08a"/>',
+    fumeshroom: '<ellipse cx="110" cy="156" rx="38" ry="26" fill="#bae6fd"/><ellipse cx="110" cy="102" rx="56" ry="42" fill="#7c3aed"/><rect x="148" y="88" width="28" height="24" rx="8" fill="#6d28d9"/><ellipse cx="176" cy="100" rx="8" ry="14" fill="#3b0764"/><circle cx="94" cy="148" r="5.5" fill="#0f172a"/><circle cx="122" cy="148" r="5.5" fill="#0f172a"/>',
+    scaredyshroom: '<rect x="100" y="96" width="20" height="78" rx="10" fill="#bae6fd"/><ellipse cx="110" cy="84" rx="38" ry="28" fill="#7c3aed"/><circle cx="98" cy="94" r="7" fill="#fff"/><circle cx="99" cy="94" r="3" fill="#0f172a"/><circle cx="122" cy="94" r="7" fill="#fff"/><circle cx="121" cy="94" r="3" fill="#0f172a"/><ellipse cx="110" cy="112" rx="6" ry="9" fill="#3b0764"/>',
+    chomper: '<ellipse cx="110" cy="178" rx="34" ry="10" fill="#15803d"/><path d="M110,174 Q94,144 106,118" fill="none" stroke="#16a34a" stroke-width="14" stroke-linecap="round"/><circle cx="110" cy="94" r="44" fill="#7c3aed"/><polygon points="74,64 50,48 68,84" fill="#c084fc"/><path d="M104,94 L166,64 A44,44 0 0 1 166,126 Z" fill="#be123c"/><polygon points="122,84 130,96 138,78" fill="#fff"/><polygon points="142,74 148,88 156,70" fill="#fff"/><polygon points="124,106 132,96 140,112" fill="#fff"/>',
+    spikeweed: '<ellipse cx="110" cy="148" rx="68" ry="24" fill="#78350f"/><polygon points="62,144 74,98 88,144" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/><polygon points="94,142 110,82 126,142" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/><polygon points="132,144 146,98 158,144" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/><circle cx="94" cy="148" r="6" fill="#fef08a"/><circle cx="94" cy="148" r="2.6" fill="#0f172a"/><circle cx="126" cy="148" r="6" fill="#fef08a"/><circle cx="126" cy="148" r="2.6" fill="#0f172a"/>',
+    melonpult: '<ellipse cx="110" cy="168" rx="48" ry="16" fill="#15803d"/><ellipse cx="110" cy="144" rx="44" ry="30" fill="#22c55e"/><path d="M110,114 Q102,74 72,72" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/><ellipse cx="64" cy="68" rx="28" ry="22" fill="#4ade80" stroke="#15803d" stroke-width="3"/><circle cx="96" cy="142" r="5" fill="#0f172a"/><circle cx="124" cy="142" r="5" fill="#0f172a"/>',
+    wintermelon: '<ellipse cx="110" cy="168" rx="48" ry="16" fill="#0369a1"/><ellipse cx="110" cy="144" rx="44" ry="30" fill="#38bdf8"/><path d="M110,114 Q102,74 72,72" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/><ellipse cx="64" cy="68" rx="28" ry="22" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/><circle cx="96" cy="142" r="5" fill="#0f172a"/><circle cx="124" cy="142" r="5" fill="#0f172a"/>',
+    // PvZ 2 Specials from user's chart!
+    firepea: '<ellipse cx="110" cy="178" rx="34" ry="10" fill="#b45309"/><path d="M110,174 Q102,140 108,112" fill="none" stroke="#ea580c" stroke-width="14" stroke-linecap="round"/><polygon points="84,64 56,34 94,54" fill="#facc15"/><polygon points="104,54 114,22 124,56" fill="#ef4444"/><circle cx="104" cy="88" r="34" fill="#f97316"/><circle cx="96" cy="76" r="18" fill="#fef08a" opacity="0.65"/><rect x="122" y="74" width="38" height="28" rx="8" fill="#ea580c"/><ellipse cx="160" cy="88" rx="12" ry="20" fill="#facc15"/><ellipse cx="162" cy="88" rx="7" ry="13" fill="#7c2d12"/><circle cx="114" cy="80" r="6" fill="#fef08a"/><circle cx="115" cy="80" r="2.6" fill="#7c2d12"/>',
+    thistle: '<ellipse cx="110" cy="166" rx="40" ry="14" fill="#15803d"/><circle cx="110" cy="126" r="38" fill="#4ade80"/><circle cx="110" cy="78" r="24" fill="#ec4899"/><polygon points="86,74 74,48 98,66" fill="#f472b6"/><polygon points="110,64 110,36 120,66" fill="#f43f5e"/><polygon points="134,74 146,48 122,66" fill="#f472b6"/><polygon points="74,116 56,110 74,124" fill="#fef08a"/><polygon points="146,116 164,110 146,124" fill="#fef08a"/><circle cx="96" cy="124" r="5.5" fill="#0f172a"/><circle cx="124" cy="124" r="5.5" fill="#0f172a"/>',
+    squash: '<path d="M110,46 C126,38 134,50 124,60" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round"/><path d="M110,54 C146,62 164,124 156,162 C148,182 72,182 64,162 C56,124 74,62 110,54 Z" fill="#84cc16"/><path d="M78,108 L104,118 M142,108 L116,118" stroke="#365314" stroke-width="5" stroke-linecap="round"/><circle cx="94" cy="122" r="6" fill="#fff"/><circle cx="96" cy="122" r="3" fill="#0f172a"/><circle cx="126" cy="122" r="6" fill="#fff"/><circle cx="124" cy="122" r="3" fill="#0f172a"/><path d="M96,144 Q110,138 124,144" fill="none" stroke="#365314" stroke-width="3.5" stroke-linecap="round"/>',
+    caulipower: '<ellipse cx="110" cy="164" rx="44" ry="18" fill="#16a34a"/><circle cx="110" cy="112" r="40" fill="#e2e8f0"/><circle cx="80" cy="108" r="24" fill="#f8fafc"/><circle cx="140" cy="108" r="24" fill="#f8fafc"/><circle cx="110" cy="80" r="26" fill="#f1f5f9"/><circle cx="94" cy="124" r="6" fill="#a855f7"/><circle cx="126" cy="124" r="6" fill="#a855f7"/><circle cx="94" cy="124" r="2.5" fill="#fef08a"/><circle cx="126" cy="124" r="2.5" fill="#fef08a"/>'
   };
+
+  const TUBULE_DISEASES = [
+    { id: 'ras', seg: 'glom', power: 4, plant: 'Squash (PvZ2)', art: 'squash', color: '#84cc16', bx: 78, by: 252,
+      name: 'Renal Artery Stenosis (RAS)', mech: 'หลอดเลือดขาเข้าตีบ → JG cell คิดว่า BP ตกตลอด',
+      kw: 'Secondary Hyperaldosteronism · HTN รุนแรง · Bruit หน้าท้อง', clue: 'ห้ามให้ ACEi/ARB ถ้าตีบ 2 ข้าง (Bilateral RAS → AKI!)' },
+    { id: 'fanconi', seg: 'pct', power: 2, plant: 'Sun-shroom', art: 'sunshroom', color: '#f59e0b', bx: 356, by: 66,
+      name: 'Fanconi / Proximal RTA (Type 2)', mech: 'PCT ดูดกลับไม่ได้ทั้งแผง (SGLT2/NaPi/NHE3)',
+      kw: 'Glucosuria ทั้งที่น้ำตาลเลือดปกติ · NAGMA + HypoK · กระดูกอ่อน', clue: 'Tenofovir · Multiple Myeloma · Wilson · Lead' },
+    { id: 'atn', seg: 'pct', power: 4, plant: 'Jalapeno', art: 'jalapeno', color: '#ef4444', bx: 486, by: 66,
+      name: 'Acute Tubular Necrosis (ATN)', mech: 'เซลล์ท่อ PCT/TAL ขาดเลือดหรือโดนพิษตายหลุดลอก',
+      kw: 'Muddy brown granular cast · FENa > 2% · UNa > 40 · SG 1.010', clue: 'หลังช็อก/Sepsis · Aminoglycoside · Contrast · Rhabdo' },
+    { id: 'ain', seg: 'pct', power: 3, plant: 'Cherry Bomb', art: 'cherrybomb', color: '#dc2626', bx: 486, by: 256,
+      name: 'Acute Interstitial Nephritis (AIN)', mech: 'แพ้ยาอักเสบที่ Interstitium (Type IV)',
+      kw: 'WBC cast + Eosinophiluria · ไข้ + ผื่น + Cr ขึ้น', clue: 'หลังกิน NSAIDs / β-lactam / PPI / Rifampin 1–2 สัปดาห์ → หยุดยา!' },
+    { id: 'pyelo', seg: 'pct', power: 3, plant: 'Fire Peashooter (PvZ2)', art: 'firepea', color: '#f97316', bx: 356, by: 256,
+      name: 'Acute Pyelonephritis', mech: 'ติดเชื้อแบคทีเรียลามขึ้นกรวยไต & เนื้อไต (E. coli)',
+      kw: 'ไข้สูงหนาวสั่น + ปวดเอว CVA+ · WBC cast · Nitrite+', clue: 'แยกจาก Cystitis ที่มีไข้/ปวดเอว/WBC cast → IV Ceftriaxone / FQ' },
+    { id: 'papillary', seg: 'tdl', power: 4, plant: 'Doom-shroom', art: 'doomshroom', color: '#64748b', bx: 425, by: 84,
+      name: 'Renal Papillary Necrosis', mech: 'ยอด Medulla/Papilla ขาดเลือดตายหลุด',
+      kw: 'Gross hematuria + ปวดเอว · IVP: Ring sign', clue: 'POSTCARDS: DM, Sickle cell, Pyelo, NSAIDs เรื้อรัง' },
+    { id: 'stone', seg: 'tdl', power: 3, plant: 'Homing Thistle (PvZ2)', art: 'thistle', color: '#ec4899', bx: 425, by: 248,
+      name: 'Nephrolithiasis (นิ่วไต)', mech: 'ผลึกตกตะกอนอุดจุดแคบ 3 จุดของ Ureter (UPJ/Brim/UVJ)',
+      kw: 'CaOx (ซองจดหมาย) · Uric (ใส X-ray) · Struvite (ฝาโลง) · Cystine (6 เหลี่ยม)', clue: 'CT KUB non-contrast แม่นสุด · ปวดร้าวขาหนีบ + Hematuria' },
+    { id: 'bartter', seg: 'tal', power: 2, plant: 'Fume-shroom', art: 'fumeshroom', color: '#7c3aed', bx: 488, by: 84,
+      name: 'Bartter Syndrome', mech: 'NKCC2 / ROMK พังแต่กำเนิด (= กิน Furosemide)',
+      kw: 'HypoK + Met.Alkalosis + BP ปกติ · Urine Ca²⁺ สูง · Max Osm ลด', clue: 'ทำปัสสาวะเข้มไม่ได้ (เสีย Medullary gradient)' },
+    { id: 'adpkd', seg: 'tal', power: 3, plant: 'Caulipower (PvZ2)', art: 'caulipower', color: '#a855f7', bx: 488, by: 232,
+      name: 'ADPKD (ถุงน้ำไตพันธุกรรม)', mech: 'PKD1/PKD2 พัง → ถุงน้ำขยายทั่วเนื้อไต',
+      kw: 'ไตโตคลำได้ 2 ข้าง + HTN + Hematuria + Berry aneurysm (SAH!)', clue: 'คัดกรองด้วย US ไต · คุม BP ด้วย ACEi/ARB (Tolvaptan ชะลอ)' },
+    { id: 'gitelman', seg: 'dct', power: 1, plant: 'Scaredy-shroom', art: 'scaredyshroom', color: '#8b5cf6', bx: 425, by: 236,
+      name: 'Gitelman Syndrome', mech: 'NCC พังแต่กำเนิด (= กิน Thiazide)',
+      kw: 'HypoK + Met.Alkalosis + BP ปกติ · Urine Ca²⁺ ต่ำ · Mg²⁺ ต่ำชัด!', clue: 'แยกจาก Bartter ที่ Urine Ca ต่ำ + Mg ต่ำชัด + Concentrate ได้' },
+    { id: 'liddle', seg: 'cd', power: 3, plant: 'Chomper', art: 'chomper', color: '#a855f7', bx: 356, by: 82,
+      name: 'Liddle Syndrome', mech: 'ENaC เปิดค้างดูด Na⁺ ตลอดเวลา (Gain-of-function)',
+      kw: 'HTN อายุน้อย + HypoK + Met.Alkalosis · Renin ต่ำ & Aldo ต่ำ!', clue: 'รักษาด้วย Amiloride (Spironolactone ไม่ได้ผล!)' },
+    { id: 'rta14', seg: 'cd', power: 3, plant: 'Spikeweed', art: 'spikeweed', color: '#94a3b8', bx: 492, by: 244,
+      name: 'Distal RTA (Type 1) & Type 4 RTA', mech: 'Type 1: α-IC H⁺-ATPase พัง · Type 4: ขาด/ดื้อ Aldo',
+      kw: 'Type 1: NAGMA + HypoK + Urine pH > 5.5 + นิ่ว · Type 4: NAGMA + HyperK!', clue: 'Type 1 = Sjögren/AmphoB · Type 4 = DM/ACEi/Spiro' },
+    { id: 'di', seg: 'cd', power: 3, plant: 'Melon-pult', art: 'melonpult', color: '#22c55e', bx: 356, by: 244,
+      name: 'Diabetes Insipidus (Central / NDI)', mech: 'ขาด ADH หรือ AQP2 ดื้อ ADH (Lithium / HyperCa)',
+      kw: 'Polyuria ฉี่ใส + Urine Osm < 300 + Hypernatremia', clue: 'DDAVP test: Central ตอบ (+50%) · NDI รักษาด้วย Thiazide / Amiloride' },
+    { id: 'siadh', seg: 'cd', power: 4, plant: 'Winter Melon', art: 'wintermelon', color: '#38bdf8', bx: 492, by: 82,
+      name: 'SIADH (ADH หลั่งเกิน)', mech: 'AQP2 เปิดค้างดูดน้ำเกิน → น้ำเจือจางสมองบวม',
+      kw: 'Euvolemic HypoNa + Urine Osm > 100 + UNa > 40', clue: 'Small cell lung CA · CNS · SSRI · แก้ Na⁺ ≤ 8–10/24 ชม. (กัน ODS!)' }
+  ];
 
   const GLOM_DISEASES = [
     { id: 'mcd', power: 1, tierLbl: 'Lv.1 · เบาสุด', plant: 'Peashooter', art: 'peashooter', name: 'Minimal Change (MCD)', syn: 'Nephrotic', mode: 'nephrotic', color: '#4ade80',
@@ -698,7 +759,7 @@
         </radialGradient>
       </defs>
       <circle cx="0" cy="0" r="44" fill="url(#${uid})"/>
-      <g class="kn-pvz-bob" transform="translate(-36,-36) scale(0.33)">${PVZ_BODIES[d.art]}</g>
+      <g class="kn-pvz-bob"><g transform="translate(-36,-36) scale(0.33)">${PVZ_BODIES[d.art] || ''}</g></g>
     </svg>`;
   }
 
@@ -864,6 +925,8 @@
       const kh = KIDNEY_HORMONE_BY_ID[kp.id];
       return kh ? kidneyStarSVG(kh, kp.x, kp.y, 0.88, isDark, `data-pick-kh="${kh.id}"`) : '';
     }).join('');
+    const segTubDz = TUBULE_DISEASES.filter(d => d.seg === seg.id);
+    const tubDzSVG = segTubDz.map(d => renderPvzFloatingSVG(d, d.bx, d.by, 0.74, false, isDark, 'tubdz')).join('');
     return `<svg viewBox="0 0 820 ${H}">
       <rect x="12" y="14" width="236" height="${H - 28}" rx="18" fill="${p.lumenFill}" stroke="${p.lumenStroke}" stroke-width="2.5"/>
       <text x="130" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="${p.lumenTxt}">${seg.lumenNote}</text>
@@ -880,6 +943,7 @@
       ${drugsSVG}
       ${sensorsSVG}
       ${khSVG}
+      ${tubDzSVG}
     </svg>`;
   }
 
@@ -1387,6 +1451,47 @@
             ` : ''}
 
             <div class="kn-pearl">${ic('bulb')} <span>${seg.pearl}</span></div>
+
+            ${(() => {
+              const segTubDz = TUBULE_DISEASES.filter(d => d.seg === seg.id);
+              if (!segTubDz.length) return '';
+              return `<div class="kn-card" style="border-color:rgba(251,146,60,0.45);margin-bottom:12px">
+                <h3 style="margin:0 0 8px;font-size:13.5px;font-weight:800">${ic('steth')} โรคที่พังในส่วนนี้ (PvZ แสงไฟแดง-ส้ม-เหลือง · ${segTubDz.length} โรค)</h3>
+                <div class="kn-tbl-wrap">
+                  <table class="kn-tbl">
+                    <thead>
+                      <tr>
+                        <th>ตัวละคร PvZ &amp; โรค</th>
+                        <th>กลไกที่พัง</th>
+                        <th>Lab / Patho Keyword ออกสอบ</th>
+                        <th>Clue / การรักษา</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${segTubDz.map(d => `
+                        <tr>
+                          <td>
+                            <div style="display:flex;align-items:center;gap:8px">
+                              ${renderPvzStageSVG(d, dark, 52)}
+                              <div>
+                                <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px">
+                                  <span class="kn-pt-code" style="background:${d.color}">Lv.${d.power}</span>
+                                  <span style="font-size:10.5px;color:var(--kn-muted);font-weight:700">${d.plant}</span>
+                                </div>
+                                <div style="font-weight:800">${d.name}</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>${d.mech}</td>
+                          <td style="font-weight:700;color:#f59e0b">${d.kw}</td>
+                          <td style="font-size:11.5px">${d.clue}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>`;
+            })()}
 
             <h3 class="kn-pt-hd"><span>${ic('heart')} ยา &amp; ฮอร์โมนที่ออกฤทธิ์ตรงจุดนี้ (กดลิงก์ไปหน้ายาได้เหมือนคนไข้)</span><button type="button" class="kn-mini-btn" data-kn-tab="drugs">ดูตารางเทียบยาทั้งหมด ${ic('ext')}</button></h3>
             <div class="kn-drug-grid">
