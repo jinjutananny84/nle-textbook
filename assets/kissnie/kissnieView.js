@@ -332,7 +332,7 @@
     const halo = isDark
       ? `<circle cx="0" cy="${isHor ? 0 : -2}" r="15" fill="${ring}" opacity="0.30"/><path d="${shapePath}" transform="scale(0.82)" fill="none" stroke="${ring}" stroke-opacity="0.5" stroke-width="1"/>`
       : `<circle cx="0" cy="${isHor ? 0 : -2}" r="14" fill="${ring}" opacity="0.14"/>`;
-    return `<svg viewBox="-30 -30 60 60" width="${sz}" height="${sz}" style="display:block;flex-shrink:0">
+    return `<svg viewBox="-30 -30 60 60" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px;min-width:${sz}px;min-height:${sz}px;display:block;flex-shrink:0">
       <path d="${shapePath}" fill="${bg}" stroke="${ring}" stroke-width="3" stroke-linejoin="round"/>
       ${halo}
       <g transform="translate(-14,${isHor ? -14 : -18}) scale(0.28)">${DRUG_ART[drug.art] || DRUG_ART.furo}</g>
@@ -687,13 +687,13 @@
 
   function renderPvzStageSVG(d, isDark, size) {
     const sz = size || 54;
-    const uid = 'pvzt_' + d.id;
-    return `<svg viewBox="-46 -46 92 92" width="${sz}" height="${sz}" style="display:block;flex-shrink:0">
+    const uid = 'pvzt_' + d.id + '_' + sz;
+    return `<svg viewBox="-46 -46 92 92" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px;min-width:${sz}px;min-height:${sz}px;display:block;flex-shrink:0;overflow:visible">
       <defs>
         <radialGradient id="${uid}" cx="50%" cy="50%" r="50%">
-          <stop offset="0%"   stop-color="#fef08a" stop-opacity="${isDark ? 0.74 : 0.78}"/>
-          <stop offset="40%"  stop-color="#fb923c" stop-opacity="${isDark ? 0.52 : 0.56}"/>
-          <stop offset="72%"  stop-color="#ef4444" stop-opacity="${isDark ? 0.34 : 0.36}"/>
+          <stop offset="0%"   stop-color="#fef08a" stop-opacity="${isDark ? 0.78 : 0.82}"/>
+          <stop offset="40%"  stop-color="#fb923c" stop-opacity="${isDark ? 0.56 : 0.58}"/>
+          <stop offset="72%"  stop-color="#ef4444" stop-opacity="${isDark ? 0.36 : 0.38}"/>
           <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
         </radialGradient>
       </defs>
