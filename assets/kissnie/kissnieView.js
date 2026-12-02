@@ -14,7 +14,8 @@
     ext: '<path d="M14 5h5v5"/><line x1="10" y1="14" x2="19" y2="5"/><path d="M19 14v5H5V5h5"/>',
     box: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="11" y1="4" x2="11" y2="20"/>',
     flask: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
-    pulse: '<polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/>'
+    pulse: '<polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/>',
+    star: '<polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5"/>'
   };
   function ic(name, cls) {
     return `<svg class="kn-ic ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${IC_PATHS[name] || IC_PATHS.kidney}</svg>`;
@@ -97,8 +98,29 @@
     nsaid: '<polygon points="50,18 24,78 76,78" fill="#ef4444"/><circle cx="50" cy="36" r="15" fill="#f87171"/><circle cx="44" cy="36" r="2.8" fill="#1e293b"/><circle cx="56" cy="36" r="2.8" fill="#1e293b"/>',
     acei: '<circle cx="50" cy="52" r="24" fill="#6366f1"/><polygon points="50,16 38,36 62,36" fill="#818cf8"/><circle cx="43" cy="50" r="2.8" fill="#fef08a"/><circle cx="57" cy="50" r="2.8" fill="#fef08a"/>',
     mannitol: '<circle cx="50" cy="52" r="24" fill="#06b6d4"/><circle cx="50" cy="52" r="12" fill="#cffafe"/>',
-    pth: '<polygon points="50,14 60,40 86,44 66,62 72,86 50,72 28,86 34,62 14,44 40,40" fill="#f59e0b"/><circle cx="45" cy="48" r="2.6" fill="#1e293b"/><circle cx="55" cy="48" r="2.6" fill="#1e293b"/>'
+    // Gen 3 Hormone Pokémon (Star Frame)
+    renin: '<polygon points="50,12 58,36 82,36 62,50 70,74 50,58 30,74 38,50 18,36 42,36" fill="#fde047"/><circle cx="50" cy="54" r="17" fill="#f8fafc"/><rect x="30" y="34" width="6" height="14" rx="2" fill="#38bdf8"/><rect x="64" y="34" width="6" height="14" rx="2" fill="#38bdf8"/><circle cx="44" cy="52" r="2.6" fill="#0f172a"/><circle cx="56" cy="52" r="2.6" fill="#0f172a"/>',
+    ang2: '<path d="M22,74 Q36,24 54,48 T82,26" fill="none" stroke="#16a34a" stroke-width="15" stroke-linecap="round"/><path d="M22,74 Q36,24 54,48 T82,26" fill="none" stroke="#facc15" stroke-width="3.5" stroke-dasharray="6 8"/><circle cx="76" cy="30" r="12" fill="#22c55e"/><polygon points="82,20 94,14 86,28" fill="#15803d"/><circle cx="78" cy="28" r="2.4" fill="#fef08a"/>',
+    aldo: '<polygon points="50,18 20,76 80,76" fill="#dc2626"/><polygon points="28,36 14,24 34,48" fill="#ef4444"/><polygon points="72,36 86,24 66,48" fill="#b91c1c"/><circle cx="50" cy="40" r="17" fill="#ef4444"/><path d="M36,56 L64,56 M40,66 L60,66" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="43" cy="39" r="2.8" fill="#fef08a"/><circle cx="57" cy="39" r="2.8" fill="#fef08a"/>',
+    adh: '<ellipse cx="50" cy="56" rx="34" ry="20" fill="#1d4ed8"/><ellipse cx="22" cy="52" rx="16" ry="9" fill="#2563eb" transform="rotate(-18 22 52)"/><ellipse cx="78" cy="52" rx="16" ry="9" fill="#2563eb" transform="rotate(18 78 52)"/><path d="M28,60 Q50,74 72,60" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><circle cx="38" cy="50" r="2.8" fill="#fef08a"/><circle cx="62" cy="50" r="2.8" fill="#fef08a"/>',
+    pth: '<polygon points="62,24 84,12 72,36" fill="#334155"/><circle cx="50" cy="54" r="24" fill="#f8fafc"/><circle cx="50" cy="40" r="17" fill="#e2e8f0"/><path d="M36,34 Q50,24 64,34" fill="#334155"/><circle cx="43" cy="42" r="2.8" fill="#ef4444"/><circle cx="57" cy="42" r="2.8" fill="#ef4444"/>',
+    anp: '<path d="M28,78 C24,46 68,54 64,26" fill="none" stroke="#fef3c7" stroke-width="14" stroke-linecap="round"/><ellipse cx="32" cy="76" rx="14" ry="8" fill="#38bdf8"/><circle cx="64" cy="28" r="12" fill="#fef3c7"/><path d="M54,22 Q44,12 50,32" fill="#f43f5e"/><path d="M74,22 Q84,12 78,32" fill="#f43f5e"/><circle cx="60" cy="27" r="2.2" fill="#be123c"/><circle cx="68" cy="27" r="2.2" fill="#be123c"/>'
   };
+
+  const HORMONE_MONS = [
+    { id: 'renin', name: 'Renin', poke: 'Jirachi', num: '#0385', color: '#eab308', bg: '#fef9c3', seg: 'glom',
+      reason: 'ดาวขอพรสีทอง — ตัวจุดชนวนแรกของระบบ RAAS ที่ JGA!', where: 'หลั่งจาก JGA เมื่อ BP ตก / NaCl ต่ำ / β₁ กระตุ้น' },
+    { id: 'ang2', name: 'Angiotensin II', poke: 'Rayquaza', num: '#0384', color: '#16a34a', bg: '#dcfce7', seg: 'glom',
+      reason: 'มังกรเขียวมรกต (Weather Trio) — คุม RAAS ทั้งระบบ + หด Efferent + ดูด Na⁺ PCT!', where: 'Efferent Arteriole · PCT (NHE3) · กระตุ้น Aldosterone & ADH' },
+    { id: 'aldo', name: 'Aldosterone', poke: 'Groudon', num: '#0383', color: '#dc2626', bg: '#fee2e2', seg: 'cd',
+      reason: 'เจ้าแห่งแผ่นดิน/เกลือ (Weather Trio) — เก็บ Na⁺ เกลือเข้าตัว ขับ K⁺ & H⁺ ทิ้ง!', where: 'Collecting Duct (Principal ENaC/ROMK + α-IC)' },
+    { id: 'adh', name: 'ADH (Vasopressin)', poke: 'Kyogre', num: '#0382', color: '#1d4ed8', bg: '#dbeafe', seg: 'cd',
+      reason: 'เจ้าแห่งมหาสมุทร (Weather Trio) — เปิด AQP2 ดูดน้ำกลับเต็มที่!', where: 'Collecting Duct (V2 receptor → AQP2)' },
+    { id: 'pth', name: 'PTH', poke: 'Absol', num: '#0359', color: '#475569', bg: '#f1f5f9', seg: 'dct',
+      reason: 'สีขาวสง่าเหมือนกระดูก — ดึง Ca²⁺ กลับที่ DCT และไล่ PO₄³⁻ ที่ PCT!', where: 'DCT (+ TRPV5 ดูด Ca²⁺) · PCT (− NaPi ขับ PO₄³⁻)' },
+    { id: 'anp', name: 'ANP / BNP', poke: 'Milotic', num: '#0350', color: '#0284c7', bg: '#e0f2fe', seg: 'glom',
+      reason: 'สง่างามจากหัวใจ — คลาย Afferent เพิ่ม GFR + ต้าน ENaC ขับเกลือ/น้ำเวลาบวม!', where: 'Glomerulus (+ Afferent) · Collecting Duct (− ENaC)' }
+  ];
 
   function ionCircleSVG(ionId, cx, cy, isDark) {
     const m = ION_MONS[ionId];
@@ -117,40 +139,45 @@
     </g>`;
   }
 
+  const HEART_PATH = 'M 0,21 C -2,20 -25,6 -25,-8 C -25,-20 -13,-25 -4,-18 C -1.5,-16 0,-13 0,-12 C 0,-13 1.5,-16 4,-18 C 13,-25 25,-20 25,-8 C 25,6 2,20 0,21 Z';
+  const STAR_PATH  = 'M 0,-26 L 7.6,-9.5 L 25.5,-7.6 L 12.2,4.4 L 15.8,22.2 L 0,13.2 L -15.8,22.2 L -12.2,4.4 L -25.5,-7.6 L -7.6,-9.5 Z';
+
   function drugHeartSVG(drug, cx, cy, isOn, isDark) {
     const isInh = drug.kind === 'inhibit';
-    const ring = isInh ? '#ef4444' : '#10b981';
-    const bg = isDark ? '#090d16' : (isOn ? (isInh ? '#fef2f2' : '#ecfdf5') : '#ffffff');
-    const hp = 'M 0,21 C -2,20 -25,6 -25,-8 C -25,-20 -13,-25 -4,-18 C -1.5,-16 0,-13 0,-12 C 0,-13 1.5,-16 4,-18 C 13,-25 25,-20 25,-8 C 25,6 2,20 0,21 Z';
+    const isHor = !!drug.isHormone;
+    const ring = isInh ? '#ef4444' : (isHor ? '#f59e0b' : '#10b981');
+    const bg = isDark ? '#090d16' : (isOn ? (isInh ? '#fef2f2' : '#fefce8') : '#ffffff');
+    const shapePath = isHor ? STAR_PATH : HEART_PATH;
     const halo = isDark
-      ? `<circle cx="0" cy="-2" r="15" fill="${ring}" opacity="${isOn ? 0.38 : 0.25}"/><path d="${hp}" transform="scale(0.84)" fill="none" stroke="${ring}" stroke-opacity="0.48" stroke-width="1"/>`
-      : `<circle cx="0" cy="-2" r="14" fill="${ring}" opacity="0.12"/>`;
+      ? `<circle cx="0" cy="${isHor ? 0 : -2}" r="15" fill="${ring}" opacity="${isOn ? 0.40 : 0.26}"/><path d="${shapePath}" transform="scale(0.82)" fill="none" stroke="${ring}" stroke-opacity="0.5" stroke-width="1"/>`
+      : `<circle cx="0" cy="${isHor ? 0 : -2}" r="14" fill="${ring}" opacity="0.14"/>`;
     return `<g class="kn-drug-svg" data-drug-sim="${drug.id}" transform="translate(${cx},${cy})">
-      ${isOn ? `<path d="${hp}" transform="scale(1.18)" fill="${ring}" opacity="0.28" class="kn-pulse"/>` : ''}
-      <path d="${hp}" fill="${bg}" stroke="${ring}" stroke-width="${isOn ? 3.8 : 3}" stroke-linejoin="round"/>
+      ${isOn ? `<path d="${shapePath}" transform="scale(1.18)" fill="${ring}" opacity="0.28" class="kn-pulse"/>` : ''}
+      <path d="${shapePath}" fill="${bg}" stroke="${ring}" stroke-width="${isOn ? 3.8 : 3}" stroke-linejoin="round"/>
       ${halo}
-      <g transform="translate(-15,-18) scale(0.30)">${DRUG_ART[drug.art] || DRUG_ART.furo}</g>
-      <circle cx="17" cy="11" r="8" fill="${ring}" stroke="${bg}" stroke-width="1.5"/>
+      <g transform="translate(-14,${isHor ? -14 : -18}) scale(0.28)">${DRUG_ART[drug.art] || DRUG_ART.furo}</g>
+      <circle cx="17" cy="11" r="8" fill="${isInh ? '#ef4444' : '#10b981'}" stroke="${bg}" stroke-width="1.5"/>
       <text x="17" y="14.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${isInh ? '−' : '+'}</text>
-      <rect x="-40" y="24" width="80" height="15" rx="7.5" fill="${isOn ? ring : (isDark ? '#1e293b' : '#0f172a')}"/>
-      <text x="0" y="34.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">${drug.name}</text>
+      <rect x="-42" y="25" width="84" height="15" rx="7.5" fill="${isOn ? ring : (isDark ? '#1e293b' : '#0f172a')}"/>
+      <text x="0" y="35.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">${drug.name}</text>
     </g>`;
   }
 
   function standaloneHeartIconSVG(drug, isDark, size) {
     const sz = size || 54;
     const isInh = drug.kind === 'inhibit';
-    const ring = isInh ? '#ef4444' : '#10b981';
-    const bg = isDark ? '#090d16' : (isInh ? '#fef2f2' : '#ecfdf5');
-    const hp = 'M 0,21 C -2,20 -25,6 -25,-8 C -25,-20 -13,-25 -4,-18 C -1.5,-16 0,-13 0,-12 C 0,-13 1.5,-16 4,-18 C 13,-25 25,-20 25,-8 C 25,6 2,20 0,21 Z';
+    const isHor = !!drug.isHormone;
+    const ring = isInh ? '#ef4444' : (isHor ? '#f59e0b' : '#10b981');
+    const bg = isDark ? '#090d16' : (isInh ? '#fef2f2' : (isHor ? '#fefce8' : '#ecfdf5'));
+    const shapePath = isHor ? STAR_PATH : HEART_PATH;
     const halo = isDark
-      ? `<circle cx="0" cy="-2" r="15" fill="${ring}" opacity="0.28"/><path d="${hp}" transform="scale(0.84)" fill="none" stroke="${ring}" stroke-opacity="0.48" stroke-width="1"/>`
-      : `<circle cx="0" cy="-2" r="14" fill="${ring}" opacity="0.14"/>`;
-    return `<svg viewBox="-30 -28 60 56" width="${sz}" height="${sz}" style="display:block;flex-shrink:0">
-      <path d="${hp}" fill="${bg}" stroke="${ring}" stroke-width="3" stroke-linejoin="round"/>
+      ? `<circle cx="0" cy="${isHor ? 0 : -2}" r="15" fill="${ring}" opacity="0.30"/><path d="${shapePath}" transform="scale(0.82)" fill="none" stroke="${ring}" stroke-opacity="0.5" stroke-width="1"/>`
+      : `<circle cx="0" cy="${isHor ? 0 : -2}" r="14" fill="${ring}" opacity="0.14"/>`;
+    return `<svg viewBox="-30 -30 60 60" width="${sz}" height="${sz}" style="display:block;flex-shrink:0">
+      <path d="${shapePath}" fill="${bg}" stroke="${ring}" stroke-width="3" stroke-linejoin="round"/>
       ${halo}
-      <g transform="translate(-15,-18) scale(0.30)">${DRUG_ART[drug.art] || DRUG_ART.furo}</g>
-      <circle cx="17" cy="11" r="8" fill="${ring}" stroke="${bg}" stroke-width="1.5"/>
+      <g transform="translate(-14,${isHor ? -14 : -18}) scale(0.28)">${DRUG_ART[drug.art] || DRUG_ART.furo}</g>
+      <circle cx="17" cy="11" r="8" fill="${isInh ? '#ef4444' : '#10b981'}" stroke="${bg}" stroke-width="1.5"/>
       <text x="17" y="14.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${isInh ? '−' : '+'}</text>
     </svg>`;
   }
@@ -206,10 +233,14 @@
         { id: 'efferent', wall: 'baso', y: 160, type: 'channel', name: 'Efferent Arteriole', sub: 'Ang II หด → คง GFR', dir: 'out', ions: ['h2o'] }
       ],
       drugs: [
-        { id: 'nsaid', name: 'NSAIDs', kind: 'inhibit', target: 'afferent', art: 'nsaid', x: 195, y: 78, pokedrugId: 'cns-nsaids',
+        { id: 'nsaid', name: 'NSAIDs', kind: 'inhibit', target: 'afferent', art: 'nsaid', x: 195, y: 74, pokedrugId: 'cns-nsaids',
           blood: 'หด Afferent → GFR ตกฮวบ (Triple Whammy)', urine: 'Urine output ↓ · FENa < 1%' },
-        { id: 'acei', name: 'ACEi / ARB', kind: 'inhibit', target: 'efferent', art: 'acei', x: 645, y: 145, pokedrugId: '', dbHash: '#/drugs/b9',
-          blood: 'คลาย Efferent → Cr ขึ้นนิด (<30% OK) · K⁺ ↑', urine: 'ลด Proteinuria ปกป้องไตระยะยาว' }
+        { id: 'anp_g', name: 'ANP (Milotic)', kind: 'enhance', isHormone: true, target: 'afferent', art: 'anp', x: 195, y: 152, pokedrugId: '', dbHash: '#/ch/b9',
+          blood: 'คลาย Afferent → เพิ่ม GFR ขับน้ำ/เกลือเมื่อหัวใจบวม', urine: 'Natriuresis ↑ · ขับ Na⁺ & น้ำ' },
+        { id: 'acei', name: 'ACEi / ARB', kind: 'inhibit', target: 'efferent', art: 'acei', x: 648, y: 122, pokedrugId: '', dbHash: '#/drugs/b9',
+          blood: 'คลาย Efferent → Cr ขึ้นนิด (<30% OK) · K⁺ ↑', urine: 'ลด Proteinuria ปกป้องไตระยะยาว' },
+        { id: 'ang2_g', name: 'Ang II (Rayquaza)', kind: 'enhance', isHormone: true, target: 'efferent', art: 'ang2', x: 648, y: 204, pokedrugId: '', dbHash: '#/ch/b9',
+          blood: 'หด Efferent → รักษาแรงดันกรอง GFR ไว้เมื่อ BP ตก', urine: 'FF (Filtration Fraction) ↑' }
       ],
       patients: [
         { id: 'ren-nephrotic', dmId: 'ren-nephrotic', art: 'nephrotic', code: 'K1.3', title: 'Nephrotic Syndrome', sub: 'บวมทั้งตัว โปรตีนรั่ว >3.5 g', broken: 'Podocyte/GBM พัง → Wailord (Albumin) รั่วลงปัสสาวะ', accent: '#0284c7' },
@@ -233,9 +264,11 @@
       drugs: [
         { id: 'sglt2i', name: 'SGLT2i', kind: 'inhibit', target: 'sglt2', art: 'sglt2', x: 195, y: 55, pokedrugId: 'endo-dm',
           blood: 'ลดน้ำตาล · ดีต่อหัวใจ/ไต · ระวัง Euglycemic DKA', urine: 'Glucosuria ทั้งที่น้ำตาลเลือดปกติ · ระวังเชื้อรา' },
-        { id: 'acetaz', name: 'Acetazolamide', kind: 'inhibit', target: 'nhe3', art: 'acetaz', x: 195, y: 165, pokedrugId: 'eye-glaucoma',
+        { id: 'acetaz', name: 'Acetazolamide', kind: 'inhibit', target: 'nhe3', art: 'acetaz', x: 195, y: 146, pokedrugId: 'eye-glaucoma',
           blood: 'HCO₃⁻ ↓ (NAGMA) · K⁺ ↓ (= Proximal RTA)', urine: 'Urine HCO₃⁻ ↑ (ปัสสาวะด่าง pH ↑)' },
-        { id: 'pth_pct', name: 'PTH', kind: 'inhibit', target: 'napi', art: 'pth', x: 195, y: 275, pokedrugId: '',
+        { id: 'ang2_pct', name: 'Ang II (Rayquaza)', kind: 'enhance', isHormone: true, target: 'nhe3', art: 'ang2', x: 382, y: 112, pokedrugId: '', dbHash: '#/ch/b9',
+          blood: 'กระตุ้น NHE3 ดูด Na⁺ + HCO₃⁻ กลับ (Contraction alkalosis)', urine: 'เก็บเกลือและด่างกลับเข้าเลือด' },
+        { id: 'pth_pct', name: 'PTH (Absol)', kind: 'inhibit', isHormone: true, target: 'napi', art: 'pth', x: 195, y: 262, pokedrugId: '', dbHash: '#/ch/b9',
           blood: 'Serum PO₄³⁻ ↓ (ขับฟอสเฟตทิ้ง)', urine: 'Phosphaturia ↑' }
       ],
       patients: [
@@ -293,10 +326,10 @@
         { id: 'ncx', wall: 'baso', y: 230, type: 'antiport', name: 'NCX (Na⁺/Ca²⁺)', sub: 'Na⁺ เข้า ↔ Ca²⁺ ออกเลือด', dir: 'anti', ions: ['na', 'ca'] }
       ],
       drugs: [
-        { id: 'thiazide', name: 'HCTZ (Thiazide)', kind: 'inhibit', target: 'ncc', art: 'thiazide', x: 200, y: 78, pokedrugId: '',
+        { id: 'thiazide', name: 'HCTZ (Thiazide)', kind: 'inhibit', target: 'ncc', art: 'thiazide', x: 200, y: 78, pokedrugId: '', dbHash: '#/drugs/b9',
           blood: 'Ca²⁺ ↑ (ห้ามให้ใน HyperCa) · K⁺ ↓ · Na⁺ ↓ · Urate/Sugar ↑', urine: 'Urine Ca²⁺ ↓ (ป้องกันนิ่วแคลเซียม + รักษา NDI)' },
-        { id: 'pth_dct', name: 'PTH', kind: 'enhance', target: 'trpv5', art: 'pth', x: 200, y: 225, pokedrugId: '',
-          blood: 'Serum Ca²⁺ ↑', urine: 'Urine Ca²⁺ ↓' }
+        { id: 'pth_dct', name: 'PTH (Absol)', kind: 'enhance', isHormone: true, target: 'trpv5', art: 'pth', x: 200, y: 225, pokedrugId: '', dbHash: '#/ch/b9',
+          blood: 'Serum Ca²⁺ ↑ (กระตุ้น TRPV5 ดูดแคลเซียม)', urine: 'Urine Ca²⁺ ↓' }
       ],
       patients: [
         { id: 'gitelman', dmId: 'ren-electrolyte', art: 'gitelman', code: 'B9-05', title: 'Gitelman Syndrome', sub: 'เหมือนกิน Thiazide ตลอดชีวิต', broken: 'NCC พัง → HypoK, Met.Alk, Urine Ca²⁺ ต่ำ, Mg²⁺ ต่ำชัด', accent: '#0ea5e9' },
@@ -316,12 +349,16 @@
         { id: 'hatpase', wall: 'baso', y: 225, type: 'atpase', name: 'α-IC: H⁺-ATPase / AE1', sub: 'ขับ H⁺ · ส่ง HCO₃⁻ เข้าเลือด', dir: 'out', ions: ['h', 'hco3'] }
       ],
       drugs: [
-        { id: 'amil', name: 'Amil / TMP', kind: 'inhibit', target: 'enac', art: 'amil', x: 195, y: 65, pokedrugId: 'tmpsmx',
+        { id: 'amil', name: 'Amil / TMP', kind: 'inhibit', target: 'enac', art: 'amil', x: 195, y: 58, pokedrugId: 'tmpsmx',
           blood: 'K⁺ ↑ (HyperK — ระวัง TMP-SMX)', urine: 'รักษา Liddle & Lithium NDI' },
-        { id: 'spiro', name: 'Spironolactone', kind: 'inhibit', target: 'nak_cd', art: 'spiro', x: 645, y: 80, pokedrugId: '',
+        { id: 'anp_cd', name: 'ANP (Milotic)', kind: 'inhibit', isHormone: true, target: 'enac', art: 'anp', x: 195, y: 138, pokedrugId: '', dbHash: '#/ch/b9',
+          blood: 'ยับยั้ง ENaC ขับ Na⁺/น้ำทิ้ง ลดความดันและอาการบวม', urine: 'Natriuresis ↑' },
+        { id: 'spiro', name: 'Spironolactone', kind: 'inhibit', target: 'nak_cd', art: 'spiro', x: 648, y: 66, pokedrugId: '', dbHash: '#/drugs/b9',
           blood: 'K⁺ ↑ · Met.Acidosis · Gynecomastia', urine: 'ออกฤทธิ์จากด้านเลือด (HFrEF, Ascites)' },
-        { id: 'adh', name: 'ADH / DDAVP', kind: 'enhance', target: 'aqp2', art: 'adh', x: 195, y: 255, pokedrugId: '',
-          blood: 'Serum Osm ↓ (มากเกิน = SIADH)', urine: 'Urine Osm ↑ เข้มข้น' }
+        { id: 'aldo_cd', name: 'Aldo (Groudon)', kind: 'enhance', isHormone: true, target: 'nak_cd', art: 'aldo', x: 648, y: 146, pokedrugId: '', dbHash: '#/ch/b9',
+          blood: 'เก็บ Na⁺ (BP ↑) · ขับ K⁺ (HypoK) · ขับ H⁺ (Met.Alk)', urine: 'Urine K⁺ ↑ · Urine Na⁺ ↓' },
+        { id: 'adh', name: 'ADH (Kyogre)', kind: 'enhance', isHormone: true, target: 'aqp2', art: 'adh', x: 195, y: 255, pokedrugId: '', dbHash: '#/drugs/b9',
+          blood: 'Serum Osm ↓ (มากเกิน = SIADH → HypoNa)', urine: 'เปิด AQP2 · Urine Osm ↑ เข้มข้น' }
       ],
       patients: [
         { id: 'ren-electrolyte', dmId: 'ren-electrolyte', art: 'electrolyte', code: 'K1.5', title: 'Hyperkalemia · SIADH / DI', sub: 'ภาวะฉุกเฉินเกลือแร่', broken: 'ขาด Aldo/ได้ K-sparing → HyperK · หรือ ADH พัง/Lithium → DI', accent: '#dc2626' },
@@ -512,7 +549,10 @@
         <g transform="translate(585,206)" class="kn-seg-node" data-seg="tal"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Furosemide</text></g>
         <g transform="translate(715,44)" class="kn-seg-node" data-seg="dct"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Thiazide</text></g>
         <g transform="translate(888,185)" class="kn-seg-node" data-seg="cd"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Spiro / Amil</text></g>
-        <g transform="translate(888,258)" class="kn-seg-node" data-seg="cd"><circle r="10" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#047857">+</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dPos}">ADH / Aldo</text></g>
+        <!-- Star Hormone Pins on Nephron Sites of Action -->
+        <g transform="translate(62,126)" class="kn-seg-node" data-seg="glom"><path d="${STAR_PATH}" transform="scale(0.55)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-8,-8) scale(0.16)">${DRUG_ART.ang2}</g><text x="17" y="4" font-size="9.5" font-weight="800" fill="#f59e0b">Ang II · ANP</text></g>
+        <g transform="translate(758,136)" class="kn-seg-node" data-seg="dct"><path d="${STAR_PATH}" transform="scale(0.55)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-8,-8) scale(0.16)">${DRUG_ART.pth}</g><text x="17" y="4" font-size="9.5" font-weight="800" fill="#f59e0b">PTH</text></g>
+        <g transform="translate(888,258)" class="kn-seg-node" data-seg="cd"><path d="${STAR_PATH}" transform="scale(0.58)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-9,-9) scale(0.18)">${DRUG_ART.aldo}</g><text x="18" y="4" font-size="9.5" font-weight="800" fill="${dPos}">Aldo · ADH</text></g>
       </g>` : ''}
 
       ${overlays.dz ? `<g>
@@ -543,6 +583,8 @@
     const cardTxt = isDark ? '#f1f5f9' : '#0f172a';
     const stimStroke = isDark ? '#1e3a5f' : '#cbd5e1';
 
+    const miniStar = (artKey, x, y) => `<g transform="translate(${x},${y})"><path d="${STAR_PATH}" transform="scale(0.68)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-10,-10) scale(0.20)">${DRUG_ART[artKey]}</g></g>`;
+
     return `<svg viewBox="0 0 920 340">
       <rect x="20" y="30" width="160" height="58" rx="14" fill="${isDark ? '#451a03' : '#fef3c7'}" stroke="#f59e0b" stroke-width="2"/>
       <text x="100" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="${isDark ? '#fde68a' : '#92400e'}">ตับ (Liver)</text>
@@ -551,6 +593,7 @@
       <line x1="180" y1="59" x2="265" y2="59" stroke="#38bdf8" stroke-width="3"/><polygon points="272,59 260,53 260,65" fill="#38bdf8"/>
       <rect x="190" y="18" width="66" height="24" rx="8" fill="${isDark ? '#0c4a6e' : '#e0f2fe'}" stroke="#38bdf8"/>
       <text x="223" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#bae6fd' : '#0369a1'}">Renin (ไต)</text>
+      ${miniStar('renin', 223, 94)}
       ${xMark(223, 59, cut === 'renin')}
 
       <g opacity="${dim('renin')}">
@@ -568,6 +611,7 @@
         <rect x="505" y="25" width="160" height="68" rx="16" fill="${isDark ? '#450a0a' : '#fee2e2'}" stroke="#f87171" stroke-width="2.5"/>
         <text x="585" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="${isDark ? '#fecaca' : '#991b1b'}">Angiotensin II</text>
         <text x="585" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isDark ? '#fca5a5' : '#b91c1c'}">(จับ AT₁ Receptor)</text>
+        ${miniStar('ang2', 682, 58)}
       </g>
       ${xMark(585, 114, cut === 'at1')}
 
@@ -586,12 +630,14 @@
           <text x="${b.x + 65}" y="195" text-anchor="middle" font-size="11" font-weight="800" fill="${cardTxt}">${b.t}</text>
           <text x="${b.x + 65}" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="${b.c}">${b.s}</text>
         `).join('')}
+        ${miniStar('adh', 550, 238)}
         <line x1="820" y1="145" x2="820" y2="170" stroke="#34d399" stroke-width="2"/>
         <g opacity="${dim('aldo')}">
           <rect x="755" y="170" width="145" height="68" rx="12" fill="${isDark ? '#064e3b' : '#dcfce7'}" stroke="#34d399" stroke-width="2.5"/>
           <text x="827" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isDark ? '#a7f3d0' : '#065f46'}">6. Aldosterone</text>
           <text x="827" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="${isDark ? '#6ee7b7' : '#047857'}">เก็บ Na⁺ · ขับ K⁺, H⁺</text>
           <text x="827" y="226" text-anchor="middle" font-size="9.5" fill="${isDark ? '#a7f3d0' : '#065f46'}">(ที่ Collecting Duct)</text>
+          ${miniStar('aldo', 827, 245)}
         </g>
         ${xMark(827, 170, cut === 'aldo')}
       </g>
@@ -644,10 +690,16 @@
       k: 'K⁺ ↑', ca: 'ปกติ', ab: 'AKI', mimic: 'Prerenal AKI', se: 'หด Afferent · ห้ามชน ACEi+Diuretic (Triple Whammy)', tags: ['inhibit', 'hyperk'] },
     { id: 'acei', name: 'ACEi / ARB', sub: 'RAAS Blocker', seg: 'glom', segLabel: 'Efferent (Ang II)', kind: 'inhibit', art: 'acei', pokedrugId: '', dbHash: '#/drugs/b9',
       k: 'K⁺ ↑ (HyperK)', ca: 'ปกติ', ab: 'Type 4 RTA', mimic: '—', se: 'ลด Proteinuria ปกป้องไต · ACEi ไอแห้ง · ห้ามหญิงท้อง / RAS 2 ข้าง', tags: ['inhibit', 'hyperk'] },
-    { id: 'adh', name: 'ADH / Desmopressin', sub: 'V2 Agonist', seg: 'cd', segLabel: 'CD (AQP2)', kind: 'enhance', art: 'adh', pokedrugId: '', dbHash: '#/drugs/b9',
-      k: 'ปกติ', ca: 'ปกติ', ab: 'Na⁺ ↓ (ถ้าเกิน)', mimic: 'SIADH (ถ้าเกิน)', se: 'เปิด AQP2 ดูดน้ำกลับ · ใช้รักษา Central DI', tags: ['enhance'] },
-    { id: 'pth_dct', name: 'PTH (ฮอร์โมน)', sub: 'Parathyroid', seg: 'dct', segLabel: 'DCT (TRPV5) / PCT (NaPi)', kind: 'enhance', art: 'pth', pokedrugId: '', dbHash: '#/ch/b9',
-      k: 'ปกติ', ca: 'Ca²⁺ ↑ · PO₄³⁻ ↓', ab: '—', mimic: '—', se: 'กระตุ้นดูด Ca²⁺ ที่ DCT แต่ยับยั้ง NaPi ขับ PO₄³⁻ ที่ PCT', tags: ['enhance', 'ca'] }
+    { id: 'adh', name: 'ADH (Kyogre)', sub: 'V2 Agonist · ฮอร์โมน', seg: 'cd', segLabel: 'CD (AQP2)', kind: 'enhance', isHormone: true, art: 'adh', pokedrugId: '', dbHash: '#/drugs/b9',
+      k: 'ปกติ', ca: 'ปกติ', ab: 'Na⁺ ↓ (ถ้าเกิน)', mimic: 'SIADH (ถ้าเกิน)', se: 'เปิด AQP2 ดูดน้ำกลับ · ใช้รักษา Central DI', tags: ['enhance', 'hormone'] },
+    { id: 'aldo_cd', name: 'Aldosterone (Groudon)', sub: 'Mineralocorticoid · ฮอร์โมน', seg: 'cd', segLabel: 'CD (ENaC/ROMK)', kind: 'enhance', isHormone: true, art: 'aldo', pokedrugId: '', dbHash: '#/ch/b9',
+      k: 'K⁺ ↓ (HypoK)', ca: 'ปกติ', ab: 'Met. Alkalosis', mimic: 'Conn / Liddle', se: 'เก็บ Na⁺ (BP ↑) · ขับ K⁺ และ H⁺ ที่ Collecting Duct', tags: ['enhance', 'hypok', 'hormone'] },
+    { id: 'ang2_g', name: 'Angiotensin II (Rayquaza)', sub: 'RAAS Master · ฮอร์โมน', seg: 'glom', segLabel: 'Efferent + PCT', kind: 'enhance', isHormone: true, art: 'ang2', pokedrugId: '', dbHash: '#/ch/b9',
+      k: 'กระตุ้น Aldo → K⁺ ↓', ca: 'ปกติ', ab: 'Contraction Alk', mimic: 'Renovascular HT', se: 'หด Efferent คง GFR · ดูด Na⁺ PCT · กระตุ้น Aldo & ADH', tags: ['enhance', 'hormone'] },
+    { id: 'pth_dct', name: 'PTH (Absol)', sub: 'Parathyroid · ฮอร์โมน', seg: 'dct', segLabel: 'DCT (TRPV5) / PCT (NaPi)', kind: 'enhance', isHormone: true, art: 'pth', pokedrugId: '', dbHash: '#/ch/b9',
+      k: 'ปกติ', ca: 'Ca²⁺ ↑ · PO₄³⁻ ↓', ab: '—', mimic: 'HyperPTH', se: 'กระตุ้นดูด Ca²⁺ ที่ DCT แต่ยับยั้ง NaPi ขับ PO₄³⁻ ที่ PCT', tags: ['enhance', 'ca', 'hormone'] },
+    { id: 'anp_g', name: 'ANP / BNP (Milotic)', sub: 'Natriuretic · ฮอร์โมน', seg: 'glom', segLabel: 'Afferent (+) / CD (−)', kind: 'inhibit', isHormone: true, art: 'anp', pokedrugId: '', dbHash: '#/ch/b9',
+      k: 'ปกติ', ca: 'ปกติ', ab: '—', mimic: '—', se: 'หลั่งเมื่อหัวใจบวม → คลาย Afferent เพิ่ม GFR + ยับยั้ง ENaC ขับเกลือ', tags: ['inhibit', 'hormone'] }
   ];
 
   // 3. MAIN PAGE RENDERER (Supports Full-Page, Resizable Side Panel & Persistent Last State!)
@@ -730,8 +782,8 @@
 
             <div class="kn-canvas-wrap">
               <div class="kn-canvas-hint">
-                <span>คลิกที่กรอบหัวใจยา (แดง − / เขียว +) บนภาพท่อเพื่อจำลองผลเลือด-ปัสสาวะ</span>
-                <span>วงกลม = ไอออน/สาร · หัวใจ = ยา/ฮอร์โมน</span>
+                <span>คลิกที่กรอบหัวใจยา หรือกรอบดาวฮอร์โมน บนภาพท่อเพื่อจำลองผลเลือด-ปัสสาวะ</span>
+                <span>วงกลม = ไอออน · หัวใจ = ยา · ดาว = ฮอร์โมน</span>
               </div>
               ${renderTubuleSVG(seg, ui.drugSim, dark)}
             </div>
@@ -796,9 +848,9 @@
         `;
       } else if (ui.tab === 'drugs') {
         const filters = [
-          { id: 'all', label: 'ทั้งหมด (11)' },
+          { id: 'all', label: 'ทั้งหมด (14)' },
           { id: 'inhibit', label: 'หัวใจแดง (−) ยับยั้ง' },
-          { id: 'enhance', label: 'หัวใจเขียว (+) เสริม/ฮอร์โมน' },
+          { id: 'hormone', label: 'กรอบดาว (ฮอร์โมนไต)' },
           { id: 'hyperk', label: 'ทำ K⁺ สูง (HyperK)' },
           { id: 'hypok', label: 'ทำ K⁺ ต่ำ (HypoK)' },
           { id: 'ca', label: 'เทียบผล Ca²⁺' }
@@ -915,7 +967,38 @@
       } else if (ui.tab === 'dex') {
         bodyHtml = `
           <div class="kn-card">
-            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('dna')} Gen 3 Ion-Mon Cast (11 ตัว)</h2>
+            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('star')} Gen 3 Hormone-Mon Cast (กรอบดาว · 6 ตัว)</h2>
+            <p class="kn-subtxt" style="margin-bottom:12px">ฮอร์โมนไตและระบบ RAAS ในกรอบดาวสีทอง (Weather Trio: Rayquaza = Ang II · Groudon = Aldosterone · Kyogre = ADH)</p>
+            <div class="kn-dex-grid">
+              ${HORMONE_MONS.map(h => {
+                const stageBg = dark ? '#090d16' : '#fefce8';
+                return `<div class="kn-dex-card">
+                  <div class="kn-dex-stage" style="display:flex;align-items:center;justify-content:center;background:${stageBg}">
+                    <svg viewBox="-30 -30 60 60" style="width:64px;height:64px">
+                      <path d="${STAR_PATH}" fill="${stageBg}" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+                      ${dark ? `<circle cx="0" cy="0" r="15" fill="${h.color}" opacity="0.32"/>` : ''}
+                      <g transform="translate(-14,-14) scale(0.28)">${DRUG_ART[h.id]}</g>
+                    </svg>
+                  </div>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">
+                      <span style="font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:${h.bg};color:${h.color}">${h.name}</span>
+                      <strong style="font-size:12.5px">${h.poke}</strong>
+                      <span style="font-size:10.5px;color:var(--kn-muted)">${h.num}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--kn-muted);margin-bottom:4px">${h.reason}</div>
+                    <div style="font-size:11px;padding-top:4px;border-top:1px solid var(--kn-border);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span><strong>ออกฤทธิ์:</strong> ${h.where}</span>
+                      <button type="button" class="kn-mini-btn" data-jump-seg="${h.seg}">ดูบนท่อ ${ic('ext')}</button>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="kn-card">
+            <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('dna')} Gen 3 Ion-Mon Cast (กรอบวงกลม · 11 ตัว)</h2>
             <p class="kn-subtxt" style="margin-bottom:12px">ดีไซน์ Bauhaus Overlap Lineless SVG เดียวกับ Pokedrug (พื้นดำ + วงแสง Halo ใน Dark Mode)</p>
             <div class="kn-dex-grid">
               ${Object.values(ION_MONS).map(m => {
