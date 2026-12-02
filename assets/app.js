@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v191</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v192</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5422,6 +5422,20 @@
         }
         return;
       }
+      if (parts[0] === 'defizuzy') {
+        if (!draftOn('defizuzy')) { location.hash = '#/'; return; }
+        renderSidebar();
+        document.title = 'Defizuzy — nannie compre website';
+        if (window.DEFIZUZY_VIEW && window.DEFIZUZY_VIEW.renderDefizuzyPage) {
+          window.DEFIZUZY_VIEW.renderDefizuzyPage(view, {
+            focusId: params.get('id') || '',
+            onOpenPatient: id => openDoctorCard(id)
+          });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Defizuzy…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'numbers') return vNumbers(params);
       if (parts[0] === 'flows') return vFlows(params);
       if (parts[0] === 'drugs') return vDrugs(parts[1], params);
@@ -5529,6 +5543,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'defizuzy',
+      title: 'Defizuzy (แผนที่ขาด/เกินวิตามิน แร่ธาตุ & PEM · Ida X-Ray · Gen 6 Kalos · Evolution · คู่เทียบแยกโรค)',
+      area: 'เมนู Defizuzy (#/defizuzy) โลโก้ Florges กรอบหัวใจ (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ฟังก์ชันสรุปการขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร 13 ตัวนำร่อง (Gen 6 Kalos): แผนที่ร่างกาย Ida X-Ray กดดูอวัยวะที่ถูกโจมตี, สลับโหมดขาด (Deficiency) ↔ เกิน (Toxicity), สายวิวัฒนาการฟอร์มสาร (Active Form ตัวแรกเสมอ), โซนคู่เทียบแยกโรค 6 คู่, ลิงก์การ์ด Doctor Mode / Kissnie และข้อสอบเก่า NLE',
+      added: 'v192'
+    },
     {
       key: 'pmFormsAndDoctorLink',
       title: 'Pokedrug หลายร่างตามจำนวนยา + อธิบายกลไกย่อทุกตัว + การ์ดคนไข้เชื่อม Doctor Mode',
@@ -5880,6 +5901,8 @@
     if (tbBtn) tbBtn.hidden = !draftOn('theBone');
     const knBtn = $('#kissnieBtn');
     if (knBtn) knBtn.hidden = !draftOn('kissnie');
+    const dzBtn = $('#defizuzyBtn');
+    if (dzBtn) dzBtn.hidden = !draftOn('defizuzy');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }

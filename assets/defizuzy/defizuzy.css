@@ -1,0 +1,677 @@
+/* Defizuzy — Vitamin, Mineral & Nutrient Deficiency / Toxicity Map (Owner-Only Draft) */
+.dz-wrap {
+  --dz-bg: var(--bg, #f8fafc);
+  --dz-card: var(--card, #ffffff);
+  --dz-sub: var(--bg-soft, #f1f5f9);
+  --dz-border: var(--line, #e2e8f0);
+  --dz-fg: var(--ink, #0f172a);
+  --dz-muted: var(--muted, #64748b);
+  --dz-accent: #0284c7;
+  --dz-accent-fg: #ffffff;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 14px 44px;
+  color: var(--dz-fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-theme="dark"] .dz-wrap {
+  --dz-card: #0e1c2f;
+  --dz-sub: #13253d;
+  --dz-border: #1e3550;
+  --dz-fg: #e2e8f0;
+  --dz-muted: #94a3b8;
+  --dz-accent: #38bdf8;
+  --dz-accent-fg: #082f49;
+}
+
+.dz-card {
+  background: var(--dz-card);
+  border: 1px solid var(--dz-border);
+  border-radius: 16px;
+}
+
+.dz-ic {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Header */
+.dz-head {
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.dz-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dz-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dz-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dz-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.dz-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-sub);
+  color: var(--dz-muted);
+}
+.dz-subtxt {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--dz-muted);
+}
+
+.dz-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dz-btn {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-card);
+  color: var(--dz-fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.14s;
+}
+.dz-btn:hover {
+  border-color: var(--dz-accent);
+}
+.dz-btn.is-active {
+  background: var(--dz-accent);
+  color: var(--dz-accent-fg);
+  border-color: var(--dz-accent);
+}
+
+/* Controls Bar */
+.dz-controls {
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+}
+.dz-mode-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--dz-sub);
+  border: 1px solid var(--dz-border);
+}
+.dz-mode-btn {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dz-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s;
+}
+.dz-mode-btn.is-def.is-active {
+  background: #0284c7;
+  color: #ffffff;
+}
+.dz-mode-btn.is-tox.is-active {
+  background: #dc2626;
+  color: #ffffff;
+}
+.dz-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.dz-chip {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-card);
+  color: var(--dz-fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+.dz-chip.is-active {
+  background: var(--dz-accent);
+  color: var(--dz-accent-fg);
+  border-color: var(--dz-accent);
+}
+.dz-organ-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: var(--dz-sub);
+  border: 1px solid var(--dz-border);
+}
+.dz-organ-badge button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--dz-muted);
+  font-weight: 700;
+  padding: 0 3px;
+}
+
+/* Main 2-column Grid */
+.dz-main {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .dz-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dz-map-box,
+.dz-detail-box {
+  padding: 14px;
+}
+.dz-map-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.dz-sec-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dz-muted);
+}
+.dz-mode-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.dz-mode-tag.is-def {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+}
+html[data-theme="dark"] .dz-mode-tag.is-def { color: #38bdf8; }
+.dz-mode-tag.is-tox {
+  background: rgba(220, 38, 38, 0.14);
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.32);
+}
+html[data-theme="dark"] .dz-mode-tag.is-tox { color: #fb7185; }
+
+.dz-link-btn {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--dz-muted);
+  text-decoration: underline;
+  padding: 0;
+}
+.dz-link-btn:hover { color: var(--dz-fg); }
+
+/* Stage */
+.dz-stage {
+  border-radius: 14px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-sub);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) minmax(180px, 2.2fr) minmax(76px, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .dz-stage {
+    grid-template-columns: 1fr;
+  }
+  .dz-poke-col {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+.dz-poke-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dz-poke-node {
+  cursor: pointer;
+  font-family: inherit;
+  background: var(--dz-card);
+  border: 1px solid var(--dz-border);
+  border-radius: 12px;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  color: var(--dz-fg);
+  transition: transform 0.16s, box-shadow 0.16s, opacity 0.16s;
+}
+.dz-poke-node:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+.dz-poke-node.is-active {
+  transform: scale(1.05);
+  border-color: var(--dz-accent);
+  box-shadow: 0 0 0 2px var(--dz-accent), 0 8px 18px -4px rgba(0, 0, 0, 0.22);
+}
+.dz-poke-node.is-dim {
+  opacity: 0.28;
+}
+.dz-poke-name {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dz-poke-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.dz-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--dz-muted);
+}
+.dz-mini-tag {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-sub);
+  color: var(--dz-accent);
+}
+.dz-mini-tag.is-tox {
+  color: #e11d48;
+  border-color: rgba(225, 29, 72, 0.35);
+  background: rgba(225, 29, 72, 0.12);
+}
+
+.dz-ida-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dz-ida-svg {
+  width: 100%;
+  max-width: 295px;
+  height: auto;
+  user-select: none;
+}
+.dz-organ-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dz-org-pill {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--dz-border);
+  background: transparent;
+  color: var(--dz-muted);
+  transition: all 0.14s;
+}
+.dz-org-pill:hover { color: var(--dz-fg); }
+.dz-org-pill.is-hit {
+  background: var(--dz-card);
+  border-color: var(--dz-accent);
+  color: var(--dz-fg);
+  font-weight: 700;
+}
+.dz-org-pill.is-picked {
+  background: var(--dz-accent);
+  border-color: var(--dz-accent);
+  color: var(--dz-accent-fg);
+  font-weight: 700;
+}
+
+/* Detail Inspector */
+.dz-det-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dz-border);
+  margin-bottom: 10px;
+}
+.dz-det-title {
+  margin: 2px 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.dz-det-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dz-muted);
+}
+.dz-det-dis {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dz-accent);
+}
+.dz-det-dis.is-tox { color: #e11d48; }
+
+.dz-subtabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.dz-subtabs .dz-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.dz-panel-block {
+  border-radius: 12px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-sub);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.dz-panel-block.is-tox {
+  border-color: rgba(225, 29, 72, 0.38);
+  background: rgba(225, 29, 72, 0.06);
+}
+.dz-block-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Evolution Grid */
+.dz-evo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dz-evo-btn {
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 10px;
+  padding: 6px 4px;
+  border: 1px solid var(--dz-border);
+  background: transparent;
+  color: var(--dz-fg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.76;
+  transition: all 0.15s;
+}
+.dz-evo-btn:hover { opacity: 1; }
+.dz-evo-btn.is-active {
+  opacity: 1;
+  background: var(--dz-card);
+  border-color: var(--dz-accent);
+}
+.dz-stage-badge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--dz-border);
+  color: var(--dz-fg);
+}
+.dz-stage-badge.is-primary {
+  background: var(--dz-accent);
+  color: var(--dz-accent-fg);
+}
+
+.dz-split-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+@media (max-width: 520px) {
+  .dz-split-2 { grid-template-columns: 1fr; }
+}
+
+.dz-ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.dz-ul li { margin-bottom: 4px; }
+.dz-note-foot {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--dz-border);
+  font-size: 12px;
+  color: var(--dz-muted);
+}
+
+.dz-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Exam MCQs */
+.dz-choice {
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-card);
+  color: var(--dz-fg);
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  transition: border-color 0.14s, background 0.14s;
+}
+.dz-choice:hover { border-color: var(--dz-accent); }
+.dz-choice.is-ok {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  font-weight: 700;
+}
+.dz-choice.is-bad {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+}
+.dz-why {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+.dz-why.is-bad {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* Differential Pairs */
+.dz-diff-wrap {
+  padding: 16px;
+}
+.dz-diff-head-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 640px) {
+  .dz-diff-head-grid { grid-template-columns: 1fr; }
+}
+.dz-diff-actor {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left-width: 4px;
+}
+.dz-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--dz-border);
+  background: var(--dz-card);
+  margin-bottom: 12px;
+}
+.dz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.dz-table th,
+.dz-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--dz-border);
+  vertical-align: top;
+}
+.dz-table tr:last-child td { border-bottom: none; }
+.dz-table thead tr { background: var(--dz-sub); }
+.dz-trap {
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* Dex Grid */
+.dz-dex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 10px;
+}
+.dz-dex-card {
+  cursor: pointer;
+  font-family: inherit;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  color: var(--dz-fg);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.dz-dex-card:hover {
+  border-color: var(--dz-accent);
+  transform: translateY(-2px);
+}
+
+/* SVG Animations */
+@keyframes dzPulse {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+@keyframes dzFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes dzDash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes dzWink {
+  0%, 100% { opacity: 0.2; transform: scale(0.82); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+@keyframes dzAuraBreath {
+  0%, 100% { opacity: 0.78; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+.dz-float { animation: dzFloat 4.2s ease-in-out infinite; }
+.dz-pulse { animation: dzPulse 1.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.dz-beam { stroke-dasharray: 6 6; animation: dzDash 0.85s linear infinite; }
+.dz-wink { animation: dzWink 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.dz-aura { animation: dzAuraBreath 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.dz-organ { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
+.dz-organ:hover { filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.9)); }
