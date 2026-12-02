@@ -2117,7 +2117,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -2412,7 +2412,8 @@
     butterfly: '<path d="M12 6v13M12 10C9 5 4 6 4 10c0 2.5 2 3.5 4 3.5-2 1-3 3-1 5 2 1.5 4.5-.5 5-3.5M12 10c3-5 8-4 8 0 0 2.5-2 3.5-4 3.5 2 1 3 3 1 5-2 1.5-4.5-.5-5-3.5"/>',
     mermaid: '<circle cx="12" cy="6" r="2.5"/><path d="M12 8.5v5.5c0 2.5 2 4 4.5 4.5l-1.5 2.5-3-1.5-3 1.5-1.5-2.5C10 18 12 16.5 12 14M8.5 11.5h7"/>',
     heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>',
-    tap: '<path d="M12 4v9m0 0-2.5 2.5V20h7v-5.5L14 12M9 7a3 3 0 0 1 6 0"/>'
+    tap: '<path d="M12 4v9m0 0-2.5 2.5V20h7v-5.5L14 12M9 7a3 3 0 0 1 6 0"/>',
+    bone: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>'
   };
   /* ---------- ไอคอนสถาปัตยกรรมเรขาคณิตสไตล์ Monument Valley ---------- */
   const ICON_MV = {
@@ -2503,9 +2504,10 @@
     butterfly: '<polygon points="12,11 4.5,6.5 4.5,13.5 9.5,14.5 6,18.5 12,15.5" fill="currentColor" fill-opacity=".14"/><polygon points="12,11 19.5,6.5 19.5,13.5 14.5,14.5 18,18.5 12,15.5" fill="currentColor" fill-opacity=".14"/><path d="M12 6v13"/>',
     mermaid: '<polygon points="12,3.5 14.5,6 12,8.5 9.5,6" fill="currentColor" fill-opacity=".18"/><path d="M12 8.5V15l4 4-4-1.5L8 19l4-4M8.5 11.5h7"/>',
     heart: '<polygon points="12,20.5 4,11.5 8,5.5 12,8.5 16,5.5 20,11.5" fill="currentColor" fill-opacity=".16"/><polygon points="12,20.5 4,11.5 8,5.5 12,8.5 16,5.5 20,11.5"/>',
-    tap: '<polygon points="12,3.5 15,8 12,12.5 9,8" fill="currentColor" fill-opacity=".16"/><path d="M12 12.5V20M8.5 16h7"/>'
+    tap: '<polygon points="12,3.5 15,8 12,12.5 9,8" fill="currentColor" fill-opacity=".16"/><path d="M12 12.5V20M8.5 16h7"/>',
+    bone: '<polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5" fill="currentColor" fill-opacity=".16"/><polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5"/>'
   };
-  const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👥': 'users', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
+  const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '🦴': 'bone', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👥': 'users', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
   const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '👆': 'tap' };
   const EMO = Object.assign({}, EMO_BASE, EMO_EXTRA);
   const EMO_BASE_RE = new RegExp(`(${Object.keys(EMO_BASE).join('|')})\\ufe0f?`, 'gu');
@@ -3494,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v180</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v181</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5389,6 +5391,17 @@
         }
         return;
       }
+      if (parts[0] === 'bone' || parts[0] === 'thebone') {
+        if (!draftOn('theBone')) { location.hash = '#/b5'; return; }
+        renderSidebar();
+        document.title = 'The Bone — nannie compre website';
+        if (window.THE_BONE_VIEW && window.THE_BONE_VIEW.renderTheBonePage) {
+          window.THE_BONE_VIEW.renderTheBonePage(view);
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด The Bone…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'kissnie') {
         if (!draftOn('kissnie')) { location.hash = '#/ch/b9'; return; }
         renderSidebar();
@@ -5512,6 +5525,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'theBone',
+      title: 'The Bone — แผนที่โครงกระดูก Ida + โรค MS ทั้งร่างกาย (ครบตาราง 10.3 + Long Bone Tumor Map)',
+      area: 'เมนู The Bone (#/bone) บน Topbar และ Sidebar (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แผนที่โครงกระดูกสไตล์ Ida มินิมอล (หันหน้า/หันหลัง) พร้อม 4 ชั้นโครงสร้าง (กระดูก · กล้ามเนื้อสำคัญ · เส้นประสาทครบ 31 เส้นจากตาราง 10.3 · เส้นเลือดสำคัญ) + ไอคอนภาพจำของแต่ละโรคแปะบนตัว Ida กดเปิด Pop-up การ์ดคนไข้พร้อมจุดออกข้อสอบและลิงก์ไปบท B5/KT-MSK + แผนภาพ Long Bone แยกเนื้องอกกระดูก 8 โรค',
+      added: 'v181'
+    },
     {
       key: 'doctorTower',
       title: 'Doctor Sanctuary Tower — หอคอยคนไข้ สวรรค์ 3 ชั้น (หน้าหลัก + หน้ารวม Doctor Mode)',
@@ -5838,6 +5858,8 @@
     if (pmBtn) pmBtn.hidden = !draftOn('pharmamon');
     const dmBtn = $('#doctorModeBtn');
     if (dmBtn) dmBtn.hidden = !draftOn('doctorMode');
+    const tbBtn = $('#theBoneBtn');
+    if (tbBtn) tbBtn.hidden = !draftOn('theBone');
     const knBtn = $('#kissnieBtn');
     if (knBtn) knBtn.hidden = !draftOn('kissnie');
     updateOwnerBadge();
