@@ -675,3 +675,22 @@ html[data-theme="dark"] .dz-mode-tag.is-tox { color: #fb7185; }
 .dz-aura { animation: dzAuraBreath 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .dz-organ { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
 .dz-organ:hover { filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.9)); }
+
+/* Fluid resizable layout inside Study Side Panel (container-type: inline-size) */
+.study-panel-body .dz-main { grid-template-columns: 1fr; }
+.study-panel-body .dz-stage { grid-template-columns: 1fr; }
+.study-panel-body .dz-poke-col { flex-direction: row !important; flex-wrap: wrap; justify-content: center; }
+.study-panel-body .dz-split-2,
+.study-panel-body .dz-diff-head-grid { grid-template-columns: 1fr; }
+.study-panel-body .dz-evo-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+@container (min-width: 520px) {
+  .study-panel-body .dz-stage { grid-template-columns: minmax(72px, 1fr) minmax(170px, 2.2fr) minmax(72px, 1fr); }
+  .study-panel-body .dz-poke-col { flex-direction: column !important; }
+  .study-panel-body .dz-split-2 { grid-template-columns: 1fr 1fr; }
+}
+@container (min-width: 620px) {
+  .study-panel-body .dz-diff-head-grid { grid-template-columns: 1fr 1fr; }
+}
+@container (min-width: 820px) {
+  .study-panel-body .dz-main { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}

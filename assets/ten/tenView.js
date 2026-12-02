@@ -33,14 +33,16 @@
         <div class="tn-shell">
           <div class="tn-topbar">
             <div class="tn-brand">
-              <div class="tn-emblem">
-                <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
-                  <polygon points="18,2 25,12 11,12" fill="#5eead4"/>
-                  <polygon points="18,2 25,12 18,12" fill="#2dd4bf"/>
-                  <path d="M10,20 C9,14 14,12 18,13 C22,12 27,14 26,20 C26,24 22,26 18,26 C14,26 10,24 10,20 Z" fill="#ffffff"/>
-                  <circle cx="15.4" cy="19.5" r="1.15" fill="#0f172a"/>
-                  <circle cx="20.6" cy="19.5" r="1.15" fill="#0f172a"/>
-                  <rect x="16.5" y="26" width="3" height="8" rx="1.5" fill="#5eead4"/>
+              <div class="tn-emblem" style="padding:0;border:none;background:none;box-shadow:none;">
+                <svg viewBox="0 0 36 36" width="38" height="38" aria-hidden="true">
+                  <defs><linearGradient id="tnEmbRb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="22%" stop-color="#fb923c"/><stop offset="44%" stop-color="#fde047"/><stop offset="66%" stop-color="#34d399"/><stop offset="84%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+                  <rect x="2" y="2" width="32" height="32" rx="8.5" fill="#0b1630" stroke="url(#tnEmbRb)" stroke-width="2.8"/>
+                  <circle cx="18" cy="19" r="10.5" fill="#ffffff"/>
+                  <path d="M9.6,16.8 C9.6,11.1 13.8,8.4 18,9.8 C22.2,8.4 26.4,11.1 26.4,16.8 C26.4,18.6 24.6,19.5 22.8,19 C21,19.8 18.9,19.2 18,18.1 C17.1,19.2 15,19.8 13.2,19 C11.4,19.5 9.6,18.6 9.6,16.8 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.1"/>
+                  <path d="M18,9.9 L18,18.1 M12.6,12.9 Q14.7,14.4 13.2,16.5 M23.4,12.9 Q21.3,14.4 22.8,16.5" fill="none" stroke="#be185d" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="14.4" cy="22.6" r="1.7" fill="#0f172a"/>
+                  <circle cx="21.6" cy="22.6" r="1.7" fill="#0f172a"/>
+                  <path d="M14.4,29.1 Q18,27.3 21.6,29.1 L22.8,31.2 L13.2,31.2 Z" fill="#2dd4bf"/>
                 </svg>
               </div>
               <div>

@@ -1714,8 +1714,8 @@ body.draft-mac15-fix.focus.has-pm-dock:not(.has-chtree):not(.has-chtree-mini) .a
   body.has-study-panel .study-panel{display:flex;flex-direction:column;position:sticky;top:54px;height:calc(100vh - 54px);width:var(--sp-w,45vw);flex:0 0 var(--sp-w,45vw);border-right:1px solid var(--line);background:var(--bg);box-shadow:4px 0 18px -14px rgba(0,0,0,.45);z-index:30}
   .study-panel-view{position:relative;flex:1;min-height:0;overflow:hidden;transform:translateZ(0)}
   .study-panel-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--surface);flex:0 0 auto}
-  .study-panel-tabs{display:flex;gap:4px}
-  .sp-tab,.sp-act{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;line-height:1.3}
+  .study-panel-tabs{display:flex;flex-wrap:wrap;gap:4px}
+  .sp-tab,.sp-act{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;cursor:pointer;line-height:1.3}
   .sp-act{padding:4px 9px}
   .sp-tab.active{background:var(--accent);border-color:transparent;color:var(--accent-fg)}
   .sp-tab:hover,.sp-act:hover{color:var(--fg,inherit);border-color:var(--muted)}
@@ -1736,7 +1736,7 @@ body.draft-mac15-fix.focus.has-pm-dock:not(.has-chtree):not(.has-chtree-mini) .a
   body.has-study-panel .main{padding:22px 32px 90px 28px}
   body.has-study-panel .main>*{margin-right:0}
   /* เนื้อหา Pokedrug / Doctor ในแผงแคบ */
-  .study-panel-body .pm-wrap,.study-panel-body .dm-wrap{max-width:none!important;margin:0!important}
+  .study-panel-body .pm-wrap,.study-panel-body .dm-wrap,.study-panel-body .tb-wrap,.study-panel-body .tn-wrap,.study-panel-body .dz-wrap{max-width:none!important;margin:0!important;padding:6px 4px 28px!important}
   .study-panel-body .pm-grid,.study-panel-body .pm-grid-6,.study-panel-body .pm-grid-6.is-relaxed,.study-panel-body .pm-evo-grid-6,.study-panel-body .pm-evo-grid-6.is-relaxed{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important}
 }
 
