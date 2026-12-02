@@ -212,6 +212,10 @@
   [
    "Rickettsia( \\w+)?|Coxiella( burnetii)?",
    "obligate intracellular"
+  ],
+  [
+   "Erysipelothrix( rhusiopathiae)?",
+   "G+ rod"
   ]
  ]
 }

@@ -1,0 +1,283 @@
+{
+ "items": [
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "เกลือต่อวัน",
+   "v": "เกลือ < **5 g** (Na < **2 g**)",
+   "note": "WHO/KDIGO · ระวังตัวเลือกหน่วย mg",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "Aerobic exercise",
+   "v": "≥ **150 นาที/สัปดาห์**",
+   "note": "ระดับปานกลาง",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "Resistance training",
+   "v": "≥ **2 วัน/สัปดาห์** · 1 set 8–12 reps",
+   "note": "ทุกกล้ามเนื้อหลัก",
+   "box": 7
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "Static stretch",
+   "v": "ค้าง **10–30 วินาที**",
+   "note": "ผู้สูงอายุนานกว่านี้",
+   "box": 7
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "BMI เป้าหมาย (เอเชีย)",
+   "v": "**18.5–22.9** kg/m²",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "1 ดื่มมาตรฐาน",
+   "v": "เบียร์ 5% **240 ml** · ไวน์ **100 ml** · เหล้า 40 ดีกรี **30 ml**",
+   "note": "สมาคมความดันโลหิตสูงฯ",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "รองเท้าวิ่ง",
+   "v": "เปลี่ยนทุก **500 ไมล์**",
+   "box": 7
+  },
+  {
+   "t": "cut",
+   "cat": "Lifestyle",
+   "name": "OA knee ลดน้ำหนัก",
+   "v": "ลด **4.5 kg** ลดปวดได้",
+   "box": 7
+  },
+  {
+   "t": "cut",
+   "cat": "DM",
+   "name": "DPP ป้องกัน T2DM",
+   "v": "ลดน้ำหนัก ≥ **7%** + 150 นาที/สัปดาห์",
+   "box": 14
+  },
+  {
+   "t": "cut",
+   "cat": "DM",
+   "name": "สัดส่วนพลังงาน",
+   "v": "CHO **45–60%** · fat **20–35%** · protein **15–20%**",
+   "box": 14
+  },
+  {
+   "t": "cut",
+   "cat": "DM",
+   "name": "ใยอาหาร",
+   "v": "**14 g/1,000 kcal** (≈ 25–30 g/วัน)",
+   "box": 14
+  },
+  {
+   "t": "cut",
+   "cat": "DM",
+   "name": "สูตรอาหารไทย",
+   "v": "หวาน **6** · มัน **6** · เค็ม **1** ช้อนชา",
+   "box": 14
+  },
+  {
+   "t": "cut",
+   "cat": "DM",
+   "name": "GDM two-step",
+   "v": "50 g GCT ≥ **140** → 100 g OGTT",
+   "box": 14
+  },
+  {
+   "t": "cut",
+   "cat": "CKD",
+   "name": "โปรตีนใน CKD",
+   "v": "< **0.8 g/kg/วัน** (non-DM ไม่ฟอกไต 0.55–0.6)",
+   "note": "สูงเกิน 1.3 ไม่ดี · ต่ำกว่า 0.5 ขาดสารอาหาร",
+   "box": 12
+  },
+  {
+   "t": "cut",
+   "cat": "CKD",
+   "name": "โพแทสเซียม CKD 3–5",
+   "v": "< **2–3 g/วัน**",
+   "note": "เมื่อ K สูง",
+   "box": 12
+  },
+  {
+   "t": "cut",
+   "cat": "CKD",
+   "name": "BP target CKD",
+   "v": "SBP < **120**",
+   "note": "KDIGO 2021",
+   "box": 12
+  },
+  {
+   "t": "cut",
+   "cat": "CVS",
+   "name": "เจ็บหน้าอกโทร 1669",
+   "v": "นาน > **5–15 นาที**",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "CVS",
+   "name": "Door-to-balloon",
+   "v": "**60–90 นาที**",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "CVS",
+   "name": "ห้ามออกกำลังกาย",
+   "v": "SBP > **180** หรือ DBP > **110**",
+   "box": 10
+  },
+  {
+   "t": "f",
+   "cat": "CVS",
+   "name": "ABI",
+   "v": "ankle สูงสุดข้างนั้น ÷ brachial สูงสุด (< **0.9** = PAD)",
+   "box": 10
+  },
+  {
+   "t": "cut",
+   "cat": "Resp",
+   "name": "TB contact ให้ TPT",
+   "v": "เด็กอายุ < **5 ปี**",
+   "note": "แยก active TB ก่อน",
+   "box": 9
+  },
+  {
+   "t": "cut",
+   "cat": "Resp",
+   "name": "EIB ใช้ SABA ก่อนออกกำลัง",
+   "v": "**5–15 นาที**",
+   "box": 9
+  },
+  {
+   "t": "cut",
+   "cat": "Resp",
+   "name": "RADS",
+   "v": "อาการใน **24 ชม.** · คงอยู่ ≥ **3 เดือน**",
+   "note": "สัมผัส irritant ครั้งเดียว",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Resp",
+   "name": "Asbestos + บุหรี่ RR lung CA",
+   "v": "~**50**",
+   "note": "asbestos ~5 · บุหรี่ ~10",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Skin",
+   "name": "Mathias criteria",
+   "v": "≥ **4 ใน 7**",
+   "note": "contact dermatitis จากงาน",
+   "box": 6
+  },
+  {
+   "t": "cut",
+   "cat": "Skin",
+   "name": "Contact urticaria เกิดภายใน",
+   "v": "**1 ชม.**",
+   "note": "ACD 12–72 ชม.",
+   "box": 6
+  },
+  {
+   "t": "cut",
+   "cat": "Skin",
+   "name": "Patch test",
+   "v": "หยุด steroid/antihistamine **2 สัปดาห์** · อ่านผล **72–96 ชม.**",
+   "box": 6
+  },
+  {
+   "t": "cut",
+   "cat": "Heme",
+   "name": "Thalassemia transfusion",
+   "v": "Hb > **9–10** ทุก **3–4 สัปดาห์**",
+   "box": 4
+  },
+  {
+   "t": "cut",
+   "cat": "Repro",
+   "name": "DMPA เจริญพันธุ์กลับ",
+   "v": "**10–18 เดือน**",
+   "box": 13
+  },
+  {
+   "t": "cut",
+   "cat": "Repro",
+   "name": "Emergency contraception",
+   "v": "LNG **1.5 mg** ภายใน **72 ชม.**",
+   "box": 13
+  },
+  {
+   "t": "cut",
+   "cat": "Repro",
+   "name": "Latent syphilis ไม่ทราบระยะ",
+   "v": "BPG **2.4 MU** ทุกสัปดาห์ × **3**",
+   "box": 13
+  },
+  {
+   "t": "cut",
+   "cat": "Repro",
+   "name": "ทำแท้งตามความประสงค์",
+   "v": "≤ **12 สัปดาห์** (12–20 หลังรับคำปรึกษา)",
+   "box": 16
+  },
+  {
+   "t": "cut",
+   "cat": "RDU",
+   "name": "Paracetamol สูงสุด",
+   "v": "**4 g/วัน**",
+   "box": 16
+  },
+  {
+   "t": "f",
+   "cat": "Epidemiology",
+   "name": "Relative risk",
+   "v": "อุบัติการณ์กลุ่มสัมผัส ÷ กลุ่มไม่สัมผัส",
+   "box": 3
+  },
+  {
+   "t": "f",
+   "cat": "Epidemiology",
+   "name": "PPV",
+   "v": "sens×prev ÷ [sens×prev + (1−spec)(1−prev)]",
+   "box": 3
+  },
+  {
+   "t": "f",
+   "cat": "Epidemiology",
+   "name": "Prevalence",
+   "v": "≈ incidence × duration",
+   "box": 3
+  },
+  {
+   "t": "f",
+   "cat": "Epidemiology",
+   "name": "Case fatality rate",
+   "v": "ตาย ÷ ป่วย",
+   "box": 3
+  },
+  {
+   "t": "f",
+   "cat": "Genetics",
+   "name": "พี่น้องปกติของผู้ป่วย AR เป็น carrier",
+   "v": "**2/3**",
+   "box": 2
+  }
+ ]
+}
