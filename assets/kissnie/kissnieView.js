@@ -500,20 +500,29 @@
         <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="${nTxt}">${lbl}</text>
       </g>`;
 
-    return `<svg viewBox="0 0 980 390">
+    const mapStarPin = (artKey, label, seg, x, y) => `
+      <g class="kn-seg-node" data-seg="${seg}" transform="translate(${x},${y})">
+        <path d="${STAR_PATH}" transform="scale(0.92)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="2.8" stroke-linejoin="round"/>
+        ${isDark ? `<circle cx="0" cy="0" r="13" fill="#f59e0b" opacity="0.28"/>` : ''}
+        <g transform="translate(-12,-12) scale(0.24)">${DRUG_ART[artKey]}</g>
+        <rect x="-32" y="19" width="64" height="14" rx="7" fill="${isDark ? '#78350f' : '#fef3c7'}" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="0" y="29" text-anchor="middle" font-size="8.8" font-weight="800" fill="${isDark ? '#fef08a' : '#92400e'}">${label}</text>
+      </g>`;
+
+    return `<svg viewBox="0 0 980 410">
       <defs>
         <linearGradient id="knTubGrad" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#fde68a"/><stop offset="100%" stop-color="#fdba74"/>
         </linearGradient>
       </defs>
-      <rect x="0" y="0" width="980" height="162" rx="14" fill="${z1}"/>
-      <rect x="0" y="162" width="980" height="96" fill="${z2}"/>
-      <rect x="0" y="258" width="980" height="132" rx="14" fill="${z3}"/>
-      <line x1="16" y1="162" x2="964" y2="162" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.45"/>
-      <line x1="16" y1="258" x2="964" y2="258" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.45"/>
+      <rect x="0" y="0" width="980" height="172" rx="14" fill="${z1}"/>
+      <rect x="0" y="172" width="980" height="102" fill="${z2}"/>
+      <rect x="0" y="274" width="980" height="136" rx="14" fill="${z3}"/>
+      <line x1="16" y1="172" x2="964" y2="172" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.45"/>
+      <line x1="16" y1="274" x2="964" y2="274" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.45"/>
       <text x="16" y="22" font-size="11.5" font-weight="800" fill="${zTxt}">RENAL CORTEX (300 mOsm)</text>
-      <text x="16" y="182" font-size="11" font-weight="800" fill="${zTxt}">OUTER MEDULLA (400–600)</text>
-      <text x="16" y="278" font-size="11" font-weight="800" fill="${zTxt}">INNER MEDULLA (800–1200)</text>
+      <text x="16" y="192" font-size="11" font-weight="800" fill="${zTxt}">OUTER MEDULLA (400–600)</text>
+      <text x="16" y="294" font-size="11" font-weight="800" fill="${zTxt}">INNER MEDULLA (800–1200)</text>
 
       <path d="M 65 88 L 118 88 C 135 88, 138 72, 152 72 C 166 72, 166 104, 152 104 C 138 104, 136 88, 152 88" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M 168 88 C 215 88, 225 126, 275 102 C 315 82, 345 130, 385 124 C 430 120, 445 148, 445 210 L 445 318 C 445 352, 520 352, 520 318 L 520 210 C 520 144, 575 120, 625 112 C 680 102, 725 130, 775 106" fill="none" stroke="#ef4444" stroke-width="3.8" opacity="0.6" stroke-linecap="round"/>
@@ -538,9 +547,9 @@
 
       ${overlays.osm ? `<g>
         <g transform="translate(215,130)"><rect x="-22" y="-10" width="44" height="19" rx="9.5" fill="#fff" stroke="#0284c7"/><text y="3" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">300</text></g>
-        <g transform="translate(482,362)"><rect x="-32" y="-10" width="64" height="19" rx="9.5" fill="#0c4a6e"/><text y="3" text-anchor="middle" font-size="10" font-weight="700" fill="#e0f2fe">1200 Max</text></g>
+        <g transform="translate(482,368)"><rect x="-32" y="-10" width="64" height="19" rx="9.5" fill="#0c4a6e"/><text y="3" text-anchor="middle" font-size="10" font-weight="700" fill="#e0f2fe">1200 Max</text></g>
         <g transform="translate(646,66)"><rect x="-36" y="-10" width="72" height="19" rx="9.5" fill="#fef08a" stroke="#ca8a04"/><text y="3" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">100 จางสุด</text></g>
-        <g transform="translate(912,326)"><rect x="-42" y="-11" width="84" height="22" rx="10" fill="#0284c7"/><text y="3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">50–1200 (ADH)</text></g>
+        <g transform="translate(845,382)"><rect x="-42" y="-11" width="84" height="22" rx="10" fill="#0284c7"/><text y="3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">50–1200 (ADH)</text></g>
       </g>` : ''}
 
       ${overlays.drugs ? `<g>
@@ -548,11 +557,17 @@
         <g transform="translate(295,44)" class="kn-seg-node" data-seg="pct"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Acetaz · SGLT2i</text></g>
         <g transform="translate(585,206)" class="kn-seg-node" data-seg="tal"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Furosemide</text></g>
         <g transform="translate(715,44)" class="kn-seg-node" data-seg="dct"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Thiazide</text></g>
-        <g transform="translate(888,185)" class="kn-seg-node" data-seg="cd"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Spiro / Amil</text></g>
-        <!-- Star Hormone Pins on Nephron Sites of Action -->
-        <g transform="translate(62,126)" class="kn-seg-node" data-seg="glom"><path d="${STAR_PATH}" transform="scale(0.55)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-8,-8) scale(0.16)">${DRUG_ART.ang2}</g><text x="17" y="4" font-size="9.5" font-weight="800" fill="#f59e0b">Ang II · ANP</text></g>
-        <g transform="translate(758,136)" class="kn-seg-node" data-seg="dct"><path d="${STAR_PATH}" transform="scale(0.55)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-8,-8) scale(0.16)">${DRUG_ART.pth}</g><text x="17" y="4" font-size="9.5" font-weight="800" fill="#f59e0b">PTH</text></g>
-        <g transform="translate(888,258)" class="kn-seg-node" data-seg="cd"><path d="${STAR_PATH}" transform="scale(0.58)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-9,-9) scale(0.18)">${DRUG_ART.aldo}</g><text x="18" y="4" font-size="9.5" font-weight="800" fill="${dPos}">Aldo · ADH</text></g>
+        <g transform="translate(888,166)" class="kn-seg-node" data-seg="cd"><circle r="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">−</text><text x="14" y="3.5" font-size="10" font-weight="700" fill="${dNeg}">Spiro / Amil</text></g>
+      </g>` : ''}
+
+      ${overlays.hormones !== false ? `<g>
+        ${mapStarPin('renin', 'Renin (JGA)', 'glom', 72, 134)}
+        ${mapStarPin('anp', 'ANP', 'glom', 176, 178)}
+        ${mapStarPin('ang2', 'Ang II', 'pct', 268, 178)}
+        ${mapStarPin('pth', 'PTH (PCT)', 'pct', 372, 62)}
+        ${mapStarPin('pth', 'PTH (DCT)', 'dct', 756, 166)}
+        ${mapStarPin('aldo', 'Aldosterone', 'cd', 918, 224)}
+        ${mapStarPin('adh', 'ADH (AQP2)', 'cd', 918, 304)}
       </g>` : ''}
 
       ${overlays.dz ? `<g>
@@ -583,68 +598,96 @@
     const cardTxt = isDark ? '#f1f5f9' : '#0f172a';
     const stimStroke = isDark ? '#1e3a5f' : '#cbd5e1';
 
-    const miniStar = (artKey, x, y) => `<g transform="translate(${x},${y})"><path d="${STAR_PATH}" transform="scale(0.68)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="3"/><g transform="translate(-10,-10) scale(0.20)">${DRUG_ART[artKey]}</g></g>`;
+    const miniStar = (artKey, label, x, y) => `
+      <g transform="translate(${x},${y})">
+        <path d="${STAR_PATH}" transform="scale(0.95)" fill="${isDark ? '#090d16' : '#fefce8'}" stroke="#f59e0b" stroke-width="2.8" stroke-linejoin="round"/>
+        ${isDark ? '<circle cx="0" cy="0" r="14" fill="#f59e0b" opacity="0.28"/>' : ''}
+        <g transform="translate(-13,-13) scale(0.26)">${DRUG_ART[artKey]}</g>
+        <rect x="-32" y="19" width="64" height="13" rx="6.5" fill="${isDark ? '#78350f' : '#fef3c7'}" stroke="#f59e0b" stroke-width="1"/>
+        <text x="0" y="28.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="${isDark ? '#fef08a' : '#92400e'}">${label}</text>
+      </g>`;
+    const raasHeartDrug = (id, artKey, label, x, y, active) => `
+      <g class="kn-drug-svg" data-raas="${id}" transform="translate(${x},${y})">
+        ${active ? `<path d="${HEART_PATH}" transform="scale(0.95)" fill="#ef4444" opacity="0.3" class="kn-pulse"/>` : ''}
+        <path d="${HEART_PATH}" transform="scale(0.76)" fill="${isDark ? '#090d16' : '#fef2f2'}" stroke="#ef4444" stroke-width="${active ? 3.8 : 2.8}" stroke-linejoin="round"/>
+        <g transform="translate(-11,-13) scale(0.22)">${DRUG_ART[artKey] || DRUG_ART.acei}</g>
+        <circle cx="13" cy="8" r="6" fill="#ef4444"/><text x="13" y="11" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">−</text>
+        <rect x="-30" y="17" width="60" height="13" rx="6.5" fill="${active ? '#ef4444' : (isDark ? '#1e293b' : '#0f172a')}"/>
+        <text x="0" y="26.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">${label}</text>
+      </g>`;
+    const miniIon = (ionId, x, y) => {
+      const m = ION_MONS[ionId];
+      if (!m) return '';
+      return `<g transform="translate(${x},${y})">
+        <circle r="13" fill="${isDark ? '#090d16' : '#ffffff'}" stroke="${m.color}" stroke-width="1.8"/>
+        <g transform="translate(-11,-11) scale(0.22)">${m.inner}</g>
+      </g>`;
+    };
 
-    return `<svg viewBox="0 0 920 340">
-      <rect x="20" y="30" width="160" height="58" rx="14" fill="${isDark ? '#451a03' : '#fef3c7'}" stroke="#f59e0b" stroke-width="2"/>
-      <text x="100" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="${isDark ? '#fde68a' : '#92400e'}">ตับ (Liver)</text>
-      <text x="100" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="${isDark ? '#fbbf24' : '#b45309'}">Angiotensinogen</text>
+    return `<svg viewBox="0 0 920 400">
+      <rect x="20" y="34" width="150" height="58" rx="14" fill="${isDark ? '#451a03' : '#fef3c7'}" stroke="#f59e0b" stroke-width="2"/>
+      <text x="95" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="${isDark ? '#fde68a' : '#92400e'}">ตับ (Liver)</text>
+      <text x="95" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="${isDark ? '#fbbf24' : '#b45309'}">Angiotensinogen</text>
 
-      <line x1="180" y1="59" x2="265" y2="59" stroke="#38bdf8" stroke-width="3"/><polygon points="272,59 260,53 260,65" fill="#38bdf8"/>
-      <rect x="190" y="18" width="66" height="24" rx="8" fill="${isDark ? '#0c4a6e' : '#e0f2fe'}" stroke="#38bdf8"/>
-      <text x="223" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#bae6fd' : '#0369a1'}">Renin (ไต)</text>
-      ${miniStar('renin', 223, 94)}
-      ${xMark(223, 59, cut === 'renin')}
+      <line x1="170" y1="63" x2="265" y2="63" stroke="#38bdf8" stroke-width="3"/><polygon points="272,63 260,57 260,69" fill="#38bdf8"/>
+      ${miniStar('renin', 'Renin', 220, 32)}
+      ${raasHeartDrug('bb', 'nsaid', 'β-blocker', 220, 108, cut === 'renin')}
+      ${xMark(220, 63, cut === 'renin')}
 
       <g opacity="${dim('renin')}">
-        <rect x="275" y="30" width="135" height="58" rx="14" fill="${isDark ? '#172554' : '#dbeafe'}" stroke="#60a5fa" stroke-width="2"/>
-        <text x="342" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="${isDark ? '#bfdbfe' : '#1e40af'}">Angiotensin I</text>
+        <rect x="275" y="34" width="130" height="58" rx="14" fill="${isDark ? '#172554' : '#dbeafe'}" stroke="#60a5fa" stroke-width="2"/>
+        <text x="340" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="${isDark ? '#bfdbfe' : '#1e40af'}">Angiotensin I</text>
       </g>
 
-      <line x1="410" y1="59" x2="495" y2="59" stroke="#818cf8" stroke-width="3"/><polygon points="502,59 490,53 490,65" fill="#818cf8"/>
-      <rect x="420" y="18" width="66" height="24" rx="8" fill="${isDark ? '#312e81' : '#ede9fe'}" stroke="#818cf8"/>
-      <text x="453" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#e0e7ff' : '#4338ca'}">ACE (ปอด)</text>
-      ${xMark(453, 59, cut === 'ace')}
-      ${cut === 'ace' ? '<text x="453" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#f87171">↑ Bradykinin (ไอแห้ง)</text>' : ''}
+      <line x1="405" y1="63" x2="495" y2="63" stroke="#818cf8" stroke-width="3"/><polygon points="502,63 490,57 490,69" fill="#818cf8"/>
+      <rect x="418" y="22" width="66" height="24" rx="8" fill="${isDark ? '#312e81' : '#ede9fe'}" stroke="#818cf8"/>
+      <text x="451" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? '#e0e7ff' : '#4338ca'}">ACE (ปอด)</text>
+      ${raasHeartDrug('acei', 'acei', 'ACEi', 451, 108, cut === 'ace')}
+      ${xMark(451, 63, cut === 'ace')}
+      ${cut === 'ace' ? '<text x="451" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f87171">↑ Bradykinin (ไอแห้ง)</text>' : ''}
 
       <g opacity="${dim('ace')}">
-        <rect x="505" y="25" width="160" height="68" rx="16" fill="${isDark ? '#450a0a' : '#fee2e2'}" stroke="#f87171" stroke-width="2.5"/>
-        <text x="585" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="${isDark ? '#fecaca' : '#991b1b'}">Angiotensin II</text>
-        <text x="585" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isDark ? '#fca5a5' : '#b91c1c'}">(จับ AT₁ Receptor)</text>
-        ${miniStar('ang2', 682, 58)}
+        <rect x="505" y="28" width="155" height="68" rx="16" fill="${isDark ? '#450a0a' : '#fee2e2'}" stroke="#f87171" stroke-width="2.5"/>
+        <text x="582" y="57" text-anchor="middle" font-size="14" font-weight="900" fill="${isDark ? '#fecaca' : '#991b1b'}">Angiotensin II</text>
+        <text x="582" y="77" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isDark ? '#fca5a5' : '#b91c1c'}">(จับ AT₁ Receptor)</text>
+        ${miniStar('ang2', 'Rayquaza', 694, 58)}
       </g>
-      ${xMark(585, 114, cut === 'at1')}
+      ${raasHeartDrug('arb', 'acei', 'ARB', 640, 126, cut === 'at1')}
+      ${xMark(582, 126, cut === 'at1')}
 
       <g opacity="${dim('at1')}">
-        <line x1="585" y1="93" x2="585" y2="145" stroke="#f87171" stroke-width="2.5"/>
-        <line x1="110" y1="145" x2="820" y2="145" stroke="#f87171" stroke-width="2.5"/>
+        <line x1="582" y1="96" x2="582" y2="174" stroke="#f87171" stroke-width="2.5"/>
+        <line x1="100" y1="174" x2="825" y2="174" stroke="#f87171" stroke-width="2.5"/>
         ${[
-          { x: 35,  t: '1. หดหลอดเลือด', s: '↑ TPR → ↑ BP', c: '#f87171' },
-          { x: 185, t: '2. หด Efferent', s: 'คง GFR ไว้', c: '#fb7185' },
-          { x: 335, t: '3. ดูด Na⁺ (PCT)', s: 'กระตุ้น NHE3', c: '#fb923c' },
-          { x: 485, t: '4. หลั่ง ADH', s: 'ดูดน้ำที่ CD (AQP2)', c: '#38bdf8' },
-          { x: 635, t: '5. กระหายน้ำ', s: 'Hypothalamus', c: '#60a5fa' }
+          { x: 35,  t: '1. หดหลอดเลือด', s: '↑ TPR → ↑ BP', c: '#f87171', ions: [] },
+          { x: 182, t: '2. หด Efferent', s: 'คง GFR ไว้', c: '#fb7185', ions: [] },
+          { x: 329, t: '3. ดูด Na⁺ (PCT)', s: 'กระตุ้น NHE3', c: '#fb923c', ions: ['na', 'hco3'] },
+          { x: 476, t: '4. หลั่ง ADH', s: 'ดูด H₂O (AQP2)', c: '#38bdf8', ions: ['h2o'] },
+          { x: 623, t: '5. กระหายน้ำ', s: 'Hypothalamus', c: '#60a5fa', ions: ['h2o'] }
         ].map(b => `
-          <line x1="${b.x + 65}" y1="145" x2="${b.x + 65}" y2="170" stroke="${b.c}" stroke-width="2"/>
-          <rect x="${b.x}" y="170" width="130" height="58" rx="12" fill="${cardFill}" stroke="${b.c}" stroke-width="2"/>
-          <text x="${b.x + 65}" y="195" text-anchor="middle" font-size="11" font-weight="800" fill="${cardTxt}">${b.t}</text>
-          <text x="${b.x + 65}" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="${b.c}">${b.s}</text>
+          <line x1="${b.x + 65}" y1="174" x2="${b.x + 65}" y2="198" stroke="${b.c}" stroke-width="2"/>
+          <rect x="${b.x}" y="198" width="130" height="62" rx="12" fill="${cardFill}" stroke="${b.c}" stroke-width="2"/>
+          <text x="${b.x + 65}" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="${cardTxt}">${b.t}</text>
+          <text x="${b.x + 65}" y="240" text-anchor="middle" font-size="10" font-weight="600" fill="${b.c}">${b.s}</text>
+          ${b.ions.map((ion, idx) => miniIon(ion, b.x + 112 - idx * 28, 260)).join('')}
         `).join('')}
-        ${miniStar('adh', 550, 238)}
-        <line x1="820" y1="145" x2="820" y2="170" stroke="#34d399" stroke-width="2"/>
+        ${miniStar('adh', 'ADH (Kyogre)', 541, 286)}
+
+        <line x1="825" y1="174" x2="825" y2="198" stroke="#34d399" stroke-width="2"/>
         <g opacity="${dim('aldo')}">
-          <rect x="755" y="170" width="145" height="68" rx="12" fill="${isDark ? '#064e3b' : '#dcfce7'}" stroke="#34d399" stroke-width="2.5"/>
-          <text x="827" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isDark ? '#a7f3d0' : '#065f46'}">6. Aldosterone</text>
-          <text x="827" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="${isDark ? '#6ee7b7' : '#047857'}">เก็บ Na⁺ · ขับ K⁺, H⁺</text>
-          <text x="827" y="226" text-anchor="middle" font-size="9.5" fill="${isDark ? '#a7f3d0' : '#065f46'}">(ที่ Collecting Duct)</text>
-          ${miniStar('aldo', 827, 245)}
+          <rect x="760" y="198" width="144" height="68" rx="12" fill="${isDark ? '#064e3b' : '#dcfce7'}" stroke="#34d399" stroke-width="2.5"/>
+          <text x="832" y="220" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isDark ? '#a7f3d0' : '#065f46'}">6. Aldosterone</text>
+          <text x="832" y="237" text-anchor="middle" font-size="10" font-weight="700" fill="${isDark ? '#6ee7b7' : '#047857'}">เก็บ Na⁺ · ขับ K⁺, H⁺</text>
+          ${miniIon('na', 782, 266)}${miniIon('k', 810, 266)}${miniIon('h', 838, 266)}
+          ${miniStar('aldo', 'Groudon', 874, 286)}
         </g>
-        ${xMark(827, 170, cut === 'aldo')}
+        ${raasHeartDrug('spiro', 'spiro', 'Spiro', 886, 152, cut === 'aldo')}
+        ${xMark(825, 198, cut === 'aldo')}
       </g>
 
-      <rect x="20" y="264" width="880" height="56" rx="14" fill="${cardFill}" stroke="${stimStroke}" stroke-width="1.5"/>
-      <text x="460" y="287" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">3 สิ่งที่กระตุ้นให้ไตหลั่ง Renin:</text>
-      <text x="460" y="307" text-anchor="middle" font-size="11" font-weight="600" fill="${isDark ? '#cbd5e1' : '#334155'}">1) ความดันเลือดตกที่ Afferent (Baroreceptor)   2) NaCl ต่ำที่ Macula Densa   3) Sympathetic (β₁) กระตุ้น JGA</text>
+      <rect x="20" y="330" width="880" height="56" rx="14" fill="${cardFill}" stroke="${stimStroke}" stroke-width="1.5"/>
+      <text x="460" y="353" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">3 สิ่งที่กระตุ้นให้ไตหลั่ง Renin:</text>
+      <text x="460" y="373" text-anchor="middle" font-size="11" font-weight="600" fill="${isDark ? '#cbd5e1' : '#334155'}">1) ความดันเลือดตกที่ Afferent (Baroreceptor)   2) NaCl ต่ำที่ Macula Densa   3) Sympathetic (β₁) กระตุ้น JGA</text>
     </svg>`;
   }
 
@@ -721,7 +764,7 @@
       drugFilter: saved.drugFilter || 'all',
       raas: saved.raas || 'none',
       dy: saved.dy || 'diarrhea',
-      overlays: Object.assign({ drugs: true, osm: true, dz: true }, saved.overlays || {})
+      overlays: Object.assign({ drugs: true, hormones: true, osm: true, dz: true }, saved.overlays || {})
     };
     saveUI(ui);
 
@@ -748,6 +791,7 @@
             <div class="kn-ov-group">
               <span style="font-size:11.5px;font-weight:700;color:var(--kn-muted)">Layer แผนที่:</span>
               <button type="button" class="kn-ov-btn ${ui.overlays.drugs ? '' : 'off'}" data-ov="drugs">${ic('heart')} ยาขับปัสสาวะ</button>
+              <button type="button" class="kn-ov-btn ${ui.overlays.hormones !== false ? '' : 'off'}" data-ov="hormones">${ic('star')} ฮอร์โมน (ดาว)</button>
               <button type="button" class="kn-ov-btn ${ui.overlays.osm ? '' : 'off'}" data-ov="osm">${ic('drop')} Osmolality</button>
               <button type="button" class="kn-ov-btn ${ui.overlays.dz ? '' : 'off'}" data-ov="dz">${ic('steth')} โรคพังตรงไหน</button>
             </div>
@@ -1066,7 +1110,7 @@
         b.onclick = () => { ui.tab = 'map'; ui.seg = b.dataset.jumpSeg; ui.drugSim = b.dataset.jumpDrug || null; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-raas]').forEach(b => {
-        b.onclick = () => { ui.raas = b.dataset.raas; saveUI(ui); draw(); };
+        b.onclick = () => { const id = b.dataset.raas; ui.raas = (ui.raas === id && id !== 'none') ? 'none' : id; saveUI(ui); draw(); };
       });
       container.querySelectorAll('[data-dy]').forEach(b => {
         b.onclick = () => { ui.dy = b.dataset.dy; saveUI(ui); draw(); };

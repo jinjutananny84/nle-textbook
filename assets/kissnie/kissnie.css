@@ -137,12 +137,14 @@ html[data-theme="dark"] .kn-wrap {
   transition: opacity 0.15s ease;
 }
 .kn-ov-btn.off { opacity: 0.38; }
-.kn-ov-btn[data-ov="drugs"] { border-color: rgba(244, 63, 94, 0.45); color: #e11d48; background: rgba(244, 63, 94, 0.1); }
-.kn-ov-btn[data-ov="osm"]   { border-color: rgba(14, 165, 233, 0.45); color: #0284c7; background: rgba(14, 165, 233, 0.1); }
-.kn-ov-btn[data-ov="dz"]    { border-color: rgba(245, 158, 11, 0.45); color: #d97706; background: rgba(245, 158, 11, 0.1); }
-html[data-theme="dark"] .kn-ov-btn[data-ov="drugs"] { color: #fda4af; }
-html[data-theme="dark"] .kn-ov-btn[data-ov="osm"]   { color: #7dd3fc; }
-html[data-theme="dark"] .kn-ov-btn[data-ov="dz"]    { color: #fcd34d; }
+.kn-ov-btn[data-ov="drugs"]    { border-color: rgba(244, 63, 94, 0.45); color: #e11d48; background: rgba(244, 63, 94, 0.1); }
+.kn-ov-btn[data-ov="hormones"] { border-color: rgba(245, 158, 11, 0.55); color: #d97706; background: rgba(245, 158, 11, 0.14); }
+.kn-ov-btn[data-ov="osm"]      { border-color: rgba(14, 165, 233, 0.45); color: #0284c7; background: rgba(14, 165, 233, 0.1); }
+.kn-ov-btn[data-ov="dz"]       { border-color: rgba(168, 85, 247, 0.45); color: #7c3aed; background: rgba(168, 85, 247, 0.1); }
+html[data-theme="dark"] .kn-ov-btn[data-ov="drugs"]    { color: #fda4af; }
+html[data-theme="dark"] .kn-ov-btn[data-ov="hormones"] { color: #fde047; }
+html[data-theme="dark"] .kn-ov-btn[data-ov="osm"]      { color: #7dd3fc; }
+html[data-theme="dark"] .kn-ov-btn[data-ov="dz"]       { color: #d8b4fe; }
 
 /* Nephron Sky Box */
 .kn-sky {
