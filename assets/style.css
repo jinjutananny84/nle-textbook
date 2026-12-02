@@ -57,6 +57,7 @@ code{font-size:.9em}
 .tool:hover,.icon-btn:hover{background:var(--surface2)}
 .tool span{font-size:14px}
 .pill{position:absolute;top:0;right:0;background:var(--bad);color:#fff;font-size:11px;line-height:1;padding:3px 5px;border-radius:999px;font-weight:700}
+.tool[hidden],.pill[hidden]{display:none!important}
 
 /* layout */
 .layout{display:flex;min-height:calc(100vh - 54px)}
