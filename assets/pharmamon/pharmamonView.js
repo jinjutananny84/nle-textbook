@@ -222,6 +222,8 @@
       collapsed: {},
       modalId: null,
       activeEmbIdx: 0,
+      activeFormIdx: 0,
+      cardForms: {},
       bossModalId: null,
       drillMode: 'guess',
       drillScore: 0,
@@ -379,7 +381,15 @@
       }
       if (ui.tab === 'drill') buildDrillQuestion();
     }
-    if (ctx.focusDrugId && D.byId[ctx.focusDrugId]) { ui.modalId = ctx.focusDrugId; ui.bossModalId = null; }
+    if (ctx.focusDrugId && D.byId[ctx.focusDrugId]) {
+      ui.modalId = ctx.focusDrugId;
+      ui.bossModalId = null;
+      const fp = D.byId[ctx.focusDrugId];
+      if (ctx.formsUpgrade && ctx.focusFormId && fp && Array.isArray(fp.forms)) {
+        const fIdx = fp.forms.findIndex(f => f.id === ctx.focusFormId);
+        if (fIdx >= 0) { ui.activeFormIdx = fIdx; ui.cardForms[fp.id] = fIdx; }
+      }
+    }
     let _lastSnap = '';
     let _lastKind = 'drug';
     function rememberUI() {
@@ -424,24 +434,99 @@
       return `<span class="pm-head-av" data-open-id="${p.id}" style="--head-col:${col || '#2dd4bf'}" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: true, showEmblems: false, showHalo: false })}</span>`;
     }
 
+    let _pmDocSeq = 0;
+    function getActiveForm(p, idxOverride) {
+      if (!ctx.formsUpgrade || !p || !Array.isArray(p.forms) || p.forms.length < 2) return null;
+      const idx = idxOverride != null ? idxOverride : (ui.activeFormIdx || 0);
+      return p.forms[idx] || p.forms[0] || null;
+    }
+    function renderFormTabsHTML(p, activeIdx) {
+      if (!ctx.formsUpgrade || !p || !Array.isArray(p.forms) || p.forms.length < 2) return '';
+      return `
+        <div class="pm-form-tabs" role="tablist" aria-label="สลับร่างยาในการ์ดนี้">
+          ${p.forms.map((f, i) => `
+            <button type="button" role="tab" aria-selected="${i === activeIdx ? 'true' : 'false'}" class="pm-form-tab ${i === activeIdx ? 'active' : ''}" data-form-idx="${i}" style="--form-col:${esc(f.haloColor || '#38bdf8')}">
+              <span class="pm-form-dot"></span>
+              <span>${esc(f.short || f.name)}</span>
+            </button>`).join('')}
+        </div>`;
+    }
+    function renderFormDetailHTML(p, activeForm, activeIdx) {
+      if (!ctx.formsUpgrade || !activeForm) return '';
+      const total = (p.forms && p.forms.length) || 1;
+      return `
+        <div class="pm-stat-panel pm-form-box" style="--form-col:${esc(activeForm.haloColor || '#38bdf8')}">
+          <div class="pm-form-box-hd">
+            <strong>${esc(activeForm.name)}</strong>
+            <span class="pm-form-badge">ร่าง ${activeIdx + 1}/${total}</span>
+          </div>
+          ${activeForm.use ? `<div class="pm-form-use"><b>ใช้กับโรค:</b> ${esc(activeForm.use)}</div>` : ''}
+          ${activeForm.pearls ? `<div class="pm-form-pearl"><b>จุดต่างร่างนี้:</b> ${esc(activeForm.pearls)}</div>` : ''}
+        </div>`;
+    }
+    function renderDoctorLinksHTML(p, activeForm) {
+      if (!ctx.formsUpgrade) return '';
+      const DM = window.DOCTOR_MODE_DATA;
+      const DART = window.DOCTOR_MODE_ART;
+      if (!DM || !Array.isArray(DM.CARDS)) return '';
+      const rawIds = [];
+      if (activeForm && Array.isArray(activeForm.doctorCards)) rawIds.push(...activeForm.doctorCards);
+      if (Array.isArray(p.doctorCards)) rawIds.push(...p.doctorCards);
+      const seen = new Set();
+      const cards = [];
+      for (const id of rawIds) {
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const c = (DM.byId && DM.byId[id]) || DM.CARDS.find(x => x.id === id);
+        if (c) cards.push(c);
+        if (cards.length >= 4) break;
+      }
+      if (!cards.length) return '';
+      return `
+        <div class="pm-doc-links">
+          <div class="pm-doc-links-hd">การ์ดคนไข้ที่เชื่อมโยง (คลิกเปิดใน Doctor Mode)</div>
+          <div class="pm-doc-grid">
+            ${cards.map(c => `
+              <button type="button" class="pm-doc-mini" data-open-doc="${esc(c.id)}" style="--dm-ac:${esc(c.accent || '#34d399')}" title="เปิดการ์ดคนไข้ ${esc(c.title)} ใน Doctor Mode">
+                <span class="pm-doc-ava">${DART && DART.portraitSVG ? DART.portraitSVG(c, true, 'pm' + (++_pmDocSeq)) : ''}</span>
+                <span class="pm-doc-meta">
+                  <strong>${esc(c.title)}</strong>
+                  <small>${esc(c.thTitle || c.systemLabel || '')}</small>
+                </span>
+                <span class="pm-doc-go">Doctor →</span>
+              </button>`).join('')}
+          </div>
+        </div>`;
+    }
+
     function cardHTML(p) {
       const m = isMastered(p.id);
       const st = ctx.starMode && isStarred(p.id);
       const sec = SECTOR_BY_ID[p.group] || { color: '#2dd4bf' };
-      const se = (p.emblems || []).slice(0, 2).map(e => `<span class="pm-se-pill" title="${esc(e.title)}">${ART.lineIconSVG(e.type)}</span>`).join('');
+      const hasForms = ctx.formsUpgrade && Array.isArray(p.forms) && p.forms.length > 1;
+      const fIdx = hasForms ? (ui.cardForms[p.id] || 0) : 0;
+      const activeForm = hasForms ? (p.forms[fIdx] || p.forms[0]) : null;
+      const activeEmbs = (activeForm && Array.isArray(activeForm.emblems) && activeForm.emblems.length) ? activeForm.emblems : (p.emblems || []);
+      const se = activeEmbs.slice(0, 2).map(e => `<span class="pm-se-pill" title="${esc(e.title)}">${ART.lineIconSVG(e.type)}</span>`).join('');
+      const cardAccent = activeForm && activeForm.haloColor ? `linear-gradient(90deg,${activeForm.haloColor},${sec.color})` : `linear-gradient(90deg,${sec.color},#38bdf8)`;
       return `
-        <div class="pm-card ${m ? 'mastered' : ''} ${st ? 'starred' : ''}" data-open-id="${p.id}" style="--sec-color:${sec.color};--card-accent:linear-gradient(90deg,${sec.color},#38bdf8)">
+        <div class="pm-card ${m ? 'mastered' : ''} ${st ? 'starred' : ''}" data-open-id="${p.id}" style="--sec-color:${activeForm ? activeForm.haloColor : sec.color};--card-accent:${cardAccent}">
           <div class="pm-card-top">
             <span class="pm-card-num">#${esc(p.num)}</span>
             ${cypBadgeHTML(p.id)}
             ${m ? '<span class="pm-card-check" title="จำได้แล้ว">✓</span>' : ''}
             ${ctx.starMode ? `<button type="button" class="pm-card-star ${st ? 'is-on' : ''}" data-star-id="${p.id}" title="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}" aria-label="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}">${st ? '★' : '☆'}</button>` : ''}
-            <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: true })}</div>
+            <div class="pm-card-art">${ART.renderPharmamonSVG(p, { isDark: true, form: activeForm })}</div>
+            ${hasForms ? `
+              <div class="pm-card-forms" title="มี ${p.forms.length} ร่างตามจำนวนยา · คลิกจุดเพื่อสลับร่าง">
+                ${p.forms.map((f, i) => `<button type="button" class="pm-cf-dot ${i === fIdx ? 'active' : ''}" data-card-form="${p.id}:${i}" style="--dot-col:${esc(f.haloColor || '#38bdf8')}" title="${esc(f.short || f.name)}${f.use ? ' — ' + esc(f.use) : ''}" aria-label="ร่าง ${esc(f.short || f.name)}"></button>`).join('')}
+                <span class="pm-cf-cnt">${p.forms.length} ร่าง</span>
+              </div>` : ''}
           </div>
           <div class="pm-card-ft">
             <div style="min-width:0">
               <div class="pm-card-name">${esc(p.name)}</div>
-              <div class="pm-card-sub">${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
+              <div class="pm-card-sub">${activeForm ? `<span style="color:${esc(activeForm.haloColor || '#5eead4')};font-weight:700">${esc(activeForm.short)}</span> · ` : ''}${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
             </div>
             <div style="display:flex;gap:2px;flex-shrink:0">${se}</div>
           </div>
@@ -583,7 +668,7 @@
           if (!ci || ci.role !== ui.cypFilter) return false;
         }
         if (ui.organ !== 'all' && !(p.emblems || []).some(e => D.SE_EMBLEMS[e.type]?.organ === ui.organ)) return false;
-        if (q && ![p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.pearls, ...(p.kills || []), ...(p.traps || [])].join(' ').toLowerCase().includes(q)) return false;
+        if (q && ![p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.mechBrief, p.pearls, ...(p.kills || []), ...(p.traps || []), ...((p.forms || []).flatMap(f => [f.name, f.short, f.use, f.pearls, f.mechBrief]))].join(' ').toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -836,31 +921,38 @@
       const m = isMastered(p.id);
       const st = ctx.starMode && isStarred(p.id);
       const sec = SECTOR_BY_ID[p.group] || { name: p.group, color: '#2dd4bf' };
-      const embs = p.emblems || [];
+      const hasForms = ctx.formsUpgrade && Array.isArray(p.forms) && p.forms.length > 1;
+      const fIdx = hasForms ? Math.min(ui.activeFormIdx || 0, p.forms.length - 1) : 0;
+      const activeForm = hasForms ? p.forms[fIdx] : null;
+      const embs = (activeForm && Array.isArray(activeForm.emblems) && activeForm.emblems.length) ? activeForm.emblems : (p.emblems || []);
       const activeEmb = embs[ui.activeEmbIdx] || embs[0] || null;
       const chain = D.EVO_CHAINS.find(c => c.id === p.evoChain);
+      const mechBrief = ctx.formsUpgrade ? ((activeForm && activeForm.mechBrief) || p.mechBrief || '') : '';
       return `
         <div class="pm-modal-backdrop" id="pmBackdrop">
           <div class="pm-modal${ctx.modalV2 ? ' pm-modal-v2' : ''}" role="dialog" aria-modal="true">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-              <span style="font-size:.75rem;font-weight:800;letter-spacing:.06em;color:${sec.color}">#${esc(p.num)} · ${esc(sec.name)}</span>
+              <span style="font-size:.75rem;font-weight:800;letter-spacing:.06em;color:${sec.color}">#${esc(p.num)} · ${esc(sec.name)}${hasForms ? ` · ${p.forms.length} ร่าง` : ''}</span>
               <button class="pm-map-act" id="pmCloseModal" aria-label="ปิด">✕ ปิด</button>
             </div>
-            ${ctx.modalV2 ? renderShowcaseV2(p, m, embs, activeEmb, chain) : `
+            ${ctx.modalV2 ? renderShowcaseV2(p, m, embs, activeEmb, chain, activeForm, fIdx, mechBrief) : `
             <div class="pm-showcase-grid">
               <div>
                 <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
-                <div style="font-size:.75rem;color:#5eead4;margin:3px 0 7px">${esc(p.mech)} · ${esc(p.evoLabel)}</div>
+                <div class="pm-mech-line">${esc(p.mech)} · ${esc(p.evoLabel)}${mechBrief ? ` <span class="pm-mech-brief">— ${esc(mechBrief)}</span>` : ''}</div>
                 <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+                ${renderFormDetailHTML(p, activeForm, fIdx)}
                 <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
                 <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
+                ${renderDoctorLinksHTML(p, activeForm)}
                 <div class="pm-modal-acts">
               <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
               ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
             </div>
               </div>
               <div style="text-align:center">
-                <div style="width:210px;height:210px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true })}</div>
+                ${renderFormTabsHTML(p, fIdx)}
+                <div style="width:210px;height:210px;margin:0 auto">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true, form: activeForm })}</div>
                 <div style="font-size:.72rem;opacity:.75;margin-top:4px">คลิกอวัยวะลายเส้นบนตัวน้อง หรือปุ่มขวา</div>
               </div>
               <div>
@@ -892,7 +984,7 @@
     }
 
     /* owner draft: pmModalVScroll — เลื่อนบน-ล่างอย่างเดียว + สายวิวัฒนาการอยู่ใต้ตัวละครหลัก */
-    function renderShowcaseV2(p, m, embs, activeEmb, chain) {
+    function renderShowcaseV2(p, m, embs, activeEmb, chain, activeForm, fIdx, mechBrief) {
       const st = ctx.starMode && isStarred(p.id);
       const evo = chain && chain.members.length > 1 ? `
         <div class="pm-v2-evo">
@@ -909,15 +1001,17 @@
         <div class="pm-showcase-grid pm-showcase-v2">
           <div class="pm-v2-head">
             <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
-            <div style="font-size:.75rem;color:#5eead4;margin:3px 0 7px">${esc(p.mech)} · ${esc(p.evoLabel)}</div>
+            <div class="pm-mech-line">${esc(p.mech)} · ${esc(p.evoLabel)}${mechBrief ? ` <span class="pm-mech-brief">— ${esc(mechBrief)}</span>` : ''}</div>
             <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+            ${renderFormTabsHTML(p, fIdx)}
           </div>
           <div class="pm-v2-art">
-            <div class="pm-v2-art-svg">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true })}</div>
+            <div class="pm-v2-art-svg">${ART.renderPharmamonSVG(p, { interactive: true, isDark: true, form: activeForm })}</div>
             <div style="font-size:.72rem;opacity:.75;margin-top:4px">คลิกอวัยวะลายเส้นบนตัวน้อง หรือปุ่มสัญลักษณ์</div>
             ${evo}
           </div>
           <div class="pm-v2-info">
+            ${renderFormDetailHTML(p, activeForm, fIdx)}
             ${ctx.cypLab && CYP_BY_DRUG[p.id] ? (() => {
               const ci = CYP_BY_DRUG[p.id];
               return `<div class="pm-stat-panel pm-cyp-modal-box ${ci.role === 'ind' ? 'is-ind' : 'is-inh'}">
@@ -928,6 +1022,7 @@
             })() : ''}
             <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
             <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
+            ${renderDoctorLinksHTML(p, activeForm)}
             <div class="pm-modal-acts">
               <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
               ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
@@ -1313,11 +1408,20 @@
       const masSel = container.querySelector('#pmMastery');
       if (masSel) masSel.onchange = e => { ui.mastery = e.target.value; paint(); };
 
+      container.querySelectorAll('[data-card-form]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const [did, idxStr] = (b.dataset.cardForm || '').split(':');
+        if (did) {
+          ui.cardForms[did] = +idxStr || 0;
+          paint();
+        }
+      });
       container.querySelectorAll('[data-open-id]').forEach(el => el.onclick = e => {
         e.stopPropagation();
         ui.modalId = el.dataset.openId;
         ui.bossModalId = null;
         ui.activeEmbIdx = 0;
+        ui.activeFormIdx = ui.cardForms[ui.modalId] || 0;
         paint();
       });
       container.querySelectorAll('[data-open-boss]').forEach(el => el.onclick = () => {
@@ -1348,11 +1452,23 @@
         if (tg) tg.onclick = () => { toggleMastery(ui.modalId); paint(); };
         const ts = container.querySelector('#pmToggleStar');
         if (ts) ts.onclick = () => { toggleStar(ui.modalId); paint(); };
+        container.querySelectorAll('[data-form-idx]').forEach(b => b.onclick = () => {
+          ui.activeFormIdx = +b.dataset.formIdx || 0;
+          if (ui.modalId) ui.cardForms[ui.modalId] = ui.activeFormIdx;
+          ui.activeEmbIdx = 0;
+          paint();
+        });
+        container.querySelectorAll('[data-open-doc]').forEach(b => b.onclick = () => {
+          const cid = b.dataset.openDoc;
+          if (!cid) return;
+          if (ctx.onOpenPatient) ctx.onOpenPatient(cid);
+          else location.hash = '#/doctor?card=' + encodeURIComponent(cid);
+        });
         container.querySelectorAll('[data-emb-btn], .pm-emblem-btn').forEach(el => {
           el.onclick = () => { ui.activeEmbIdx = +(el.dataset.embBtn ?? el.dataset.emblemIdx ?? 0); paint(); };
         });
         container.querySelectorAll('[data-jump-id]').forEach(b => b.onclick = () => {
-          ui.modalId = b.dataset.jumpId; ui.activeEmbIdx = 0; paint();
+          ui.modalId = b.dataset.jumpId; ui.activeEmbIdx = 0; ui.activeFormIdx = ui.cardForms[ui.modalId] || 0; paint();
         });
       }
 

@@ -597,28 +597,108 @@
     }
   }
 
+  const FORM_DEFAULT_COORDS = [
+    { x: 68, y: 84 },
+    { x: 152, y: 90 },
+    { x: 112, y: 146 },
+    { x: 74, y: 140 }
+  ];
+
+  function renderFormAccessory(kind, col) {
+    if (!kind) return '';
+    const c = col || '#38bdf8';
+    let body = '';
+    switch (kind) {
+      case 'crown':
+        body = `<g transform="translate(110,34)"><polygon points="-14,6 -16,-7 -6,-1 0,-11 6,-1 16,-7 14,6" fill="${c}" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/><circle cx="0" cy="-11" r="2.2" fill="#fef08a"/><circle cx="-16" cy="-7" r="1.7" fill="#ffffff"/><circle cx="16" cy="-7" r="1.7" fill="#ffffff"/></g>`;
+        break;
+      case 'halo':
+        body = `<g transform="translate(110,30)"><ellipse cx="0" cy="0" rx="22" ry="5.5" fill="none" stroke="${c}" stroke-width="3.2" opacity="0.95"/><ellipse cx="0" cy="0" rx="22" ry="5.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/></g>`;
+        break;
+      case 'shield':
+        body = `<g transform="translate(52,134)"><path d="M0,-14 L12,-9 L12,3 C12,11 6,16 0,19 C-6,16 -12,11 -12,3 L-12,-9 Z" fill="${c}" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.5"/><path d="M0,-7 L0,10 M-6,1 L6,1" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></g>`;
+        break;
+      case 'blade':
+        body = `<g transform="translate(166,126) rotate(22)"><polygon points="0,-24 5,-6 0,0 -5,-6" fill="#f8fafc" stroke="${c}" stroke-width="1.4"/><rect x="-7" y="-2" width="14" height="3.6" rx="1.6" fill="${c}"/><rect x="-2" y="1.5" width="4" height="9" rx="1.5" fill="#fef08a"/></g>`;
+        break;
+      case 'bolt':
+        body = `<g transform="translate(162,62)"><polygon points="3,-14 -8,2 0,2 -4,15 9,-1 1,-1" fill="${c}" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/></g>`;
+        break;
+      case 'wings':
+        body = `<g opacity="0.92"><path d="M62,102 C38,84 28,96 36,112 C28,118 36,130 56,122 Z" fill="${c}" stroke="#ffffff" stroke-width="1.2"/><path d="M158,102 C182,84 192,96 184,112 C192,118 184,130 164,122 Z" fill="${c}" stroke="#ffffff" stroke-width="1.2"/></g>`;
+        break;
+      case 'flame':
+        body = `<g transform="translate(160,64)"><path d="M0,-15 C7,-5 10,2 7,10 C5,14 -5,14 -7,10 C-10,3 -4,-4 0,-15 Z" fill="${c}" stroke="#fef08a" stroke-width="1.3"/><path d="M0,-5 C3,0 4,5 2,9 C0,10 -2,10 -3,8 C-4,5 -2,0 0,-5 Z" fill="#fef08a"/></g>`;
+        break;
+      case 'flask':
+        body = `<g transform="translate(162,134)"><path d="M-4,-12 L4,-12 L4,-5 L10,8 C11,11 9,13 6,13 L-6,13 C-9,13 -11,11 -10,8 L-4,-5 Z" fill="${c}" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.4"/><line x1="-6" y1="-12" x2="6" y2="-12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="2" cy="5" r="2" fill="#ffffff" opacity="0.8"/></g>`;
+        break;
+      case 'leaf':
+        body = `<g transform="translate(132,38) rotate(18)"><path d="M0,10 C-12,4 -10,-12 4,-14 C12,-4 10,8 0,10 Z" fill="${c}" stroke="#ffffff" stroke-width="1.3"/><path d="M0,10 Q2,-2 4,-12" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>`;
+        break;
+      case 'crystal':
+        body = `<g transform="translate(162,64)"><polygon points="0,-15 10,-2 0,15 -10,-2" fill="${c}" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.4"/><polygon points="0,-15 4,-2 0,15 -4,-2" fill="#ffffff" opacity="0.35"/></g>`;
+        break;
+      case 'star':
+        body = `<g transform="translate(158,56)"><polygon points="0,-13 3.5,-4 13,-4 5.5,2 8.2,11 0,5.5 -8.2,11 -5.5,2 -13,-4 -3.5,-4" fill="${c}" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/></g>`;
+        break;
+      case 'sun':
+        body = `<g transform="translate(160,54)"><circle cx="0" cy="0" r="7.5" fill="${c}" stroke="#fef08a" stroke-width="1.4"/><g stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"><line x1="0" y1="-13" x2="0" y2="-10"/><line x1="0" y1="10" x2="0" y2="13"/><line x1="-13" y1="0" x2="-10" y2="0"/><line x1="10" y1="0" x2="13" y2="0"/><line x1="-9" y1="-9" x2="-7" y2="-7"/><line x1="7" y1="7" x2="9" y2="9"/><line x1="9" y1="-9" x2="7" y2="-7"/><line x1="-7" y1="7" x2="-9" y2="9"/></g></g>`;
+        break;
+      case 'ribbon':
+        body = `<g transform="translate(132,44) rotate(14)"><path d="M0,0 C-10,-8 -14,2 -10,8 C-6,12 0,4 0,0 Z" fill="${c}" stroke="#ffffff" stroke-width="1.2"/><path d="M0,0 C10,-8 14,2 10,8 C6,12 0,4 0,0 Z" fill="${c}" stroke="#ffffff" stroke-width="1.2"/><circle cx="0" cy="1" r="3" fill="#ffffff"/></g>`;
+        break;
+      case 'ring':
+        body = `<g transform="translate(110,162)"><ellipse cx="0" cy="0" rx="46" ry="9" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="10 5" opacity="0.88"/></g>`;
+        break;
+      case 'orb':
+        body = `<g transform="translate(160,64)"><circle cx="0" cy="0" r="10" fill="${c}" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.4"/><circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity="0.65"/></g>`;
+        break;
+      case 'visor':
+        body = `<g transform="translate(110,40)"><path d="M-20,2 Q0,-9 20,2 L16,9 Q0,2 -16,9 Z" fill="${c}" fill-opacity="0.86" stroke="#ffffff" stroke-width="1.3"/></g>`;
+        break;
+      case 'glasses':
+        body = `<g transform="translate(158,56)"><circle cx="-6" cy="0" r="5.2" fill="${c}" fill-opacity="0.55" stroke="#ffffff" stroke-width="1.5"/><circle cx="6" cy="0" r="5.2" fill="${c}" fill-opacity="0.55" stroke="#ffffff" stroke-width="1.5"/><line x1="-0.8" y1="0" x2="0.8" y2="0" stroke="#ffffff" stroke-width="1.5"/></g>`;
+        break;
+      case 'hourglass':
+        body = `<g transform="translate(162,62)"><path d="M-7,-11 L7,-11 L2,0 L7,11 L-7,11 L-2,0 Z" fill="${c}" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><line x1="-9" y1="-11" x2="9" y2="-11" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><line x1="-9" y1="11" x2="9" y2="11" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></g>`;
+        break;
+      case 'heart':
+        body = `<g transform="translate(160,58)"><path d="M0,10 C-10,3 -12,-5 -7,-9 C-3,-12 0,-7 0,-5 C0,-7 3,-12 7,-9 C12,-5 10,3 0,10 Z" fill="${c}" stroke="#ffffff" stroke-width="1.3"/></g>`;
+        break;
+      case 'gauge':
+        body = `<g transform="translate(160,62)"><path d="M-11,4 A11,11 0 0 1 11,4 Z" fill="${c}" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.4"/><line x1="0" y1="4" x2="5" y2="-4" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="4" r="2" fill="#ffffff"/></g>`;
+        break;
+    }
+    return body ? `<g class="pm-form-acc" pointer-events="none">${body}</g>` : '';
+  }
+
   function renderPharmamonSVG(drug, opts) {
     const o = opts || {};
+    const form = o.form || null;
     const isDark = o.isDark != null ? o.isDark : (document.documentElement.dataset.theme === 'dark');
     const showEmblems = o.showEmblems !== false;
     const interactive = !!o.interactive;
     const showHalo = o.showHalo !== false;
     const coords = ON_BODY_COORDS[drug.id] || [];
-    const haloColor = CONTRAST_HALO[drug.id] || drug.accent;
-    const fillOp = CONTRAST_HALO[drug.id] ? (interactive ? 0.14 : 0.18) : (isDark ? 0.16 : 0.12);
-    const ringOp = CONTRAST_HALO[drug.id] ? 0.28 : 0.24;
+    const accentColor = (form && form.haloColor) || drug.accent;
+    const haloColor = (form && form.haloColor) || CONTRAST_HALO[drug.id] || drug.accent;
+    const fillOp = form ? (interactive ? 0.24 : 0.26) : (CONTRAST_HALO[drug.id] ? (interactive ? 0.14 : 0.18) : (isDark ? 0.16 : 0.12));
+    const ringOp = form ? 0.52 : (CONTRAST_HALO[drug.id] ? 0.28 : 0.24);
 
-    const emblemsHtml = showEmblems && drug.emblems
-      ? drug.emblems.map((e, i) => renderEmblem(e, i, interactive, coords[i])).join('')
+    const activeEmblems = (form && Array.isArray(form.emblems) && form.emblems.length) ? form.emblems : drug.emblems;
+    const emblemsHtml = showEmblems && activeEmblems
+      ? activeEmblems.map((e, i) => renderEmblem(e, i, interactive, coords[i] || FORM_DEFAULT_COORDS[i % FORM_DEFAULT_COORDS.length])).join('')
       : '';
+    const accHtml = form && form.accessory ? renderFormAccessory(form.accessory, accentColor) : '';
 
     return `
-      <svg class="pm-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${drug.name}">
-        ${showHalo ? `<circle cx="110" cy="108" r="72" fill="${haloColor}" opacity="${fillOp}"/>
-        <circle cx="110" cy="108" r="65" fill="none" stroke="${haloColor}" stroke-opacity="${ringOp}" stroke-width="1.1"/>
-        ${idaGlitter(drug.accent)}` : ''}
-        ${pedestal(drug.accent, isDark)}
-        <g class="pm-char pm-float">${drugBody(drug.id)}${emblemsHtml}</g>
+      <svg class="pm-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${form ? form.name : drug.name}">
+        ${showHalo ? `<circle cx="110" cy="108" r="74" fill="${haloColor}" opacity="${fillOp}"/>
+        <circle cx="110" cy="108" r="66" fill="none" stroke="${haloColor}" stroke-opacity="${ringOp}" stroke-width="${form ? '1.8' : '1.1'}"${form ? ' stroke-dasharray="6 4"' : ''}/>
+        ${idaGlitter(accentColor)}` : (form ? `<circle cx="110" cy="108" r="68" fill="${haloColor}" opacity="0.24"/>` : '')}
+        ${pedestal(accentColor, isDark)}
+        <g class="pm-char pm-float">${drugBody(drug.id)}${accHtml}${emblemsHtml}</g>
       </svg>
     `;
   }

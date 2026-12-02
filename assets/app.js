@@ -3496,7 +3496,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v190</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v191</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5363,9 +5363,12 @@
             state: S,
             save,
             focusDrugId: params.get('drug') || '',
+            focusFormId: params.get('form') || '',
             modalV2: draftOn('pmModalVScroll'),
             starMode: draftOn('pmStarBookmark'),
             cypLab: draftOn('pmCypLab'),
+            formsUpgrade: draftOn('pmFormsAndDoctorLink'),
+            onOpenPatient: id => openDoctorCard(id),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
         } else {
@@ -5526,6 +5529,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'pmFormsAndDoctorLink',
+      title: 'Pokedrug หลายร่างตามจำนวนยา + อธิบายกลไกย่อทุกตัว + การ์ดคนไข้เชื่อม Doctor Mode',
+      area: 'หน้า Pokedrug (#/pharmamon), แผง Pokedrug ด้านข้าง และหัวข้อหน้าเนื้อหาตำรา (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ยาที่รวมหลายตัวในการ์ดเดียว (86 การ์ด · 223 ร่าง) สลับร่างได้ในการ์ดเดิม พร้อมสีแสงออร่าด้านหลัง Accessory เล็กน้อย กราฟิก SE เฉพาะยา และโรคที่ใช้ · เพิ่มคำอธิบายกลไกสั้น ๆ ต่อท้ายแถบสีฟ้าครบทุกตัว (126/126) · แปะการ์ดคนไข้คลิกเปิด Doctor Mode ได้ทันที · หน้าเนื้อหาตำราจะโชว์น้องตรงร่างตามชื่อยาที่กล่าวถึง',
+      added: 'v191'
+    },
     {
       key: 'doctorDiffRoom',
       title: 'ห้องแยกโรคด่วน (Rapid Differential Room · 6 Family 32 โรค) ใน Doctor Mode',
@@ -9950,9 +9960,13 @@
     spBody.scrollTop = 0;
     if (SP.kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
+      const [focusDrug, focusForm] = String(targetId || '').split('@');
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
         state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'), cypLab: draftOn('pmCypLab'),
-        focusDrugId: targetId,
+        formsUpgrade: draftOn('pmFormsAndDoctorLink'),
+        focusDrugId: focusDrug || '',
+        focusFormId: focusForm || '',
+        onOpenPatient: id => openDoctorCard(id),
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });
     } else if (SP.kind === 'kissnie') {
@@ -9977,15 +9991,15 @@
     }
     iconize(spEl);
   }
-  function openPokedrugDrug(drugId) {
+  function openPokedrugDrug(drugId, formId) {
     if (!drugId) return;
     if (spActive() && spKindOk('pokedrug') && spRouteKind() !== 'pokedrug') {
       SP.open = true;
       SP.kind = 'pokedrug';
       spSave();
-      syncStudyPanel(drugId);
+      syncStudyPanel(formId ? `${drugId}@${formId}` : drugId);
     } else {
-      location.hash = '#/pharmamon?drug=' + encodeURIComponent(drugId);
+      location.hash = '#/pharmamon?drug=' + encodeURIComponent(drugId) + (formId ? '&form=' + encodeURIComponent(formId) : '');
     }
   }
   function openDoctorCard(cardId) {
@@ -10026,7 +10040,19 @@
       if (k.length < 2 || csMap.has(k)) return;
       csMap.set(k, id);
     };
+    const formCiMap = new Map();
     for (const p of D.PHARMAMONS) {
+      if (Array.isArray(p.forms)) {
+        for (const f of p.forms) {
+          for (const al of (f.aliases || [])) {
+            const k = String(al || '').trim().toLowerCase();
+            if (k.length >= 3 && !STOP.has(k) && !formCiMap.has(k)) {
+              formCiMap.set(k, { id: p.id, form: f });
+              if (!ciMap.has(k)) ciMap.set(k, p.id);
+            }
+          }
+        }
+      }
       const parts = String(p.name || '').split(/[\/&,·()]+/);
       for (let raw of parts) {
         let s = raw.replace(/\b(topical|oral|iv|ophthalmic|eye drops|gel|10%|gen 1|gen 2|depolarizing|volatile anesthetics|amides|esters|tocolytics|preeclampsia|eclampsia|progestin-only|combined oral contraceptives|emergency contraception|gnrh analogs|hiv art)\b/gi, ' ').replace(/\s+/g, ' ').trim();
@@ -10086,12 +10112,13 @@
     const csKeys = [...csMap.keys()].sort((a, b) => b.length - a.length);
     const ciRe = ciKeys.length ? new RegExp(`(?<![a-z0-9])(${ciKeys.map(escRx).join('|')})(?![a-z0-9])`, 'gi') : null;
     const csRe = csKeys.length ? new RegExp(`(?<![A-Za-z0-9])(${csKeys.map(escRx).join('|')})(?![A-Za-z0-9])`, 'g') : null;
-    _pmHeadingMatcher = { ciMap, csMap, ciRe, csRe, byId: D.byId };
+    _pmHeadingMatcher = { ciMap, csMap, formCiMap, ciRe, csRe, byId: D.byId };
     return _pmHeadingMatcher;
   }
   function findDrugsInText(text, limit) {
     const M = getPmHeadingMatcher();
     if (!M || !text) return [];
+    const useForms = draftOn('pmFormsAndDoctorLink');
     const hits = [];
     const seen = new Set();
     const scan = (re, map, lower) => {
@@ -10099,17 +10126,21 @@
       re.lastIndex = 0;
       let m;
       while ((m = re.exec(text))) {
-        const id = map.get(lower ? m[1].toLowerCase() : m[1]);
-        if (id && !seen.has(id) && M.byId[id]) {
-          hits.push({ idx: m.index, id });
-          seen.add(id);
+        const key = lower ? m[1].toLowerCase() : m[1];
+        const fHit = useForms && lower ? M.formCiMap.get(key) : null;
+        const id = (fHit && fHit.id) || map.get(key);
+        const form = (fHit && fHit.form) || null;
+        const dedupKey = useForms && form ? `${id}@${form.id}` : id;
+        if (id && !seen.has(dedupKey) && M.byId[id]) {
+          hits.push({ idx: m.index, id, form });
+          seen.add(dedupKey);
         }
       }
     };
     scan(M.ciRe, M.ciMap, true);
     scan(M.csRe, M.csMap, false);
     hits.sort((a, b) => a.idx - b.idx);
-    return hits.slice(0, limit || 3).map(h => M.byId[h.id]);
+    return hits.slice(0, limit || 3).map(h => ({ drug: M.byId[h.id], form: h.form }));
   }
   function collectSectionText(heading) {
     let body = '';
@@ -10136,8 +10167,11 @@
       const fromBody = findDrugsInText(bodyTxt, 3);
       const merged = [];
       const seen = new Set();
-      for (const p of [...fromTitle, ...fromBody]) {
-        if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); }
+      for (const item of [...fromTitle, ...fromBody]) {
+        const p = item.drug;
+        const f = item.form;
+        const key = f ? `${p.id}@${f.id}` : p.id;
+        if (!seen.has(key)) { seen.add(key); merged.push(item); }
         if (merged.length >= 3) break;
       }
       if (!merged.length) continue;
@@ -10146,16 +10180,19 @@
       wrap.className = 'pm-hd-sprites';
       wrap.setAttribute('contenteditable', 'false');
       wrap.setAttribute('aria-label', 'ยาที่กล่าวถึงในหัวข้อนี้');
-      wrap.innerHTML = merged.map((p, idx) =>
-        `<button type="button" class="pm-hd-mon" data-pm-drug="${esc(p.id)}" style="animation-delay:-${(idx * 0.75).toFixed(2)}s" title="${esc(p.name)} (${esc(p.pkmRef)}) · คลิกดูการ์ดยา">${ART.renderPharmamonSVG(p, { isDark, showEmblems: false, showHalo: false })}</button>`
-      ).join('');
+      wrap.innerHTML = merged.map((item, idx) => {
+        const p = item.drug;
+        const f = item.form;
+        const lbl = f ? `${f.name} (${p.pkmRef}) · คลิกดูการ์ดยาร่างนี้` : `${p.name} (${p.pkmRef}) · คลิกดูการ์ดยา`;
+        return `<button type="button" class="pm-hd-mon" data-pm-drug="${esc(p.id)}"${f ? ` data-pm-form="${esc(f.id)}"` : ''} style="animation-delay:-${(idx * 0.75).toFixed(2)}s" title="${esc(lbl)}">${ART.renderPharmamonSVG(p, { isDark, showEmblems: false, showHalo: false, form: f })}</button>`;
+      }).join('');
       wrap.addEventListener('mousedown', e => { e.stopPropagation(); });
       wrap.addEventListener('click', e => {
         const btn = e.target.closest('[data-pm-drug]');
         if (!btn) return;
         e.preventDefault();
         e.stopPropagation();
-        openPokedrugDrug(btn.dataset.pmDrug);
+        openPokedrugDrug(btn.dataset.pmDrug, btn.dataset.pmForm || '');
       });
       h.appendChild(wrap);
     }
