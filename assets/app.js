@@ -2118,7 +2118,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -2416,7 +2416,8 @@
     tap: '<path d="M12 4v9m0 0-2.5 2.5V20h7v-5.5L14 12M9 7a3 3 0 0 1 6 0"/>',
     bone: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>',
     babie: '<circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="13" r="5.5"/><path d="M11.6 7.8c-.6 1.2.6 2.5 1.8 2 .8-.3.4-1.2-.3-.9-.6.3-.3 1.4.8 1.2M10.4 14.8q1.6 1.4 3.2 0"/><circle cx="9.8" cy="12.6" r=".85" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.6" r=".85" fill="currentColor" stroke="none"/>',
-    ariel: '<path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z"/>'
+    ariel: '<path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z"/>',
+    lungs: '<path d="M12 4v6m0 0-2.5 2M12 10l2.5 2M9.5 8.5C6 8.5 4 12.5 4.5 17c.5 2.5 3.2 2.5 5 1V8.5ZM14.5 8.5c3.5 0 5.5 4 5 8.5-.5 2.5-3.2 2.5-5 1V8.5Z"/>'
   };
   /* ---------- ไอคอนสถาปัตยกรรมเรขาคณิตสไตล์ Monument Valley ---------- */
   const ICON_MV = {
@@ -2510,10 +2511,11 @@
     tap: '<polygon points="12,3.5 15,8 12,12.5 9,8" fill="currentColor" fill-opacity=".16"/><path d="M12 12.5V20M8.5 16h7"/>',
     bone: '<polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5" fill="currentColor" fill-opacity=".16"/><polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5"/>',
     babie: '<circle cx="12" cy="12.5" r="8.5" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="13" r="5.4"/><path d="M11.6 7.8c-.6 1.2.6 2.5 1.8 2 .8-.3.4-1.2-.3-.9-.6.3-.3 1.4.8 1.2M10.4 14.8q1.6 1.4 3.2 0"/><circle cx="9.8" cy="12.6" r=".85" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.6" r=".85" fill="currentColor" stroke="none"/>',
-    ariel: '<circle cx="12" cy="11.5" r="3.8" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z" fill="currentColor" fill-opacity=".18"/>'
+    ariel: '<circle cx="12" cy="11.5" r="3.8" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z" fill="currentColor" fill-opacity=".18"/>',
+    lungs: '<polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5" fill="currentColor" fill-opacity=".16"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5" fill="currentColor" fill-opacity=".16"/><path d="M12 4v6.5m0 0-2 1.8m2-1.8 2 1.8"/><polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5"/>'
   };
   const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '🦴': 'bone', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👥': 'users', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
-  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '👆': 'tap', '👶': 'babie', '🐚': 'ariel' };
+  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '🫁': 'lungs', '👆': 'tap', '👶': 'babie', '🐚': 'ariel' };
   const EMO = Object.assign({}, EMO_BASE, EMO_EXTRA);
   const EMO_BASE_RE = new RegExp(`(${Object.keys(EMO_BASE).join('|')})\\ufe0f?`, 'gu');
   const EMO_ALL_RE = new RegExp(`(${Object.keys(EMO).join('|')})\\ufe0f?`, 'gu');
@@ -3501,7 +3503,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v218</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v219</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4821,6 +4823,7 @@
     kissnie: { on: 'kissnie', btn: '#kissnieBtn', label: 'Kissnie', href: q => '#/kissnie' + (q ? '?' + q : '') },
     bone: { on: 'theBone', btn: '#theBoneBtn', label: 'The Bone', href: () => '#/bone' },
     single: { on: 'single', btn: '#singleBtn', label: 'Single', href: () => '#/single' },
+    alveole: { on: 'alveole', btn: '#alveoleBtn', label: 'Alveole', href: () => '#/alveole' },
     ten: { on: 'ten', btn: '#tenBtn', label: 'TEN', href: () => '#/ten' },
     babie: { on: 'babie', btn: '#babieBtn', label: 'Babie', href: () => '#/babie' },
     ariel: { on: 'ariel', btn: '#arielBtn', label: 'Ariel', href: () => '#/ariel' },
@@ -5608,6 +5611,17 @@
         }
         return;
       }
+      if (parts[0] === 'alveole') {
+        if (!draftOn('alveole')) { location.hash = '#/b6'; return; }
+        renderSidebar();
+        document.title = 'Alveole — nannie compre website';
+        if (window.ALVEOLE_VIEW && window.ALVEOLE_VIEW.renderAlveolePage) {
+          window.ALVEOLE_VIEW.renderAlveolePage(view);
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Alveole…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'ten' || parts[0] === 'brain') {
         if (!draftOn('ten')) { location.hash = '#/b3'; return; }
         renderSidebar();
@@ -5792,6 +5806,13 @@
       area: 'เมนู Babie (#/babie) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: '2 หน้าในปุ่มเดียว: ① แผนที่ระบบสืบพันธุ์ & คัพภวิทยา 34 โรคภาพจำ (kt-embryo + kt-repro) + 3 แผนภาพรวม ② หน้า "น้อง BABII ท้อง" รวมยาคนท้อง 24 การ์ด (ก่อนท้อง · คลอดก่อนกำหนด 24–34 wk · PIH/Eclampsia/HELLP/PPH · ยาตามอาการที่ให้ได้ · Teratogens ห้ามจ่าย) + ตัวช่วยจ่ายยาด่วน 8 อาการ + แผนภาพแยกโรคในครรภ์ & ตอนคลอด + Mini-Quiz 12 ข้อ',
       added: 'v209 · v214'
+    },
+    {
+      key: 'alveole',
+      title: 'Alveole — แผนที่ระบบทางเดินหายใจและปอด Ida (34 โรคภาพจำ + PFT · V/Q/ABG · Lung CA/TB)',
+      area: 'เมนู Alveole (#/alveole) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แผนที่ระบบทางเดินหายใจและปอดสไตล์ Ida คู่ปอดแฝด (แยกตา 2 ตัว) สลับได้ 2 มุมมอง (มุมภายนอก Lungs & Pleura / ผ่ากลางหลอดลม-ถุงลม) + 4 ชั้นโครงสร้าง (กลีบปอด/Pleura · ทางเดินหายใจ · สรีรวิทยา/PFT · หลอดเลือด/พยาธิ) + 34 โรคภาพจำจาก B6 & KT-RS พร้อม Hover Card ตรงกลางจอและโหมดซ่อนเฉลย + 3 แผนภาพรวม (PFT Flow–Volume Loop · V/Q West Zones/O2–Hb/ABG · Lung Cancer/Pneumonia/ยา TB RIPE)',
+      added: 'v219'
     },
     {
       key: 'single',
@@ -6208,6 +6229,8 @@
     if (tbBtn) tbBtn.hidden = !draftOn('theBone');
     const sgBtn = $('#singleBtn');
     if (sgBtn) sgBtn.hidden = !draftOn('single');
+    const avBtn = $('#alveoleBtn');
+    if (avBtn) avBtn.hidden = !draftOn('alveole');
     const tnBtn = $('#tenBtn');
     if (tnBtn) tnBtn.hidden = !draftOn('ten');
     const bbBtn = $('#babieBtn');
@@ -10382,6 +10405,7 @@
     kissnie: { label: 'Kissnie', flag: 'kissnie', full: '#/kissnie' },
     thebone: { label: 'The Bone', flag: 'theBone', full: '#/bone' },
     single: { label: 'Single', flag: 'single', full: '#/single' },
+    alveole: { label: 'Alveole', flag: 'alveole', full: '#/alveole' },
     ten: { label: 'TEN', flag: 'ten', full: '#/ten' },
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
@@ -10400,6 +10424,7 @@
         <button type="button" class="sp-tab" data-sp-kind="kissnie">Kissnie</button>
         <button type="button" class="sp-tab" data-sp-kind="thebone">The Bone</button>
         <button type="button" class="sp-tab" data-sp-kind="single">Single</button>
+        <button type="button" class="sp-tab" data-sp-kind="alveole">Alveole</button>
         <button type="button" class="sp-tab" data-sp-kind="ten">TEN</button>
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
@@ -10423,6 +10448,7 @@
       : p === 'kissnie' ? 'kissnie'
       : p === 'bone' || p === 'thebone' ? 'thebone'
       : p === 'single' ? 'single'
+      : p === 'alveole' ? 'alveole'
       : p === 'ten' || p === 'brain' ? 'ten'
       : p === 'babie' ? 'babie'
       : p === 'ariel' ? 'ariel'
@@ -10548,6 +10574,9 @@
     } else if (kind === 'single') {
       if (!window.SINGLE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Single…</p>'; return; }
       window.SINGLE_VIEW.renderSinglePage(spBody, { persistKey: pk });
+    } else if (kind === 'alveole') {
+      if (!window.ALVEOLE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Alveole…</p>'; return; }
+      window.ALVEOLE_VIEW.renderAlveolePage(spBody, { persistKey: pk });
     } else if (kind === 'ten') {
       if (!window.TEN_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด TEN…</p>'; return; }
       window.TEN_VIEW.renderTenPage(spBody, { persistKey: pk });
@@ -10921,7 +10950,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
