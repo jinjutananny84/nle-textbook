@@ -8,7 +8,7 @@
     }[c]));
   }
 
-  function renderTheBonePage(container) {
+  function renderTheBonePage(container, ctx) {
     const D = window.THE_BONE_DATA;
     if (!D) {
       container.innerHTML = '<p class="empty">กำลังโหลดข้อมูล The Bone…</p>';
@@ -23,6 +23,32 @@
       hoveredId: null,
       tumorSelected: 'all'
     };
+
+    // owner draft spKeepState: จำสถานะล่าสุด (โหมด/ตัวกรอง/ควิซ) ข้ามการรีเฟรช เมื่อเปิดในแผงซ้าย
+    const _pk = ctx && ctx.persistKey;
+    if (_pk) {
+      try {
+        const sv = JSON.parse(localStorage.getItem(_pk) || 'null');
+        if (sv && typeof sv === 'object') Object.keys(state).forEach(k => {
+          if (k === 'hoveredId' || k === 'layers' || k === 'quizMode' || !(k in sv)) return;
+          const a = state[k], b = sv[k];
+          if (a !== null && typeof a === 'object' && !Array.isArray(a)) { if (b && typeof b === 'object') state[k] = Object.assign({}, a, b); }
+          else if (a === null || b === null || typeof a === typeof b) state[k] = b;
+        });
+      } catch (_) {}
+      // ปุ่มมุมมอง/เลเยอร์/ซ่อนเฉลย ต้องกดซ้ำหลังวาดเสร็จ เพื่อให้ปุ่มและภาพตรงกับสถานะที่จำไว้
+      setTimeout(() => {
+        try {
+          const sv = JSON.parse(localStorage.getItem(_pk) || 'null');
+          if (!sv || !container.isConnected) return;
+          if (typeof sv.view === 'string') { const vb = container.querySelector('[data-view="' + sv.view + '"]'); if (vb && !vb.matches('[class*="is-on"], .active, .is-active')) vb.click(); }
+          if (sv.layers && state.layers) Object.keys(sv.layers).forEach(k => { if (sv.layers[k] !== state.layers[k]) { const lb = container.querySelector('[data-layer="' + k + '"]'); if (lb) lb.click(); } });
+          if (sv.quizMode === true && state.quizMode === false) { const qb = Array.from(container.querySelectorAll('button')).find(b => /ซ่อนเฉลย/.test(b.textContent)); if (qb) qb.click(); }
+        } catch (_) {}
+      }, 0);
+      const _pkSave = () => { try { const o = Object.assign({}, state); delete o.hoveredId; localStorage.setItem(_pk, JSON.stringify(o)); } catch (_) {} };
+      ['click', 'change', 'input', 'keyup'].forEach(ev => container.addEventListener(ev, () => setTimeout(_pkSave, 0), true));
+    }
 
     const iconSvg = (key, size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${D.ICON_INNER[key] || D.ICON_INNER.wristdrop}</svg>`;
 

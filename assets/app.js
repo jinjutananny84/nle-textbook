@@ -3501,7 +3501,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v215</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v216</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5937,6 +5937,13 @@
       area: 'หน้าต่างรายละเอียดยาใน Pokedrug (แผงซ้าย + หน้าเต็ม) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'ในแผงซ้ายที่แคบ การ์ดรายละเอียดยาจะเรียงเป็นคอลัมน์เดียวพอดีกรอบ ไม่ต้องเลื่อนซ้าย-ขวา (ชื่อยา → ตัวละคร + สายวิวัฒนาการ → จุดจำออกสอบ/PK → SE/ข้อบ่งใช้/กับดัก) และบนจอกว้างย้ายสายวิวัฒนาการมาอยู่ใต้ตัวละครหลัก',
       added: 'v163'
+    },
+    {
+      key: 'spKeepState',
+      title: 'แผงซ้ายจำหน้าล่าสุดทุกแท็บ (Pokedrug · Doctor · Kissnie · The Bone · Single · TEN · Babie · Ariel · Defizuzy)',
+      area: 'แผงซ้ายระหว่างอ่านเนื้อหา (Study Side Panel บนจอคอม) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'สลับแท็บในแผงซ้ายแล้วกลับมา จะเจอหน้าเดิมเป๊ะ (โหมด/ตัวกรอง/ควิซ/ตำแหน่งเลื่อน ไม่รีเซ็ต) และบันทึกสถานะล่าสุดของแต่ละแท็บไว้ในเครื่อง เปิดเว็บใหม่หรือรีเฟรชก็กลับมาที่เดิม',
+      added: 'v216'
     },
     {
       key: 'studySidePanel',
@@ -10388,12 +10395,74 @@
     const w = SP.w ? spClampW(SP.w) : spClampW(innerWidth * 0.45);
     document.body.style.setProperty('--sp-w', w + 'px');
   }
+  /* owner draft: spKeepState — แต่ละแท็บในแผงซ้ายมีหน้าของตัวเอง (ไม่ล้างทิ้งตอนสลับ) + จำตำแหน่งเลื่อน/สถานะล่าสุดข้ามการรีเฟรช */
+  const spKeep = () => draftOn('spKeepState');
+  const spPanes = {};
+  let spShownKind = '';
+  if (!SP.scroll || typeof SP.scroll !== 'object') SP.scroll = {};
+  let _spScrollT = 0;
+  spBody.addEventListener('scroll', () => {
+    if (!spKeep() || !spShownKind) return;
+    SP.scroll[spShownKind] = Math.round(spBody.scrollTop);
+    clearTimeout(_spScrollT);
+    _spScrollT = setTimeout(spSave, 400);
+  }, { passive: true });
+  function spDropPane(kind) {
+    const el = spPanes[kind];
+    if (el) { el.remove(); delete spPanes[kind]; }
+    if (spShownKind === kind) spShownKind = '';
+  }
+  // คืนพื้นที่ให้ตัว render เดิม: ทุก view วาดลง `spTarget` (pane ของแท็บนั้น หรือ spBody ถ้าปิด draft)
+  let spTarget = spBody;
   async function syncStudyPanel(focusId) {
     const targetId = typeof focusId === 'string' ? focusId : '';
     if (!SP_KINDS[SP.kind]) SP.kind = 'pokedrug';
     const show = spActive() && SP.open && spKindOk(SP.kind) && spRouteKind() !== SP.kind;
     spEl.hidden = !show;
     document.body.classList.toggle('has-study-panel', show);
+    if (spKeep()) {
+      // แท็บที่กำลังเปิดเต็มหน้าอยู่ ห้ามมีสำเนาซ้อนในแผง (กัน id ชนกัน) — ส่วนแท็บอื่นเก็บไว้ครบ
+      const rk = spRouteKind();
+      if (rk && spPanes[rk]) spDropPane(rk);
+      if (!show) { spShownKind = ''; spRendered = ''; return; }
+      spApplyWidth();
+      spEl.querySelectorAll('[data-sp-kind]').forEach(b => {
+        b.hidden = !spKindOk(b.dataset.spKind);
+        b.classList.toggle('active', b.dataset.spKind === SP.kind);
+      });
+      if (spShownKind && spShownKind !== SP.kind && spPanes[spShownKind]) SP.scroll[spShownKind] = Math.round(spBody.scrollTop);
+      Array.from(spBody.children).forEach(ch => { if (!ch.dataset || !ch.dataset.spPane) ch.remove(); });
+      Object.keys(spPanes).forEach(k => { spPanes[k].hidden = k !== SP.kind; });
+      const kind = SP.kind;
+      const fresh = !spPanes[kind] || spPanes[kind].dataset.spReady !== '1';
+      if (!spPanes[kind]) {
+        const pane = document.createElement('div');
+        pane.className = 'sp-pane';
+        pane.dataset.spPane = kind;
+        spBody.appendChild(pane);
+        spPanes[kind] = pane;
+      }
+      spShownKind = kind;
+      spRendered = kind;
+      if (!fresh && !targetId) {
+        spBody.scrollTop = SP.scroll[kind] || 0;
+        spSave();
+        return;
+      }
+      spTarget = spPanes[kind];
+      const pane = spPanes[kind];
+      await spRenderKind(kind, targetId);
+      spTarget = spBody;
+      // ยังโหลดไฟล์ไม่เสร็จ (มีแค่ข้อความ "กำลังโหลด…") → ครั้งหน้าที่เปิดแท็บนี้ให้วาดใหม่
+      if (pane && pane.isConnected) pane.dataset.spReady = (pane.children.length === 1 && pane.firstElementChild.matches('p.empty')) ? '0' : '1';
+      if (spShownKind === kind) {
+        const want = targetId ? 0 : (SP.scroll[kind] || 0);
+        requestAnimationFrame(() => { if (spShownKind === kind) spBody.scrollTop = want; });
+      }
+      spSave();
+      return;
+    }
+    Object.keys(spPanes).forEach(spDropPane);
     if (!show) {
       if (spRendered) { spRendered = ''; spBody.innerHTML = ''; }
       return;
@@ -10406,7 +10475,14 @@
     if (spRendered === SP.kind && !targetId) return;
     spRendered = SP.kind;
     spBody.scrollTop = 0;
-    if (SP.kind === 'pokedrug') {
+    spTarget = spBody;
+    await spRenderKind(SP.kind, targetId);
+  }
+  async function spRenderKind(kind, targetId) {
+    const spBody = spTarget;
+    const keep = spKeep();
+    const pk = keep ? 'nle-tb-sp-' + kind : '';
+    if (kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       const [focusDrug, focusForm] = String(targetId || '').split('@');
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
@@ -10418,45 +10494,46 @@
         onOpenPatient: id => openDoctorCard(id),
         onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
       });
-    } else if (SP.kind === 'kissnie') {
+    } else if (kind === 'kissnie') {
       if (!window.KISSNIE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Kissnie…</p>'; return; }
       window.KISSNIE_VIEW.renderKissniePage(spBody, {
         focusSeg: targetId || '',
         onOpenDrug: id => openPokedrugDrug(id),
         onOpenPatient: id => openDoctorCard(id)
       });
-    } else if (SP.kind === 'thebone') {
+    } else if (kind === 'thebone') {
       if (!window.THE_BONE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด The Bone…</p>'; return; }
-      window.THE_BONE_VIEW.renderTheBonePage(spBody);
-    } else if (SP.kind === 'single') {
+      window.THE_BONE_VIEW.renderTheBonePage(spBody, { persistKey: pk });
+    } else if (kind === 'single') {
       if (!window.SINGLE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Single…</p>'; return; }
-      window.SINGLE_VIEW.renderSinglePage(spBody);
-    } else if (SP.kind === 'ten') {
+      window.SINGLE_VIEW.renderSinglePage(spBody, { persistKey: pk });
+    } else if (kind === 'ten') {
       if (!window.TEN_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด TEN…</p>'; return; }
-      window.TEN_VIEW.renderTenPage(spBody);
-    } else if (SP.kind === 'babie') {
+      window.TEN_VIEW.renderTenPage(spBody, { persistKey: pk });
+    } else if (kind === 'babie') {
       if (!window.BABIE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Babie…</p>'; return; }
-      window.BABIE_VIEW.renderBabiePage(spBody);
-    } else if (SP.kind === 'ariel') {
+      window.BABIE_VIEW.renderBabiePage(spBody, { persistKey: pk });
+    } else if (kind === 'ariel') {
       if (!window.ARIEL_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Ariel…</p>'; return; }
-      window.ARIEL_VIEW.renderArielPage(spBody);
-    } else if (SP.kind === 'defizuzy') {
+      window.ARIEL_VIEW.renderArielPage(spBody, { persistKey: pk });
+    } else if (kind === 'defizuzy') {
       if (!window.DEFIZUZY_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Defizuzy…</p>'; return; }
       window.DEFIZUZY_VIEW.renderDefizuzyPage(spBody, {
         focusId: targetId || '',
+        persistKey: pk,
         onOpenPatient: id => openDoctorCard(id)
       });
     } else {
       spBody.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
       await loadAll();
-      if (spRendered !== 'doctor' || !window.DOCTOR_MODE_VIEW) return;
+      if ((keep ? !spBody.isConnected : spRendered !== 'doctor') || !window.DOCTOR_MODE_VIEW) return;
       window.DOCTOR_MODE_VIEW.renderDoctorModePage(spBody, {
         state: S, save, remember: true,
         focusCardId: targetId,
         chapters: loadedCH(),
         showTower: draftOn('doctorTower'),
         showDiffRoom: draftOn('doctorDiffRoom'),
-        scrollTop: () => spBody.scrollTo({ top: 0, behavior: 'smooth' })
+        scrollTop: () => $('#studyPanelBody', spEl).scrollTo({ top: 0, behavior: 'smooth' })
       });
     }
     iconize(spEl);
