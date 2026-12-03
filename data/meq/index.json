@@ -51,9 +51,11 @@
     {
       "system": "b8",
       "systemName": "Gastrointestinal",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b8.json",
+      "cases": "data/meq/cases/b8.json",
+      "status": "done",
+      "trailCount": 4,
+      "caseCount": 3
     },
     {
       "system": "b9",

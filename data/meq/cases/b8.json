@@ -1,0 +1,344 @@
+{
+ "system": "b8",
+ "cases": [
+  {
+   "id": "b8-case-pancreatitis",
+   "trailId": "b8-acute-abdomen",
+   "title": "ชายดื่มสุราปวดลิ้นปี่ร้าวทะลุหลัง",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "ชายไทยอายุ 45 ปี มาห้องฉุกเฉินด้วยปวดท้อง 12 ชั่วโมง",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ตำแหน่ง การร้าว (หลัง ไหล่) ลักษณะปวด onset ความรุนแรง ท่าที่ดีขึ้น",
+        "อาเจียน (ก่อน/หลังปวด) ไข้ ดีซ่าน การถ่าย/ผายลม",
+        "ประวัติสุรา (ปริมาณ ครั้งสุดท้าย) นิ่วในถุงน้ำดี",
+        "ยา NSAID/steroid (ulcer) azathioprine/valproate (pancreatitis)",
+        "อาการ ulcer: ปวดลิ้นปี่สัมพันธ์อาหาร ถ่ายดำ",
+        "Risk factor ของ MI (แยก inferior MI)",
+        "ประวัติ TG สูง ผ่าตัด/ERCP"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ปวดลิ้นปี่ตลอดเวลา ร้าวทะลุหลัง เริ่มหลังดื่มเหล้าหนักเมื่อคืน นั่งโน้มตัวไปข้างหน้าดีขึ้น อาเจียน 5 ครั้งไม่มีเลือด ดื่มเหล้าขาววันละครึ่งขวด 10 ปี ไม่กินยา ไม่เคยมีนิ่ว",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs ครบ + SpO2 (SIRS, ARDS)",
+        "ภาวะขาดน้ำ",
+        "ตรวจท้อง: กดเจ็บ guarding rebound rigidity, bowel sound, liver dullness",
+        "Cullen sign/Grey Turner sign (hemorrhagic pancreatitis)",
+        "Jaundice, stigmata of CLD",
+        "ปอด: effusion (มักซ้าย)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "T 38.0 °C, HR 118, BP 104/66, RR 24, SpO2 95% · เยื่อบุแห้ง · กดเจ็บลิ้นปี่มี guarding ไม่มี rigidity bowel sound ลดลง liver dullness ปกติ ไม่มี Cullen/Grey Turner · ไม่เหลือง",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Acute alcoholic pancreatitis",
+        "เหตุผล: ปวดลิ้นปี่ร้าวหลัง ดีขึ้นเมื่อโน้มตัว อาเจียน หลังดื่มหนัก",
+        "DDx: perforated peptic ulcer, acute cholecystitis/cholangitis, inferior MI, mesenteric ischemia, AAA"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรบ้าง",
+       "points": 6,
+       "answerKey": [
+        "Serum lipase (amylase)",
+        "CBC, BUN/Cr, electrolyte, Ca, glucose",
+        "LFT, LDH, triglyceride",
+        "ABG/lactate",
+        "Ultrasound RUQ หานิ่ว",
+        "CXR ท่ายืน (free air, effusion), ECG",
+        "CT abdomen เมื่อวินิจฉัยไม่ชัด/ไม่ดีขึ้นหลัง 72 ชม."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Lipase 2,400 U/L (ปกติ < 60) · WBC 16,800 · Hct 48% · BUN 30 · Cr 1.4 · Ca 7.6 mg/dL · glucose 210 · AST 180, ALT 60 · TG 220 · CXR: ไม่มี free air, small left pleural effusion · US: ไม่พบนิ่ว ตับมีไขมันสะสม",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Acute alcoholic pancreatitis (เกณฑ์ 2/3: ปวดลักษณะเฉพาะ + lipase > 3×ULN) มีลักษณะเสี่ยงรุนแรง (SIRS, BUN สูง, Hct สูง)"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสภาพ และเหตุผลของ Ca ต่ำ, Hct/BUN สูง, glucose สูง, AST > ALT",
+       "points": 7,
+       "answerKey": [
+        "Alcohol → protein plug, sphincter spasm, toxic metabolite → trypsinogen ถูกกระตุ้นภายในตับอ่อน",
+        "Trypsin กระตุ้น enzyme อื่น → autodigestion, inflammation → SIRS",
+        "Lipase ย่อยไขมัน → fatty acid จับ Ca (saponification) → Ca ต่ำ",
+        "Capillary leak → third spacing → hemoconcentration (Hct สูง) + prerenal (BUN สูง)",
+        "Islet เสียหาย + stress hormone → glucose สูง",
+        "AST:ALT > 2 = alcoholic liver injury",
+        "Pleural effusion จาก enzyme ผ่าน diaphragm"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 6,
+       "answerKey": [
+        "Goal-directed IV fluid (Ringer lactate 5–10 mL/kg/hr) ติดตาม urine output, BUN, Hct",
+        "ยาแก้ปวด (opioid) + antiemetic",
+        "เริ่มอาหารทางปากเร็วเมื่อปวดลดลง ไม่ต้อง NPO นาน",
+        "ไม่ให้ antibiotic ป้องกัน (ให้เมื่อมี infected necrosis)",
+        "Thiamine, เฝ้าระวัง alcohol withdrawal (benzodiazepine)",
+        "ติดตาม organ failure · CT หลัง 72 ชม. ถ้าไม่ดีขึ้น",
+        "หยุดสุรา ให้คำปรึกษา"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b8-case-ugib",
+   "trailId": "b8-gi-bleed",
+   "title": "ชายกินยาแก้ปวดข้อ ถ่ายดำ หน้ามืด",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "ชายไทยอายุ 60 ปี มาด้วยถ่ายอุจจาระสีดำ 1 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะอุจจาระ (ดำเหนียวเหม็น/เลือดสด) จำนวนครั้ง อาเจียนเป็นเลือด",
+        "อาการ hypovolemia: หน้ามืด เป็นลม ใจสั่น",
+        "ปวดลิ้นปี่/dyspepsia",
+        "ยา: NSAID, aspirin, anticoagulant, steroid, iron/bismuth",
+        "สุรา โรคตับ HBV/HCV",
+        "อาเจียนรุนแรงก่อน (Mallory–Weiss)",
+        "น้ำหนักลด เบื่ออาหาร กลืนลำบาก (มะเร็ง)",
+        "โรคประจำตัว CAD (เป้า Hb)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ถ่ายดำเหลวเหนียว 2 ครั้ง ลุกเข้าห้องน้ำแล้วหน้ามืดเป็นลม ปวดเข่ากิน diclofenac + aspirin ที่ซื้อเองมา 1 เดือน มีแสบลิ้นปี่ตอนหิว ไม่ดื่มสุรา ไม่มีโรคตับ",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs + postural BP/HR",
+        "Pallor, capillary refill",
+        "Stigmata of CLD",
+        "ตรวจท้อง กดเจ็บลิ้นปี่, peritonism",
+        "PR ดูลักษณะอุจจาระ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "HR 118, BP 92/60 (ลุกนั่ง HR 134), RR 20 · ซีด CRT 3 วินาที · ไม่มี stigmata of CLD · กดเจ็บลิ้นปี่เล็กน้อย · PR: melena",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และการรักษาเบื้องต้นทันที",
+       "points": 6,
+       "answerKey": [
+        "UGIB จาก NSAID-induced peptic ulcer (น่าจะ DU) with hypovolemia",
+        "2 large-bore IV + crystalloid",
+        "Crossmatch เตรียม PRC",
+        "IV PPI (high dose)",
+        "NPO, ติดตาม vital signs/urine output",
+        "หยุด NSAID/aspirin"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรบ้าง",
+       "points": 5,
+       "answerKey": [
+        "CBC (Hb, platelet), BUN/Cr",
+        "PT/INR, aPTT",
+        "Group & crossmatch",
+        "LFT, electrolyte",
+        "EGD ภายใน 24 ชม. (หลัง resuscitate) + H. pylori test"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Hb 7.2 g/dL · Plt 280,000 · BUN 52 · Cr 1.0 · INR 1.0 · EGD: ulcer 1.5 cm ที่ posterior wall duodenal bulb มี visible vessel (Forrest IIa) · rapid urease test positive",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Bleeding duodenal ulcer (Forrest IIa) จาก NSAID + H. pylori with acute blood loss anemia"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิดและเหตุผลของ BUN สูงโดย Cr ปกติ และอุจจาระดำ",
+       "points": 6,
+       "answerKey": [
+        "NSAID ยับยั้ง COX-1 → PG ลด → mucus/HCO3/blood flow ลด",
+        "H. pylori ที่ antrum → somatostatin ลด → gastrin/กรดสูง → duodenal ulcer",
+        "Posterior DU กัด gastroduodenal artery → เลือดออก",
+        "Hb เปลี่ยนเป็น hematin โดยกรด/แบคทีเรีย → melena",
+        "เลือดในลำไส้ถูกย่อยดูดซึมเป็นโปรตีน → urea สูง + prerenal → BUN:Cr > 30"
+       ]
+      },
+      {
+       "q": "การรักษาต่อ",
+       "points": 7,
+       "answerKey": [
+        "Endoscopic hemostasis: epinephrine injection + thermal coagulation/clip (dual therapy)",
+        "PRC เป้า Hb 7–8",
+        "IV PPI infusion 72 ชม. แล้วเปลี่ยนเป็นกิน",
+        "H. pylori eradication (bismuth quadruple หรือ clarithromycin triple 14 วัน) + ยืนยันด้วย UBT",
+        "หยุด NSAID/aspirin (ถ้าจำเป็น: paracetamol, topical, COX-2 + PPI)",
+        "เฝ้าระวังเลือดออกซ้ำ · ถ้าซ้ำ: repeat EGD → embolization/ผ่าตัด"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b8-case-cholangitis",
+   "trailId": "b8-jaundice",
+   "title": "หญิงไข้หนาวสั่น ตัวเหลือง ปวดชายโครงขวา",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "หญิงไทยอายุ 52 ปี มาด้วยตัวเหลืองตาเหลือง 2 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ปัสสาวะสีชา อุจจาระสีซีด คัน",
+        "ปวดท้อง (ตำแหน่ง ร้าว) ไข้ หนาวสั่น",
+        "ประวัตินิ่ว ปวดหลังอาหารมัน",
+        "สุรา ยา สมุนไพร paracetamol",
+        "ปัจจัยเสี่ยง viral hepatitis",
+        "น้ำหนักลด เบื่ออาหาร (มะเร็ง) ปลาดิบ (พยาธิใบไม้ตับ)",
+        "อาการซีด ปัสสาวะสีโค้ก (hemolysis)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ไข้หนาวสั่น ปวดชายโครงขวาร้าวไปสะบักขวา ปัสสาวะสีชา อุจจาระสีซีด เคยปวดท้องหลังกินอาหารมันเป็นพัก ๆ 1 ปี ไม่ดื่มสุรา ไม่ใช้ยา",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs (sepsis), สติ (Reynolds)",
+        "Sclera icterus, รอยเกา",
+        "ตรวจท้อง: กดเจ็บ RUQ, Murphy sign, ตับโต, คลำถุงน้ำดี (Courvoisier)",
+        "Stigmata of CLD",
+        "ม้ามโต, ซีด"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "T 39.4 °C, HR 112, BP 100/64, RR 22 รู้สึกตัวดี · ตาเหลือง · กดเจ็บ RUQ ตับไม่โต คลำถุงน้ำดีไม่ได้ ไม่มี stigmata of CLD",
+     "questions": [
+      {
+       "q": "Provisional diagnosis พร้อมเหตุผล",
+       "points": 4,
+       "answerKey": [
+        "Acute cholangitis จาก choledocholithiasis",
+        "Charcot triad ครบ: ไข้ ดีซ่าน ปวด RUQ",
+        "ประวัติ biliary colic + อุจจาระซีด ปัสสาวะสีชา = obstructive jaundice",
+        "DDx: acute cholecystitis + Mirizzi, pancreatitis, liver abscess, malignant obstruction"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไร และเริ่มรักษาอะไร",
+       "points": 6,
+       "answerKey": [
+        "CBC, hemoculture × 2",
+        "LFT (bilirubin direct/total, ALP, GGT, AST, ALT), lipase",
+        "PT/INR, BUN/Cr, lactate",
+        "Ultrasound RUQ",
+        "เริ่ม IV antibiotic (ceftriaxone + metronidazole) + IV fluid ทันทีหลังเจาะเลือด"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "WBC 18,000 · TB 6.2, DB 5.0 mg/dL · ALP 480, GGT 520 · AST 140, ALT 160 · INR 1.5 · lipase ปกติ · US: CBD 12 mm มีนิ่ว 8 mm ที่ distal CBD, gallstones หลายก้อน · hemoculture: E. coli",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Acute cholangitis (moderate) from choledocholithiasis with E. coli bacteremia + cholelithiasis"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสภาพ และเหตุผลของ direct bilirubin/ALP สูง, ปัสสาวะสีชา, อุจจาระซีด, INR สูง",
+       "points": 7,
+       "answerKey": [
+        "นิ่วจากถุงน้ำดีหลุดอุด CBD → bile stasis → แบคทีเรียลำไส้ขึ้นมาเพิ่มจำนวน",
+        "ความดันในท่อสูง → cholangiovenous reflux → bacteremia",
+        "ตับ conjugate ได้แต่ขับไม่ได้ → direct bilirubin ย้อนเข้าเลือด",
+        "Direct bilirubin ละลายน้ำ → ขับทางปัสสาวะ → สีชา",
+        "Bilirubin ไม่ถึงลำไส้ → ไม่มี stercobilin → อุจจาระซีด",
+        "ALP/GGT สูงจากการกระตุ้นเยื่อบุท่อน้ำดี",
+        "ไม่มี bile salt → ดูดซึม vit K ไม่ได้ → INR สูง"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 6,
+       "answerKey": [
+        "IV antibiotic ต่อตามผลเพาะเชื้อ (รวม 4–7 วันหลังระบายท่อ)",
+        "ERCP + sphincterotomy + stone extraction ภายใน 24–48 ชม.",
+        "Vitamin K IV แก้ INR",
+        "IV fluid, ติดตาม sepsis",
+        "Laparoscopic cholecystectomy ใน admission เดียวกันหรือเร็วที่สุด ป้องกันเป็นซ้ำ"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
