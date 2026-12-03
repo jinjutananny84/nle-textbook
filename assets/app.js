@@ -3501,7 +3501,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v217</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v218</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3663,16 +3663,24 @@
     await loadIndex();
     renderSidebar();
     const newItems = [
-      draftOn('round2Rating') && `<li><b>ประเมินอ่านรอบ 2 &amp; แถบสารบัญ 2 สี:</b> ท้ายแต่ละกล่องมีช่องประเมิน <b>รอบ 1</b> และ <b>รอบ 2</b> เรียงซ้าย-ขวาให้เห็นพัฒนาการ (เช่น ★ → ★★★★) กล่องที่ประเมินครบ 2 รอบแถบซ้ายจะแบ่งเป็น <b>2 สี (ซ้ายรอบ 1 / ขวารอบ 2)</b> และวงแหวนหน้าหลักจะนับจากรอบล่าสุด</li>`,
-      (draftOn('underwaterReefTimer') || draftOn('reefTankExpand')) && `<li><b>จับเวลาอ่าน + Tank ปราสาทใต้น้ำ 🪸:</b> กดปุ่มจับเวลามุมขวาล่าง (ตั้งเวลาอ่านเองเป็นนาทีได้) ทุก 30 นาทีที่อ่านสะสมในวันนั้นจะปลดล็อกปะการัง/สัตว์ทะเลเพิ่ม 1 ชนิด (ครบ 16 ชนิดที่ 8 ชม.)${draftOn('reefTankExpand') ? ' · กดปุ่ม <b>⤢</b> บนกรอบขวาเพื่อขยายตู้ปลาออกด้านข้าง ดูปราสาท 5 ชั้น + วาฬ + นางเงือก และกด <b>🐟 ให้อาหารปลา</b> ให้ปลาเรืองแสงหรือแตะน้ำปล่อยฟองแก้เครียดได้!' : ''}</li>`,
-      draftOn('anatomySidebarInfographic') && `<li><b>น้อง Ida Anatomy ด้านซ้ายหน้าอ่านบท:</b> บนหน้าจอคอมจะมีหุ่นน้อง Ida ลอยด้านซ้ายพร้อมหน้าต่างคริสตัลโชว์อวัยวะที่จะ <b>เรืองแสงอัตโนมัติตามบทที่กำลังอ่าน</b> (แตะดูชื่ออวัยวะได้ และกด <b>–</b> เพื่อย่อเป็นน้อง Ida ตัวจิ๋วได้ตลอดเวลา)</li>`,
-      (draftOn('noteNeonMascot') || draftOn('notePopViewportArt')) && `<li><b>Sticky Note 2 สี + สติ๊กเกอร์น่ารัก 🗒️:</b> ลากคลุมข้อความแล้วเลือก 🗒️ เพื่อแปะโน้ต เลือกได้ทั้ง <b>สีเหลือง</b> และ <b>สีเขียวนีออน</b> พร้อมตัวการ์ตูน Monument Valley มุมขวาล่าง</li>`,
-      draftOn('drugBloomTree') && `<li><b>ต้นไม้ผลิดอกจำยา &amp; เชื้อ 🌸:</b> ในหน้า <a href="#/db">💊 Drug &amp; Bug</a> กดปุ่ม <b>+ จำได้</b> บนการ์ดยาหรือเชื้อ ยิ่งจำได้เยอะ ดอกไม้กังหันหลากสีและผีเสื้อสีฟ้าจะค่อย ๆ ผลิบานเต็มต้น</li>`,
-      draftOn('mazeReviewQuest') && `<li><b>เขาวงกตมรกตปลดล็อกคริสตัล 🧩:</b> ในหน้า <a href="#/wrong">📕 Mistakes</a>, <a href="#/review">📅 Review</a> และ <a href="#/mock">⏱️ Mock Exam</a> ยิ่งเคลียร์ข้อผิดหรือทวนครบ น้อง Ro จะเดินเหยียบสวิตช์สีชมพูไปปลดล็อกคริสตัลสีม่วงกลางวิหาร</li>`,
-      draftOn('homeFloatingIslands') && `<li><b>3 เกาะปราสาทลอยน้ำหน้าแรก 🏰:</b> แยก 3 ทางลัดหลัก (เกาะทอง = อ่านต่อ/รอบ 2, เกาะชมพู = โจทย์/ข้อผิด/Mock, เกาะมิ้นต์ = จำยา/เชื้อ) พร้อมแถบ Shortcuts ด้านล่าง</li>`,
-      draftOn('aiPopViewportFit') && `<li><b>ถาม Gemini AI ในหน้าเดิม 🔍:</b> ลากคลุมคำแล้วกด 🔍 หน้าต่างจะลอยพอดีกลางจอ สามารถลากคลุมท่อนที่ชอบในคำตอบแล้วกดปุ่มแปะเป็น Sticky Note ได้ทันที</li>`
+      isPublished('round2Rating') && `<li><b>ประเมินอ่านรอบ 2 &amp; แถบสารบัญ 2 สี:</b> ท้ายแต่ละกล่องมีช่องประเมิน <b>รอบ 1</b> และ <b>รอบ 2</b> เรียงซ้าย-ขวาให้เห็นพัฒนาการ (เช่น ★ → ★★★★) กล่องที่ประเมินครบ 2 รอบแถบซ้ายจะแบ่งเป็น <b>2 สี (ซ้ายรอบ 1 / ขวารอบ 2)</b> และวงแหวนหน้าหลักจะนับจากรอบล่าสุด</li>`,
+      (isPublished('underwaterReefTimer') || isPublished('reefTankExpand')) && `<li><b>จับเวลาอ่าน + Tank ปราสาทใต้น้ำ 🪸:</b> กดปุ่มจับเวลามุมขวาล่าง (ตั้งเวลาอ่านเองเป็นนาทีได้) ทุก 30 นาทีที่อ่านสะสมในวันนั้นจะปลดล็อกปะการัง/สัตว์ทะเลเพิ่ม 1 ชนิด (ครบ 16 ชนิดที่ 8 ชม.)${isPublished('reefTankExpand') ? ' · กดปุ่ม <b>⤢</b> บนกรอบขวาเพื่อขยายตู้ปลาออกด้านข้าง ดูปราสาท 5 ชั้น + วาฬ + นางเงือก และกด <b>🐟 ให้อาหารปลา</b> ให้ปลาเรืองแสงหรือแตะน้ำปล่อยฟองแก้เครียดได้!' : ''}</li>`,
+      isPublished('anatomySidebarInfographic') && `<li><b>น้อง Ida Anatomy ด้านซ้ายหน้าอ่านบท:</b> บนหน้าจอคอมจะมีหุ่นน้อง Ida ลอยด้านซ้ายพร้อมหน้าต่างคริสตัลโชว์อวัยวะที่จะ <b>เรืองแสงอัตโนมัติตามบทที่กำลังอ่าน</b> (แตะดูชื่ออวัยวะได้ และกด <b>–</b> เพื่อย่อเป็นน้อง Ida ตัวจิ๋วได้ตลอดเวลา)</li>`,
+      (isPublished('noteNeonMascot') || isPublished('notePopViewportArt')) && `<li><b>Sticky Note 2 สี + สติ๊กเกอร์น่ารัก 🗒️:</b> ลากคลุมข้อความแล้วเลือก 🗒️ เพื่อแปะโน้ต เลือกได้ทั้ง <b>สีเหลือง</b> และ <b>สีเขียวนีออน</b> พร้อมตัวการ์ตูน Monument Valley มุมขวาล่าง</li>`,
+      isPublished('drugBloomTree') && `<li><b>ต้นไม้ผลิดอกจำยา &amp; เชื้อ 🌸:</b> ในหน้า <a href="#/db">💊 Drug &amp; Bug</a> กดปุ่ม <b>+ จำได้</b> บนการ์ดยาหรือเชื้อ ยิ่งจำได้เยอะ ดอกไม้กังหันหลากสีและผีเสื้อสีฟ้าจะค่อย ๆ ผลิบานเต็มต้น</li>`,
+      isPublished('mazeReviewQuest') && `<li><b>เขาวงกตมรกตปลดล็อกคริสตัล 🧩:</b> ในหน้า <a href="#/wrong">📕 Mistakes</a>, <a href="#/review">📅 Review</a> และ <a href="#/mock">⏱️ Mock Exam</a> ยิ่งเคลียร์ข้อผิดหรือทวนครบ น้อง Ro จะเดินเหยียบสวิตช์สีชมพูไปปลดล็อกคริสตัลสีม่วงกลางวิหาร</li>`,
+      isPublished('homeFloatingIslands') && `<li><b>3 เกาะปราสาทลอยน้ำหน้าแรก 🏰:</b> แยก 3 ทางลัดหลัก (เกาะทอง = อ่านต่อ/รอบ 2, เกาะชมพู = โจทย์/ข้อผิด/Mock, เกาะมิ้นต์ = จำยา/เชื้อ) พร้อมแถบ Shortcuts ด้านล่าง</li>`,
+      isPublished('aiPopViewportFit') && `<li><b>ถาม Gemini AI ในหน้าเดิม 🔍:</b> ลากคลุมคำแล้วกด 🔍 หน้าต่างจะลอยพอดีกลางจอ สามารถลากคลุมท่อนที่ชอบในคำตอบแล้วกดปุ่มแปะเป็น Sticky Note ได้ทันที</li>`
     ].filter(Boolean);
-    const newPanel = newItems.length ? `<div class="panel"><h3>5. ฟีเจอร์ใหม่ &amp; กิมมิคกระตุ้นการอ่าน ✨</h3>
+    // ฟีเจอร์อื่นที่ Publish แล้ว (นอกจากที่เขียนคำอธิบายไว้ด้านบน) — ดึงจาก DRAFT_REGISTRY เรียงใหม่ → เก่า
+    const GUIDE_HANDWRITTEN = ['round2Rating', 'underwaterReefTimer', 'reefTankExpand', 'anatomySidebarInfographic', 'noteNeonMascot', 'notePopViewportArt', 'drugBloomTree', 'mazeReviewQuest', 'homeFloatingIslands', 'aiPopViewportFit'];
+    const cleanArea = draftAreaClean;
+    const pubFeats = draftsByCreated(DRAFT_REGISTRY.filter(f => isPublished(f.key) && !GUIDE_HANDWRITTEN.includes(f.key)), true);
+    pubFeats.forEach(f => {
+      const area = cleanArea(f.area);
+      newItems.push(`<li><b>${esc(f.title)}:</b> ${esc(f.desc)}${area ? ` <span class="guide-where">📍 ${esc(area)}</span>` : ''}</li>`);
+    });
+    const newPanel = newItems.length ? `<div class="panel"><h3>5. ฟีเจอร์ใหม่ &amp; กิมมิคกระตุ้นการอ่าน ✨ <small style="font-weight:400;opacity:.7">(${newItems.length} รายการ)</small></h3>
         <ul class="guide-list">${newItems.join('')}</ul>
       </div>` : '';
     view.innerHTML = `<div class="hero"><h1>📖 คู่มือการใช้งาน</h1><p>สรุปวิธีใช้เว็บอ่านเตรียมสอบให้คุ้มที่สุด (อ่านจบใน 1 นาที)</p></div>
@@ -6146,6 +6154,14 @@
     if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return true;
     try { return localStorage.getItem('nle-owner-preview') === '1'; } catch (_) { return false; }
   }
+  // เวลาสร้างฟีเจอร์ = เลขเวอร์ชันแรกใน added (เช่น 'v209 · v214' → 209)
+  function draftCreatedV(f) { const m = String(f && f.added || '').match(/v(\d+)/); return m ? +m[1] : 0; }
+  function draftAreaClean(a) { return String(a || '').replace(/\s*\((?:เฉพาะเจ้าของ|ซ่อนจากเพื่อน)[^)]*\)\s*/g, ' ').trim(); }
+  function draftsByCreated(list, newestFirst) {
+    return list.map((f, i) => ({ f, i, v: draftCreatedV(f) }))
+      .sort((a, b) => (newestFirst ? b.v - a.v : a.v - b.v) || (a.i - b.i))
+      .map(o => o.f);
+  }
   function isPublished(flag) {
     const pub = window.NLE_SYNC && window.NLE_SYNC.getPublishedFlags ? window.NLE_SYNC.getPublishedFlags() : {};
     return !!pub[flag];
@@ -6336,6 +6352,9 @@
     const signedInAsOwner = !!(st.user && st.user.email && st.user.email.toLowerCase() === OWNER_EMAIL);
     const unpubList = DRAFT_REGISTRY.filter(f => !isPublished(f.key));
     const pubList = DRAFT_REGISTRY.filter(f => isPublished(f.key));
+    let owSortNew = true;
+    try { owSortNew = localStorage.getItem('nle-owner-sort') !== 'old'; } catch (_) {}
+    const owSorted = list => draftsByCreated(list, owSortNew);
     const needRules = fs.error === 'permission-denied';
     const rulesCode = FIRESTORE_RULES;
     const itemHtml = f => {
@@ -6350,7 +6369,7 @@
             <button type="button" class="btn ${pub ? '' : 'primary'}" data-pub-key="${esc(f.key)}" data-pub-next="${pub ? '0' : '1'}"${!signedInAsOwner ? ' disabled title="กรุณาล็อกอินด้วยบัญชีเจ้าของก่อน"' : ''}>${pub ? '🔒 ซ่อนกลับ (Unpublish)' : '🚀 Publish ให้เพื่อนใช้เลย'}</button>
           </div>
         </div>
-        <div class="owner-meta"><span>📍 ${esc(f.area)}</span><span>🏷️ ${esc(f.added)}</span><code>${esc(f.key)}</code></div>
+        <div class="owner-meta"><span>📍 ${esc(pub ? draftAreaClean(f.area) : f.area)}</span><span>🏷️ ${esc(f.added)}</span><code>${esc(f.key)}</code></div>
         <p class="owner-desc">${esc(f.desc)}</p>
       </div>`;
     };
@@ -6372,9 +6391,23 @@
         <pre><code>${esc(rulesCode)}</code></pre>
         <div class="owner-bar"><button type="button" class="btn primary" id="owCopyRules">📋 คัดลอก Rules</button><a class="btn" href="https://console.firebase.google.com/project/jinjutananny84-6965c/firestore/rules" target="_blank" rel="noopener">🔗 เปิดหน้า Firebase Rules</a></div>
       </div>` : ''}
+      <div class="owner-sort">
+        <span>เรียงตามเวลาสร้าง:</span>
+        <button type="button" class="btn small${owSortNew ? ' primary' : ''}" data-ow-sort="new">ใหม่ → เก่า</button>
+        <button type="button" class="btn small${owSortNew ? '' : ' primary'}" data-ow-sort="old">เก่า → ใหม่</button>
+      </div>
+      <h2 class="owner-group-h">🔒 ยังไม่ Publish <small>${unpubList.length} รายการ</small></h2>
       <div class="owner-list">
-        ${DRAFT_REGISTRY.length ? DRAFT_REGISTRY.map(itemHtml).join('') : '<p class="empty">ตอนนี้ไม่มีฟีเจอร์ค้างอยู่ในรายการ Draft แล้วครับ 🎉</p>'}
+        ${unpubList.length ? owSorted(unpubList).map(itemHtml).join('') : '<p class="empty">ไม่มีฟีเจอร์ค้างอยู่ในรายการ Draft แล้ว 🎉</p>'}
+      </div>
+      <h2 class="owner-group-h is-pub">🌐 Publish แล้ว <small>${pubList.length} รายการ</small></h2>
+      <div class="owner-list">
+        ${pubList.length ? owSorted(pubList).map(itemHtml).join('') : '<p class="empty">ยังไม่มีฟีเจอร์ที่ Publish</p>'}
       </div>`;
+    view.querySelectorAll('[data-ow-sort]').forEach(b => b.onclick = () => {
+      try { localStorage.setItem('nle-owner-sort', b.dataset.owSort); } catch (_) {}
+      vOwner();
+    });
     const annPv = $('#owAnnPreview', view);
     if (annPv) annPv.onclick = () => showFeatureAnnounce(FEATURE_ANNOUNCE[0], true);
     const chPv = $('#owCheerPreview', view);
