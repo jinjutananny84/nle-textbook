@@ -21,16 +21,20 @@
     {
       "system": "b4",
       "systemName": "Skin",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b4.json",
+      "cases": "data/meq/cases/b4.json",
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     },
     {
       "system": "b5",
       "systemName": "Musculoskeletal",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b5.json",
+      "cases": "data/meq/cases/b5.json",
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     },
     {
       "system": "b6",

@@ -1,0 +1,323 @@
+{
+ "system": "b5",
+ "cases": [
+  {
+   "id": "b5-case-gout",
+   "trailId": "b5-joint",
+   "title": "ชายปวดโคนนิ้วหัวแม่เท้าหลังดื่มเบียร์",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 6,
+     "info": "ชายไทยอายุ 55 ปี มาด้วยปวดบวมที่เท้าขวา 1 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "Onset เวลาที่เริ่ม ความเร็วที่ปวดถึงสูงสุด ตำแหน่งข้อ",
+        "จำนวนข้อที่เป็น เคยเป็นแบบนี้มาก่อน",
+        "ไข้ หนาวสั่น แผลที่ผิว (septic/cellulitis)",
+        "ตัวกระตุ้น: สุรา เบียร์ อาหาร purine น้ำหวาน ขาดน้ำ",
+        "ยา: thiazide, loop diuretic, aspirin ขนาดต่ำ, cyclosporine",
+        "บาดเจ็บ",
+        "โรคประจำตัว: HT, DM, CKD, นิ่ว, ประวัติครอบครัว"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 6,
+     "info": "ตื่นตี 3 ด้วยปวดมากที่โคนนิ้วหัวแม่เท้าขวา ผ้าห่มแตะก็เจ็บ หลังงานเลี้ยงดื่มเบียร์และกินเครื่องในเมื่อวาน เคยเป็นที่ข้อเท้าซ้ายเมื่อปีก่อนหายเองใน 1 สัปดาห์ เป็น HT กิน hydrochlorothiazide ไม่มีไข้ ไม่มีบาดเจ็บ",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 4,
+       "answerKey": [
+        "Vital signs (ไข้)",
+        "ข้อ: บวม แดง ร้อน กดเจ็บ ROM, effusion",
+        "ตรวจข้ออื่นทั้งหมด",
+        "Tophi ที่ใบหู ข้อศอก นิ้ว",
+        "ผิวหนังรอบข้อ (แผล, cellulitis)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 8,
+     "info": "T 37.6 °C · 1st MTP ขวาบวมแดงร้อน กดเจ็บมาก ขยับไม่ได้ · ข้ออื่นปกติ · ไม่พบ tophi · BMI 29",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Acute gouty arthritis (podagra) — recurrent",
+        "เหตุผล: ชายวัยกลางคน monoarthritis เฉียบพลันตอนกลางคืนที่ 1st MTP หลังสุรา/purine ใช้ thiazide",
+        "DDx: septic arthritis, cellulitis, CPPD, trauma"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไร",
+       "points": 5,
+       "answerKey": [
+        "Arthrocentesis (ถ้าเจาะได้): crystal ใต้ polarized microscope, cell count, gram stain, culture",
+        "Serum uric acid (และวัดซ้ำหลังหายอักเสบ 2 สัปดาห์)",
+        "Cr/eGFR (เลือกยา)",
+        "CBC, ESR/CRP",
+        "Glucose, lipid (metabolic syndrome)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 10,
+     "info": "Synovial fluid: ขุ่น WBC 18,000 (PMN 80%), gram stain ไม่พบเชื้อ, พบ needle-shaped crystal negatively birefringent ใน neutrophil · Uric acid 7.2 mg/dL · Cr 1.1 · glucose 112",
+     "questions": [
+      {
+       "q": "Final diagnosis และพยาธิกำเนิด",
+       "points": 6,
+       "answerKey": [
+        "Acute gout (MSU crystal-proven) จาก hyperuricemia ที่สัมพันธ์กับ thiazide สุรา purine อ้วน",
+        "Uric acid เกินจุดอิ่มตัว → ตกผลึก MSU ในข้อส่วนปลายที่อุณหภูมิต่ำ",
+        "Macrophage กลืนผลึก → NLRP3 inflammasome → IL-1β → ดึง neutrophil",
+        "Thiazide แข่งขับ urate ที่ proximal tubule → urate คั่ง",
+        "Alcohol (เบียร์มี purine + lactate แข่งขับ) และเครื่องใน (purine) เพิ่ม urate"
+       ]
+      },
+      {
+       "q": "การรักษา acute และระยะยาว",
+       "points": 7,
+       "answerKey": [
+        "Acute: NSAID (naproxen/indomethacin) หรือ colchicine low-dose หรือ prednisolone",
+        "พักข้อ ประคบเย็น",
+        "เปลี่ยน thiazide เป็น losartan (uricosuric)",
+        "ULT (allopurinol) เพราะเป็นครั้งที่ 2: เริ่มหลังอักเสบสงบ เริ่ม 100 mg ค่อยเพิ่ม เป้า uric < 6",
+        "คัด HLA-B*5801 ก่อน allopurinol (เสี่ยง SJS/TEN/DRESS)",
+        "Colchicine prophylaxis 3–6 เดือนขณะเริ่ม ULT (การเปลี่ยนระดับ urate ทำให้ผลึกหลุดกระตุ้น attack)",
+        "ลดน้ำหนัก ลดสุรา/เบียร์/น้ำหวาน fructose/เครื่องใน ดื่มน้ำมาก"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b5-case-cauda",
+   "trailId": "b5-back-pain",
+   "title": "ชายยกของ ปวดหลังร้าวลงขา ปัสสาวะไม่ออก",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 6,
+     "info": "ชายไทยอายุ 40 ปี มาด้วยปวดหลัง 3 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม (ระบุ red flag ที่ต้องถาม)",
+       "points": 7,
+       "answerKey": [
+        "กลไกการบาดเจ็บ (ยกของ ล้ม)",
+        "ลักษณะปวด ร้าวลงขาไหม ถึงไหน ไอจามแย่ลงไหม",
+        "ชา อ่อนแรงขา",
+        "Bladder/bowel: ปัสสาวะไม่ออก กลั้นไม่อยู่ ถ่ายไม่รู้สึก",
+        "Saddle anesthesia (ชารอบก้น/อวัยวะเพศ)",
+        "ไข้ น้ำหนักลด ประวัติมะเร็ง ปวดกลางคืน IVDU steroid",
+        "ฝืดตอนเช้า ดีขึ้นเมื่อออกกำลัง (AS)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 6,
+     "info": "ยกถังน้ำ 3 วันก่อน ปวดหลังร้าวลงก้นและขาซ้ายถึงหลังเท้าและนิ้วโป้ง ไอจามแล้วปวดมากขึ้น วันนี้ปัสสาวะไม่ออกตั้งแต่เช้า รู้สึกชารอบก้นเวลาเช็ด และขาขวาเริ่มชาด้วย ไม่มีไข้ ไม่มีประวัติมะเร็ง",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "Straight leg raise ทั้งสองข้าง (+ crossed SLR)",
+        "Motor: hip flexion (L2–3), knee extension (L4), ankle dorsiflexion/EHL (L5), plantarflexion (S1)",
+        "Reflex: knee (L4), ankle (S1)",
+        "Sensory ตาม dermatome",
+        "Saddle sensation (S2–S4) + PR: anal tone, voluntary contraction",
+        "Bladder: คลำ/เคาะ, post-void residual (bladder scan)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 8,
+     "info": "SLR ซ้าย 30° บวก crossed SLR บวก · EHL ซ้าย grade 3 ขวา grade 4 · ankle reflex ลดสองข้าง · ชาหลังเท้าซ้าย · saddle anesthesia · anal tone ลดลง · คลำได้กระเพาะปัสสาวะโป่ง bladder scan 900 mL",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ localization",
+       "points": 5,
+       "answerKey": [
+        "Cauda equina syndrome จาก large central/paracentral lumbar disc herniation (น่าจะ L4/5 ± L5/S1)",
+        "L5 root ซ้ายเด่น (EHL อ่อน ชาหลังเท้า) + bilateral involvement",
+        "S2–S4: saddle anesthesia + urinary retention + anal tone ลด",
+        "LMN pattern (reflex ลด)"
+       ]
+      },
+      {
+       "q": "จัดการเบื้องต้นและส่งตรวจอะไร",
+       "points": 4,
+       "answerKey": [
+        "ใส่สาย Foley ระบายปัสสาวะ",
+        "MRI lumbosacral spine ด่วน",
+        "ปรึกษาศัลยแพทย์กระดูก/ประสาทศัลย์ทันที",
+        "ยาแก้ปวด, เตรียมผ่าตัด (CBC, coagulation)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 10,
+     "info": "MRI: large central disc extrusion ที่ L4/5 กด thecal sac และ cauda equina อย่างรุนแรง",
+     "questions": [
+      {
+       "q": "Final diagnosis และพยาธิกำเนิด",
+       "points": 6,
+       "answerKey": [
+        "Cauda equina syndrome (incomplete with retention) from L4/5 central disc herniation",
+        "Annulus fibrosus ฉีกจากแรงยก/ก้ม → nucleus pulposus ปลิ้นออกตรงกลาง",
+        "กดทับ cauda equina ทั้งหลาย root (L5–S4) → อ่อนแรง ชาขาสองข้าง",
+        "S2–S4 parasympathetic ไป detrusor เสีย → retention (overflow)",
+        "Pudendal (S2–S4) sensory เสีย → saddle anesthesia, anal tone ลด"
+       ]
+      },
+      {
+       "q": "การรักษาและพยากรณ์โรค",
+       "points": 5,
+       "answerKey": [
+        "Emergency surgical decompression (discectomy/laminectomy) เร็วที่สุด ภายใน 48 ชม.",
+        "ยิ่งผ่าเร็ว โอกาสฟื้น bladder function ดีกว่า (โดยเฉพาะก่อน retention ถาวร)",
+        "หลังผ่าตัด: ฝึก bladder, intermittent catheterization ถ้าจำเป็น",
+        "กายภาพบำบัด",
+        "ให้ความรู้การยกของที่ถูกวิธี"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b5-case-myeloma",
+   "trailId": "b5-bone-pain",
+   "title": "ชายสูงอายุปวดกระดูก ซีด Ca สูง ไตเสื่อม",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "ชายไทยอายุ 66 ปี มาด้วยปวดหลังและซี่โครง 3 เดือน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะปวด ปวดกลางคืน/ขณะพัก ตำแหน่งอื่น",
+        "น้ำหนักลด ไข้ เหงื่อออกกลางคืน อ่อนเพลีย ซีด",
+        "อาการ hypercalcemia: ท้องผูก ปัสสาวะบ่อย กระหายน้ำ สับสน",
+        "ติดเชื้อบ่อย",
+        "อาการ cord compression: ชา อ่อนแรงขา ปัสสาวะผิดปกติ",
+        "ประวัติมะเร็ง ปัสสาวะ (prostate) ไอ (lung) สูบบุหรี่",
+        "ยาแก้ปวด NSAID ที่ใช้"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ปวดหลังและซี่โครงตลอดเวลา แย่ลงเวลากลางคืน อ่อนเพลีย น้ำหนักลด 5 กก. ท้องผูก ปัสสาวะบ่อย ดื่มน้ำมาก ปอดอักเสบ 2 ครั้งในปีนี้ ไม่มีอาการปัสสาวะลำบาก ไม่สูบบุหรี่ กิน ibuprofen เป็นประจำ ขาไม่ชาไม่อ่อนแรง",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 4,
+       "answerKey": [
+        "Pallor, ภาวะขาดน้ำ",
+        "กดเจ็บกระดูกสันหลัง/ซี่โครง",
+        "Neuro exam ขาสองข้าง (cord compression)",
+        "ตับม้ามโต ต่อมน้ำเหลือง",
+        "PR ตรวจต่อมลูกหมาก"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "ซีด เยื่อบุแห้ง กดเจ็บ T10–L2 และซี่โครงขวา neuro exam ปกติ ตับม้ามไม่โต ต่อมลูกหมากปกติ",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Multiple myeloma (CRAB features: ปวดกระดูก, ซีด, อาการ hypercalcemia, ติดเชื้อบ่อย)",
+        "DDx: bone metastasis (prostate, lung, kidney, breast), lymphoma, primary hyperparathyroidism"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไร",
+       "points": 7,
+       "answerKey": [
+        "CBC + PBS (rouleaux)",
+        "Ca, albumin, total protein (globulin gap), Cr, BUN, electrolyte",
+        "SPEP + immunofixation, serum free light chain",
+        "UPEP (Bence Jones protein) / 24-h urine protein",
+        "Skeletal survey หรือ low-dose whole-body CT",
+        "Bone marrow aspiration + biopsy",
+        "β2-microglobulin, LDH, PTH, PSA"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Hb 8.6 g/dL, rouleaux · Ca 12.8 mg/dL · Cr 2.4 · total protein 10.2 g/dL, albumin 3.0 · ESR 110 · urine dipstick protein trace แต่ 24-h urine protein 3.2 g · SPEP: M-spike 4.1 g/dL (IgG κ) · κ/λ ratio 40 · skeletal survey: multiple punched-out lytic lesions ที่กะโหลก กระดูกสันหลัง ซี่โครง · bone marrow: clonal plasma cell 45% · PTH ต่ำ",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Multiple myeloma (IgG κ) with CRAB: hypercalcemia, renal insufficiency (likely cast nephropathy + NSAID + dehydration), anemia, lytic bone lesions"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิด และเหตุผลของผลแลปแต่ละตัว",
+       "points": 7,
+       "answerKey": [
+        "Clonal plasma cell สร้าง monoclonal IgG และ κ light chain มาก",
+        "Myeloma cell หลั่ง RANKL/IL-6 + ยับยั้ง osteoblast → lytic punched-out lesion → Ca สูง (PTH ถูกกด)",
+        "Light chain กรองผ่านไต จับ Tamm–Horsfall → cast nephropathy + Ca สูง ทำ nephrogenic DI/ขาดน้ำ + NSAID → Cr สูง",
+        "Urine dipstick ไม่จับ light chain (จับ albumin) จึง trace แม้ 24-h protein สูง",
+        "Marrow ถูกแทนที่ + ไตสร้าง EPO ลด → anemia",
+        "Protein สูง → rouleaux, ESR สูง",
+        "Normal Ig ลด → ติดเชื้อ encapsulated bacteria บ่อย",
+        "Bone scan อาจลบเพราะไม่มี osteoblastic activity"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 6,
+       "answerKey": [
+        "Hypercalcemia: NSS IV ปริมาณมาก → zoledronic acid (ปรับตามไต) หรือ denosumab · steroid",
+        "หยุด ibuprofen, หลีกเลี่ยง contrast, ดื่มน้ำ > 3 L/วัน",
+        "Induction: bortezomib-based (VRd) + dexamethasone",
+        "ประเมิน autologous stem cell transplant",
+        "Bisphosphonate ระยะยาว (ป้องกัน skeletal event; ระวัง ONJ — ตรวจฟัน)",
+        "รักษา anemia (EPO/เลือด), วัคซีน, ป้องกันติดเชื้อ, ยาแก้ปวดที่ไม่ใช่ NSAID"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

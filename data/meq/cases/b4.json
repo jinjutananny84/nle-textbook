@@ -1,0 +1,313 @@
+{
+ "system": "b4",
+ "cases": [
+  {
+   "id": "b4-case-sjs",
+   "trailId": "b4-blister-drug",
+   "title": "หญิงเริ่มยากันชัก ผื่นลอก ตาแดง แผลในปาก",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "หญิงไทยอายุ 32 ปี มาด้วยไข้ ผื่นแดงทั่วตัว 2 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ยาทุกชนิดที่เริ่มใน 8 สัปดาห์ (ชื่อ วันเริ่ม) รวมสมุนไพร/ยาซื้อเอง",
+        "อาการนำ: ไข้ เจ็บคอ เจ็บตา ก่อนผื่น",
+        "อาการ mucosa: แผลในปาก ตาแดง แสบอวัยวะเพศ ปัสสาวะแสบ",
+        "ลักษณะการลามของผื่น ตุ่มน้ำ ผิวลอก คัน/เจ็บ",
+        "อาการระบบ: ตัวเหลือง หน้าบวม ต่อมน้ำเหลือง",
+        "การติดเชื้อนำ (HSV, Mycoplasma)",
+        "ประวัติแพ้ยาเดิม โรคประจำตัว"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "เริ่ม carbamazepine สำหรับ trigeminal neuralgia 3 สัปดาห์ก่อน 3 วันก่อนมีไข้ เจ็บคอ ตาแดง ต่อมาผื่นแดงคล้ำที่หน้าและลำตัว มีตุ่มน้ำ เจ็บปาก กินไม่ได้ ปัสสาวะแสบ ไม่เคยแพ้ยา",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs, ภาวะขาดน้ำ",
+        "ลักษณะผื่น (atypical target, dusky macule, bullae)",
+        "Nikolsky sign",
+        "ประเมิน % BSA ที่ลอก",
+        "Mucosa: ตา (ส่งจักษุ), ปาก, อวัยวะเพศ",
+        "ต่อมน้ำเหลือง ตับโต (DRESS)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "T 39.0, HR 118, BP 108/68 · dusky red macule และ atypical flat target ที่หน้าและลำตัว มีตุ่มน้ำ ผิวลอกประมาณ 15% BSA · Nikolsky + · ริมฝีปากเป็นแผลมีสะเก็ดเลือด · conjunctivitis สองข้าง · แผลที่อวัยวะเพศ",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "SJS/TEN overlap (BSA 10–30%) จาก carbamazepine",
+        "เหตุผล: ยาเสี่ยงสูง latency 3 สัปดาห์ ไข้นำ ผิวลอก Nikolsky + mucosa 3 ตำแหน่ง",
+        "DDx: EM major, DRESS, SSSS, pemphigus, GVHD"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจและให้การรักษาเบื้องต้นอะไร",
+       "points": 7,
+       "answerKey": [
+        "หยุด carbamazepine ทันที",
+        "CBC, electrolyte, BUN, Cr, glucose, HCO3, LFT (SCORTEN)",
+        "Skin biopsy",
+        "Admit burn unit/ICU: IV fluid, ควบคุมอุณหภูมิ, ดูแลแผลแบบ non-adherent",
+        "ดูแลตา (จักษุแพทย์), ปาก, อวัยวะเพศ, ใส่สายสวนถ้าจำเป็น",
+        "ยาแก้ปวด, โภชนาการ, ไม่ให้ antibiotic ป้องกัน (เพาะเชื้อเป็นระยะ)",
+        "พิจารณา cyclosporine/IVIG · เปลี่ยนยารักษา trigeminal neuralgia ที่ไม่ใช่ aromatic anticonvulsant (เช่น baclofen/gabapentin)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Skin biopsy: full-thickness epidermal necrosis, subepidermal split, lymphocyte เล็กน้อย · BUN 30, glucose 160, HCO3 21 · HLA-B*15:02 positive",
+     "questions": [
+      {
+       "q": "Final diagnosis และคะแนน SCORTEN ที่เกี่ยวข้อง",
+       "points": 3,
+       "answerKey": [
+        "Carbamazepine-induced SJS/TEN overlap (HLA-B*15:02 positive)",
+        "SCORTEN: HR > 120 (ไม่ถึง), BSA > 10% (+1), BUN > 28 (+1), glucose > 252 (−), HCO3 < 20 (−), อายุ > 40 (−), malignancy (−) → ประมาณ 2"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิด",
+       "points": 6,
+       "answerKey": [
+        "Carbamazepine จับ HLA-B*15:02 โดยตรง (p-i concept) → กระตุ้น CD8 cytotoxic T-cell",
+        "T-cell/NK หลั่ง granulysin, perforin/granzyme, FasL",
+        "Keratinocyte apoptosis ทั่ว → full-thickness necrosis",
+        "Epidermis หลุดจาก dermis → Nikolsky + และตุ่มน้ำ",
+        "Type IV hypersensitivity จึงเกิดหลังเริ่มยา 1–4 สัปดาห์",
+        "เสีย barrier → เสียน้ำ โปรตีน ความร้อน ติดเชื้อ"
+       ]
+      },
+      {
+       "q": "การดูแลระยะยาวและการป้องกัน",
+       "points": 6,
+       "answerKey": [
+        "บัตรแพ้ยา carbamazepine และห้ามยา aromatic anticonvulsant กลุ่มเดียวกัน (oxcarbazepine, phenytoin)",
+        "บันทึกในระบบโรงพยาบาล/รายงาน ADR",
+        "ติดตามภาวะแทรกซ้อนตา (dry eye, symblepharon), ผิว, เล็บ",
+        "แนะนำคัดกรอง HLA-B*15:02 ก่อนเริ่ม carbamazepine ในคนไทย/เอเชีย",
+        "ญาติสายตรงอาจมี HLA เดียวกัน ควรแจ้ง",
+        "ดูแลจิตใจ"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4-case-scabies",
+   "trailId": "b4-itchy-rash",
+   "title": "เด็กคันกลางคืน น้องก็คัน",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 6,
+     "info": "เด็กชายไทยอายุ 9 ปี มารดาพามาด้วยคันทั่วตัว 3 สัปดาห์",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "คันเวลาไหน (กลางคืน)",
+        "ตำแหน่งผื่นที่เริ่มและกระจาย",
+        "คนในบ้าน/โรงเรียนมีอาการคล้ายกันไหม",
+        "ประวัติภูมิแพ้ หอบหืด แพ้อากาศ",
+        "สิ่งที่สัมผัส ยา อาหารใหม่ สัตว์เลี้ยง",
+        "ยาทาที่ใช้มาแล้ว",
+        "ไข้ ตุ่มหนอง (secondary infection)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 6,
+     "info": "คันมากตอนกลางคืนจนนอนไม่หลับ น้องสาวอายุ 5 ปีเริ่มคันเมื่อ 1 สัปดาห์ แม่ก็เริ่มคันที่ข้อมือ เด็กไปค่ายลูกเสือ 6 สัปดาห์ก่อน ไม่มีภูมิแพ้ ทายาแก้คันจากร้านขายยาไม่ดีขึ้น",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 4,
+       "answerKey": [
+        "ตรวจผิวหนังทั้งตัวรวมง่ามนิ้ว ข้อมือ รักแร้ สะดือ อวัยวะเพศ ก้น",
+        "หา burrow, papule, excoriation",
+        "หา secondary bacterial infection (pustule, crust)",
+        "ต่อมน้ำเหลือง ไข้"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 8,
+     "info": "Papule แดงเล็ก ๆ จำนวนมากและรอยเกา ที่ง่ามนิ้ว ข้อมือด้านใน รอบสะดือ ขอบเอว ถุงอัณฑะ เห็นเส้นสั้น ๆ คดเคี้ยวสีเทาที่ง่ามนิ้ว มี pustule มีสะเก็ดสีน้ำผึ้ง 2–3 จุดที่มือ",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และส่งตรวจอะไร",
+       "points": 5,
+       "answerKey": [
+        "Scabies with secondary impetiginization",
+        "เหตุผล: คันกลางคืน + คนในบ้านเป็น + burrow + ตำแหน่งเฉพาะ",
+        "DDx: atopic dermatitis, papular urticaria, contact dermatitis",
+        "Skin scraping จาก burrow + mineral oil ดูใต้กล้อง (หรือ dermoscopy)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 10,
+     "info": "Skin scraping: พบตัวไร Sarcoptes scabiei และไข่",
+     "questions": [
+      {
+       "q": "อธิบายพยาธิกำเนิดของอาการคัน และทำไมเพิ่งคันหลังติดหลายสัปดาห์",
+       "points": 5,
+       "answerKey": [
+        "ตัวไรเพศเมียขุดอุโมงค์ใน stratum corneum วางไข่และอุจจาระ",
+        "ร่างกายสร้าง type IV hypersensitivity ต่อตัวไร/ไข่/อุจจาระ",
+        "ติดครั้งแรกต้องใช้เวลา 3–6 สัปดาห์ในการ sensitize จึงคันช้า (ติดซ้ำคันภายในวัน)",
+        "ติดต่อทางสัมผัสผิวใกล้ชิดนาน/ใช้ของร่วม",
+        "เกา → แผล → S. aureus/Strep ติดซ้ำ (impetigo) → เสี่ยง PSGN"
+       ]
+      },
+      {
+       "q": "การรักษาและคำแนะนำ",
+       "points": 7,
+       "answerKey": [
+        "Permethrin 5% ทาทั้งตัวตั้งแต่คอลงไปถึงปลายเท้า ใต้เล็บ ทิ้งไว้ 8–14 ชม. แล้วอาบน้ำ ทาซ้ำ 1 สัปดาห์",
+        "รักษาทุกคนในบ้านพร้อมกันแม้ไม่มีอาการ",
+        "ซักเสื้อผ้า ผ้าปู ผ้าเช็ดตัวด้วยน้ำร้อน > 60 °C หรือใส่ถุงปิด 72 ชม.",
+        "Impetigo: topical mupirocin หรือ oral cloxacillin/cephalexin",
+        "Antihistamine บรรเทาคัน",
+        "อธิบายว่าคันอาจอยู่ต่อ 2–4 สัปดาห์หลังรักษา ไม่ต้องทายาซ้ำบ่อย",
+        "แจ้งโรงเรียน/ค่าย"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4-case-leprosy",
+   "trailId": "b4-skin-infection",
+   "title": "ชายวงด่างชาที่แขน",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 6,
+     "info": "ชายไทยอายุ 38 ปี มาด้วยวงด่างที่แขนขวา 6 เดือน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ผื่นคันไหม ชาไหม (รับรู้ร้อน-เย็น)",
+        "เหงื่อออกที่ผื่นไหม ขนร่วงไหม",
+        "จำนวนและการกระจายของผื่น",
+        "ชาหรืออ่อนแรงที่มือเท้า แผลที่ไม่เจ็บ",
+        "สัมผัสผู้ป่วยโรคเรื้อน/อาศัยในถิ่นระบาด",
+        "อาการตา: ตาแห้ง ปิดไม่สนิท",
+        "ยาทาที่ใช้ (steroid)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 6,
+     "info": "วงด่างสีจาง 1 วงที่ต้นแขนขวา ไม่คัน เคยโดนของร้อนแล้วไม่รู้สึก ไม่มีเหงื่อตรงนั้น ช่วงหลังชาที่นิ้วก้อยขวา ลุงที่อยู่บ้านเดียวกันเคยรักษาโรคเรื้อน",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "ตรวจผิวทั้งตัว นับจำนวนผื่น",
+        "ทดสอบการรับความรู้สึกในผื่น (cotton wisp, pin, ร้อน-เย็น)",
+        "คลำเส้นประสาท: ulnar (ข้อศอก), radial cutaneous, common peroneal, posterior tibial, great auricular",
+        "ตรวจกำลังกล้ามเนื้อมือ (ulnar: interossei, ADM) และ sensation ตาม nerve",
+        "ตรวจตา: การปิดตา (CN VII), corneal sensation"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 8,
+     "info": "Hypopigmented macule ขอบชัด 1 วง ขนาด 6 cm ผิวแห้ง ไม่มีขน ชาต่อ cotton wisp และอุณหภูมิ · คลำ ulnar nerve ขวาโต กดเจ็บเล็กน้อย · interossei ขวาอ่อนแรงเล็กน้อย ชาด้าน ulnar ของมือ",
+     "questions": [
+      {
+       "q": "Provisional diagnosis พร้อมการจัดกลุ่ม",
+       "points": 5,
+       "answerKey": [
+        "Leprosy ชนิด tuberculoid (TT/BT) จัดเป็น paucibacillary (ผื่น 1–5 วง)",
+        "Cardinal signs: anesthetic hypopigmented patch + thickened ulnar nerve",
+        "มี nerve function impairment (ulnar neuropathy) → ระวัง type 1 reaction",
+        "DDx: pityriasis alba, tinea versicolor, vitiligo, nevus anemicus (แต่ไม่ชา)"
+       ]
+      },
+      {
+       "q": "ส่งตรวจอะไร",
+       "points": 4,
+       "answerKey": [
+        "Slit skin smear หา AFB",
+        "Skin biopsy จากขอบผื่น",
+        "G6PD, CBC, LFT ก่อนเริ่ม dapsone",
+        "ตรวจผู้สัมผัสในบ้าน"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 10,
+     "info": "Slit skin smear: AFB negative · Biopsy: well-formed epithelioid granuloma รอบเส้นประสาท ไม่พบ AFB · G6PD ปกติ",
+     "questions": [
+      {
+       "q": "Final diagnosis และอธิบายภูมิคุ้มกันที่ทำให้เป็นชนิดนี้",
+       "points": 6,
+       "answerKey": [
+        "Borderline tuberculoid/tuberculoid leprosy, paucibacillary, with ulnar neuritis",
+        "ผู้ป่วยมี Th1 response แข็งแรง (IFN-γ, IL-2) → macrophage ถูกกระตุ้นเป็น epithelioid granuloma",
+        "จำกัดจำนวนเชื้อได้ → smear ลบ ผื่นน้อย",
+        "แต่ granuloma อยู่ในเส้นประสาท → ทำลาย Schwann cell/axon → ชา ไม่มีเหงื่อ (autonomic) ขนร่วง",
+        "M. leprae ชอบอุณหภูมิต่ำ → เส้นประสาทผิวตื้น (ulnar ที่ข้อศอก)"
+       ]
+      },
+      {
+       "q": "การรักษาและการดูแล",
+       "points": 6,
+       "answerKey": [
+        "WHO MDT (PB) 6 เดือน: rifampicin 600 mg เดือนละครั้ง + dapsone 100 mg/วัน + clofazimine (WHO ปัจจุบันใช้ 3 ตัวทั้ง PB/MB)",
+        "Neuritis: prednisolone ค่อย ๆ ลด (ป้องกันความพิการถาวร)",
+        "สอนดูแลมือ: ตรวจแผล หลีกเลี่ยงความร้อน",
+        "ผลข้างเคียง: rifampicin (ปัสสาวะส้ม), dapsone (hemolysis, methemoglobinemia, DRESS), clofazimine (ผิวคล้ำ)",
+        "ตรวจผู้สัมผัส + single-dose rifampicin chemoprophylaxis",
+        "ลดการตีตรา: หลังกินยาแล้วไม่แพร่เชื้อ"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
