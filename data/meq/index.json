@@ -33,16 +33,20 @@
     {
       "system": "b6",
       "systemName": "Respiratory",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b6.json",
+      "cases": "data/meq/cases/b6.json",
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     },
     {
       "system": "b7",
       "systemName": "Cardiovascular",
       "trails": "data/meq/trails/b7.json",
       "cases": "data/meq/cases/b7.json",
-      "status": "done"
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     },
     {
       "system": "b8",
@@ -54,16 +58,20 @@
     {
       "system": "b9",
       "systemName": "Renal & urinary",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b9.json",
+      "cases": "data/meq/cases/b9.json",
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     },
     {
       "system": "b10",
       "systemName": "Endocrine",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b10.json",
+      "cases": "data/meq/cases/b10.json",
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     }
   ]
 }

@@ -1,0 +1,352 @@
+{
+ "system": "b6",
+ "cases": [
+  {
+   "id": "b6-case-asthma",
+   "trailId": "b6-acute-dyspnea",
+   "title": "หญิงหอบหืดกำเริบหลังเป็นหวัด",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "หญิงไทยอายุ 22 ปี นักศึกษา มาห้องฉุกเฉินด้วยอาการหอบเหนื่อย หายใจมีเสียงวี้ด 6 ชั่วโมง",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม (อย่างน้อย 6 ข้อ) พร้อมเหตุผล",
+       "points": 6,
+       "answerKey": [
+        "Onset ทันทีหรือค่อยเป็น เพื่อแยก pneumothorax/PE/anaphylaxis/foreign body",
+        "ตัวกระตุ้น: หวัด ฝุ่น ควัน อากาศเย็น ออกกำลังกาย ยา aspirin/NSAID/beta-blocker",
+        "ประวัติหอบหืดเดิม ยาที่ใช้ การใช้ reliever ความสม่ำเสมอของ ICS",
+        "ประวัติความรุนแรง: เคยใส่ท่อช่วยหายใจ นอน ICU หรือมาห้องฉุกเฉินบ่อย",
+        "อาการร่วม: ไข้ เสมหะ เจ็บอก pleuritic ผื่นลมพิษ ปากบวม",
+        "ภูมิแพ้อื่น (allergic rhinitis, eczema) ประวัติครอบครัว",
+        "ปัจจัยเสี่ยง PE: ยาคุมกำเนิด นอนนาน ขาบวมข้างเดียว",
+        "สูบบุหรี่/สัตว์เลี้ยง/สิ่งแวดล้อม"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ไอ มีน้ำมูก 3 วันก่อนมา เป็นหอบหืดตั้งแต่เด็ก ได้ budesonide พ่นแต่หยุดเอง 2 เดือน ใช้ salbutamol พ่นวันละหลายครั้งใน 2 วันนี้ เคยนอน ICU 1 ครั้งเมื่อ 3 ปีก่อน ไม่มีไข้ ไม่มีผื่น ไม่ได้กินยาคุม\nตรวจร่างกาย: นั่งโน้มตัวไปข้างหน้า พูดได้ทีละคำ",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติมเพื่อประเมินความรุนแรงและหาภาวะแทรกซ้อน",
+       "points": 6,
+       "answerKey": [
+        "Vital signs: RR, HR, BP, SpO2, อุณหภูมิ",
+        "ระดับความรู้สึกตัว (ซึม/สับสน = life-threatening)",
+        "การใช้กล้ามเนื้อช่วยหายใจ, retraction, cyanosis",
+        "ฟังปอด: wheeze, silent chest, เสียงหายใจเท่ากันสองข้างไหม (pneumothorax)",
+        "ตำแหน่ง trachea, เคาะปอด (pneumothorax)",
+        "PEFR เทียบค่าที่ดีที่สุด/ค่าคาดคะเน",
+        "Pulsus paradoxus",
+        "ตรวจผื่น/angioedema (แยก anaphylaxis)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "T 37.4 °C, RR 32/min, HR 124/min, BP 120/70 mmHg, SpO2 89% (room air) รู้สึกตัวดี ใช้ SCM ช่วยหายใจ wheeze ทั่วสองข้าง ช่วงหายใจออกยาว trachea อยู่ตรงกลาง เสียงหายใจเท่ากัน PEFR 35% ของค่าที่ดีที่สุด",
+     "questions": [
+      {
+       "q": "Provisional diagnosis พร้อมระดับความรุนแรงและเหตุผล",
+       "points": 4,
+       "answerKey": [
+        "Acute severe asthma exacerbation (เกือบ life-threatening)",
+        "เหตุผล: พูดได้ทีละคำ RR > 25 HR > 110 PEFR 33–50% SpO2 < 92%",
+        "ตัวกระตุ้น: viral URI + ขาด ICS",
+        "ยังไม่มี silent chest/ซึม แต่ SpO2 < 92% และประวัติเคยนอน ICU = high risk"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรเพิ่มและให้การรักษาเบื้องต้นอะไรทันที",
+       "points": 6,
+       "answerKey": [
+        "ABG (SpO2 < 92%): ดู PaCO2",
+        "CXR หาภาวะแทรกซ้อน pneumothorax/pneumonia",
+        "CBC, electrolyte (K อาจต่ำจาก salbutamol)",
+        "O2 ให้ SpO2 93–95%",
+        "Salbutamol nebulized ทุก 20 นาที × 3 + ipratropium",
+        "Systemic steroid: prednisolone 40–50 mg หรือ IV hydrocortisone",
+        "IV MgSO4 2 g เพราะรุนแรง/ไม่ตอบสนอง"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "ABG (room air): pH 7.40, PaCO2 42 mmHg, PaO2 58 mmHg, HCO3 25 mEq/L\nCXR: hyperinflation ไม่พบ pneumothorax หรือ consolidation\nK 3.2 mEq/L",
+     "questions": [
+      {
+       "q": "แปลผล ABG และบอกว่าน่ากังวลอย่างไร",
+       "points": 4,
+       "answerKey": [
+        "Hypoxemia (PaO2 58)",
+        "PaCO2 'ปกติ' ในคนที่หอบเร็ว ซึ่งควรต่ำ (respiratory alkalosis)",
+        "แสดงว่ากล้ามเนื้อหายใจเริ่มล้า/obstruction รุนแรงจน alveolar ventilation ไม่พอ = life-threatening",
+        "ต้องเฝ้าระวัง ICU และเตรียมใส่ท่อช่วยหายใจ"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสรีรวิทยาของ asthma exacerbation และเหตุที่ K ต่ำ",
+       "points": 5,
+       "answerKey": [
+        "Allergen/virus → Th2 → IL-4 (IgE), IL-5 (eosinophil), IL-13 (mucus)",
+        "Mast cell หลั่ง histamine และ leukotriene → bronchoconstriction, edema, mucus plug",
+        "Airflow obstruction ช่วงหายใจออก → air trapping, V/Q mismatch → hypoxemia",
+        "K ต่ำจาก beta2 agonist กระตุ้น Na-K ATPase ดึง K เข้าเซลล์"
+       ]
+      },
+      {
+       "q": "การรักษาต่อเนื่องและแผนก่อนกลับบ้าน",
+       "points": 6,
+       "answerKey": [
+        "ย้าย ICU/HDU ติดตาม ABG ซ้ำ · พิจารณาใส่ท่อถ้าแย่ลง",
+        "ให้ bronchodilator ต่อ + steroid 5–7 วัน + แก้ K",
+        "ก่อนกลับ: ICS-formoterol (หรือ ICS + LABA) สม่ำเสมอ ห้ามใช้ SABA เดี่ยว",
+        "สอนเทคนิคการพ่นยา + asthma action plan + PEFR ที่บ้าน",
+        "หลีกเลี่ยงตัวกระตุ้น วัคซีน influenza",
+        "นัดติดตามภายใน 1 สัปดาห์"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b6-case-cap",
+   "trailId": "b6-fever-cough",
+   "title": "ชายสูงอายุไข้ ไอเสมหะสีสนิม",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "ชายไทยอายุ 68 ปี มาด้วยไข้สูงหนาวสั่น ไอมีเสมหะ 3 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม (อย่างน้อย 6 ข้อ)",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะเสมหะ: สี กลิ่น ปริมาณ มีเลือดปน",
+        "หอบเหนื่อย เจ็บหน้าอกแบบ pleuritic",
+        "อาการนอกปอด: ปวดหัว ท้องเสีย สับสน ผื่น",
+        "ปัจจัยเสี่ยง aspiration: สุรา ชัก กลืนลำบาก",
+        "โรคประจำตัว/ภูมิคุ้มกันต่ำ: DM, COPD, HIV, steroid",
+        "นอน รพ. หรือได้ antibiotic ใน 90 วัน",
+        "สัมผัสผู้ป่วย TB/ไข้หวัดใหญ่ ไอ > 2 สัปดาห์ น้ำหนักลด",
+        "ประวัติวัคซีน influenza/pneumococcal"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "เสมหะสีสนิม เจ็บหน้าอกขวาเวลาหายใจลึก หอบเล็กน้อย ไม่มีท้องเสีย เป็นเบาหวานคุมด้วย metformin ไม่ดื่มสุรา ไม่เคยนอน รพ. ไม่ได้ฉีดวัคซีน\nตรวจร่างกายเบื้องต้น: ดูป่วย หายใจเร็ว",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs ครบ + SpO2 + สติ (สำหรับ CURB-65)",
+        "ตรวจปอดหา consolidation: เคาะทึบ fremitus เพิ่ม bronchial breath sound egophony crepitation",
+        "หา pleural effusion: เคาะทึบ fremitus ลด",
+        "ภาวะขาดน้ำ/sepsis: capillary refill, mucous membrane",
+        "ตรวจหัวใจ (murmur/HF) และระบบอื่นหาแหล่งติดเชื้อ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "T 39.2 °C, RR 30/min, HR 112/min, BP 96/58 mmHg, SpO2 91% รู้สึกตัวดีไม่สับสน\nปอดขวาล่าง: เคาะทึบ tactile fremitus เพิ่ม bronchial breath sound มี crepitation",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx พร้อมเหตุผล และประเมินความรุนแรง",
+       "points": 6,
+       "answerKey": [
+        "Community-acquired pneumonia right lower lobe น่าจะเป็น typical (S. pneumoniae)",
+        "เหตุผล: ไข้สูงหนาวสั่นเฉียบพลัน เสมหะสีสนิม pleuritic pain consolidation",
+        "DDx: atypical (Legionella), Klebsiella (DM), aspiration, TB",
+        "CURB-65 = อายุ ≥ 65 + RR ≥ 30 + DBP ≤ 60 = 3 (ยังไม่รู้ BUN) → รุนแรง ควรนอน รพ./พิจารณา ICU"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรบ้าง",
+       "points": 5,
+       "answerKey": [
+        "CXR PA/lateral",
+        "CBC, BUN/Cr, electrolyte, glucose",
+        "Sputum gram stain + culture",
+        "Hemoculture 2 ขวดก่อนให้ยา",
+        "Lactate, ABG",
+        "Urine pneumococcal/Legionella antigen"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "CXR: lobar consolidation right lower lobe มี air bronchogram\nCBC: WBC 18,500 (N 88%) · BUN 28 mg/dL · Cr 1.3 · Na 136 · Glucose 260 · Lactate 2.6\nSputum gram stain: PMN มาก gram-positive lancet-shaped diplococci",
+     "questions": [
+      {
+       "q": "Final diagnosis และ CURB-65",
+       "points": 3,
+       "answerKey": [
+        "Severe CAP RLL จาก Streptococcus pneumoniae",
+        "CURB-65 = 4 (BUN > 19, RR ≥ 30, DBP ≤ 60, อายุ ≥ 65) → ICU",
+        "มี sepsis (lactate > 2, BP ต่ำ)"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสภาพและเหตุผลของผลตรวจ",
+       "points": 6,
+       "answerKey": [
+        "เชื้อจาก nasopharynx ลงถุงลม capsule ต้าน phagocytosis",
+        "Inflammation → exudate เต็มถุงลม: congestion → red hepatization → grey hepatization → resolution",
+        "เสมหะสีสนิมจากเม็ดเลือดแดงใน exudate",
+        "ถุงลมแน่น → เคาะทึบ fremitus เพิ่ม bronchial breath sound; air bronchogram เพราะหลอดลมยังมีลมแต่รอบ ๆ ทึบ",
+        "Shunt → hypoxemia",
+        "WBC สูงจาก cytokine · BUN สูงจาก hypovolemia/sepsis · glucose สูงจาก stress hormone"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 6,
+       "answerKey": [
+        "Ceftriaxone IV + azithromycin (หรือ + respiratory FQ) ภายใน 1 ชม.",
+        "IV crystalloid 30 mL/kg, ติดตาม lactate · norepinephrine ถ้ายัง MAP < 65",
+        "O2 ให้ SpO2 ≥ 92%",
+        "หยุด metformin ชั่วคราว (lactate สูง/sepsis) คุมน้ำตาลด้วย insulin",
+        "ติดตามไข้ภายใน 48–72 ชม. ถ้าไม่ดีขึ้นหา empyema/abscess",
+        "ก่อนกลับ: วัคซีน pneumococcal + influenza"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b6-case-tb",
+   "trailId": "b6-chronic-cough",
+   "title": "ชายไอเรื้อรัง น้ำหนักลด เหงื่อออกกลางคืน",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "ชายไทยอายุ 45 ปี อาชีพก่อสร้าง มาด้วยไอ 6 สัปดาห์",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะไอ เสมหะ ไอเป็นเลือด (ปริมาณ)",
+        "Constitutional: ไข้ต่ำ ๆ ตอนเย็น เหงื่อออกกลางคืน น้ำหนักลด เบื่ออาหาร",
+        "สัมผัสผู้ป่วย TB ในบ้าน/ที่ทำงาน ชุมชนแออัด เรือนจำ",
+        "ปัจจัยภูมิคุ้มกัน: HIV risk, DM, steroid",
+        "สูบบุหรี่ pack-year, สัมผัส silica/asbestos (อาชีพก่อสร้าง)",
+        "อาการของมะเร็ง: เสียงแหบ ปวดกระดูก หน้าบวม",
+        "ยา ACEI, อาการ GERD/น้ำมูกไหลลงคอ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ไอมีเสมหะเหลือง บางครั้งมีเลือดปนเล็กน้อย ไข้ต่ำ ๆ ตอนเย็น เหงื่อออกกลางคืน น้ำหนักลด 7 กก. ใน 2 เดือน เพื่อนร่วมห้องพักไอเรื้อรัง สูบบุหรี่ 10 pack-year ไม่เคยตรวจ HIV",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs, BMI, ภาวะทุพโภชนาการ",
+        "ต่อมน้ำเหลืองที่คอ/supraclavicular (TB lymphadenitis, มะเร็ง)",
+        "ตรวจปอด: crepitation/bronchial breath sound ที่ยอดปอด, effusion",
+        "Clubbing",
+        "Oral thrush, ผื่น (สัญญาณ HIV)",
+        "ตับม้ามโต"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "T 37.8 °C, BMI 17 · มี crepitation บริเวณ right upper zone · ไม่มี clubbing · มี oral thrush · ต่อมน้ำเหลืองที่คอปกติ",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx พร้อมเหตุผล",
+       "points": 5,
+       "answerKey": [
+        "Pulmonary TB (reactivation) — ไอ > 2 สัปดาห์ ไข้ต่ำ ๆ เหงื่อออกกลางคืน น้ำหนักลด ยอดปอดผิดปกติ สัมผัสผู้ป่วยไอเรื้อรัง",
+        "สงสัย HIV ร่วม (oral thrush, น้ำหนักลด)",
+        "DDx: lung cancer, chronic pneumonia/abscess, fungal (histoplasmosis/cryptococcus), NTM"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไร",
+       "points": 6,
+       "answerKey": [
+        "CXR",
+        "Sputum AFB smear 2 ครั้ง + Xpert MTB/RIF",
+        "Sputum culture + drug susceptibility",
+        "Anti-HIV (และ CD4 ถ้าบวก)",
+        "CBC, LFT, Cr, uric acid, glucose ก่อนเริ่มยา",
+        "แยกผู้ป่วย/ใส่ mask ระหว่างรอผล"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "CXR: patchy infiltration + cavity ที่ right upper lobe\nSputum AFB 2+ · Xpert MTB detected, rifampicin resistance not detected\nAnti-HIV positive, CD4 150 cells/µL · LFT ปกติ",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 3,
+       "answerKey": [
+        "Pulmonary TB (smear positive, rifampicin-sensitive) with cavity RUL",
+        "HIV infection with CD4 < 200 (AIDS) + oral candidiasis"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิดของ cavity ที่ยอดปอดและการย้อม AFB บวก",
+       "points": 6,
+       "answerKey": [
+        "Macrophage กลืนเชื้อแต่ฆ่าไม่ได้ (ยับยั้ง phagolysosome)",
+        "Th1 → IFN-γ กระตุ้น macrophage → granuloma (epithelioid, Langhans giant cell) + caseous necrosis",
+        "HIV ทำให้ CD4 ลด → คุมเชื้อไม่ได้ → reactivation",
+        "ยอดปอด O2 สูง (V/Q สูง) เหมาะกับเชื้อ aerobe",
+        "Caseous necrosis เหลวทะลุหลอดลม → cavity และไอเชื้อออกมา",
+        "AFB บวกเพราะ mycolic acid ในผนังทนกรด-แอลกอฮอล์"
+       ]
+      },
+      {
+       "q": "การรักษาและการดูแลด้านสาธารณสุข",
+       "points": 7,
+       "answerKey": [
+        "2HRZE/4HR ตามน้ำหนัก + pyridoxine",
+        "ผลข้างเคียง: H hepatitis/neuropathy · R ปัสสาวะส้ม/drug interaction · Z hyperuricemia/hepatitis · E optic neuritis",
+        "DOT, ติดตาม LFT และการมองเห็น",
+        "TMP-SMX prophylaxis (CD4 < 200)",
+        "เริ่ม ART ภายใน 2 สัปดาห์ (CD4 < 50) หรือ 2–8 สัปดาห์ ระวัง IRIS และ drug interaction กับ rifampicin",
+        "แยกห้อง 2 สัปดาห์แรก, contact tracing (เพื่อนร่วมห้อง), รายงานโรค",
+        "รักษา oral thrush (fluconazole/nystatin), โภชนาการ, เลิกบุหรี่"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

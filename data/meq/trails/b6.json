@@ -1,0 +1,960 @@
+{
+ "system": "b6",
+ "systemName": "Respiratory",
+ "trails": [
+  {
+   "id": "b6-acute-dyspnea",
+   "title": "หอบเหนื่อยเฉียบพลัน / หายใจมีเสียงวี้ด",
+   "titleEn": "Acute dyspnea & wheeze",
+   "character": {
+    "name": "น้องลูกโป่งหอบ",
+    "concept": "ลูกโป่งปอด 2 ใบ ใบหนึ่งพองค้างลมออกไม่หมด (obstructive: asthma/COPD) อีกใบแฟบเพราะลมรั่ว (pneumothorax) ถือป้ายนกหวีด = wheeze"
+   },
+   "opening": "หญิงอายุ 22 ปี มีประวัติหอบหืด มาห้องฉุกเฉินด้วยหอบเหนื่อย หายใจมีเสียงวี้ด 6 ชั่วโมง",
+   "history": [
+    "Onset: ทันที (นาที) = pneumothorax/PE/anaphylaxis/foreign body · ชั่วโมง–วัน = asthma/COPD exacerbation/pneumonia/HF",
+    "ตัวกระตุ้น: หวัด ฝุ่น ควัน อากาศเย็น ออกกำลังกาย ยา (aspirin/NSAID, beta-blocker) อาหาร/แมลง (anaphylaxis)",
+    "อาการร่วม: ไข้ เสมหะเปลี่ยนสี (infection) · เจ็บหน้าอกแบบ pleuritic (pneumothorax/PE) · ผื่นลมพิษ ปากบวม (anaphylaxis) · นอนราบไม่ได้ ขาบวม (HF)",
+    "ประวัติหอบหืดเดิม: ใช้ยาพ่นอะไร ใช้ reliever บ่อยแค่ไหน เคยใส่ท่อ/นอน ICU ไหม (บอกความรุนแรง)",
+    "สูบบุหรี่กี่ pack-year (COPD) · อาชีพ/สัตว์เลี้ยง",
+    "ปัจจัยเสี่ยง PE: นอนนาน ผ่าตัด กินยาคุม มะเร็ง ขาบวมข้างเดียว",
+    "ปัจจัยเสี่ยง pneumothorax: ชายผอมสูงสูบบุหรี่ (primary) · COPD (secondary) · อุบัติเหตุ/หัตถการ"
+   ],
+   "pe": [
+    "Vital signs: RR, HR, BP, SpO2, อุณหภูมิ · พูดได้เป็นประโยค/คำ ๆ · ท่านั่ง tripod",
+    "ใช้กล้ามเนื้อช่วยหายใจ (SCM, intercostal retraction), pulsus paradoxus",
+    "ตรวจปอด: wheeze (obstruction) · silent chest (อันตราย) · crepitation (edema/pneumonia) · เสียงลดลง + เคาะโปร่ง (pneumothorax) · เคาะทึบ (effusion)",
+    "Trachea deviation (tension pneumothorax เบี้ยวไปฝั่งตรงข้าม) · JVP โป่ง",
+    "ผิวหนัง/ปาก: ลมพิษ angioedema (anaphylaxis) · cyanosis",
+    "ขา: บวมข้างเดียว (DVT → PE) · บวมสองข้างกดบุ๋ม (HF)",
+    "PEFR ข้างเตียง (เทียบค่าที่ดีที่สุดของผู้ป่วย)"
+   ],
+   "redFlags": [
+    {
+     "sign": "พูดไม่เป็นประโยค, PEFR < 50%, RR > 25, HR > 110",
+     "think": "Acute severe asthma"
+    },
+    {
+     "sign": "Silent chest, cyanosis, สับสน ซึม, หัวใจเต้นช้า, PEFR < 33%",
+     "think": "Life-threatening asthma (ใกล้หยุดหายใจ)"
+    },
+    {
+     "sign": "PaCO2 ปกติหรือสูงในคนหอบหืดที่กำลังหอบ",
+     "think": "กล้ามเนื้อหายใจล้า ใกล้ respiratory failure (ปกติต้องต่ำเพราะหายใจเร็ว)"
+    },
+    {
+     "sign": "เสียงหายใจข้างเดียวหาย + trachea เบี้ยว + BP ต่ำ + JVP โป่ง",
+     "think": "Tension pneumothorax"
+    },
+    {
+     "sign": "หอบทันทีหลังกินอาหาร/โดนแมลง + ลมพิษ + BP ต่ำ",
+     "think": "Anaphylaxis"
+    },
+    {
+     "sign": "Stridor (เสียงหายใจเข้าดัง)",
+     "think": "ทางเดินหายใจส่วนบนอุดกั้น: foreign body, angioedema, epiglottitis"
+    },
+    {
+     "sign": "หอบทันที + เจ็บอก pleuritic + tachycardia + ขาบวมข้างเดียว",
+     "think": "Pulmonary embolism"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Tension pneumothorax",
+     "clue": "เสียงหายใจหายข้างเดียว เคาะโปร่ง trachea เบี้ยวไปฝั่งตรงข้าม BP ต่ำ JVP โป่ง",
+     "action": "วินิจฉัยทางคลินิก ไม่ต้องรอ CXR · needle decompression (2nd ICS midclavicular line หรือ 4th–5th ICS anterior axillary line) → ใส่ chest tube"
+    },
+    {
+     "dx": "Life-threatening asthma",
+     "clue": "Silent chest, cyanosis, ซึม, PaCO2 ไม่ต่ำ",
+     "action": "O2 ให้ SpO2 93–95% · nebulized salbutamol ต่อเนื่อง + ipratropium · systemic steroid · IV MgSO4 · เตรียมใส่ท่อช่วยหายใจ/ICU"
+    },
+    {
+     "dx": "Anaphylaxis",
+     "clue": "ลมพิษ ปากบวม wheeze/stridor BP ต่ำ หลังสัมผัสสารก่อแพ้",
+     "action": "Epinephrine 1:1000 0.5 mg IM ต้นขาด้านนอก (เด็ก 0.01 mg/kg) ซ้ำได้ทุก 5–15 นาที · IV fluid · antihistamine และ steroid เป็นยาเสริม"
+    },
+    {
+     "dx": "Massive PE",
+     "clue": "หอบทันที BP ต่ำ RV strain",
+     "action": "Resuscitate · heparin · พิจารณา thrombolysis ถ้า shock"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Asthma exacerbation",
+     "ruleIn": [
+      "อายุน้อย ประวัติภูมิแพ้/หอบหืด",
+      "wheeze ทั้งสองข้าง ช่วงหายใจออกยาว",
+      "มีตัวกระตุ้น (หวัด ฝุ่น ขาดยา)",
+      "อาการดีขึ้นชัดหลังพ่นยาขยายหลอดลม"
+     ],
+     "ruleOut": [
+      "ไม่มี wheeze เลย (คิด PE/pneumothorax)",
+      "เสียงหายใจข้างเดียวลด",
+      "ไข้สูงร่วมกับ crepitation เฉพาะที่ (pneumonia)"
+     ],
+     "tests": [
+      "PEFR ก่อน-หลังพ่นยา",
+      "SpO2 · ABG ถ้ารุนแรง",
+      "CXR เมื่อสงสัยภาวะแทรกซ้อน (pneumothorax, pneumonia)",
+      "ภายหลัง: spirometry FEV1/FVC < 0.7 และ reversibility FEV1 เพิ่ม ≥ 12% และ ≥ 200 mL"
+     ],
+     "keyFinding": "Reversible airflow obstruction · ABG ช่วงแรก respiratory alkalosis (PaCO2 ต่ำ) ถ้า PaCO2 กลับมาปกติ = อันตราย",
+     "patho": [
+      "สารก่อภูมิแพ้ → Th2 → IL-4 (IgE), IL-5 (eosinophil), IL-13 (mucus)",
+      "IgE บน mast cell จับ allergen → histamine, leukotriene (LTC4/D4/E4)",
+      "Bronchoconstriction + mucosal edema + mucus plug",
+      "หลอดลมตีบในช่วงหายใจออก → air trapping → wheeze, expiration ยาว",
+      "V/Q mismatch → hypoxemia → หายใจเร็ว → PaCO2 ต่ำ"
+     ],
+     "labWhy": "PaCO2 ต่ำเพราะหายใจเร็วจาก hypoxemia และ stretch receptor · เมื่อกล้ามเนื้อล้าหรือ obstruction รุนแรงจน alveolar ventilation ลด PaCO2 จะกลับมาปกติ/สูง จึงเป็น red flag · Eosinophil ในเสมหะ/เลือดสูงจาก IL-5",
+     "tx": [
+      "SABA (salbutamol) พ่นซ้ำทุก 20 นาทีในชั่วโมงแรก ± ipratropium",
+      "Systemic corticosteroid: prednisolone 40–50 mg/วัน 5–7 วัน (ลด inflammation ป้องกัน late phase)",
+      "O2 ให้ SpO2 93–95% · IV MgSO4 ถ้ารุนแรง",
+      "ระยะยาว: ICS เป็นหลัก (± LABA formoterol แบบ MART) · หลีกเลี่ยงตัวกระตุ้น · สอนวิธีพ่นยา"
+     ],
+     "drugs": [
+      "resp-beta2",
+      "resp-antimuscarinic",
+      "resp-ics",
+      "resp-montelukast",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b6/16",
+      "b6/13",
+      "b6/14"
+     ]
+    },
+    {
+     "dx": "COPD exacerbation",
+     "ruleIn": [
+      "สูบบุหรี่ > 10–20 pack-year อายุ > 40",
+      "ไอเรื้อรังมีเสมหะ หอบเพิ่มขึ้น เสมหะมากขึ้นหรือเปลี่ยนเป็นหนอง",
+      "อกถัง (barrel chest) เสียงหายใจเบา pursed-lip"
+     ],
+     "ruleOut": [
+      "อายุน้อยไม่สูบบุหรี่ (คิด asthma)",
+      "ดีขึ้นกลับมาปกติเต็มที่ระหว่างช่วงไม่มีอาการ (asthma)"
+     ],
+     "tests": [
+      "ABG: ดู CO2 retention และ pH",
+      "CXR: hyperinflation, หา pneumonia/pneumothorax",
+      "CBC, sputum gram stain/culture ถ้าเสมหะเป็นหนอง",
+      "ECG (หา arrhythmia, cor pulmonale)",
+      "Spirometry ตอนอาการสงบ: post-BD FEV1/FVC < 0.7"
+     ],
+     "keyFinding": "Post-bronchodilator FEV1/FVC < 0.7 (irreversible) · ABG chronic respiratory acidosis + HCO3 สูงชดเชย",
+     "patho": [
+      "ควันบุหรี่ → neutrophil/macrophage → protease (elastase) > antiprotease",
+      "ทำลายผนังถุงลม (emphysema) + mucous gland hyperplasia (chronic bronchitis)",
+      "เสีย elastic recoil → หลอดลมเล็กแฟบตอนหายใจออก → air trapping",
+      "V/Q mismatch → hypoxemia และ hypoventilation → CO2 คั่ง",
+      "Hypoxic vasoconstriction เรื้อรัง → pulmonary HT → cor pulmonale"
+     ],
+     "labWhy": "CO2 คั่งเรื้อรัง ไตจึงเก็บ HCO3 ชดเชย (HCO3 สูง pH เกือบปกติ) · ถ้าเฉียบพลันซ้อน pH จะต่ำ · Hct สูงจาก hypoxia กระตุ้น EPO",
+     "tx": [
+      "Controlled O2 เป้า SpO2 88–92% (ให้มากไป CO2 คั่งเพิ่ม)",
+      "SABA + SAMA (salbutamol + ipratropium) พ่น",
+      "Prednisolone 40 mg 5 วัน",
+      "Antibiotic ถ้าเสมหะเป็นหนอง (amoxicillin-clavulanate, doxycycline หรือ macrolide)",
+      "NIV ถ้า pH < 7.35 และ PaCO2 สูง",
+      "ระยะยาว: เลิกบุหรี่ (สำคัญที่สุด), LAMA/LABA, วัคซีน influenza/pneumococcal, pulmonary rehab, LTOT ถ้า PaO2 ≤ 55"
+     ],
+     "drugs": [
+      "resp-antimuscarinic",
+      "resp-beta2",
+      "resp-ics",
+      "resp-theophylline",
+      "endo-steroids",
+      "amoxi"
+     ],
+     "refs": [
+      "b6/17",
+      "b6/14",
+      "b6/11"
+     ]
+    },
+    {
+     "dx": "Pneumothorax",
+     "ruleIn": [
+      "หอบและเจ็บหน้าอกข้างเดียวทันที",
+      "ชายผอมสูงสูบบุหรี่ หรือมี COPD",
+      "เสียงหายใจลดลงข้างเดียว เคาะโปร่ง tactile fremitus ลด"
+     ],
+     "ruleOut": [
+      "เสียงหายใจปกติเท่ากันสองข้าง",
+      "มี wheeze ทั่วสองข้างโดยไม่มีอาการข้างเดียว"
+     ],
+     "tests": [
+      "CXR ท่ายืน: visceral pleural line ไม่มี lung marking ด้านนอก",
+      "Lung ultrasound: ไม่มี lung sliding",
+      "Tension: วินิจฉัยทางคลินิก ไม่รอ CXR"
+     ],
+     "keyFinding": "Visceral pleural line + ไม่มี lung marking รอบนอก · tension = mediastinum ถูกดันไปฝั่งตรงข้าม",
+     "patho": [
+      "ถุงลม (bleb) แตก หรือแผลทะลุ → อากาศเข้า pleural space",
+      "Pleural pressure จากลบกลายเป็นศูนย์/บวก → ปอดแฟบด้วย elastic recoil",
+      "Tension: ลิ้นทางเดียว อากาศเข้าแต่ไม่ออก → ความดันสูงดัน mediastinum",
+      "บีบ vena cava → venous return ลด → BP ต่ำ JVP โป่ง"
+     ],
+     "labWhy": "เคาะโปร่งเพราะลมใน pleura · เสียงหายใจ/fremitus ลดเพราะลมกั้นระหว่างปอดกับผนังอก · Hypoxemia จาก shunt ในปอดที่แฟบ",
+     "tx": [
+      "Tension: needle decompression ทันที แล้วใส่ chest tube",
+      "Primary ขนาดเล็กไม่มีอาการ: สังเกตอาการ + O2",
+      "ขนาดใหญ่/มีอาการ: needle aspiration หรือ chest tube",
+      "เป็นซ้ำ: pleurodesis/VATS · เลิกบุหรี่"
+     ],
+     "drugs": [],
+     "refs": [
+      "b6/21",
+      "b6/7",
+      "b6/12"
+     ]
+    },
+    {
+     "dx": "Pulmonary embolism",
+     "ruleIn": [
+      "หอบทันที เจ็บอก pleuritic ไอเป็นเลือด",
+      "ปัจจัยเสี่ยง Virchow: นอนนาน ผ่าตัด ยาคุม มะเร็ง",
+      "ขาบวมข้างเดียว",
+      "Tachycardia, SpO2 ต่ำแต่ปอดฟังปกติ"
+     ],
+     "ruleOut": [
+      "Wells ต่ำ + D-dimer ปกติ",
+      "มี wheeze ทั่วปอดที่ตอบสนองต่อยาพ่น"
+     ],
+     "tests": [
+      "Wells score",
+      "D-dimer (ใช้ rule out เมื่อ pretest ต่ำ)",
+      "CT pulmonary angiography (CTPA)",
+      "ECG: sinus tachycardia, S1Q3T3, RV strain",
+      "ABG: hypoxemia, respiratory alkalosis, A–a gradient กว้าง",
+      "Echo: RV dilatation"
+     ],
+     "keyFinding": "Filling defect ใน pulmonary artery บน CTPA · A–a gradient กว้างแม้ CXR ปกติ",
+     "patho": [
+      "Virchow triad: stasis + hypercoagulable + endothelial injury",
+      "DVT ที่ขา → ลิ่มเลือดหลุดไปอุด pulmonary artery",
+      "Dead space ventilation (มีลมแต่ไม่มีเลือด) + เลือดถูกเบี่ยงไปส่วนอื่น → V/Q mismatch",
+      "Hypoxemia → หายใจเร็ว → PaCO2 ต่ำ",
+      "อุดมาก → afterload RV สูง → RV failure → shock"
+     ],
+     "labWhy": "D-dimer คือชิ้นส่วน fibrin ที่ถูกสลาย สูงเมื่อมีลิ่มเลือด แต่ไม่จำเพาะ จึงใช้ rule out · A–a gradient กว้างเพราะปัญหาอยู่ที่ V/Q ในปอด ไม่ใช่ hypoventilation",
+     "tx": [
+      "Anticoagulant: LMWH/heparin → warfarin หรือ DOAC อย่างน้อย 3 เดือน",
+      "Massive PE (shock): thrombolysis",
+      "ห้าม anticoagulant: IVC filter"
+     ],
+     "drugs": [],
+     "refs": [
+      "b6/20",
+      "b6/10"
+     ]
+    },
+    {
+     "dx": "Acute cardiogenic pulmonary edema (cardiac asthma)",
+     "ruleIn": [
+      "โรคหัวใจเดิม/MI",
+      "นอนราบไม่ได้, PND",
+      "fine crepitation ฐานปอดสองข้าง ± wheeze",
+      "JVP โป่ง S3 ขาบวม"
+     ],
+     "ruleOut": [
+      "ไม่มีประวัติหัวใจ BNP ปกติ",
+      "ปอดฟังมีแต่ wheeze ไม่มี crepitation"
+     ],
+     "tests": [
+      "CXR: cardiomegaly, Kerley B, bat-wing, effusion",
+      "BNP/NT-proBNP",
+      "ECG, troponin",
+      "Echo"
+     ],
+     "keyFinding": "BNP สูง + CXR ภาพ pulmonary congestion",
+     "patho": [
+      "LV ทำงานลด → LVEDP สูง → pulmonary capillary pressure สูง",
+      "Starling force: hydrostatic > oncotic → น้ำออกสู่ interstitium/alveoli",
+      "Peribronchial edema → หลอดลมตีบ → wheeze (cardiac asthma)"
+     ],
+     "labWhy": "BNP หลั่งจาก ventricle เมื่อผนังถูกยืดจากปริมาตร/ความดันสูง",
+     "tx": [
+      "นั่งตัวตรง + O2/NIV",
+      "IV furosemide",
+      "Nitrate ถ้า BP ดี",
+      "รักษาสาเหตุ (ACS, arrhythmia)"
+     ],
+     "drugs": [],
+     "refs": [
+      "b6/20",
+      "b7/21"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "SpO2 + PEFR ข้างเตียง",
+     "when": "ทุกรายทันที",
+     "result": "PEFR < 50% best = severe · < 33% = life-threatening"
+    },
+    {
+     "test": "ABG",
+     "when": "SpO2 < 92% หรืออาการรุนแรง/สงสัย CO2 คั่ง",
+     "result": "Asthma ช่วงแรก: resp. alkalosis · PaCO2 ปกติ/สูง = อันตราย · COPD: resp. acidosis + HCO3 ชดเชย"
+    },
+    {
+     "test": "CXR",
+     "when": "สงสัย pneumothorax, pneumonia, HF, ไม่ตอบสนองต่อการรักษา",
+     "result": "Hyperinflation (asthma/COPD) · pleural line (pneumothorax) · consolidation · Kerley B/cardiomegaly"
+    },
+    {
+     "test": "D-dimer → CTPA",
+     "when": "สงสัย PE ตาม Wells",
+     "result": "D-dimer ปกติ + Wells ต่ำ = ตัด PE · filling defect = PE"
+    },
+    {
+     "test": "BNP, ECG, Echo",
+     "when": "สงสัยสาเหตุจากหัวใจ",
+     "result": "BNP สูง/Echo EF ลด = HF"
+    },
+    {
+     "test": "Spirometry",
+     "when": "หลังอาการสงบ เพื่อยืนยันโรค",
+     "result": "FEV1/FVC < 0.7 · reversibility ≥ 12% และ 200 mL = asthma · post-BD ยังต่ำ = COPD"
+    }
+   ],
+   "examTips": [
+    "ตอบความรุนแรงของ asthma ด้วยตัวเลข (PEFR, RR, HR, SpO2, พูดเป็นประโยคไหม) ไม่ใช่แค่เขียนว่า 'รุนแรง'",
+    "COPD ให้ O2 แบบ controlled เป้า 88–92% และเขียนเหตุผล (hypoxic drive / V/Q / Haldane)",
+    "Tension pneumothorax: ข้อสอบชอบถามว่าทำอะไรก่อน → needle decompression ไม่ต้องรอ CXR",
+    "แปล ABG เป็นขั้น: pH → primary → compensation → A–a gradient",
+    "การรักษาระยะยาวต้องมีการสอนพ่นยา เลิกบุหรี่ วัคซีน หลีกเลี่ยงตัวกระตุ้น"
+   ]
+  },
+  {
+   "id": "b6-fever-cough",
+   "title": "ไข้ ไอ หอบ (ปอดติดเชื้อ)",
+   "titleEn": "Fever with cough",
+   "character": {
+    "name": "น้องปอดร้อน",
+    "concept": "ปอดใส่ผ้าพันคอถือปรอท กลีบล่างขวาทึบเป็นก้อนสีสนิม (rusty sputum) มีแบคทีเรีย 3 ตัว: เพชรคู่ (pneumococcus), ไม่มีผนัง (Mycoplasma), เครื่องปรับอากาศ (Legionella)"
+   },
+   "opening": "ชายอายุ 65 ปี ไข้สูงหนาวสั่น ไอมีเสมหะสีสนิม เจ็บหน้าอกขวาเวลาหายใจเข้า 3 วัน",
+   "history": [
+    "ไข้: เริ่มเมื่อไร หนาวสั่นไหม (typical bacteria มักเริ่มทันที) · ไข้ต่ำ ๆ ค่อยเป็นค่อยไป (atypical/TB)",
+    "ลักษณะเสมหะ: สีสนิม (pneumococcus), currant jelly (Klebsiella), เหม็น (anaerobe/abscess), ไม่มีเสมหะ ไอแห้ง (atypical/viral)",
+    "เจ็บหน้าอกแบบ pleuritic, หอบเหนื่อย",
+    "อาการนอกปอด: ปวดหัว ปวดเมื่อย (atypical/influenza) · ท้องเสีย สับสน (Legionella) · หูอักเสบ ผื่น (Mycoplasma)",
+    "ปัจจัยเสี่ยง aspiration: ดื่มสุรา ชัก หมดสติ กลืนลำบาก ฟันผุ",
+    "สัมผัส: เครื่องปรับอากาศ/น้ำพุ (Legionella), นก (psittacosis), คนเป็นไข้หวัดใหญ่, คนเป็นวัณโรค",
+    "ภูมิคุ้มกัน: HIV, steroid, เบาหวาน · นอนโรงพยาบาล/ได้ antibiotic ใน 90 วัน (เชื้อดื้อยา)",
+    "วัคซีน influenza/pneumococcal"
+   ],
+   "pe": [
+    "Vital signs: T, RR, HR, BP, SpO2 · สติ (สำหรับ CURB-65)",
+    "Consolidation: เคาะทึบ, tactile fremitus เพิ่ม, bronchial breath sound, egophony, crepitation",
+    "Pleural effusion: เคาะทึบ fremitus ลด เสียงหายใจลด",
+    "ฟัน/เหงือก (aspiration), ผื่น, หูชั้นกลาง (Mycoplasma: bullous myringitis)",
+    "ภาวะขาดน้ำ, สัญญาณ sepsis (capillary refill, ปลายมือเย็น)"
+   ],
+   "redFlags": [
+    {
+     "sign": "CURB-65 ≥ 2 (สับสน, BUN > 19 mg/dL, RR ≥ 30, SBP < 90 หรือ DBP ≤ 60, อายุ ≥ 65)",
+     "think": "Pneumonia รุนแรง ควรนอน รพ. (≥ 3 พิจารณา ICU)"
+    },
+    {
+     "sign": "SpO2 < 90%, ต้องใช้ O2 มาก",
+     "think": "Respiratory failure / ARDS"
+    },
+    {
+     "sign": "BP ต่ำ lactate สูง ปัสสาวะน้อย",
+     "think": "Septic shock"
+    },
+    {
+     "sign": "ไข้ไม่ลงหลัง antibiotic 48–72 ชม.",
+     "think": "Empyema, abscess, เชื้อดื้อยา, เชื้อผิดชนิด (TB, fungus)"
+    },
+    {
+     "sign": "คนติดเชื้อ HIV CD4 < 200 หอบ SpO2 ลดเมื่อออกแรง",
+     "think": "Pneumocystis pneumonia"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Septic shock จาก pneumonia",
+     "clue": "MAP < 65 ทั้งที่ให้สารน้ำ, lactate > 2",
+     "action": "Hemoculture 2 ขวด → IV antibiotic ภายใน 1 ชม. · crystalloid 30 mL/kg · norepinephrine ถ้ายัง MAP < 65"
+    },
+    {
+     "dx": "Acute respiratory failure / ARDS",
+     "clue": "หอบมาก SpO2 ต่ำแม้ให้ O2, CXR ฝ้าสองข้าง, PaO2/FiO2 ≤ 300",
+     "action": "O2/HFNC → ใส่ท่อช่วยหายใจ, lung-protective ventilation (tidal volume 6 mL/kg, PEEP)"
+    },
+    {
+     "dx": "Empyema",
+     "clue": "Effusion ร่วม pneumonia ไข้ไม่ลง",
+     "action": "เจาะ pleural fluid: pH < 7.2, glucose ต่ำ, เป็นหนอง/gram stain พบเชื้อ → ใส่ chest tube ระบาย"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Typical CAP (Streptococcus pneumoniae)",
+     "ruleIn": [
+      "ไข้สูงหนาวสั่นเฉียบพลัน",
+      "เสมหะสีสนิม",
+      "เจ็บอก pleuritic",
+      "ตรวจพบ consolidation เฉพาะ lobe"
+     ],
+     "ruleOut": [
+      "ไอแห้ง อาการนอกปอดเด่น (atypical)",
+      "เป็นเรื้อรัง > 3 สัปดาห์ น้ำหนักลด (TB)"
+     ],
+     "tests": [
+      "CXR: lobar consolidation + air bronchogram",
+      "CBC: WBC สูง neutrophil เด่น",
+      "Sputum gram stain: gram-positive lancet-shaped diplococci",
+      "Hemoculture ถ้ารุนแรง",
+      "Urine pneumococcal antigen"
+     ],
+     "keyFinding": "Lobar consolidation + gram-positive diplococci + leukocytosis neutrophil",
+     "patho": [
+      "เชื้อจาก nasopharynx ถูกสูดลงถุงลม",
+      "Capsule (polysaccharide) ต้าน phagocytosis · pneumolysin ทำลายเซลล์",
+      "Inflammation → ถุงลมเต็มไปด้วยน้ำ fibrin เม็ดเลือดแดง neutrophil",
+      "ระยะ congestion → red hepatization → grey hepatization → resolution",
+      "ถุงลมไม่มีลมแต่มีเลือด → shunt → hypoxemia"
+     ],
+     "labWhy": "เสมหะสีสนิมจากเม็ดเลือดแดงในถุงลม (red hepatization) · เคาะทึบและ bronchial breath sound เพราะเนื้อปอดแน่นนำเสียงดีขึ้น · WBC สูงจาก IL-1/IL-6 กระตุ้นไขกระดูก",
+     "tx": [
+      "OPD ไม่มีโรคร่วม: amoxicillin high dose (± macrolide หรือ doxycycline)",
+      "นอน รพ.: ceftriaxone + azithromycin หรือ respiratory FQ (levofloxacin)",
+      "ICU: beta-lactam + macrolide/FQ",
+      "Supportive: O2, สารน้ำ, ยาลดไข้",
+      "ป้องกัน: วัคซีน pneumococcal และ influenza"
+     ],
+     "drugs": [
+      "amoxi",
+      "ceph3",
+      "macro",
+      "fq"
+     ],
+     "refs": [
+      "b6/26",
+      "b6/33"
+     ]
+    },
+    {
+     "dx": "Atypical pneumonia (Mycoplasma, Chlamydophila, Legionella)",
+     "ruleIn": [
+      "อายุน้อย (Mycoplasma) หรือสัมผัสแอร์/น้ำ (Legionella)",
+      "ไอแห้ง ไข้ไม่สูงมาก ปวดหัว ปวดเมื่อย",
+      "CXR แย่กว่าที่ฟังได้ (walking pneumonia)",
+      "Legionella: ท้องเสีย สับสน Na ต่ำ"
+     ],
+     "ruleOut": [
+      "เสมหะเป็นหนองเห็นเชื้อใน gram stain ชัด",
+      "Lobar consolidation ชัดเจนเฉพาะ lobe"
+     ],
+     "tests": [
+      "CXR: interstitial/patchy infiltrate",
+      "Mycoplasma: cold agglutinin (IgM ต่อ I antigen), serology/PCR",
+      "Legionella: urine antigen (serogroup 1), Na ต่ำ, LFT ผิดปกติ",
+      "Gram stain ไม่เห็นเชื้อ (Mycoplasma ไม่มีผนัง, Legionella ย้อมติดน้อย)"
+     ],
+     "keyFinding": "Mycoplasma: cold agglutinin + hemolysis · Legionella: urine antigen + hyponatremia",
+     "patho": [
+      "Mycoplasma ไม่มี cell wall เกาะ ciliated epithelium ด้วย P1 adhesin → ทำลาย cilia",
+      "Inflammation ที่ interstitium มากกว่าใน alveoli → ไอแห้ง CXR ลายร่างแห",
+      "Legionella เป็น intracellular อยู่ใน macrophage แพร่ทางละอองน้ำ (ไม่ติดคนสู่คน)"
+     ],
+     "labWhy": "Beta-lactam ไม่ได้ผลกับ Mycoplasma เพราะไม่มี cell wall · cold agglutinin เป็น IgM ที่จับเม็ดเลือดแดงที่อุณหภูมิต่ำ → hemolysis",
+     "tx": [
+      "Macrolide (azithromycin) หรือ doxycycline",
+      "Legionella: azithromycin หรือ levofloxacin"
+     ],
+     "drugs": [
+      "macro",
+      "tetra",
+      "fq"
+     ],
+     "refs": [
+      "b6/27",
+      "b6/33"
+     ]
+    },
+    {
+     "dx": "Influenza / viral pneumonia",
+     "ruleIn": [
+      "ไข้สูงเฉียบพลัน ปวดเมื่อยทั้งตัว ปวดหัว",
+      "ช่วงระบาด/สัมผัสผู้ป่วย",
+      "ไอแห้ง เจ็บคอ น้ำมูก"
+     ],
+     "ruleOut": [
+      "อาการดีขึ้นแล้วกลับไข้ใหม่พร้อมเสมหะหนอง (secondary bacterial: S. aureus, pneumococcus)"
+     ],
+     "tests": [
+      "Rapid influenza antigen / RT-PCR จาก nasopharyngeal swab",
+      "CXR: bilateral interstitial"
+     ],
+     "keyFinding": "Influenza PCR บวก",
+     "patho": [
+      "Hemagglutinin จับ sialic acid บน epithelium",
+      "Neuraminidase ตัด sialic acid ให้ไวรัสหลุดออกไปติดเซลล์อื่น",
+      "เยื่อบุถูกทำลาย → เสี่ยง secondary bacterial pneumonia"
+     ],
+     "labWhy": "Oseltamivir ยับยั้ง neuraminidase จึงได้ผลดีที่สุดเมื่อให้ภายใน 48 ชม. ก่อนไวรัสแพร่มาก",
+     "tx": [
+      "Oseltamivir ภายใน 48 ชม. หรือในกลุ่มเสี่ยง/รุนแรง",
+      "Supportive care",
+      "วัคซีนประจำปี"
+     ],
+     "drugs": [
+      "flu"
+     ],
+     "refs": [
+      "b6/24",
+      "b6/27"
+     ]
+    },
+    {
+     "dx": "Aspiration pneumonia / lung abscess",
+     "ruleIn": [
+      "ดื่มสุรา ชัก หมดสติ กลืนลำบาก ฟันผุ",
+      "เสมหะเหม็น",
+      "ตำแหน่ง: ยืน = posterior basal RLL · นอนหงาย = superior segment RLL / posterior segment RUL"
+     ],
+     "ruleOut": [
+      "ไม่มีปัจจัยเสี่ยงสำลักเลย"
+     ],
+     "tests": [
+      "CXR/CT: consolidation ตามตำแหน่ง, cavity มี air-fluid level (abscess)",
+      "Sputum culture"
+     ],
+     "keyFinding": "Cavity + air-fluid level ในตำแหน่ง dependent ของปอด",
+     "patho": [
+      "หมดสติ/กลืนผิดปกติ → สำลักเชื้อในช่องปาก (anaerobe เช่น Bacteroides, Fusobacterium, Peptostreptococcus)",
+      "หลอดลมขวาตรงและกว้างกว่า → ลงขวาบ่อย",
+      "Liquefactive necrosis → cavity"
+     ],
+     "labWhy": "Air-fluid level เพราะหนองในโพรงต่อกับหลอดลม ทำให้มีทั้งลมและของเหลว",
+     "tx": [
+      "Amoxicillin-clavulanate หรือ clindamycin",
+      "Abscess: ยานาน 4–6 สัปดาห์ + postural drainage",
+      "แก้ปัจจัยเสี่ยงสำลัก"
+     ],
+     "drugs": [
+      "amoxi",
+      "clinda",
+      "metro"
+     ],
+     "refs": [
+      "b6/27",
+      "b6/4"
+     ]
+    },
+    {
+     "dx": "Pneumocystis jirovecii pneumonia (PCP)",
+     "ruleIn": [
+      "HIV CD4 < 200 หรือใช้ steroid/ยากดภูมิ",
+      "ไข้ ไอแห้ง หอบ ค่อยเป็นค่อยไป",
+      "SpO2 ลดเมื่อออกแรง",
+      "ปอดฟังเกือบปกติ"
+     ],
+     "ruleOut": [
+      "ภูมิคุ้มกันปกติ",
+      "Lobar consolidation ชัด"
+     ],
+     "tests": [
+      "CXR: bilateral diffuse interstitial (ground-glass)",
+      "LDH สูง",
+      "Induced sputum/BAL: silver stain (GMS) เห็น cyst",
+      "CD4 count"
+     ],
+     "keyFinding": "Ground-glass สองข้าง + LDH สูง + cyst ใน silver stain",
+     "patho": [
+      "เชื้อราเกาะ type I pneumocyte",
+      "Foamy exudate ใน alveoli → diffusion ผิดปกติ → hypoxemia ชัดตอนออกแรง"
+     ],
+     "labWhy": "LDH สูงจากการทำลายเนื้อปอด · A–a gradient กว้างเพราะ diffusion impairment",
+     "tx": [
+      "TMP-SMX high dose 21 วัน",
+      "PaO2 < 70: เพิ่ม prednisolone",
+      "Prophylaxis TMP-SMX เมื่อ CD4 < 200 · เริ่ม ART"
+     ],
+     "drugs": [
+      "tmpsmx",
+      "pcp-toxo",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b6/29"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "CXR",
+     "when": "ทุกรายที่สงสัย pneumonia",
+     "result": "Lobar = typical · interstitial = atypical/viral/PCP · cavity = abscess/TB/S. aureus/Klebsiella · effusion = parapneumonic/empyema"
+    },
+    {
+     "test": "CBC, BUN/Cr, electrolyte",
+     "when": "ทุกราย (ใช้คิด CURB-65)",
+     "result": "WBC สูง neutrophil = bacteria · Na ต่ำ = Legionella/SIADH · BUN สูง = ขาดน้ำ/รุนแรง"
+    },
+    {
+     "test": "Sputum gram stain + culture",
+     "when": "นอน รพ. หรือเสมหะดี (PMN > 25, epithelial < 10 /LPF)",
+     "result": "Gram + diplococci = pneumococcus · gram − bacilli หนา capsule = Klebsiella · gram − coccobacilli = H. influenzae"
+    },
+    {
+     "test": "Hemoculture × 2",
+     "when": "รุนแรง/sepsis ก่อนให้ยา",
+     "result": "ยืนยันเชื้อและดูความไวต่อยา"
+    },
+    {
+     "test": "Urine antigen (pneumococcus, Legionella)",
+     "when": "รุนแรงหรือสงสัย Legionella",
+     "result": "บวก = ยืนยันเชื้อ"
+    },
+    {
+     "test": "Influenza/COVID PCR",
+     "when": "ช่วงระบาด/มีอาการ ILI",
+     "result": "บวก = ให้ antiviral"
+    },
+    {
+     "test": "Pleural tap",
+     "when": "มี effusion พอเจาะได้",
+     "result": "pH < 7.2, glucose < 60, gram stain/culture บวก, หนอง = empyema ต้องระบาย"
+    },
+    {
+     "test": "ABG / lactate",
+     "when": "SpO2 ต่ำ หรือ sepsis",
+     "result": "Hypoxemia, lactate > 2 = hypoperfusion"
+    }
+   ],
+   "examTips": [
+    "เขียน DDx แยก typical/atypical/viral/aspiration/TB และให้เหตุผลจากเสมหะ ภาพ CXR และอาการนอกปอด",
+    "ประเมิน CURB-65 ทุกครั้งแล้วตัดสินใจ OPD/admit/ICU",
+    "เลือก antibiotic ตามกลุ่ม (OPD/ward/ICU) และบอก route ระยะเวลา",
+    "ถ้าไข้ไม่ลงใน 72 ชม. ต้องคิดถึง empyema, abscess, เชื้อดื้อยา, TB",
+    "เขียนการป้องกัน: วัคซีน เลิกบุหรี่"
+   ]
+  },
+  {
+   "id": "b6-chronic-cough",
+   "title": "ไอเรื้อรัง / ไอเป็นเลือด / น้ำหนักลด",
+   "titleEn": "Chronic cough, hemoptysis, weight loss",
+   "character": {
+    "name": "น้องปอดผอม",
+    "concept": "ปอดตัวผอมใส่เสื้อหลวม ไอมีหยดเลือด มีโพรงที่ยอดปอด (TB cavity) และก้อนเงาที่ขั้วปอด (มะเร็ง) ข้าง ๆ มีหลอดลมโป่งรูปแหวน (bronchiectasis)"
+   },
+   "opening": "ชายอายุ 55 ปี สูบบุหรี่ 30 pack-year ไอเรื้อรัง 2 เดือน มีเลือดปนเสมหะ น้ำหนักลด 6 กิโลกรัม",
+   "history": [
+    "ระยะเวลาไอ: > 8 สัปดาห์ = chronic cough · มีเสมหะ/ไอแห้ง · ปริมาณเสมหะต่อวัน (bronchiectasis เสมหะมากทุกวัน)",
+    "Hemoptysis: ปริมาณ (massive > 200–600 mL/24 ชม.), เลือดสด/ปนเสมหะ · แยกจาก hematemesis และเลือดจากจมูก",
+    "Constitutional: ไข้ต่ำ ๆ ตอนบ่าย เหงื่อออกกลางคืน น้ำหนักลด เบื่ออาหาร (TB, มะเร็ง)",
+    "สูบบุหรี่ pack-year, อาชีพ (asbestos, silica, เหมือง), สัมผัสผู้ป่วยวัณโรค, เคยติดคุก/อยู่ชุมชนแออัด",
+    "HIV, เบาหวาน, ใช้ steroid (TB reactivation)",
+    "อาการของมะเร็งลุกลาม: เสียงแหบ (RLN), หน้าบวมคอบวม (SVC), ปวดไหล่ร้าวแขน + ptosis (Pancoast), ปวดกระดูก",
+    "Paraneoplastic: Ca สูง (squamous), Na ต่ำ/Cushing (small cell), กล้ามเนื้ออ่อนแรงต้นแขนขา (LEMS)",
+    "สาเหตุไอเรื้อรังที่พบบ่อย: น้ำมูกไหลลงคอ, asthma, GERD, ACE inhibitor"
+   ],
+   "pe": [
+    "BMI, temporal wasting, ต่อมน้ำเหลืองที่คอ/supraclavicular",
+    "Clubbing (มะเร็งปอด, bronchiectasis, lung abscess, IPF — ไม่ใช่ COPD เปล่า ๆ)",
+    "ปอด: crepitation ยอดปอด (TB), coarse crepitation ฐาน (bronchiectasis), fine velcro crepitation (IPF), เสียงลด/เคาะทึบ (effusion, collapse)",
+    "Horner syndrome (ptosis, miosis, anhidrosis) · เส้นเลือดดำที่อกโป่ง (SVC)",
+    "ตับโต, ปวดกระดูก (metastasis)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ไอเป็นเลือดมาก > 200 mL/วัน หรือหายใจไม่ได้",
+     "think": "Massive hemoptysis (ตายจาก asphyxia)"
+    },
+    {
+     "sign": "สูบบุหรี่ อายุ > 40 ไอเรื้อรัง/เป็นเลือด น้ำหนักลด clubbing",
+     "think": "Lung cancer"
+    },
+    {
+     "sign": "ไข้ต่ำ ๆ เหงื่อออกกลางคืน ไอ > 2 สัปดาห์",
+     "think": "Pulmonary TB (แยกห้อง/ใส่ mask)"
+    },
+    {
+     "sign": "หน้า คอ แขนบวม เส้นเลือดดำโป่ง",
+     "think": "SVC syndrome"
+    },
+    {
+     "sign": "สับสน ซึม Na < 125",
+     "think": "SIADH จาก small cell carcinoma"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Massive hemoptysis",
+     "clue": "ไอเลือดสดปริมาณมาก หอบ SpO2 ลด",
+     "action": "Airway ก่อน: นอนตะแคงเอาข้างที่เลือดออกลง · ใส่ท่อช่วยหายใจ (ใส่ข้างดี) · resuscitate · CT angiography → bronchial artery embolization หรือ bronchoscopy/ผ่าตัด"
+    },
+    {
+     "dx": "SVC syndrome",
+     "clue": "หน้า/แขนบวม หลอดเลือดดำที่อกโป่ง หายใจลำบาก",
+     "action": "ยกหัวสูง O2 · CT · หา tissue diagnosis · stent/radiation/chemo ตามชนิด (small cell ตอบสนองต่อ chemo)"
+    },
+    {
+     "dx": "Hypercalcemia of malignancy",
+     "clue": "สับสน ท้องผูก ปัสสาวะมาก Ca สูง",
+     "action": "NSS IV ปริมาณมาก → bisphosphonate (zoledronic acid) ± calcitonin"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Pulmonary tuberculosis",
+     "ruleIn": [
+      "ไอ > 2 สัปดาห์ ไข้ต่ำ ๆ เหงื่อออกกลางคืน น้ำหนักลด",
+      "สัมผัสผู้ป่วย TB, HIV, เบาหวาน",
+      "CXR infiltrate/cavity ที่ยอดปอด (upper lobe)"
+     ],
+     "ruleOut": [
+      "AFB และ Xpert MTB/RIF ลบหลายครั้ง และ CXR ปกติ",
+      "อาการหายเองใน 1–2 สัปดาห์"
+     ],
+     "tests": [
+      "Sputum AFB smear 2 ครั้ง (Ziehl–Neelsen)",
+      "Xpert MTB/RIF (ดู rifampicin resistance)",
+      "Sputum culture (มาตรฐาน, ทดสอบความไว)",
+      "CXR",
+      "HIV test ทุกราย",
+      "LFT, Cr, CBC ก่อนให้ยา"
+     ],
+     "keyFinding": "AFB บวก / Xpert ตรวจพบ MTB · CXR cavity ยอดปอด · biopsy: caseating granuloma",
+     "patho": [
+      "สูดละอองเชื้อ → macrophage กลืนแต่ฆ่าไม่ได้ (cord factor, sulfatide ยับยั้ง phagolysosome)",
+      "Th1 หลั่ง IFN-γ กระตุ้น macrophage → epithelioid cell + Langhans giant cell = granuloma",
+      "TNF-α รักษา granuloma (ยา anti-TNF ทำให้ TB กลับมา)",
+      "Primary: Ghon complex (ปอดกลีบล่าง + hilar node) → ส่วนใหญ่สงบ (latent)",
+      "Reactivation ที่ยอดปอด (O2 สูง) → caseous necrosis → ทะลุหลอดลม → cavity + ไอเป็นเลือด"
+     ],
+     "labWhy": "AFB ย้อมติดเพราะผนังมี mycolic acid ทนต่อกรด-แอลกอฮอล์ · TB ชอบยอดปอดเพราะ V/Q สูง → O2 สูง · ไข้/เหงื่อออก/น้ำหนักลดจาก TNF-α และ IL-1",
+     "tx": [
+      "2HRZE / 4HR (isoniazid, rifampicin, pyrazinamide, ethambutol 2 เดือน แล้ว HR อีก 4 เดือน)",
+      "Pyridoxine (B6) ป้องกัน neuropathy จาก isoniazid",
+      "DOT, ติดตาม LFT, ตรวจตา (ethambutol) · ปัสสาวะส้มจาก rifampicin เป็นปกติ",
+      "แยกห้อง ใส่ mask, contact tracing, รายงานโรค",
+      "HIV ร่วม: เริ่ม ART ภายใน 2–8 สัปดาห์ (ระวัง IRIS)"
+     ],
+     "drugs": [
+      "tb-inh",
+      "tb-rif",
+      "tb-pza",
+      "tb-emb",
+      "tb"
+     ],
+     "refs": [
+      "b6/28",
+      "b6/31"
+     ]
+    },
+    {
+     "dx": "Lung cancer",
+     "ruleIn": [
+      "สูบบุหรี่หนัก อายุ > 40",
+      "ไอเรื้อรังที่เปลี่ยนลักษณะ ไอเป็นเลือด น้ำหนักลด",
+      "Clubbing, Horner, เสียงแหบ, SVC",
+      "Paraneoplastic syndrome"
+     ],
+     "ruleOut": [
+      "CT ไม่พบก้อน และอาการหายหลังรักษาสาเหตุอื่น"
+     ],
+     "tests": [
+      "CXR → CT chest with contrast (ก้อน, ต่อมน้ำเหลือง, staging)",
+      "Tissue diagnosis: bronchoscopy biopsy, CT-guided biopsy, sputum cytology",
+      "Electrolyte (Ca, Na), LFT, ALP",
+      "PET-CT/brain MRI เพื่อ staging",
+      "Molecular (EGFR, ALK) ใน adenocarcinoma"
+     ],
+     "keyFinding": "Squamous: central + Ca สูง (PTHrP) + keratin pearl · Small cell: central + SIADH/ACTH/LEMS · Adeno: peripheral, ไม่สูบบุหรี่/ผู้หญิง, EGFR",
+     "patho": [
+      "สารก่อมะเร็งในบุหรี่ → mutation (KRAS, p53) ใน bronchial epithelium",
+      "Squamous metaplasia → dysplasia → carcinoma in situ → invasive (squamous)",
+      "Small cell มาจาก neuroendocrine cell → หลั่งฮอร์โมนได้",
+      "ก้อนกดหลอดลม → ไอ ปอดแฟบ ติดเชื้อซ้ำ · กัดหลอดเลือด → ไอเป็นเลือด",
+      "ลุกลาม: RLN (แหบ), SVC, sympathetic chain (Horner), กระดูก/สมอง/ตับ/adrenal"
+     ],
+     "labWhy": "Ca สูงใน squamous จาก PTHrP (PTH ต่ำ) · Na ต่ำใน small cell จาก ADH ectopic · Cushing จาก ACTH ectopic (K ต่ำ, alkalosis) · LEMS จาก antibody ต่อ VGCC",
+     "tx": [
+      "NSCLC ระยะต้น: ผ่าตัด lobectomy",
+      "ระยะลุกลาม: chemo, targeted therapy (EGFR-TKI), immunotherapy",
+      "Small cell: chemo + radiation (ไม่ผ่าตัด)",
+      "เลิกบุหรี่, palliative care"
+     ],
+     "drugs": [],
+     "refs": [
+      "b6/22",
+      "b6/3",
+      "b6/23"
+     ]
+    },
+    {
+     "dx": "Bronchiectasis",
+     "ruleIn": [
+      "ไอมีเสมหะมากทุกวัน (เป็นถ้วย) เป็นหนองเรื้อรัง",
+      "ปอดติดเชื้อซ้ำ ๆ ไอเป็นเลือดเป็นพัก ๆ",
+      "Coarse crepitation, clubbing",
+      "ประวัติ TB/pneumonia รุนแรงในวัยเด็ก, CF, Kartagener"
+     ],
+     "ruleOut": [
+      "ไอแห้งไม่มีเสมหะ",
+      "HRCT ไม่พบหลอดลมโป่ง"
+     ],
+     "tests": [
+      "HRCT: หลอดลมกว้างกว่าหลอดเลือดคู่กัน (signet ring), tram-track",
+      "Sputum culture (Pseudomonas, H. influenzae)",
+      "หาสาเหตุ: sweat chloride (CF), immunoglobulin, ABPA"
+     ],
+     "keyFinding": "Signet ring sign บน HRCT",
+     "patho": [
+      "การติดเชื้อ + การระบายเสมหะไม่ดี (vicious cycle)",
+      "Inflammation ทำลาย elastic และกล้ามเนื้อของผนังหลอดลม → หลอดลมโป่งถาวร",
+      "เสมหะค้าง → ติดเชื้อซ้ำ"
+     ],
+     "labWhy": "Kartagener: dynein arm ของ cilia ผิดปกติ → bronchiectasis + sinusitis + situs inversus + มีบุตรยาก",
+     "tx": [
+      "Airway clearance: chest physiotherapy, postural drainage",
+      "Antibiotic ตามเชื้อเมื่อกำเริบ",
+      "วัคซีน",
+      "รักษาสาเหตุ"
+     ],
+     "drugs": [
+      "fq",
+      "macro"
+     ],
+     "refs": [
+      "b6/25",
+      "b6/3"
+     ]
+    },
+    {
+     "dx": "Idiopathic pulmonary fibrosis / ILD",
+     "ruleIn": [
+      "อายุ > 50 หอบเหนื่อยค่อยเป็นค่อยไป ไอแห้ง",
+      "Fine 'velcro' crepitation ฐานปอด",
+      "Clubbing",
+      "สัมผัส asbestos/silica (pneumoconiosis)"
+     ],
+     "ruleOut": [
+      "มีเสมหะมาก ไข้",
+      "Spirometry แบบ obstructive"
+     ],
+     "tests": [
+      "PFT: restrictive (FVC ลด, FEV1/FVC ปกติหรือสูง, TLC ลด, DLCO ลด)",
+      "HRCT: UIP pattern, honeycombing ฐานปอดใต้เยื่อหุ้ม"
+     ],
+     "keyFinding": "Restrictive + DLCO ลด + honeycombing",
+     "patho": [
+      "บาดเจ็บซ้ำของ alveolar epithelium → TGF-β → fibroblast สร้าง collagen",
+      "ปอดแข็ง compliance ลด → ปริมาตรปอดลด",
+      "Interstitium หนา → diffusion ลด → hypoxemia เมื่อออกแรง"
+     ],
+     "labWhy": "FEV1/FVC ปกติหรือสูงเพราะ FVC ลดมากกว่าและ radial traction ดึงหลอดลมให้เปิด · DLCO ลดเพราะผนังหนา",
+     "tx": [
+      "Antifibrotic (pirfenidone, nintedanib)",
+      "O2, pulmonary rehab, ปลูกถ่ายปอด",
+      "เลิกสัมผัสสารต้นเหตุ"
+     ],
+     "drugs": [],
+     "refs": [
+      "b6/18",
+      "b6/13",
+      "b6/32"
+     ]
+    },
+    {
+     "dx": "สาเหตุไอเรื้อรังที่พบบ่อย (UACS, cough-variant asthma, GERD, ACEI)",
+     "ruleIn": [
+      "CXR ปกติ ไม่สูบบุหรี่",
+      "น้ำมูกไหลลงคอ กระแอมบ่อย (UACS)",
+      "ไอกลางคืน/หลังออกกำลัง (asthma)",
+      "แสบร้อนกลางอก เปรี้ยวปาก (GERD)",
+      "เริ่มยา ACE inhibitor"
+     ],
+     "ruleOut": [
+      "ไอเป็นเลือด น้ำหนักลด ไข้ (ต้องหาโรคร้ายก่อน)"
+     ],
+     "tests": [
+      "CXR (ต้องทำก่อน)",
+      "Spirometry + bronchodilator test / methacholine challenge",
+      "ลองรักษาตามสาเหตุ (therapeutic trial)"
+     ],
+     "keyFinding": "CXR ปกติ + ตอบสนองต่อการรักษาตามสาเหตุ",
+     "patho": [
+      "ACEI ยับยั้งการสลาย bradykinin/substance P → กระตุ้น cough receptor",
+      "GERD: กรดกระตุ้น vagal reflex จากหลอดอาหาร"
+     ],
+     "labWhy": "ACEI ไอได้แต่ ARB ไม่ไอ เพราะ ARB ไม่ยุ่งกับ bradykinin",
+     "tx": [
+      "หยุด ACEI → เปลี่ยนเป็น ARB",
+      "Intranasal steroid/antihistamine (UACS)",
+      "ICS (asthma)",
+      "PPI + ปรับพฤติกรรม (GERD)"
+     ],
+     "drugs": [
+      "resp-antihistamine",
+      "resp-ics",
+      "gi-ppi"
+     ],
+     "refs": [
+      "b6/15",
+      "b6/30",
+      "b8/8"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "CXR",
+     "when": "ทุกรายที่ไอ > 3–8 สัปดาห์ หรือมี red flag",
+     "result": "Cavity ยอดปอด = TB · ก้อน/hilar mass = มะเร็ง · reticular ฐาน = ILD · tram-track = bronchiectasis"
+    },
+    {
+     "test": "Sputum AFB × 2 + Xpert MTB/RIF",
+     "when": "ไอ > 2 สัปดาห์ หรือ CXR สงสัย TB",
+     "result": "บวก = TB · Xpert บอก rifampicin resistance"
+    },
+    {
+     "test": "CT chest",
+     "when": "CXR ผิดปกติ/สงสัยมะเร็ง หรือ HRCT สำหรับ ILD/bronchiectasis",
+     "result": "ก้อน + staging · honeycombing · signet ring"
+    },
+    {
+     "test": "Tissue biopsy (bronchoscopy, CT-guided)",
+     "when": "พบก้อน",
+     "result": "ชนิดมะเร็ง: squamous (keratin), adeno (gland, mucin, TTF-1), small cell (เซลล์เล็ก nuclear molding)"
+    },
+    {
+     "test": "Electrolyte, Ca, LFT, ALP",
+     "when": "สงสัยมะเร็ง",
+     "result": "Ca สูง (squamous, กระดูก), Na ต่ำ (SIADH), ALP สูง (กระดูก/ตับ)"
+    },
+    {
+     "test": "Spirometry/PFT + DLCO",
+     "when": "หอบเรื้อรัง",
+     "result": "Obstructive vs restrictive · DLCO ลดใน ILD/emphysema"
+    },
+    {
+     "test": "HIV test",
+     "when": "ทุกรายที่เป็น TB",
+     "result": "ปรับการรักษาและเริ่ม ART"
+    }
+   ],
+   "examTips": [
+    "ไอเรื้อรังในคนสูบบุหรี่ + น้ำหนักลด ต้องเขียนทั้ง TB และ lung cancer เป็น DDx คู่กันเสมอ พร้อมเหตุผล",
+    "สูตรยา TB เขียนเต็ม: 2HRZE/4HR + ผลข้างเคียงของแต่ละตัว (H: hepatitis, neuropathy · R: ส้ม, CYP inducer · Z: hyperuricemia · E: optic neuritis)",
+    "อย่าลืมการดูแลสาธารณสุข: แยกผู้ป่วย contact tracing รายงานโรค ตรวจ HIV",
+    "Paraneoplastic ของมะเร็งปอดแต่ละชนิดเป็นคำถามยอดนิยมในช่วงอธิบายผลแลป",
+    "Hemoptysis ต้องแยกจาก hematemesis และเลือดกำเดา"
+   ]
+  }
+ ]
+}

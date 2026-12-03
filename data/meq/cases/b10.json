@@ -1,0 +1,337 @@
+{
+ "system": "b10",
+ "cases": [
+  {
+   "id": "b10-case-dka",
+   "trailId": "b10-polyuria",
+   "title": "วัยรุ่นหอบลึก อาเจียน น้ำหนักลด",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "เด็กหญิงไทยอายุ 14 ปี มาห้องฉุกเฉินด้วยอาเจียน ปวดท้อง 1 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะการปวดท้อง/อาเจียน ถ่ายเหลว ไข้ (แยก GI, appendicitis)",
+        "ปัสสาวะบ่อย กระหายน้ำ กินจุ น้ำหนักลด (hyperglycemia)",
+        "หายใจหอบ ซึม",
+        "โรคประจำตัว DM ใช้ insulin ขาดยาไหม",
+        "ปัจจัยกระตุ้น: ติดเชื้อ (ไอ ปัสสาวะแสบ)",
+        "ประวัติครอบครัว DM/autoimmune",
+        "ประจำเดือน/โอกาสตั้งครรภ์"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ปัสสาวะบ่อย ตื่นกลางคืนมาปัสสาวะ กระหายน้ำ ดื่มน้ำหวานบ่อย น้ำหนักลด 4 กก. ใน 3 สัปดาห์ 2 วันก่อนเจ็บคอ มีไข้ต่ำ ๆ ไม่มีโรคประจำตัว ป้ามีไทรอยด์",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs, GCS, น้ำหนัก",
+        "ประเมินภาวะขาดน้ำ (mucous membrane, CRT, skin turgor, BP)",
+        "ลักษณะการหายใจ (Kussmaul) และกลิ่น acetone",
+        "ตรวจท้อง (guarding, rebound)",
+        "หาแหล่งติดเชื้อ: คอ ปอด ผิวหนัง",
+        "ตรวจคอ (goiter)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "GCS 14, T 37.8 °C, HR 122, BP 98/60, RR 32 หายใจลึกยาว กลิ่นผลไม้ เยื่อบุแห้ง CRT 3 วินาที ท้องกดเจ็บทั่วไป ไม่มี guarding ทอนซิลแดงเล็กน้อย",
+     "questions": [
+      {
+       "q": "Provisional diagnosis พร้อมเหตุผล",
+       "points": 4,
+       "answerKey": [
+        "Diabetic ketoacidosis จาก new-onset type 1 DM",
+        "เหตุผล: polyuria/polydipsia/น้ำหนักลด + Kussmaul + กลิ่นผลไม้ + ขาดน้ำ + ปวดท้อง",
+        "ตัวกระตุ้น: การติดเชื้อทางเดินหายใจส่วนบน"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรบ้าง",
+       "points": 6,
+       "answerKey": [
+        "Capillary glucose ทันที",
+        "VBG/ABG (pH, HCO3, pCO2)",
+        "Electrolyte (Na, K, Cl), BUN/Cr, serum osmolality",
+        "Serum β-hydroxybutyrate / urine ketone",
+        "CBC, UA, throat swab/CXR ตามอาการ",
+        "ECG (K)",
+        "HbA1c, C-peptide, anti-GAD (ภายหลัง)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Glucose 480 mg/dL · pH 7.12, pCO2 20, HCO3 8 · Na 131, K 5.4, Cl 98 · BUN 28, Cr 1.2 · β-OHB 6.2 mmol/L · WBC 15,000",
+     "questions": [
+      {
+       "q": "แปลผลและให้ final diagnosis (แสดงการคำนวณ AG และ corrected Na)",
+       "points": 5,
+       "answerKey": [
+        "Severe DKA (pH < 7.2, HCO3 < 10)",
+        "AG = 131 − (98 + 8) = 25 → HAGMA จาก ketoacid",
+        "Respiratory compensation: expected pCO2 = 1.5(8) + 8 ± 2 = 18–22 → เหมาะสม",
+        "Corrected Na = 131 + 1.6 × (480 − 100)/100 ≈ 137",
+        "New-onset T1DM + URI เป็นตัวกระตุ้น"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิดของ DKA และเหตุผลที่ K สูงทั้งที่ร่างกายขาด K",
+       "points": 6,
+       "answerKey": [
+        "Insulin ขาดสัมบูรณ์ + counter-regulatory hormone (glucagon, cortisol, catecholamine) สูง",
+        "Gluconeogenesis/glycogenolysis → glucose สูง → osmotic diuresis → ขาดน้ำ",
+        "Lipolysis → FFA → ketogenesis ในตับ → ketoacidosis",
+        "Kussmaul = respiratory compensation",
+        "K ออกนอกเซลล์จากขาด insulin + acidosis + hyperosmolality (solvent drag)",
+        "แต่สูญเสีย K ทางปัสสาวะจาก osmotic diuresis → total body K ต่ำ"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 7,
+       "answerKey": [
+        "NSS 10–20 mL/kg ใน 1 ชม. (เด็ก) แล้วค่อย ๆ แก้ deficit ใน 24–48 ชม. ระวัง cerebral edema",
+        "K 5.4 (3.3–5.3 ใกล้บน): เริ่ม insulin ได้ และใส่ K ในสารน้ำเมื่อ K < 5–5.5 และปัสสาวะออก",
+        "RI IV infusion 0.05–0.1 U/kg/hr (ไม่ bolus ในเด็ก)",
+        "Glucose < 250–300: เปลี่ยนเป็น dextrose-containing fluid ให้ insulin ต่อจน ketoacidosis หาย",
+        "ไม่ให้ NaHCO3 (pH > 6.9)",
+        "ติดตาม glucose ทุก 1 ชม., electrolyte/VBG ทุก 2–4 ชม., neuro signs",
+        "เปลี่ยนเป็น SC basal-bolus insulin, สอนผู้ป่วย/ครอบครัว"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b10-case-graves",
+   "trailId": "b10-thyroid",
+   "title": "หญิงใจสั่น น้ำหนักลด ตาโปน",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "หญิงไทยอายุ 30 ปี มาด้วยใจสั่น 2 เดือน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะใจสั่น: สม่ำเสมอ/ไม่สม่ำเสมอ เป็นตลอด/เป็นพัก",
+        "อาการ hyperthyroid: ขี้ร้อน เหงื่อ มือสั่น น้ำหนักลดทั้งที่กินมาก ถ่ายบ่อย นอนไม่หลับ ประจำเดือน",
+        "คอโต เจ็บคอ ไข้ (subacute)",
+        "อาการตา: ตาโปน แสบ เห็นภาพซ้อน",
+        "ยา: thyroid hormone, amiodarone, iodine · คาเฟอีน/ยาลดน้ำหนัก",
+        "หลังคลอด/ตั้งครรภ์ (ใช้เลือกยา)",
+        "ประวัติครอบครัวโรคไทรอยด์/autoimmune"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ใจสั่นตลอดวัน ขี้ร้อน เหงื่อออก มือสั่น น้ำหนักลด 5 กก. ทั้งที่กินมากขึ้น ถ่าย 3 ครั้ง/วัน ประจำเดือนน้อยลง สามีสังเกตว่าตาโตขึ้น ไม่มีไข้ ไม่เจ็บคอ ไม่ได้ตั้งครรภ์ ไม่ใช้ยา แม่เป็นไทรอยด์",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "HR (สม่ำเสมอ/AF), BP (pulse pressure), อุณหภูมิ, น้ำหนัก",
+        "คอ: ขนาด ลักษณะ diffuse/nodule, bruit, กดเจ็บ",
+        "ตา: lid lag, lid retraction, proptosis, EOM, visual acuity",
+        "Fine tremor, ผิวอุ่นชื้น, proximal muscle strength",
+        "Pretibial myxedema, signs of HF"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "HR 116 สม่ำเสมอ BP 140/60 T 37.3 · คอโตแบบ diffuse ประมาณ 2 เท่า ไม่เจ็บ ฟังได้ bruit · lid retraction, lid lag, proptosis สองข้าง EOM ปกติ visual acuity ปกติ · fine tremor ผิวอุ่นชื้น",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Thyrotoxicosis จาก Graves disease",
+        "เหตุผล: diffuse goiter + bruit + ophthalmopathy (จำเพาะ) + ประวัติครอบครัว",
+        "DDx: toxic multinodular goiter, painless thyroiditis, factitious"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไร",
+       "points": 5,
+       "answerKey": [
+        "TSH, FT4 (± FT3)",
+        "TRAb (TSI)",
+        "CBC และ LFT ก่อนเริ่มยา",
+        "ECG",
+        "RAIU ถ้าการวินิจฉัยไม่ชัด (ไม่จำเป็นเมื่อมี ophthalmopathy)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "TSH < 0.01 mIU/L, FT4 4.2 ng/dL (ปกติ 0.9–1.7), FT3 สูง · TRAb positive · CBC ปกติ ALT ปกติ · ECG sinus tachycardia",
+     "questions": [
+      {
+       "q": "Final diagnosis และพยาธิกำเนิด",
+       "points": 6,
+       "answerKey": [
+        "Graves disease with Graves ophthalmopathy",
+        "TSI (IgG) กระตุ้น TSH receptor → hyperplasia + สร้าง T4/T3 มาก (type II hypersensitivity แบบกระตุ้น)",
+        "TSH ต่ำจาก negative feedback",
+        "T3 เพิ่ม BMR, β-receptor → ใจสั่น ขี้ร้อน น้ำหนักลด",
+        "TSI จับ orbital fibroblast → GAG + inflammation → proptosis · pretibial myxedema กลไกเดียวกัน"
+       ]
+      },
+      {
+       "q": "การรักษาและการติดตาม",
+       "points": 7,
+       "answerKey": [
+        "Propranolol คุมใจสั่น/สั่น",
+        "Methimazole 12–18 เดือน",
+        "แจ้งอาการ agranulocytosis (ไข้ เจ็บคอ) ต้องหยุดยาและมาตรวจ CBC",
+        "ติดตาม FT4 ทุก 4–6 สัปดาห์ (TSH จะกดนาน)",
+        "ทางเลือกถ้ากลับเป็นซ้ำ: RAI (ระวังตาแย่ลง/ห้ามในครรภ์) หรือ thyroidectomy",
+        "ตา: เลิกบุหรี่ น้ำตาเทียม selenium · ปรึกษาจักษุแพทย์",
+        "คุมกำเนิดระหว่างใช้ methimazole (ถ้าตั้งครรภ์ไตรมาสแรกเปลี่ยนเป็น PTU)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b10-case-addison",
+   "trailId": "b10-adrenal",
+   "title": "หญิงผิวคล้ำ อ่อนเพลีย ช็อก",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "หญิงไทยอายุ 40 ปี มาด้วยอ่อนเพลียมาก 3 เดือน วันนี้อาเจียน หน้ามืด",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "น้ำหนักลด เบื่ออาหาร คลื่นไส้ ปวดท้อง",
+        "หน้ามืดเวลาลุกยืน อยากกินเค็ม",
+        "ผิวคล้ำขึ้น",
+        "การใช้ steroid/ยาลูกกลอน/ยาชุด และการหยุดยา",
+        "ประวัติ TB, HIV, autoimmune (thyroid, DM, vitiligo)",
+        "ปัจจัยกระตุ้น: ติดเชื้อ ท้องเสีย",
+        "ประจำเดือน ขนรักแร้/หัวหน่าว (androgen ลดในหญิง)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "น้ำหนักลด 6 กก. เบื่ออาหาร ปวดท้องเป็นพัก ๆ ชอบกินเค็ม ผิวคล้ำขึ้นโดยเฉพาะที่ข้อนิ้วและเหงือก เป็นไทรอยด์ (Hashimoto) กิน levothyroxine ไม่เคยใช้ steroid ไม่มีประวัติ TB 2 วันก่อนท้องเสีย",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "BP/HR ท่านอนและนั่ง/ยืน",
+        "ภาวะขาดน้ำ, GCS",
+        "Hyperpigmentation: palmar crease, buccal mucosa, แผลเป็น, หัวนม",
+        "Vitiligo, ขนรักแร้/หัวหน่าว",
+        "ตรวจท้อง (แยก acute abdomen)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "BP 78/48, HR 118, T 37.6 °C, GCS 14 · เยื่อบุแห้ง · ผิวคล้ำที่ palmar crease, ข้อนิ้ว, buccal mucosa · มี vitiligo ที่มือ · ท้องกดเจ็บทั่วไปเล็กน้อย ไม่มี guarding · ให้ NSS 1 L แล้ว BP ยัง 82/50",
+     "questions": [
+      {
+       "q": "Provisional diagnosis",
+       "points": 4,
+       "answerKey": [
+        "Adrenal crisis จาก primary adrenal insufficiency (autoimmune Addison)",
+        "เหตุผล: hyperpigmentation (ACTH สูง) + hypotension ไม่ตอบสนองต่อสารน้ำ + GI symptoms + autoimmune อื่น (Hashimoto, vitiligo = APS-2)",
+        "ตัวกระตุ้น: gastroenteritis"
+       ]
+      },
+      {
+       "q": "ส่งตรวจอะไร และให้การรักษาอะไรทันที",
+       "points": 6,
+       "answerKey": [
+        "เจาะ cortisol + ACTH (± renin, aldosterone) ก่อนให้ยา",
+        "Electrolyte, glucose, BUN/Cr, CBC",
+        "Hydrocortisone 100 mg IV ทันที ไม่รอผล แล้ว 50 mg q6h",
+        "NSS ต่อ + D5 ถ้า glucose ต่ำ",
+        "หาและรักษาการติดเชื้อ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Na 126, K 5.9, Cl 98, HCO3 18, glucose 58 mg/dL, BUN 32, Cr 1.3 · Eosinophil 8% · Cortisol (8 am) 1.8 µg/dL · ACTH 650 pg/mL (สูงมาก) · Renin สูง aldosterone ต่ำ",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Adrenal crisis from primary adrenal insufficiency (autoimmune Addison disease, likely APS type 2)"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสรีรวิทยาและเหตุผลของผลแลปแต่ละตัว",
+       "points": 7,
+       "answerKey": [
+        "Autoimmune ทำลาย adrenal cortex ทุกชั้น",
+        "Cortisol ต่ำ → ACTH สูง (ไม่มี feedback) → POMC/MSH → hyperpigmentation",
+        "Aldosterone ต่ำ → เสีย Na, คั่ง K และ H+ → Na ต่ำ, K สูง, NAGMA, hypovolemia (renin สูง)",
+        "Cortisol ต่ำ → gluconeogenesis ลด → glucose ต่ำ",
+        "Cortisol ต่ำ → ADH หลั่งเพิ่ม → Na ต่ำ",
+        "Cortisol ต่ำ → eosinophil สูง",
+        "Cortisol จำเป็นต่อการตอบสนองของหลอดเลือดต่อ catecholamine → shock ดื้อต่อสารน้ำ"
+       ]
+      },
+      {
+       "q": "การรักษาระยะยาวและการให้ความรู้",
+       "points": 6,
+       "answerKey": [
+        "Hydrocortisone 15–25 mg/วัน แบ่ง 2–3 มื้อ (เช้ามากสุด)",
+        "Fludrocortisone 0.05–0.1 mg/วัน (ทดแทน mineralocorticoid)",
+        "Sick day rules: ป่วยมีไข้เพิ่ม 2–3 เท่า, อาเจียนต้องฉีด, stress dose ก่อนผ่าตัด",
+        "Medical alert bracelet/card + emergency hydrocortisone injection kit",
+        "ปรับ levothyroxine (cortisol ทดแทนก่อนเพิ่ม thyroid hormone) และคัดกรอง T1DM",
+        "ติดตาม BP, electrolyte, อาการ"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

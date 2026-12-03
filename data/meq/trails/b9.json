@@ -1,0 +1,904 @@
+{
+ "system": "b9",
+ "systemName": "Renal & urinary",
+ "trails": [
+  {
+   "id": "b9-edema-urine",
+   "title": "บวม ปัสสาวะเป็นฟอง / ปัสสาวะสีโค้ก",
+   "titleEn": "Edema, proteinuria, hematuria",
+   "character": {
+    "name": "น้องโกลเมอรูลัสตะแกรงรั่ว",
+    "concept": "ตะแกรงกรองไตสองแบบ: ตัวหนึ่งรูกว้างโปรตีนไหลออกเป็นฟองสบู่ (nephrotic) อีกตัวตะแกรงขาดเลือดแดงไหลออกเป็นน้ำโค้ก + ความดันพุ่ง (nephritic)"
+   },
+   "opening": "เด็กชายอายุ 8 ปี หนังตาบวม ปัสสาวะสีน้ำล้างเนื้อ ปัสสาวะออกน้อย 2 วัน หลังเจ็บคอเมื่อ 2 สัปดาห์ก่อน",
+   "history": [
+    "บวม: เริ่มที่ไหน (หนังตาตอนเช้า → ทั้งตัว = ไต · ขาก่อน = หัวใจ/ตับ) เร็วแค่ไหน",
+    "ปัสสาวะ: เป็นฟอง (proteinuria) · สีโค้ก/น้ำล้างเนื้อ (glomerular hematuria) · ปริมาณลดลง",
+    "การติดเชื้อนำ: เจ็บคอ/แผลผิวหนัง 1–3 สัปดาห์ก่อน (PSGN) · URI 1–3 วันก่อน (IgA nephropathy: synpharyngitic)",
+    "อาการระบบอื่น: ผื่น ปวดข้อ แผลในปาก ผมร่วง (SLE) · ไอเป็นเลือด (anti-GBM, GPA) · ผื่นนูนคลำได้ที่ขา ปวดท้อง (IgA vasculitis/HSP) · ไซนัส (GPA)",
+    "โรคประจำตัว: DM นาน (diabetic nephropathy), HBV/HCV, HIV, มะเร็ง (membranous)",
+    "ยา: NSAID, gold, penicillamine, captopril",
+    "ปวดหัว ตามัว (HT), หอบนอนราบไม่ได้ (volume overload)",
+    "Thrombosis: ขาบวมข้างเดียว ปวดเอว ปัสสาวะเป็นเลือด (renal vein thrombosis ใน nephrotic)"
+   ],
+   "pe": [
+    "BP (nephritic สูง), ชีพจร, น้ำหนัก",
+    "ตำแหน่งบวม กดบุ๋ม, ascites, pleural effusion",
+    "Volume overload: JVP, crepitation, S3",
+    "ผื่น (malar, palpable purpura), ข้อ, แผลในปาก",
+    "Fundoscopy (HT/DM retinopathy)",
+    "หาแหล่งติดเชื้อ: คอ ผิวหนัง (impetigo)"
+   ],
+   "redFlags": [
+    {
+     "sign": "Cr ขึ้นเร็วภายในวัน–สัปดาห์ + hematuria",
+     "think": "RPGN (crescentic GN) ต้อง biopsy และรักษาด่วน"
+    },
+    {
+     "sign": "BP สูงมาก ปวดหัว ชัก ตามัว",
+     "think": "Hypertensive emergency / encephalopathy"
+    },
+    {
+     "sign": "ปัสสาวะออกน้อยมาก หอบ น้ำท่วมปอด",
+     "think": "Volume overload ต้อง diuretic/dialysis"
+    },
+    {
+     "sign": "ไอเป็นเลือด + glomerulonephritis",
+     "think": "Pulmonary–renal syndrome (anti-GBM, GPA, MPA, SLE)"
+    },
+    {
+     "sign": "K สูง > 6.5 หรือ ECG เปลี่ยน",
+     "think": "Hyperkalemia ฉุกเฉิน"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Hypertensive emergency ใน AGN",
+     "clue": "BP สูงมาก + ปวดหัว ชัก ซึม",
+     "action": "ลด BP ด้วยยา IV (nicardipine/labetalol) ไม่เกิน 25% ในชั่วโมงแรก + จำกัดน้ำเกลือ + furosemide"
+    },
+    {
+     "dx": "Acute pulmonary edema จาก volume overload",
+     "clue": "หอบ นอนราบไม่ได้ crepitation SpO2 ต่ำ",
+     "action": "นั่ง O2 · IV furosemide · จำกัดน้ำเกลือ · dialysis ถ้าไม่ตอบสนอง"
+    },
+    {
+     "dx": "Pulmonary–renal syndrome / RPGN",
+     "clue": "Hemoptysis + Cr ขึ้นเร็ว",
+     "action": "ส่ง anti-GBM, ANCA, ANA/C3 ด่วน · pulse methylprednisolone + cyclophosphamide/rituximab · plasmapheresis (anti-GBM)"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Post-streptococcal GN (PSGN)",
+     "ruleIn": [
+      "เด็ก 5–12 ปี",
+      "หลัง strep pharyngitis 1–3 สัปดาห์ หรือ impetigo 3–6 สัปดาห์",
+      "หนังตาบวม ปัสสาวะสีโค้ก BP สูง ปัสสาวะน้อย"
+     ],
+     "ruleOut": [
+      "Hematuria เกิดพร้อมกับ URI ใน 1–3 วัน (IgA)",
+      "C3 ปกติ",
+      "C3 ต่ำนานเกิน 8 สัปดาห์ (คิด MPGN/SLE)"
+     ],
+     "tests": [
+      "UA: dysmorphic RBC, RBC cast, proteinuria น้อยกว่า 3.5 g",
+      "BUN/Cr, electrolyte",
+      "C3 ต่ำ (C4 ปกติ)",
+      "ASO/anti-DNase B สูง",
+      "Throat/skin culture"
+     ],
+     "keyFinding": "RBC cast + C3 ต่ำ + ASO สูง · biopsy (ถ้าทำ): subepithelial humps, starry sky IF",
+     "patho": [
+      "Strep group A (nephritogenic strain) → antigen ไปติดที่ glomerulus",
+      "Immune complex ใต้ epithelium (subepithelial hump)",
+      "Activate complement ทาง alternative pathway → C3 ถูกใช้ไป",
+      "Neutrophil, proliferation → GBM เสียหาย → RBC และโปรตีนรั่ว",
+      "GFR ลด → Na และน้ำคั่ง → บวม + HT"
+     ],
+     "labWhy": "C3 ต่ำเพราะ complement ถูกใช้ไปใน immune complex และกลับมาปกติใน 6–8 สัปดาห์ · RBC cast เกิดจากเม็ดเลือดแดงรั่วจาก glomerulus แล้วไปอัดใน tubule (ยืนยันว่าเลือดออกจาก glomerulus) · ASO แสดงว่าเพิ่งติดเชื้อ strep",
+     "tx": [
+      "Supportive: จำกัดเกลือและน้ำ, furosemide, ยาลด BP",
+      "Penicillin เพื่อกำจัดเชื้อ (ไม่ช่วยไตแต่ลดการแพร่)",
+      "ส่วนใหญ่หายเองในเด็ก"
+     ],
+     "drugs": [
+      "pen-gv"
+     ],
+     "refs": [
+      "b9/17",
+      "b9/16",
+      "b9/21"
+     ]
+    },
+    {
+     "dx": "IgA nephropathy / IgA vasculitis (HSP)",
+     "ruleIn": [
+      "Gross hematuria เป็นซ้ำ ๆ พร้อม URI/GI infection (1–3 วัน)",
+      "HSP: palpable purpura ที่ขา/ก้น ปวดท้อง ปวดข้อ ในเด็ก"
+     ],
+     "ruleOut": [
+      "มี latent period 2–3 สัปดาห์หลังติดเชื้อ (PSGN)",
+      "C3 ต่ำ"
+     ],
+     "tests": [
+      "UA: hematuria ± proteinuria",
+      "C3 ปกติ",
+      "Biopsy: mesangial IgA deposit"
+     ],
+     "keyFinding": "Mesangial IgA deposits + C3 ปกติ",
+     "patho": [
+      "IgA1 ที่ glycosylation ผิดปกติ → autoantibody → immune complex",
+      "สะสมใน mesangium → mesangial proliferation",
+      "การติดเชื้อที่เยื่อบุเพิ่มการสร้าง IgA → อาการกำเริบพร้อมติดเชื้อ"
+     ],
+     "labWhy": "IgA ไม่ค่อย activate classical pathway จึงมัก C3 ปกติ",
+     "tx": [
+      "ACEI/ARB ลด proteinuria",
+      "Steroid เมื่อ proteinuria มาก/ไตเสื่อม",
+      "HSP ในเด็กส่วนใหญ่หายเอง"
+     ],
+     "drugs": [
+      "endo-steroids"
+     ],
+     "refs": [
+      "b9/17",
+      "b4/17"
+     ]
+    },
+    {
+     "dx": "Rapidly progressive GN (anti-GBM / ANCA / immune complex)",
+     "ruleIn": [
+      "Cr ขึ้นเร็วในวัน–สัปดาห์",
+      "Hematuria + proteinuria",
+      "อาการระบบอื่น: ไอเป็นเลือด ไซนัส ผื่น"
+     ],
+     "ruleOut": [
+      "Cr คงที่",
+      "ไม่มี active sediment"
+     ],
+     "tests": [
+      "Anti-GBM antibody",
+      "c-ANCA (PR3) = GPA · p-ANCA (MPO) = MPA, EGPA",
+      "ANA, anti-dsDNA, C3/C4",
+      "Kidney biopsy: crescent"
+     ],
+     "keyFinding": "Crescent ใน Bowman space · IF: linear (anti-GBM), granular (immune complex), pauci-immune (ANCA)",
+     "patho": [
+      "Glomerular injury รุนแรงจน GBM ขาด",
+      "Fibrin, macrophage, parietal epithelial cell เข้ามาใน Bowman space → crescent",
+      "Anti-GBM จับ collagen type IV α3 ทั้งในไตและปอด (Goodpasture)"
+     ],
+     "labWhy": "IF แบบ linear เพราะ antibody จับ GBM ตลอดแนว · pauci-immune เพราะ ANCA กระตุ้น neutrophil โดยไม่มี immune complex สะสม",
+     "tx": [
+      "Pulse methylprednisolone + cyclophosphamide หรือ rituximab",
+      "Plasmapheresis ใน anti-GBM",
+      "Dialysis ตามข้อบ่งชี้"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "msk-mmf-aza"
+     ],
+     "refs": [
+      "b9/17",
+      "b6/19",
+      "b9/19"
+     ]
+    },
+    {
+     "dx": "Nephrotic syndrome: Minimal change disease (เด็ก)",
+     "ruleIn": [
+      "เด็ก 2–6 ปี บวมทั้งตัว",
+      "ปัสสาวะเป็นฟอง ไม่มี hematuria ไม่มี HT",
+      "เกิดหลังติดเชื้อ/vaccine/allergy"
+     ],
+     "ruleOut": [
+      "มี RBC cast, HT, Cr สูง, C3 ต่ำ (nephritic)"
+     ],
+     "tests": [
+      "UA: protein 3+–4+, oval fat body, fatty cast",
+      "UPCR > 2 (เด็ก) หรือ 24-h protein > 3.5 g (ผู้ใหญ่)",
+      "Albumin < 3 g/dL, cholesterol สูง",
+      "C3 ปกติ"
+     ],
+     "keyFinding": "Heavy proteinuria + hypoalbuminemia + hyperlipidemia + edema · EM: podocyte foot process effacement (LM ปกติ)",
+     "patho": [
+      "T-cell cytokine ทำลาย podocyte foot process",
+      "เสียประจุลบของ GBM → albumin (ประจุลบ) รั่วได้ = selective proteinuria",
+      "Albumin ต่ำ → oncotic pressure ลด → น้ำออกนอกหลอดเลือด → บวม",
+      "ตับสร้าง lipoprotein เพิ่มชดเชย → cholesterol สูง → ไขมันออกในปัสสาวะ",
+      "เสีย antithrombin III ในปัสสาวะ → hypercoagulable · เสีย IgG → ติดเชื้อง่าย"
+     ],
+     "labWhy": "ปัสสาวะเป็นฟองจากโปรตีนลดแรงตึงผิว · oval fat body = tubular cell กินไขมัน (Maltese cross ใต้ polarized light) · Ca รวมต่ำแต่ ionized ปกติเพราะ albumin ต่ำ",
+     "tx": [
+      "Prednisolone (ตอบสนองดีมาก > 90%)",
+      "จำกัดเกลือ ± diuretic",
+      "ระวังติดเชื้อ (SBP จาก pneumococcus), thrombosis",
+      "ดื้อ steroid: CNI, biopsy"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "msk-cni"
+     ],
+     "refs": [
+      "b9/18",
+      "b9/16",
+      "b9/19"
+     ]
+    },
+    {
+     "dx": "Nephrotic ผู้ใหญ่: Membranous / FSGS / Diabetic nephropathy",
+     "ruleIn": [
+      "Membranous: ผู้ใหญ่ HBV, SLE, มะเร็ง, NSAID · thrombosis (renal vein) บ่อยสุด",
+      "FSGS: HIV, heroin, อ้วน, sickle cell, คนผิวดำ",
+      "DN: DM > 10 ปี มี retinopathy ร่วม"
+     ],
+     "ruleOut": [
+      "DM ไม่มี retinopathy หรือ proteinuria เกิดเร็ว (หาสาเหตุอื่นด้วย biopsy)"
+     ],
+     "tests": [
+      "UPCR/24-h protein, albumin, lipid",
+      "Anti-PLA2R (primary membranous)",
+      "HBV, HCV, HIV, ANA",
+      "HbA1c, fundoscopy",
+      "Biopsy"
+     ],
+     "keyFinding": "Membranous: spike and dome, subepithelial deposit, anti-PLA2R · FSGS: segmental sclerosis · DN: Kimmelstiel–Wilson nodule",
+     "patho": [
+      "Membranous: antibody ต่อ PLA2R บน podocyte → subepithelial deposit → C5b-9 ทำลาย podocyte",
+      "DN: hyperglycemia → glycation ของ GBM + hyperfiltration (efferent constriction จาก Ang II) → mesangial expansion → nodule"
+     ],
+     "labWhy": "ACEI/ARB ลด proteinuria เพราะขยาย efferent arteriole ลด intraglomerular pressure",
+     "tx": [
+      "ACEI/ARB, SGLT2i (DN), คุมน้ำตาล/BP/ไขมัน",
+      "Membranous: rituximab หรือ CNI ถ้าไม่หายเอง",
+      "Anticoagulant ถ้า albumin ต่ำมาก"
+     ],
+     "drugs": [
+      "msk-cni",
+      "endo-dm"
+     ],
+     "refs": [
+      "b9/18",
+      "b9/19",
+      "b10/24"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Urinalysis + urine sediment",
+     "when": "ทุกราย",
+     "result": "RBC cast/dysmorphic RBC = glomerular (nephritic) · oval fat body/fatty cast + protein 4+ = nephrotic"
+    },
+    {
+     "test": "UPCR หรือ 24-h urine protein",
+     "when": "มี proteinuria",
+     "result": "> 3.5 g/วัน = nephrotic range"
+    },
+    {
+     "test": "BUN/Cr, electrolyte, albumin, lipid",
+     "when": "ทุกราย",
+     "result": "Albumin < 3 + cholesterol สูง = nephrotic · Cr สูงเร็ว = RPGN"
+    },
+    {
+     "test": "C3, C4",
+     "when": "Nephritic",
+     "result": "C3 ต่ำ: PSGN, MPGN, SLE (C3+C4 ต่ำ), endocarditis · C3 ปกติ: IgA, anti-GBM, ANCA"
+    },
+    {
+     "test": "ASO/anti-DNase B",
+     "when": "สงสัย PSGN",
+     "result": "สูง = เพิ่งติด strep"
+    },
+    {
+     "test": "ANA, anti-dsDNA, ANCA, anti-GBM, HBV/HCV/HIV, anti-PLA2R",
+     "when": "ผู้ใหญ่/สงสัย secondary",
+     "result": "บอกสาเหตุ"
+    },
+    {
+     "test": "Kidney biopsy (LM, IF, EM)",
+     "when": "ผู้ใหญ่ nephrotic, เด็กที่ดื้อ steroid, RPGN",
+     "result": "วินิจฉัยชนิด"
+    }
+   ],
+   "examTips": [
+    "เริ่มคำตอบด้วยการแยก syndrome ก่อน (nephritic vs nephrotic) แล้วค่อยหาโรค",
+    "เขียนเหตุผลของ C3 ต่ำ/ปกติ เพราะเป็นตัวแยกโรค nephritic ที่ดีที่สุด",
+    "ระยะเวลาหลังติดเชื้อ: 1–3 วัน = IgA · 1–3 สัปดาห์ = PSGN",
+    "อธิบายบวมใน nephrotic ด้วย Starling (oncotic ลด) + Na retention ส่วน nephritic เกิดจาก GFR ลด Na คั่ง",
+    "ภาวะแทรกซ้อนของ nephrotic: infection, thrombosis, hyperlipidemia, AKI"
+   ]
+  },
+  {
+   "id": "b9-aki",
+   "title": "ปัสสาวะออกน้อย / Creatinine สูงขึ้นเฉียบพลัน",
+   "titleEn": "Oliguria & acute kidney injury",
+   "character": {
+    "name": "น้องไตท่อตัน",
+    "concept": "ไตยืนบนสะพาน 3 ช่วง: ต้นน้ำแห้ง (prerenal) กลางน้ำท่อพัง muddy brown (intrinsic/ATN) ปลายน้ำมีเขื่อนกั้น (postrenal) ถือป้ายสายฟ้า K สูง"
+   },
+   "opening": "หญิงอายุ 72 ปี ท้องเสีย 4 วัน กินยาแก้ปวดข้อ ปัสสาวะออกน้อย อ่อนเพลีย Cr 3.4 (เดิม 1.0)",
+   "history": [
+    "Prerenal: อาเจียน ท้องเสีย กินน้อย เลือดออก เหงื่อออกมาก · HF, cirrhosis · กระหายน้ำ หน้ามืดเมื่อลุกยืน",
+    "ยา: NSAID, ACEI/ARB, diuretic (ลด GFR) · aminoglycoside, vancomycin, contrast, amphotericin (ATN) · penicillin, PPI, NSAID (AIN)",
+    "Intrinsic: BP ต่ำ/sepsis/ผ่าตัดใหญ่ (ATN) · ผื่น ไข้หลังเริ่มยา (AIN) · ปัสสาวะสีโค้ก ปวดกล้ามเนื้อ ออกกำลังหนัก/บาดเจ็บ crush (rhabdomyolysis)",
+    "Postrenal: ปัสสาวะไม่พุ่ง ขัด ต้องเบ่ง (BPH) · ปวดเอว (นิ่ว) · มะเร็งในอุ้งเชิงกราน · anticholinergic",
+    "ปริมาณปัสสาวะ: anuria สนิท (คิด obstruction ทั้งสองข้าง, vascular)",
+    "อาการ uremia: คลื่นไส้ เบื่ออาหาร คัน ซึม · อาการ hyperK: ใจสั่น อ่อนแรง",
+    "Cr เดิม, โรคไตเรื้อรัง, DM, HT"
+   ],
+   "pe": [
+    "Volume status: BP/HR นอน-ยืน, mucous membrane, skin turgor, JVP, capillary refill",
+    "Volume overload: บวม crepitation",
+    "Bladder distension (คลำ/เคาะ), ต่อมลูกหมากโต (PR)",
+    "ผื่น (AIN, vasculitis), livedo reticularis (cholesterol emboli)",
+    "Asterixis, pericardial rub (uremia)",
+    "กล้ามเนื้อกดเจ็บ (rhabdo)"
+   ],
+   "redFlags": [
+    {
+     "sign": "K > 6.5 mEq/L หรือ ECG: peaked T, PR ยาว, QRS กว้าง, sine wave",
+     "think": "Hyperkalemia ฉุกเฉิน เสี่ยงหัวใจหยุดเต้น"
+    },
+    {
+     "sign": "pH < 7.1 ที่แก้ไม่ได้",
+     "think": "Severe metabolic acidosis → dialysis"
+    },
+    {
+     "sign": "หอบ น้ำท่วมปอด ไม่ตอบสนองต่อ diuretic",
+     "think": "Volume overload → dialysis"
+    },
+    {
+     "sign": "ซึม ชัก pericardial rub",
+     "think": "Uremic encephalopathy/pericarditis → dialysis"
+    },
+    {
+     "sign": "Anuria สนิท",
+     "think": "Obstruction ทั้งสองข้าง/bladder outlet, renal artery occlusion, cortical necrosis"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Severe hyperkalemia",
+     "clue": "K > 6.5 หรือ ECG เปลี่ยน",
+     "action": "1) Stabilize membrane: 10% Ca gluconate 10 mL IV (ไม่ลด K) · 2) Shift K เข้าเซลล์: RI 10 U + 50% glucose 50 mL, salbutamol nebulize, NaHCO3 ถ้า acidosis · 3) ขับ K: furosemide, K-binding resin, dialysis"
+    },
+    {
+     "dx": "AKI ที่ต้อง dialysis ฉุกเฉิน (AEIOU)",
+     "clue": "Acidosis, Electrolyte (K), Intoxication (lithium, methanol), Overload, Uremia",
+     "action": "Hemodialysis ฉุกเฉิน"
+    },
+    {
+     "dx": "Acute urinary retention",
+     "clue": "ปวดท้องน้อย กระเพาะปัสสาวะโป่ง",
+     "action": "ใส่สาย Foley · ระวัง post-obstructive diuresis"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Prerenal AKI",
+     "ruleIn": [
+      "ขาดน้ำ/เสียเลือด/HF/cirrhosis",
+      "ใช้ NSAID หรือ ACEI/ARB",
+      "BUN:Cr > 20",
+      "ปัสสาวะเข้มข้น sediment ปกติ (hyaline cast)"
+     ],
+     "ruleOut": [
+      "Muddy brown cast",
+      "ไม่ดีขึ้นหลังให้สารน้ำ 24–72 ชม."
+     ],
+     "tests": [
+      "BUN/Cr ratio",
+      "FENa < 1% (หรือ FEurea < 35% ถ้าได้ diuretic)",
+      "Urine Na < 20, urine osm > 500",
+      "UA: bland/hyaline cast"
+     ],
+     "keyFinding": "FENa < 1% + BUN:Cr > 20 + ดีขึ้นหลังให้สารน้ำ",
+     "patho": [
+      "Renal perfusion ลด → GFR ลด",
+      "ไตปกติยังทำงาน: RAAS + ADH → ดูด Na และน้ำกลับมาก",
+      "Urea ถูกดูดกลับตามน้ำ (proximal + ADH) แต่ Cr ไม่ถูกดูดกลับ → BUN:Cr สูง",
+      "NSAID ยับยั้ง PGE2 ที่ขยาย afferent · ACEI ยับยั้ง Ang II ที่หด efferent → GFR ตกเมื่อ perfusion ต่ำ"
+     ],
+     "labWhy": "FENa ต่ำเพราะ tubule ยังดีและพยายามเก็บ Na · urine osm สูงเพราะ ADH ทำงาน",
+     "tx": [
+      "IV crystalloid ตาม volume status",
+      "หยุด NSAID, ACEI/ARB, diuretic ชั่วคราว",
+      "รักษาสาเหตุ (HF, sepsis)"
+     ],
+     "drugs": [
+      "cns-nsaids",
+      "msk-nsaid-nonsel"
+     ],
+     "refs": [
+      "b9/20",
+      "b9/7",
+      "b9/4"
+     ]
+    },
+    {
+     "dx": "Acute tubular necrosis (ATN)",
+     "ruleIn": [
+      "Prerenal นาน/BP ต่ำ/sepsis/ผ่าตัดใหญ่ (ischemic)",
+      "Aminoglycoside, contrast, amphotericin, cisplatin, myoglobin (nephrotoxic)",
+      "ไม่ดีขึ้นหลังให้สารน้ำ"
+     ],
+     "ruleOut": [
+      "FENa < 1% + sediment ปกติ (prerenal)",
+      "ผื่น ไข้ eosinophil (AIN)"
+     ],
+     "tests": [
+      "UA: muddy brown granular cast, renal tubular epithelial cell",
+      "FENa > 2%, urine Na > 40, urine osm < 350",
+      "CK, urine myoglobin (rhabdo: dipstick blood + แต่ไม่มี RBC)"
+     ],
+     "keyFinding": "Muddy brown granular cast + FENa > 2%",
+     "patho": [
+      "Ischemia/toxin → tubular epithelial cell ตาย (PCT และ thick ascending limb ไวสุด)",
+      "เซลล์หลุด → อุดท่อ (cast) → tubular pressure สูง → GFR ลด",
+      "Back-leak ของ filtrate ผ่านเยื่อบุที่เสีย",
+      "Tubule ดูด Na/น้ำกลับไม่ได้ → FENa สูง ปัสสาวะไม่เข้มข้น",
+      "ระยะ: initiation → maintenance (oliguria, K สูง) → recovery (polyuria, K ต่ำ)"
+     ],
+     "labWhy": "Muddy brown cast คือเซลล์ tubule ที่ตายแล้วอัดกันในท่อ · K สูงและ metabolic acidosis เพราะขับ K และ H ไม่ได้ · ระยะ recovery tubule ยังดูดน้ำกลับไม่ได้จึงปัสสาวะมาก",
+     "tx": [
+      "Supportive: ปรับสารน้ำ หยุดยาที่เป็นพิษต่อไต ปรับขนาดยาตาม GFR",
+      "แก้ K, acidosis",
+      "Rhabdo: IV fluid มาก ๆ",
+      "Dialysis ตาม AEIOU"
+     ],
+     "drugs": [
+      "ag",
+      "set7-hyperk-team",
+      "er-ca-bicarb"
+     ],
+     "refs": [
+      "b9/20",
+      "b9/21",
+      "b9/8",
+      "b9/10"
+     ]
+    },
+    {
+     "dx": "Acute interstitial nephritis (AIN)",
+     "ruleIn": [
+      "เริ่มยาใหม่ 1–2 สัปดาห์ (penicillin, cephalosporin, NSAID, PPI, rifampicin, sulfa, diuretic)",
+      "ไข้ ผื่น ปวดข้อ (triad ไม่ครบบ่อย)"
+     ],
+     "ruleOut": [
+      "ไม่มียาใหม่หรือการติดเชื้อ"
+     ],
+     "tests": [
+      "UA: WBC, WBC cast, sterile pyuria",
+      "Urine eosinophil",
+      "Eosinophilia ในเลือด",
+      "Biopsy: interstitial inflammation + eosinophil"
+     ],
+     "keyFinding": "WBC cast + eosinophiluria หลังเริ่มยา",
+     "patho": [
+      "ยาเป็น hapten → type IV hypersensitivity (T-cell) ใน interstitium",
+      "Inflammation/edema ของ interstitium → tubule ทำงานผิด → GFR ลด"
+     ],
+     "labWhy": "WBC cast ยืนยันว่า WBC มาจากไต ไม่ใช่กระเพาะปัสสาวะ",
+     "tx": [
+      "หยุดยาต้นเหตุ (สำคัญที่สุด)",
+      "Steroid ถ้าไม่ดีขึ้นหลังหยุดยา"
+     ],
+     "drugs": [
+      "gi-ppi",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b9/20",
+      "b9/8"
+     ]
+    },
+    {
+     "dx": "Postrenal AKI (obstruction)",
+     "ruleIn": [
+      "ชายสูงอายุ ปัสสาวะไม่พุ่ง ต้องเบ่ง (BPH)",
+      "ปวดเอว (นิ่วทั้งสองข้าง/ไตข้างเดียว)",
+      "มะเร็ง cervix/prostate/bladder",
+      "กระเพาะปัสสาวะโป่ง"
+     ],
+     "ruleOut": [
+      "Ultrasound ไม่พบ hydronephrosis และ bladder ไม่โป่ง"
+     ],
+     "tests": [
+      "Bladder scan / post-void residual",
+      "Ultrasound KUB: hydronephrosis",
+      "PSA, CT ตามสาเหตุ"
+     ],
+     "keyFinding": "Hydronephrosis สองข้างหรือ bladder distension",
+     "patho": [
+      "อุดกั้นต้องเป็นทั้งสองข้าง (หรือไตเดียว) จึงเกิด AKI",
+      "Tubular pressure สูง → ต้าน filtration → GFR ลด",
+      "อุดนาน → tubular atrophy ถาวร"
+     ],
+     "labWhy": "หลังแก้การอุดกั้นอาจเกิด post-obstructive diuresis จาก tubule ดูดน้ำกลับไม่ได้ + urea คั่งเป็น osmotic diuresis",
+     "tx": [
+      "Foley catheter (bladder outlet)",
+      "Nephrostomy/ureteric stent (ureter)",
+      "รักษาสาเหตุ: alpha-blocker/5-ARI (BPH)",
+      "ระวัง post-obstructive diuresis และ electrolyte"
+     ],
+     "drugs": [],
+     "refs": [
+      "b9/20",
+      "b9/27",
+      "b9/24"
+     ]
+    },
+    {
+     "dx": "CKD (หรือ AKI on CKD)",
+     "ruleIn": [
+      "Cr สูงมานาน > 3 เดือน, DM/HT",
+      "ไตเล็กทั้งสองข้าง",
+      "Anemia, Ca ต่ำ PO4 สูง PTH สูง"
+     ],
+     "ruleOut": [
+      "Cr เดิมปกติเมื่อไม่นาน",
+      "ไตขนาดปกติ (ยกเว้น DM, PKD, amyloid, HIV)"
+     ],
+     "tests": [
+      "Cr เดิม, eGFR trend",
+      "Ultrasound: ไตเล็ก echo เพิ่ม",
+      "CBC, Ca, PO4, PTH, HCO3"
+     ],
+     "keyFinding": "ไตเล็กสองข้าง + anemia + CKD-MBD",
+     "patho": [
+      "Nephron ลด → nephron ที่เหลือ hyperfiltration → glomerulosclerosis",
+      "EPO ลด → anemia · 1α-hydroxylase ลด → vit D ลด → Ca ต่ำ → PTH สูง · PO4 คั่ง"
+     ],
+     "labWhy": "Anemia แบบ normocytic จาก EPO ลด · PO4 สูงเพราะขับไม่ได้ กระตุ้น FGF23 และ PTH",
+     "tx": [
+      "ชะลอไตเสื่อม: ACEI/ARB, SGLT2i, คุม BP/DM",
+      "EPO + iron, phosphate binder, active vit D",
+      "เตรียม RRT"
+     ],
+     "drugs": [
+      "heme-epo",
+      "heme-iron"
+     ],
+     "refs": [
+      "b9/22",
+      "b9/15"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "BUN, Cr (เทียบค่าเดิม), electrolyte, HCO3",
+     "when": "ทุกราย",
+     "result": "BUN:Cr > 20 = prerenal · K สูง, HCO3 ต่ำ = ต้องแก้ด่วน"
+    },
+    {
+     "test": "ECG",
+     "when": "K สูงหรือยังไม่รู้ K",
+     "result": "Peaked T → PR ยาว P หาย → QRS กว้าง → sine wave"
+    },
+    {
+     "test": "UA + sediment",
+     "when": "ทุกราย",
+     "result": "Hyaline = prerenal · muddy brown = ATN · WBC cast = AIN/pyelo · RBC cast = GN"
+    },
+    {
+     "test": "FENa / FEurea",
+     "when": "Oliguria แยก prerenal กับ ATN",
+     "result": "< 1% = prerenal · > 2% = ATN"
+    },
+    {
+     "test": "Ultrasound KUB / bladder scan",
+     "when": "ทุกรายที่ไม่ชัด หรือสงสัย obstruction",
+     "result": "Hydronephrosis = postrenal · ไตเล็ก = CKD"
+    },
+    {
+     "test": "CK, urine myoglobin",
+     "when": "สงสัย rhabdomyolysis",
+     "result": "CK > 5,000 + dipstick blood บวกแต่ไม่มี RBC"
+    },
+    {
+     "test": "ABG",
+     "when": "สงสัย acidosis",
+     "result": "HAGMA จาก uremic acid คั่ง"
+    }
+   ],
+   "examTips": [
+    "แบ่ง AKI เป็น prerenal / intrinsic / postrenal ทุกครั้ง และใส่เหตุผลจากประวัติ ยา และผลปัสสาวะ",
+    "ลำดับรักษา hyperK: Ca gluconate → insulin+glucose/salbutamol → ขับออก · เขียนเหตุผลแต่ละตัว",
+    "AEIOU = ข้อบ่งชี้ dialysis ฉุกเฉิน",
+    "อธิบาย BUN:Cr > 20 ใน prerenal ด้วยการดูดกลับของ urea",
+    "อย่าลืมหยุด/ปรับยาที่เป็นพิษต่อไต (NSAID, ACEI, aminoglycoside, metformin)"
+   ]
+  },
+  {
+   "id": "b9-flank-dysuria",
+   "title": "ปวดเอว / ปัสสาวะแสบขัด / ปัสสาวะเป็นเลือด",
+   "titleEn": "Flank pain, dysuria, hematuria",
+   "character": {
+    "name": "น้องท่อไตหินแหลม",
+    "concept": "ท่อไตรูปงูมีก้อนหินแหลมติด 3 จุดคอดของท่อไต (UPJ, ข้าม iliac vessel, UVJ) ข้าง ๆ มี E. coli มีขน (fimbriae) ปีนจากกระเพาะขึ้นไปที่ไต"
+   },
+   "opening": "หญิงอายุ 28 ปี ไข้หนาวสั่น ปวดเอวขวา ปัสสาวะแสบขัด 2 วัน",
+   "history": [
+    "Dysuria, frequency, urgency, suprapubic pain (cystitis)",
+    "ไข้หนาวสั่น ปวดเอว คลื่นไส้อาเจียน (pyelonephritis)",
+    "ปวดเอวบิดเป็นพัก ๆ ร้าวไปขาหนีบ/อัณฑะ/แคม กระสับกระส่าย (renal colic)",
+    "ปัสสาวะเป็นเลือด: ช่วงไหนของการปัสสาวะ, มีลิ่มเลือด, ไม่เจ็บ (painless hematuria → มะเร็งกระเพาะปัสสาวะ)",
+    "ตกขาว/แผลอวัยวะเพศ (STI, vaginitis), เพศสัมพันธ์",
+    "ปัจจัยเสี่ยง complicated UTI: ตั้งครรภ์ DM ชาย สายสวน นิ่ว ความผิดปกติทางเดินปัสสาวะ ภูมิคุ้มกันต่ำ",
+    "ประวัตินิ่วเดิม ดื่มน้ำน้อย อาหาร (oxalate, purine), gout, ยา",
+    "ชายสูงอายุ: LUTS (ปัสสาวะไม่พุ่ง เบ่ง ไม่สุด กลางคืนบ่อย)",
+    "ประจำเดือนล่าสุด (ตั้งครรภ์ → เลือกยา, แยก ectopic)"
+   ],
+   "pe": [
+    "Vital signs (ไข้, sepsis)",
+    "CVA tenderness (pyelonephritis, นิ่ว)",
+    "Suprapubic tenderness, bladder distension",
+    "ตรวจท้องแยก appendicitis, ectopic, AAA (คนสูงอายุปวดเอว BP ต่ำ)",
+    "PR ตรวจต่อมลูกหมาก (prostatitis: กดเจ็บ บวม หยุ่น)",
+    "ตรวจภายในเมื่อมีตกขาว"
+   ],
+   "redFlags": [
+    {
+     "sign": "ไข้ + BP ต่ำ + สับสน",
+     "think": "Urosepsis"
+    },
+    {
+     "sign": "ปวดเอว + ไข้ + นิ่วอุดตัน",
+     "think": "Obstructed infected kidney (pyonephrosis) ต้องระบายด่วน"
+    },
+    {
+     "sign": "Anuria + นิ่ว",
+     "think": "นิ่วอุดทั้งสองข้างหรือไตข้างเดียว"
+    },
+    {
+     "sign": "Painless gross hematuria ในคนสูงอายุสูบบุหรี่",
+     "think": "Urothelial carcinoma"
+    },
+    {
+     "sign": "คนสูงอายุปวดเอวซ้ายเฉียบพลัน + BP ต่ำ + ก้อนเต้นในท้อง",
+     "think": "Ruptured AAA (เลียนแบบ renal colic)"
+    },
+    {
+     "sign": "UTI ในหญิงตั้งครรภ์",
+     "think": "ต้องรักษาแม้ไม่มีอาการ (asymptomatic bacteriuria) เพราะเสี่ยง pyelonephritis/คลอดก่อนกำหนด"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Urosepsis / septic shock",
+     "clue": "ไข้ BP ต่ำ lactate สูงจาก UTI",
+     "action": "Hemoculture + urine culture → IV ceftriaxone (หรือ carbapenem ถ้าเสี่ยง ESBL) ภายใน 1 ชม. · IV fluid · vasopressor"
+    },
+    {
+     "dx": "Obstructed infected kidney",
+     "clue": "Pyelonephritis + hydronephrosis จากนิ่ว",
+     "action": "Antibiotic + ระบายด่วน (percutaneous nephrostomy หรือ ureteric stent) ห้ามรอ"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Acute pyelonephritis",
+     "ruleIn": [
+      "ไข้สูงหนาวสั่น",
+      "ปวดเอว CVA tenderness",
+      "อาการ cystitis นำมาก่อน"
+     ],
+     "ruleOut": [
+      "ไม่มีไข้ ไม่มี CVA tenderness (cystitis)",
+      "UA ไม่มี pyuria"
+     ],
+     "tests": [
+      "UA: pyuria, bacteriuria, nitrite +, leukocyte esterase +, WBC cast",
+      "Urine culture ≥ 10^5 CFU/mL",
+      "CBC, Cr, hemoculture ถ้ารุนแรง",
+      "Ultrasound ถ้าไม่ดีขึ้น 48–72 ชม./สงสัย obstruction"
+     ],
+     "keyFinding": "WBC cast (ยืนยันว่าอักเสบที่ไต) + culture E. coli",
+     "patho": [
+      "E. coli จากลำไส้ (UPEC) อยู่ที่ periurethral",
+      "ท่อปัสสาวะหญิงสั้น → เชื้อขึ้นสู่กระเพาะ (ascending)",
+      "P fimbriae เกาะ uroepithelium ของไต → ขึ้นไปถึง renal pelvis/parenchyma",
+      "Neutrophil infiltration ใน interstitium → WBC cast"
+     ],
+     "labWhy": "Nitrite บวกเพราะ Enterobacteriaceae เปลี่ยน nitrate → nitrite (Enterococcus/Staph saprophyticus ให้ลบ) · leukocyte esterase มาจาก neutrophil",
+     "tx": [
+      "OPD: ciprofloxacin/levofloxacin 7 วัน หรือ ceftriaxone แล้วต่อยากิน",
+      "นอน รพ./ตั้งครรภ์: IV ceftriaxone (ห้าม FQ ในครรภ์)",
+      "ปรับตาม culture รวม 7–14 วัน"
+     ],
+     "drugs": [
+      "fq",
+      "ceph3",
+      "tmpsmx",
+      "mero-imi"
+     ],
+     "refs": [
+      "b9/23",
+      "b9/21"
+     ]
+    },
+    {
+     "dx": "Acute uncomplicated cystitis",
+     "ruleIn": [
+      "หญิงวัยเจริญพันธุ์",
+      "dysuria frequency urgency suprapubic pain",
+      "ไม่มีไข้ ไม่มีปวดเอว"
+     ],
+     "ruleOut": [
+      "ตกขาว (vaginitis/STI)",
+      "ไข้/CVA tenderness (pyelo)"
+     ],
+     "tests": [
+      "UA dipstick (nitrite, LE)",
+      "Urine culture ไม่จำเป็นใน uncomplicated ครั้งแรก"
+     ],
+     "keyFinding": "Pyuria + nitrite บวก ไม่มี WBC cast",
+     "patho": [
+      "Ascending infection เฉพาะกระเพาะปัสสาวะ (type 1 fimbriae)",
+      "S. saprophyticus ในหญิงวัยรุ่นมีเพศสัมพันธ์"
+     ],
+     "labWhy": "S. saprophyticus เป็น coagulase-negative ที่ดื้อ novobiocin และ nitrite ลบ",
+     "tx": [
+      "Nitrofurantoin 5 วัน, fosfomycin ครั้งเดียว, TMP-SMX 3 วัน",
+      "ดื่มน้ำ"
+     ],
+     "drugs": [
+      "fosfo",
+      "tmpsmx"
+     ],
+     "refs": [
+      "b9/23"
+     ]
+    },
+    {
+     "dx": "Urolithiasis (renal colic)",
+     "ruleIn": [
+      "ปวดเอวบิดเป็นพัก ๆ ร้าวขาหนีบ กระสับกระส่าย",
+      "Microscopic hematuria",
+      "ประวัตินิ่วเดิม ดื่มน้ำน้อย"
+     ],
+     "ruleOut": [
+      "ไม่มี hematuria เลย (พบได้ 10–15% แต่ต้องคิดโรคอื่น)",
+      "ปวดคงที่กดเจ็บท้อง (appendicitis/AAA)"
+     ],
+     "tests": [
+      "UA: RBC, crystal",
+      "Non-contrast CT KUB (มาตรฐาน)",
+      "Ultrasound (ตั้งครรภ์/เด็ก)",
+      "Cr, Ca, uric acid",
+      "วิเคราะห์นิ่ว"
+     ],
+     "keyFinding": "Non-contrast CT เห็นนิ่ว ± hydronephrosis",
+     "patho": [
+      "ปัสสาวะอิ่มตัวเกิน (supersaturation) → nucleation → นิ่ว",
+      "Ca oxalate พบบ่อยสุด (hypercalciuria, hyperoxaluria เช่นหลังผ่าตัดลำไส้/Crohn)",
+      "Struvite จาก urease-producing bacteria (Proteus) ปัสสาวะด่าง → staghorn",
+      "Uric acid: ปัสสาวะเป็นกรด gout เคมีบำบัด (radiolucent)",
+      "นิ่วติดจุดคอด → ท่อไตบีบตัว + capsule ไตยืด → colic"
+     ],
+     "labWhy": "Uric acid ไม่เห็นใน X-ray (radiolucent) แต่เห็นใน CT · hematuria จากนิ่วครูดเยื่อบุ · Proteus urease เปลี่ยน urea → ammonia ปัสสาวะด่าง",
+     "tx": [
+      "ยาแก้ปวด: NSAID (ดีกว่า opioid ลดการบีบท่อไต)",
+      "นิ่ว < 5–10 mm: ดื่มน้ำ + tamsulosin (medical expulsive therapy)",
+      "ใหญ่/อุดตัน/ติดเชื้อ: ESWL, ureteroscopy, PCNL, stent",
+      "ป้องกัน: ดื่มน้ำ > 2.5 L, ลดเกลือ/โปรตีนสัตว์, ไม่ต้องลด Ca, thiazide (hypercalciuria), citrate, allopurinol (uric)"
+     ],
+     "drugs": [
+      "cns-nsaids",
+      "msk-xoi"
+     ],
+     "refs": [
+      "b9/24",
+      "b9/2"
+     ]
+    },
+    {
+     "dx": "BPH / prostatitis (ชาย)",
+     "ruleIn": [
+      "ชาย > 50 ปี LUTS: ไม่พุ่ง เบ่ง ไม่สุด nocturia",
+      "Prostatitis: ไข้ ปวดฝีเย็บ PR กดเจ็บ"
+     ],
+     "ruleOut": [
+      "ต่อมลูกหมากแข็งเป็นก้อน (มะเร็ง)"
+     ],
+     "tests": [
+      "UA, Cr",
+      "PSA (หลังปรึกษา)",
+      "Post-void residual, ultrasound"
+     ],
+     "keyFinding": "Prostate โตเรียบหยุ่น + PVR สูง",
+     "patho": [
+      "DHT (จาก 5α-reductase) กระตุ้น stromal/glandular hyperplasia ที่ transition zone",
+      "กดท่อปัสสาวะ + smooth muscle tone (α1) → ปัสสาวะไม่พุ่ง → urine stasis → UTI/นิ่ว/retention"
+     ],
+     "labWhy": "มะเร็งต่อมลูกหมากมักเกิดที่ peripheral zone จึงคลำได้ทาง PR ส่วน BPH เกิด transition zone",
+     "tx": [
+      "α1-blocker (tamsulosin)",
+      "5-ARI (finasteride) ลดขนาด",
+      "TURP เมื่อมีภาวะแทรกซ้อน",
+      "Prostatitis: FQ/TMP-SMX 4–6 สัปดาห์"
+     ],
+     "drugs": [
+      "fq",
+      "tmpsmx"
+     ],
+     "refs": [
+      "b9/27"
+     ]
+    },
+    {
+     "dx": "Urothelial carcinoma / RCC",
+     "ruleIn": [
+      "Painless gross hematuria",
+      "สูบบุหรี่ สีย้อม aniline cyclophosphamide (bladder)",
+      "RCC: hematuria + ปวดเอว + ก้อน (triad), polycythemia, varicocele ซ้าย"
+     ],
+     "ruleOut": [
+      "มีการติดเชื้อที่อธิบายได้และหายหลังรักษา"
+     ],
+     "tests": [
+      "Urine cytology",
+      "CT urography",
+      "Cystoscopy + biopsy"
+     ],
+     "keyFinding": "Bladder mass บน cystoscopy · RCC: clear cell (VHL)",
+     "patho": [
+      "สารก่อมะเร็งขับทางปัสสาวะ → สัมผัส urothelium นาน",
+      "RCC: VHL mutation → HIF สะสม → VEGF/EPO เพิ่ม"
+     ],
+     "labWhy": "RCC ทำให้ polycythemia จาก EPO ectopic · varicocele ซ้ายเพราะ left gonadal vein ไหลเข้า left renal vein",
+     "tx": [
+      "TURBT ± BCG intravesical",
+      "RCC: nephrectomy, targeted therapy"
+     ],
+     "drugs": [],
+     "refs": [
+      "b9/26"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "UA dipstick + microscopy",
+     "when": "ทุกราย",
+     "result": "Nitrite +/LE + = UTI · WBC cast = pyelonephritis · RBC + crystal = นิ่ว · RBC isomorphic ไม่เจ็บ = ต้องหามะเร็ง"
+    },
+    {
+     "test": "Urine culture",
+     "when": "Pyelonephritis, complicated UTI, ตั้งครรภ์, ชาย, เป็นซ้ำ",
+     "result": "≥ 10^5 CFU/mL · ดูความไว (ESBL)"
+    },
+    {
+     "test": "CBC, Cr, hemoculture, lactate",
+     "when": "ไข้สูง/sepsis",
+     "result": "ประเมินความรุนแรง"
+    },
+    {
+     "test": "Non-contrast CT KUB",
+     "when": "สงสัยนิ่ว",
+     "result": "ขนาด ตำแหน่ง hydronephrosis"
+    },
+    {
+     "test": "Ultrasound KUB",
+     "when": "ตั้งครรภ์, pyelo ไม่ดีขึ้น 72 ชม., สงสัย obstruction/abscess",
+     "result": "Hydronephrosis, abscess"
+    },
+    {
+     "test": "Urine pregnancy test",
+     "when": "หญิงวัยเจริญพันธุ์",
+     "result": "เลือกยา ตัด ectopic"
+    }
+   ],
+   "examTips": [
+    "แยก cystitis กับ pyelonephritis ด้วยไข้ ปวดเอว CVA tenderness และ WBC cast",
+    "เลือกยาตามกลุ่ม: uncomplicated cystitis vs pyelo vs ตั้งครรภ์ (ห้าม FQ, TMP-SMX ไตรมาสแรก/ใกล้คลอด)",
+    "นิ่ว + ไข้ = ระบายด่วน (ไม่ใช่แค่ให้ antibiotic)",
+    "บอกชนิดนิ่วกับลักษณะ X-ray และวิธีป้องกันของแต่ละชนิด",
+    "Painless hematuria ในคนสูงอายุ ต้องเขียนว่าจะส่ง cystoscopy"
+   ]
+  }
+ ]
+}
