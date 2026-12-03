@@ -3499,7 +3499,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v213</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v214</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5758,10 +5758,10 @@
   var DRAFT_REGISTRY = [
     {
       key: 'babie',
-      title: 'Babie — แผนที่ระบบสืบพันธุ์ & คัพภวิทยาน้อง BABII (34 โรคภาพจำ + 3 Germ Layers · DSD · OB-GYN/STI)',
+      title: 'Babie — แผนที่ระบบสืบพันธุ์ & คัพภวิทยา + น้อง BABII ท้อง (ยาคนท้อง & โรคตอนคลอด)',
       area: 'เมนู Babie (#/babie) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่ระบบสืบพันธุ์และคัพภวิทยาสไตล์ Monument Valley / น้อง BABII (อ้างอิงเนื้อหาจริง kt-embryo 15 กล่อง + kt-repro 23 กล่อง) สลับได้ 2 มุมมอง (สืบพันธุ์ & OB-GYN ตัวโตเต็มตัว / คัพภวิทยา & ตัวอ่อนในถุงน้ำคร่ำ) + 4 เลเยอร์โครงสร้าง + 34 โรคภาพจำ SVG เฉพาะตัวแยก 5 รูปทรงกรอบ + Hover อ่านทันทีกลางจอ + Pop-up เต็มพร้อมโหมดซ่อนเฉลยและลิงก์ไปกล่อง + 3 แผนภาพรวม (3 Germ Layers & Week 1–4 · Sexual Differentiation & DSD Tree · OB-GYN & STI Quick-Compare)',
-      added: 'v209'
+      desc: '2 หน้าในปุ่มเดียว: ① แผนที่ระบบสืบพันธุ์ & คัพภวิทยา 34 โรคภาพจำ (kt-embryo + kt-repro) + 3 แผนภาพรวม ② หน้า "น้อง BABII ท้อง" รวมยาคนท้อง 24 การ์ด (ก่อนท้อง · คลอดก่อนกำหนด 24–34 wk · PIH/Eclampsia/HELLP/PPH · ยาตามอาการที่ให้ได้ · Teratogens ห้ามจ่าย) + ตัวช่วยจ่ายยาด่วน 8 อาการ + แผนภาพแยกโรคในครรภ์ & ตอนคลอด + Mini-Quiz 12 ข้อ',
+      added: 'v209 · v214'
     },
     {
       key: 'single',

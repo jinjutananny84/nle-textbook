@@ -410,5 +410,224 @@
     }
   };
 
-  window.BABIE_DATA = { ICON_INNER, CARDS, ATLAS, GERM_LAYERS, WEEK_TIMELINE, DSD_NODES, QUICK_TABS };
+  // =========================================================================
+  // PREGNANT BABII — Pregnancy Drugs & OB Pharmacology Dataset (20 Cards + 8 Symptom Pickers + 12 Quiz)
+  // =========================================================================
+  const PREG_ICONS = {
+    folic: '<path d="M18,36 C18,18 32,12 46,16 C48,32 38,46 18,46 Z" fill="#4ade80" fill-opacity="0.35" stroke="#86efac" stroke-width="2.4"/><path d="M18,46 L42,20" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/><text x="32" y="59" text-anchor="middle" font-size="8.2" fill="#fde047" font-weight="900">0.4 / 4 mg</text>',
+    ancvax: '<rect x="24" y="14" width="16" height="28" rx="4" fill="#38bdf8" fill-opacity="0.3" stroke="#7dd3fc" stroke-width="2.2"/><line x1="32" y1="8" x2="32" y2="14" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="42" x2="32" y2="52" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/><text x="32" y="32" text-anchor="middle" font-size="8" fill="#fff" font-weight="900">Tdap</text>',
+    ru486: '<circle cx="26" cy="28" r="12" fill="#f472b6" fill-opacity="0.3" stroke="#f9a8d4" stroke-width="2.4"/><path d="M36,20 L50,34 M50,20 L36,34" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/><text x="32" y="57" text-anchor="middle" font-size="8" fill="#fde047" font-weight="900">RU-486</text>',
+    steroid: '<path d="M32,12 L32,38 M32,24 C20,22 14,32 16,44 C22,48 28,44 30,38 M32,24 C44,22 50,32 48,44 C42,48 36,44 34,38" fill="#38bdf8" fill-opacity="0.28" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/><text x="32" y="59" text-anchor="middle" font-size="8" fill="#fde047" font-weight="900">BETA/DEX</text>',
+    tocolytic: '<circle cx="32" cy="28" r="16" fill="#f59e0b" fill-opacity="0.24" stroke="#fcd34d" stroke-width="2.4"/><rect x="25" y="20" width="5" height="16" rx="1.5" fill="#fde047"/><rect x="34" y="20" width="5" height="16" rx="1.5" fill="#fde047"/><text x="32" y="58" text-anchor="middle" font-size="7.8" fill="#5eead4" font-weight="900">48h PAUSE</text>',
+    indometh: '<path d="M14,22 Q32,10 50,22" fill="none" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/><path d="M16,42 Q32,32 48,42" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><line x1="32" y1="18" x2="32" y2="36" stroke="#fde047" stroke-width="4.5"/><path d="M24,22 L40,34 M40,22 L24,34" stroke="#ef4444" stroke-width="2.8"/><text x="32" y="58" text-anchor="middle" font-size="8" fill="#fca5a5" font-weight="900">&lt;32w·48h</text>',
+    mgneuro: '<circle cx="32" cy="26" r="15" fill="#a78bfa" fill-opacity="0.28" stroke="#c4b5fd" stroke-width="2.4"/><path d="M24,26 Q32,16 40,26 Q32,36 24,26 Z" fill="#5eead4" fill-opacity="0.45"/><text x="32" y="57" text-anchor="middle" font-size="7.8" fill="#fde047" font-weight="900">Mg+AMPI</text>',
+    pihdrug: '<path d="M32,48 C16,36 14,22 20,16 C25,12 31,16 32,20 C33,16 39,12 44,16 C50,22 48,36 32,48 Z" fill="#4ade80" fill-opacity="0.28" stroke="#86efac" stroke-width="2.4"/><text x="32" y="33" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="900">HMLN</text><text x="32" y="59" text-anchor="middle" font-size="7.8" fill="#fca5a5" font-weight="900">NO ACEI!</text>',
+    mgso4: '<polygon points="32,10 50,22 44,44 20,44 14,22" fill="#f59e0b" fill-opacity="0.26" stroke="#fde047" stroke-width="2.4"/><text x="32" y="31" text-anchor="middle" font-size="10" fill="#fff" font-weight="900">Mg²⁺</text><text x="32" y="58" text-anchor="middle" font-size="7.8" fill="#5eead4" font-weight="900">Ca²⁺ FIX</text>',
+    oxytocin: '<path d="M22,16 C18,32 24,42 32,46 C40,42 46,32 42,16 Z" fill="#f472b6" fill-opacity="0.32" stroke="#f9a8d4" stroke-width="2.4"/><path d="M12,28 L20,28 M44,28 L52,28" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><text x="32" y="58" text-anchor="middle" font-size="7.8" fill="#bae6fd" font-weight="900">OXY·Na⁺↓</text>',
+    pphdrug: '<path d="M32,10 C22,24 18,32 18,38 C18,46 24,50 32,50 C40,50 46,46 46,38 C46,32 42,24 32,10 Z" fill="#ef4444" fill-opacity="0.38" stroke="#fca5a5" stroke-width="2.4"/><text x="32" y="39" text-anchor="middle" font-size="9.5" fill="#fde047" font-weight="900">PPH</text>',
+    para: '<rect x="14" y="22" width="36" height="16" rx="8" fill="#4ade80" fill-opacity="0.35" stroke="#86efac" stroke-width="2.4"/><line x1="32" y1="22" x2="32" y2="38" stroke="#fff" stroke-width="2"/><text x="32" y="56" text-anchor="middle" font-size="8.2" fill="#ccfbf1" font-weight="900">PARA 1st</text>',
+    nvp: '<circle cx="32" cy="26" r="15" fill="#5eead4" fill-opacity="0.24" stroke="#99f6e4" stroke-width="2.4"/><text x="32" y="30" text-anchor="middle" font-size="11" fill="#fde047" font-weight="900">B6</text><text x="32" y="57" text-anchor="middle" font-size="8" fill="#fbcfe8" font-weight="800">NVP·GERD</text>',
+    safeabx: '<path d="M32,10 L48,18 L48,32 C48,44 32,52 32,52 C32,52 16,44 16,32 L16,18 Z" fill="#2dd4bf" fill-opacity="0.28" stroke="#5eead4" stroke-width="2.4"/><path d="M24,30 L30,36 L42,22" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    thyroid: '<path d="M16,20 C12,30 16,42 24,42 C28,42 30,34 32,34 C34,34 36,42 40,42 C48,42 52,30 48,20 C44,16 36,24 32,26 C28,24 20,16 16,20 Z" fill="#c084fc" fill-opacity="0.32" stroke="#d8b4fe" stroke-width="2.2"/><text x="32" y="58" text-anchor="middle" font-size="7.6" fill="#fde047" font-weight="900">T1:PTU→MMI</text>',
+    gdmvte: '<rect x="16" y="16" width="12" height="28" rx="4" fill="#38bdf8" fill-opacity="0.32" stroke="#7dd3fc" stroke-width="2"/><rect x="36" y="16" width="12" height="28" rx="4" fill="#fb7185" fill-opacity="0.32" stroke="#fda4af" stroke-width="2"/><text x="32" y="58" text-anchor="middle" font-size="7.6" fill="#5eead4" font-weight="900">INS·LMWH</text>',
+    vagast: '<circle cx="24" cy="28" r="10" fill="#fde047" fill-opacity="0.3" stroke="#fde047" stroke-width="2.2"/><path d="M36,20 L48,20 L48,36 L36,36 Z" fill="#4ade80" fill-opacity="0.3" stroke="#86efac" stroke-width="2.2"/><text x="32" y="57" text-anchor="middle" font-size="7.6" fill="#ccfbf1" font-weight="900">CLOTRI·ICS</text>',
+    teracv: '<circle cx="32" cy="28" r="16" fill="#ef4444" fill-opacity="0.28" stroke="#f87171" stroke-width="2.8"/><line x1="21" y1="17" x2="43" y2="39" stroke="#fde047" stroke-width="3.2"/><text x="32" y="58" text-anchor="middle" font-size="7.6" fill="#fca5a5" font-weight="900">ACEI·WARF</text>',
+    teraabx: '<circle cx="32" cy="28" r="16" fill="#ef4444" fill-opacity="0.28" stroke="#f87171" stroke-width="2.8"/><line x1="21" y1="17" x2="43" y2="39" stroke="#fde047" stroke-width="3.2"/><text x="32" y="58" text-anchor="middle" font-size="7.6" fill="#fca5a5" font-weight="900">ISO·TETRA</text>',
+    teracns: '<circle cx="32" cy="28" r="16" fill="#ef4444" fill-opacity="0.28" stroke="#f87171" stroke-width="2.8"/><line x1="21" y1="17" x2="43" y2="39" stroke="#fde047" stroke-width="3.2"/><text x="32" y="58" text-anchor="middle" font-size="7.6" fill="#fca5a5" font-weight="900">VPA·ETOH</text>',
+    preeclamp: '<path d="M12,26 C12,14 52,14 52,26 C52,40 32,50 32,50 C32,50 12,40 12,26 Z" fill="#f59e0b" fill-opacity="0.24" stroke="#fcd34d" stroke-width="2.4"/><path d="M34,16 L24,30 L32,30 L28,44 L40,27 L32,27 Z" fill="#ef4444" stroke="#fde047" stroke-width="1"/><text x="32" y="59" text-anchor="middle" font-size="7.5" fill="#fde047" font-weight="900">PE·ECL·HELLP</text>',
+    laboremerg: '<polygon points="32,10 54,48 10,48" fill="#ef4444" fill-opacity="0.26" stroke="#fca5a5" stroke-width="2.4" stroke-linejoin="round"/><line x1="32" y1="22" x2="32" y2="34" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="41" r="2.4" fill="#fde047"/><text x="32" y="59" text-anchor="middle" font-size="7.2" fill="#fca5a5" font-weight="900">TURTLE·CORD</text>',
+    postpart: '<circle cx="32" cy="28" r="16" fill="#fb923c" fill-opacity="0.26" stroke="#fed7aa" stroke-width="2.4"/><path d="M24,22 L40,22 M32,16 L32,36" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/><text x="32" y="58" text-anchor="middle" font-size="7.2" fill="#fed7aa" font-weight="900">ENDOM·MAST</text>',
+    liverpreg: '<path d="M14,34 C14,18 32,14 50,22 C52,32 42,44 26,44 C18,44 14,40 14,34 Z" fill="#f59e0b" fill-opacity="0.32" stroke="#fde047" stroke-width="2.4"/><text x="32" y="34" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="900">ICP·AFLP</text>'
+  };
+
+  // 20 High-Yield Pregnancy Drug Cards (Preconception · Preterm · PIH/Labor/PPH · Safe by Symptom · Teratogens)
+  const PREG_CARDS = [
+    // === LEFT WING (10): ♥ PRECONCEPTION (3) + ★ PRETERM LABOR (4) + ◆ PIH / LABOR / PPH (3→4) ===
+    { id:'p-folic', wing:'left', group:'pre', x:230, y:168, bx:106, by:132, icon:'folic', color:'#4ade80', exam:'77/25, NLE', ref:'#/kt-embryo/7', refLabel:'kt-embryo กล่อง 7',
+      short:'Folic Acid (0.4 / 4 mg)', sub:'ก่อนท้อง · กัน NTD 75%', title:'Folic Acid — ก่อนท้อง & ไตรมาสแรก',
+      cause:'เริ่มกินก่อนตั้งครรภ์อย่างน้อย 1 เดือน ต่อเนื่องจนครบ 12 สัปดาห์ (Neuropore ปิดวัน 25–27!)',
+      sign:'หญิงทั่วไป: 0.4 mg/day (400 mcg) ป้องกัน NTD ได้ ~75% · หญิงเสี่ยงสูง (เคยมีลูก NTD หรือกิน Valproate/Carbamazepine): 4 mg/day!',
+      trap:'ออกสอบบ่อย! ระวังหน่วย 0.4 mg = 400 mcg (ห้ามสับสน 4 mg กับ 400 mcg) · ต้องเริ่มก่อนท้องเพราะพอรู้ว่าท้อง Neuropore มักกำลังจะปิดแล้ว!' },
+    { id:'p-ancvax', wing:'left', group:'pre', x:186, y:214, bx:106, by:194, icon:'ancvax', color:'#38bdf8', exam:'ANC · NLE', ref:'#/kt-repro/17', refLabel:'kt-repro กล่อง 17',
+      short:'Iron · Ca · วัคซีนคนท้อง', sub:'Tdap · Flu ได้ / ห้าม Live!', title:'ธาตุเหล็ก · แคลเซียม & วัคซีนในคนท้อง',
+      cause:'บำรุงครรภ์: Iron (กัน Dilutional/IDA anemia), Calcium (กัน Preeclampsia), Iodine · วัคซีนส่งภูมิ IgG ข้ามรกให้ลูก',
+      sign:'ฉีดได้และควรฉีด: Tdap (ทุกท้องช่วง 27–36 wk กันไอกรนในทารก), Influenza (Inactivated), HBV · แม่ HBsAg+ → ทารกได้ HBV vaccine + HBIG ใน 12 ชม.',
+      trap:'ห้ามฉีด Live attenuated vaccine ในคนท้องเด็ดขาด! (MMR, Varicella, Live Flu) · ห้ามกิน Iron พร้อม Calcium เพราะ Calcium ขัดขวางการดูดซึมเหล็ก!' },
+    { id:'p-ru486', wing:'left', group:'pre', x:232, y:352, bx:106, by:256, icon:'ru486', color:'#f472b6', exam:'kt-embryo', ref:'#/kt-embryo/4', refLabel:'kt-embryo กล่อง 4',
+      short:'RU-486 & คุมกำเนิดหลังคลอด', sub:'PR Blocker · ให้นมไร้ E₂', title:'Mifepristone (RU-486) & Postpartum Contraception',
+      cause:'ยุติครรภ์ด้วยยา: Mifepristone (RU-486) บล็อก Progesterone receptor → เยื่อบุลอกตัว ตามด้วย Misoprostol (PGE₁) บีบมดลูก',
+      sign:'หลังคลอด/ให้นมบุตร (<6 wk): เลือก Progestin-only pill (POP), DMPA, Implant, IUD · ห้ามให้ Combined OCP ที่มี Estrogen!',
+      trap:'Estrogen ใน Combined OCP ลดปริมาณน้ำนมและเพิ่มความเสี่ยง VTE/PE หลังคลอด · จำกลไก RU-486 = Progesterone receptor antagonist!' },
+
+    // === ★ PRETERM LABOR (24–34 wk) (4) ===
+    { id:'p-steroid', wing:'left', group:'preterm', x:244, y:314, bx:106, by:318, icon:'steroid', color:'#38bdf8', exam:'74.2/24, kt-repro', ref:'#/kt-embryo/11', refLabel:'kt-embryo 11 · kt-repro 20',
+      short:'Betamethasone / Dexa', sub:'เร่งปอดลูก 24–34 wk', title:'Antenatal Corticosteroids (Preterm Labor 24–34 wk)',
+      cause:'เจ็บครรภ์คลอดก่อนกำหนด (Preterm 24–34 wk · Terminal sac 24 wk) → กระตุ้น Type II pneumocyte สร้าง Surfactant',
+      sign:'Betamethasone 12 mg IM q24h × 2 doses (หรือ Dexamethasone 6 mg IM q12h × 4 doses) · ลด RDS, Intraventricular hemorrhage (IVH), NEC และอัตราตายทารก!',
+      trap:'ออกสอบบ่อยมาก! ยาที่สำคัญที่สุดเพื่อช่วยชีวิตทารกคลอดก่อนกำหนดคือ Antenatal Betamethasone/Dexamethasone (Tocolytic ให้เพื่อ "ซื้อเวลา 48 ชม." ให้ Steroid ออกฤทธิ์)!' },
+    { id:'p-tocolytic', wing:'left', group:'preterm', x:212, y:340, bx:106, by:380, icon:'tocolytic', color:'#fcd34d', exam:'kt-repro 20', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'Nifedipine vs Atosiban', sub:'ยับยั้งคลอด 48 ชม.', title:'Tocolytics: Nifedipine · Atosiban · Terbutaline',
+      cause:'คลายกล้ามเนื้อมดลูกชั่วคราว (48 ชม.) เพื่อรอ Steroid ครบโดสหรือส่งต่อ NICU (ไม่ให้ถ้า Chorioamnionitis, Abruption, FHR แย่, ปากมดลูกเปิดมาก)',
+      sign:'Nifedipine (DHP-CCB · 1st-line กิน, ระวัง BP ต่ำ/ปวดหัว) · Atosiban (Oxytocin receptor antagonist · IV, ผลข้างเคียงน้อยสุด!) · Terbutaline (β₂-agonist · ระวังใจสั่น, น้ำท่วมปอด, น้ำตาลสูง)',
+      trap:'อาจารย์เน้นแยกให้ได้! Nifedipine = Ca²⁺ channel blocker · Atosiban = Oxytocin receptor antagonist · ห้ามให้ Nifedipine คู่กับ MgSO₄ ระวังกล้ามเนื้ออ่อนแรง/BP ตก!' },
+    { id:'p-indometh', wing:'left', group:'preterm', x:256, y:336, bx:106, by:442, icon:'indometh', color:'#ef4444', exam:'kt-embryo 10', ref:'#/kt-repro/20', refLabel:'kt-embryo 10 · kt-repro 20',
+      short:'Indomethacin (<32 wk)', sub:'ห้าม >48 ชม. → PDA ปิด!', title:'Indomethacin (NSAID Tocolytic · กับดัก PDA!)',
+      cause:'COX inhibitor ลด Prostaglandin → ยับยั้งมดลูกบีบได้ดีในครรภ์อายุ <32 สัปดาห์',
+      sign:'ใช้ได้เฉพาะ GA < 32 สัปดาห์ และห้ามใช้นานเกิน 48 ชั่วโมง! ถ้าใช้เกินต้อง US ดู Ductus arteriosus และน้ำคร่ำ',
+      trap:'ออกสอบตรง ๆ ในคลิป! Indomethacin >48 ชม. หรือ ≥32 wk → Premature closure of Ductus Arteriosus (หัวใจวายในครรภ์) + Oligohydramnios (ไตทารกขาดเลือด)!' },
+    { id:'p-mgneuro', wing:'left', group:'preterm', x:236, y:294, bx:106, by:504, icon:'mgneuro', color:'#a78bfa', exam:'kt-repro 20', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'MgSO₄ (<32w) & Ampi GBS', sub:'กันสมองพิการ · คลุม GBS', title:'MgSO₄ Neuroprotection (<32 wk) & GBS / PROM Antibiotics',
+      cause:'Preterm <32 wk เสี่ยง Cerebral palsy · PROM / Chorioamnionitis / GBS+ เสี่ยง Neonatal sepsis จาก Group B Streptococcus (GBS)',
+      sign:'① MgSO₄ IV (<32 wk ที่จะคลอดใน 24 ชม.) = ลด Cerebral palsy · ② GBS / PROM / Chorioamnionitis = Ampicillin IV (Chorio ให้ Ampicillin + Gentamicin)',
+      trap:'ออกสอบ! Chorioamnionitis / PROM เชื้อหลัก = GBS → ให้ Ampicillin · แตกต่างจาก Breast abscess หลังคลอด (S. aureus → Dicloxacillin)!' },
+
+    // === ◆ PIH · LABOR · PPH (4) ===
+    { id:'p-pihdrug', wing:'left', group:'labor', x:202, y:248, bx:106, by:564, icon:'pihdrug', color:'#4ade80', exam:'PIH · NLE', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'ยาลดความดันคนท้อง (HMLN)', sub:'Hydra·Methyl·Labe·Nife', title:'Antihypertensives in Pregnancy ("Hypertensive Moms Love Nifedipine")',
+      cause:'Chronic HTN (<20 wk) / Gestational HTN / Preeclampsia (BP ≥140/90 · Severe ≥160/110)',
+      sign:'ยาที่ปลอดภัย (H-M-L-N): Hydralazine (IV ฉุกเฉิน), Methyldopa (α₂-agonist กิน), Labetalol (α+β blocker กิน/IV), Nifedipine (CCB กิน) · ป้องกัน Preeclampsia ในกลุ่มเสี่ยงสูง = Low-dose Aspirin (81 mg เริ่ม 12–16 wk)',
+      trap:'ห้าม ACEI / ARB ในคนท้องทุกไตรมาสเด็ดขาด! (ทำให้ไตทารกไม่เจริญ → Oligohydramnios → Potter sequence + กะโหลกไม่ปิด) · ห้าม Atenolol (IUGR)!' },
+    { id:'p-mgso4', wing:'left', group:'labor', x:230, y:122, bx:158, by:132, icon:'mgso4', color:'#f59e0b', exam:'Pokedrug #70', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'MgSO₄ (กันชัก) & Ca²⁺', sub:'DTR หายก่อน · แก้ด้วย Ca²⁺', title:'Magnesium Sulfate (Preeclampsia/Eclampsia) & Toxicity',
+      cause:'ยาตัวแรก (Drug of Choice!) สำหรับป้องกันและรักษาอาการชักใน Preeclampsia with severe features / Eclampsia (ดีกว่า Diazepam/Phenytoin!)',
+      sign:'ลำดับพิษ Mg²⁺ เกิน (ตรวจทุกชม.): ① Deep tendon reflex (Patellar) หายก่อน! → ② RR <12/min → ③ Urine output <30 mL/hr → ④ Cardiac arrest',
+      trap:'ออกสอบทุกปี! อาการแรกสุดของ MgSO₄ toxicity = DTR หาย (Loss of patellar reflex) · หยุด MgSO₄ ทันที + ฉีด Antidote = 10% Calcium Gluconate IV!' },
+    { id:'p-oxytocin', wing:'left', group:'labor', x:230, y:386, bx:158, by:564, icon:'oxytocin', color:'#f472b6', exam:'Pokedrug #69', ref:'#/kt-repro/13', refLabel:'kt-repro กล่อง 13',
+      short:'Oxytocin & Prostaglandin', sub:'เร่งคลอด · ระวัง Na⁺ ต่ำ', title:'Cervical Ripening & Labor Induction (PGE₂ · Oxytocin)',
+      cause:'ปากมดลูกยังไม่สุก (Bishop score ต่ำ) → PGE₂ (Dinoprostone) หรือ PGE₁ (Misoprostol) · เร่งมดลูกบีบ → Oxytocin IV drip',
+      sign:'Oxytocin กระตุ้นมดลูกบีบเป็นจังหวะและช่วยหลั่งน้ำนม (Milk ejection) · ถ้าเคยผ่าคลอด (Previous C/S) ห้ามใช้ Misoprostol เพราะเสี่ยง Uterine rupture!',
+      trap:'กับดัก! Oxytocin โครงสร้างคล้าย ADH (Vasopressin) → ให้โดสสูง/นานเกิด Water intoxication → Hyponatremia ชักได้!' },
+    { id:'p-preeclamp', wing:'left', group:'labor', x:230, y:150, bx:158, by:194, icon:'preeclamp', color:'#f59e0b', exam:'kt-repro 20', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'Preeclampsia · Eclampsia · HELLP', sub:'แยกเกณฑ์ BP · ชัก · เกล็ดต่ำ', title:'Hypertensive Disorders of Pregnancy (Chronic · GHTN · PE · Eclampsia · HELLP)',
+      cause:'Spiral artery remodeling ผิดปกติ → รกขาดเลือด → Endothelial dysfunction · แยกด้วย GA 20 wk + Proteinuria + Severe features + ชัก',
+      sign:'Chronic (<20w) · GHTN (>20w BP≥140/90 ไร้โปรตีน) · PE (+Proteinuria) · Severe PE (≥160/110 หรือมีปวดหัว/ตามัว/จุกลิ้นปี่/Plt<100k/Cr>1.1/AST>2×) · Eclampsia (+ชัก!) · HELLP (Hemolysis + Elevated Liver + Low Platelets)',
+      trap:'Definitive treatment ของ Preeclampsia/Eclampsia/HELLP = "คลอด (Delivery)"! · กันชักด้วย MgSO₄ · ลด BP ด้วย Hydralazine/Labetalol/Nifedipine!' },
+    { id:'p-laboremerg', wing:'left', group:'labor', x:230, y:432, bx:158, by:442, icon:'laboremerg', color:'#ef4444', exam:'Labor Emergency', ref:'#/kt-repro/19', refLabel:'ภาวะฉุกเฉินตอนคลอด',
+      short:'ภาวะฉุกเฉินตอนคลอด', sub:'ไหล่ติด · สายสะดือย้อย · AFE', title:'Intrapartum Emergencies (Shoulder Dystocia · Cord Prolapse · Rupture · AFE)',
+      cause:'ภาวะฉุกเฉินระหว่างคลอดที่ต้องตัดสินใจทันที!',
+      sign:'① Shoulder dystocia: "Turtle sign" (หัวหดกลับ) → McRoberts (งอสะโพกชิดอก) + Suprapubic pressure (ห้ามกด Fundus!) ② Cord prolapse: ดันส่วนนำขึ้น + ผ่าตัดคลอดด่วน ③ Uterine rupture: เจ็บมาก ส่วนนำลอย FHR ตก ④ Amniotic fluid embolism: หอบเขียว ช็อก + DIC ทันทีตอนคลอด',
+      trap:'จำแม่น! Shoulder dystocia ทำ McRoberts + Suprapubic pressure (ห้าม Fundal pressure!) · ป้องกัน Erb palsy (C5–C6 Waiter\'s tip)!' },
+
+    // === RIGHT WING (12): ◆ PPH + Postpartum + Liver (3) + △ SAFE BY SYMPTOM (6) + □ TERATOGENS (3) ===
+    { id:'p-postpart', wing:'right', group:'labor', x:196, y:292, bx:306, by:194, icon:'postpart', color:'#fb923c', exam:'kt-repro 20', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'ติดเชื้อหลังคลอด · ฝีเต้านม', sub:'Endometritis · Dicloxacillin', title:'Postpartum Infections (Endometritis · Mastitis · Breast Abscess)',
+      cause:'Endometritis: Polymicrobial (เสี่ยงสุดใน C/S!) · Mastitis / Breast abscess: S. aureus จากหัวนมแตกขณะให้นม',
+      sign:'Endometritis: ไข้หลังคลอด มดลูกกดเจ็บ น้ำคาวปลาเหม็น → Clindamycin + Gentamicin · Mastitis/Abscess: เต้านมบวมแดงร้อนข้างเดียว → Dicloxacillin (+ I&D ถ้าเป็นฝี, ยังให้นมต่อได้!)',
+      trap:'ออกสอบ! Breast abscess หลังคลอด = S. aureus → Dicloxacillin · แยกจาก Chorioamnionitis (GBS → Ampicillin)!' },
+    { id:'p-liverpreg', wing:'right', group:'symptom', x:260, y:286, bx:306, by:256, icon:'liverpreg', color:'#fbbf24', exam:'Diseases of Preg.', ref:'#/kt-repro/13', refLabel:'โรคตับ & อาการเฉพาะครรภ์',
+      short:'ICP (คันฝ่ามือ) · AFLP', sub:'Bile acid↑ · น้ำตาลตก+DIC', title:'Pregnancy-Specific Liver Diseases (ICP vs AFLP vs HELLP)',
+      cause:'โรคตับที่เกิดเฉพาะในไตรมาส 3 ของการตั้งครรภ์ ต้องแยกให้ขาดจาก HELLP!',
+      sign:'① ICP (Intrahepatic Cholestasis of Pregnancy): คันมากฝ่ามือฝ่าเท้ากลางคืน ไม่มีผื่น Bile acid↑ → รักษาด้วย Ursodeoxycholic acid (UDCA) + คลอด 36–37 wk ② AFLP (Acute Fatty Liver of Pregnancy): คลื่นไส้ ตัวเหลือง น้ำตาลต่ำมาก (Hypoglycemia!) + DIC + ตับวาย → คลอดด่วน!',
+      trap:'แยก 3 โรคตับไตรมาส 3: คันฝ่ามือฝ่าเท้าไม่มีผื่น = ICP (UDCA) · BP สูง+เกล็ดต่ำ+เม็ดเลือดแตก = HELLP · น้ำตาลต่ำ+DIC+ตับวาย = AFLP!' },
+
+    // === RIGHT WING (10): ◆ PPH (1) + △ SAFE BY SYMPTOM (6) + □ TERATOGENS (3) ===
+    { id:'p-pphdrug', wing:'right', group:'labor', x:230, y:414, bx:306, by:564, icon:'pphdrug', color:'#ef4444', exam:'NLE (Tone)', ref:'#/kt-repro/20', refLabel:'kt-repro กล่อง 20',
+      short:'ยาห้ามเลือด PPH (4T)', sub:'Oxy · Methergin(ห้ามHT)', title:'Postpartum Hemorrhage (PPH) Uterotonics',
+      cause:'สาเหตุ PPH พบบ่อยสุด = Tone (Uterine atony · 4T: Tone, Trauma, Tissue, Thrombin) → นวดมดลูก + ให้ยาบีบมดลูกเป็นขั้น',
+      sign:'1st-line: Oxytocin IV/IM · 2nd-line: Methylergonovine (Methergin) IM, Carboprost (15-methyl PGF₂α) IM, Misoprostol (PGE₁) · เสริม Tranexamic acid (TXA) ใน 3 ชม.',
+      trap:'ออกสอบคู่ห้ามเด็ดขาด! ① Methylergonovine ห้ามในคนไข้ HTN / Preeclampsia (ความดันพุ่ง!) · ② Carboprost (PGF₂α) ห้ามในคนไข้ Asthma (หลอดลมตีบ!)!' },
+
+    // === △ SAFE DRUGS BY SYMPTOM (6) ===
+    { id:'p-para', wing:'right', group:'symptom', x:256, y:136, bx:358, by:132, icon:'para', color:'#4ade80', exam:'Safe 1st-line', ref:'#/kt-repro/13', refLabel:'ปวด · ไข้ในคนท้อง',
+      short:'ปวด / ไข้: Paracetamol', sub:'ปลอดภัยทุกไตรมาส · ไร้ NSAID', title:'ปวดหัว · ปวดตัว · มีไข้ในคนท้อง',
+      cause:'ไข้สูงไตรมาสแรกเสี่ยง NTD จึงต้องลดไข้ · แต่ห้ามใช้ NSAIDs (Ibuprofen, Naproxen, Aspirin โดสสูง) โดยเฉพาะหลัง 20–30 wk',
+      sign:'✅ 1st-line: Paracetamol (Acetaminophen) ปลอดภัยทุกไตรมาส · ไข้/ปวดรุนแรงใช้ Opioid ระยะสั้นได้ (ระวังกดหายใจทารกตอนคลอด)',
+      trap:'ห้าม NSAIDs ไตรมาส 3! เพราะปิด Ductus arteriosus ก่อนกำหนด + Oligohydramnios · (ยกเว้น Low-dose Aspirin 81 mg กัน Preeclampsia ใช้ได้!)' },
+    { id:'p-nvp', wing:'right', group:'symptom', x:208, y:268, bx:358, by:194, icon:'nvp', color:'#5eead4', exam:'NLE 25 (hCG)', ref:'#/kt-repro/13', refLabel:'แพ้ท้อง · GERD · ท้องผูก',
+      short:'แพ้ท้อง · GERD · ท้องผูก', sub:'Vit B₆ + Doxylamine', title:'อาการทางเดินอาหาร: แพ้ท้อง (NVP) · กรดไหลย้อน · ท้องผูก',
+      cause:'แพ้ท้องจาก hCG สูง (~10 wk) · GERD & ท้องผูกจาก Progesterone คลายกล้ามเนื้อเรียบ (LES หย่อน + ลำไส้บีบช้า)',
+      sign:'✅ แพ้ท้อง: 1st-line = Vitamin B₆ (Pyridoxine) ± Doxylamine → Metoclopramide / Ondansetron · ✅ GERD: Antacid, Sucralfate, Omeprazole · ✅ ท้องผูก: Fiber, Lactulose, PEG',
+      trap:'แพ้ท้องรุนแรง (Hyperemesis gravidarum) อย่าลืมให้ Thiamine (Vit B₁) ก่อนให้ Glucose กัน Wernicke encephalopathy และ US ระวัง Molar / แฝด!' },
+    { id:'p-safeabx', wing:'right', group:'symptom', x:264, y:256, bx:358, by:256, icon:'safeabx', color:'#2dd4bf', exam:'kt-repro 20', ref:'#/kt-repro/20', refLabel:'ติดเชื้อ · UTI · ฝีเต้านม',
+      short:'ยาฆ่าเชื้อที่ปลอดภัย', sub:'Pen · Ceph · Azithro · Diclox', title:'ยาปฏิชีวนะที่ปลอดภัยในคนท้อง (UTI · Chorio · ฝีเต้านม)',
+      cause:'คนท้อง GFR↑ + Ureter ขยาย (P₄) จึงเป็น Asymptomatic bacteriuria / UTI ง่าย (ต้องรักษาแม้ไม่มีอาการ กัน Pyelonephritis + Preterm!)',
+      sign:'✅ ปลอดภัย: Penicillins (Amoxicillin, Ampicillin, Dicloxacillin สำหรับฝีเต้านม S. aureus), Cephalosporins (Cephalexin, Ceftriaxone), Azithromycin, Clindamycin · UTI: Amox/Cephalexin/Nitrofurantoin (เลี่ยงใกล้คลอด)',
+      trap:'🚫 ห้ามเด็ดขาด: Tetracycline/Doxycycline (ฟันเหลือง), Fluoroquinolone (กระดูกอ่อน), Aminoglycoside (หูหนวก), TMP-SMX (ต้านโฟเลตไตรมาส 1 + Kernicterus ไตรมาส 3)!' },
+    { id:'p-thyroid', wing:'right', group:'symptom', x:230, y:228, bx:358, by:318, icon:'thyroid', color:'#c084fc', exam:'Pokedrug #73', ref:'#/kt-repro/13', refLabel:'ไทรอยด์เป็นพิษในคนท้อง',
+      short:'ไทรอยด์: T1 PTU → T2 MMI', sub:'ไตรมาส 1 PTU · 2–3 MMI', title:'Hyperthyroidism & Hypothyroidism in Pregnancy',
+      cause:'hCG สูงกระตุ้น TSH-R ได้ · Graves disease ในคนท้องต้องคุมให้ดี (กัน Thyroid storm / Preterm) · Hypothyroid ต้องเพิ่ม Levothyroxine ~30%',
+      sign:'✅ ไตรมาส 1: Propylthiouracil (PTU) (กัน Methimazole embryopathy: Aplasia cutis, Choanal/Esophageal atresia) · ✅ ไตรมาส 2–3: เปลี่ยนเป็น Methimazole (MMI) (กันตับวายจาก PTU!)',
+      trap:'ออกสอบทุกปี! จำสูตร: "ไตรมาส 1 PTU → ไตรมาส 2–3 MMI" · 🚫 ห้าม Radioactive Iodine (I¹³¹) เด็ดขาดในคนท้อง (ทำลายต่อมไทรอยด์ทารก)!' },
+    { id:'p-gdmvte', wing:'right', group:'symptom', x:264, y:366, bx:358, by:380, icon:'gdmvte', color:'#38bdf8', exam:'kt-repro 13', ref:'#/kt-repro/13', refLabel:'เบาหวาน GDM & ลิ่มเลือด VTE',
+      short:'GDM (Insulin) · VTE (LMWH)', sub:'ไม่ข้ามรก! · ห้าม Warfarin', title:'เบาหวานขณะตั้งครรภ์ (GDM) & ลิ่มเลือด (DVT/PE)',
+      cause:'hPL สูงช่วง 24–28 wk → ดื้อ Insulin (คัดกรอง GDM 50g GCT) · ครรภ์ Hypercoagulable (Factor VII–X↑, Protein S↓) เสี่ยง DVT/PE สูง',
+      sign:'✅ GDM: คุมอาหารก่อน → ถ้าไม่ลง 1st-line = Insulin (โมเลกุลใหญ่ไม่ข้ามรก!) · ✅ DVT/PE: LMWH (Enoxaparin) หรือ UFH (ไม่ข้ามรก!)',
+      trap:'🚫 ห้าม Warfarin ในคนท้อง! (ข้ามรก → Warfarin embryopathy: จมูกยุบ/กระดูกจุด + เลือดออกในสมองทารก) · 🚫 ห้าม Statin & SGLT2i!' },
+    { id:'p-vagast', wing:'right', group:'symptom', x:212, y:438, bx:358, by:442, icon:'vagast', color:'#fde047', exam:'kt-repro 15', ref:'#/kt-repro/15', refLabel:'ตกขาว · หอบหืด · แพ้/คัน',
+      short:'ตกขาว · หอบหืด · แพ้/คัน', sub:'Clotrimazole เหน็บ · ICS', title:'ตกขาว (VVC/BV) · หอบหืด (Asthma) · ภูมิแพ้ในคนท้อง',
+      cause:'ฮอร์โมนสูงทำให้เป็นเชื้อราช่องคลอด (VVC) บ่อย · หอบหืดต้องคุมให้ดี (แม่ขาดออกซิเจนอันตรายต่อลูกมากกว่ายาพ่น!)',
+      sign:'✅ ตกขาวเชื้อรา: Clotrimazole เหน็บช่องคลอด (7 วัน) · ✅ BV/Trich: Metronidazole · ✅ หอบหืด: Albuterol (SABA) + Budesonide (ICS) · ✅ แพ้/คัน: Chlorpheniramine, Loratadine, Cetirizine',
+      trap:'ห้ามกิน Fluconazole ซ้ำ/โดสสูงในคนท้อง (เสี่ยงแท้ง/หัวใจพิการ → ใช้ Clotrimazole เหน็บแทน!) · PID ในคนท้องต้อง Admit IPD (ห้ามให้ Doxycycline)!' },
+
+    // === □ TERATOGENS RED-LIST (3) ===
+    { id:'p-teracv', wing:'right', group:'tera', x:278, y:302, bx:306, by:132, icon:'teracv', color:'#ef4444', exam:'High-Yield NLE', ref:'#/kt-embryo/10', refLabel:'Teratogen หัวใจ & ความดัน',
+      short:'ห้าม! ACEI · Warfarin · Li⁺', sub:'Potter · Ebstein · จมูกยุบ', title:'Teratogens กลุ่มหัวใจ ความดัน & จิตเวช (ห้ามจ่าย!)',
+      cause:'ยาที่ข้ามรกและทำลายอวัยวะทารกอย่างรุนแรง (ออกสอบจับคู่ชื่อยา ↔ ความผิดปกติทุกปี!)',
+      sign:'🚫 ACEI/ARB → ไตฝ่อ Oligohydramnios (Potter) · 🚫 Warfarin → จมูกยุบ Stippled epiphyses · 🚫 Lithium → Ebstein anomaly (ลิ้น Tricuspid เลื่อนลง RV) · 🚫 Statin → รบกวนสร้างเยื่อหุ้มเซลล์ · 🚫 NSAIDs T3 → PDA ปิด',
+      trap:'ออกสอบซ้ำตลอด! Lithium = Ebstein anomaly (อยู่ใน kt-embryo กล่อง 10!) · ACEI/ARB = ไตทารกพัง · Warfarin → เปลี่ยนเป็น LMWH!' },
+    { id:'p-teraabx', wing:'right', group:'tera', x:286, y:342, bx:358, by:504, icon:'teraabx', color:'#f43f5e', exam:'High-Yield NLE', ref:'#/kt-repro/15', refLabel:'Teratogen ยาสิว · ยาฆ่าเชื้อ',
+      short:'ห้าม! Isotretinoin · Tetra · DES', sub:'หู/ใจพิการ · ฟันเหลือง · CA', title:'Teratogens กลุ่มสิว · ยาฆ่าเชื้อ · เคมีบำบัด',
+      cause:'ห้ามใช้เด็ดขาดในหญิงตั้งครรภ์และต้องคุมกำเนิดก่อนเริ่มยา (โดยเฉพาะ Isotretinoin ต้องคุม 2 วิธี!)',
+      sign:'🚫 Isotretinoin → หูเล็ก/ไร้หู, หัวใจพิการ, CNS · 🚫 Tetracycline/Doxy → ฟันเหลืองถาวร, กระดูกโตช้า · 🚫 Aminoglycoside → หูหนวก CN VIII · 🚫 Fluoroquinolone → กระดูกอ่อนเสีย · 🚫 Methotrexate → แท้ง/NTD · 🚫 DES → Clear cell CA ช่องคลอด',
+      trap:'ระวังกับดัก! หญิงท้องเป็น Chlamydia ห้ามให้ Doxycycline → เปลี่ยนเป็น Azithromycin แทน!' },
+    { id:'p-teracns', wing:'right', group:'tera', x:230, y:186, bx:358, by:564, icon:'teracns', color:'#fb7185', exam:'75.1/25, NLE', ref:'#/kt-embryo/7', refLabel:'Teratogen กันชัก & แอลกอฮอล์',
+      short:'ห้าม! Valproate · ETOH · Thalid.', sub:'Spina bifida · FAS · แขนกุด', title:'Teratogens กลุ่มยากันชัก & สารเสพติด',
+      cause:'ยากันชักรุ่นเก่าต้านโฟเลต → Neural tube defect สูงมาก (ถ้าจำเป็นต้องกินยากันชัก ให้ Lamotrigine/Levetiracetam + Folic acid 4 mg/day)',
+      sign:'🚫 Valproate / Carbamazepine → Spina bifida (NTD!) · 🚫 Phenytoin → ปากแหว่งเพดานโหว่ เล็บเล็ก (Fetal hydantoin) · 🚫 Alcohol → FAS (Smooth philtrum, Thin upper lip, Microcephaly, Holoprosencephaly) · 🚫 Thalidomide → Phocomelia (แขนขากุด)',
+      trap:'ออกสอบ! Valproate เสี่ยง NTD สูงสุด → ถ้าหญิงวัยเจริญพันธุ์กินยากันชัก ต้องให้ Folic acid 4 mg/day!' }
+  ];
+
+  // Quick Symptom Drug Picker (8 Common Pregnancy Scenarios)
+  const PREG_SYMPTOMS = [
+    { id:'pain', label:'ปวด / มีไข้', safe:'Paracetamol (1st-line ทุกไตรมาส)', watch:'Opioid ใช้ระยะสั้นได้ถ้าปวดรุนแรง (ระวังกดหายใจทารกตอนคลอด)', avoid:'NSAIDs (Ibuprofen, Naproxen, Indomethacin >48h/≥32w → ปิด PDA + น้ำคร่ำน้อย)' },
+    { id:'nvp', label:'แพ้ท้อง / GERD', safe:'Vitamin B₆ + Doxylamine (1st-line) · Metoclopramide · Antacid / Sucralfate / Omeprazole', watch:'Hyperemesis อย่าลืม Thiamine (Vit B₁) ก่อน Glucose กัน Wernicke!', avoid:'Ondansetron เลี่ยงช่วง <10 wk ถ้าไม่จำเป็น · ห้าม Misoprostol (บีบมดลูกแท้ง!)' },
+    { id:'htn', label:'ความดันสูง (PIH)', safe:'"Hypertensive Moms Love Nifedipine": Hydralazine · Methyldopa · Labetalol · Nifedipine · + MgSO₄ กันชัก', watch:'ตรวจพิษ MgSO₄: DTR หายก่อน → RR <12 → ปัสสาวะ <30 · แก้ด้วย 10% Ca Gluconate IV', avoid:'ACEI / ARB (ไตทารกฝ่อ Potter!) · Atenolol (IUGR) · Methylergonovine!' },
+    { id:'preterm', label:'คลอดก่อนกำหนด', safe:'① Betamethasone/Dexa (24–34w เร่งปอด) ② Nifedipine / Atosiban (ยับยั้ง 48h) ③ MgSO₄ (<32w กัน CP) ④ Ampicillin (GBS/PROM)', watch:'Indomethacin ใช้ได้เฉพาะ <32 wk และห้ามเกิน 48 ชม.! ห้าม Nifedipine คู่ MgSO₄', avoid:'ห้ามยับยั้งคลอดถ้า Chorioamnionitis, Abruption, FHR แย่, หรือปากมดลูกเปิดมาก!' },
+    { id:'thyroid', label:'ไทรอยด์เป็นพิษ', safe:'ไตรมาส 1 = PTU (Propylthiouracil) → ไตรมาส 2–3 = เปลี่ยนเป็น Methimazole (MMI)', watch:'Hypothyroid ต้องเพิ่มขนาด Levothyroxine ~30% ทันทีที่รู้ว่าท้อง', avoid:'Radioactive Iodine (I¹³¹) ห้ามเด็ดขาด! · MMI ไตรมาส 1 (Aplasia cutis)' },
+    { id:'gdm', label:'เบาหวาน / ลิ่มเลือด', safe:'เบาหวาน GDM = Insulin (1st-line ไม่ข้ามรก) · ลิ่มเลือด VTE = LMWH (Enoxaparin) / UFH (ไม่ข้ามรก)', watch:'คัดกรอง GDM ช่วง 24–28 wk (hPL พุ่งสูงทำดื้อ Insulin)', avoid:'Warfarin (ข้ามรก → จมูกยุบ/เลือดออกสมอง) · Statins · SGLT2i' },
+    { id:'uti', label:'UTI / ติดเชื้อ / ฝีเต้านม', safe:'Amoxicillin · Ampicillin (GBS/Chorio) · Cephalexin · Ceftriaxone · Azithromycin (Chlamydia) · Dicloxacillin (ฝีเต้านม)', watch:'Asymptomatic bacteriuria ในคนท้อง "ต้องรักษา" กัน Pyelonephritis & Preterm · Nitrofurantoin เลี่ยงใกล้คลอด/G6PD', avoid:'Tetracycline / Doxycycline · Fluoroquinolone · Aminoglycoside · TMP-SMX (T1 & ใกล้คลอด)' },
+    { id:'vag', label:'ตกขาว / หอบหืด / แพ้', safe:'เชื้อรา VVC = Clotrimazole เหน็บ · BV/Trich = Metronidazole · หอบหืด = Albuterol + Budesonide · แพ้ = CPM / Loratadine', watch:'หอบหืดต้องคุมให้ดี (แม่ขาดออกซิเจนอันตรายกว่ายาพ่น)', avoid:'Fluconazole กินซ้ำ/โดสสูง · Carboprost (PGF₂α) ในคนไข้หอบหืด!' }
+  ];
+
+  // 12 High-Yield Mini-Quiz Questions ("จ่ายได้ หรือ ห้ามจ่าย?")
+  const PREG_QUIZ = [
+    { q:'หญิงท้อง 30 สัปดาห์ เจ็บครรภ์คลอดก่อนกำหนด ยาที่สำคัญที่สุดเพื่อลด RDS ในทารกคือ?', opts:['Betamethasone IM', 'Indomethacin 5 วัน', 'Oxytocin IV', 'Methyldopa'], ans:0, exp:'Antenatal Betamethasone/Dexamethasone (24–34 wk) กระตุ้น Type II pneumocyte สร้าง Surfactant ลด RDS, IVH, NEC!' },
+    { q:'ใช้ Indomethacin ยับยั้งการคลอดก่อนกำหนดนานเกิน 48 ชม. หรือหลัง 32 wk เสี่ยงอะไร?', opts:['ทารกตัวเหลือง', 'Ductus arteriosus ปิดก่อนกำหนด + น้ำคร่ำน้อย', 'ทารกน้ำตาลต่ำ', 'Ebstein anomaly'], ans:1, exp:'NSAIDs ยับยั้ง PG → Premature closure of Ductus Arteriosus + Oligohydramnios!' },
+    { q:'หญิงท้อง 10 สัปดาห์ เป็น Graves disease (ไทรอยด์เป็นพิษ) ควรเลือกยาใด?', opts:['Methimazole', 'Propylthiouracil (PTU)', 'Radioactive Iodine (I¹³¹)', 'ไม่ต้องรักษา'], ans:1, exp:'ไตรมาส 1 ใช้ PTU (กัน Methimazole embryopathy: aplasia cutis) แล้วไตรมาส 2–3 ค่อยเปลี่ยนเป็น Methimazole!' },
+    { q:'หญิงตั้งครรภ์เป็น Preeclampsia และหลังคลอดเกิด PPH (Uterine atony) ห้ามให้ยาบีบมดลูกตัวใดเด็ดขาด?', opts:['Oxytocin', 'Misoprostol', 'Methylergonovine (Methergin)', 'Tranexamic acid'], ans:2, exp:'Methylergonovine หดหลอดเลือดแรง ดันความดันพุ่งสูง ห้ามใช้ใน HTN / Preeclampsia เด็ดขาด!' },
+    { q:'คนไข้ Preeclampsia ได้รับ MgSO₄ IV อาการแรกสุดที่บอกว่าเริ่มเกิด MgSO₄ toxicity คือ?', opts:['หยุดหายใจ', 'Deep tendon reflex (Patellar) หาย', 'หัวใจหยุดเต้น', 'ความดันตก'], ans:1, exp:'ลำดับพิษ Mg²⁺: DTR หายก่อน → RR <12 → ปัสสาวะ <30 → Cardiac arrest · แก้พิษด้วย 10% Calcium Gluconate IV!' },
+    { q:'หญิงท้อง 28 สัปดาห์ เป็น DVT ที่น่อง ยาต้านการแข็งตัวของเลือดที่ปลอดภัยและเป็นตัวเลือกแรกคือ?', opts:['Warfarin', 'LMWH (Enoxaparin)', 'Aspirin 325 mg', 'Rivaroxaban'], ans:1, exp:'LMWH / UFH โมเลกุลใหญ่ไม่ข้ามรก · ห้าม Warfarin เพราะข้ามรกเกิด Warfarin embryopathy และเลือดออกในสมองทารก!' },
+    { q:'หญิงท้อง 16 สัปดาห์ ตรวจพบ Chlamydia cervicitis ควรให้ยาใด?', opts:['Doxycycline 7 วัน', 'Azithromycin 1 g กินครั้งเดียว', 'Ciprofloxacin', 'Gentamicin'], ans:1, exp:'ห้าม Doxycycline/Tetracycline ในคนท้อง (ฟันเหลือง/กระดูก) → ใช้ Azithromycin แทน!' },
+    { q:'หญิงที่มีประวัติเคยคลอดลูกเป็น Spina bifida (NTD) วางแผนตั้งครรภ์ ควรกิน Folic acid ขนาดเท่าไร?', opts:['0.4 mg/day', '4 mg/day (เริ่มก่อนท้อง ≥1 เดือน)', '10 mg/day หลังรู้ว่าท้อง', 'ไม่ต้องกินถ้ากินผัก'], ans:1, exp:'หญิงทั่วไป 0.4 mg/day · หญิงเสี่ยงสูง (เคยมีลูก NTD หรือกินยากันชัก) ต้อง 4 mg/day เริ่มก่อนตั้งครรภ์!' },
+    { q:'หญิงท้อง 32 สัปดาห์ เป็น Chorioamnionitis (ไข้ มดลูกกดเจ็บ) เชื้อหลักและยาหลักคือ?', opts:['GBS → Ampicillin (+Gentamicin)', 'S. aureus → Dicloxacillin', 'Candida → Fluconazole', 'HPV → TCA'], ans:0, exp:'Chorioamnionitis / PROM กลัว GBS → Ampicillin (ส่วน S. aureus + Dicloxacillin คือ Breast abscess หลังคลอด)!' },
+    { q:'ยาลดความดันกลุ่มใด "ห้ามใช้เด็ดขาด" ในคนท้องทุกไตรมาส เพราะทำให้ไตทารกไม่เจริญ (Potter sequence)?', opts:['Methyldopa', 'Labetalol', 'Nifedipine', 'ACEI / ARB (Enalapril, Losartan)'], ans:3, exp:'จำสูตรปลอดภัย "Hypertensive Moms Love Nifedipine" · ห้าม ACEI/ARB เด็ดขาด!' },
+    { q:'Tocolytic ตัวใดออกฤทธิ์เป็น "Oxytocin receptor antagonist" และผลข้างเคียงต่อแม่น้อยที่สุด?', opts:['Nifedipine', 'Atosiban', 'Terbutaline', 'Indomethacin'], ans:1, exp:'อาจารย์เน้นแยกให้ได้ใน kt-repro กล่อง 20: Nifedipine = CCB · Atosiban = Oxytocin receptor antagonist!' },
+    { q:'หญิงท้อง 20 สัปดาห์ เป็นตกขาวคันมากเหมือนนมบูด (Candidiasis) ควรรักษาอย่างไร?', opts:['Clotrimazole เหน็บช่องคลอด', 'Fluconazole กินต่อเนื่อง 6 เดือน', 'Doxycycline กิน 14 วัน', 'ไม่ต้องรักษา'], ans:0, exp:'ในคนท้องให้ Clotrimazole เหน็บช่องคลอด (ห้ามกิน Fluconazole ซ้ำ/โดสสูงในคนท้อง)!' }
+  ];
+
+  // Dedicated Diseases of Pregnancy & Labor Comparison Map (PIH · Preeclampsia · Eclampsia · HELLP · Labor · Postpartum)
+  const PREG_DISEASES = [
+    { id:'pih', group:'htn', name:'Hypertensive Disorders (Chronic · GHTN · Preeclampsia · Eclampsia · HELLP)', color:'#f59e0b',
+      criteria:'Chronic HTN (<20w) · GHTN (>20w BP≥140/90 ไร้โปรตีน) · PE (+Proteinuria) · Severe PE (≥160/110 หรือ ปวดหัว/ตามัว/จุกลิ้นปี่/Plt<100k/Cr>1.1/AST>2×) · Eclampsia (+ชัก!) · HELLP (Hemolysis + Elevated Liver + Low Plt)',
+      rx:'กันชัก = MgSO₄ IV (พิษแรก DTR หาย → แก้ด้วย 10% Ca Gluconate) · ลด BP = Hydralazine / Labetalol / Nifedipine · ป้องกันในกลุ่มเสี่ยง = Low-dose Aspirin 81 mg (12–16w) · รักษาหายขาด = คลอด (Delivery)!',
+      trap:'ห้าม ACEI/ARB · ห้าม Methylergonovine ใน Preeclampsia · ถ้า Preeclampsia เกิด <20 wk นึกถึง Molar pregnancy!' },
+    { id:'preterm', group:'labor', name:'Preterm Labor (24–34 wk) · PROM · Chorioamnionitis', color:'#38bdf8',
+      criteria:'Preterm labor: เจ็บครรภ์จริง + ปากมดลูกเปลี่ยนก่อน 37 wk (24 wk = Terminal sac เกณฑ์รอดชีวิต) · Chorioamnionitis: ไข้ >38°C + แม่/ลูกหัวใจเร็ว + มดลูกกดเจ็บ',
+      rx:'① Antenatal Betamethasone/Dexa (24–34w เร่งปอด) ② Tocolytic 48h (Nifedipine / Atosiban · Indomethacin <32w ห้าม >48h!) ③ MgSO₄ (<32w กัน CP) ④ GBS/PROM/Chorio = Ampicillin (+Gentamicin ถ้า Chorio)',
+      trap:'ถ้าเป็น Chorioamnionitis "ห้ามยับยั้งคลอด!" ต้องให้ยาฆ่าเชื้อ + ชักนำคลอดทันที!' },
+    { id:'intrapartum', group:'labor', name:'ภาวะฉุกเฉินตอนคลอด (Shoulder Dystocia · Cord Prolapse · Uterine Rupture · AFE)', color:'#ef4444',
+      criteria:'Shoulder dystocia: Turtle sign · Cord prolapse: คลำสายสะดือในช่องคลอด FHR ตก · Uterine rupture: เคยผ่ามดลูก ปวดฉีก ส่วนนำลอย · AFE: หอบเขียว ช็อก + DIC เฉียบพลัน',
+      rx:'Shoulder: McRoberts + Suprapubic pressure (ห้ามกด Fundus!) · Cord prolapse: ดันส่วนนำขึ้น + C/S ด่วน · Rupture: ผ่าตัดฉุกเฉิน · AFE: กู้ชีพ ABC + แก้ DIC',
+      trap:'จำกฎทอง: Shoulder dystocia ห้ามกดยอดมดลูก (Fundal pressure) เพราะไหล่จะยิ่งติดและเสี่ยง Erb palsy (C5–C6)!' },
+    { id:'postpartum', group:'post', name:'ภาวะแทรกซ้อนหลังคลอด (PPH 4T · Endometritis · Mastitis/Abscess · Sheehan)', color:'#f472b6',
+      criteria:'PPH 4T: Tone (Uterine atony บ่อยสุด!), Trauma, Tissue, Thrombin · Endometritis: ไข้ + มดลูกกดเจ็บ + น้ำคาวปลาเหม็น · Breast abscess: เต้านมบวมแดงปวด (S. aureus) · Sheehan: PPH หนัก → ให้นมไม่ได้ ประจำเดือนไม่มา',
+      rx:'PPH: นวดมดลูก + Oxytocin → Methergin (ห้าม HTN!) / Carboprost (ห้าม Asthma!) / Misoprostol + TXA · Endometritis: Clindamycin + Gentamicin · Breast abscess: Dicloxacillin + I&D',
+      trap:'แยกเชื้อ: Chorioamnionitis = GBS (Ampicillin) · Breast abscess = S. aureus (Dicloxacillin)!' },
+    { id:'specific', group:'med', name:'โรคเฉพาะในคนท้อง (GDM · Hyperemesis · ICP · AFLP)', color:'#4ade80',
+      criteria:'GDM: คัดกรอง 24–28 wk (hPL ดื้อ insulin) · Hyperemesis: อาเจียนหนัก น้ำหนักลด >5% + Ketonuria · ICP: คันฝ่ามือฝ่าเท้ากลางคืนไร้ผื่น Bile acid↑ · AFLP: ตับวาย + น้ำตาลต่ำมาก + DIC ไตรมาส 3',
+      rx:'GDM: คุมอาหาร → Insulin (ไม่ข้ามรก) · Hyperemesis: IV fluid + Thiamine (B₁) ก่อน Glucose + B₆/Doxylamine · ICP: UDCA + คลอด 36–37w · AFLP: คลอดด่วน + แก้ Hypoglycemia/DIC',
+      trap:'แยก 3 โรคตับไตรมาส 3: คันฝ่ามือ = ICP · BP สูง+เกล็ดต่ำ = HELLP · น้ำตาลต่ำ+DIC = AFLP!' }
+  ];
+
+  window.BABIE_DATA = { ICON_INNER, CARDS, ATLAS, GERM_LAYERS, WEEK_TIMELINE, DSD_NODES, QUICK_TABS, PREG_ICONS, PREG_CARDS, PREG_SYMPTOMS, PREG_QUIZ, PREG_DISEASES };
 })();

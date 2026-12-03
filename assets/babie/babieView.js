@@ -18,9 +18,16 @@
     }
 
     const state = {
+      page: 'atlas', // 'atlas' | 'pregnant'
       view: 'repro',
       layers: { germ: true, anat: true, hormone: true, vessel: true },
       filter: 'all',
+      pregFilter: 'all',
+      pregSymptom: 'preterm',
+      pregDiseaseFilter: 'all',
+      quizIdx: 0,
+      quizScore: 0,
+      quizPicked: null,
       quizMode: false,
       hoveredId: null,
       germSelected: 'all',
@@ -30,11 +37,22 @@
     };
 
     const isExamCard = (c) => !!c.exam && c.exam !== 'kt-repro' && c.exam !== 'kt-embryo';
-    const iconSvg = (key, size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${D.ICON_INNER[key] || D.ICON_INNER.germ3}</svg>`;
+    const iconSvg = (key, size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${D.ICON_INNER[key] || (D.PREG_ICONS && D.PREG_ICONS[key]) || D.ICON_INNER.germ3}</svg>`;
+    const allCards = () => (D.CARDS || []).concat(D.PREG_CARDS || []);
 
     container.innerHTML = `
       <div class="bb-wrap">
         <div class="bb-shell">
+          <!-- Page Switcher: Main Atlas vs Pregnant BABII (Pregnancy Drugs & Diseases) -->
+          <div class="bb-page-switch" role="tablist">
+            <button type="button" class="bb-page-tab active" data-bb-page="atlas">
+              <span>แผนที่โรค &amp; ตัวอ่อน (34 โรค · Repro &amp; Embryo)</span>
+            </button>
+            <button type="button" class="bb-page-tab" data-bb-page="pregnant">
+              <span>น้อง BABII ท้อง · ยาคนท้อง &amp; โรคตอนคลอด (24 การ์ด + ตัวช่วยจ่ายยา + Quiz)</span>
+            </button>
+          </div>
+
           <div class="bb-topbar">
             <div class="bb-brand">
               <div class="bb-emblem" style="background:linear-gradient(135deg, rgba(163,217,156,0.32), rgba(244,114,182,0.24));border-color:rgba(163,217,156,0.65);">
@@ -71,18 +89,19 @@
             </div>
 
             <div class="bb-controls">
-              <div class="bb-seg">
+              <div class="bb-seg bb-atlas-only">
                 <button type="button" class="bb-btn is-on-teal" data-view="repro">สืบพันธุ์ &amp; OB-GYN</button>
                 <button type="button" class="bb-btn" data-view="embryo">คัพภวิทยา &amp; ตัวอ่อน</button>
               </div>
-              <button type="button" class="bb-btn is-on-teal" data-layer="germ">1.Germ/ตัวอ่อน</button>
-              <button type="button" class="bb-btn is-on-rose" data-layer="anat">2.กายวิภาค/เต้านม</button>
-              <button type="button" class="bb-btn is-on-amber" data-layer="hormone">3.ฮอร์โมน/รก</button>
-              <button type="button" class="bb-btn is-on-red" data-layer="vessel">4.หลอดเลือด/LN</button>
+              <button type="button" class="bb-btn is-on-teal bb-atlas-only" data-layer="germ">1.Germ/ตัวอ่อน</button>
+              <button type="button" class="bb-btn is-on-rose bb-atlas-only" data-layer="anat">2.กายวิภาค/เต้านม</button>
+              <button type="button" class="bb-btn is-on-amber bb-atlas-only" data-layer="hormone">3.ฮอร์โมน/รก</button>
+              <button type="button" class="bb-btn is-on-red bb-atlas-only" data-layer="vessel">4.หลอดเลือด/LN</button>
               <button type="button" class="bb-btn" id="bbQuizBtn">ซ่อนเฉลย: ปิด</button>
             </div>
           </div>
 
+          <div id="bbAtlasPage">
           <div class="bb-filters">
             <div class="bb-filter-pills" id="bbFilterBar"></div>
             <div style="font-size:11px;color:#94a3b8;">กรอบสีทอง = ออกข้อสอบ MDCU / NLE แล้ว</div>
@@ -485,6 +504,200 @@
               <div class="bb-wing-grid" id="bbRightWing"></div>
             </div>
           </div>
+          </div><!-- /#bbAtlasPage -->
+
+          <!-- ================= PAGE 2: PREGNANT BABII (ยาคนท้อง & โรคตอนคลอด) ================= -->
+          <div id="bbPregPage" style="display:none">
+            <div class="bb-filters">
+              <div class="bb-filter-pills" id="bbPregFilterBar"></div>
+              <div style="font-size:11px;color:#94a3b8;">♥ ก่อนท้อง · ★ คลอดก่อนกำหนด · ◆ PIH/คลอด/PPH · △ ยาตามอาการ · □ ห้ามจ่าย</div>
+            </div>
+
+            <div class="bb-grid">
+              <!-- Pregnant Left Wing (12) -->
+              <div>
+                <div class="bb-wing-head left"><span>♥ ก่อนท้อง · ★ คลอดก่อนกำหนด · ◆ PIH/Eclampsia/คลอด</span><span id="bbPregLeftCount"></span></div>
+                <div class="bb-wing-grid" id="bbPregLeftWing"></div>
+              </div>
+
+              <!-- Center Pregnant BABII Stage -->
+              <div class="bb-stage">
+                <div class="bb-stage-top">
+                  <span class="bb-view-tag" style="background:rgba(134,239,172,0.18);border-color:rgba(134,239,172,0.5);color:#bbf7d0;">PREGNANT BABII · ยาคนท้อง &amp; โรคตอนคลอด</span>
+                  <span class="bb-hover-lbl" id="bbPregHoverLbl">เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up</span>
+                </div>
+
+                <svg class="bb-svg" viewBox="0 0 460 630" id="bbPregSvg">
+                  <defs>
+                    <filter id="bbPGlow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="3.4" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <filter id="bbPAura" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="18" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <linearGradient id="bbPSuit" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#9ad498"/><stop offset="100%" stop-color="#6eae77"/>
+                    </linearGradient>
+                    <linearGradient id="bbPFace" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fff0f3"/><stop offset="100%" stop-color="#fce0e6"/>
+                    </linearGradient>
+                    <radialGradient id="bbPBellyGlow" cx="50%" cy="48%" r="54%">
+                      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.32"/>
+                      <stop offset="60%" stop-color="#f472b6" stop-opacity="0.22"/>
+                      <stop offset="100%" stop-color="#0b1122" stop-opacity="0.72"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Monument Valley Twinkling Stars -->
+                  <g aria-hidden="true">
+                    <path class="bb-star" d="M56,64 l2.2,5.5 5.5,2.2 -5.5,2.2 -2.2,5.5 -2.2,-5.5 -5.5,-2.2 5.5,-2.2 Z" fill="#fde047"/>
+                    <path class="bb-star" d="M404,78 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2 Z" fill="#86efac" style="animation-delay:1.1s"/>
+                    <path class="bb-star" d="M44,300 l1.8,4.2 4.2,1.8 -4.2,1.8 -1.8,4.2 -1.8,-4.2 -4.2,-1.8 4.2,-1.8 Z" fill="#f472b6" style="animation-delay:1.9s"/>
+                    <path class="bb-star" d="M416,336 l1.8,4.2 4.2,1.8 -4.2,1.8 -1.8,4.2 -1.8,-4.2 -4.2,-1.8 4.2,-1.8 Z" fill="#38bdf8" style="animation-delay:0.7s"/>
+                  </g>
+
+                  <!-- Isometric Diamond Pedestal -->
+                  <g transform="translate(0, -2)">
+                    <ellipse cx="230" cy="598" rx="98" ry="11" fill="#020617" opacity="0.58"/>
+                    <polygon points="230,556 308,582 230,608 152,582" fill="#f9a8d4" opacity="0.9"/>
+                    <polygon points="230,563 290,582 230,601 170,582" fill="#17254a"/>
+                    <polygon points="152,582 230,608 230,614 152,588" fill="#f472b6" opacity="0.82"/>
+                    <polygon points="308,582 230,608 230,614 308,588" fill="#be185d" opacity="0.82"/>
+                  </g>
+
+                  <!-- Soft Warm Maternal Aura -->
+                  <ellipse cx="234" cy="322" rx="134" ry="164" fill="#f472b6" opacity="0.16" filter="url(#bbPAura)"/>
+                  <ellipse cx="226" cy="230" rx="108" ry="120" fill="#86efac" opacity="0.14" filter="url(#bbPAura)"/>
+
+                  <!-- PREGNANT BABII CHARACTER (Adorable 3/4 Maternal Pose!) -->
+                  <g class="bb-float">
+                    <g filter="url(#bbPGlow)">
+                      <!-- Back arm & Crossbody Milk Bottle -->
+                      <path d="M172,262 C142,276 138,314 156,326 C168,334 184,322 188,302 Z" fill="url(#bbPSuit)" stroke="#dcfce7" stroke-width="1.8"/>
+                      <ellipse cx="152" cy="312" rx="16" ry="13" fill="url(#bbPFace)" stroke="#dcfce7" stroke-width="1.4"/>
+
+                      <!-- Pregnant BABII Torso with BIG ROUND PREGNANT BELLY -->
+                      <path d="M172,242 L274,242 C314,264 342,318 334,380 C328,430 296,472 266,494 L254,498 L244,468 L216,468 L206,498 C180,498 162,486 158,464 C148,386 152,292 172,242 Z"
+                            fill="url(#bbPSuit)" stroke="#dcfce7" stroke-width="2.2" stroke-linejoin="round"/>
+                      <!-- Round Cream-Pink Feet -->
+                      <ellipse cx="186" cy="512" rx="28" ry="16" fill="url(#bbPFace)" stroke="#dcfce7" stroke-width="1.8"/>
+                      <ellipse cx="268" cy="512" rx="28" ry="16" fill="url(#bbPFace)" stroke="#dcfce7" stroke-width="1.8"/>
+
+                      <!-- Cute Stickers on Onesie -->
+                      <path d="M174,362 l2.2,4.6 4.6,2.2 -4.6,2.2 -2.2,4.6 -2.2,-4.6 -4.6,-2.2 4.6,-2.2 Z" fill="#fb923c"/>
+                      <path d="M180,432 c-3,-3.6 -8,-1.4 -7,2.8 c0.8,3.6 7,7 7,7 c0,0 6.2,-3.4 7,-7 c1,-4.2 -4,-6.4 -7,-2.8 Z" fill="#60a5fa"/>
+                      <polygon points="184,282 192,282 187,290 194,290 181,302 186,292 180,292" fill="#fde047"/>
+
+                      <!-- Crossbody Strap + Green-Capped Milk Bottle -->
+                      <line x1="258" y1="246" x2="152" y2="394" stroke="#86efac" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+                      <g transform="translate(148, 404) rotate(12)">
+                        <rect x="-8" y="-4" width="16" height="22" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+                        <rect x="-9" y="-9" width="18" height="5.5" rx="2" fill="#4ade80" stroke="#16a34a" stroke-width="1"/>
+                        <path d="M-3.5,-9 L-1.5,-16 C-0.5,-17.5 0.5,-17.5 1.5,-16 L3.5,-9 Z" fill="#fef08a"/>
+                        <circle cx="0" cy="7" r="4" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+                      </g>
+
+                      <!-- GLOWING PREGNANT BELLY X-RAY WINDOW with MINI-BABII BABY INSIDE! -->
+                      <circle cx="256" cy="354" r="64" fill="url(#bbPBellyGlow)" stroke="#fde047" stroke-width="2.4" stroke-dasharray="5 3"/>
+                      <!-- Placenta Disc + Umbilical Cord -->
+                      <path d="M236,298 Q266,292 292,312" fill="none" stroke="#fb7185" stroke-width="7.5" stroke-linecap="round"/>
+                      <path d="M266,304 C272,320 264,334 256,348" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="3 2"/>
+                      <!-- Mini-BABII Curled Baby Inside the Belly -->
+                      <g transform="translate(254, 360)">
+                        <circle cx="0" cy="-14" r="21" fill="#9cd698" stroke="#dcfce7" stroke-width="1.4"/>
+                        <ellipse cx="0" cy="-13" rx="15" ry="14" fill="#fde7e9"/>
+                        <path d="M-1,-27 C-3,-22 1,-19 5,-21" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                        <polygon points="-4,-26 1,-26 -1,-22 2,-22 -4,-17 -2,-21 -5,-21" fill="#fde047"/>
+                        <circle cx="-6" cy="-13" r="2.6" fill="#1e293b"/><circle cx="-7" cy="-14" r="0.8" fill="#fff"/>
+                        <circle cx="6" cy="-13" r="2.6" fill="#1e293b"/><circle cx="5" cy="-14" r="0.8" fill="#fff"/>
+                        <circle cx="-10.5" cy="-9" r="3" fill="#f9a8d4" opacity="0.85"/>
+                        <circle cx="10.5" cy="-9" r="3" fill="#f9a8d4" opacity="0.85"/>
+                        <path d="M-3,-8 Q0,-5 3,-8" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Tiny curled green swaddle body -->
+                        <ellipse cx="-2" cy="18" rx="18" ry="14" fill="#9cd698" stroke="#dcfce7" stroke-width="1.4"/>
+                        <circle cx="10" cy="20" r="5" fill="#fde7e9"/>
+                      </g>
+                      <text x="256" y="408" text-anchor="middle" font-size="7.8" fill="#fef08a" font-weight="800">24–34 wk · Preterm / Safe Drugs</text>
+
+                      <!-- Front Chubby Hand Gently Cradling the Pregnant Belly -->
+                      <path d="M276,264 C300,276 312,306 296,324 C284,334 268,324 266,304 Z" fill="url(#bbPSuit)" stroke="#dcfce7" stroke-width="1.6"/>
+                      <ellipse cx="294" cy="316" rx="15" ry="12" fill="url(#bbPFace)" stroke="#dcfce7" stroke-width="1.4"/>
+
+                      <!-- BABII Round Hooded Head -->
+                      <circle cx="224" cy="148" r="74" fill="url(#bbPSuit)" stroke="#dcfce7" stroke-width="2.2"/>
+                      <!-- Hood Stickers -->
+                      <path d="M208,82 l2.2,4.8 4.8,2.2 -4.8,2.2 -2.2,4.8 -2.2,-4.8 -4.8,-2.2 4.8,-2.2 Z" fill="#ffffff" opacity="0.92"/>
+                      <path d="M274,95 l2.4,5 5,2.4 -5,2.4 -2.4,5 -2.4,-5 -5,-2.4 5,-2.4 Z" fill="#fb923c"/>
+                      <path d="M166,110 c-3,-3.5 -8.5,-1.5 -7.5,3 c0.8,3.8 7.5,7.5 7.5,7.5 c0,0 6.7,-3.7 7.5,-7.5 c1,-4.5 -4.5,-6.5 -7.5,-3 Z" fill="#f472b6"/>
+                      <path d="M286,158 c-2.8,-3.2 -8,-1.2 -7,2.8 c0.8,3.4 7,6.8 7,6.8 c0,0 6.2,-3.4 7,-6.8 c1,-4 -4.2,-6 -7,-2.8 Z" fill="#60a5fa"/>
+                      <!-- Face -->
+                      <ellipse cx="226" cy="152" rx="54" ry="51" fill="url(#bbPFace)" stroke="#ffffff" stroke-width="1.6"/>
+                      <!-- Curly Hair + Yellow Lightning Clip -->
+                      <path d="M224,101 C217,117 230,133 242,127 C251,122 246,111 237,115 C229,119 234,135 252,131"
+                            fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                      <polygon points="218,103 232,103 224,114 234,114 213,129 220,116 211,116"
+                               fill="#fde047" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round"/>
+                      <!-- Big Glossy Eyes + 3 Eyelashes -->
+                      <g stroke="#1e293b" stroke-width="2" stroke-linecap="round">
+                        <line x1="193" y1="144" x2="187" y2="134"/><line x1="199" y1="141" x2="198" y2="130"/><line x1="205" y1="143" x2="208" y2="133"/>
+                        <line x1="248" y1="143" x2="245" y2="133"/><line x1="254" y1="141" x2="255" y2="130"/><line x1="260" y1="144" x2="266" y2="134"/>
+                      </g>
+                      <circle cx="199" cy="153" r="9.2" fill="#1e293b"/><circle cx="196" cy="149.5" r="2.9" fill="#ffffff"/><circle cx="202" cy="156" r="1.4" fill="#ffffff"/>
+                      <circle cx="254" cy="153" r="9.2" fill="#1e293b"/><circle cx="251" cy="149.5" r="2.9" fill="#ffffff"/><circle cx="257" cy="156" r="1.4" fill="#ffffff"/>
+                      <!-- Rosy Cheeks + Pink Heart Nose + Smile -->
+                      <circle cx="184" cy="169" r="12" fill="#f9a8d4" opacity="0.82"/>
+                      <circle cx="268" cy="169" r="12" fill="#f9a8d4" opacity="0.82"/>
+                      <path d="M226,163 C223,159.5 218.5,161.5 219.8,165 C221,167.8 226,170.5 226,170.5 C226,170.5 231,167.8 232.2,165 C233.5,161.5 229,159.5 226,163 Z" fill="#f472b6"/>
+                      <path d="M218,175 Q226,185 234,175" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                    </g>
+                  </g>
+
+                  <!-- ON-BODY PREGNANCY DRUG BADGES -->
+                  <g id="bbPregPins"></g>
+                </svg>
+
+                <!-- Quick Symptom Drug Picker (Instant Safe / Watch / Avoid) -->
+                <div class="bb-sym-box">
+                  <div style="font-size:12px;font-weight:700;color:#bbf7d0;">ตัวช่วยจ่ายยาด่วน: คนท้องมีอาการนี้ → จ่ายยาอะไรดี? (กดเลือกอาการ)</div>
+                  <div class="bb-sym-pills" id="bbSymPills"></div>
+                  <div class="bb-sym-res" id="bbSymRes"></div>
+                </div>
+
+                <!-- 2 Interactive Modals for Pregnant BABII -->
+                <div class="bb-map-stack">
+                  <button type="button" class="bb-map-banner obgyn" id="bbPregDiseaseBtn">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div class="bb-chip-ic" style="border-color:rgba(251,191,36,0.6);">${iconSvg('preeclamp', 32)}</div>
+                      <div>
+                        <div style="font-size:12px;font-weight:700;color:#fef08a;">แผนภาพแยกโรคในครรภ์ &amp; ตอนคลอด (PE · Eclampsia · HELLP · Preterm · Labor · Postpartum)</div>
+                        <div style="font-size:11px;color:#cbd5e1;">แยกเกณฑ์ Chronic/GHTN/PE/Severe/Eclampsia/HELLP + คลอดก่อนกำหนด 4 ขั้น + ฉุกเฉินตอนคลอด + ICP/AFLP</div>
+                      </div>
+                    </div>
+                    <span style="font-size:12px;font-weight:700;color:#fde047;white-space:nowrap;">เปิดแผนภาพ →</span>
+                  </button>
+
+                  <button type="button" class="bb-map-banner germ" id="bbPregQuizBtn">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div class="bb-chip-ic" style="border-color:rgba(134,239,172,0.6);">${iconSvg('safeabx', 32)}</div>
+                      <div>
+                        <div style="font-size:12px;font-weight:700;color:#bbf7d0;">Mini-Quiz ทดสอบด่วน "จ่ายได้ หรือ ห้ามจ่าย?" (12 ข้อแนว NLE/Compre)</div>
+                        <div style="font-size:11px;color:#cbd5e1;">ซ้อมเลือกยาคนท้อง: Preterm Steroid · Indomethacin · PTU/MMI · MgSO₄ · Methergin · LMWH</div>
+                      </div>
+                    </div>
+                    <span style="font-size:12px;font-weight:700;color:#86efac;white-space:nowrap;">เริ่มซ้อม →</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pregnant Right Wing (12) -->
+              <div>
+                <div class="bb-wing-head right"><span>◆ PPH/หลังคลอด · △ ยาตามอาการ · □ ห้ามจ่าย Teratogen</span><span id="bbPregRightCount"></span></div>
+                <div class="bb-wing-grid" id="bbPregRightWing"></div>
+              </div>
+            </div>
+          </div><!-- /#bbPregPage -->
         </div>
       </div>
 
@@ -593,17 +806,17 @@
       return pts;
     }
 
-    // 5 Distinct SVG Frame Shapes: ♥ embryo | ◆ dsd | ★ ob | △ gyn | □ sti
+    // 5 Distinct SVG Frame Shapes: ♥ embryo/pre | ◆ dsd/labor | ★ ob/preterm | △ gyn/symptom | □ sti/tera
     function pinFrameSvg(group, bx, by, r, strokeCol, sw) {
-      if (group === 'embryo') {
+      if (group === 'embryo' || group === 'pre') {
         const s = r / 12.5;
         return `<path d="M0,12.5 C-11,5 -15,-3 -11,-9.5 C-7.5,-14.5 -1.5,-12.5 0,-7.5 C1.5,-12.5 7.5,-14.5 11,-9.5 C15,-3 11,5 0,12.5 Z" transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${s.toFixed(2)})" fill="#0b1328" stroke="${strokeCol}" stroke-width="${(sw / s).toFixed(2)}" stroke-linejoin="round"/>`;
       }
-      if (group === 'dsd') {
+      if (group === 'dsd' || group === 'labor') {
         const d = r * 1.24;
         return `<polygon points="${bx.toFixed(1)},${(by - d).toFixed(1)} ${(bx + d).toFixed(1)},${by.toFixed(1)} ${bx.toFixed(1)},${(by + d).toFixed(1)} ${(bx - d).toFixed(1)},${by.toFixed(1)}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
       }
-      if (group === 'ob') {
+      if (group === 'ob' || group === 'preterm') {
         const pts = [];
         for (let i = 0; i < 10; i++) {
           const ang = -Math.PI / 2 + (i * Math.PI) / 5;
@@ -612,14 +825,14 @@
         }
         return `<polygon points="${pts.join(' ')}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
       }
-      if (group === 'gyn') {
+      if (group === 'gyn' || group === 'symptom') {
         const d = r * 1.32;
         const p1 = `${bx.toFixed(1)},${(by - d * 1.02).toFixed(1)}`;
         const p2 = `${(bx + d * 1.02).toFixed(1)},${(by + d * 0.78).toFixed(1)}`;
         const p3 = `${(bx - d * 1.02).toFixed(1)},${(by + d * 0.78).toFixed(1)}`;
         return `<polygon points="${p1} ${p2} ${p3}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}" stroke-linejoin="round"/>`;
       }
-      // □ sti
+      // □ sti / tera
       const s = r * 1.92;
       return `<rect x="${(bx - s / 2).toFixed(1)}" y="${(by - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(r * 0.34).toFixed(1)}" fill="#0b1328" stroke="${strokeCol}" stroke-width="${sw}"/>`;
     }
@@ -688,11 +901,12 @@
     }
 
     function openCardModal(id) {
-      const idx = D.CARDS.findIndex(c => c.id === id);
-      const c = D.CARDS[idx];
+      const pool = (D.PREG_CARDS || []).some(x => x.id === id) ? D.PREG_CARDS : D.CARDS;
+      const idx = pool.findIndex(c => c.id === id);
+      const c = pool[idx];
       if (!c) return;
-      const prev = D.CARDS[(idx - 1 + D.CARDS.length) % D.CARDS.length];
-      const next = D.CARDS[(idx + 1) % D.CARDS.length];
+      const prev = pool[(idx - 1 + pool.length) % pool.length];
+      const next = pool[(idx + 1) % pool.length];
       const blur = state.quizMode ? ' bb-blur' : '';
       const isEx = isExamCard(c);
 
@@ -950,15 +1164,256 @@
       modalBg.classList.add('open');
     }
 
+    // === PREGNANT BABII RENDERERS ===
+    function getPregFiltered() {
+      const list = D.PREG_CARDS || [];
+      if (state.pregFilter === 'all') return list;
+      return list.filter(c => c.group === state.pregFilter);
+    }
+
+    function renderPregFilters() {
+      const list = D.PREG_CARDS || [];
+      const cnt = (g) => list.filter(c => c.group === g).length;
+      const filters = [
+        { k: 'all', l: `ทั้งหมด (${list.length})` },
+        { k: 'pre', l: `♥ ก่อนท้อง & ฝากครรภ์ (${cnt('pre')})` },
+        { k: 'preterm', l: `★ คลอดก่อนกำหนด (${cnt('preterm')})` },
+        { k: 'labor', l: `◆ PIH · Eclampsia · คลอด · PPH (${cnt('labor')})` },
+        { k: 'symptom', l: `△ ยาตามอาการ (${cnt('symptom')})` },
+        { k: 'tera', l: `□ ห้ามจ่าย Teratogen (${cnt('tera')})` }
+      ];
+      const bar = el('#bbPregFilterBar');
+      if (bar) bar.innerHTML = filters.map(f =>
+        `<button type="button" class="bb-pill${state.pregFilter === f.k ? ' active' : ''}" data-pfilter="${f.k}">${esc(f.l)}</button>`
+      ).join('');
+    }
+
+    function renderPregWings() {
+      const list = getPregFiltered();
+      const L = list.filter(c => c.wing === 'left');
+      const R = list.filter(c => c.wing === 'right');
+      const lw = el('#bbPregLeftWing');
+      const rw = el('#bbPregRightWing');
+      if (lw) lw.innerHTML = L.map(makeChip).join('') || '<div style="font-size:12px;color:#64748b;padding:12px;">ไม่มีรายการในตัวกรองนี้</div>';
+      if (rw) rw.innerHTML = R.map(makeChip).join('') || '<div style="font-size:12px;color:#64748b;padding:12px;">ไม่มีรายการในตัวกรองนี้</div>';
+      if (el('#bbPregLeftCount')) el('#bbPregLeftCount').textContent = L.length + ' รายการ';
+      if (el('#bbPregRightCount')) el('#bbPregRightCount').textContent = R.length + ' รายการ';
+    }
+
+    function renderPregPins() {
+      const pinsEl = el('#bbPregPins');
+      if (!pinsEl) return;
+      const shown = getPregFiltered();
+      const laid = layoutPins(shown);
+      laid.sort((a, b) => (a.c.id === state.hoveredId ? 1 : b.c.id === state.hoveredId ? -1 : 0));
+      pinsEl.innerHTML = laid.map(({ c, x: bx, y: by }) => {
+        const isHov = state.hoveredId === c.id;
+        const r = isHov ? 20.5 : 13.8;
+        const strokeCol = isHov ? '#ffffff' : (c.group === 'tera' ? '#f87171' : c.color);
+        const icR = c.group === 'symptom' ? r * 0.62 : (c.group === 'preterm' || c.group === 'pre') ? r * 0.68 : c.group === 'labor' ? r * 0.74 : r - 2.4;
+        const icY = c.group === 'symptom' ? by + r * 0.14 : c.group === 'pre' ? by - r * 0.06 : by;
+        const inner = (D.PREG_ICONS && D.PREG_ICONS[c.icon]) || D.ICON_INNER.germ3;
+        return `
+          <g class="bb-body-badge" data-card="${esc(c.id)}" opacity="${isHov ? 1 : 0.96}">
+            <line x1="${c.x}" y1="${c.y}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${strokeCol}" stroke-width="${isHov ? 2.2 : 1.05}" stroke-dasharray="2.5 2.5" opacity="${isHov ? 0.96 : 0.56}"/>
+            <circle cx="${c.x}" cy="${c.y}" r="${isHov ? 4.4 : 2.6}" fill="${strokeCol}"/>
+            ${pinFrameSvg(c.group, bx, by, r, strokeCol, isHov ? 2.4 : 1.65)}
+            <svg x="${(bx - icR).toFixed(1)}" y="${(icY - icR).toFixed(1)}" width="${(icR * 2).toFixed(1)}" height="${(icR * 2).toFixed(1)}" viewBox="0 0 64 64">
+              ${inner}
+            </svg>
+            ${isHov ? `<rect x="${(bx - 64).toFixed(1)}" y="${(by + r + 4).toFixed(1)}" width="128" height="18" rx="5" fill="#091024" stroke="${strokeCol}" stroke-width="1"/><text x="${bx.toFixed(1)}" y="${(by + r + 16).toFixed(1)}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffffff">${esc(c.short)}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+    }
+
+    function renderSymptomPicker() {
+      const syms = D.PREG_SYMPTOMS || [];
+      const pillsEl = el('#bbSymPills');
+      const resEl = el('#bbSymRes');
+      if (!pillsEl || !resEl || !syms.length) return;
+      pillsEl.innerHTML = syms.map(s =>
+        `<button type="button" class="bb-pill${state.pregSymptom === s.id ? ' active' : ''}" data-psym="${esc(s.id)}">${esc(s.label)}</button>`
+      ).join('');
+      const cur = syms.find(s => s.id === state.pregSymptom) || syms[0];
+      const blur = state.quizMode ? ' bb-blur' : '';
+      resEl.innerHTML = `
+        <div class="bb-sym-row safe"><strong>✅ ยาที่จ่ายได้ (1st-line):</strong> <span class="bb-rev${blur}">${esc(cur.safe)}</span></div>
+        <div class="bb-sym-row watch"><strong>⚠️ ข้อควรระวัง / จุดสอบ:</strong> <span class="bb-rev${blur}">${esc(cur.watch)}</span></div>
+        <div class="bb-sym-row avoid"><strong>🚫 ห้ามจ่ายเด็ดขาด:</strong> <span class="bb-rev${blur}">${esc(cur.avoid)}</span></div>
+      `;
+    }
+
+    function openPregDiseaseModal() {
+      const list = D.PREG_DISEASES || [];
+      const f = state.pregDiseaseFilter;
+      const shown = f === 'all' ? list : list.filter(x => x.group === f);
+      const blur = state.quizMode ? ' bb-blur' : '';
+      modalBox.innerHTML = `
+        <button type="button" class="bb-close" id="bbCloseBtn">✕</button>
+        <div style="padding-right:36px;padding-bottom:10px;border-bottom:1px solid rgba(251,191,36,0.3);">
+          <span class="bb-badge amber">DISEASES OF PREGNANCY &amp; LABOR MAP</span>
+          <h2 style="margin:6px 0 0;font-size:1.1rem;color:#fff;">แยกโรคในครรภ์ &amp; ตอนคลอด (PE · Eclampsia · HELLP · Preterm · ฉุกเฉินตอนคลอด · Postpartum)</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+          <button type="button" class="bb-pill${f === 'all' ? ' active' : ''}" data-pdisease="all">ทั้งหมด (5 กลุ่ม)</button>
+          <button type="button" class="bb-pill${f === 'htn' ? ' active' : ''}" data-pdisease="htn">PIH · PE · Eclampsia · HELLP</button>
+          <button type="button" class="bb-pill${f === 'labor' ? ' active' : ''}" data-pdisease="labor">Preterm &amp; ฉุกเฉินตอนคลอด</button>
+          <button type="button" class="bb-pill${f === 'post' ? ' active' : ''}" data-pdisease="post">หลังคลอด (PPH · ติดเชื้อ)</button>
+          <button type="button" class="bb-pill${f === 'med' ? ' active' : ''}" data-pdisease="med">โรคเฉพาะครรภ์ (GDM · ICP · AFLP)</button>
+        </div>
+        <div>
+          ${shown.map(d => `
+            <div class="bb-map-card gold" style="border-left:4px solid ${d.color};">
+              <strong style="color:#fff;font-size:13px;">${esc(d.name)}</strong>
+              <div style="color:#ccfbf1;margin-top:4px;"><strong>เกณฑ์แยกโรค:</strong> ${esc(d.criteria)}</div>
+              <div class="bb-rev${blur}" style="color:#e2e8f0;margin-top:4px;"><strong>การรักษา &amp; ยาหลัก:</strong> ${esc(d.rx)}</div>
+              <div class="bb-rev${blur}" style="color:#fef08a;margin-top:4px;"><strong>กับดักข้อสอบ:</strong> ${esc(d.trap)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      modalBg.classList.add('open');
+    }
+
+    function openPregQuizModal() {
+      const qs = D.PREG_QUIZ || [];
+      if (!qs.length) return;
+      const done = state.quizIdx >= qs.length;
+      if (done) {
+        modalBox.innerHTML = `
+          <button type="button" class="bb-close" id="bbCloseBtn">✕</button>
+          <div style="text-align:center;padding:18px 8px;">
+            <span class="bb-badge">PREGNANT BABII MINI-QUIZ</span>
+            <h2 style="margin:12px 0 6px;color:#fff;">ทำครบ ${qs.length} ข้อแล้ว!</h2>
+            <div style="font-size:2rem;font-weight:800;color:#86efac;">${state.quizScore} / ${qs.length} คะแนน</div>
+            <p style="color:#cbd5e1;font-size:13px;">ทวนซ้ำได้ตลอดจนจำแม่นทุกตัวก่อนเข้าห้องสอบ!</p>
+            <button type="button" class="bb-btn is-on-teal" data-qreset="1" style="margin-top:8px;padding:8px 18px;">เริ่มทำใหม่ →</button>
+          </div>
+        `;
+        modalBg.classList.add('open');
+        return;
+      }
+      const cur = qs[state.quizIdx];
+      const picked = state.quizPicked;
+      modalBox.innerHTML = `
+        <button type="button" class="bb-close" id="bbCloseBtn">✕</button>
+        <div style="padding-right:36px;padding-bottom:10px;border-bottom:1px solid rgba(134,239,172,0.3);">
+          <span class="bb-badge">MINI-QUIZ · ข้อ ${state.quizIdx + 1} / ${qs.length} · คะแนน ${state.quizScore}</span>
+          <h2 style="margin:8px 0 0;font-size:1.05rem;color:#fff;line-height:1.45;">${esc(cur.q)}</h2>
+        </div>
+        <div style="margin-top:10px;">
+          ${cur.opts.map((opt, idx) => {
+            let cls = '';
+            if (picked !== null) {
+              if (idx === cur.ans) cls = ' is-right';
+              else if (idx === picked) cls = ' is-wrong';
+            }
+            return `<button type="button" class="bb-quiz-opt${cls}" data-qopt="${idx}" ${picked !== null ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${esc(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${picked !== null ? `
+          <div class="bb-card-sec ${picked === cur.ans ? 'sign' : 'trap'}" style="margin-top:12px;">
+            <div class="bb-sec-lbl" style="color:${picked === cur.ans ? '#86efac' : '#fde047'};">${picked === cur.ans ? '✅ ถูกต้อง!' : '❌ ยังไม่ใช่ — จำจุดนี้ไว้!'}</div>
+            <div>${esc(cur.exp)}</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+            <button type="button" class="bb-btn is-on-teal" data-qnext="1">${state.quizIdx + 1 < qs.length ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน →'}</button>
+          </div>
+        ` : ''}
+      `;
+      modalBg.classList.add('open');
+    }
+
+    function syncPageDom() {
+      const isPreg = state.page === 'pregnant';
+      el('#bbAtlasPage').style.display = isPreg ? 'none' : '';
+      el('#bbPregPage').style.display = isPreg ? '' : 'none';
+      container.querySelectorAll('.bb-atlas-only').forEach(x => x.style.display = isPreg ? 'none' : '');
+      container.querySelectorAll('[data-bb-page]').forEach(b => b.classList.toggle('active', b.dataset.bbPage === state.page));
+    }
+
     function renderAll() {
+      syncPageDom();
       renderFilters();
       renderWings();
       renderBodyPins();
       renderAtlas();
+      renderPregFilters();
+      renderPregWings();
+      renderPregPins();
+      renderSymptomPicker();
     }
 
     // Event Delegation
     container.addEventListener('click', (e) => {
+      const pTab = e.target.closest('[data-bb-page]');
+      if (pTab) {
+        state.page = pTab.dataset.bbPage;
+        state.hoveredId = null;
+        hideHoverCard();
+        renderAll();
+        return;
+      }
+
+      const pfBtn = e.target.closest('[data-pfilter]');
+      if (pfBtn) {
+        state.pregFilter = pfBtn.dataset.pfilter;
+        renderPregFilters();
+        renderPregWings();
+        renderPregPins();
+        return;
+      }
+
+      const psBtn = e.target.closest('[data-psym]');
+      if (psBtn) {
+        state.pregSymptom = psBtn.dataset.psym;
+        renderSymptomPicker();
+        return;
+      }
+
+      if (e.target.closest('#bbPregDiseaseBtn')) {
+        state.pregDiseaseFilter = 'all';
+        openPregDiseaseModal();
+        return;
+      }
+
+      const pdBtn = e.target.closest('[data-pdisease]');
+      if (pdBtn) {
+        state.pregDiseaseFilter = pdBtn.dataset.pdisease;
+        openPregDiseaseModal();
+        return;
+      }
+
+      if (e.target.closest('#bbPregQuizBtn')) {
+        openPregQuizModal();
+        return;
+      }
+
+      const qOpt = e.target.closest('[data-qopt]');
+      if (qOpt && state.quizPicked === null) {
+        const pick = parseInt(qOpt.dataset.qopt, 10);
+        state.quizPicked = pick;
+        if (pick === D.PREG_QUIZ[state.quizIdx].ans) state.quizScore++;
+        openPregQuizModal();
+        return;
+      }
+
+      if (e.target.closest('[data-qnext]')) {
+        state.quizIdx++;
+        state.quizPicked = null;
+        openPregQuizModal();
+        return;
+      }
+
+      if (e.target.closest('[data-qreset]')) {
+        state.quizIdx = 0;
+        state.quizScore = 0;
+        state.quizPicked = null;
+        openPregQuizModal();
+        return;
+      }
+
       const vBtn = e.target.closest('[data-view]');
       if (vBtn) {
         state.view = vBtn.dataset.view;
@@ -987,6 +1442,7 @@
         const b = el('#bbQuizBtn');
         b.textContent = state.quizMode ? 'ซ่อนเฉลย: เปิด' : 'ซ่อนเฉลย: ปิด';
         b.classList.toggle('is-on-amber', state.quizMode);
+        renderSymptomPicker();
         return;
       }
 
@@ -1070,9 +1526,12 @@
       const id = cardEl ? cardEl.dataset.card : null;
       if (id !== state.hoveredId) {
         state.hoveredId = id;
-        const c = D.CARDS.find(x => x.id === id);
-        el('#bbHoverLbl').textContent = c ? `${c.short} · ${c.sub}` : 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
-        renderBodyPins();
+        const c = allCards().find(x => x.id === id);
+        const lbl = c ? `${c.short} · ${c.sub}` : 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
+        if (el('#bbHoverLbl')) el('#bbHoverLbl').textContent = lbl;
+        if (el('#bbPregHoverLbl')) el('#bbPregHoverLbl').textContent = lbl;
+        if (state.page === 'pregnant') renderPregPins();
+        else renderBodyPins();
         container.querySelectorAll('.bb-chip').forEach(ch => ch.classList.toggle('is-hovered', ch.dataset.card === id));
         if (c) showHoverCard(c);
         else hideHoverCard();
@@ -1082,9 +1541,11 @@
     container.addEventListener('mouseleave', () => {
       state.hoveredId = null;
       hideHoverCard();
-      el('#bbHoverLbl').textContent = 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
+      if (el('#bbHoverLbl')) el('#bbHoverLbl').textContent = 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
+      if (el('#bbPregHoverLbl')) el('#bbPregHoverLbl').textContent = 'เลื่อนเมาส์แตะไอคอนเพื่ออ่านทันที · คลิกเพื่อเปิด Pop-up';
       container.querySelectorAll('.bb-chip.is-hovered').forEach(ch => ch.classList.remove('is-hovered'));
-      renderBodyPins();
+      if (state.page === 'pregnant') renderPregPins();
+      else renderBodyPins();
     });
 
     // ESC key closes modal
