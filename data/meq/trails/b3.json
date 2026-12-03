@@ -1,0 +1,932 @@
+{
+ "system": "b3",
+ "systemName": "Nervous system",
+ "trails": [
+  {
+   "id": "b3-weakness",
+   "title": "แขนขาอ่อนแรง (หาตำแหน่งรอยโรค)",
+   "titleEn": "Weakness & localization",
+   "character": {
+    "name": "น้องสายไฟประสาท",
+    "concept": "สายไฟยาวจากสมองลงถึงกล้ามเนื้อ มีจุดเสีย 6 จุดเรียงลง: cortex (หน้าเบี้ยว) → brainstem (ไขว้) → cord (ระดับความรู้สึก) → root → nerve → NMJ (ตาตก) → muscle ถือป้าย UMN สีแดง LMN สีฟ้า"
+   },
+   "opening": "ชายอายุ 68 ปี เป็นความดันสูงและ AF ตื่นนอนมาแขนขาขวาอ่อนแรง พูดไม่ได้ 2 ชั่วโมง",
+   "history": [
+    "Onset: ทันที (vascular) · ชั่วโมง–วัน (inflammatory, GBS) · สัปดาห์–เดือน (tumor, compression, ALS)",
+    "เวลาที่เห็นปกติครั้งสุดท้าย (last seen normal) สำคัญต่อการให้ยาละลายลิ่มเลือด",
+    "การกระจาย: ครึ่งซีก (สมอง/ก้านสมอง) · สองขา (spinal cord, GBS) · ต้นแขนขา (myopathy, NMJ) · ปลาย (neuropathy)",
+    "อาการร่วม: พูดลำบาก/ไม่เข้าใจ (aphasia → cortex ซีกเด่น) · เห็นภาพซ้อน เวียนหัว กลืนลำบาก (brainstem) · ชาเป็นระดับ ปัสสาวะไม่ออก (cord) · หนังตาตก อ่อนแรงมากตอนเย็น (MG)",
+    "นำด้วยท้องเสีย/URI 1–3 สัปดาห์ (GBS) · ปวดหลังร้าวลงขา (root) · ปวดหลังในคนเป็นมะเร็ง (cord compression)",
+    "Risk factor stroke: HT DM DLP สูบบุหรี่ AF · ยา anticoagulant",
+    "อาการที่เลียนแบบ stroke: hypoglycemia, ชักแล้วอ่อนแรง (Todd), migraine with aura"
+   ],
+   "pe": [
+    "Vital signs, capillary glucose (ต้องทำก่อน)",
+    "GCS, การพูด (aphasia vs dysarthria), NIHSS",
+    "Cranial nerve: หน้าเบี้ยวแบบ UMN (เว้นหน้าผาก) vs LMN, gaze deviation, visual field",
+    "Motor: tone, power (MRC), reflex, Babinski, fasciculation, atrophy · pronator drift",
+    "Sensory: ระดับความรู้สึก (cord), แบบถุงมือถุงเท้า, dissociated (Brown-Séquard)",
+    "Cerebellar, gait · fatigability (MG) · ตรวจหัวใจ (AF, murmur), carotid bruit"
+   ],
+   "redFlags": [
+    {
+     "sign": "อ่อนแรงครึ่งซีกทันทีภายใน 4.5 ชม.",
+     "think": "Acute ischemic stroke → stroke fast track (rtPA/thrombectomy)"
+    },
+    {
+     "sign": "ปวดหัวรุนแรง อาเจียน ซึม BP สูงมาก + อ่อนแรง",
+     "think": "Intracerebral hemorrhage"
+    },
+    {
+     "sign": "อ่อนแรงสองขาลามขึ้น + หายใจลำบาก/FVC ลด",
+     "think": "GBS ที่อาจต้องใส่ท่อช่วยหายใจ"
+    },
+    {
+     "sign": "ขาอ่อนแรง + ระดับความรู้สึก + ปัสสาวะไม่ออก + ปวดหลัง (มะเร็ง)",
+     "think": "Spinal cord compression"
+    },
+    {
+     "sign": "MG + หายใจลำบาก กลืนลำบาก",
+     "think": "Myasthenic crisis"
+    },
+    {
+     "sign": "อ่อนแรงทันที + K ต่ำ/สูง",
+     "think": "Periodic paralysis / electrolyte"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Acute ischemic stroke",
+     "clue": "Focal deficit ทันที, CT ไม่มีเลือดออก, ภายใน 4.5 ชม.",
+     "action": "Capillary glucose → non-contrast CT brain ทันที → rtPA 0.9 mg/kg (10% bolus, 90% ใน 1 ชม.) ถ้าไม่มีข้อห้าม (BP ต้อง < 185/110) · large vessel occlusion: mechanical thrombectomy ภายใน 6–24 ชม."
+    },
+    {
+     "dx": "Malignant spinal cord compression",
+     "clue": "ปวดหลัง + ขาอ่อน + sensory level + retention",
+     "action": "Dexamethasone IV ทันที → MRI whole spine ด่วน → radiotherapy/decompressive surgery"
+    },
+    {
+     "dx": "GBS with respiratory failure",
+     "clue": "FVC < 20 mL/kg, NIF > −30, ไอไม่มีแรง",
+     "action": "ICU, ใส่ท่อช่วยหายใจ · IVIG หรือ plasmapheresis (ไม่ให้ steroid)"
+    },
+    {
+     "dx": "Myasthenic crisis",
+     "clue": "MG + หายใจล้มเหลว",
+     "action": "ICU/ใส่ท่อ · IVIG หรือ plasmapheresis · หยุด cholinesterase inhibitor ชั่วคราว · หายาที่กระตุ้น (aminoglycoside, FQ, Mg)"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Ischemic stroke (MCA territory)",
+     "ruleIn": [
+      "Hemiparesis + hemisensory ทันที",
+      "MCA: หน้าและแขนอ่อนกว่าขา, aphasia (ซีกเด่น) หรือ neglect (ซีกไม่เด่น), gaze deviation ไปข้างรอยโรค",
+      "AF/HT/DM"
+     ],
+     "ruleOut": [
+      "Glucose ต่ำ",
+      "CT มีเลือดออก",
+      "อ่อนแรงแบบ LMN"
+     ],
+     "tests": [
+      "Capillary glucose",
+      "Non-contrast CT brain (ตัด hemorrhage)",
+      "CTA (หา large vessel occlusion)",
+      "CBC, PT/INR, aPTT, electrolyte, Cr",
+      "ECG/Holter (AF), echo, carotid duplex, lipid, HbA1c"
+     ],
+     "keyFinding": "CT ช่วงแรกปกติ (ischemia ยังไม่เห็น) หรือ hyperdense MCA sign · MRI DWI สว่าง",
+     "patho": [
+      "Embolus (AF → LA appendage) หรือ thrombus บน atherosclerotic plaque อุด MCA",
+      "เนื้อสมองขาด O2/glucose → ATP ลด → Na-K ATPase ล้มเหลว → cytotoxic edema",
+      "Glutamate excitotoxicity → Ca เข้าเซลล์ → neuron ตาย (core)",
+      "Penumbra รอบ ๆ ยังกู้ได้ถ้าเปิดหลอดเลือดเร็ว ('time is brain')",
+      "Corticospinal tract ข้ามที่ pyramidal decussation → อ่อนแรงข้ามข้าง"
+     ],
+     "labWhy": "CT ระยะแรกไม่เห็น ischemia (6–24 ชม.) จึงใช้ CT เพื่อตัด hemorrhage ไม่ใช่ยืนยัน infarct · UMN: tone เพิ่ม reflex ไว Babinski + (แต่ระยะแรกอาจ flaccid จาก cerebral shock)",
+     "tx": [
+      "rtPA ภายใน 4.5 ชม. / thrombectomy",
+      "ไม่ได้ rtPA: aspirin 160–300 mg ภายใน 48 ชม.",
+      "BP: ไม่ลดถ้า < 220/120 (ไม่ได้ rtPA)",
+      "Secondary prevention: antiplatelet (AF → anticoagulant), statin, คุม BP/DM, carotid endarterectomy ถ้าตีบ ≥ 70%",
+      "กายภาพบำบัด กลืน ป้องกัน aspiration/DVT"
+     ],
+     "drugs": [
+      "cns-nsaids"
+     ],
+     "refs": [
+      "b3/23",
+      "b3/18",
+      "b3/40"
+     ]
+    },
+    {
+     "dx": "Intracerebral hemorrhage",
+     "ruleIn": [
+      "HT ไม่คุม",
+      "ปวดหัว อาเจียน ซึมลงเร็ว",
+      "BP สูงมาก",
+      "ใช้ anticoagulant"
+     ],
+     "ruleOut": [
+      "CT ไม่มีเลือดออก"
+     ],
+     "tests": [
+      "Non-contrast CT: hyperdense lesion (putamen บ่อยสุด, thalamus, pons, cerebellum)",
+      "PT/INR, platelet"
+     ],
+     "keyFinding": "Hyperdense hematoma บน CT",
+     "patho": [
+      "HT เรื้อรัง → lipohyalinosis/Charcot–Bouchard microaneurysm ของ lenticulostriate artery → แตก",
+      "Hematoma + edema → ICP สูง → herniation",
+      "ผู้สูงอายุ lobar hemorrhage: amyloid angiopathy"
+     ],
+     "labWhy": "เลือดสดบน CT สีขาว (hyperdense) เพราะ hemoglobin มีความหนาแน่นสูง",
+     "tx": [
+      "ลด SBP เป้า ~140 mmHg",
+      "Reverse anticoagulant (vit K + PCC สำหรับ warfarin)",
+      "ลด ICP: หัวสูง 30°, mannitol/hypertonic saline",
+      "ผ่าตัด: cerebellar hemorrhage > 3 cm หรือ hydrocephalus"
+     ],
+     "drugs": [
+      "er-reversal"
+     ],
+     "refs": [
+      "b3/24",
+      "b3/23"
+     ]
+    },
+    {
+     "dx": "Guillain–Barré syndrome (AIDP)",
+     "ruleIn": [
+      "หลังท้องเสีย (Campylobacter)/URI 1–3 สัปดาห์",
+      "อ่อนแรงสองข้างลามขึ้นจากขา (ascending)",
+      "Areflexia",
+      "ชาปลายมือเท้าเล็กน้อย, autonomic instability"
+     ],
+     "ruleOut": [
+      "Sensory level (cord)",
+      "Reflex ไว Babinski + (UMN)",
+      "Fatigability + ตาตก โดย reflex ปกติ (MG)"
+     ],
+     "tests": [
+      "CSF: albuminocytologic dissociation (protein สูง เซลล์ปกติ) หลังสัปดาห์แรก",
+      "NCS: demyelination (conduction velocity ช้า, conduction block)",
+      "FVC/NIF ติดตามการหายใจ",
+      "Anti-GQ1b (Miller Fisher)"
+     ],
+     "keyFinding": "Ascending weakness + areflexia + CSF protein สูงเซลล์ปกติ",
+     "patho": [
+      "Molecular mimicry: antibody ต่อ Campylobacter lipooligosaccharide ข้ามมาจับ ganglioside ของ peripheral nerve",
+      "Macrophage ทำลาย myelin (Schwann cell) → conduction ช้า/block",
+      "Nerve root อักเสบ → protein รั่วเข้า CSF แต่ไม่มี pleocytosis"
+     ],
+     "labWhy": "CSF protein สูงเซลล์ปกติ เพราะอักเสบที่ root ทำให้ blood–nerve barrier รั่วโดยไม่มีการติดเชื้อใน CSF · areflexia เพราะ afferent/efferent ของ reflex arc เป็น LMN",
+     "tx": [
+      "IVIG 0.4 g/kg/วัน × 5 วัน หรือ plasmapheresis",
+      "ติดตาม FVC, autonomic (BP, HR)",
+      "ป้องกัน DVT, กายภาพบำบัด",
+      "Steroid ไม่ได้ผล"
+     ],
+     "drugs": [],
+     "refs": [
+      "b3/4",
+      "b3/8",
+      "b3/40"
+     ]
+    },
+    {
+     "dx": "Spinal cord compression / transverse myelitis",
+     "ruleIn": [
+      "Paraparesis + sensory level",
+      "Bladder/bowel dysfunction",
+      "ปวดหลัง ประวัติมะเร็ง (prostate, breast, lung) หรือ TB (Pott)"
+     ],
+     "ruleOut": [
+      "ไม่มี sensory level ไม่มีปัญหาปัสสาวะ"
+     ],
+     "tests": [
+      "MRI whole spine ด่วน",
+      "หาสาเหตุ: PSA, CXR, biopsy"
+     ],
+     "keyFinding": "Cord compression บน MRI ที่ระดับเข้ากับ sensory level",
+     "patho": [
+      "ก้อนกดไขสันหลัง → ischemia + edema ของ white matter tract",
+      "Corticospinal → UMN ต่ำกว่าระดับ · spinothalamic/dorsal column → sensory level",
+      "ระยะแรก spinal shock: flaccid, areflexia"
+     ],
+     "labWhy": "Spinal shock: reflex หายชั่วคราวเพราะ interneuron ขาด descending facilitation ทันที ภายหลังกลายเป็น spastic hyperreflexia",
+     "tx": [
+      "Dexamethasone",
+      "Radiotherapy หรือ decompressive surgery",
+      "Bladder care, ป้องกันแผลกดทับ"
+     ],
+     "drugs": [
+      "endo-steroids"
+     ],
+     "refs": [
+      "b3/7",
+      "b3/6",
+      "b5/14"
+     ]
+    },
+    {
+     "dx": "Myasthenia gravis",
+     "ruleIn": [
+      "Ptosis, diplopia เด่น",
+      "อ่อนแรงเมื่อใช้งานซ้ำ ดีขึ้นเมื่อพัก (fatigability) แย่ตอนเย็น",
+      "Reflex และความรู้สึกปกติ"
+     ],
+     "ruleOut": [
+      "มีชา, areflexia",
+      "อ่อนแรงดีขึ้นเมื่อใช้งานซ้ำ (LEMS)"
+     ],
+     "tests": [
+      "Ice pack test (ptosis ดีขึ้น)",
+      "Anti-AChR antibody (anti-MuSK ถ้าลบ)",
+      "Repetitive nerve stimulation: decremental response",
+      "Single-fiber EMG: jitter",
+      "CT chest หา thymoma"
+     ],
+     "keyFinding": "Anti-AChR บวก + decrement บน RNS",
+     "patho": [
+      "Antibody (type II) จับ AChR ที่ postsynaptic membrane → receptor ถูก internalize + complement ทำลาย",
+      "ACh ปล่อยออกมาปกติแต่ receptor น้อย → endplate potential ไม่ถึง threshold เมื่อใช้งานซ้ำ (ACh ต่อ quantum ลด)",
+      "Thymus ผิดปกติ (hyperplasia/thymoma) เป็นแหล่งกระตุ้น"
+     ],
+     "labWhy": "RNS decrement เพราะ ACh ที่ปล่อยลดลงในแต่ละครั้งของการกระตุ้นซ้ำ ขณะ receptor น้อยอยู่แล้ว · ice ยับยั้ง acetylcholinesterase จึง ptosis ดีขึ้น",
+     "tx": [
+      "Pyridostigmine",
+      "Steroid, azathioprine/mycophenolate",
+      "Thymectomy",
+      "Crisis: IVIG/plasmapheresis",
+      "หลีกเลี่ยง aminoglycoside, FQ, Mg, β-blocker"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "msk-mmf-aza",
+      "ag"
+     ],
+     "refs": [
+      "b3/5",
+      "b5/12",
+      "b3/37"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Capillary glucose",
+     "when": "ทุกรายที่ focal deficit ทันที",
+     "result": "Hypoglycemia เลียนแบบ stroke ได้"
+    },
+    {
+     "test": "Non-contrast CT brain",
+     "when": "สงสัย stroke ทุกราย (door-to-CT < 25 นาที)",
+     "result": "ตัด hemorrhage ก่อน rtPA"
+    },
+    {
+     "test": "CTA/MRI DWI",
+     "when": "สงสัย large vessel occlusion/ยืนยัน infarct",
+     "result": "Thrombectomy candidate"
+    },
+    {
+     "test": "MRI spine",
+     "when": "Sensory level/retention/paraparesis",
+     "result": "Compression, myelitis"
+    },
+    {
+     "test": "CSF",
+     "when": "สงสัย GBS (หลัง 1 สัปดาห์)",
+     "result": "Albuminocytologic dissociation"
+    },
+    {
+     "test": "NCS/EMG, RNS",
+     "when": "LMN/NMJ/muscle",
+     "result": "Demyelinating vs axonal · decrement (MG) · increment (LEMS)"
+    },
+    {
+     "test": "Electrolyte (K, Ca, Mg), CK, TSH",
+     "when": "อ่อนแรงทั่วไป/ต้นแขนขา",
+     "result": "Periodic paralysis, myopathy"
+    },
+    {
+     "test": "FVC / NIF",
+     "when": "GBS, MG",
+     "result": "FVC < 20 mL/kg = เตรียมใส่ท่อ"
+    }
+   ],
+   "examTips": [
+    "ตอบเป็นขั้น: บอกว่าเป็น UMN หรือ LMN → localize ระดับ (cortex/brainstem/cord/root/nerve/NMJ/muscle) → หาสาเหตุ",
+    "Stroke: เขียน last seen normal, glucose, CT ก่อน rtPA และข้อห้ามสำคัญ",
+    "แยก GBS กับ cord lesion ด้วย sensory level และ bladder",
+    "MG vs LEMS: fatigability vs ดีขึ้นเมื่อใช้งาน, reflex, autonomic, RNS decrement vs increment",
+    "อธิบายว่าทำไมอ่อนแรงข้ามข้าง (decussation) และ UMN ของใบหน้าเว้นหน้าผาก"
+   ]
+  },
+  {
+   "id": "b3-headache",
+   "title": "ปวดศีรษะ",
+   "titleEn": "Headache",
+   "character": {
+    "name": "น้องหัวสายฟ้า",
+    "concept": "หัวมีสายฟ้าผ่ากลางกระหม่อม (thunderclap = SAH) คอแข็งเป็นแท่งเหล็ก (meningitis) และอีกหัวเป็นหมวกแน่น (tension) กับตาแสงวิบวับ (migraine aura)"
+   },
+   "opening": "หญิงอายุ 42 ปี ปวดศีรษะรุนแรงทันทีที่สุดในชีวิตขณะออกกำลังกาย อาเจียน 1 ชั่วโมง",
+   "history": [
+    "Onset: ทันที ถึงจุดสูงสุดใน 1 นาที (thunderclap: SAH) · ค่อยเป็นค่อยไปแย่ลงเรื่อย ๆ (tumor) · เป็นพัก ๆ ซ้ำ (primary headache)",
+    "ตำแหน่ง ลักษณะ: ตุบ ๆ ข้างเดียว (migraine) · บีบรัดรอบหัว (tension) · แทงรอบตาข้างเดียว + น้ำตาไหล (cluster)",
+    "อาการร่วม: ไข้ คอแข็ง (meningitis) · อาเจียน ตามัว ปวดมากตอนเช้า/ไอ/เบ่ง (ICP สูง) · aura การมองเห็นนำ (migraine)",
+    "Neuro deficit, ชัก, สับสน",
+    "อายุ > 50 ปวดใหม่ + ปวดกรามเวลาเคี้ยว ตามัว (giant cell arteritis)",
+    "HIV/ภูมิคุ้มกันต่ำ (cryptococcus, toxoplasma), มะเร็ง (metastasis), ตั้งครรภ์/หลังคลอด (CVT, preeclampsia)",
+    "ยาแก้ปวดที่ใช้และความถี่ (medication overuse headache), ยาคุม (CVT)"
+   ],
+   "pe": [
+    "Vital signs (BP, ไข้), GCS",
+    "Meningeal sign: neck stiffness, Kernig, Brudzinski",
+    "Fundoscopy: papilledema (ICP สูง), subhyaloid hemorrhage (SAH)",
+    "Neuro exam: CN (III palsy + pupil โต = posterior communicating aneurysm), focal deficit",
+    "Temporal artery กดเจ็บ/ชีพจรลด",
+    "ผื่น petechiae (meningococcemia)"
+   ],
+   "redFlags": [
+    {
+     "sign": "Thunderclap 'worst headache of my life'",
+     "think": "Subarachnoid hemorrhage"
+    },
+    {
+     "sign": "ไข้ + คอแข็ง + สับสน",
+     "think": "Bacterial meningitis"
+    },
+    {
+     "sign": "ไข้ + ผื่น petechiae/purpura ลามเร็ว",
+     "think": "Meningococcemia"
+    },
+    {
+     "sign": "Papilledema, ปวดตอนเช้า อาเจียนพุ่ง focal deficit",
+     "think": "Space-occupying lesion / ICP สูง"
+    },
+    {
+     "sign": "อายุ > 50 ปวดขมับใหม่ + ESR สูง",
+     "think": "Giant cell arteritis (เสี่ยงตาบอด)"
+    },
+    {
+     "sign": "CN III palsy + รูม่านตาขยาย + ปวดหัว",
+     "think": "PComm aneurysm กดทับ หรือ uncal herniation"
+    },
+    {
+     "sign": "Pupil ขยายข้างเดียว ซึมลง Cushing triad (BP สูง HR ช้า หายใจผิดปกติ)",
+     "think": "Brain herniation"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Subarachnoid hemorrhage",
+     "clue": "Thunderclap, CT มีเลือดใน subarachnoid space",
+     "action": "CT ภายใน 6 ชม. (ถ้าปกติและเกิน 6 ชม. → LP: xanthochromia) → CTA หา aneurysm → coiling/clipping ภายใน 24–72 ชม. · nimodipine ป้องกัน vasospasm · คุม SBP < 160"
+    },
+    {
+     "dx": "Bacterial meningitis",
+     "clue": "ไข้ คอแข็ง สับสน",
+     "action": "Hemoculture → dexamethasone + empirical antibiotic ภายใน 1 ชม. (ceftriaxone + vancomycin ± ampicillin ถ้าอายุ > 50/ภูมิต่ำ) → LP (CT ก่อนถ้ามี focal deficit/papilledema/ชัก/ภูมิต่ำ/GCS ลด — แต่ห้ามเลื่อนยา)"
+    },
+    {
+     "dx": "Raised ICP / herniation",
+     "clue": "Cushing triad, pupil ขยาย",
+     "action": "หัวสูง 30°, ใส่ท่อ hyperventilation ชั่วคราว (PaCO2 30–35), mannitol/hypertonic saline, ปรึกษาประสาทศัลย์ (decompression)"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Subarachnoid hemorrhage (ruptured berry aneurysm)",
+     "ruleIn": [
+      "Thunderclap headache",
+      "อาเจียน คอแข็ง หมดสติชั่วคราว",
+      "ADPKD, Ehlers–Danlos, Marfan, ประวัติครอบครัว, สูบบุหรี่ HT"
+     ],
+     "ruleOut": [
+      "CT ภายใน 6 ชม. ปกติ (sensitivity ~100%)"
+     ],
+     "tests": [
+      "Non-contrast CT brain",
+      "LP ถ้า CT ปกติ (> 6 ชม.): xanthochromia, RBC ไม่ลดลงในหลอดหลัง",
+      "CTA/DSA"
+     ],
+     "keyFinding": "Blood ใน basal cistern บน CT · xanthochromia ใน CSF",
+     "patho": [
+      "Berry aneurysm ที่ circle of Willis (ACom บ่อยสุด) จากผนังขาด media ที่จุดแยก",
+      "แตก → เลือดเข้า subarachnoid space → ICP พุ่ง → ปวดทันที หมดสติ",
+      "เลือดระคายเยื่อหุ้มสมอง → คอแข็ง",
+      "วันที่ 3–14: vasospasm → delayed ischemia · hydrocephalus จากเลือดอุด arachnoid granulation"
+     ],
+     "labWhy": "Xanthochromia (สีเหลือง) จาก bilirubin ที่เกิดจากการสลาย RBC ใน CSF ต้องใช้เวลา ~12 ชม. แยกจาก traumatic tap ได้ · Na ต่ำจาก cerebral salt wasting/SIADH",
+     "tx": [
+      "Secure aneurysm (coiling/clipping)",
+      "Nimodipine 60 mg q4h 21 วัน",
+      "คุม BP, ยาแก้ปวด, ยาระบาย (ห้ามเบ่ง)",
+      "รักษา hydrocephalus (EVD)"
+     ],
+     "drugs": [],
+     "refs": [
+      "b3/24",
+      "b3/12",
+      "b9/25"
+     ]
+    },
+    {
+     "dx": "Bacterial meningitis",
+     "ruleIn": [
+      "ไข้ ปวดหัว คอแข็ง สับสน",
+      "ผื่น petechiae (N. meningitidis)",
+      "Otitis/sinusitis/pneumonia (S. pneumoniae)"
+     ],
+     "ruleOut": [
+      "CSF ปกติ"
+     ],
+     "tests": [
+      "Hemoculture ก่อนยา",
+      "CSF: เปิดความดัน, เซลล์ (PMN เด่น), protein สูง, glucose ต่ำ (CSF/serum < 0.4), gram stain, culture, latex/PCR",
+      "CT ก่อน LP ตามข้อบ่งชี้"
+     ],
+     "keyFinding": "CSF: PMN สูง + glucose ต่ำ + protein สูง",
+     "patho": [
+      "Colonize nasopharynx → invade bloodstream (capsule ต้าน complement) → ข้าม BBB ที่ choroid plexus",
+      "แบคทีเรียแตก → cytokine → inflammation ใน subarachnoid → vasogenic + cytotoxic edema, ICP สูง",
+      "Vasculitis/thrombosis → infarct · CN VIII เสียหาย → หูหนวก"
+     ],
+     "labWhy": "Glucose ใน CSF ต่ำเพราะแบคทีเรียและ neutrophil ใช้ glucose + การขนส่ง glucose ผ่าน BBB ลด · protein สูงจาก BBB รั่ว · dexamethasone ลดการอักเสบจากแบคทีเรียแตกหลังให้ยา → ลดหูหนวก (pneumococcus)",
+     "tx": [
+      "Dexamethasone 10 mg q6h (ให้ก่อนหรือพร้อม antibiotic)",
+      "Ceftriaxone 2 g q12h + vancomycin (± ampicillin สำหรับ Listeria)",
+      "Meningococcus: droplet precaution 24 ชม. + chemoprophylaxis ผู้สัมผัสใกล้ชิด (rifampicin/ciprofloxacin/ceftriaxone)",
+      "วัคซีน"
+     ],
+     "drugs": [
+      "ceph3",
+      "vanco",
+      "amoxi",
+      "endo-steroids",
+      "tb-rif"
+     ],
+     "refs": [
+      "b3/26",
+      "b3/27"
+     ]
+    },
+    {
+     "dx": "Migraine",
+     "ruleIn": [
+      "หญิงอายุน้อย ปวดตุบ ๆ ข้างเดียว 4–72 ชม.",
+      "คลื่นไส้ กลัวแสง กลัวเสียง แย่ลงเมื่อเคลื่อนไหว",
+      "Aura (แสงวิบวับ zigzag) นำ 5–60 นาที",
+      "ตัวกระตุ้น: ประจำเดือน อดนอน ความเครียด อาหาร"
+     ],
+     "ruleOut": [
+      "Red flag ใด ๆ",
+      "Neuro exam ผิดปกติถาวร"
+     ],
+     "tests": [
+      "วินิจฉัยทางคลินิก (ไม่ต้อง imaging ถ้าไม่มี red flag)"
+     ],
+     "keyFinding": "ตรงเกณฑ์ ICHD + neuro exam ปกติ",
+     "patho": [
+      "Cortical spreading depression → aura",
+      "Trigeminovascular activation → CGRP, substance P → neurogenic inflammation + vasodilation ของ meningeal vessel → ปวดตุบ ๆ",
+      "Central sensitization → allodynia"
+     ],
+     "labWhy": "Triptan (5-HT1B/1D agonist) หดหลอดเลือดและยับยั้งการหลั่ง CGRP จึงห้ามใน CAD/stroke",
+     "tx": [
+      "Acute: NSAID/paracetamol → triptan ± antiemetic (metoclopramide)",
+      "Prophylaxis (≥ 4 วัน/เดือน): propranolol, amitriptyline, topiramate, flunarizine, valproate (ห้ามในหญิงที่อาจตั้งครรภ์), anti-CGRP",
+      "หลีกเลี่ยงตัวกระตุ้น, ระวัง medication overuse"
+     ],
+     "drugs": [
+      "cns-nsaids",
+      "cns-pcm",
+      "cns-valproate",
+      "gi-prokinetic"
+     ],
+     "refs": [
+      "b3/35"
+     ]
+    },
+    {
+     "dx": "Tension-type / cluster headache",
+     "ruleIn": [
+      "Tension: บีบรัดสองข้าง ไม่รุนแรง ไม่มีคลื่นไส้",
+      "Cluster: ชาย ปวดรุนแรงรอบตาข้างเดียว 15–180 นาที เป็นช่วง ๆ + น้ำตาไหล คัดจมูก ptosis/miosis ข้างเดียวกัน กระสับกระส่าย"
+     ],
+     "ruleOut": [
+      "Red flag"
+     ],
+     "tests": [
+      "Clinical"
+     ],
+     "keyFinding": "Cluster: trigeminal autonomic symptoms ข้างเดียวกับปวด",
+     "patho": [
+      "Cluster: hypothalamus activation (circadian) → trigeminal-autonomic reflex"
+     ],
+     "labWhy": "Horner ข้างเดียวกันใน cluster จาก sympathetic plexus รอบ internal carotid ถูกกดจากหลอดเลือดขยาย",
+     "tx": [
+      "Tension: paracetamol/NSAID, amitriptyline ป้องกัน",
+      "Cluster acute: O2 100% 12–15 L/min, SC sumatriptan · ป้องกัน: verapamil"
+     ],
+     "drugs": [
+      "cns-pcm",
+      "cns-nsaids"
+     ],
+     "refs": [
+      "b3/35"
+     ]
+    },
+    {
+     "dx": "Space-occupying lesion / raised ICP (tumor, abscess, CVT, IIH)",
+     "ruleIn": [
+      "ปวดตอนตื่นนอน แย่ลงเมื่อไอ/เบ่ง/ก้ม",
+      "อาเจียน ตามัว papilledema",
+      "Focal deficit, ชัก, บุคลิกเปลี่ยน",
+      "IIH: หญิงอ้วนวัยเจริญพันธุ์ ใช้ tetracycline/vit A"
+     ],
+     "ruleOut": [
+      "Imaging ปกติ (ยกเว้น IIH)"
+     ],
+     "tests": [
+      "CT/MRI with contrast",
+      "MRV (CVT)",
+      "IIH: MRI ปกติ → LP opening pressure > 25 cmH2O, CSF ปกติ"
+     ],
+     "keyFinding": "Mass + edema/midline shift · IIH: opening pressure สูง",
+     "patho": [
+      "Monro–Kellie doctrine: สมอง + เลือด + CSF มีปริมาตรคงที่ในกะโหลก",
+      "เพิ่มปริมาตร → ชดเชยหมด → ICP พุ่ง → herniation",
+      "Uncal herniation กด CN III (pupil โตข้างเดียวกัน) + cerebral peduncle"
+     ],
+     "labWhy": "Papilledema จากความดันส่งผ่าน optic nerve sheath · ห้าม LP ใน mass effect เพราะเสี่ยง herniation",
+     "tx": [
+      "Dexamethasone (vasogenic edema จาก tumor)",
+      "ผ่าตัด/ระบาย abscess + antibiotic",
+      "CVT: anticoagulant",
+      "IIH: ลดน้ำหนัก + acetazolamide"
+     ],
+     "drugs": [
+      "endo-steroids"
+     ],
+     "refs": [
+      "b3/25",
+      "b3/11",
+      "b3/24"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Non-contrast CT brain",
+     "when": "Thunderclap, red flag, ก่อน LP ตามข้อบ่งชี้",
+     "result": "SAH, ICH, mass, hydrocephalus"
+    },
+    {
+     "test": "LP + CSF analysis",
+     "when": "สงสัย meningitis/SAH ที่ CT ปกติ",
+     "result": "แยก bacterial/viral/TB/fungal · xanthochromia"
+    },
+    {
+     "test": "CTA / MRV",
+     "when": "SAH / สงสัย CVT",
+     "result": "Aneurysm / thrombus ใน sinus"
+    },
+    {
+     "test": "ESR/CRP",
+     "when": "อายุ > 50 ปวดใหม่",
+     "result": "สูง = GCA → temporal artery biopsy + steroid ทันที"
+    },
+    {
+     "test": "Hemoculture, CBC, electrolyte, glucose",
+     "when": "ไข้/meningitis",
+     "result": "เชื้อ, Na ต่ำ"
+    },
+    {
+     "test": "ไม่ต้อง imaging",
+     "when": "Primary headache ไม่มี red flag",
+     "result": "วินิจฉัยทางคลินิก"
+    }
+   ],
+   "examTips": [
+    "เขียน red flag ของปวดหัว (SNOOP) และตัดสินใจ imaging/LP ตามนั้น",
+    "Meningitis: ห้ามเลื่อน antibiotic เพื่อรอ CT/LP และให้ dexamethasone ก่อนหรือพร้อมยา",
+    "แปลผล CSF เป็นตาราง bacterial/viral/TB/fungal (เซลล์ ชนิดเซลล์ protein glucose)",
+    "SAH: CT ภายใน 6 ชม. → ถ้าปกติ LP หา xanthochromia · nimodipine ป้องกัน vasospasm",
+    "Migraine: แยก acute vs prophylaxis และข้อห้ามของ triptan"
+   ]
+  },
+  {
+   "id": "b3-altered-consciousness",
+   "title": "ซึม สับสน ชัก",
+   "titleEn": "Altered consciousness & seizure",
+   "character": {
+    "name": "น้องสวิตช์สมองกะพริบ",
+    "concept": "สมองมีสวิตช์ไฟ (ARAS) ถูกปิดได้ 2 ทาง: ทั้งสมองโดนพิษ/น้ำตาล/เกลือแร่ (metabolic) หรือก้านสมองโดนกด (structural) และไฟกะพริบรัว ๆ คือชัก"
+   },
+   "opening": "ชายอายุ 35 ปี ชักเกร็งกระตุกทั้งตัว 2 ครั้งติดกันโดยไม่รู้สึกตัวระหว่างครั้ง รวม 15 นาที",
+   "history": [
+    "จากพยาน: เริ่มอย่างไร (focal → generalized), ระยะเวลา, ตากระตุก/เหลือก, ปัสสาวะราด กัดลิ้น, สับสนหลังชัก (post-ictal)",
+    "Syncope vs seizure: syncope หน้ามืดก่อน ฟื้นเร็ว กระตุกสั้น ๆ ไม่สับสนนาน",
+    "โรคลมชักเดิม ยาที่ใช้ ขาดยา",
+    "ตัวกระตุ้น: อดนอน สุรา (และการหยุดสุรา) ยา (tramadol, bupropion, isoniazid, theophylline), ติดเชื้อ",
+    "บาดเจ็บศีรษะ ไข้ ปวดหัว คอแข็ง (encephalitis/meningitis)",
+    "DM ใช้ insulin/sulfonylurea (hypoglycemia), โรคตับ (HE), ไต (uremia)",
+    "สารพิษ/ยาเกินขนาด: ยานอนหลับ opioid organophosphate CO (เตาถ่าน)",
+    "ตั้งครรภ์ > 20 สัปดาห์/หลังคลอด (eclampsia)"
+   ],
+   "pe": [
+    "ABC, vital signs, capillary glucose ทันที",
+    "GCS, pupil (ขนาด ปฏิกิริยา เท่ากันไหม), eye movement (doll's eye), ท่า decorticate/decerebrate",
+    "Meningeal sign, ไข้",
+    "Focal deficit, lateralizing sign",
+    "Toxidrome: pupil, เหงื่อ, น้ำลาย, bowel sound, อุณหภูมิ",
+    "Stigmata of CLD/asterixis, กลิ่น (alcohol, ketone, uremic), รอยเข็ม, บาดแผลศีรษะ, ลิ้นถูกกัด"
+   ],
+   "redFlags": [
+    {
+     "sign": "ชัก > 5 นาที หรือชักซ้ำโดยไม่ฟื้นระหว่างครั้ง",
+     "think": "Status epilepticus"
+    },
+    {
+     "sign": "Pupil ไม่เท่ากัน + GCS ลด",
+     "think": "Structural lesion/herniation"
+    },
+    {
+     "sign": "ไข้ + สับสน + ชัก + พฤติกรรมเปลี่ยน",
+     "think": "Encephalitis (HSV) → acyclovir ทันที"
+    },
+    {
+     "sign": "Pinpoint pupil + หายใจช้า",
+     "think": "Opioid overdose (pontine hemorrhage ก็ได้)"
+    },
+    {
+     "sign": "Pinpoint pupil + น้ำลาย เหงื่อ ปัสสาวะ ถ่าย (SLUDGE) + bronchorrhea",
+     "think": "Organophosphate poisoning"
+    },
+    {
+     "sign": "หญิงตั้งครรภ์ BP สูง + ชัก",
+     "think": "Eclampsia → MgSO4"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Status epilepticus",
+     "clue": "ชัก ≥ 5 นาที หรือซ้ำไม่ฟื้น",
+     "action": "0–5 นาที: ABC, O2, glucose (thiamine ก่อน glucose ถ้าสุรา) · 5–20 นาที: IV lorazepam/diazepam (หรือ IM midazolam) ซ้ำได้ 1 ครั้ง · 20–40 นาที: phenytoin/fosphenytoin 20 mg/kg หรือ valproate หรือ levetiracetam · > 40 นาที (refractory): ใส่ท่อ + midazolam/propofol infusion + EEG"
+    },
+    {
+     "dx": "Hypoglycemia",
+     "clue": "Glucose < 70 + อาการ",
+     "action": "50% glucose 50 mL IV · thiamine 100 mg ก่อนถ้าสงสัย alcohol/ทุพโภชนาการ (ป้องกัน Wernicke)"
+    },
+    {
+     "dx": "Opioid overdose",
+     "clue": "Pinpoint pupil + RR < 12 + ซึม",
+     "action": "Naloxone 0.4–2 mg IV ซ้ำ · BVM ventilation · infusion ถ้า opioid ออกฤทธิ์ยาว"
+    },
+    {
+     "dx": "Organophosphate poisoning",
+     "clue": "Cholinergic toxidrome",
+     "action": "Decontaminate · atropine IV ขนาดเพิ่มสองเท่าจน secretion แห้ง · pralidoxime (ก่อน aging) · benzodiazepine ถ้าชัก"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Status epilepticus / epilepsy",
+     "ruleIn": [
+      "ประวัติลมชัก ขาดยา",
+      "Tonic-clonic, กัดลิ้นด้านข้าง, ปัสสาวะราด, post-ictal confusion"
+     ],
+     "ruleOut": [
+      "หน้ามืดก่อน ฟื้นเร็ว (syncope)",
+      "Glucose/Na ผิดปกติ (provoked seizure)"
+     ],
+     "tests": [
+      "Capillary glucose, electrolyte (Na, Ca, Mg), BUN/Cr",
+      "ระดับยากันชัก",
+      "Prolactin/CK (ภายหลัง)",
+      "CT brain (ชักครั้งแรก/focal/บาดเจ็บ)",
+      "EEG, MRI",
+      "LP ถ้ามีไข้"
+     ],
+     "keyFinding": "EEG: epileptiform discharge · CT/MRI หา structural cause",
+     "patho": [
+      "สมดุล excitation (glutamate) > inhibition (GABA)",
+      "Neuron ยิงพร้อมกัน (hypersynchronous) → ชัก",
+      "ชักนาน > 5 นาที: GABA-A receptor ถูก internalize (benzodiazepine ได้ผลน้อยลง) + NMDA receptor เพิ่มขึ้น",
+      "ชักนาน → excitotoxicity, hyperthermia, rhabdomyolysis, lactic acidosis, aspiration"
+     ],
+     "labWhy": "Lactate สูงชั่วคราวหลังชักจากกล้ามเนื้อทำงานหนัก (หายใน 1–2 ชม.) · CK สูงจาก rhabdo · benzodiazepine ต้องให้เร็วเพราะ receptor ลดตามเวลา",
+     "tx": [
+      "ตาม algorithm status epilepticus",
+      "ระยะยาว: เลือกยาตามชนิดชัก (valproate/levetiracetam/lamotrigine สำหรับ generalized; carbamazepine/levetiracetam สำหรับ focal)",
+      "หลีกเลี่ยงการขับรถ ว่ายน้ำคนเดียว, สอนครอบครัว",
+      "หญิงวัยเจริญพันธุ์: หลีกเลี่ยง valproate, folic acid"
+     ],
+     "drugs": [
+      "cns-bzd",
+      "cns-phenytoin",
+      "cns-valproate",
+      "cns-lev",
+      "cns-cbz",
+      "b-status-epilepticus"
+     ],
+     "refs": [
+      "b3/34",
+      "b3/32"
+     ]
+    },
+    {
+     "dx": "HSV encephalitis",
+     "ruleIn": [
+      "ไข้ ปวดหัว สับสน พฤติกรรมเปลี่ยน ชัก (focal)",
+      "อาการ temporal lobe: ได้กลิ่นแปลก, aphasia, ความจำ"
+     ],
+     "ruleOut": [
+      "CSF ปกติ + MRI ปกติ"
+     ],
+     "tests": [
+      "CSF: lymphocyte สูง, RBC (hemorrhagic), protein สูง, glucose ปกติ",
+      "CSF HSV PCR",
+      "MRI: temporal lobe hyperintensity",
+      "EEG: periodic lateralized epileptiform discharge"
+     ],
+     "keyFinding": "HSV-1 PCR บวก + temporal lobe lesion",
+     "patho": [
+      "HSV-1 latent ใน trigeminal ganglion → reactivate → ไปตาม olfactory/trigeminal → temporal/frontal lobe",
+      "Hemorrhagic necrotizing encephalitis"
+     ],
+     "labWhy": "CSF มี RBC เพราะเนื้อสมองตายแบบมีเลือดออก",
+     "tx": [
+      "Acyclovir IV 10 mg/kg q8h 14–21 วัน เริ่มทันทีที่สงสัย ไม่รอผล",
+      "ยากันชัก, ดูแล ICP"
+     ],
+     "drugs": [
+      "acyl"
+     ],
+     "refs": [
+      "b3/27",
+      "b3/26",
+      "b3/19"
+     ]
+    },
+    {
+     "dx": "Metabolic encephalopathy (hypoglycemia, hyponatremia, hepatic, uremic, Wernicke)",
+     "ruleIn": [
+      "ซึมสับสนโดยไม่มี focal deficit",
+      "Pupil ตอบสนองปกติ",
+      "Asterixis",
+      "โรคประจำตัว DM ตับ ไต สุรา"
+     ],
+     "ruleOut": [
+      "Focal sign ชัด/pupil ไม่เท่า (structural)"
+     ],
+     "tests": [
+      "Glucose, Na, Ca, BUN/Cr, LFT, ammonia, ABG, TSH",
+      "Wernicke: clinical (ตอบสนองต่อ thiamine)"
+     ],
+     "keyFinding": "ความผิดปกติทางชีวเคมีที่อธิบายได้",
+     "patho": [
+      "Na ต่ำเร็ว → น้ำเข้าเซลล์สมอง → cerebral edema → ชัก",
+      "HE: ammonia ข้าม BBB → astrocyte สร้าง glutamine → osmotic swelling + GABAergic tone",
+      "Wernicke: ขาด B1 → pyruvate dehydrogenase/α-KG dehydrogenase ล้ม → mammillary body/thalamus เสีย"
+     ],
+     "labWhy": "แก้ Na ช้า ๆ (≤ 8–10 mEq/L/24 ชม.) เพราะเร็วเกินทำให้ osmotic demyelination (central pontine myelinolysis)",
+     "tx": [
+      "Glucose (thiamine ก่อน)",
+      "Na ต่ำมีอาการ: 3% NaCl bolus 100–150 mL",
+      "HE: lactulose + rifaximin + หาตัวกระตุ้น",
+      "Uremia: dialysis"
+     ],
+     "drugs": [
+      "gi-he-lactulose",
+      "gi-he-duo"
+     ],
+     "refs": [
+      "b9/9",
+      "b8/29",
+      "b3/20"
+     ]
+    },
+    {
+     "dx": "Toxic: opioid, benzodiazepine, organophosphate, alcohol withdrawal",
+     "ruleIn": [
+      "ประวัติการใช้/สัมผัส",
+      "Toxidrome ตรงลักษณะ"
+     ],
+     "ruleOut": [
+      "ไม่มีลักษณะ toxidrome และ screen ลบ"
+     ],
+     "tests": [
+      "Toxidrome exam",
+      "Paracetamol/salicylate level ทุกรายที่กินยาเกินขนาด",
+      "Plasma cholinesterase (OP)",
+      "ECG (TCA: QRS กว้าง)",
+      "ABG, osmolar gap (toxic alcohol)"
+     ],
+     "keyFinding": "Opioid: miosis + hypoventilation · OP: cholinergic (SLUDGE + killer B's) · alcohol withdrawal: tremor, sweating, tachycardia, ชัก 12–48 ชม., DT 48–96 ชม.",
+     "patho": [
+      "Opioid: μ-receptor ที่ brainstem → กดการตอบสนองต่อ CO2",
+      "OP: phosphorylate acetylcholinesterase → ACh คั่งที่ muscarinic + nicotinic",
+      "Alcohol withdrawal: GABA-A downregulation + NMDA upregulation → hyperexcitability"
+     ],
+     "labWhy": "Pralidoxime ต้องให้ก่อน aging (enzyme เปลี่ยนเป็นแบบถาวร) · atropine แก้เฉพาะ muscarinic ไม่แก้กล้ามเนื้ออ่อนแรง (nicotinic)",
+     "tx": [
+      "Naloxone / flumazenil (ระวังชักใน benzodiazepine dependence)",
+      "OP: atropine + pralidoxime",
+      "Alcohol withdrawal: benzodiazepine (symptom-triggered) + thiamine"
+     ],
+     "drugs": [
+      "cns-antidote-opioid",
+      "er-op-antidote",
+      "cns-bzd",
+      "b-cns-overdose",
+      "b-toxidrome-er"
+     ],
+     "refs": [
+      "b3/33",
+      "b3/32",
+      "b3/37"
+     ]
+    },
+    {
+     "dx": "Structural: ICH, large stroke, SDH/EDH, tumor",
+     "ruleIn": [
+      "Focal deficit, pupil ไม่เท่า",
+      "บาดเจ็บศีรษะ (EDH: lucid interval) · ผู้สูงอายุ anticoagulant/ล้ม (SDH)"
+     ],
+     "ruleOut": [
+      "CT ปกติ"
+     ],
+     "tests": [
+      "Non-contrast CT brain"
+     ],
+     "keyFinding": "EDH: biconvex ไม่ข้าม suture (middle meningeal artery) · SDH: crescent ข้าม suture (bridging vein)",
+     "patho": [
+      "Mass effect → กด ARAS ที่ brainstem/diencephalon หรือทำลายสมองสองซีก → หมดสติ"
+     ],
+     "labWhy": "หมดสติต้องเสีย ARAS หรือ cortex ทั้งสองซีก จึงรอยโรคครึ่งซีกเล็ก ๆ ไม่ทำให้หมดสติ",
+     "tx": [
+      "ประสาทศัลย์ (craniotomy, burr hole)",
+      "ลด ICP, reverse anticoagulant"
+     ],
+     "drugs": [
+      "er-reversal"
+     ],
+     "refs": [
+      "b3/24"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Capillary glucose",
+     "when": "ทุกรายทันที",
+     "result": "Hypoglycemia แก้ได้ทันที"
+    },
+    {
+     "test": "Electrolyte (Na, Ca, Mg), BUN/Cr, LFT, ammonia, ABG",
+     "when": "ทุกราย",
+     "result": "Metabolic causes"
+    },
+    {
+     "test": "Toxicology, drug level (AED, paracetamol)",
+     "when": "สงสัยยา/สาร",
+     "result": "Overdose/ขาดยา"
+    },
+    {
+     "test": "CT brain",
+     "when": "Focal sign, บาดเจ็บ, ชักครั้งแรก, ไม่ฟื้น",
+     "result": "Structural lesion"
+    },
+    {
+     "test": "LP",
+     "when": "ไข้/สงสัย CNS infection (หลัง CT ถ้ามีข้อบ่งชี้)",
+     "result": "Encephalitis/meningitis"
+    },
+    {
+     "test": "EEG",
+     "when": "ไม่ฟื้นหลังชัก (non-convulsive status), ยืนยันลมชัก",
+     "result": "Epileptiform activity"
+    },
+    {
+     "test": "Urine pregnancy, BP",
+     "when": "หญิงวัยเจริญพันธุ์",
+     "result": "Eclampsia"
+    }
+   ],
+   "examTips": [
+    "เริ่มทุกข้อด้วย ABC + capillary glucose (และ thiamine ก่อน glucose ในคนดื่มสุรา)",
+    "เขียน status epilepticus algorithm พร้อมเวลาและขนาดยา",
+    "แบ่งสาเหตุซึมเป็น structural vs metabolic/toxic และใช้ pupil/focal sign แยก",
+    "Encephalitis: ให้ acyclovir ทันที ไม่รอ PCR",
+    "Toxidrome ต้องบอกยาแก้พิษเฉพาะและกลไก"
+   ]
+  }
+ ]
+}

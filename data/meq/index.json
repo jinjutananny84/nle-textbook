@@ -12,9 +12,11 @@
     {
       "system": "b3",
       "systemName": "Nervous system",
-      "trails": null,
-      "cases": null,
-      "status": "planned"
+      "trails": "data/meq/trails/b3.json",
+      "cases": "data/meq/cases/b3.json",
+      "status": "done",
+      "trailCount": 3,
+      "caseCount": 3
     },
     {
       "system": "b4",
