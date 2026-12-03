@@ -3501,7 +3501,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v216</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v217</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5656,6 +5656,7 @@
         if (window.DEFIZUZY_VIEW && window.DEFIZUZY_VIEW.renderDefizuzyPage) {
           window.DEFIZUZY_VIEW.renderDefizuzyPage(view, {
             focusId: params.get('id') || '',
+            hoverCard: draftOn('dzHoverCard'),
             onOpenPatient: id => openDoctorCard(id)
           });
         } else {
@@ -5937,6 +5938,13 @@
       area: 'หน้าต่างรายละเอียดยาใน Pokedrug (แผงซ้าย + หน้าเต็ม) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'ในแผงซ้ายที่แคบ การ์ดรายละเอียดยาจะเรียงเป็นคอลัมน์เดียวพอดีกรอบ ไม่ต้องเลื่อนซ้าย-ขวา (ชื่อยา → ตัวละคร + สายวิวัฒนาการ → จุดจำออกสอบ/PK → SE/ข้อบ่งใช้/กับดัก) และบนจอกว้างย้ายสายวิวัฒนาการมาอยู่ใต้ตัวละครหลัก',
       added: 'v163'
+    },
+    {
+      key: 'dzHoverCard',
+      title: 'Defizuzy: เลื่อนเมาส์แตะวิตามิน/แร่ธาตุ ขึ้นหน้าต่างสรุปทันที (แบบ The Bone)',
+      area: 'หน้า Defizuzy (#/defizuzy) และแท็บ Defizuzy ในแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เอาเมาส์ชี้ตัววิตามิน/แร่ธาตุบนแผนที่หรือการ์ด Dex จะขึ้นหน้าต่างเล็กกลางจอ บอกโรคจากการขาด (หรือภาวะเป็นพิษเมื่ออยู่โหมด Toxicity) อวัยวะ อาการเด่น 3 ข้อ Lab และรูปออกฤทธิ์ โดยไม่ต้องคลิก',
+      added: 'v217'
     },
     {
       key: 'spKeepState',
@@ -10521,6 +10529,7 @@
       window.DEFIZUZY_VIEW.renderDefizuzyPage(spBody, {
         focusId: targetId || '',
         persistKey: pk,
+        hoverCard: draftOn('dzHoverCard'),
         onOpenPatient: id => openDoctorCard(id)
       });
     } else {
