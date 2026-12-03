@@ -694,3 +694,47 @@ html[data-theme="dark"] .dz-mode-tag.is-tox { color: #fb7185; }
 @container (min-width: 820px) {
   .study-panel-body .dz-main { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
+
+/* owner draft: dzHoverCard — หน้าต่างเล็กตอนเลื่อนเมาส์แตะวิตามิน (แบบ The Bone) */
+.dz-hover-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 9980;
+  width: min(310px, calc(100vw - 24px));
+  max-height: 80vh;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -48%) scale(0.97);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  border-radius: 15px;
+  padding: 9px 11px;
+  background: linear-gradient(155deg, rgba(16, 26, 52, 0.96), rgba(8, 13, 27, 0.98));
+  border: 1.5px solid rgba(94, 234, 212, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 20px rgba(45, 212, 191, 0.18);
+  color: #e2e8f0;
+  font-size: 11px;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+}
+.dz-hover-card.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.dz-hc-head { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(94, 234, 212, 0.18); }
+.dz-hc-ic { width: 42px; height: 42px; border-radius: 10px; background: rgba(2, 6, 23, 0.92); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dz-hc-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.dz-hc-tag { font-size: 9.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.35); color: #cbd5e1; }
+.dz-hc-tag.is-def { border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; background: rgba(14, 165, 233, 0.14); }
+.dz-hc-tag.is-tox { border-color: rgba(248, 113, 113, 0.55); color: #fecaca; background: rgba(239, 68, 68, 0.16); }
+.dz-hc-title { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: #fff; line-height: 1.25; }
+.dz-hc-title span { font-weight: 500; color: #94a3b8; font-size: 10.5px; }
+.dz-hc-sec { margin-top: 5px; border-radius: 8px; padding: 5px 7px; font-size: 10.6px; }
+.dz-hc-sec ul { margin: 0; padding-left: 15px; }
+.dz-hc-sec li + li { margin-top: 1px; }
+.dz-hc-sec.dis { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); }
+.dz-hc-sec.sym { background: rgba(13, 148, 136, 0.16); border: 1px solid rgba(94, 234, 212, 0.3); }
+.dz-hc-sec.lab { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.36); color: #fef3c7; }
+.dz-hc-sec.act { background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(167, 139, 250, 0.34); }
+.dz-hc-org { margin-top: 2px; font-size: 9.8px; color: #94a3b8; }
+.dz-hc-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 1px; }
+.dz-hc-foot { margin-top: 5px; font-size: 9.8px; color: #94a3b8; display: flex; justify-content: space-between; gap: 6px; }
+@media (hover: none) { .dz-hover-card { display: none; } }

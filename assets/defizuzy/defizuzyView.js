@@ -1049,6 +1049,60 @@
       }
     }
 
+    /* owner draft: dzHoverCard — เลื่อนเมาส์แตะวิตามิน/แร่ธาตุ ขึ้นหน้าต่างเล็กสรุปทันที (แบบ The Bone / Single / TEN) */
+    if (opts.hoverCard && !container.__dzHoverBound) {
+      container.__dzHoverBound = true;
+      let hc = document.getElementById('dzHoverCardGlobal');
+      if (!hc) {
+        hc = document.createElement('div');
+        hc.id = 'dzHoverCardGlobal';
+        hc.className = 'dz-hover-card';
+        hc.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(hc);
+      }
+      let hovId = null;
+      const hide = () => { hovId = null; hc.classList.remove('show'); };
+      const show = (n) => {
+        const isTox = state.mode === 'tox' && !!n.toxicity;
+        const disease = isTox ? n.toxicity.disease : n.disease;
+        const sym = (isTox ? n.toxicity.symptoms : n.symptoms) || [];
+        const labs = isTox ? n.toxicity.labs : n.labs;
+        const organs = ((isTox ? n.toxicity.organs : n.organs) || []).map(k => ORGANS[k] ? ORGANS[k].name : k);
+        hc.style.borderColor = isTox ? 'rgba(248,113,113,0.8)' : (n.color || '#5eead4');
+        hc.innerHTML = `
+          <div class="dz-hc-head">
+            <div class="dz-hc-ic">${framedPokeSVG(n.art, n.cat, 40)}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="dz-hc-tags">
+                <span class="dz-hc-tag">${esc(n.catLabel || n.cat)}</span>
+                <span class="dz-hc-tag ${isTox ? 'is-tox' : 'is-def'}">${isTox ? 'เป็นพิษ (เกิน)' : 'ขาด'}</span>
+              </div>
+              <div class="dz-hc-title">${esc(n.name)}${n.thName ? ` <span>· ${esc(n.thName)}</span>` : ''}</div>
+            </div>
+          </div>
+          <div class="dz-hc-sec dis"><div class="dz-hc-lbl" style="color:${isTox ? '#fca5a5' : '#7dd3fc'};">${isTox ? 'ภาวะเป็นพิษ' : 'โรคจากการขาด'}</div><div>${esc(disease)}</div>${organs.length ? `<div class="dz-hc-org">อวัยวะ: ${esc(organs.join(' · '))}</div>` : ''}</div>
+          ${sym.length ? `<div class="dz-hc-sec sym"><div class="dz-hc-lbl" style="color:#5eead4;">อาการเด่น</div><ul>${sym.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+          ${labs ? `<div class="dz-hc-sec lab"><div class="dz-hc-lbl" style="color:#fcd34d;">Lab</div><div>${esc(labs)}</div></div>` : ''}
+          ${!isTox && n.activeNote ? `<div class="dz-hc-sec act"><div class="dz-hc-lbl" style="color:#c4b5fd;">รูปออกฤทธิ์ / จุดจำ</div><div>${esc(n.activeNote)}</div></div>` : ''}
+          <div class="dz-hc-foot"><span>${esc(n.poke || '')} ${esc(n.num || '')}</span><span>คลิกเพื่อเปิดรายละเอียดเต็ม</span></div>`;
+        hc.classList.add('show');
+      };
+      container.addEventListener('mouseover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const elx = e.target.closest('[data-pick-n], [data-dex-pick]');
+        const id = elx ? (elx.getAttribute('data-pick-n') || elx.getAttribute('data-dex-pick')) : null;
+        if (id === hovId) return;
+        if (!id) { hide(); return; }
+        const n = NUTRIENTS.find(x => x.id === id);
+        if (!n) { hide(); return; }
+        hovId = id;
+        show(n);
+      });
+      container.addEventListener('mouseleave', hide);
+      container.addEventListener('click', hide, true);
+      container.addEventListener('scroll', hide, { passive: true, capture: true });
+    }
+
     render();
   }
 
