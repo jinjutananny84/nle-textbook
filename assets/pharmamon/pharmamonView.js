@@ -234,7 +234,9 @@
       cypFilter: 'all',
       cypSide: 'ind',
       cypAgent: 'tb-rif',
-      cypVictim: 'warfarin'
+      cypVictim: 'warfarin',
+      dsQ: '',
+      dsScope: 'all'
     };
 
     /* ===== owner draft: pmCypLab — CYP450 Inducer/Inhibitor Data, Badges & Interactive Lab ===== */
@@ -361,7 +363,7 @@
     }
 
     /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
-    const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId'];
+    const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId', 'dsQ', 'dsScope'];
     const LP_KEY = 'nle-tb-lastpos';
     const readLP = () => { try { return JSON.parse(localStorage.getItem(LP_KEY) || '{}') || {}; } catch (_) { return {}; } };
     const remember = ctx.remember !== false;
@@ -1283,6 +1285,205 @@
         </div>`;
     }
 
+    /* ===== owner draft: pmDrugSearch — ช่องค้นหายาโดยเฉพาะ (ชื่อยา/กลุ่ม-กลไก/ข้อบ่งใช้/ผลข้างเคียง/ข้อห้าม) ===== */
+    const DS_SCOPES = [
+      { id: 'all', label: 'ทั้งหมด' },
+      { id: 'name', label: 'ชื่อยา', w: 40 },
+      { id: 'cls', label: 'กลุ่ม/กลไก', w: 22 },
+      { id: 'use', label: 'ข้อบ่งใช้/เชื้อ', w: 20 },
+      { id: 'se', label: 'ผลข้างเคียง', w: 18 },
+      { id: 'trap', label: 'ข้อห้าม/กับดัก/CYP', w: 16 },
+      { id: 'etc', label: 'PK/Pearls', w: 8 }
+    ];
+    const DS_W = {}; const DS_LABEL = {};
+    DS_SCOPES.forEach(s => { DS_W[s.id] = s.w || 0; DS_LABEL[s.id] = s.label; });
+    const DS_SUGGEST = ['MRSA', 'QT', 'Serotonin', 'G6PD', 'ตั้งครรภ์', 'พิษต่อไต', 'CYP3A4', 'Gout', 'Asthma', 'Prodrug', 'Antidote', 'ชัก'];
+    const dsNorm = s => String(s == null ? '' : s).toLowerCase();
+    const dsCompact = s => dsNorm(s).replace(/[\s\-–—_/.,·()'’+]+/g, '');
+    let _dsIndex = null;
+    function dsBuildIndex() {
+      if (_dsIndex) return _dsIndex;
+      _dsIndex = D.PHARMAMONS.map(p => {
+        const f = [];
+        const add = (k, text, formIdx) => { if (text == null || text === '') return; const t = String(text); f.push({ k, t, n: dsNorm(t), c: dsCompact(t), formIdx: formIdx == null ? -1 : formIdx }); };
+        add('name', p.name); add('name', p.pkmRef); add('etc', p.nickname);
+        const sec = SECTOR_BY_ID[p.group];
+        if (sec) { add('cls', sec.short); add('cls', sec.name); }
+        const sys = SYSTEMS.find(s => s.groups && s.groups.includes(p.group));
+        if (sys) add('cls', sys.label);
+        add('cls', p.mech); add('cls', p.mechBrief); add('cls', p.evoLabel);
+        (p.kills || []).forEach(x => add('use', x));
+        (p.emblems || []).forEach(e => { const def = D.SE_EMBLEMS[e.type]; add('se', [e.title, e.desc].filter(Boolean).join(' — ')); if (def) add('se', def.label + ' (' + def.organ + ')'); });
+        (p.traps || []).forEach(x => add('trap', x));
+        const ci = CYP_BY_DRUG[p.id];
+        if (ci) add('trap', (ci.role === 'ind' ? 'CYP Inducer (เหนี่ยวนำ) ' : 'CYP Inhibitor (ยับยั้ง) ') + ci.iso + ' — ' + ci.note);
+        add('etc', p.pk); add('etc', p.pearls); add('etc', p.partner);
+        (p.forms || []).forEach((fm, i) => {
+          const fmNames = [];
+          [fm.name, fm.short, ...(fm.aliases || [])].forEach(x => { if (x && !fmNames.some(y => dsNorm(y).includes(dsNorm(x)))) fmNames.push(x); });
+          add('name', fmNames.join(' / '), i);
+          add('cls', fm.mechBrief, i);
+          add('use', fm.use, i);
+          add('etc', fm.pearls, i);
+          (fm.emblems || []).forEach(e => add('se', [e.title, e.desc].filter(Boolean).join(' — '), i));
+        });
+        return { p, f };
+      });
+      return _dsIndex;
+    }
+    function dsSearch(q, scope) {
+      const toks = dsNorm(q).split(/\s+/).filter(Boolean);
+      if (!toks.length) return [];
+      const ctoks = toks.map(dsCompact);
+      const out = [];
+      dsBuildIndex().forEach(row => {
+        const fields = scope === 'all' ? row.f : row.f.filter(x => x.k === scope);
+        let score = 0;
+        const hits = [];
+        for (let i = 0; i < toks.length; i++) {
+          const t = toks[i], ct = ctoks[i];
+          let best = null, bestS = 0, nHit = 0;
+          for (const x of fields) {
+            if (!(x.n.includes(t) || (ct && x.c.includes(ct)))) continue;
+            nHit++;
+            let s = DS_W[x.k] || 5;
+            if (x.k === 'name') { if (x.n === t) s += 60; else if (x.n.startsWith(t)) s += 30; }
+            else if (x.n.startsWith(t)) s += 4;
+            if (s > bestS) { bestS = s; best = x; }
+          }
+          if (!best) return;
+          score += bestS + Math.min(nHit - 1, 4) * 3;
+          hits.push(best);
+        }
+        // ช่องที่ตรงหลายคำ — เลือกช่องที่เกี่ยวมากสุดมาโชว์ snippet (ไม่เกิน 2 บรรทัด)
+        const seen = new Set();
+        const shown = [];
+        fields.map(x => ({ x, m: toks.filter(t => x.n.includes(t)).length }))
+          .filter(o => o.m > 0 && o.x.t !== row.p.name)
+          .sort((a, b) => (b.m - a.m) || ((DS_W[b.x.k] || 0) - (DS_W[a.x.k] || 0)))
+          .forEach(o => { if (shown.length < 2 && !seen.has(o.x.t)) { seen.add(o.x.t); shown.push(o.x); } });
+        if (!shown.length && hits[0].t !== row.p.name) shown.push(hits[0]);
+        const formHit = hits.find(h => h.formIdx >= 0) || shown.find(h => h.formIdx >= 0);
+        out.push({ p: row.p, score, shown, kinds: Array.from(new Set(hits.map(h => h.k))), formIdx: formHit ? formHit.formIdx : -1 });
+      });
+      return out.sort((a, b) => (b.score - a.score) || String(a.p.num).localeCompare(String(b.p.num)));
+    }
+    function dsMark(text, toks) {
+      const raw = String(text);
+      const low = raw.toLowerCase();
+      // ตัดช่วงรอบคำแรกที่เจอ ให้สั้นอ่านง่าย
+      let first = -1;
+      toks.forEach(t => { const i = low.indexOf(t); if (i >= 0 && (first < 0 || i < first)) first = i; });
+      let a = 0, b = raw.length;
+      if (raw.length > 140) { a = Math.max(0, first - 50); b = Math.min(raw.length, a + 140); }
+      const seg = raw.slice(a, b), segL = seg.toLowerCase();
+      const marks = new Array(seg.length).fill(false);
+      toks.forEach(t => { if (!t) return; let i = segL.indexOf(t); while (i >= 0) { for (let j = i; j < i + t.length; j++) marks[j] = true; i = segL.indexOf(t, i + t.length); } });
+      let html = '', on = false;
+      for (let i = 0; i < seg.length; i++) {
+        if (marks[i] !== on) { html += marks[i] ? '<mark>' : '</mark>'; on = marks[i]; }
+        html += esc(seg[i]);
+      }
+      if (on) html += '</mark>';
+      return (a > 0 ? '…' : '') + html + (b < raw.length ? '…' : '');
+    }
+    function dsResultsHTML() {
+      const q = (ui.dsQ || '').trim();
+      if (!q) {
+        return `<div class="pm-ds-hint">พิมพ์ชื่อยา (ไทย/อังกฤษ), ชื่อโปเกม่อน, กลุ่มยา, กลไก, โรค/เชื้อ, ผลข้างเคียง หรือข้อห้ามก็ได้ · พิมพ์หลายคำเว้นวรรคเพื่อหาให้แคบลง (เช่น <b>QT macrolide</b>)
+          <div class="pm-ds-sugg">${DS_SUGGEST.map(s => `<button type="button" class="pm-chip" data-ds-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+      }
+      const res = dsSearch(q, ui.dsScope || 'all');
+      if (!res.length) return `<div class="pm-ds-hint">ไม่พบยาที่ตรงกับ “${esc(q)}”${ui.dsScope !== 'all' ? ` ในหมวด ${esc(DS_LABEL[ui.dsScope])} — <button type="button" class="pm-ds-link" data-ds-scope="all">ลองค้นทุกหมวด</button>` : ' ลองสะกดใหม่หรือลดจำนวนคำ'}</div>`;
+      const toks = dsNorm(q).split(/\s+/).filter(Boolean);
+      const LIM = 40;
+      const rows = res.slice(0, LIM).map(r => {
+        const p = r.p;
+        const sec = SECTOR_BY_ID[p.group];
+        const fm = r.formIdx >= 0 && p.forms ? p.forms[r.formIdx] : null;
+        return `<button type="button" class="pm-ds-row" data-ds-open="${esc(p.id)}" data-ds-form="${r.formIdx}" style="--ds-col:${esc(p.accent || '#5eead4')}">
+          <span class="pm-ds-av">${ART.renderPharmamonSVG(p, { isDark: true, showEmblems: false, showHalo: false })}</span>
+          <span class="pm-ds-main">
+            <span class="pm-ds-name">${dsMark(p.name, toks)}${isMastered(p.id) ? ' <span class="pm-ds-done" title="จำได้แล้ว">✓</span>' : ''}${isStarred(p.id) ? ' <span class="pm-ds-star" title="ติดดาว">★</span>' : ''}</span>
+            <span class="pm-ds-sub">#${esc(p.num)} ${esc(p.pkmRef)}${sec ? ' · ' + esc(sec.short) : ''}${fm ? ' · <b>' + esc(fm.short || fm.name) + '</b>' : ''}</span>
+            ${r.shown.map(x => `<span class="pm-ds-snip"><i>${esc(DS_LABEL[x.k])}</i>${dsMark(x.t, toks)}</span>`).join('')}
+          </span>
+        </button>`;
+      }).join('');
+      return `<div class="pm-ds-count">พบ <b>${res.length}</b> ตัว${res.length > LIM ? ` (แสดง ${LIM} ตัวแรก)` : ''} · กด Enter เปิดตัวแรก</div><div class="pm-ds-list">${rows}</div>`;
+    }
+    function renderDrugSearchHTML() {
+      if (!ctx.drugSearch) return '';
+      const sc = ui.dsScope || 'all';
+      return `<section class="pm-ds" id="pmDs">
+        <div class="pm-ds-bar">
+          <svg class="pm-ds-ico" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="pmDsInput" class="pm-ds-input" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="ค้นหายา… ชื่อยา · กลุ่ม · กลไก · โรค/เชื้อ · ผลข้างเคียง · ข้อห้าม" value="${esc(ui.dsQ || '')}" aria-label="ค้นหายาใน Pokedrug">
+          ${ui.dsQ ? '<button type="button" class="pm-ds-clear" id="pmDsClear" aria-label="ล้างคำค้นหา">×</button>' : '<kbd class="pm-ds-kbd" title="กด / เพื่อค้นหา">/</kbd>'}
+        </div>
+        <div class="pm-ds-scopes">${DS_SCOPES.map(s => `<button type="button" class="pm-chip ${sc === s.id ? 'active' : ''}" data-ds-scope="${s.id}">${esc(s.label)}</button>`).join('')}</div>
+        <div class="pm-ds-results" id="pmDsResults">${dsResultsHTML()}</div>
+      </section>`;
+    }
+    function dsOpen(id, formIdx) {
+      if (!D.byId[id]) return;
+      ui.modalId = id;
+      ui.bossModalId = null;
+      ui.activeEmbIdx = 0;
+      if (ctx.formsUpgrade && formIdx >= 0) { ui.activeFormIdx = formIdx; ui.cardForms[id] = formIdx; }
+      else ui.activeFormIdx = ui.cardForms[id] || 0;
+      paint();
+    }
+    function bindDrugSearch() {
+      const box = container.querySelector('#pmDs');
+      if (!box) return;
+      const inp = box.querySelector('#pmDsInput');
+      const resEl = box.querySelector('#pmDsResults');
+      const bindRows = () => {
+        resEl.querySelectorAll('[data-ds-open]').forEach(b => b.onclick = () => dsOpen(b.dataset.dsOpen, +b.dataset.dsForm));
+        resEl.querySelectorAll('[data-ds-sugg]').forEach(b => b.onclick = () => { ui.dsQ = b.dataset.dsSugg; inp.value = ui.dsQ; refresh(); inp.focus(); });
+        resEl.querySelectorAll('[data-ds-scope]').forEach(b => b.onclick = () => setScope(b.dataset.dsScope));
+      };
+      const refreshBar = () => {
+        const bar = box.querySelector('.pm-ds-bar');
+        const old = bar.querySelector('.pm-ds-clear, .pm-ds-kbd');
+        const want = ui.dsQ ? 'clear' : 'kbd';
+        if (old && old.classList.contains('pm-ds-' + want)) return;
+        if (old) old.remove();
+        bar.insertAdjacentHTML('beforeend', ui.dsQ ? '<button type="button" class="pm-ds-clear" id="pmDsClear" aria-label="ล้างคำค้นหา">×</button>' : '<kbd class="pm-ds-kbd" title="กด / เพื่อค้นหา">/</kbd>');
+        const cl = bar.querySelector('#pmDsClear');
+        if (cl) cl.onclick = () => { ui.dsQ = ''; inp.value = ''; refresh(); inp.focus(); };
+      };
+      const refresh = () => { resEl.innerHTML = dsResultsHTML(); bindRows(); refreshBar(); rememberUI(); };
+      const setScope = s => {
+        ui.dsScope = s;
+        box.querySelectorAll('.pm-ds-scopes [data-ds-scope]').forEach(b => b.classList.toggle('active', b.dataset.dsScope === s));
+        refresh();
+      };
+      inp.oninput = () => { ui.dsQ = inp.value; refresh(); };
+      inp.onkeydown = e => {
+        if (e.key === 'Enter') { const f = resEl.querySelector('[data-ds-open]'); if (f) { e.preventDefault(); inp.blur(); dsOpen(f.dataset.dsOpen, +f.dataset.dsForm); } }
+        else if (e.key === 'Escape') { ui.dsQ = ''; inp.value = ''; refresh(); }
+      };
+      box.querySelectorAll('.pm-ds-scopes [data-ds-scope]').forEach(b => b.onclick = () => setScope(b.dataset.dsScope));
+      const cl = box.querySelector('#pmDsClear');
+      if (cl) cl.onclick = () => { ui.dsQ = ''; inp.value = ''; refresh(); inp.focus(); };
+      bindRows();
+      // กด "/" ที่ไหนก็ได้ในหน้า Pokedrug เพื่อโฟกัสช่องค้นหา
+      if (!window.__pmDsSlash) {
+        window.__pmDsSlash = true;
+        document.addEventListener('keydown', e => {
+          if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+          const a = document.activeElement;
+          if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+          const el = document.getElementById('pmDsInput');
+          if (!el || !el.offsetParent) return;
+          e.preventDefault();
+          el.focus(); el.select();
+        });
+      }
+    }
+
     function paint() {
       const st = masteryStats();
       let content = '';
@@ -1311,6 +1512,8 @@
             </div>
           </div>
 
+          ${renderDrugSearchHTML()}
+
           <div class="pm-tabs">
             <button class="pm-tab ${ui.tab === 'map' ? 'active' : ''}" data-tab="map">Map &amp; Spectrum</button>
             <button class="pm-tab ${ui.tab === 'dex' ? 'active' : ''}" data-tab="dex">Pokedrug Dex (${D.PHARMAMONS.length})</button>
@@ -1325,6 +1528,7 @@
           ${renderBossModal()}
         </div>`;
       bind();
+      bindDrugSearch();
       rememberUI();
     }
 

@@ -2165,3 +2165,150 @@ body.draft-mac15-fix.focus .pm-side-ico svg { width: 36px; height: 36px; }
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* ===== owner draft: pmDrugSearch — ช่องค้นหายาโดยเฉพาะ (v210) ===== */
+.pm-ds {
+  margin: 0 0 16px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  background: linear-gradient(180deg, rgba(240, 253, 250, 0.92), rgba(255, 255, 255, 0.7));
+}
+.pm-ds-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(94, 234, 212, 0.45);
+  background: #ffffff;
+  color: #0f172a;
+}
+.pm-ds-bar:focus-within { border-color: #2dd4bf; box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18); }
+.pm-ds-ico { color: #0f766e; flex-shrink: 0; }
+.pm-ds-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* กัน iOS ซูมตอนโฟกัส */
+}
+.pm-ds-input::-webkit-search-cancel-button { display: none; }
+.pm-ds-clear {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(148, 163, 184, 0.2);
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.pm-ds-kbd {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.4));
+  color: var(--muted, #9aa7a0);
+  font-family: monospace;
+  font-size: 0.78rem;
+}
+.pm-ds-scopes { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 0; }
+.pm-ds .pm-chip { color: #334155; border-color: rgba(100, 116, 139, 0.4); font-size: 0.74rem; }
+.pm-ds .pm-chip.active { color: #0f172a; background: rgba(45, 212, 191, 0.22); border-color: #0d9488; }
+.pm-ds-results:empty { display: none; }
+.pm-ds-results { margin-top: 10px; }
+.pm-ds-hint { font-size: 0.8rem; color: #475569; line-height: 1.55; }
+.pm-ds-sugg { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.pm-ds-link { border: 0; background: none; padding: 0; color: #0f766e; font: inherit; text-decoration: underline; cursor: pointer; }
+.pm-ds-count { font-size: 0.76rem; color: #475569; margin-bottom: 6px; }
+.pm-ds-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 6px;
+  max-height: min(62vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+.pm-ds-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+  border-left: 4px solid var(--ds-col, #5eead4);
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.pm-ds-row:hover, .pm-ds-row:focus-visible { border-color: var(--ds-col, #5eead4); transform: translateY(-1px); outline: 0; }
+.pm-ds-av {
+  width: 42px; height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.85);
+  display: grid;
+  place-items: center;
+}
+.pm-ds-av svg { width: 125%; height: 125%; pointer-events: none; }
+.pm-ds-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pm-ds-name { font-weight: 700; font-size: 0.88rem; line-height: 1.3; }
+.pm-ds-sub { font-size: 0.72rem; color: #64748b; }
+.pm-ds-snip { font-size: 0.76rem; line-height: 1.45; opacity: 0.92; overflow-wrap: anywhere; }
+.pm-ds-snip i {
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 700;
+  margin-right: 5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+  white-space: nowrap;
+}
+.pm-ds mark { background: rgba(250, 204, 21, 0.45); color: inherit; border-radius: 3px; padding: 0 1px; }
+.pm-ds-done { color: #059669; }
+.pm-ds-star { color: #d97706; }
+@media (max-width: 640px) {
+  .pm-ds { padding: 10px; }
+  .pm-ds-list { grid-template-columns: 1fr; max-height: 58vh; }
+}
+@media (hover: none) {
+  .pm-ds-kbd { display: none; }
+}
+:root[data-theme="dark"] .pm-ds { background: linear-gradient(180deg, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.3)); border-color: rgba(94, 234, 212, 0.35); }
+:root[data-theme="dark"] .pm-ds-bar { background: #0f172a; color: #e2e8f0; border-color: rgba(94, 234, 212, 0.45); }
+:root[data-theme="dark"] .pm-ds-ico, :root[data-theme="dark"] .pm-ds-link { color: #5eead4; }
+:root[data-theme="dark"] .pm-ds-hint, :root[data-theme="dark"] .pm-ds-count, :root[data-theme="dark"] .pm-ds-sub { color: #94a3b8; }
+:root[data-theme="dark"] .pm-ds-row { background: rgba(15, 23, 42, 0.75); color: #e2e8f0; }
+:root[data-theme="dark"] .pm-ds-snip i { background: rgba(94, 234, 212, 0.16); color: #5eead4; }
+:root[data-theme="dark"] .pm-ds mark { background: rgba(251, 191, 36, 0.35); }
+:root[data-theme="dark"] .pm-ds .pm-chip { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
+:root[data-theme="dark"] .pm-ds .pm-chip.active { color: #ffffff; background: rgba(94, 234, 212, 0.2); border-color: #2dd4bf; }
+:root[data-theme="dark"] .pm-ds-done { color: #34d399; }
+:root[data-theme="dark"] .pm-ds-star { color: #fbbf24; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .pm-ds { background: linear-gradient(180deg, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.3)); border-color: rgba(94, 234, 212, 0.35); }
+:root:not([data-theme="light"]) .pm-ds-bar { background: #0f172a; color: #e2e8f0; border-color: rgba(94, 234, 212, 0.45); }
+:root:not([data-theme="light"]) .pm-ds-ico, :root:not([data-theme="light"]) .pm-ds-link { color: #5eead4; }
+:root:not([data-theme="light"]) .pm-ds-hint, :root:not([data-theme="light"]) .pm-ds-count, :root:not([data-theme="light"]) .pm-ds-sub { color: #94a3b8; }
+:root:not([data-theme="light"]) .pm-ds-row { background: rgba(15, 23, 42, 0.75); color: #e2e8f0; }
+:root:not([data-theme="light"]) .pm-ds-snip i { background: rgba(94, 234, 212, 0.16); color: #5eead4; }
+:root:not([data-theme="light"]) .pm-ds mark { background: rgba(251, 191, 36, 0.35); }
+:root:not([data-theme="light"]) .pm-ds .pm-chip { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
+:root:not([data-theme="light"]) .pm-ds .pm-chip.active { color: #ffffff; background: rgba(94, 234, 212, 0.2); border-color: #2dd4bf; }
+:root:not([data-theme="light"]) .pm-ds-done { color: #34d399; }
+:root:not([data-theme="light"]) .pm-ds-star { color: #fbbf24; }
+}

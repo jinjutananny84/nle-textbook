@@ -3499,7 +3499,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v209</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v210</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5546,6 +5546,7 @@
             modalV2: draftOn('pmModalVScroll'),
             starMode: draftOn('pmStarBookmark'),
             cypLab: draftOn('pmCypLab'),
+            drugSearch: draftOn('pmDrugSearch'),
             formsUpgrade: draftOn('pmFormsAndDoctorLink'),
             onOpenPatient: id => openDoctorCard(id),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
@@ -5880,6 +5881,13 @@
       area: 'หน้าอ่านเนื้อหาบท (#/<บท>/<กล่อง>) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'แสดงป้ายภาพคนไข้หน้าครึ่งตัวพร้อมกรอบแบบย่อ (จาก Doctor Mode) ที่ขอบซ้ายหน้าหัวข้อกล่องและหัวข้อย่อยที่มีการกล่าวถึงโรคนั้น ๆ (นิ่ง คม ไม่มีแสง) คลิกแล้วเปิดการ์ดคนไข้ในแผงซ้าย (หรือหน้าเต็มบนมือถือ) ทันที',
       added: 'v173'
+    },
+    {
+      key: 'pmDrugSearch',
+      title: 'ช่องค้นหายาโดยเฉพาะใน Pokedrug (ชื่อยา · กลุ่ม/กลไก · ข้อบ่งใช้ · ผลข้างเคียง · ข้อห้าม/CYP)',
+      area: 'หน้า Pokedrug (#/pokedrug) ด้านบนเหนือแท็บ + Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'ช่องค้นหายาแบบทันใจทุกแท็บ ค้นได้ทั้งชื่อยา/ชื่อยาย่อยในกลุ่ม/ชื่อโปเกม่อน กลุ่มยา กลไก ข้อบ่งใช้-เชื้อ ผลข้างเคียง ข้อห้าม-กับดัก และ CYP พร้อมเลือกค้นเฉพาะหมวด ไฮไลต์คำที่ตรง พิมพ์หลายคำเพื่อกรองให้แคบ กด Enter เปิดตัวแรก และกด / เพื่อโฟกัสช่องค้นหา',
+      added: 'v210'
     },
     {
       key: 'pmCypLab',
@@ -10377,6 +10385,7 @@
       const [focusDrug, focusForm] = String(targetId || '').split('@');
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
         state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'), cypLab: draftOn('pmCypLab'),
+        drugSearch: draftOn('pmDrugSearch'),
         formsUpgrade: draftOn('pmFormsAndDoctorLink'),
         focusDrugId: focusDrug || '',
         focusFormId: focusForm || '',
