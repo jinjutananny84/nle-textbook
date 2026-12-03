@@ -3499,7 +3499,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v210</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v212</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5887,7 +5887,7 @@
       title: 'ช่องค้นหายาโดยเฉพาะใน Pokedrug (ชื่อยา · กลุ่ม/กลไก · ข้อบ่งใช้ · ผลข้างเคียง · ข้อห้าม/CYP)',
       area: 'หน้า Pokedrug (#/pokedrug) ด้านบนเหนือแท็บ + Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'ช่องค้นหายาแบบทันใจทุกแท็บ ค้นได้ทั้งชื่อยา/ชื่อยาย่อยในกลุ่ม/ชื่อโปเกม่อน กลุ่มยา กลไก ข้อบ่งใช้-เชื้อ ผลข้างเคียง ข้อห้าม-กับดัก และ CYP พร้อมเลือกค้นเฉพาะหมวด ไฮไลต์คำที่ตรง พิมพ์หลายคำเพื่อกรองให้แคบ กด Enter เปิดตัวแรก และกด / เพื่อโฟกัสช่องค้นหา',
-      added: 'v210'
+      added: 'v212'
     },
     {
       key: 'pmCypLab',
@@ -6485,7 +6485,7 @@
   }
   /* 💗 ป๊อปอัปให้กำลังใจก่อนสอบ — 2 หน้า: "มีอัปเดตใหม่" → กดยืนยัน → "คุณเก่งที่สุดในโลก"
      ขึ้นครั้งเดียวต่อคน (S.featSeen) · หยุดขึ้นเองหลัง EXAM_CHEER.until */
-  var EXAM_CHEER = { key: 'exam-cheer-2026-12', from: new Date('2026-12-03T06:00:00+07:00').getTime(), until: new Date('2026-12-05T00:00:00+07:00').getTime(),
+  var EXAM_CHEER = { key: 'exam-cheer-2026-12', from: new Date('2026-12-03T06:00:00+07:00').getTime(), until: new Date('2026-12-04T09:00:00+07:00').getTime(),
     mons: ['cns-pcm', 'amoxi', 'vanco', 'mero-imi', 'cns-ssri'] };
   var _ecTimer = 0;
   function showExamCheer(preview) {
