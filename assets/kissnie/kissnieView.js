@@ -1224,6 +1224,496 @@
       k: 'กระตุ้น RAAS → K⁺ ↓', ca: '—', ab: 'BP ↑', mimic: 'Renovascular HT', se: 'หลั่งเมื่อ BP ตก · NaCl ต่ำที่ Macula Densa · β₁ Sympathetic', tags: ['enhance', 'hormone', 'kidney'] }
   ];
 
+  // 2.9 ACID-BASE INTERACTIVE FLOWCHART & ABG CHECKER HELPERS
+  const AB_PRESETS = [
+    { id: 'dka_vom', label: 'DKA + อาเจียน (Mixed)', ph: 7.30, pco2: 30, hco3: 14, na: 138, cl: 92, alb: 4.0, note: 'HAGMA + Met.Alk ซ้อน (Δratio > 2)' },
+    { id: 'diarrhea', label: 'ท้องเสีย NAGMA', ph: 7.28, pco2: 30, hco3: 14, na: 138, cl: 114, alb: 4.0, note: 'Pure NAGMA · ตรวจ UAG ต่อ (< 0 = Gut)' },
+    { id: 'vomit', label: 'อาเจียน Met.Alk', ph: 7.52, pco2: 48, hco3: 38, na: 136, cl: 86, alb: 4.0, note: 'BP ปกติ/ต่ำ → ตรวจ Urine Cl < 20 (ให้ NSS)' },
+    { id: 'copd', label: 'COPD เรื้อรัง (1:4)', ph: 7.34, pco2: 60, hco3: 32, na: 140, cl: 98, alb: 4.0, note: 'Chronic Resp. Acidosis (HCO₃ ↑ +4 ต่อ 10)' },
+    { id: 'pe', label: 'PE เฉียบพลัน (2:5)', ph: 7.50, pco2: 26, hco3: 20, na: 140, cl: 108, alb: 4.0, note: 'Acute Resp. Alkalosis (HCO₃ ↓ −2 ต่อ 10)' },
+    { id: 'ckd_alb', label: 'CKD Albumin ต่ำ (ซ่อน HAGMA!)', ph: 7.32, pco2: 32, hco3: 16, na: 138, cl: 110, alb: 2.0, note: 'AG ดิบ = 12 ดูเหมือนปกติ แต่แก้ Albumin แล้ว = 17!' }
+  ];
+
+  function abIonChip(ionId, label, isDark) {
+    const m = ION_MONS[ionId];
+    if (!m) return '';
+    const bg = isDark ? '#090d16' : '#ffffff';
+    const halo = isDark ? `<circle cx="50" cy="52" r="38" fill="${m.color}" opacity="0.26"/>` : '';
+    return `<span class="kn-ab-chip" style="border-color:${m.color}66;background:${isDark ? 'rgba(9,13,22,0.85)' : m.bg}">
+      <svg viewBox="0 0 100 100" width="24" height="24" style="width:24px;height:24px;min-width:24px;min-height:24px;border-radius:50%;background:${bg};border:1.5px solid ${m.color};display:block;flex-shrink:0">${halo}${m.inner}</svg>
+      <span><strong>${m.symbol}</strong> ${label || m.poke}</span>
+    </span>`;
+  }
+
+  function abHormoneChip(hId, label, isDark) {
+    const kh = KIDNEY_HORMONE_BY_ID[hId];
+    if (kh) {
+      return `<button type="button" class="kn-ab-chip kn-ab-chip-btn" data-map-kh="${kh.id}" data-map-seg="${kh.seg}" style="border-color:rgba(250,204,21,0.65);background:${isDark ? 'rgba(254,240,138,0.12)' : '#fefce8'}">
+        <svg viewBox="-34 -32 68 62" width="26" height="24" style="width:26px;height:24px;min-width:26px;min-height:24px;display:block;flex-shrink:0">${kidneyStarSVG(kh, 0, -4, 0.72, isDark, '')}</svg>
+        <span><strong>${kh.short}</strong> ${label || kh.poke}</span>
+      </button>`;
+    }
+    const h = HORMONE_MONS.find(x => x.id === hId);
+    if (!h) return '';
+    const stageBg = isDark ? '#090d16' : '#fefce8';
+    return `<button type="button" class="kn-ab-chip kn-ab-chip-btn" data-jump-seg="${h.seg}" style="border-color:rgba(245,158,11,0.6);background:${isDark ? 'rgba(245,158,11,0.14)' : '#fffbeb'}">
+      <svg viewBox="-30 -30 60 60" width="25" height="25" style="width:25px;height:25px;min-width:25px;min-height:25px;display:block;flex-shrink:0">
+        <path d="${STAR_PATH}" fill="${stageBg}" stroke="#f59e0b" stroke-width="3.2" stroke-linejoin="round"/>
+        ${isDark ? `<circle cx="0" cy="0" r="14" fill="${h.color}" opacity="0.34"/>` : ''}
+        <g transform="translate(-14,-14) scale(0.28)">${DRUG_ART[h.id]}</g>
+      </svg>
+      <span><strong>${h.name}</strong> ${label || h.poke}</span>
+    </button>`;
+  }
+
+  function abDrugChip(drugId, label, isDark) {
+    const r = DRUG_COMPARE_ROWS.find(x => x.id === drugId);
+    if (!r) return '';
+    return `<button type="button" class="kn-ab-chip kn-ab-chip-btn" data-jump-seg="${r.seg}" data-jump-drug="${r.id}" style="border-color:rgba(239,68,68,0.48);background:${isDark ? 'rgba(239,68,68,0.12)' : '#fef2f2'}">
+      ${standaloneHeartIconSVG(r, isDark, 24)}
+      <span><strong>${label || r.name}</strong></span>
+    </button>`;
+  }
+
+  function abPvzChip(tubId, label, isDark) {
+    const d = TUBULE_DISEASES.find(x => x.id === tubId);
+    if (!d) return '';
+    return `<button type="button" class="kn-ab-chip kn-ab-chip-btn" data-jump-seg="${d.seg}" style="border-color:rgba(251,146,60,0.62);background:${isDark ? 'rgba(234,88,12,0.15)' : '#fff7ed'}">
+      ${renderPvzStageSVG(d, isDark, 28)}
+      <span><strong>${label || d.name}</strong> <small style="opacity:0.75">(${d.plant})</small></span>
+    </button>`;
+  }
+
+  function abPtBtn(dmId, label) {
+    return `<button type="button" class="kn-ab-pt-btn" data-open-pt="${dmId}">${ic('steth')} ${label} ${ic('ext')}</button>`;
+  }
+
+  function analyzeABG(v) {
+    const ph = parseFloat(v.ph), pco2 = parseFloat(v.pco2), hco3 = parseFloat(v.hco3);
+    const na = parseFloat(v.na), cl = parseFloat(v.cl), alb = parseFloat(v.alb);
+    if ([ph, pco2, hco3].some(x => Number.isNaN(x))) {
+      return { error: 'กรอกค่า pH, PaCO₂ และ HCO₃⁻ ให้ครบเพื่อคำนวณ' };
+    }
+    const status = ph < 7.35 ? 'Acidemia' : (ph > 7.45 ? 'Alkalemia' : 'pH ปกติ (7.35–7.45 · ระวัง Mixed!)');
+    let primary = 'Normal / Mixed';
+    let branch = 'met_acid';
+    let compTitle = '';
+    let compDetail = '';
+    let nextStep = '';
+    let ptLinks = [];
+
+    const hasElect = !Number.isNaN(na) && !Number.isNaN(cl);
+    const rawAG = hasElect ? +(na - (cl + hco3)).toFixed(1) : null;
+    const albVal = Number.isNaN(alb) ? 4.0 : alb;
+    const corrAG = rawAG !== null ? +(rawAG + (albVal < 4 ? 2.5 * (4 - albVal) : 0)).toFixed(1) : null;
+
+    if (ph < 7.35 || (ph <= 7.40 && (hco3 < 22 || pco2 > 45))) {
+      if (hco3 < 22 && (pco2 <= 45 || ph < 7.35 && (24 - hco3) >= (pco2 - 40) * 0.4)) {
+        primary = 'Metabolic Acidosis';
+        branch = 'met_acid';
+        const wMid = +(1.5 * hco3 + 8).toFixed(1);
+        const wLo = +(wMid - 2).toFixed(1), wHi = +(wMid + 2).toFixed(1);
+        compTitle = `Winter’s Formula: Expected PaCO₂ = ${wLo} – ${wHi} mmHg`;
+        if (pco2 < wLo) compDetail = `PaCO₂ จริง (${pco2}) < ${wLo} → มี <strong>Respiratory Alkalosis ซ้อน</strong> (เช่น Salicylate / Sepsis)`;
+        else if (pco2 > wHi) compDetail = `PaCO₂ จริง (${pco2}) > ${wHi} → มี <strong>Respiratory Acidosis ซ้อน</strong> (ปอดล้า/กดหายใจ)`;
+        else compDetail = `PaCO₂ จริง (${pco2}) อยู่ในช่วง ${wLo}–${wHi} → <strong>ปอดชดเชยได้เหมาะสม (Appropriate)</strong>`;
+
+        if (corrAG !== null) {
+          if (corrAG > 12) {
+            const dHCO3 = Math.max(0.1, 24 - hco3);
+            const deltaRatio = +((corrAG - 12) / dHCO3).toFixed(2);
+            let drTxt = deltaRatio < 1
+              ? `Delta Ratio = ${deltaRatio} (< 1) → <strong>HAGMA + NAGMA ซ้อน</strong>`
+              : (deltaRatio > 2
+                ? `Delta Ratio = ${deltaRatio} (> 2) → <strong>HAGMA + Metabolic Alkalosis ซ้อน</strong> (เช่น DKA + อาเจียน!)`
+                : `Delta Ratio = ${deltaRatio} (1–2) → <strong>Pure HAGMA</strong>`);
+            nextStep = `Corrected AG = <strong>${corrAG}</strong> (> 12 → <strong>HAGMA</strong>) · ${drTxt} · ตรวจต่อ: Ketone, Lactate, Cr และ <strong>Osmolar Gap</strong> (ถ้าสงสัย Methanol/Ethylene glycol)`;
+            ptLinks = [['diabetes-dka', 'DKA'], ['id-sepsis', 'Sepsis / Lactate'], ['ren-ckd', 'CKD / Uremia']];
+          } else {
+            nextStep = `Corrected AG = <strong>${corrAG}</strong> (≤ 12 → <strong>NAGMA / Hyperchloremic</strong>) · ตรวจต่อ: <strong>Urine Anion Gap (UAG = UNa + UK − UCl)</strong> เพื่อแยกท้องเสีย (< 0) กับ RTA (> 0 → ดู Urine pH & K⁺ ต่อ)`;
+            ptLinks = [['ren-electrolyte', 'Electrolyte / RTA']];
+          }
+        } else {
+          nextStep = 'กรอก Na⁺, Cl⁻, Albumin เพิ่มเพื่อคำนวณ Corrected Anion Gap แยก HAGMA vs NAGMA';
+          ptLinks = [['diabetes-dka', 'DKA'], ['ren-electrolyte', 'Electrolyte / RTA']];
+        }
+      } else if (pco2 > 45) {
+        primary = 'Respiratory Acidosis';
+        branch = 'resp_acid';
+        const dP = (pco2 - 40) / 10;
+        const expAcute = +(24 + dP * 1).toFixed(1);
+        const expChron = +(24 + dP * 4).toFixed(1);
+        compTitle = `กฎ 1 : 4 → Acute HCO₃⁻ ≈ ${expAcute} · Chronic HCO₃⁻ ≈ ${expChron}`;
+        if (Math.abs(hco3 - expChron) <= Math.abs(hco3 - expAcute)) {
+          compDetail = `HCO₃⁻ จริง (${hco3}) ใกล้ฝั่ง Chronic (${expChron}) → <strong>Chronic Respiratory Acidosis</strong> (ไตปรับตัวแล้ว เช่น COPD)`;
+          nextStep = 'ตรวจต่อ: <strong>A-a Gradient</strong> + ประวัติ COPD / ระวังการให้ O₂ เกินเป้า (เป้า SpO₂ 88–92%)';
+          ptLinks = [['rs-copd', 'COPD (CO₂ Retainer)']];
+        } else {
+          compDetail = `HCO₃⁻ จริง (${hco3}) ใกล้ฝั่ง Acute (${expAcute}) → <strong>Acute Respiratory Acidosis</strong> (ไตยังปรับตัวไม่ทัน!)`;
+          nextStep = 'ตรวจต่อ: <strong>A-a Gradient</strong> แยกกดศูนย์หายใจ (Opioid/CNS — ปกติ) vs ปอดล้า/อุดกั้น (Asthma fatigue — สูง)';
+          ptLinks = [['rs-asthma', 'Severe Asthma'], ['rs-copd', 'COPD Exacerbation']];
+        }
+      }
+    } else if (ph > 7.45 || (ph > 7.40 && (hco3 > 26 || pco2 < 35))) {
+      if (hco3 > 26 && (pco2 >= 35 || (hco3 - 24) >= (40 - pco2) * 0.4)) {
+        primary = 'Metabolic Alkalosis';
+        branch = 'met_alk';
+        const expP = +(40 + 0.7 * (hco3 - 24)).toFixed(1);
+        compTitle = `Compensation: Expected PaCO₂ ≈ ${expP} ± 5 mmHg (ΔPaCO₂ = 0.7 × ΔHCO₃⁻)`;
+        compDetail = Math.abs(pco2 - expP) <= 5
+          ? `PaCO₂ จริง (${pco2}) ชดเชยเหมาะสม (ไม่ควรเกิน 55–60 เพราะ Hypoxia จะกระตุ้นให้หายใจ)`
+          : (pco2 < expP - 5 ? `PaCO₂ (${pco2}) ต่ำกว่าคาด → มี <strong>Resp. Alkalosis ซ้อน</strong>` : `PaCO₂ (${pco2}) สูงกว่าคาด → มี <strong>Resp. Acidosis ซ้อน</strong>`);
+        nextStep = '<strong>วัดความดันโลหิต (BP) ก่อนเสมอ!</strong> → ถ้า BP สูง: ตรวจ <strong>Renin & Aldo (ARR)</strong> · ถ้า BP ปกติ/ต่ำ: ตรวจ <strong>Urine Cl⁻</strong> (< 20 = อาเจียน ให้ NSS · > 20 = Diuretic/Bartter/Gitelman → ดู Urine Ca²⁺ ต่อ)';
+        ptLinks = [['ren-electrolyte', 'Electrolyte / Bartter / Liddle'], ['ren-aki', 'RAS / AKI']];
+      } else if (pco2 < 35) {
+        primary = 'Respiratory Alkalosis';
+        branch = 'resp_alk';
+        const dP = (40 - pco2) / 10;
+        const expAcute = +(24 - dP * 2).toFixed(1);
+        const expChron = +(24 - dP * 5).toFixed(1);
+        compTitle = `กฎ 2 : 5 → Acute HCO₃⁻ ≈ ${expAcute} · Chronic HCO₃⁻ ≈ ${expChron}`;
+        if (Math.abs(hco3 - expChron) < Math.abs(hco3 - expAcute)) {
+          compDetail = `HCO₃⁻ จริง (${hco3}) ใกล้ฝั่ง Chronic (${expChron}) → <strong>Chronic Respiratory Alkalosis</strong> (Pregnancy / Cirrhosis / High altitude)`;
+        } else {
+          compDetail = `HCO₃⁻ จริง (${hco3}) ใกล้ฝั่ง Acute (${expAcute}) → <strong>Acute Respiratory Alkalosis</strong> (ระวัง Free Ca²⁺ ต่ำ → มือจีบ!)`;
+        }
+        nextStep = '<strong>Rule out ภาวะอันตรายก่อนเสมอ!</strong> ตรวจ SpO₂ / A-a Gradient / D-dimer (<strong>PE</strong>), Lactate (<strong>Early Sepsis</strong>), หรือประวัติยา (<strong>Salicylate</strong>)';
+        ptLinks = [['rs-pe', 'Pulmonary Embolism'], ['id-sepsis', 'Early Sepsis'], ['rs-asthma', 'Early Asthma']];
+      }
+    } else {
+      primary = 'Normal ABG (หรือซ่อน Mixed Disorder!)';
+      branch = 'met_acid';
+      compTitle = 'pH 7.35–7.45 · PaCO₂ 35–45 · HCO₃⁻ 22–26';
+      compDetail = (corrAG !== null && corrAG > 12)
+        ? `เตือน! แม้ pH ปกติ แต่ <strong>Corrected AG = ${corrAG} (> 12)</strong> → มี <strong>HAGMA ซ่อนอยู่คู่กับ Alkalosis!</strong>`
+        : 'ค่าหลักอยู่ในเกณฑ์ปกติ (แต่ในข้อสอบให้เช็ก Corrected AG เสมอ เผื่อซ่อน Mixed HAGMA + Met.Alk)';
+      nextStep = 'ถ้า AG > 12 ให้คำนวณ Delta Ratio ทันที';
+      ptLinks = [['diabetes-dka', 'DKA'], ['ren-electrolyte', 'Electrolyte']];
+    }
+
+    return { status, primary, branch, compTitle, compDetail, rawAG, corrAG, albVal, nextStep, ptLinks };
+  }
+
+  function renderAcidBaseFlowchart(ui, dark) {
+    const br = ui.abBranch || 'met_acid';
+    const tabs = [
+      { id: 'met_acid', title: '1. Metabolic Acidosis', cut: 'pH < 7.35 · HCO₃⁻ < 22', accent: '#ef4444', sub: 'Winter → AG → Δratio / UAG → RTA' },
+      { id: 'met_alk',  title: '2. Metabolic Alkalosis', cut: 'pH > 7.45 · HCO₃⁻ > 26', accent: '#0ea5e9', sub: 'BP → ARR หรือ Urine Cl⁻ → Urine Ca²⁺' },
+      { id: 'resp_acid',title: '3. Respiratory Acidosis', cut: 'pH < 7.35 · PaCO₂ > 45', accent: '#8b5cf6', sub: 'กฎ 1 : 4 (Acute vs Chronic COPD)' },
+      { id: 'resp_alk', title: '4. Respiratory Alkalosis', cut: 'pH > 7.45 · PaCO₂ < 35', accent: '#10b981', sub: 'กฎ 2 : 5 (Rule out PE / Sepsis ก่อน!)' },
+      { id: 'checker',  title: '5. ฝึกคำนวณ ABG', cut: 'กรอก Lab → หาเส้นทาง', accent: '#f59e0b', sub: 'คำนวณ Winter · Corr AG · Δratio อัตโนมัติ' }
+    ];
+
+    let treeHtml = '';
+    if (br === 'met_acid') {
+      treeHtml = `
+        <div class="kn-ab-node kn-ab-root" style="border-color:rgba(239,68,68,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#ef4444">STEP 1–2</span>
+            <strong>Metabolic Acidosis (กรดคั่ง หรือ เบสหาย)</strong>
+            <span class="kn-ab-cut">Cutpoint: pH &lt; 7.35 &amp; HCO₃⁻ &lt; 22 mEq/L</span>
+          </div>
+          <div class="kn-ab-cast">${abIonChip('h', 'H⁺ เพิ่มขึ้น', dark)}${abIonChip('hco3', 'HCO₃⁻ ถูกใช้/รั่ว', dark)}</div>
+        </div>
+        <div class="kn-ab-arrow">▼ Step 3: เช็กการชดเชยของปอด (Compensation)</div>
+        <div class="kn-ab-node" style="border-color:rgba(245,158,11,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#f59e0b">STEP 3</span>
+            <strong>Winter’s Formula: Expected PaCO₂ = 1.5 × HCO₃⁻ + 8 ± 2</strong>
+            <span class="kn-ab-cut">ตรวจเทียบ PaCO₂ จริง</span>
+          </div>
+          <p class="kn-ab-why"><strong>เพราะอะไร:</strong> ปอดจะหายใจเร็วลึก (Kussmaul) เป่า CO₂ ทิ้งภายในไม่กี่ชั่วโมง — ถ้า <strong>PaCO₂ จริง &lt; ค่าคาด</strong> = มี <em>Resp. Alkalosis ซ้อน</em> (เช่น Salicylate, Sepsis) · ถ้า <strong>PaCO₂ จริง &gt; ค่าคาด</strong> = ปอดล้า มี <em>Resp. Acidosis ซ้อน</em></p>
+        </div>
+        <div class="kn-ab-arrow">▼ Step 4: คำนวณ Anion Gap (AG) + แก้ตาม Albumin!</div>
+        <div class="kn-ab-node" style="border-color:rgba(56,189,248,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#0284c7">STEP 4</span>
+            <strong>Anion Gap = Na⁺ − (Cl⁻ + HCO₃⁻)</strong>
+            <span class="kn-ab-cut">ปกติ 8–12 · ถ้า Alb &lt; 4 ให้ +2.5 ต่อทุก 1 g/dL ที่ต่ำ</span>
+          </div>
+          <p class="kn-ab-why"><strong>เพราะอะไร:</strong> Albumin (Wailord) เป็นประจุลบหลักในเลือด ถ้า Albumin ต่ำ (เช่น CKD/Nephrotic/Sepsis) จะทำให้ AG ดูเหมือนปกติปลอม ๆ จนพลาด HAGMA ที่ซ่อนอยู่!</p>
+          <div class="kn-ab-cast">${abIonChip('na', 'Na⁺', dark)}${abIonChip('cl', 'Cl⁻', dark)}${abIonChip('hco3', 'HCO₃⁻', dark)}${abIonChip('alb', 'Albumin (−)', dark)}</div>
+        </div>
+        <div class="kn-ab-split">
+          <div class="kn-ab-col" style="border-color:rgba(239,68,68,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(239,68,68,0.14);color:${dark ? '#fca5a5' : '#b91c1c'}">
+              <span><strong>HAGMA</strong> (Corrected AG &gt; 12)</span>
+              <span class="kn-ab-cut">มีกรดแปลกปลอมเพิ่ม!</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตรวจต่อ #1: Delta Ratio = (AG − 12) ÷ (24 − HCO₃⁻)</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> เช็กว่ามีกรด/เบสอื่นซ้อนไหม (ปกติกรดเพิ่ม 1 ควรใช้ HCO₃⁻ ไป 1):</p>
+              <ul class="kn-ab-list">
+                <li><strong>&lt; 1</strong> → <strong>HAGMA + NAGMA ซ้อน</strong> (เช่น DKA + ท้องเสีย)</li>
+                <li><strong>1 – 2</strong> → <strong>Pure HAGMA</strong> (ตรงไปตรงมา)</li>
+                <li><strong>&gt; 2</strong> → <strong>HAGMA + Met. Alkalosis ซ้อน</strong> (เช่น DKA + อาเจียนหนัก!)</li>
+              </ul>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตรวจต่อ #2: Osmolar Gap = Measured − [2Na + Glu/18 + BUN/2.8]</div>
+              <p class="kn-ab-why"><strong>Cutpoint &gt; 10:</strong> สงสัยแอลกอฮอล์พิษไม่แตกตัว — <strong>Methanol</strong> (ตาบอด Optic neuritis) · <strong>Ethylene Glycol</strong> (ผลึก CaOx + AKI)</p>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตัวอย่างโรค (MUDPILES) + ตัวละคร &amp; การ์ดคนไข้</div>
+              <ul class="kn-ab-list">
+                <li><strong>DKA:</strong> น้ำตาลสูง + Ketone ↑ (K⁺ ในเลือดมักสูงตอนแรกแต่ทั้งตัวขาด!)</li>
+                <li><strong>Lactic Acidosis:</strong> Type A (Sepsis/Shock) · Type B (Metformin MALA)</li>
+                <li><strong>Uremia (CKD / ATN):</strong> GFR &lt; 20 ขับกรดซัลเฟต/ฟอสเฟตไม่ได้</li>
+                <li><strong>Salicylate (Aspirin):</strong> 3 ระยะ (Resp.Alk → HAGMA → Resp.Acid)</li>
+              </ul>
+              <div class="kn-ab-cast">${abIonChip('glu', 'Glucose (DKA)', dark)}${abPvzChip('atn', 'ATN / AKI', dark)}</div>
+              <div class="kn-ab-pts">${abPtBtn('diabetes-dka', 'การ์ด DKA')}${abPtBtn('id-sepsis', 'การ์ด Sepsis')}${abPtBtn('ren-ckd', 'การ์ด CKD')}${abPtBtn('ren-aki', 'การ์ด AKI')}</div>
+            </div>
+          </div>
+
+          <div class="kn-ab-col" style="border-color:rgba(14,165,233,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(14,165,233,0.14);color:${dark ? '#7dd3fc' : '#0369a1'}">
+              <span><strong>NAGMA</strong> (Corrected AG ≤ 12)</span>
+              <span class="kn-ab-cut">Hyperchloremic · Cl⁻ ↑</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตรวจต่อ #1: Urine Anion Gap (UAG = U_Na + U_K − U_Cl)</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> วัด NH₄⁺ ในฉี่ตรง ๆ ไม่ได้ จึงใช้ UAG เดากลับ — ถ้าไตดีจะขับ NH₄Cl ออกมาก → U_Cl สูง → UAG ติดลบ!</p>
+              <div class="kn-ab-cast">${abIonChip('cl', 'Cl⁻ สูงชดเชย HCO₃⁻', dark)}${abIonChip('k', 'เช็ก K⁺ แยก RTA', dark)}</div>
+            </div>
+            <div class="kn-ab-subnode" style="border-left:3px solid #10b981">
+              <div class="kn-ab-sub-title">Cutpoint A: UAG ติดลบ (&lt; 0) → “neGUTive” = เสียทางลำไส้ / ให้ NSS!</div>
+              <p class="kn-ab-why">ไตขับกรด NH₄⁺ ได้ปกติ → ตัวอย่างโรค: <strong>Diarrhea (ท้องเสีย)</strong>, Ureterosigmoidostomy, <strong>ให้ 0.9% NSS เยอะเกิน</strong> (Cl⁻ 154)</p>
+              <div class="kn-ab-pts">${abPtBtn('ren-electrolyte', 'การ์ด Electrolyte')}</div>
+            </div>
+            <div class="kn-ab-subnode" style="border-left:3px solid #8b5cf6">
+              <div class="kn-ab-sub-title">Cutpoint B: UAG เป็นบวก (&gt; 0) → ไตขับกรดไม่ได้ = RTA!</div>
+              <p class="kn-ab-why"><strong>ตรวจต่อ #2:</strong> ดู <strong>Urine pH</strong> และ <strong>Serum K⁺ (Tropius)</strong> แยก 3 ชนิด:</p>
+              <ul class="kn-ab-list">
+                <li><strong>Urine pH &gt; 5.5 + K⁺ ↓ → RTA Type 1 (Distal · α-IC):</strong> H⁺-ATPase พัง + นิ่วแคลเซียม (CaPO₄)</li>
+                <li><strong>Urine pH &lt; 5.5 + K⁺ ↓ → RTA Type 2 (Proximal · PCT):</strong> ดูด HCO₃⁻ กลับไม่ได้ = <strong>Fanconi / Acetazolamide</strong> (รั่ว Glucose/PO₄³⁻)</li>
+                <li><strong>Urine pH &lt; 5.5 + K⁺ ↑ → RTA Type 4 (Hypoaldo):</strong> ขาด/ดื้อ Aldosterone (DM, ACEi, Spironolactone) — <em>HyperK ตัวเดียว!</em></li>
+              </ul>
+              <div class="kn-ab-cast">${abPvzChip('rta14', 'RTA 1 & 4', dark)}${abPvzChip('fanconi', 'Fanconi / RTA-2', dark)}${abDrugChip('acetaz', 'Acetazolamide', dark)}${abDrugChip('spiro', 'Spironolactone', dark)}${abHormoneChip('aldo', 'Aldo ↓ (RTA-4)', dark)}</div>
+              <div class="kn-ab-pts">${abPtBtn('ren-electrolyte', 'การ์ด Electrolyte / RTA')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (br === 'met_alk') {
+      treeHtml = `
+        <div class="kn-ab-node kn-ab-root" style="border-color:rgba(14,165,233,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#0284c7">STEP 1–3</span>
+            <strong>Metabolic Alkalosis (เบสเกิน หรือ เสียกรด HCl)</strong>
+            <span class="kn-ab-cut">pH &gt; 7.45 · HCO₃⁻ &gt; 26 · ΔPaCO₂ = 0.7 × ΔHCO₃⁻</span>
+          </div>
+          <p class="kn-ab-why"><strong>Compensation:</strong> ปอดหายใจช้าลงเพื่อกัก CO₂ แต่ PaCO₂ มักไม่เกิน 55–60 mmHg เพราะภาวะพร่อง O₂ จะกระตุ้นให้หายใจต่อ</p>
+          <div class="kn-ab-cast">${abIonChip('hco3', 'HCO₃⁻ สูง', dark)}${abIonChip('k', 'มักเกิดร่วมกับ HypoK!', dark)}${abIonChip('cl', 'Cl⁻ มักต่ำ', dark)}</div>
+        </div>
+        <div class="kn-ab-arrow">▼ Step 4: วัดความดันโลหิต (Blood Pressure) ก่อนเสมอ!</div>
+        <div class="kn-ab-node" style="border-color:rgba(245,158,11,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#f59e0b">STEP 4</span>
+            <strong>เช็ก BP (ความดันโลหิต) เป็นด่านแรก!</strong>
+            <span class="kn-ab-cut">BP สูง (≥ 140/90) vs BP ปกติ / ต่ำ</span>
+          </div>
+          <p class="kn-ab-why"><strong>เพราะอะไร:</strong> แยกกลุ่ม <strong>“น้ำเกิน / ฮอร์โมนดูดเกลือเกิน (Mineralocorticoid / ENaC)”</strong> ที่ห้ามให้น้ำเกลือ ออกจากกลุ่ม <strong>“ขาดน้ำ / เสียกรด / ท่อไตพัง”</strong></p>
+        </div>
+        <div class="kn-ab-split">
+          <div class="kn-ab-col" style="border-color:rgba(239,68,68,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(239,68,68,0.14);color:${dark ? '#fca5a5' : '#b91c1c'}">
+              <span><strong>BP สูง</strong> (Mineralocorticoid / ENaC Excess)</span>
+              <span class="kn-ab-cut">ตรวจ Renin &amp; Aldo (ARR)</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตรวจต่อ: Plasma Renin (Jirachi) &amp; Aldosterone (Groudon)</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> ดูว่าความดันสูง + K⁺ ต่ำ + เลือดเป็นด่าง มาจากต่อมหมวกไต, หลอดเลือดไตตีบ, หรือท่อ ENaC เปิดค้างเอง:</p>
+              <ul class="kn-ab-list">
+                <li><strong>Renin ↓ · Aldo ↑ (ARR สูง):</strong> <strong>Conn Syndrome</strong> (Primary Hyperaldosteronism · ก้อนต่อมหมวกไต)</li>
+                <li><strong>Renin ↑ · Aldo ↑:</strong> <strong>Renal Artery Stenosis (RAS)</strong> (หลอดเลือดไตตีบ → JGA หลั่ง Renin พุ่ง · ได้ยิน Renal bruit)</li>
+                <li><strong>Renin ↓ · Aldo ↓:</strong> <strong>Liddle Syndrome</strong> (ENaC เปิดค้างตลอด — รักษาด้วย Amiloride!), <strong>Cushing</strong>, หรือกิน <strong>ชะเอมเทศ (Licorice)</strong></li>
+              </ul>
+              <div class="kn-ab-cast">${abHormoneChip('renin', 'Renin', dark)}${abHormoneChip('aldo', 'Aldosterone', dark)}${abPvzChip('ras', 'RAS', dark)}${abPvzChip('liddle', 'Liddle', dark)}${abDrugChip('amiloride', 'Amiloride', dark)}</div>
+              <div class="kn-ab-pts">${abPtBtn('ren-electrolyte', 'การ์ด Liddle / Electrolyte')}${abPtBtn('ren-aki', 'การ์ด RAS / AKI')}</div>
+            </div>
+          </div>
+
+          <div class="kn-ab-col" style="border-color:rgba(14,165,233,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(14,165,233,0.14);color:${dark ? '#7dd3fc' : '#0369a1'}">
+              <span><strong>BP ปกติ หรือ ต่ำ</strong> (Volume Depletion)</span>
+              <span class="kn-ab-cut">ตรวจ Urine Cl⁻</span>
+            </div>
+            <div class="kn-ab-subnode" style="border-left:3px solid #10b981">
+              <div class="kn-ab-sub-title">Cutpoint A: Urine Cl⁻ &lt; 20 mEq/L (Saline-Responsive)</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> ร่างกายขาดน้ำและ Cl⁻ จนไตต้องหวง Cl⁻ ไว้สุดชีวิต (U_Cl ต่ำ) → ให้ <strong>0.9% NSS + KCl</strong> แล้วหาย!</p>
+              <ul class="kn-ab-list">
+                <li><strong>Vomiting (อาเจียนหนัก) / NG Suction:</strong> เสีย HCl ทางกระเพาะ → ไตดูด Na⁺ คู่ HCO₃⁻ กลับ</li>
+              </ul>
+              <div class="kn-ab-pts">${abPtBtn('ren-electrolyte', 'การ์ด Electrolyte')}</div>
+            </div>
+            <div class="kn-ab-subnode" style="border-left:3px solid #f59e0b">
+              <div class="kn-ab-sub-title">Cutpoint B: Urine Cl⁻ &gt; 20 mEq/L (Saline-Resistant)</div>
+              <p class="kn-ab-why"><strong>ตรวจต่อ:</strong> ดู <strong>Urine Ca²⁺ (Ninjask)</strong> &amp; <strong>Serum Mg²⁺ (Aron)</strong> แยกตำแหน่งท่อที่พัง:</p>
+              <ul class="kn-ab-list">
+                <li><strong>Urine Ca²⁺ ↑:</strong> <strong>Furosemide (Loop)</strong> หรือ <strong>Bartter Syndrome</strong> (พังที่ TAL · NKCC2)</li>
+                <li><strong>Urine Ca²⁺ ↓ + Mg²⁺ ↓:</strong> <strong>Thiazide</strong> หรือ <strong>Gitelman Syndrome</strong> (พังที่ DCT · NCC)</li>
+              </ul>
+              <div class="kn-ab-cast">${abIonChip('ca', 'Urine Ca²⁺', dark)}${abIonChip('mg', 'Mg²⁺', dark)}${abPvzChip('bartter', 'Bartter', dark)}${abPvzChip('gitelman', 'Gitelman', dark)}${abDrugChip('furo', 'Furosemide', dark)}${abDrugChip('thiazide', 'Thiazide', dark)}</div>
+              <div class="kn-ab-pts">${abPtBtn('ren-electrolyte', 'การ์ด Bartter / Gitelman')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (br === 'resp_acid') {
+      treeHtml = `
+        <div class="kn-ab-node kn-ab-root" style="border-color:rgba(139,92,246,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#7c3aed">STEP 1–2</span>
+            <strong>Respiratory Acidosis (Hypoventilation · ปอดคั่ง CO₂)</strong>
+            <span class="kn-ab-cut">Cutpoint: pH &lt; 7.35 &amp; PaCO₂ &gt; 45 mmHg</span>
+          </div>
+          <div class="kn-ab-cast">${abIonChip('h', 'H⁺ เพิ่มจาก CO₂ + H₂O', dark)}${abIonChip('hco3', 'ไตสร้าง HCO₃⁻ ชดเชยใน 3–5 วัน', dark)}</div>
+        </div>
+        <div class="kn-ab-arrow">▼ Step 3–4: เช็กกฎ 1 : 4 (Acute vs Chronic) + คำนวณ A-a Gradient</div>
+        <div class="kn-ab-split">
+          <div class="kn-ab-col" style="border-color:rgba(239,68,68,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(239,68,68,0.14);color:${dark ? '#fca5a5' : '#b91c1c'}">
+              <span><strong>Acute</strong> (เพิ่งเป็น · ไตยังปรับไม่ทัน)</span>
+              <span class="kn-ab-cut">HCO₃⁻ ↑ +1 ต่อ PaCO₂ ↑ 10</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตรวจต่อ: A-a Gradient + ระดับความรู้สึกตัว</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> เพราะไตต้องใช้เวลา 3–5 วันในการดูด HCO₃⁻ เพิ่ม ทำให้ pH ตกฮวบเร็ว (pH ↓ 0.08 ต่อ PaCO₂ ↑ 10) — ถ้า <strong>A-a Gradient ปกติ</strong> = ศูนย์หายใจ/กล้ามเนื้อพัง · ถ้า <strong>A-a สูง</strong> = ปอดพัง/หอบจนหมดแรง!</p>
+              <ul class="kn-ab-list">
+                <li><strong>Opioid / Morphine Overdose:</strong> กดศูนย์หายใจ (A-a ปกติ · แก้ด้วย Naloxone)</li>
+                <li><strong>Severe Asthma Fatigue:</strong> หอบเหนื่อยจน PaCO₂ เริ่มขึ้น (<em>Normal/High PaCO₂ ในคนหอบ = สัญญาณอันตรายใกล้หยุดหายใจ!</em>)</li>
+                <li><strong>GBS / Myasthenia Gravis / Airway Obstruction</strong></li>
+              </ul>
+              <div class="kn-ab-pts">${abPtBtn('rs-asthma', 'การ์ด Severe Asthma')}</div>
+            </div>
+          </div>
+
+          <div class="kn-ab-col" style="border-color:rgba(139,92,246,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(139,92,246,0.14);color:${dark ? '#d8b4fe' : '#6d28d9'}">
+              <span><strong>Chronic</strong> (&gt; 3–5 วัน · ไตชดเชยเต็มที่)</span>
+              <span class="kn-ab-cut">HCO₃⁻ ↑ +4 ต่อ PaCO₂ ↑ 10</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">กลไกไตชดเชย &amp; จุดระวังออกสอบ</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> เซลล์ PCT &amp; α-IC ในไตขับ H⁺ ทิ้งและดูด <strong>HCO₃⁻ (Spheal)</strong> กลับจน pH เกือบปกติ (pH ↓ แค่ 0.03 ต่อ PaCO₂ ↑ 10)</p>
+              <ul class="kn-ab-list">
+                <li><strong>COPD (CO₂ Retainer):</strong> ห้ามให้ออกซิเจนแรงเกินไป! เป้า <strong>SpO₂ 88–92%</strong> (กัน Haldane effect &amp; V/Q mismatch)</li>
+                <li><strong>Acute-on-Chronic:</strong> คนไข้ COPD เดิมมี HCO₃⁻ สูง แล้วติดเชื้อหอบหนักจน PaCO₂ พุ่งเพิ่มฉับพลัน</li>
+                <li><strong>Obesity Hypoventilation (OHS) / Kyphoscoliosis</strong></li>
+              </ul>
+              <div class="kn-ab-pts">${abPtBtn('rs-copd', 'การ์ด COPD')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (br === 'resp_alk') {
+      treeHtml = `
+        <div class="kn-ab-node kn-ab-root" style="border-color:rgba(16,185,129,0.55)">
+          <div class="kn-ab-node-hd">
+            <span class="kn-ab-step" style="background:#059669">STEP 1–2</span>
+            <strong>Respiratory Alkalosis (Hyperventilation · เป่า CO₂ ทิ้งเร็วเกิน)</strong>
+            <span class="kn-ab-cut">Cutpoint: pH &gt; 7.45 &amp; PaCO₂ &lt; 35 mmHg</span>
+          </div>
+          <p class="kn-ab-why"><strong>ข้อควรระวังอันดับ 1:</strong> อย่าเพิ่งสรุปว่าเป็น Panic/เครียด! ต้อง <strong>Rule out ภาวะอันตรายถึงชีวิตก่อนเสมอ</strong> (PE, Early Sepsis, Hypoxemia, Salicylate) ด้วย SpO₂ / A-a Gradient / Lactate</p>
+          <div class="kn-ab-cast">${abIonChip('h', 'H⁺ ลดลง', dark)}${abIonChip('ca', 'Free Ca²⁺ ต่ำ → มือจีบ!', dark)}${abIonChip('alb', 'Albumin จับ Ca²⁺ แน่นขึ้น', dark)}</div>
+        </div>
+        <div class="kn-ab-arrow">▼ Step 3–4: เช็กกฎ 2 : 5 (Acute vs Chronic)</div>
+        <div class="kn-ab-split">
+          <div class="kn-ab-col" style="border-color:rgba(16,185,129,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(16,185,129,0.14);color:${dark ? '#6ee7b7' : '#047857'}">
+              <span><strong>Acute</strong> (เพิ่งเป่า CO₂ ทิ้งฉับพลัน)</span>
+              <span class="kn-ab-cut">HCO₃⁻ ↓ −2 ต่อ PaCO₂ ↓ 10</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">ตรวจต่อ: SpO₂ · D-dimer/CTPA · Lactate · ประวัติยา</div>
+              <p class="kn-ab-why"><strong>ผลต่อไอออน:</strong> เลือดเป็นด่างเร็ว → H⁺ หลุดจาก Albumin (Wailord) → Ca²⁺ (Ninjask) วิ่งไปจับ Albumin แทน → <strong>Ionized Ca²⁺ ต่ำ → ชาปาก / มือจีบ (Tetany)!</strong></p>
+              <ul class="kn-ab-list">
+                <li><strong>Pulmonary Embolism (PE):</strong> หอบเฉียบพลัน + Hypoxemia + A-a Gradient สูง</li>
+                <li><strong>Early Sepsis / Pneumonia:</strong> กระตุ้นศูนย์หายใจก่อนที่ Lactate จะพุ่ง</li>
+                <li><strong>Early Salicylate (Aspirin):</strong> กระตุ้น Medulla โดยตรง (ก่อนเปลี่ยนเป็น HAGMA)</li>
+                <li><strong>Early Asthma / Panic Attack</strong></li>
+              </ul>
+              <div class="kn-ab-pts">${abPtBtn('rs-pe', 'การ์ด PE')}${abPtBtn('id-sepsis', 'การ์ด Sepsis')}${abPtBtn('rs-asthma', 'การ์ด Asthma')}</div>
+            </div>
+          </div>
+
+          <div class="kn-ab-col" style="border-color:rgba(14,165,233,0.5)">
+            <div class="kn-ab-col-hd" style="background:rgba(14,165,233,0.14);color:${dark ? '#7dd3fc' : '#0369a1'}">
+              <span><strong>Chronic</strong> (&gt; 3–5 วัน · ไตขับ HCO₃⁻ ทิ้ง)</span>
+              <span class="kn-ab-cut">HCO₃⁻ ↓ −5 ต่อ PaCO₂ ↓ 10</span>
+            </div>
+            <div class="kn-ab-subnode">
+              <div class="kn-ab-sub-title">กลไก &amp; ตัวอย่างภาวะเรื้อรัง</div>
+              <p class="kn-ab-why"><strong>เพราะอะไร:</strong> ไตลดการดูด <strong>HCO₃⁻ (Spheal)</strong> กลับจน pH เกือบกลับมาปกติ (pH ↑ แค่ 0.03 ต่อ PaCO₂ ↓ 10)</p>
+              <ul class="kn-ab-list">
+                <li><strong>Pregnancy (ตั้งครรภ์):</strong> Progesterone กระตุ้นศูนย์หายใจ (PaCO₂ ปกติของคนท้อง ≈ 30!)</li>
+                <li><strong>High Altitude (ที่สูง):</strong> O₂ บาง → หายใจเร็วเรื้อรัง (ยาป้องกัน AMS = <strong>Acetazolamide</strong> ช่วยขับ HCO₃⁻!)</li>
+                <li><strong>Cirrhosis / Hepatic Encephalopathy</strong></li>
+              </ul>
+              <div class="kn-ab-cast">${abIonChip('hco3', 'ไตขับ HCO₃⁻ ทิ้ง', dark)}${abDrugChip('acetaz', 'Acetazolamide (AMS)', dark)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const res = analyzeABG(ui.abVals);
+      treeHtml = `
+        <div class="kn-ab-calc">
+          <div style="font-weight:800;font-size:12.5px;margin-bottom:6px">${ic('bulb')} เลือกเคสจำลองข้อสอบ NLE (กดเพื่อเติมค่าอัตโนมัติ) หรือพิมพ์ค่า Lab เอง:</div>
+          <div class="kn-pills-row" style="margin-bottom:10px">
+            ${AB_PRESETS.map(p => `<button type="button" class="kn-pill-btn" data-ab-preset="${p.id}">${p.label}</button>`).join('')}
+          </div>
+          <div class="kn-ab-inputs">
+            <label><span>pH <small>(7.35–7.45)</small></span><input type="number" step="0.01" data-ab-in="ph" value="${ui.abVals.ph}"></label>
+            <label><span>PaCO₂ <small>(35–45)</small></span><input type="number" step="1" data-ab-in="pco2" value="${ui.abVals.pco2}"></label>
+            <label><span>HCO₃⁻ <small>(22–26)</small></span><input type="number" step="1" data-ab-in="hco3" value="${ui.abVals.hco3}"></label>
+            <label><span>Na⁺ <small>(135–145)</small></span><input type="number" step="1" data-ab-in="na" value="${ui.abVals.na}"></label>
+            <label><span>Cl⁻ <small>(98–106)</small></span><input type="number" step="1" data-ab-in="cl" value="${ui.abVals.cl}"></label>
+            <label><span>Albumin <small>(4.0 g/dL)</small></span><input type="number" step="0.1" data-ab-in="alb" value="${ui.abVals.alb}"></label>
+          </div>
+          <div class="kn-ab-result" id="knAbResult">
+            ${res.error ? `<div style="color:#ef4444;font-weight:700">${res.error}</div>` : `
+              <div class="kn-ab-res-top">
+                <div>
+                  <span class="kn-badge" style="margin-right:6px">${res.status}</span>
+                  <strong style="font-size:14.5px;color:var(--kn-accent)">${res.primary}</strong>
+                </div>
+                <button type="button" class="kn-mini-btn pri" data-ab-branch="${res.branch}">ดู Flowchart สายนี้แบบเต็ม ${ic('ext')}</button>
+              </div>
+              <div class="kn-ab-res-row"><strong>Step 3 (Compensation):</strong> ${res.compTitle}<div style="margin-top:2px;color:var(--kn-muted)">${res.compDetail}</div></div>
+              ${res.rawAG !== null ? `<div class="kn-ab-res-row"><strong>Step 4 (Anion Gap):</strong> AG ดิบ = <strong>${res.rawAG}</strong>${res.albVal < 4 ? ` → แก้ Albumin (${res.albVal}) = <strong style="color:#f59e0b">${res.corrAG}</strong>` : ` (Albumin ${res.albVal} ปกติ)`}</div>` : ''}
+              <div class="kn-ab-res-row"><strong>ตรวจอะไรต่อ &amp; เพราะอะไร:</strong> ${res.nextStep}</div>
+              ${res.ptLinks && res.ptLinks.length ? `<div class="kn-ab-pts" style="margin-top:8px">${res.ptLinks.map(([id, lb]) => abPtBtn(id, 'การ์ด ' + lb)).join('')}</div>` : ''}
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="kn-card" style="border-color:rgba(56,189,248,0.45)">
+        <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('scale')} 5-Step Acid–Base Flowchart (Cutpoint → ตรวจอะไรต่อ → เพราะอะไร → การ์ดคนไข้)</h2>
+        <p class="kn-subtxt" style="margin-bottom:10px">กดเลือกสายที่ต้องการทบทวน หรือกดแท็บที่ 5 เพื่อลองกรอกค่า ABG คำนวณ Winter / Corrected AG / Delta Ratio อัตโนมัติ (กดไอคอนยา/โรค/การ์ดคนไข้เพื่อกระโดดดูรายละเอียดได้ทันที)</p>
+        <div class="kn-ab-triage">
+          <div class="kn-ab-tri-item" style="border-color:rgba(239,68,68,0.45)"><strong>pH &lt; 7.35</strong><span>Acidemia (H⁺ ↑)</span></div>
+          <div class="kn-ab-tri-item" style="border-color:rgba(245,158,11,0.5)"><strong>pH 7.35 – 7.45</strong><span>Normal หรือ Mixed! (เช็ก AG เสมอ)</span></div>
+          <div class="kn-ab-tri-item" style="border-color:rgba(14,165,233,0.45)"><strong>pH &gt; 7.45</strong><span>Alkalemia (H⁺ ↓)</span></div>
+        </div>
+        <div class="kn-ab-tabs">
+          ${tabs.map(t => `
+            <button type="button" class="kn-ab-tab ${br === t.id ? 'active' : ''}" data-ab-branch="${t.id}" style="--ab-col:${t.accent}">
+              <div class="kn-ab-tab-title">${t.title}</div>
+              <div class="kn-ab-tab-cut">${t.cut}</div>
+              <div class="kn-ab-tab-sub">${t.sub}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div class="kn-ab-stage">${treeHtml}</div>
+      </div>
+    `;
+  }
+
   // 3. MAIN PAGE RENDERER (Supports Full-Page, Resizable Side Panel & Persistent Last State!)
   const KN_STATE_KEY = 'nle-tb-kissnie-ui';
   function loadSavedUI() {
@@ -1248,6 +1738,8 @@
       drugFilter: saved.drugFilter || 'all',
       raas: saved.raas || 'none',
       dy: saved.dy || 'diarrhea',
+      abBranch: saved.abBranch || 'met_acid',
+      abVals: Object.assign({ ph: 7.30, pco2: 30, hco3: 14, na: 138, cl: 92, alb: 4.0 }, saved.abVals || {}),
       overlays: Object.assign({ drugs: true, hormones: true, sensors: true, osm: true, dz: true }, saved.overlays || {})
     };
     saveUI(ui);
@@ -1621,6 +2113,8 @@
         `;
       } else if (ui.tab === 'acid') {
         bodyHtml = `
+          ${renderAcidBaseFlowchart(ui, dark)}
+
           <div class="kn-card">
             <h2 class="kn-seg-title" style="margin-bottom:4px">${ic('box')} Darrow–Yannet Simulator (ICF vs ECF)</h2>
             <p class="kn-subtxt" style="margin-bottom:10px">แกน X = ปริมาตรน้ำ (Volume) · แกน Y = Osmolality · เส้นประ = ปกติ (300 mOsm)</p>
@@ -1638,28 +2132,6 @@
                 <div class="kn-pearl" style="margin-bottom:0">${ic('bulb')} <span>ทริกจำ: น้ำ (Mudkip) จะวิ่งไปหาฝั่งที่ <strong>Osm สูงกว่าเสมอ</strong> จนความสูงกล่อง ICF และ ECF เท่ากัน</span></div>
               </div>
             </div>
-          </div>
-
-          <div class="kn-card">
-            <h2 class="kn-seg-title" style="margin-bottom:10px">${ic('scale')} Acid–Base &amp; RTA (Type 1 · 2 · 4)</h2>
-            <div class="kn-rta-grid">
-              <div class="kn-rta-card" style="border-color:rgba(139,92,246,0.5)">
-                <div style="font-weight:800;color:#8b5cf6;margin-bottom:4px">RTA Type 1 (Distal · α-IC)</div>
-                <div><strong>พังที่:</strong> H⁺-ATPase ที่ Collecting Duct ขับกรดไม่ได้</div>
-                <div><strong>Urine pH:</strong> &gt; 5.5 · <strong>K⁺:</strong> ต่ำ · <strong>เด่น:</strong> นิ่วแคลเซียม</div>
-              </div>
-              <div class="kn-rta-card" style="border-color:rgba(14,165,233,0.5)">
-                <div style="font-weight:800;color:#0ea5e9;margin-bottom:4px">RTA Type 2 (Proximal · PCT)</div>
-                <div><strong>พังที่:</strong> PCT ดูด HCO₃⁻ กลับไม่ได้ (= Fanconi / Acetazolamide)</div>
-                <div><strong>Urine pH:</strong> &lt; 5.5 ได้ · <strong>K⁺:</strong> ต่ำ · <strong>เด่น:</strong> รั่ว Glucose/PO₄³⁻</div>
-              </div>
-              <div class="kn-rta-card" style="border-color:rgba(245,158,11,0.5)">
-                <div style="font-weight:800;color:#f59e0b;margin-bottom:4px">RTA Type 4 (Hypoaldosteronism)</div>
-                <div><strong>พังที่:</strong> ขาด Aldosterone / ดื้อ (DM, ACEi, Spironolactone)</div>
-                <div><strong>Urine pH:</strong> &lt; 5.5 ได้ · <strong>K⁺:</strong> สูง (HyperK ตัวเดียว!)</div>
-              </div>
-            </div>
-            <div class="kn-pearl" style="margin-bottom:0">${ic('scale')} <span><strong>Anion Gap:</strong> Na − (Cl + HCO₃) ปกติ 8–12 (HAGMA = MUDPILES · NAGMA = HARDUP / Diarrhea / RTA) &nbsp;|&nbsp; <strong>Winter’s:</strong> PaCO₂ = 1.5(HCO₃) + 8 ± 2</span></div>
           </div>
         `;
       } else if (ui.tab === 'dex') {
@@ -1877,6 +2349,50 @@
       });
       container.querySelectorAll('[data-dy]').forEach(b => {
         b.onclick = () => { ui.dy = b.dataset.dy; saveUI(ui); draw(); };
+      });
+      container.querySelectorAll('[data-ab-branch]').forEach(b => {
+        b.onclick = () => { ui.abBranch = b.dataset.abBranch; saveUI(ui); draw(); };
+      });
+      container.querySelectorAll('[data-ab-preset]').forEach(b => {
+        b.onclick = () => {
+          const p = AB_PRESETS.find(x => x.id === b.dataset.abPreset);
+          if (!p) return;
+          ui.abVals = { ph: p.ph, pco2: p.pco2, hco3: p.hco3, na: p.na, cl: p.cl, alb: p.alb };
+          saveUI(ui);
+          draw();
+        };
+      });
+      container.querySelectorAll('[data-ab-in]').forEach(inp => {
+        inp.oninput = () => {
+          ui.abVals[inp.dataset.abIn] = inp.value;
+          saveUI(ui);
+          const box = container.querySelector('#knAbResult');
+          if (!box) return;
+          const res = analyzeABG(ui.abVals);
+          box.innerHTML = res.error ? `<div style="color:#ef4444;font-weight:700">${res.error}</div>` : `
+            <div class="kn-ab-res-top">
+              <div>
+                <span class="kn-badge" style="margin-right:6px">${res.status}</span>
+                <strong style="font-size:14.5px;color:var(--kn-accent)">${res.primary}</strong>
+              </div>
+              <button type="button" class="kn-mini-btn pri" data-ab-branch="${res.branch}">ดู Flowchart สายนี้แบบเต็ม ${ic('ext')}</button>
+            </div>
+            <div class="kn-ab-res-row"><strong>Step 3 (Compensation):</strong> ${res.compTitle}<div style="margin-top:2px;color:var(--kn-muted)">${res.compDetail}</div></div>
+            ${res.rawAG !== null ? `<div class="kn-ab-res-row"><strong>Step 4 (Anion Gap):</strong> AG ดิบ = <strong>${res.rawAG}</strong>${res.albVal < 4 ? ` → แก้ Albumin (${res.albVal}) = <strong style="color:#f59e0b">${res.corrAG}</strong>` : ` (Albumin ${res.albVal} ปกติ)`}</div>` : ''}
+            <div class="kn-ab-res-row"><strong>ตรวจอะไรต่อ &amp; เพราะอะไร:</strong> ${res.nextStep}</div>
+            ${res.ptLinks && res.ptLinks.length ? `<div class="kn-ab-pts" style="margin-top:8px">${res.ptLinks.map(([id, lb]) => abPtBtn(id, 'การ์ด ' + lb)).join('')}</div>` : ''}
+          `;
+          box.querySelectorAll('[data-ab-branch]').forEach(b => {
+            b.onclick = () => { ui.abBranch = b.dataset.abBranch; saveUI(ui); draw(); };
+          });
+          box.querySelectorAll('[data-open-pt]').forEach(b => {
+            b.onclick = () => {
+              const id = b.dataset.openPt;
+              if (typeof o.onOpenPatient === 'function') o.onOpenPatient(id);
+              else location.hash = '#/doctor?card=' + encodeURIComponent(id);
+            };
+          });
+        };
       });
       container.querySelectorAll('[data-open-drug]').forEach(b => {
         b.onclick = () => openDrugTarget(b.dataset.openDrug, b.dataset.openDb);

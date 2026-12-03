@@ -655,11 +655,262 @@ html[data-theme="dark"] .kn-tag-down { color: #7dd3fc; }
 html[data-theme="dark"] .kn-tag-grn  { color: #6ee7b7; }
 html[data-theme="dark"] .kn-tag-amb  { color: #fde68a; }
 
+/* 5-Step Interactive Acid-Base Flowchart & ABG Checker */
+.kn-ab-triage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.kn-ab-tri-item {
+  border-radius: 10px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+}
+.kn-ab-tri-item strong { font-size: 12.5px; }
+.kn-ab-tri-item span { color: var(--kn-muted); }
+
+.kn-ab-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.kn-ab-tab {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-sub);
+  color: var(--kn-fg);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.kn-ab-tab:hover {
+  transform: translateY(-1px);
+  border-color: var(--ab-col, var(--kn-accent));
+}
+.kn-ab-tab.active {
+  border-color: var(--ab-col, var(--kn-accent));
+  background: color-mix(in srgb, var(--ab-col, #0284c7) 14%, var(--kn-card));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ab-col, #0284c7) 26%, transparent);
+}
+.kn-ab-tab-title { font-weight: 800; font-size: 12.5px; margin-bottom: 2px; }
+.kn-ab-tab-cut {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ab-col, #0284c7) 18%, transparent);
+  color: var(--ab-col, var(--kn-accent));
+  margin-bottom: 3px;
+}
+.kn-ab-tab-sub { font-size: 10.5px; color: var(--kn-muted); line-height: 1.35; }
+
+.kn-ab-stage { display: flex; flex-direction: column; gap: 6px; }
+.kn-ab-node {
+  border-radius: 13px;
+  padding: 11px 13px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-sub);
+}
+.kn-ab-node-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.kn-ab-step {
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.kn-ab-cut {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--kn-accent);
+  margin-left: auto;
+}
+.kn-ab-why {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--kn-fg);
+}
+.kn-ab-arrow {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--kn-accent);
+  padding: 2px 0;
+}
+
+.kn-ab-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 2px;
+}
+.kn-ab-col {
+  border-radius: 13px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.kn-ab-col-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--kn-border);
+}
+.kn-ab-subnode {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--kn-border);
+}
+.kn-ab-subnode:last-child { border-bottom: none; }
+.kn-ab-sub-title { font-weight: 800; font-size: 12px; margin-bottom: 4px; }
+.kn-ab-list {
+  margin: 5px 0 0;
+  padding-left: 17px;
+  font-size: 12px;
+  line-height: 1.52;
+}
+.kn-ab-list li { margin-bottom: 3px; }
+
+.kn-ab-cast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.kn-ab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  border-radius: 999px;
+  border: 1.2px solid var(--kn-border);
+  font-size: 11px;
+  color: var(--kn-fg);
+}
+.kn-ab-chip-btn {
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.kn-ab-chip-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+.kn-ab-pts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.kn-ab-pt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1.2px solid rgba(56, 189, 248, 0.55);
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--kn-accent);
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+.kn-ab-pt-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Interactive ABG Checker */
+.kn-ab-calc {
+  border-radius: 13px;
+  padding: 12px;
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  background: var(--kn-sub);
+}
+.kn-ab-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.kn-ab-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.kn-ab-inputs label small { font-weight: 600; color: var(--kn-muted); }
+.kn-ab-inputs input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--kn-border);
+  background: var(--kn-card);
+  color: var(--kn-fg);
+  font-size: 13px;
+  font-weight: 700;
+}
+.kn-ab-inputs input:focus {
+  outline: none;
+  border-color: var(--kn-accent);
+}
+.kn-ab-result {
+  border-radius: 11px;
+  padding: 11px 13px;
+  border: 1.5px solid rgba(56, 189, 248, 0.48);
+  background: var(--kn-card);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.kn-ab-res-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid var(--kn-border);
+}
+.kn-ab-res-row { margin-bottom: 5px; }
+.kn-ab-res-row:last-child { margin-bottom: 0; }
+
 /* Compact adjustments inside Resizable Side Panel */
 .study-panel .kn-wrap { padding: 8px 10px 28px; }
 .study-panel .kn-dy-grid { grid-template-columns: 1fr; }
 .study-panel .kn-rta-grid { grid-template-columns: 1fr; }
+.study-panel .kn-ab-split { grid-template-columns: 1fr; }
+.study-panel .kn-ab-triage { grid-template-columns: 1fr; }
 @media (max-width: 780px) {
   .kn-dy-grid { grid-template-columns: 1fr; }
   .kn-rta-grid { grid-template-columns: 1fr; }
+  .kn-ab-split { grid-template-columns: 1fr; }
+  .kn-ab-triage { grid-template-columns: 1fr; }
 }
