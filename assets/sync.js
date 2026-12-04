@@ -4,7 +4,7 @@
   'use strict';
 
   const FB_VER = '11.6.0';
-  const CACHE_NAME = 'nle-tb-v222';
+  const CACHE_NAME = 'nle-tb-v223';
   const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const MAX_IMG_CHARS = 760000; // เผื่อให้เล็กกว่าลิมิต 1MB ของ Firestore document เสมอ
 
@@ -740,6 +740,95 @@
     return Object.assign({}, pubFlags);
   }
 
+  /* ---------- Owner-editable content (appConfig/<key>, เก็บเป็น JSON string) ---------- */
+  const CONTENT_KEYS = ['launchPlo12', 'meqGuide'];
+  const contentCache = {};
+  let unsubContent = [];
+  CONTENT_KEYS.forEach(k => {
+    try { const v = localStorage.getItem('nle-content-' + k); if (v) contentCache[k] = JSON.parse(v); } catch (_) {}
+  });
+  function startContentRealtime() {
+    if (!fb || unsubContent.length) return;
+    CONTENT_KEYS.forEach(k => {
+      try {
+        unsubContent.push(fb.modFs.onSnapshot(fb.modFs.doc(fb.db, 'appConfig', k), snap => {
+          const d = snap.exists() ? snap.data() : null;
+          let v = null;
+          if (d && typeof d.json === 'string' && d.json) { try { v = JSON.parse(d.json); } catch (_) {} }
+          if (v) contentCache[k] = { value: v, updatedAt: d.updatedAt || 0 };
+          else delete contentCache[k];
+          try {
+            if (v) localStorage.setItem('nle-content-' + k, JSON.stringify(contentCache[k]));
+            else localStorage.removeItem('nle-content-' + k);
+          } catch (_) {}
+          if (bridge && bridge.onContentChange) bridge.onContentChange(k);
+        }, () => {}));
+      } catch (_) {}
+    });
+  }
+  function getContent(k) {
+    const c = contentCache[k];
+    return c ? JSON.parse(JSON.stringify(c.value)) : null;
+  }
+  function getContentMeta(k) {
+    const c = contentCache[k];
+    return c ? { updatedAt: c.updatedAt || 0 } : null;
+  }
+  async function setContent(k, value) {
+    if (CONTENT_KEYS.indexOf(k) < 0) throw new Error('unknown content key');
+    if (!state.user) throw new Error('กรุณาล็อกอินด้วยบัญชีเจ้าของก่อนกด Publish');
+    const f = await loadFirebase();
+    if (!f) throw new Error('ยังไม่ได้เชื่อมต่อ Firebase');
+    const json = value == null ? '' : JSON.stringify(value);
+    await f.modFs.setDoc(f.modFs.doc(f.db, 'appConfig', k), { json, updatedAt: Date.now(), updatedBy: state.user.email || '' });
+    if (value == null) delete contentCache[k];
+    else contentCache[k] = { value: JSON.parse(json), updatedAt: Date.now() };
+    try {
+      if (value == null) localStorage.removeItem('nle-content-' + k);
+      else localStorage.setItem('nle-content-' + k, JSON.stringify(contentCache[k]));
+    } catch (_) {}
+    if (bridge && bridge.onContentChange) bridge.onContentChange(k);
+  }
+
+  /* ---------- Feedback (collection feedback: ใครก็ส่งได้ · เจ้าของอ่าน/ลบได้คนเดียว) ---------- */
+  async function submitFeedback(fb0) {
+    const f = await loadFirebase();
+    if (!f) throw new Error('ยังไม่ได้เชื่อมต่อ Firebase');
+    const cut = (v, n) => String(v == null ? '' : v).slice(0, n);
+    const data = {
+      rating: Math.max(0, Math.min(5, parseInt(fb0.rating, 10) || 0)),
+      liked: cut(fb0.liked, 2000),
+      improve: cut(fb0.improve, 2000),
+      ideas: cut(fb0.ideas, 2000),
+      src: cut(fb0.src || 'web', 40),
+      ver: cut(CACHE_NAME, 40),
+      at: f.modFs.serverTimestamp()
+    };
+    if (fb0.withName && state.user) {
+      data.uid = state.user.uid;
+      data.name = cut(state.user.displayName, 120);
+      data.email = cut(state.user.email, 200);
+    }
+    await f.modFs.addDoc(f.modFs.collection(f.db, 'feedback'), data);
+  }
+  async function listFeedback() {
+    const f = await loadFirebase();
+    if (!f || !state.user) throw new Error('กรุณาล็อกอินด้วยบัญชีเจ้าของก่อน');
+    const q = f.modFs.query(f.modFs.collection(f.db, 'feedback'), f.modFs.orderBy('at', 'desc'), f.modFs.limit(500));
+    const snap = await f.modFs.getDocs(q);
+    const out = [];
+    snap.forEach(d => {
+      const x = d.data() || {};
+      out.push(Object.assign({}, x, { id: d.id, at: x.at && x.at.toMillis ? x.at.toMillis() : 0 }));
+    });
+    return out;
+  }
+  async function deleteFeedback(id) {
+    const f = await loadFirebase();
+    if (!f || !state.user) throw new Error('กรุณาล็อกอินด้วยบัญชีเจ้าของก่อน');
+    await f.modFs.deleteDoc(f.modFs.doc(f.db, 'feedback', id));
+  }
+
   async function setPublishedFlag(key, value) {
     return setPublishedFlags({ [key]: !!value });
   }
@@ -813,6 +902,7 @@
       if (!f || authBound) return;
       authBound = true;
       startFlagsRealtime();
+      startContentRealtime();
       startPresence();
       f.modAuth.getRedirectResult(f.auth).catch(e => {
         if (e && e.code) { state.error = e.message; emit(); }
@@ -876,6 +966,12 @@
     getFlagsStatus: () => Object.assign({}, flagsStatus),
     setPublishedFlag,
     setPublishedFlags,
+    getContent,
+    getContentMeta,
+    setContent,
+    submitFeedback,
+    listFeedback,
+    deleteFeedback,
     listPresence,
     listUsers,
     countVisitors

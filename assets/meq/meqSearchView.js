@@ -12,7 +12,14 @@
     index: null, trails: {}, cases: {}, guide: null, drills: null
   });
 
+  async function loadGuideFile() {
+    const r = await fetch('data/meq/search/guide.json');
+    if (!r.ok) throw new Error('โหลด data/meq/search/guide.json ไม่สำเร็จ');
+    return r.json();
+  }
   async function loadGuide() {
+    const ov = window.NLE_SYNC && window.NLE_SYNC.getContent ? window.NLE_SYNC.getContent('meqGuide') : null;
+    if (ov && Array.isArray(ov.sections)) return ov;
     if (CACHE.guide) return CACHE.guide;
     const r = await fetch('data/meq/search/guide.json');
     if (!r.ok) throw new Error('โหลด data/meq/search/guide.json ไม่สำเร็จ');
@@ -95,7 +102,8 @@
 
     container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}"><div class="meq-loading">${ART.ic('book', 20)} กำลังโหลดสรุปการสืบค้น…</div></div>`;
 
-    loadGuide().then(data => {
+    loadGuide().then(data0 => {
+      let data = data0;
       if (!container.isConnected) return;
       const openState = {};
       (data.sections || []).forEach((s, i) => { openState[s.id] = i < 3; }); // open first 3 by default (including PubMed symbols!)
@@ -141,7 +149,107 @@
       }
 
       let codeCounter = 0;
+      const OWN = window.NLE_OWNER;
+      const canEdit = !!(OWN && OWN.isOwner());
+      let editing = false;
+      let ed = null;
+      const T = m => (OWN && OWN.toast ? OWN.toast(m) : alert(m));
+      const splitRow = l => l.split('|').map(x => x.trim());
+      const blkToText = b => b.type === 'table'
+        ? [(b.headers || []).join(' | ')].concat((b.rows || []).map(r => r.join(' | '))).join('\n')
+        : b.type === 'code' ? (b.lines || []).join('\n') : (b.items || []).join('\n');
+      function edRead() {
+        container.querySelectorAll('[data-ed]').forEach(el => {
+          const path = el.dataset.ed.split('.');
+          const v = el.value;
+          if (path[0] === 'title' || path[0] === 'source') { ed[path[0]] = v; return; }
+          const sec = ed.sections[+path[1]];
+          if (!sec) return;
+          if (path[0] === 's') { sec[path[2]] = v; return; }
+          const b = sec.blocks[+path[2]];
+          if (!b) return;
+          if (path[3] === 'h' || path[3] === 'note') { b[path[3]] = v; return; }
+          const lines = v.split('\n');
+          if (b.type === 'table') {
+            const ls = lines.map(x => x.trim()).filter(Boolean);
+            b.headers = ls.length ? splitRow(ls[0]) : [];
+            b.rows = ls.slice(1).map(splitRow);
+          } else if (b.type === 'code') b.lines = lines;
+          else b.items = lines.map(x => x.trim()).filter(Boolean);
+        });
+      }
+      function drawEdit() {
+        window.__MEQ_GUIDE_EDITING = true;
+        const hint = { list: '1 บรรทัด = 1 ข้อ', table: 'บรรทัดแรก = หัวตาราง · คั่นช่องด้วย |', code: '1 บรรทัด = 1 บรรทัดโค้ด (มีปุ่มคัดลอก)' };
+        const secs = ed.sections.map((sec, si) => `<article class="meq-gsec is-open meq-ged-sec">
+            <div class="meq-ged-row"><input class="meq-ged-in meq-ged-title" data-ed="s.${si}.title" value="${esc(sec.title)}" placeholder="ชื่อหัวข้อ">
+              <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" data-ged="secUp" data-si="${si}" ${si ? '' : 'disabled'}>↑</button>
+              <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" data-ged="secDel" data-si="${si}">ลบหัวข้อ</button></div>
+            <textarea class="meq-ged-in" rows="2" data-ed="s.${si}.summary" placeholder="สรุปสั้น ๆ">${esc(sec.summary || '')}</textarea>
+            ${(sec.blocks || []).map((b, bi) => `<div class="meq-gblk meq-ged-blk">
+              <div class="meq-ged-row"><span class="meq-ged-type">${b.type === 'table' ? 'ตาราง' : b.type === 'code' ? 'โค้ด/ตัวอย่าง' : 'รายการ'}</span>
+                <input class="meq-ged-in" data-ed="b.${si}.${bi}.h" value="${esc(b.h || '')}" placeholder="หัวข้อย่อย">
+                <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" data-ged="blkUp" data-si="${si}" data-bi="${bi}" ${bi ? '' : 'disabled'}>↑</button>
+                <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" data-ged="blkDel" data-si="${si}" data-bi="${bi}">ลบ</button></div>
+              <textarea class="meq-ged-in meq-ged-body" rows="${Math.min(14, Math.max(3, blkToText(b).split('\n').length + 1))}" data-ed="b.${si}.${bi}.body">${esc(blkToText(b))}</textarea>
+              <small class="meq-ged-hint">${hint[b.type] || ''}</small>
+              ${b.type === 'code' ? `<input class="meq-ged-in" data-ed="b.${si}.${bi}.note" value="${esc(b.note || '')}" placeholder="หมายเหตุใต้โค้ด">` : ''}
+            </div>`).join('')}
+            <div class="meq-ged-row"><span>เพิ่ม:</span>
+              <button type="button" class="meq-btn meq-btn-sm" data-ged="add" data-si="${si}" data-t="list">+ รายการ</button>
+              <button type="button" class="meq-btn meq-btn-sm" data-ged="add" data-si="${si}" data-t="table">+ ตาราง</button>
+              <button type="button" class="meq-btn meq-btn-sm" data-ged="add" data-si="${si}" data-t="code">+ โค้ด</button></div>
+          </article>`).join('');
+        container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
+          <section class="meq-section-card meq-ged-bar">
+            <span class="meq-sec-kicker">แก้ไข GUIDE (เจ้าของ)</span>
+            <input class="meq-ged-in meq-ged-title" data-ed="title" value="${esc(ed.title || '')}">
+            <textarea class="meq-ged-in" rows="2" data-ed="source">${esc(ed.source || '')}</textarea>
+            <div class="meq-detail-acts">
+              <button type="button" class="meq-btn meq-btn-sm" data-ged="publish">🚀 Publish ให้เพื่อน</button>
+              <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" data-ged="cancel">ยกเลิก</button>
+              <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" data-ged="reset">↩️ คืนค่าจากไฟล์ต้นฉบับ</button>
+            </div>
+            <p class="meq-sub">กด Publish แล้วเพื่อนทุกคนเห็นทันที (ไม่ต้องรอ deploy) · ข้อความในช่องยังไม่ถูกบันทึกจนกว่าจะกด Publish</p>
+          </section>
+          <div class="meq-gsec-stack">${secs}</div>
+          <div class="meq-ged-row"><button type="button" class="meq-btn meq-btn-sm" data-ged="addSec">+ เพิ่มหัวข้อใหญ่</button></div>
+        </div>`;
+        container.querySelectorAll('[data-ged]').forEach(b => {
+          b.onclick = async () => {
+            const a = b.dataset.ged, si = +b.dataset.si, bi = +b.dataset.bi;
+            edRead();
+            if (a === 'cancel') { editing = false; window.__MEQ_GUIDE_EDITING = false; draw(); return; }
+            if (a === 'secDel') { if (!confirm('ลบหัวข้อนี้ทั้งหมด?')) return; ed.sections.splice(si, 1); }
+            if (a === 'secUp' && si) ed.sections.splice(si - 1, 0, ed.sections.splice(si, 1)[0]);
+            if (a === 'blkDel') { if (!confirm('ลบกล่องนี้?')) return; ed.sections[si].blocks.splice(bi, 1); }
+            if (a === 'blkUp' && bi) { const bl = ed.sections[si].blocks; bl.splice(bi - 1, 0, bl.splice(bi, 1)[0]); }
+            if (a === 'add') {
+              const t = b.dataset.t;
+              ed.sections[si].blocks = ed.sections[si].blocks || [];
+              ed.sections[si].blocks.push(t === 'table' ? { type: 'table', h: '', headers: ['หัว 1', 'หัว 2'], rows: [] } : t === 'code' ? { type: 'code', h: '', lines: [], note: '' } : { type: 'list', h: '', items: [] });
+            }
+            if (a === 'addSec') ed.sections.push({ id: 's' + Date.now(), title: 'หัวข้อใหม่', icon: 'book', summary: '', blocks: [{ type: 'list', h: '', items: [] }] });
+            if (a === 'publish' || a === 'reset') {
+              if (a === 'reset' && !confirm('คืน guide เป็นเวอร์ชันจากไฟล์ต้นฉบับ? (ที่แก้ไว้จะหาย)')) return;
+              if (!window.NLE_SYNC || !window.NLE_SYNC.setContent) { T('ยังเชื่อมต่อ Cloud ไม่ได้'); return; }
+              b.disabled = true;
+              try {
+                await window.NLE_SYNC.setContent('meqGuide', a === 'reset' ? null : ed);
+                T(a === 'reset' ? '↩️ คืนค่า guide จากไฟล์ต้นฉบับแล้ว' : '🚀 Publish guide ให้เพื่อนแล้ว');
+                editing = false; window.__MEQ_GUIDE_EDITING = false;
+                data = a === 'reset' ? (CACHE.guide || await loadGuideFile()) : JSON.parse(JSON.stringify(ed));
+                draw();
+              } catch (e) { b.disabled = false; T('Publish ไม่สำเร็จ: ' + (e && e.message ? e.message : e)); }
+              return;
+            }
+            drawEdit();
+          };
+        });
+      }
       function draw() {
+        if (editing) { drawEdit(); return; }
+        window.__MEQ_GUIDE_EDITING = false;
         codeCounter = 0;
         const fmtHtml = (data.examFormat || []).map(st => `
           <div class="meq-fmt-card st-${esc(st.key)}">
@@ -186,6 +294,7 @@
               <div class="meq-detail-acts">
                 <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" id="meqGuideExpAll">กางทั้งหมด</button>
                 <button type="button" class="meq-btn meq-btn-sm meq-btn-ghost" id="meqGuideColAll">พับทั้งหมด</button>
+                ${canEdit ? '<button type="button" class="meq-btn meq-btn-sm" id="meqGuideEdit">✏️ แก้ไข guide</button>' : ''}
               </div>
             </div>
             <div class="meq-fmt-grid">${fmtHtml}</div>
@@ -199,6 +308,8 @@
         });
         const expBtn = container.querySelector('#meqGuideExpAll');
         if (expBtn) expBtn.onclick = () => { (data.sections || []).forEach(s => { openState[s.id] = true; }); draw(); };
+        const edBtn = container.querySelector('#meqGuideEdit');
+        if (edBtn) edBtn.onclick = () => { ed = JSON.parse(JSON.stringify(data)); (ed.sections || []).forEach(x => { x.blocks = x.blocks || []; }); editing = true; draw(); };
         const colBtn = container.querySelector('#meqGuideColAll');
         if (colBtn) colBtn.onclick = () => { (data.sections || []).forEach(s => { openState[s.id] = false; }); draw(); };
         container.querySelectorAll('[data-copy-code]').forEach(b => {
