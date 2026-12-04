@@ -361,8 +361,8 @@
      "n": 3,
      "key": "paper",
      "minutes": 9,
-     "title": "อ่านงานวิจัย",
-     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "title": "Read the research paper",
+     "info": "Read the study summary below and answer the questions in English.",
      "paper": {
       "trial": "STARRT-AKI",
       "citation": "STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-51.",
@@ -373,7 +373,7 @@
        "results": "RRT received: 96.8% accelerated vs 61.8% standard. Death at 90 days: 43.9% vs 43.7% (RR 1.00; 95% CI 0.93–1.09; P=0.92). Among survivors, dependence on RRT at 90 days: 10.4% vs 6.0% (RR 1.74; 95% CI 1.24–2.43). Adverse events: 23.0% vs 16.5% (P<0.001).",
        "conclusions": "Among critically ill patients with acute kidney injury, an accelerated RRT strategy was not associated with lower 90-day mortality than a standard strategy, and was associated with more adverse events and RRT dependence."
       },
-      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "note": "Summary written in our own words from the published abstract/trial summaries, not the original abstract. Read the full text via the DOI.",
       "checkedFrom": [
        "Queen's University Belfast Pure (abstract)",
        "NEJM Journal Watch"
@@ -381,64 +381,65 @@
      },
      "questions": [
       {
-       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "q": "What is the study design? (e.g., randomized, blinded, multicenter, superiority/non-inferiority)",
        "points": 2,
        "answerKey": [
-        "Multinational, randomized controlled trial, open-label (ปกปิดไม่ได้), superiority"
+        "Multinational, open-label, randomized controlled superiority trial"
        ]
       },
       {
-       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "q": "Where was the study done, and who were the participants? (number, key inclusion criteria)",
        "points": 2,
        "answerKey": [
-        "หลายประเทศ ICU (Canadian Critical Care Trials Group, ANZICS, UK, Ireland ฯลฯ)",
-        "3,019 ราย critically ill, AKI KDIGO 2–3, ไม่มี emergency indication (เช่น K > 6.0, pH < 7.2, ปอดบวมน้ำ)"
+        "ICUs in many countries (Canadian Critical Care Trials Group, ANZICS, UK, Ireland, others)",
+        "3,019 critically ill adults with AKI KDIGO stage 2–3 and no urgent dialysis indication (e.g., K >6.0, pH <7.2, pulmonary edema)"
        ]
       },
       {
-       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "q": "What are the independent variable and the dependent variables (primary and safety outcomes)?",
        "points": 2,
        "answerKey": [
-        "ตัวแปรต้น: accelerated vs standard timing of RRT",
-        "ตัวแปรตาม primary: all-cause mortality 90 วัน",
+        "Independent: accelerated vs standard timing of RRT",
+        "Primary dependent: all-cause mortality at 90 days",
         "Secondary/safety: RRT dependence, adverse events (hypotension, hypophosphatemia)"
        ]
       },
       {
-       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "q": "Interpret the primary and safety results (use the numbers and 95% CI; calculate ARR/NNT if possible).",
        "points": 3,
        "answerKey": [
-        "Mortality 43.9% vs 43.7% RR 1.00 (0.93–1.09) CI คร่อม 1 → ไม่ต่าง",
-        "RRT dependence มากขึ้น RR 1.74 → อันตราย",
-        "AE 23.0% vs 16.5% → NNH ≈ 15",
-        "กลุ่ม standard 38% ไม่ต้อง dialysis เลย"
+        "Mortality 43.9% vs 43.7%, RR 1.00 (0.93–1.09); CI crosses 1 → no difference",
+        "More RRT dependence, RR 1.74 → harm",
+        "Adverse events 23.0% vs 16.5% → NNH ≈ 15",
+        "38% of the standard group never needed dialysis"
        ]
       },
       {
-       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "q": "How reliable is this study? (strengths and weaknesses)",
        "points": 2,
        "answerKey": [
-        "จุดแข็ง: RCT ใหญ่ที่สุดเรื่องนี้ หลายประเทศ outcome hard (mortality)",
-        "จุดอ่อน: open-label, clinician ตัดสินใจเริ่ม RRT ในกลุ่ม standard ไม่เหมือนกัน, ใช้ modified ITT"
+        "Strengths: largest RCT on this question, many countries, hard outcome (mortality)",
+        "Weaknesses: open-label, clinicians' decisions to start RRT in the standard arm varied, modified ITT"
        ]
       },
       {
-       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "q": "Should you apply this result to this patient? Why or why not?",
        "points": 2,
        "answerKey": [
-        "ไม่ใช้ตรง ๆ: ผู้ป่วยรายนี้มี K 6.8 + ECG change = urgent indication ซึ่ง trial ตัดออก",
-        "ผู้ป่วยเป็น prerenal AKI ที่น่าจะฟื้นด้วยสารน้ำ ไม่ได้อยู่ ICU",
-        "หลักการ: ถ้าไม่มี emergency indication ไม่ต้องรีบ dialysis; ถ้า hyperK ดื้อการรักษา → dialysis ทันที"
+        "Not directly: this patient has K 6.8 with ECG changes = an urgent indication, which the trial excluded",
+        "She has prerenal AKI likely to recover with fluids and is not in the ICU",
+        "Principle: without an emergency indication, don't rush dialysis; if hyperkalemia is refractory → dialyze immediately"
        ]
       },
       {
-       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "q": "Write the reference for this study in Vancouver style.",
        "points": 1,
        "answerKey": [
         "STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-51."
        ]
       }
-     ]
+     ],
+     "lang": "en"
     }
    ]
   },

@@ -239,8 +239,8 @@
      "n": 3,
      "key": "paper",
      "minutes": 9,
-     "title": "อ่านงานวิจัย",
-     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "title": "Read the research paper",
+     "info": "Read the study summary below and answer the questions in English.",
      "paper": {
       "trial": "SYGMA 1",
       "citation": "O'Byrne PM, FitzGerald JM, Bateman ED, Barnes PJ, Zhong N, Keen C, et al. Inhaled combined budesonide-formoterol as needed in mild asthma. N Engl J Med. 2018;378(20):1865-76.",
@@ -251,7 +251,7 @@
        "results": "Weeks with well-controlled asthma: budesonide-formoterol 34.4% vs terbutaline 31.1% (OR 1.14; 95% CI 1.00–1.30; P=0.046), but 34.4% vs 44.4% for budesonide maintenance (OR 0.64; 95% CI 0.57–0.73). Annual severe exacerbation rate: 0.20 terbutaline, 0.07 budesonide-formoterol, 0.09 maintenance (rate ratio vs terbutaline 0.36; 95% CI 0.27–0.49; vs maintenance 0.83; 0.59–1.16). Median daily inhaled glucocorticoid dose was 17% of the maintenance group (57 vs 340 µg). Adherence to maintenance was 78.9%.",
        "conclusions": "In mild asthma, as-needed budesonide-formoterol was superior to as-needed terbutaline for symptom control but inferior to budesonide maintenance; severe exacerbation rates were similar to maintenance and lower than terbutaline, with much less glucocorticoid exposure."
       },
-      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "note": "Summary written in our own words from the published abstract/trial summaries, not the original abstract. Read the full text via the DOI.",
       "checkedFrom": [
        "McMaster Experts abstract",
        "AAFP POEM"
@@ -259,63 +259,64 @@
      },
      "questions": [
       {
-       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "q": "What is the study design? (e.g., randomized, blinded, multicenter, superiority/non-inferiority)",
        "points": 2,
        "answerKey": [
-        "Randomized, double-blind, double-dummy, 3-arm, 52 สัปดาห์, multicenter, superiority"
+        "Randomized, double-blind, double-dummy, 3-arm, 52-week, multicenter superiority trial"
        ]
       },
       {
-       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "q": "Where was the study done, and who were the participants? (number, key inclusion criteria)",
        "points": 2,
        "answerKey": [
-        "หลายประเทศหลายศูนย์",
-        "3,849 คน อายุ ≥ 12 ปี mild asthma (ใช้แค่ SABA หรือ low-dose controller)"
+        "Multinational, many centers",
+        "3,849 patients aged ≥12 with mild asthma (SABA only or low-dose controller)"
        ]
       },
       {
-       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "q": "What are the independent variable and the dependent variables (primary and safety outcomes)?",
        "points": 2,
        "answerKey": [
-        "ตัวแปรต้น: as-needed budesonide-formoterol vs as-needed terbutaline vs maintenance budesonide",
-        "ตัวแปรตาม primary: % สัปดาห์ที่คุมอาการได้ดี",
-        "Secondary: severe exacerbation rate, ปริมาณ ICS"
+        "Independent: as-needed budesonide-formoterol vs as-needed terbutaline vs maintenance budesonide",
+        "Primary dependent: % of weeks with well-controlled asthma",
+        "Secondary: severe exacerbation rate, inhaled steroid dose"
        ]
       },
       {
-       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "q": "Interpret the primary and safety results (use the numbers and 95% CI; calculate ARR/NNT if possible).",
        "points": 3,
        "answerKey": [
-        "ดีกว่า terbutaline เรื่องคุมอาการเล็กน้อย (OR 1.14, CI แตะ 1.00) แต่แย่กว่า maintenance (OR 0.64)",
-        "Severe exacerbation ลด 64% เทียบ terbutaline (RR 0.36) และไม่ต่างจาก maintenance (CI คร่อม 1)",
-        "ใช้ ICS น้อยกว่ามาก (17%)"
+        "Slightly better symptom control than terbutaline (OR 1.14, CI lower limit 1.00) but worse than maintenance (OR 0.64)",
+        "Severe exacerbations 64% lower than terbutaline (RR 0.36); no difference vs maintenance (CI crosses 1)",
+        "Much less inhaled steroid (17% of maintenance dose)"
        ]
       },
       {
-       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "q": "How reliable is this study? (strengths and weaknesses)",
        "points": 2,
        "answerKey": [
-        "จุดแข็ง: RCT double-blind ขนาดใหญ่ 1 ปี",
-        "จุดอ่อน: double-blind ทำให้ adherence ของ maintenance สูงกว่าชีวิตจริง (78.9%), primary outcome เป็นการคุมอาการไม่ใช่ exacerbation, ทุนบริษัทยา (AstraZeneca)"
+        "Strengths: large double-blind RCT over 1 year",
+        "Weaknesses: blinding raised maintenance adherence above real life (78.9%); primary outcome is symptom control, not exacerbations; industry funding (AstraZeneca)"
        ]
       },
       {
-       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "q": "Should you apply this result to this patient? Why or why not?",
        "points": 2,
        "answerKey": [
-        "ผู้ป่วยรายนี้ไม่ใช่ mild asthma (เคย ICU, กำเริบรุนแรง) → ไม่ตรง inclusion โดยตรง",
-        "หลักการใช้ได้: ไม่ควรใช้ SABA อย่างเดียว ควรมี ICS เสมอ (GINA track 1: ICS-formoterol)",
-        "ผู้ป่วยรายนี้ควรได้ maintenance ICS-formoterol (MART) และติดตามใกล้ชิด"
+        "This patient does not have mild asthma (previous ICU, severe attack) → not in the inclusion criteria",
+        "The principle applies: never SABA alone; always include ICS (GINA track 1: ICS-formoterol)",
+        "She needs maintenance ICS-formoterol (MART) with close follow-up"
        ]
       },
       {
-       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "q": "Write the reference for this study in Vancouver style.",
        "points": 1,
        "answerKey": [
         "O'Byrne PM, FitzGerald JM, Bateman ED, Barnes PJ, Zhong N, Keen C, et al. Inhaled combined budesonide-formoterol as needed in mild asthma. N Engl J Med. 2018;378(20):1865-76."
        ]
       }
-     ]
+     ],
+     "lang": "en"
     }
    ]
   },

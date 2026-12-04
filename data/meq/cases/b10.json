@@ -253,8 +253,8 @@
      "n": 3,
      "key": "paper",
      "minutes": 9,
-     "title": "อ่านงานวิจัย",
-     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "title": "Read the research paper",
+     "info": "Read the study summary below and answer the questions in English.",
      "paper": {
       "trial": "PECARN FLUID",
       "citation": "Kuppermann N, Ghetti S, Schunk JE, Stoner MJ, Rewers A, McManemy JK, et al. Clinical trial of fluid infusion rates for pediatric diabetic ketoacidosis. N Engl J Med. 2018;378(24):2275-87.",
@@ -265,70 +265,71 @@
        "results": "GCS declined to <14 in 48 episodes (3.5%); clinically apparent brain injury occurred in 12 episodes (0.9%). Neither outcome differed significantly among the treatment groups. Short-term memory and later memory/IQ also did not differ. Serious adverse events other than altered mental status were rare and similar across groups.",
        "conclusions": "Neither the rate of administration nor the sodium chloride content of intravenous fluids significantly influenced neurologic outcomes in children with DKA."
       },
-      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "note": "Summary written in our own words from the published abstract/trial summaries, not the original abstract. Read the full text via the DOI.",
       "checkedFrom": [
        "PubMed record 29897851 (abstract)"
       ]
      },
      "questions": [
       {
-       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "q": "What is the study design? (e.g., randomized, blinded, multicenter, superiority/non-inferiority)",
        "points": 2,
        "answerKey": [
-        "Multicenter randomized controlled trial, 2×2 factorial (เร็ว/ช้า × 0.9%/0.45% NaCl)"
+        "Multicenter randomized controlled trial, 2×2 factorial (fast/slow × 0.9%/0.45% NaCl)"
        ]
       },
       {
-       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "q": "Where was the study done, and who were the participants? (number, key inclusion criteria)",
        "points": 2,
        "answerKey": [
-        "13 ห้องฉุกเฉินเด็กในสหรัฐอเมริกา (เครือข่าย PECARN)",
-        "1,255 เด็ก (1,389 episodes) ที่เป็น DKA"
+        "13 pediatric emergency departments in the United States (PECARN network)",
+        "1,255 children (1,389 episodes) with DKA"
        ]
       },
       {
-       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "q": "What are the independent variable and the dependent variables (primary and safety outcomes)?",
        "points": 2,
        "answerKey": [
-        "ตัวแปรต้น: อัตราการให้สารน้ำ (เร็ว vs ช้า) และความเข้มข้น Na (0.9% vs 0.45%)",
-        "ตัวแปรตาม primary: GCS < 14 สองครั้งติดกัน",
+        "Independent: fluid rate (fast vs slow) and sodium content (0.9% vs 0.45%)",
+        "Primary dependent: two consecutive GCS scores <14",
         "Secondary: clinically apparent brain injury, memory/IQ"
        ]
       },
       {
-       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "q": "Interpret the primary and safety results (use the numbers and 95% CI; calculate ARR/NNT if possible).",
        "points": 3,
        "answerKey": [
-        "GCS ลดลง 3.5%, brain injury 0.9% โดยรวม → ไม่ต่างกันทุกกลุ่ม",
-        "แปล: การให้สารน้ำเร็วขึ้นไม่ได้เพิ่ม cerebral edema",
-        "เหตุการณ์น้อยมาก → power จำกัดในการเห็นความต่างเล็ก ๆ"
+        "GCS decline 3.5% and brain injury 0.9% overall → no difference among groups",
+        "Meaning: faster fluids did not increase cerebral edema",
+        "Events were rare → limited power to detect small differences"
        ]
       },
       {
-       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "q": "How reliable is this study? (strengths and weaknesses)",
        "points": 2,
        "answerKey": [
-        "จุดแข็ง: RCT ใหญ่ที่สุดในเด็ก DKA, factorial ตอบ 2 คำถาม, outcome neuro + cognitive",
-        "จุดอ่อน: ไม่ blinded ต่อทีมรักษา, outcome หายาก, ตัดเด็กที่รุนแรงมาก (GCS ต่ำตอนมา) บางส่วน"
+        "Strengths: largest RCT in pediatric DKA, factorial design answers 2 questions, neuro and cognitive outcomes",
+        "Weaknesses: treating teams not blinded, rare outcomes, some very sick children (low GCS on arrival) excluded"
        ]
       },
       {
-       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "q": "Should you apply this result to this patient? Why or why not?",
        "points": 2,
        "answerKey": [
-        "ใช้ได้: ผู้ป่วยอายุ 14 ปี เป็น DKA ตรง population",
-        "ให้สารน้ำเพียงพอเพื่อแก้ shock/dehydration ได้โดยไม่ต้องกลัว cerebral edema เกินเหตุ แต่ยังต้อง monitor neuro ใกล้ชิดเพราะ GCS 14",
-        "ตามแนวทาง ISPAD ที่ปรับตามงานนี้"
+        "Yes: a 14-year-old with DKA matches the population",
+        "Give enough fluid to correct shock/dehydration without excessive fear of cerebral edema, but monitor neuro status closely because GCS is 14",
+        "Consistent with ISPAD guidance updated after this trial"
        ]
       },
       {
-       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "q": "Write the reference for this study in Vancouver style.",
        "points": 1,
        "answerKey": [
         "Kuppermann N, Ghetti S, Schunk JE, Stoner MJ, Rewers A, McManemy JK, et al. Clinical trial of fluid infusion rates for pediatric diabetic ketoacidosis. N Engl J Med. 2018;378(24):2275-87."
        ]
       }
-     ]
+     ],
+     "lang": "en"
     }
    ]
   },

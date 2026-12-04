@@ -257,8 +257,8 @@
      "n": 3,
      "key": "paper",
      "minutes": 9,
-     "title": "อ่านงานวิจัย",
-     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "title": "Read the research paper",
+     "info": "Read the study summary below and answer the questions in English.",
      "paper": {
       "trial": "WATERFALL",
       "citation": "de-Madaria E, Buxbaum JL, Maisonneuve P, García García de Paredes A, Zapater P, Guilabert L, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis. N Engl J Med. 2022;387(11):989-1000.",
@@ -269,7 +269,7 @@
        "results": "The trial was halted at the first interim analysis (249 patients) because of safety concerns. Moderately severe or severe pancreatitis: 22.1% aggressive vs 17.3% moderate (adjusted RR 1.30; 95% CI 0.78–2.18; P=0.32). Fluid overload: 20.5% vs 6.3% (adjusted RR 2.85; 95% CI 1.36–5.94; P=0.004).",
        "conclusions": "Early aggressive fluid resuscitation resulted in a higher incidence of fluid overload without improvement in clinical outcomes."
       },
-      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "note": "Summary written in our own words from the published abstract/trial summaries, not the original abstract. Read the full text via the DOI.",
       "checkedFrom": [
        "ACG Evidence-Based GI summary (Kumar & Gardner 2022)",
        "Northwestern PCCM summary"
@@ -277,62 +277,63 @@
      },
      "questions": [
       {
-       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "q": "What is the study design? (e.g., randomized, blinded, multicenter, superiority/non-inferiority)",
        "points": 2,
        "answerKey": [
-        "Multicenter, open-label (unblinded), randomized controlled superiority trial — หยุดก่อนกำหนดเพราะ safety"
+        "Multicenter, open-label, randomized controlled superiority trial, stopped early for safety"
        ]
       },
       {
-       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "q": "Where was the study done, and who were the participants? (number, key inclusion criteria)",
        "points": 2,
        "answerKey": [
-        "18 ศูนย์ใน 4 ประเทศ: อินเดีย อิตาลี เม็กซิโก สเปน",
-        "249 ราย (วางแผน 744) ผู้ใหญ่ acute pancreatitis มาภายใน 24 ชม. ยังไม่รุนแรงตอนเข้า ตัดคนมี HF/ไตวาย/cirrhosis"
+        "18 centers in 4 countries: India, Italy, Mexico, Spain",
+        "249 patients (planned 744); adults with acute pancreatitis within 24 h, not severe at entry; heart failure, renal failure and cirrhosis excluded"
        ]
       },
       {
-       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "q": "What are the independent variable and the dependent variables (primary and safety outcomes)?",
        "points": 2,
        "answerKey": [
-        "ตัวแปรต้น: aggressive vs moderate LR resuscitation",
-        "ตัวแปรตาม primary: moderately severe/severe pancreatitis",
+        "Independent: aggressive vs moderate lactated Ringer's resuscitation",
+        "Primary dependent: moderately severe or severe pancreatitis",
         "Safety: fluid overload"
        ]
       },
       {
-       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "q": "Interpret the primary and safety results (use the numbers and 95% CI; calculate ARR/NNT if possible).",
        "points": 3,
        "answerKey": [
-        "Primary 22.1% vs 17.3% RR 1.30 (0.78–2.18) CI คร่อม 1 → ไม่ต่าง (aggressive ไม่ช่วย)",
-        "Fluid overload 20.5% vs 6.3% RR 2.85 (1.36–5.94) → อันตรายชัด ARI 14.2% → NNH ≈ 7"
+        "Primary 22.1% vs 17.3%, RR 1.30 (0.78–2.18); CI crosses 1 → no benefit from aggressive fluids",
+        "Fluid overload 20.5% vs 6.3%, RR 2.85 (1.36–5.94) → clear harm; ARI 14.2% → NNH ≈ 7"
        ]
       },
       {
-       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "q": "How reliable is this study? (strengths and weaknesses)",
        "points": 2,
        "answerKey": [
-        "จุดแข็ง: RCT หลายประเทศ, outcome ชัด, DSMB หยุดเพื่อความปลอดภัย",
-        "จุดอ่อน: open-label, หยุดก่อนกำหนด (power ไม่พอสำหรับ primary), ส่วนใหญ่เป็น mild AP, ตัดคนรุนแรงออก"
+        "Strengths: multinational RCT, clear outcomes, DSMB stopped it for safety",
+        "Weaknesses: open-label, stopped early (underpowered for primary outcome), mostly mild disease, severe cases excluded"
        ]
       },
       {
-       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "q": "Should you apply this result to this patient? Why or why not?",
        "points": 2,
        "answerKey": [
-        "ใช้ได้บางส่วน: ผู้ป่วยรายนี้มี SIRS/BUN สูงและ hypovolemia → ตาม protocol moderate ได้ bolus 10 mL/kg แล้ว 1.5 mL/kg/h และประเมินซ้ำ",
-        "หลีกเลี่ยงการให้สารน้ำมากเกินแบบเหมารวม; ใช้ goal-directed",
-        "ถ้าเป็น severe ตั้งแต่ต้น paper นี้ไม่ได้ศึกษา"
+        "Partly: this patient has SIRS, high BUN and hypovolemia → per the moderate protocol give a 10 mL/kg bolus then 1.5 mL/kg/h and reassess",
+        "Avoid routine large-volume fluids; use goal-directed therapy",
+        "If the disease is severe from the start, this paper did not study it"
        ]
       },
       {
-       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "q": "Write the reference for this study in Vancouver style.",
        "points": 1,
        "answerKey": [
         "de-Madaria E, Buxbaum JL, Maisonneuve P, García García de Paredes A, Zapater P, Guilabert L, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis. N Engl J Med. 2022;387(11):989-1000."
        ]
       }
-     ]
+     ],
+     "lang": "en"
     }
    ]
   },
