@@ -2119,7 +2119,7 @@
       return out + '</div>';
     };
     const nv2 = draftOn('navV2'), nvHide = nv2 && !(isOwner() && !_friendPreview);
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN brain</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -4831,7 +4831,7 @@
     bone: { on: 'theBone', btn: '#theBoneBtn', label: 'The Bone', href: () => '#/bone' },
     single: { on: 'single', btn: '#singleBtn', label: 'Single', href: () => '#/single' },
     alveole: { on: 'alveole', btn: '#alveoleBtn', label: 'Alveole', href: () => '#/alveole' },
-    ten: { on: 'ten', btn: '#tenBtn', label: 'TEN', href: () => '#/ten' },
+    ten: { on: 'ten', btn: '#tenBtn', label: 'TEN brain', href: () => '#/ten' },
     babie: { on: 'babie', btn: '#babieBtn', label: 'Babie', href: () => '#/babie' },
     ariel: { on: 'ariel', btn: '#arielBtn', label: 'Ariel', href: () => '#/ariel' },
     defizuzy: { on: 'defizuzy', btn: '#defizuzyBtn', label: 'Defizuzy', href: q => '#/defizuzy' + (q ? '?' + q : '') },
@@ -5829,7 +5829,7 @@
       key: 'navV2',
       title: 'จัดเมนูแถบบนใหม่ระยะยาว (Mock · Review รวมข้อผิด · Doctor & Chart · Atlas · Compre)',
       area: 'แถบเมนูด้านบน (Topbar) + Sidebar + แท็บบนหน้า Review/Mistakes และ Doctor/Flowchart (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'เปลี่ยนชื่อปุ่ม Quiz → Mock · รวม Mistakes เข้า Review (หน้าเดียว 2 แท็บ ทวนวันนี้ | ข้อผิด) · รวม Flowchart เข้า Doctor เป็น Doctor & Chart (คนที่ยังใช้ Doctor ไม่ได้เห็นปุ่ม Flowchart เดิม) · ปุ่ม Atlas เด้งแถบเลือก Kissnie / The Bone / Single / Alveole / TEN / Babie / Ariel · ปุ่ม Compre เด้งแถบเลือก Survival / 12 · ซ่อนปุ่ม Drug&Bug, Drill, Notes จากเพื่อน (หน้าเดิมยังเปิดจากลิงก์อื่นได้)',
+      desc: 'เปลี่ยนชื่อปุ่ม Quiz → Mock · รวม Mistakes เข้า Review (หน้าเดียว 2 แท็บ ทวนวันนี้ | ข้อผิด) · รวม Flowchart เข้า Doctor เป็น Doctor & Chart (คนที่ยังใช้ Doctor ไม่ได้เห็นปุ่ม Flowchart เดิม) · ปุ่ม Atlas (ไอคอน TEN) เด้งแถบเลือก Kissnie / The Bone / Single / Alveole / TEN brain / Babie / Ariel · ปุ่ม Compre เด้งแถบเลือก Survival / 12 · ซ่อนปุ่ม Drug&Bug, Drill, Notes จากเพื่อน (หน้าเดิมยังเปิดจากลิงก์อื่นได้)',
       added: 'v227'
     },
     {
@@ -10920,7 +10920,7 @@
     thebone: { label: 'The Bone', flag: 'theBone', full: '#/bone' },
     single: { label: 'Single', flag: 'single', full: '#/single' },
     alveole: { label: 'Alveole', flag: 'alveole', full: '#/alveole' },
-    ten: { label: 'TEN', flag: 'ten', full: '#/ten' },
+    ten: { label: 'TEN brain', flag: 'ten', full: '#/ten' },
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
     defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' }
@@ -10939,7 +10939,7 @@
         <button type="button" class="sp-tab" data-sp-kind="thebone">The Bone</button>
         <button type="button" class="sp-tab" data-sp-kind="single">Single</button>
         <button type="button" class="sp-tab" data-sp-kind="alveole">Alveole</button>
-        <button type="button" class="sp-tab" data-sp-kind="ten">TEN</button>
+        <button type="button" class="sp-tab" data-sp-kind="ten">TEN brain</button>
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
         <button type="button" class="sp-tab" data-sp-kind="defizuzy">Defizuzy</button>
