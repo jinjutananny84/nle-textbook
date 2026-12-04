@@ -3510,7 +3510,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v229</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v230</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6611,13 +6611,34 @@
     const now = Date.now(), d = t => new Date(t).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
     const L = [];
     const plo = isPublished('plo12Launch');
-    L.push({ id: 'plo12', ic: '📣', name: 'ป๊อปอัปเปิดตัว PLO 12 (4 หน้า)', st: plo ? 'live' : 'draft', note: plo ? 'ขึ้นครั้งเดียวต่อคน' : 'จะขึ้นเมื่อกด Publish รายการ plo12Launch ด้านล่าง', pv: () => showPlo12Launch(true), edit: true });
+    L.push({
+      id: 'plo12', ic: '📣', name: 'ป๊อปอัปเปิดตัว PLO 12 (4 หน้า)',
+      st: plo ? 'live' : 'draft',
+      note: plo ? 'ขึ้นครั้งเดียวต่อคน' : 'กด Publish ป๊อปอัปเพื่อปล่อยให้เพื่อนเห็น',
+      pv: () => showPlo12Launch(true), edit: true,
+      pubPatch: next => ({ plo12Launch: next })
+    });
     FEATURE_ANNOUNCE.forEach(a => {
-      const live = isPublished(a.flag) && isPublished('featAnnounce');
-      L.push({ id: 'fa-' + a.key, ic: '🎉', name: 'ป๊อปอัปฟีเจอร์ใหม่: ' + a.title, st: live ? 'live' : 'draft', note: live ? 'ขึ้นครั้งเดียวต่อคน' : `จะขึ้นเมื่อ Publish ${a.flag} + featAnnounce`, pv: () => showFeatureAnnounce(a, true) });
+      const hidden = isPublished('hidePop_' + a.key);
+      const live = isPublished(a.flag) && isPublished('featAnnounce') && !hidden;
+      L.push({
+        id: 'fa-' + a.key, ic: '🎉', name: 'ป๊อปอัปฟีเจอร์ใหม่: ' + a.title,
+        st: live ? 'live' : 'draft',
+        note: live ? 'ขึ้นครั้งเดียวต่อคน' : (hidden ? 'ปิดการขึ้นป๊อปอัปไว้ (ฟีเจอร์ยังเปิดอยู่)' : `กด Publish เพื่อเปิดป๊อปอัป + ${a.flag}`),
+        pv: () => showFeatureAnnounce(a, true),
+        pubPatch: next => next ? { featAnnounce: true, [a.flag]: true, ['hidePop_' + a.key]: false } : { ['hidePop_' + a.key]: true }
+      });
     });
     const ec = EXAM_CHEER;
-    L.push({ id: 'cheer', ic: '🫀', name: 'ป๊อปอัปให้กำลังใจก่อนสอบ', st: now > ec.until ? 'ended' : now < ec.from ? 'sched' : 'live', note: `${d(ec.from)} – ${d(ec.until)}`, pv: () => showExamCheer(true) });
+    const ecForce = isPublished('examCheerLive');
+    const ecSt = ecForce ? 'live' : (now > ec.until ? 'ended' : now < ec.from ? 'sched' : 'live');
+    L.push({
+      id: 'cheer', ic: '🫀', name: 'ป๊อปอัปให้กำลังใจก่อนสอบ',
+      st: ecSt,
+      note: ecForce ? 'เปิดแสดงด้วยมือ (Publish อยู่)' : `${d(ec.from)} – ${d(ec.until)}`,
+      pv: () => showExamCheer(true),
+      pubPatch: next => ({ examCheerLive: next })
+    });
     L.forEach(x => { x.tab = x.st === 'live' ? 'live' : x.st === 'ended' ? 'ended' : 'wait'; });
     return L;
   }
@@ -6679,7 +6700,7 @@
       <div class="owner-rules ow-pop-hub" style="margin-bottom:14px">
         <h3>📣 ป๊อปอัปทั้งหมด</h3>
         <div class="mode-tabs ow-pop-tabs">${OW_POP_TABS.map(([k, t]) => { const n = owPops.filter(x => x.tab === k).length; return `<button type="button" class="btn small${owPopTab === k ? ' primary' : ''}" data-pop-tab="${k}">${t} (${n})</button>`; }).join('')}</div>
-        <div class="ow-pop-list">${(() => { const L = owPops.filter(x => x.tab === owPopTab); return L.length ? L.map(x => `<div class="ow-pop-row"><span class="ow-pop-ic">${x.ic}</span><div class="ow-pop-txt"><b>${esc(x.name)}</b><small><span class="owner-badge ${x.st === 'live' ? 'pub' : 'draft'}">${esc(OW_POP_ST[x.st])}</span> ${esc(x.note)}</small></div><div class="ow-pop-act"><button type="button" class="btn small" data-pop-pv="${x.id}">👁️ ดูตัวอย่าง</button>${x.edit ? `<button type="button" class="btn small" data-pop-edit="${x.id}">✏️ แก้ข้อความ</button>` : ''}</div></div>`).join('') : '<p class="empty">ไม่มีป๊อปอัปในหมวดนี้</p>'; })()}</div>
+        <div class="ow-pop-list">${(() => { const L = owPops.filter(x => x.tab === owPopTab); return L.length ? L.map(x => `<div class="ow-pop-row"><span class="ow-pop-ic">${x.ic}</span><div class="ow-pop-txt"><b>${esc(x.name)}</b><small><span class="owner-badge ${x.st === 'live' ? 'pub' : 'draft'}">${esc(OW_POP_ST[x.st])}</span> ${esc(x.note)}</small></div><div class="ow-pop-act"><button type="button" class="btn small" data-pop-pv="${x.id}">👁️ ดูตัวอย่าง</button>${x.edit ? `<button type="button" class="btn small" data-pop-edit="${x.id}">✏️ แก้ข้อความ</button>` : ''}${x.pubPatch ? `<button type="button" class="btn small${x.st === 'live' ? '' : ' primary'}" data-pop-pub="${x.id}" data-pop-next="${x.st === 'live' ? '0' : '1'}"${!signedInAsOwner ? ' disabled title="กรุณาล็อกอินด้วยบัญชีเจ้าของก่อน"' : ''}>${x.st === 'live' ? '🔒 ซ่อนป๊อปอัป' : '🚀 Publish ป๊อปอัป'}</button>` : ''}</div></div>`).join('') : '<p class="empty">ไม่มีป๊อปอัปในหมวดนี้</p>'; })()}</div>
       <details class="ow-pl-det" id="owPloDet"${_owPloOpen ? ' open' : ''}><summary>✏️ แก้ข้อความป๊อปอัปเปิดตัว PLO 12</summary>
       <div id="owPloBox">
         <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">ขึ้นครั้งเดียวต่อคน หลังกด Publish รายการ <b>ป๊อปอัปเปิดตัว PLO 12</b> ด้านล่าง · แก้ข้อความแล้วกด <b>Publish ข้อความ</b> เพื่อนเห็นทันที · ตอนนี้ใช้: <b>${window.NLE_SYNC && window.NLE_SYNC.getContentMeta && window.NLE_SYNC.getContentMeta('launchPlo12') ? 'ข้อความที่แก้แล้ว (' + new Date(window.NLE_SYNC.getContentMeta('launchPlo12').updatedAt).toLocaleString('th-TH') + ')' : 'ข้อความเริ่มต้น'}</b></p>
@@ -6746,6 +6767,18 @@
     view.querySelectorAll('[data-pop-tab]').forEach(b => b.onclick = () => { try { localStorage.setItem('nle-owner-poptab', b.dataset.popTab); } catch (_) {} vOwner(); });
     view.querySelectorAll('[data-pop-pv]').forEach(b => b.onclick = () => { const x = owPops.find(o => o.id === b.dataset.popPv); if (x) x.pv(); });
     view.querySelectorAll('[data-pop-edit]').forEach(b => b.onclick = () => { const d = $('#owPloDet', view); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    view.querySelectorAll('[data-pop-pub]').forEach(b => b.onclick = async () => {
+      const x = owPops.find(o => o.id === b.dataset.popPub);
+      if (!x || !x.pubPatch) return;
+      const next = b.dataset.popNext === '1';
+      b.disabled = true;
+      try {
+        await window.NLE_SYNC.setPublishedFlags(x.pubPatch(next));
+        try { localStorage.setItem('nle-owner-poptab', next ? 'live' : 'wait'); } catch (_) {}
+        toast(next ? `🚀 Publish "${x.name}" ให้เพื่อนแล้ว!` : `🔒 ซ่อน "${x.name}" แล้ว`);
+        vOwner();
+      } catch (e) { b.disabled = false; handlePublishErr(e); }
+    });
     const ploDet = $('#owPloDet', view);
     if (ploDet) ploDet.addEventListener('toggle', () => { _owPloOpen = ploDet.open; });
     const ploForm = () => {
@@ -6896,7 +6929,7 @@
     save();
   }
   function faEligible(a) {
-    return isPublished(a.flag) && isPublished('featAnnounce') && !faSeen(a);
+    return isPublished(a.flag) && isPublished('featAnnounce') && !isPublished('hidePop_' + a.key) && !faSeen(a);
   }
   function showFeatureAnnounce(a, preview) {
     if (!a || _faOpen) return;
@@ -7066,7 +7099,8 @@
     clearTimeout(_ecTimer);
     _ecTimer = setTimeout(() => {
       const a = EXAM_CHEER;
-      if (_faOpen || Date.now() < a.from || Date.now() > a.until || faSeen(a)) return;
+      const inWin = isPublished('examCheerLive') || (Date.now() >= a.from && Date.now() <= a.until);
+      if (_faOpen || !inWin || faSeen(a)) return;
       const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
       if (st && (st.status === 'connecting' || st.status === 'syncing')) { maybeExamCheer(); return; }
       if (location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') return;
@@ -7158,10 +7192,18 @@
       return false;
     }
   }
-  function plStage() {
-    const A = window.MEQ_ART;
-    const icons = A ? ['trail', 'flask', 'book'].map((n, i) => `<div class="fa-mon fa-mon-${i} pl-ic">${A.ic(n, 58)}</div>`).join('') : '';
-    return `<div class="fa-stage pl-stage" aria-hidden="true"><i class="fa-sun"></i><i class="fa-g g1"></i><i class="fa-g g2"></i><i class="fa-g g3"></i><i class="fa-g g4"></i><i class="fa-g g5"></i>${icons}<i class="fa-floor"></i></div>`;
+  function plStage(which = 0) {
+    const PA = window.PHARMAMON_ART, PD = window.PHARMAMON_DATA;
+    const ids = which === 1 ? ['mero-imi', 'cns-ssri', 'amoxi'] : ['amoxi', 'vanco', 'cns-pcm'];
+    const mons = ids.map(id => PD && PD.byId && PD.byId[id]).filter(Boolean);
+    let artHtml = '';
+    if (PA && mons.length) {
+      artHtml = mons.map((d, i) => `<button type="button" class="fa-mon fa-mon-${i} ec-mon pl-mon" style="border:0;background:none;padding:0;cursor:pointer" aria-label="น้อง ${esc(d.name || '')}">${PA.renderPharmamonSVG(d, { showEmblems: false })}</button>`).join('');
+    } else {
+      const A = window.MEQ_ART;
+      artHtml = A ? ['trail', 'flask', 'book'].map((n, i) => `<div class="fa-mon fa-mon-${i} pl-ic">${A.ic(n, 58)}</div>`).join('') : '';
+    }
+    return `<div class="fa-stage pl-stage">${artHtml}<i class="fa-sun"></i><i class="fa-g g1"></i><i class="fa-g g2"></i><i class="fa-g g3"></i><i class="fa-g g4"></i><i class="fa-g g5"></i><i class="fa-floor"></i></div>`;
   }
   function showPlo12Launch(preview, cfgOverride) {
     if (_faOpen) return;
@@ -7205,7 +7247,7 @@
           </div>
         </section>
         <section class="pl-page" data-page="3" hidden>
-          ${plStage()}
+          ${plStage(1)}
           <div class="fa-body">
             <p class="fa-kicker">${esc(c.p4.kicker)}${pv}</p>
             <h2>${esc(c.p4.title)}</h2>
@@ -7235,6 +7277,8 @@
     };
     const onKey = e => { if (e.key === 'Escape') close('later'); };
     ov.addEventListener('click', async e => {
+      const m = e.target.closest('.pl-mon');
+      if (m) { m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); return; }
       const b = e.target.closest('[data-pl]');
       if (!b) { if (e.target === ov) close('later'); return; }
       const a = b.dataset.pl;
@@ -7281,6 +7325,8 @@
     const onKey = e => { if (e.key === 'Escape') close(); };
     let busy = false;
     ov.addEventListener('click', async e => {
+      const m = e.target.closest('.pl-mon');
+      if (m) { m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); return; }
       const b = e.target.closest('[data-pl]');
       if (!b) { if (e.target === ov) close(); return; }
       if (b.dataset.pl === 'send') {
