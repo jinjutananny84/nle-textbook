@@ -27,8 +27,32 @@
     return !!getKey() && (typeof navigator === 'undefined' || navigator.onLine !== false);
   }
 
-  function buildPrompt({ question, answerKey, points, userAnswer }) {
+  function buildPrompt({ question, answerKey, points, userAnswer, lang }) {
     const keysText = (answerKey || []).map((k, i) => `[${i}] ${k}`).join('\n');
+    if (lang === 'en') {
+      return `You are a medical school examiner grading a PLO 12.2 MEQ (Search x Approach) paper-appraisal question.
+Grade the student's answer fairly against the answerKey below (focus on conceptual accuracy; exact wording is not required).
+
+Question:
+${question}
+
+Max points: ${points}
+
+Scoring answerKey (indexed):
+${keysText}
+
+Student's answer:
+${userAnswer || '(No answer)'}
+
+Respond ONLY with valid JSON in this exact format:
+{
+  "score": <number from 0 to ${points}>,
+  "max": ${points},
+  "hits": [<array of integer indices from answerKey that the student covered>],
+  "missing": [<array of short missing key points in English, max 4 items>],
+  "feedback": "<short constructive feedback in English, 1-2 sentences>"
+}`;
+    }
     return `คุณคืออาจารย์แพทย์ผู้ตรวจข้อสอบ PLO 12.2 MEQ (Search x Approach)
 จงตรวจคำตอบของนิสิตเทียบกับเกณฑ์ answerKey ด้านล่างอย่างยุติธรรม (เน้นความถูกต้องเชิงเนื้อหา ไม่จำเป็นต้องตรงคำเป๊ะ)
 

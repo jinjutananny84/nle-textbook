@@ -109,7 +109,7 @@
     </div>`;
   }
 
-  function renderPaperCard(paper, ART) {
+  function renderPaperCard(paper, ART, isEn) {
     if (!paper) return '';
     const abs = paper.abstract || {};
     const doiUrl = paper.doi ? 'https://doi.org/' + encodeURIComponent(paper.doi).replace(/%2F/gi, '/') : '';
@@ -119,6 +119,7 @@
       ['Results', abs.results],
       ['Conclusions', abs.conclusions]
     ].filter(([, v]) => v);
+    const checkedLbl = isEn ? ' · Checked from: ' : ' · แหล่งตรวจ: ';
 
     return `<article class="meq-paper-card">
       <div class="meq-paper-top">
@@ -132,7 +133,7 @@
           <p>${esc(txt)}</p>
         </div>`).join('')}
       </div>
-      ${paper.note ? `<div class="meq-paper-note">${esc(paper.note)}${(paper.checkedFrom && paper.checkedFrom.length) ? ' · แหล่งตรวจ: ' + esc(paper.checkedFrom.join(', ')) : ''}</div>` : ''}
+      ${paper.note ? `<div class="meq-paper-note">${esc(paper.note)}${(paper.checkedFrom && paper.checkedFrom.length) ? checkedLbl + esc(paper.checkedFrom.join(', ')) : ''}</div>` : ''}
     </article>`;
   }
 
@@ -571,12 +572,14 @@
       const stage = stages[state.partIdx];
       const isExam = state.mode === 'exam';
       const isLast = state.partIdx === stages.length - 1;
+      const isEn = !!(stage && (stage.lang === 'en' || stage.key === 'paper'));
 
       const stepperHtml = stages.map((p, i) => {
         const locked = !!state.lockedParts[i];
         const cur = i === state.partIdx;
         const canJump = !isExam;
-        const label = isSearch3 ? `ด่าน ${p.n}: ${p.title || p.key}` : `Part ${p.n}`;
+        const pEn = p.lang === 'en' || p.key === 'paper';
+        const label = isSearch3 ? (pEn ? `Station ${p.n}: ${p.title || p.key}` : `ด่าน ${p.n}: ${p.title || p.key}`) : `Part ${p.n}`;
         return `<button type="button" class="meq-step-pill${cur ? ' is-cur' : ''}${locked ? ' is-locked' : ''}" ${canJump ? `data-jump-part="${i}"` : 'disabled'}>
           ${locked ? ART.ic('lock', 12) : cur ? ART.ic('play', 12) : ''}
           <span>${esc(label)}</span>
@@ -587,20 +590,19 @@
       // Left column: cumulative info (+ Lab table on Station 2, + Paper card on Station 3!)
       let infoColHtml = '';
       if (isSearch3) {
-        // Show Station 1 vignette always as clinical context, plus current station's info/labs/paper
         const s1 = stages[0];
         if (state.partIdx > 0 && s1) {
           infoColHtml += `<div class="meq-info-block is-prev">
-            <div class="meq-info-hd">${ART.ic('info', 14)} โจทย์ผู้ป่วย (ด่าน 1)</div>
+            <div class="meq-info-hd">${ART.ic('info', 14)} ${isEn ? 'Patient Vignette (Station 1)' : 'โจทย์ผู้ป่วย (ด่าน 1)'}</div>
             <div class="meq-info-body">${esc(s1.info || '').replace(/\n/g, '<br>')}</div>
           </div>`;
         }
         infoColHtml += `<div class="meq-info-block is-new">
-          <div class="meq-info-hd">${ART.ic('info', 14)} ด่าน ${stage.n}: ${esc(stage.title || '')}</div>
+          <div class="meq-info-hd">${ART.ic('info', 14)} ${isEn ? `Station ${stage.n}: ` : `ด่าน ${stage.n}: `}${esc(stage.title || '')}</div>
           <div class="meq-info-body">${esc(stage.info || '').replace(/\n/g, '<br>')}</div>
         </div>`;
         if (stage.labs) infoColHtml += renderLabTable(stage.labs);
-        if (stage.paper) infoColHtml += renderPaperCard(stage.paper, ART);
+        if (stage.paper) infoColHtml += renderPaperCard(stage.paper, ART, isEn);
       } else {
         infoColHtml = stages.slice(0, state.partIdx + 1).map((p, i) => {
           const isCurrent = i === state.partIdx;
@@ -617,16 +619,16 @@
         const peeking = !isExam && !!state.peeks[qkey];
         return `<div class="meq-q-card">
           <div class="meq-q-head">
-            <div class="meq-q-title"><strong>ข้อ ${qi + 1}.</strong> ${esc(q.q)}</div>
-            <span class="meq-pts-badge">${q.points} คะแนน</span>
+            <div class="meq-q-title"><strong>${isEn ? `Q${qi + 1}.` : `ข้อ ${qi + 1}.`}</strong> ${esc(q.q)}</div>
+            <span class="meq-pts-badge">${q.points} ${isEn ? 'pts' : 'คะแนน'}</span>
           </div>
-          <textarea class="meq-textarea" data-qkey="${esc(qkey)}" rows="${isSearch3 ? 4 : 5}" placeholder="พิมพ์คำตอบที่นี่ (รองรับการพิมพ์บน iPad เหมือนห้องสอบจริง)…">${esc(val)}</textarea>
+          <textarea class="meq-textarea" data-qkey="${esc(qkey)}" rows="${isSearch3 ? 4 : 5}" placeholder="${isEn ? 'Write your answer in English here…' : 'พิมพ์คำตอบที่นี่ (รองรับการพิมพ์บน iPad เหมือนห้องสอบจริง)…'}">${esc(val)}</textarea>
           ${!isExam ? `<div class="meq-peek-bar">
             <button type="button" class="meq-btn meq-btn-subtle" data-peek="${esc(qkey)}">
-              ${ART.ic(peeking ? 'eyeOff' : 'eye', 14)} ${peeking ? 'ซ่อนเฉลย' : 'แอบดูเฉลย (โหมดฝึกซ้อม)'}
+              ${ART.ic(peeking ? 'eyeOff' : 'eye', 14)} ${isEn ? (peeking ? 'Hide answer key' : 'Peek answer key (Practice)') : (peeking ? 'ซ่อนเฉลย' : 'แอบดูเฉลย (โหมดฝึกซ้อม)')}
             </button>
             ${peeking ? `<div class="meq-peek-box">
-              <div class="meq-peek-lbl">แนวคำตอบ (${(q.answerKey || []).length} ประเด็น):</div>
+              <div class="meq-peek-lbl">${isEn ? `Model answer (${(q.answerKey || []).length} points):` : `แนวคำตอบ (${(q.answerKey || []).length} ประเด็น):`}</div>
               <ul class="meq-list">${(q.answerKey || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul>
             </div>` : ''}
           </div>` : ''}
@@ -637,17 +639,17 @@
         <div class="meq-exam-sticky">
           <div class="meq-exam-top">
             <div class="meq-exam-id">
-              <button type="button" class="meq-btn meq-btn-ghost meq-btn-sm" id="meqExitExam">${ART.ic('back', 14)} ออก</button>
-              <span class="meq-pill-tag">${esc(c.system.toUpperCase())} · ${isSearch3 ? '3 ด่าน' : '4 Parts'}</span>
+              <button type="button" class="meq-btn meq-btn-ghost meq-btn-sm" id="meqExitExam">${ART.ic('back', 14)} ${isEn ? 'Exit' : 'ออก'}</button>
+              <span class="meq-pill-tag">${esc(c.system.toUpperCase())} · ${isSearch3 ? (isEn ? '3 Stations' : '3 ด่าน') : '4 Parts'}</span>
               <strong class="meq-exam-title">${esc(c.title)}</strong>
             </div>
             <div class="meq-exam-right">
               <button type="button" class="meq-btn meq-btn-sm ${isExam ? 'meq-btn-ghost' : 'meq-btn-amber'}" id="meqSwitchMode">
-                ${ART.ic(isExam ? 'lock' : 'unlock', 14)} ${isExam ? 'โหมดสอบจริง' : 'โหมดฝึกซ้อม'}
+                ${ART.ic(isExam ? 'lock' : 'unlock', 14)} ${isEn ? (isExam ? 'Exam mode' : 'Practice mode') : (isExam ? 'โหมดสอบจริง' : 'โหมดฝึกซ้อม')}
               </button>
               ${isExam ? `<div class="meq-timer-badge" id="meqTimerBadge">
-                ${ART.ic('timer', 16)} <span id="meqTimerVal">${fmtTime(state.remainingSec)}</span>
-              </div>` : `<div class="meq-timer-badge is-practice">${ART.ic('eye', 15)} ไม่จับเวลา</div>`}
+                ${ART.ic('timer', 16)} ${isEn ? '<small style="font-size:11px;opacity:.85">Time left</small> ' : ''}<span id="meqTimerVal">${fmtTime(state.remainingSec)}</span>
+              </div>` : `<div class="meq-timer-badge is-practice">${ART.ic('eye', 15)} ${isEn ? 'No timer' : 'ไม่จับเวลา'}</div>`}
             </div>
           </div>
           <div class="meq-stepper">${stepperHtml}</div>
@@ -657,21 +659,21 @@
 
         <div class="meq-exam-grid${stage.paper ? ' is-paper-layout' : ''}">
           <section class="meq-info-col">
-            <h2 class="meq-col-h">${ART.ic('book', 16)} ${stage.paper ? 'งานวิจัยสำหรับอ่าน (Station 3)' : stage.labs ? 'ข้อมูลผู้ป่วย & ผลแลป (Station 2)' : 'ข้อมูลผู้ป่วย'}</h2>
+            <h2 class="meq-col-h">${ART.ic('book', 16)} ${stage.paper ? 'Research Paper (Station 3)' : stage.labs ? 'ข้อมูลผู้ป่วย & ผลแลป (Station 2)' : 'ข้อมูลผู้ป่วย'}</h2>
             <div class="meq-info-stack">${infoColHtml}</div>
           </section>
 
           <section class="meq-q-col">
-            <h2 class="meq-col-h">${ART.ic('quest', 16)} คำถาม${isSearch3 ? `ด่าน ${stage.n}: ${esc(stage.title || '')}` : ` Part ${stage.n} / ${stages.length}`}</h2>
+            <h2 class="meq-col-h">${ART.ic('quest', 16)} ${isEn ? `Questions — Station ${stage.n}: ${esc(stage.title || '')}` : `คำถาม${isSearch3 ? `ด่าน ${stage.n}: ${esc(stage.title || '')}` : ` Part ${stage.n} / ${stages.length}`}`}</h2>
             <div class="meq-q-stack">${questionsHtml}</div>
 
             <div class="meq-submit-bar">
               ${state.confirmEmpty ? `<div class="meq-confirm-row">
-                <span>ยังมีช่องที่ไม่ได้พิมพ์คำตอบ ต้องการส่งและล็อกตอนนี้เลยไหม?</span>
-                <button type="button" class="meq-btn meq-btn-danger" id="meqConfirmLock">ยืนยันส่งตอนนี้</button>
-                <button type="button" class="meq-btn meq-btn-ghost" id="meqCancelLock">พิมพ์ต่อ</button>
+                <span>${isEn ? 'Some answers are blank. Submit and lock now?' : 'ยังมีช่องที่ไม่ได้พิมพ์คำตอบ ต้องการส่งและล็อกตอนนี้เลยไหม?'}</span>
+                <button type="button" class="meq-btn meq-btn-danger" id="meqConfirmLock">${isEn ? 'Confirm Submit' : 'ยืนยันส่งตอนนี้'}</button>
+                <button type="button" class="meq-btn meq-btn-ghost" id="meqCancelLock">${isEn ? 'Keep Writing' : 'พิมพ์ต่อ'}</button>
               </div>` : `<button type="button" class="meq-btn meq-btn-primary meq-btn-lg" id="meqSubmitPart">
-                ${ART.ic('send', 16)} ${isLast ? 'ส่งด่านสุดท้าย & ตรวจคะแนน' : `ส่งด่าน ${stage.n} ตอนนี้ (ล็อกคำตอบ & ไปด่าน ${stage.n + 1})`}
+                ${ART.ic('send', 16)} ${isEn ? (isLast ? 'Submit & Review' : `Submit Station ${stage.n}`) : (isLast ? 'ส่งด่านสุดท้าย & ตรวจคะแนน' : `ส่งด่าน ${stage.n} ตอนนี้ (ล็อกคำตอบ & ไปด่าน ${stage.n + 1})`)}
               </button>`}
             </div>
           </section>
@@ -740,13 +742,15 @@
 
       const { earned, pct } = computeTotals();
 
-      const partsReviewHtml = stages.map((p, pi) => `
+      const partsReviewHtml = stages.map((p, pi) => {
+        const pEn = p.lang === 'en' || p.key === 'paper';
+        return `
         <section class="meq-rev-part">
           <div class="meq-rev-phd">
-            <span class="meq-pill-tag">${isSearch3 ? `ด่าน ${p.n}: ${esc(p.title || p.key)}` : `Part ${p.n}`}</span>
+            <span class="meq-pill-tag">${isSearch3 ? (pEn ? `Station ${p.n}: ${esc(p.title || p.key)}` : `ด่าน ${p.n}: ${esc(p.title || p.key)}`) : `Part ${p.n}`}</span>
             <p class="meq-rev-pinfo">${esc(p.info || '').replace(/\n/g, '<br>')}</p>
             ${p.labs ? renderLabTable(p.labs) : ''}
-            ${p.paper ? renderPaperCard(p.paper, ART) : ''}
+            ${p.paper ? renderPaperCard(p.paper, ART, pEn) : ''}
           </div>
           ${(p.questions || []).map((q, qi) => {
             const qkey = `p${pi}q${qi}`;
@@ -758,27 +762,27 @@
             const aiErr = state.aiErrors[qkey];
             return `<div class="meq-rev-q">
               <div class="meq-rev-qhead">
-                <h4>ข้อ ${qi + 1}. ${esc(q.q)}</h4>
+                <h4>${pEn ? `Q${qi + 1}.` : `ข้อ ${qi + 1}.`} ${esc(q.q)}</h4>
                 <div class="meq-detail-acts">
                   ${hasGem ? `<button type="button" class="meq-btn meq-btn-sm meq-btn-accent" data-gem-q="${esc(qkey)}" ${busy ? 'disabled' : ''}>
-                    ${ART.ic('spark', 13)} ${busy ? 'กำลังตรวจ…' : 'ให้ Gemini ตรวจ'}
+                    ${ART.ic('spark', 13)} ${pEn ? (busy ? 'Grading…' : 'Grade with Gemini') : (busy ? 'กำลังตรวจ…' : 'ให้ Gemini ตรวจ')}
                   </button>` : ''}
-                  <span class="meq-qscore-pill" data-qscore="${esc(qkey)}">${qScore} / ${q.points} คะแนน</span>
+                  <span class="meq-qscore-pill" data-qscore="${esc(qkey)}">${qScore} / ${q.points} ${pEn ? 'pts' : 'คะแนน'}</span>
                 </div>
               </div>
               ${aiErr ? `<div class="meq-notice">${esc(aiErr)}</div>` : ''}
               ${ai ? `<div class="meq-ai-card">
-                <div class="meq-ai-hd">${ART.ic('spark', 14)} <strong>Gemini แนะนำ: ${ai.score} / ${ai.max}</strong> <span class="meq-muted">(ติ๊กข้อที่ตรงให้แล้ว แก้เองได้)</span></div>
+                <div class="meq-ai-hd">${ART.ic('spark', 14)} <strong>${pEn ? `Gemini suggestion: ${ai.score} / ${ai.max}` : `Gemini แนะนำ: ${ai.score} / ${ai.max}`}</strong> <span class="meq-muted">${pEn ? '(matched points pre-ticked, you can override)' : '(ติ๊กข้อที่ตรงให้แล้ว แก้เองได้)'}</span></div>
                 ${ai.feedback ? `<p class="meq-ai-fb">${esc(ai.feedback)}</p>` : ''}
-                ${(ai.missing && ai.missing.length) ? `<div class="meq-ai-miss"><b>ประเด็นที่ยังขาด:</b><ul>${ai.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+                ${(ai.missing && ai.missing.length) ? `<div class="meq-ai-miss"><b>${pEn ? 'Missing points:' : 'ประเด็นที่ยังขาด:'}</b><ul>${ai.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
               </div>` : ''}
               <div class="meq-rev-split">
                 <div class="meq-rev-ans">
-                  <div class="meq-rev-lbl">คำตอบที่เขียนไว้</div>
-                  <div class="meq-rev-txt">${userAns ? esc(userAns).replace(/\n/g, '<br>') : '<span class="meq-muted">(ไม่ได้เขียนคำตอบ)</span>'}</div>
+                  <div class="meq-rev-lbl">${pEn ? 'Your answer' : 'คำตอบที่เขียนไว้'}</div>
+                  <div class="meq-rev-txt">${userAns ? esc(userAns).replace(/\n/g, '<br>') : `<span class="meq-muted">${pEn ? '(No answer written)' : '(ไม่ได้เขียนคำตอบ)'}</span>`}</div>
                 </div>
                 <div class="meq-rev-key">
-                  <div class="meq-rev-lbl">เกณฑ์ให้คะแนน — ติ๊กข้อที่ตอบตรง (${q.points} คะแนนเต็ม)</div>
+                  <div class="meq-rev-lbl">${pEn ? `Scoring Rubric — tick matched points (${q.points} pts max)` : `เกณฑ์ให้คะแนน — ติ๊กข้อที่ตอบตรง (${q.points} คะแนนเต็ม)`}</div>
                   <div class="meq-checklist">
                     ${(q.answerKey || []).map((k, ki) => {
                       const chk = set.has(ki);
@@ -792,8 +796,8 @@
               </div>
             </div>`;
           }).join('')}
-        </section>
-      `).join('');
+        </section>`;
+      }).join('');
 
       container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
         <div class="meq-rev-banner">
@@ -828,9 +832,11 @@
 
           const m = qkey.match(/^p(\d+)q(\d+)$/);
           if (m) {
-            const q = stages[+m[1]].questions[+m[2]];
+            const stg = stages[+m[1]];
+            const q = stg.questions[+m[2]];
+            const pEn = stg.lang === 'en' || stg.key === 'paper';
             const pill = container.querySelector(`[data-qscore="${qkey}"]`);
-            if (pill) pill.textContent = `${calcQuestionScore(q, set)} / ${q.points} คะแนน`;
+            if (pill) pill.textContent = `${calcQuestionScore(q, set)} / ${q.points} ${pEn ? 'pts' : 'คะแนน'}`;
           }
           const t = computeTotals();
           const pctEl = container.querySelector('#meqTotalPct');
@@ -846,7 +852,9 @@
           const qkey = b.dataset.gemQ;
           const m = qkey.match(/^p(\d+)q(\d+)$/);
           if (!m || !window.MEQ_GEMINI) return;
-          const q = stages[+m[1]].questions[+m[2]];
+          const stg = stages[+m[1]];
+          const q = stg.questions[+m[2]];
+          const pEn = stg.lang === 'en' || stg.key === 'paper';
           state.aiBusy[qkey] = true;
           delete state.aiErrors[qkey];
           renderReview();
@@ -855,7 +863,8 @@
               question: q.q,
               answerKey: q.answerKey || [],
               points: q.points || 0,
-              userAnswer: (state.answers[qkey] || '').trim()
+              userAnswer: (state.answers[qkey] || '').trim(),
+              lang: pEn ? 'en' : 'th'
             });
             state.aiResults[qkey] = res;
             state.ticks[qkey] = new Set(res.hits || []);
