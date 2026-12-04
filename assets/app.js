@@ -3774,7 +3774,7 @@
       dbKnown: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length
     }) : `<section class="dash"><div class="dash-h"><h2>วันนี้ควรทำอะไร</h2>${chips}</div>${planHTML()}<div class="dash-grid">${acts}</div></section>`;
     const useHomeFarm = draftOn('skyGardenDrugFarm') || draftOn('haydayDrugFarm');
-    const useHomeGarden = draftOn('chapterTreeGarden');
+    const useHomeGarden = !HIDE_CHAPTER_TREES && draftOn('chapterTreeGarden');
     const homeFarmHtml = useHomeFarm ? hdFarmCardHTML({ mode: 'home' }) : '';
     const homeGardenHtml = useHomeGarden ? homeTreeGardenCardHTML(lr ? lr[1] : '') : '';
     const useHomePokedrugMap = draftOn('pharmamon') && !!window.PHARMAMON_MAP;
@@ -9543,6 +9543,7 @@
   }
 
   /* 🌱 Chapter Tree Progress Orb (Bottom-Left of Reading Content + Home Cover · chapterTreeOrb) */
+  var HIDE_CHAPTER_TREES = true;
   var CH_TREES = {
     b3:          { code: 'B3',      name: 'ต้นโคมทองเรืองแสง',       accent: '#fbbf24', sprout: '#fde047' },
     b4:          { code: 'B4',      name: 'ต้นโบตั๋นม่วงทอง',        accent: '#c084fc', sprout: '#d8b4fe' },
@@ -9822,7 +9823,7 @@
     </svg>`;
   }
   function homeCoverVisual(c, ch, p) {
-    if (!draftOn('chapterTreeOrb') || !CH_TREES) return ring(p);
+    if (HIDE_CHAPTER_TREES || !draftOn('chapterTreeOrb') || !CH_TREES) return ring(p);
     const pr = chReadProgress(ch);
     const tid = chTreePickOf(c.id);
     const meta = CH_TREES[tid] || CH_TREES['kt-rs'];
@@ -10175,10 +10176,10 @@
   let _chGardenPv = false, _chGardenDarkOverride = null, _chGardenStats = {};
   function syncChapterTreeUI(force = false) {
     const onSec = /^#\/[^/]+\/\d+$/.test(location.hash);
-    const enabled = draftOn('chapterTreeOrb') && onSec && !!_chTreeCur;
-    const gardenOn = draftOn('chapterTreeGarden');
+    const enabled = (HIDE_CHAPTER_TREES ? draftOn('rainbowIdaTreeMini') : draftOn('chapterTreeOrb')) && onSec && !!_chTreeCur;
+    const gardenOn = !HIDE_CHAPTER_TREES && draftOn('chapterTreeGarden');
     chTreeHost.hidden = !enabled;
-    const collapsed = !!S.chTreeHidden;
+    const collapsed = HIDE_CHAPTER_TREES ? true : !!S.chTreeHidden;
     const expanded = gardenOn && !collapsed && !!S.chTreeExpanded;
     document.body.classList.toggle('has-chtree', enabled && !collapsed && !expanded);
     document.body.classList.toggle('has-chtree-mini', enabled && collapsed);
@@ -10326,7 +10327,9 @@
           mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
         }
       }
-      mini.title = tip + ' (แตะเพื่อขยาย)';
+      mini.title = HIDE_CHAPTER_TREES
+        ? `${ch.title} · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%)`
+        : (tip + ' (แตะเพื่อขยาย)');
       return;
     }
     const orb = $('#chTreeOrb', chTreeHost);
@@ -10356,7 +10359,16 @@
     if (draftOn('chapterTreeGarden')) { S.chTreeExpanded = true; save(); syncChapterTreeUI(true); }
     else { S.chTreeHidden = true; save(); syncChapterTreeUI(); }
   };
-  $('#chTreeMini', chTreeHost).onclick = () => { S.chTreeHidden = false; S.chTreeExpanded = false; save(); syncChapterTreeUI(); };
+  $('#chTreeMini', chTreeHost).onclick = () => {
+    if (HIDE_CHAPTER_TREES) {
+      if (_chTreeCur) {
+        const pr = chReadProgress(_chTreeCur);
+        toast(`💖 ${_chTreeCur.title} · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%)`);
+      }
+      return;
+    }
+    S.chTreeHidden = false; S.chTreeExpanded = false; save(); syncChapterTreeUI();
+  };
   $('#chtgShrink', chTreeHost).onclick = () => { S.chTreeExpanded = false; save(); syncChapterTreeUI(true); };
   $('#chtgMin', chTreeHost).onclick = () => { S.chTreeHidden = true; S.chTreeExpanded = false; save(); syncChapterTreeUI(); };
   $('#chtgPv', chTreeHost).onclick = () => { _chGardenPv = !_chGardenPv; syncChapterTreeUI(true); };
