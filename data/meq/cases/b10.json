@@ -117,6 +117,219 @@
       }
      ]
     }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "เด็กหญิง 14 ปี อาเจียน ปวดท้อง ปัสสาวะบ่อย กระหายน้ำ น้ำหนักลด 4 กก. หายใจลึกยาว กลิ่นผลไม้ GCS 14 HR 122 CRT 3 วินาที",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "DKA จาก new-onset T1DM (precipitate: URI)",
+        "Fluid resuscitation (เด็ก: bolus 10–20 mL/kg แล้ว replace deficit 24–48 ชม.), insulin infusion 0.05–0.1 U/kg/h หลังให้สารน้ำ 1 ชม., K replacement",
+        "เฝ้าระวัง cerebral edema (GCS, ปวดหัว, bradycardia + HT) — mannitol/3% saline"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: เด็กที่เป็น DKA; I: ให้สารน้ำเร็ว/0.9% NaCl; C: ให้ช้า/0.45% NaCl; O: cerebral injury, GCS ลดลง, neurocognitive outcome"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: ISPAD 2022 DKA, แนวทางของราชวิทยาลัยกุมารแพทย์ฯ/สมาคมต่อมไร้ท่อเด็ก",
+        "UpToDate: DKA in children",
+        "Textbook Nelson (ClinicalKey) → patho",
+        "PubMed: RCT PECARN FLUID"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Diabetic Ketoacidosis\"[mh] OR DKA[tiab]) AND (\"Child\"[mh] OR pediatric[tiab] OR child*[tiab]) AND (\"Fluid Therapy\"[mh] OR \"fluid infusion\"[tiab]) AND (\"Brain Edema\"[mh] OR \"cerebral edema\"[tiab] OR \"brain injury\"[tiab])",
+        "Filter: RCT, 10 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT/guideline จริงพร้อม PMID"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "Glucose",
+       "value": "480 mg/dL",
+       "ref": "70–140",
+       "flag": "H"
+      },
+      {
+       "test": "pH / pCO2 / HCO3",
+       "value": "7.12 / 20 / 8",
+       "ref": "7.35–7.45 / 35–45 / 22–26",
+       "flag": "L"
+      },
+      {
+       "test": "Na",
+       "value": "131",
+       "ref": "135–145",
+       "flag": "L"
+      },
+      {
+       "test": "K",
+       "value": "5.4",
+       "ref": "3.5–5.0",
+       "flag": "H"
+      },
+      {
+       "test": "Cl",
+       "value": "98",
+       "ref": "98–106",
+       "flag": ""
+      },
+      {
+       "test": "BUN / Cr",
+       "value": "28 / 1.2",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "β-hydroxybutyrate",
+       "value": "6.2 mmol/L",
+       "ref": "< 0.6",
+       "flag": "H"
+      },
+      {
+       "test": "WBC",
+       "value": "15,000",
+       "ref": "4,500–13,500",
+       "flag": "H"
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Glucose > 200 + pH < 7.3/HCO3 < 15 + ketone สูง = DKA; pH 7.12 (HCO3 8) = moderate–severe (severe เมื่อ pH < 7.1/HCO3 < 5)",
+        "AG = 131 − (98 + 8) = 25 → high AG metabolic acidosis (ketone)",
+        "Winter: expected pCO2 = 1.5×8 + 8 ± 2 = 18–22 → pCO2 20 = compensated",
+        "Corrected Na = 131 + 1.6×(480−100)/100 ≈ 137",
+        "K 5.4 สูงจาก shift แต่ total body K ต่ำ → ให้ K เมื่อ K < 5.0–5.5 และมีปัสสาวะ",
+        "BUN/Cr สูง = dehydration; WBC สูงจาก stress ได้"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "DKA moderate–severe new-onset T1DM",
+        "Fluid bolus + deficit replacement, insulin infusion (ไม่ bolus ในเด็ก), เติม K เมื่อ K ลดลง, glucose/electrolyte ทุก 1–2 ชม., neuro checks ทุกชั่วโมง"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "PECARN FLUID",
+      "citation": "Kuppermann N, Ghetti S, Schunk JE, Stoner MJ, Rewers A, McManemy JK, et al. Clinical trial of fluid infusion rates for pediatric diabetic ketoacidosis. N Engl J Med. 2018;378(24):2275-87.",
+      "doi": "10.1056/NEJMoa1716816",
+      "abstract": {
+       "background": "There is controversy about whether the rate or sodium content of intravenous fluids in children with DKA contributes to cerebral injury.",
+       "methods": "Randomized controlled trial with a 2×2 factorial design at 13 pediatric emergency departments (PECARN; NCT00629707). Children with DKA were assigned to 0.9% or 0.45% sodium chloride, each given at a rapid or slow rate of administration. Primary outcome: decline in mental status (two consecutive Glasgow Coma Scale scores <14) during DKA treatment. Secondary outcomes: clinically apparent brain injury, short-term memory during treatment, and memory and IQ 2–6 months after recovery. 1,389 episodes of DKA in 1,255 children were analyzed.",
+       "results": "GCS declined to <14 in 48 episodes (3.5%); clinically apparent brain injury occurred in 12 episodes (0.9%). Neither outcome differed significantly among the treatment groups. Short-term memory and later memory/IQ also did not differ. Serious adverse events other than altered mental status were rare and similar across groups.",
+       "conclusions": "Neither the rate of administration nor the sodium chloride content of intravenous fluids significantly influenced neurologic outcomes in children with DKA."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "PubMed record 29897851 (abstract)"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Multicenter randomized controlled trial, 2×2 factorial (เร็ว/ช้า × 0.9%/0.45% NaCl)"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "13 ห้องฉุกเฉินเด็กในสหรัฐอเมริกา (เครือข่าย PECARN)",
+        "1,255 เด็ก (1,389 episodes) ที่เป็น DKA"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: อัตราการให้สารน้ำ (เร็ว vs ช้า) และความเข้มข้น Na (0.9% vs 0.45%)",
+        "ตัวแปรตาม primary: GCS < 14 สองครั้งติดกัน",
+        "Secondary: clinically apparent brain injury, memory/IQ"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "GCS ลดลง 3.5%, brain injury 0.9% โดยรวม → ไม่ต่างกันทุกกลุ่ม",
+        "แปล: การให้สารน้ำเร็วขึ้นไม่ได้เพิ่ม cerebral edema",
+        "เหตุการณ์น้อยมาก → power จำกัดในการเห็นความต่างเล็ก ๆ"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT ใหญ่ที่สุดในเด็ก DKA, factorial ตอบ 2 คำถาม, outcome neuro + cognitive",
+        "จุดอ่อน: ไม่ blinded ต่อทีมรักษา, outcome หายาก, ตัดเด็กที่รุนแรงมาก (GCS ต่ำตอนมา) บางส่วน"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ใช้ได้: ผู้ป่วยอายุ 14 ปี เป็น DKA ตรง population",
+        "ให้สารน้ำเพียงพอเพื่อแก้ shock/dehydration ได้โดยไม่ต้องกลัว cerebral edema เกินเหตุ แต่ยังต้อง monitor neuro ใกล้ชิดเพราะ GCS 14",
+        "ตามแนวทาง ISPAD ที่ปรับตามงานนี้"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "Kuppermann N, Ghetti S, Schunk JE, Stoner MJ, Rewers A, McManemy JK, et al. Clinical trial of fluid infusion rates for pediatric diabetic ketoacidosis. N Engl J Med. 2018;378(24):2275-87."
+       ]
+      }
+     ]
+    }
    ]
   },
   {

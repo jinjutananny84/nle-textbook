@@ -226,6 +226,220 @@
       }
      ]
     }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "หญิง 72 ปี ท้องเสีย 4 วัน กิน diclofenac + enalapril + HCTZ ปัสสาวะออกน้อย BP 92/58 orthostatic เยื่อบุแห้ง ใจสั่น",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Prerenal AKI (volume depletion + NSAID + ACEI + diuretic: 'triple whammy') ระวัง hyperkalemia",
+        "ECG + K ด่วน; ถ้า K สูงมี ECG change: calcium gluconate, insulin + glucose, salbutamol, ลด K ออก",
+        "หยุด NSAID/ACEI/HCTZ, IV crystalloid, monitor urine; dialysis ถ้ามี refractory indication (AEIOU)"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: ผู้ป่วย AKI รุนแรงใน ICU ที่ไม่มี emergency indication; I: เริ่ม dialysis เร็ว (accelerated); C: standard (รอ indication); O: 90-day mortality, dialysis dependence"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: KDIGO AKI guideline, แนวทางสมาคมโรคไตฯ",
+        "UpToDate: hyperkalemia emergency, AKI evaluation",
+        "Textbook Harrison/Brenner → prerenal vs ATN",
+        "PubMed: RCT timing of RRT"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Acute Kidney Injury\"[mh] OR \"acute kidney injury\"[tiab]) AND (\"Renal Replacement Therapy\"[mh] OR dialysis[tiab]) AND (timing[tiab] OR early[tiab] OR accelerated[tiab])",
+        "Filter: RCT, Meta-Analysis, 10 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT จริงพร้อม PMID; ไม่ใส่ชื่อ/HN"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "ECG",
+       "value": "tall peaked T, QRS 100 ms",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "BUN / Cr",
+       "value": "68 / 3.4 mg/dL (baseline Cr 1.0)",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "Na",
+       "value": "133",
+       "ref": "135–145",
+       "flag": "L"
+      },
+      {
+       "test": "K",
+       "value": "6.8",
+       "ref": "3.5–5.0",
+       "flag": "H"
+      },
+      {
+       "test": "Cl",
+       "value": "108",
+       "ref": "98–106",
+       "flag": "H"
+      },
+      {
+       "test": "HCO3",
+       "value": "14",
+       "ref": "22–26",
+       "flag": "L"
+      },
+      {
+       "test": "UA",
+       "value": "sp.gr 1.025, hyaline cast, no RBC/WBC",
+       "ref": "",
+       "flag": ""
+      },
+      {
+       "test": "Urine Na / FENa",
+       "value": "10 mEq/L / 0.4%",
+       "ref": "",
+       "flag": ""
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Cr 3.4 จาก 1.0 = AKI KDIGO stage 3 (≥ 3 เท่า)",
+        "BUN:Cr = 20 + FENa < 1% + urine Na < 20 + sp.gr สูง + hyaline cast = prerenal",
+        "K 6.8 + peaked T = severe hyperkalemia มี ECG change (emergency)",
+        "AG = 133 − (108 + 14) = 11 → normal AG metabolic acidosis จากท้องเสีย (สูญเสีย HCO3)",
+        "Na ต่ำเล็กน้อยจาก hypovolemia + thiazide"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Prerenal AKI stage 3 + severe hyperkalemia + NAGMA จาก diarrhea",
+        "Calcium gluconate IV ทันที → insulin+glucose, salbutamol → NSS/IV fluid, หยุดยา → ถ้า K ไม่ลง/ปัสสาวะไม่ออก = emergency dialysis"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "STARRT-AKI",
+      "citation": "STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-51.",
+      "doi": "10.1056/NEJMoa2000741",
+      "abstract": {
+       "background": "The optimal timing of renal-replacement therapy (RRT) in critically ill patients with acute kidney injury without urgent indications is uncertain.",
+       "methods": "Multinational, randomized controlled trial (NCT02568722) in critically ill adults with severe AKI (KDIGO stage 2–3) without an urgent indication for dialysis. Accelerated strategy: RRT started within 12 h after eligibility. Standard strategy: RRT discouraged unless conventional indications developed or AKI persisted beyond 72 h. Primary outcome: death from any cause at 90 days. 3,019 patients randomized; 2,927 in modified intention-to-treat analysis.",
+       "results": "RRT received: 96.8% accelerated vs 61.8% standard. Death at 90 days: 43.9% vs 43.7% (RR 1.00; 95% CI 0.93–1.09; P=0.92). Among survivors, dependence on RRT at 90 days: 10.4% vs 6.0% (RR 1.74; 95% CI 1.24–2.43). Adverse events: 23.0% vs 16.5% (P<0.001).",
+       "conclusions": "Among critically ill patients with acute kidney injury, an accelerated RRT strategy was not associated with lower 90-day mortality than a standard strategy, and was associated with more adverse events and RRT dependence."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "Queen's University Belfast Pure (abstract)",
+       "NEJM Journal Watch"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Multinational, randomized controlled trial, open-label (ปกปิดไม่ได้), superiority"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "หลายประเทศ ICU (Canadian Critical Care Trials Group, ANZICS, UK, Ireland ฯลฯ)",
+        "3,019 ราย critically ill, AKI KDIGO 2–3, ไม่มี emergency indication (เช่น K > 6.0, pH < 7.2, ปอดบวมน้ำ)"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: accelerated vs standard timing of RRT",
+        "ตัวแปรตาม primary: all-cause mortality 90 วัน",
+        "Secondary/safety: RRT dependence, adverse events (hypotension, hypophosphatemia)"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Mortality 43.9% vs 43.7% RR 1.00 (0.93–1.09) CI คร่อม 1 → ไม่ต่าง",
+        "RRT dependence มากขึ้น RR 1.74 → อันตราย",
+        "AE 23.0% vs 16.5% → NNH ≈ 15",
+        "กลุ่ม standard 38% ไม่ต้อง dialysis เลย"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT ใหญ่ที่สุดเรื่องนี้ หลายประเทศ outcome hard (mortality)",
+        "จุดอ่อน: open-label, clinician ตัดสินใจเริ่ม RRT ในกลุ่ม standard ไม่เหมือนกัน, ใช้ modified ITT"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ไม่ใช้ตรง ๆ: ผู้ป่วยรายนี้มี K 6.8 + ECG change = urgent indication ซึ่ง trial ตัดออก",
+        "ผู้ป่วยเป็น prerenal AKI ที่น่าจะฟื้นด้วยสารน้ำ ไม่ได้อยู่ ICU",
+        "หลักการ: ถ้าไม่มี emergency indication ไม่ต้องรีบ dialysis; ถ้า hyperK ดื้อการรักษา → dialysis ทันที"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-51."
+       ]
+      }
+     ]
+    }
    ]
   },
   {

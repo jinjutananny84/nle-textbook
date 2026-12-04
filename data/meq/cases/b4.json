@@ -205,6 +205,180 @@
       }
      ]
     }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "เด็กชาย 9 ปี คันทั่วตัว 3 สัปดาห์ คันมากกลางคืน น้องสาวและแม่คันด้วย กลับจากค่ายลูกเสือ ตุ่มที่ง่ามนิ้ว ข้อมือ รอบสะดือ อัณฑะ มีเส้นคดเคี้ยว มีสะเก็ดสีน้ำผึ้ง",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Scabies + secondary impetigo",
+        "รักษาทั้งบ้านพร้อมกัน (permethrin 5% ทั้งตัวทิ้ง 8–14 ชม. ซ้ำ 1 สัปดาห์) ซักผ้า/ผ้าปู",
+        "รักษา impetigo (topical/oral antibiotic ตามความรุนแรง)",
+        "ตรวจยืนยันด้วย skin scraping/dermoscopy"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: ผู้ป่วย scabies (และคนในชุมชน/ค่าย); I: oral ivermectin; C: topical permethrin; O: cure rate/prevalence และ impetigo"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Textbook: Andrews'/Fitzpatrick (ClinicalKey/AccessMedicine) → อาการ/การวินิจฉัย",
+        "Guideline: CDC scabies, แนวทางสมาคมแพทย์ผิวหนังฯ, WHO (MDA)",
+        "UpToDate: scabies management",
+        "PubMed: RCT/SR ของ ivermectin vs permethrin และ mass drug administration"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Scabies\"[mh] OR scabies[tiab]) AND (\"Ivermectin\"[mh] OR ivermectin[tiab]) AND (\"Permethrin\"[mh] OR permethrin[tiab] OR \"mass drug administration\"[tiab])",
+        "Filter: RCT, Systematic Review, 10 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT/SR จริงพร้อม PMID; ไม่ใส่ชื่อ/รูปผู้ป่วย"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "Skin scraping (KOH/mineral oil)",
+       "value": "พบตัวไร Sarcoptes scabiei และไข่",
+       "ref": "ไม่พบ",
+       "flag": "H"
+      },
+      {
+       "test": "Pustule/honey crust",
+       "value": "ยังไม่ได้ส่ง gram stain",
+       "ref": "",
+       "flag": ""
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "พบตัวไร/ไข่ = ยืนยัน scabies (specific แต่ sensitivity ต่ำ ผลลบไม่ตัดโรค)",
+        "สะเก็ดสีน้ำผึ้ง = impetigo จาก S. aureus/GAS (ถ้าส่ง gram stain จะพบ GPC)"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Classic scabies + secondary impetigo",
+        "Permethrin ทั้งครอบครัวพร้อมกัน + รักษา impetigo + ซักผ้า + แจ้งค่าย/โรงเรียนเพื่อคัดกรอง; ivermectin เป็นทางเลือก (น้ำหนัก ≥ 15 กก.)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "Fiji scabies MDA (SHIFT)",
+      "citation": "Romani L, Whitfeld MJ, Koroivueta J, Kama M, Wand H, Tikoduadua L, et al. Mass drug administration for scabies control in a population with endemic disease. N Engl J Med. 2015;373(24):2305-13.",
+      "doi": "10.1056/NEJMoa1500987",
+      "abstract": {
+       "background": "Scabies is common in tropical countries and is complicated by impetigo, which can lead to serious bacterial complications. Mass drug administration (MDA) may reduce community prevalence.",
+       "methods": "Trial in three island communities in Fiji, each randomly assigned to one strategy: standard care (permethrin for affected persons and contacts), mass administration of permethrin, or mass administration of oral ivermectin. 2051 participants enrolled (803 standard care, 532 permethrin, 716 ivermectin). Primary outcome: change in prevalence of scabies and impetigo from baseline to 12 months. Registered ACTRN12613000474752.",
+       "results": "Scabies prevalence: standard care 36.6% → 18.8% (relative reduction 49%; 95% CI 37–60); permethrin 41.7% → 15.8% (62%; 49–75); ivermectin 32.1% → 1.9% (94%; 83–100). Impetigo prevalence: 21.4% → 14.6% (32%; 14–50); 24.6% → 11.4% (54%; 35–73); 24.6% → 8.0% (67%; 52–83). Adverse events were mild and more frequent with ivermectin than permethrin (15.6% vs 6.8%).",
+       "conclusions": "Mass drug administration, particularly with ivermectin, was efficacious for the control of scabies and impetigo in this endemic setting."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "PubMed record 26650152 (abstract)"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Community (cluster) randomized trial: สุ่มระดับเกาะ/ชุมชน 3 แห่ง, 3 arms, open-label"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "ประเทศฟิจิ 3 ชุมชนบนเกาะ ที่เป็นพื้นที่ endemic",
+        "2,051 คนทุกวัยในชุมชน (803/532/716)"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: กลยุทธ์ standard care vs MDA permethrin vs MDA ivermectin",
+        "ตัวแปรตาม: การเปลี่ยนแปลง prevalence ของ scabies และ impetigo ที่ 12 เดือน",
+        "Safety: adverse events"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Ivermectin ลด scabies 94% (32.1% → 1.9%) มากกว่า permethrin 62% และ standard 49%",
+        "Impetigo ลดลง 67% กับ ivermectin",
+        "AE เล็กน้อย พบกับ ivermectin มากกว่า (15.6% vs 6.8%)"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: ทำในชุมชนจริง, outcome ชัดเจน, follow-up 12 เดือน",
+        "จุดอ่อน: มีแค่ 3 cluster (1 cluster ต่อกลุ่ม) → ความต่างระหว่างเกาะอาจเป็น confounder, baseline prevalence ไม่เท่ากัน, open-label, ไม่มีการปกปิดผู้ประเมิน"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ไม่ใช้ MDA กับรายนี้: ผู้ป่วยเป็นรายบุคคลในครอบครัว ไม่ได้อยู่ในชุมชน endemic แบบฟิจิ",
+        "ใช้หลักการได้: ต้องรักษาผู้สัมผัสพร้อมกัน; ถ้าระบาดในค่าย/โรงเรียน การรักษาทั้งกลุ่ม (อาจใช้ ivermectin) สมเหตุผล",
+        "ivermectin ใช้ได้เมื่อน้ำหนัก ≥ 15 กก. และไม่ตั้งครรภ์"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "Romani L, Whitfeld MJ, Koroivueta J, Kama M, Wand H, Tikoduadua L, et al. Mass drug administration for scabies control in a population with endemic disease. N Engl J Med. 2015;373(24):2305-13."
+       ]
+      }
+     ]
+    }
    ]
   },
   {

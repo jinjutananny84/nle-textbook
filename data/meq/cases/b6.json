@@ -117,6 +117,206 @@
       }
      ]
     }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "หญิง 22 ปี หอบหืดกำเริบหลังเป็นหวัด หยุด budesonide เอง 2 เดือน ใช้ salbutamol บ่อย เคยนอน ICU พูดได้ทีละคำ RR 32 SpO2 89% PEFR 35%",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Acute severe asthma exacerbation (life-threatening features: พูดเป็นคำ, PEF < 50%, SpO2 < 92%)",
+        "O2 เป้า SpO2 93–95%, SABA ± ipratropium พ่นซ้ำ, systemic steroid, พิจารณา MgSO4 IV",
+        "ตรวจ ABG, เฝ้าระวัง ICU; ก่อนกลับบ้าน: เริ่ม ICS-containing controller และ action plan"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: ผู้ป่วยหอบหืด (หลังกำเริบ/mild asthma); I: as-needed budesonide-formoterol; C: as-needed SABA หรือ daily ICS; O: severe exacerbation, symptom control"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: GINA (ปีล่าสุด), แนวทางสมาคมอุรเวชช์ฯ → step therapy/reliever",
+        "UpToDate: acute exacerbation in adults",
+        "Textbook Harrison → patho",
+        "PubMed: RCT SYGMA/Novel START, SR ของ ICS-formoterol reliever"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Asthma\"[mh] OR asthma[tiab]) AND (\"Budesonide, Formoterol Fumarate Drug Combination\"[mh] OR \"budesonide-formoterol\"[tiab]) AND (\"as-needed\"[tiab] OR reliever[tiab])",
+        "Filter: RCT, Systematic Review, 10 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT/SR จริงพร้อม PMID + ระบุว่าอยากได้ guideline ปีล่าสุด"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "pH",
+       "value": "7.40",
+       "ref": "7.35–7.45",
+       "flag": ""
+      },
+      {
+       "test": "PaCO2",
+       "value": "42 mmHg",
+       "ref": "35–45",
+       "flag": "H"
+      },
+      {
+       "test": "PaO2",
+       "value": "58 mmHg",
+       "ref": "80–100",
+       "flag": "L"
+      },
+      {
+       "test": "HCO3",
+       "value": "25 mEq/L",
+       "ref": "22–26",
+       "flag": ""
+      },
+      {
+       "test": "K",
+       "value": "3.2 mEq/L",
+       "ref": "3.5–5.0",
+       "flag": "L"
+      },
+      {
+       "test": "CXR",
+       "value": "hyperinflation ไม่มี pneumothorax/consolidation",
+       "ref": "",
+       "flag": ""
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Hypoxemia PaO2 58",
+        "PaCO2 42 'ปกติ' ในคนหอบเร็ว RR 32 = ควรต่ำ → normal/rising CO2 = respiratory fatigue, life-threatening sign",
+        "K 3.2 = hypokalemia จาก β2-agonist (shift เข้าเซลล์) + steroid",
+        "CXR ไม่มี pneumothorax/pneumonia"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Life-threatening asthma กำลังล้า",
+        "Admit ICU, เตรียม intubation, MgSO4 IV, ให้ K ทดแทน, ตรวจ ABG ซ้ำ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "SYGMA 1",
+      "citation": "O'Byrne PM, FitzGerald JM, Bateman ED, Barnes PJ, Zhong N, Keen C, et al. Inhaled combined budesonide-formoterol as needed in mild asthma. N Engl J Med. 2018;378(20):1865-76.",
+      "doi": "10.1056/NEJMoa1715274",
+      "abstract": {
+       "background": "In mild asthma, patients rely on short-acting β2-agonist reliever and often do not adhere to daily inhaled glucocorticoid. As-needed budesonide-formoterol might give anti-inflammatory therapy when needed.",
+       "methods": "52-week, double-blind, randomized trial (ClinicalTrials.gov NCT02149199) in patients aged ≥12 years with mild asthma. Three arms: twice-daily placebo + terbutaline 0.5 mg as needed; twice-daily placebo + budesonide-formoterol 200/6 µg as needed; or twice-daily budesonide 200 µg (maintenance) + terbutaline as needed. Primary outcome: superiority for electronically recorded weeks with well-controlled asthma. 3,849 patients randomized.",
+       "results": "Weeks with well-controlled asthma: budesonide-formoterol 34.4% vs terbutaline 31.1% (OR 1.14; 95% CI 1.00–1.30; P=0.046), but 34.4% vs 44.4% for budesonide maintenance (OR 0.64; 95% CI 0.57–0.73). Annual severe exacerbation rate: 0.20 terbutaline, 0.07 budesonide-formoterol, 0.09 maintenance (rate ratio vs terbutaline 0.36; 95% CI 0.27–0.49; vs maintenance 0.83; 0.59–1.16). Median daily inhaled glucocorticoid dose was 17% of the maintenance group (57 vs 340 µg). Adherence to maintenance was 78.9%.",
+       "conclusions": "In mild asthma, as-needed budesonide-formoterol was superior to as-needed terbutaline for symptom control but inferior to budesonide maintenance; severe exacerbation rates were similar to maintenance and lower than terbutaline, with much less glucocorticoid exposure."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "McMaster Experts abstract",
+       "AAFP POEM"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Randomized, double-blind, double-dummy, 3-arm, 52 สัปดาห์, multicenter, superiority"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "หลายประเทศหลายศูนย์",
+        "3,849 คน อายุ ≥ 12 ปี mild asthma (ใช้แค่ SABA หรือ low-dose controller)"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: as-needed budesonide-formoterol vs as-needed terbutaline vs maintenance budesonide",
+        "ตัวแปรตาม primary: % สัปดาห์ที่คุมอาการได้ดี",
+        "Secondary: severe exacerbation rate, ปริมาณ ICS"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "ดีกว่า terbutaline เรื่องคุมอาการเล็กน้อย (OR 1.14, CI แตะ 1.00) แต่แย่กว่า maintenance (OR 0.64)",
+        "Severe exacerbation ลด 64% เทียบ terbutaline (RR 0.36) และไม่ต่างจาก maintenance (CI คร่อม 1)",
+        "ใช้ ICS น้อยกว่ามาก (17%)"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT double-blind ขนาดใหญ่ 1 ปี",
+        "จุดอ่อน: double-blind ทำให้ adherence ของ maintenance สูงกว่าชีวิตจริง (78.9%), primary outcome เป็นการคุมอาการไม่ใช่ exacerbation, ทุนบริษัทยา (AstraZeneca)"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ผู้ป่วยรายนี้ไม่ใช่ mild asthma (เคย ICU, กำเริบรุนแรง) → ไม่ตรง inclusion โดยตรง",
+        "หลักการใช้ได้: ไม่ควรใช้ SABA อย่างเดียว ควรมี ICS เสมอ (GINA track 1: ICS-formoterol)",
+        "ผู้ป่วยรายนี้ควรได้ maintenance ICS-formoterol (MART) และติดตามใกล้ชิด"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "O'Byrne PM, FitzGerald JM, Bateman ED, Barnes PJ, Zhong N, Keen C, et al. Inhaled combined budesonide-formoterol as needed in mild asthma. N Engl J Med. 2018;378(20):1865-76."
+       ]
+      }
+     ]
+    }
    ]
   },
   {

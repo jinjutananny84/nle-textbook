@@ -1,0 +1,680 @@
+{
+ "title": "Search × Approach: สรุปการสืบค้นข้อมูลทางการแพทย์",
+ "source": "สไลด์ 101-67 Information searching (อ.นพ.ไอศวรรย์ เพชรล่อเหลียน) + transcript PLO 12 Information search; ส่วนสัญลักษณ์ PubMed และ Vancouver เติมจากมาตรฐาน NLM/ICMJE",
+ "examFormat": [
+  {
+   "n": 1,
+   "key": "search",
+   "minutes": 3,
+   "title": "Approach + สืบค้น",
+   "desc": "ผู้ป่วยมาด้วยอาการนี้ จะ approach อย่างไร ค้นข้อมูลที่ไหน ใช้ keyword/สัญลักษณ์อะไร ใช้ AI อย่างไร"
+  },
+  {
+   "n": 2,
+   "key": "lab",
+   "minutes": 3,
+   "title": "แปลผลแลป",
+   "desc": "แปลผลแลปของผู้ป่วยและบอกขั้นต่อไป"
+  },
+  {
+   "n": 3,
+   "key": "paper",
+   "minutes": 9,
+   "title": "อ่านงานวิจัย",
+   "desc": "design, setting, sample, ตัวแปร, ผล, น่าเชื่อถือไหม, ควรใช้ไหม, เขียน Vancouver"
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1-source",
+   "title": "1. เลือกแหล่งข้อมูลให้ตรงกับคำถาม",
+   "icon": "compass",
+   "summary": "ตั้งคำถามดี → รู้แหล่งไหม? รู้ = เลือกแล้วเข้าถึงเลย / ไม่รู้ = เลือกฐานข้อมูลแล้วค้น → อ่าน → ไม่ตรงก็วนใหม่ (iterative)",
+   "blocks": [
+    {
+     "type": "table",
+     "h": "ประเภทคำถาม → แหล่งที่ควรไปก่อน",
+     "headers": [
+      "ประเภทคำถาม",
+      "ตัวอย่าง",
+      "แหล่งหลัก"
+     ],
+     "rows": [
+      [
+       "General (What is / mechanism / types)",
+       "กลไกของ omeprazole, หน้าที่ต่อมลูกหมาก",
+       "Standard textbook (Harrison, Katzung, Guyton)"
+      ],
+      [
+       "Practical (ทำอะไรก่อน / first-line)",
+       "first-line DM drug ในไทย, แนวทางคัดกรอง PSA",
+       "Clinical practice guideline (เลือกที่ตรงบริบทไทย/เอเชีย)"
+      ],
+      [
+       "Patient-specific",
+       "ผู้ชาย 80 ปี อ้วน ยากจน รักษาเบาหวานแบบไหนดีที่สุด",
+       "Research (original/SR) + guideline + UpToDate"
+      ],
+      [
+       "Evidence-needed (Is there evidence that…)",
+       "คัดกรองมะเร็งต่อมลูกหมากลดตายได้ไหม",
+       "Original research / Systematic review & meta-analysis"
+      ],
+      [
+       "เฉพาะสถาบัน/สิทธิ์/กฎหมาย",
+       "ค่าผ่าตัดใน รพ.จุฬาฯ, ใครตัดสินใจแทนผู้ป่วยตามกฎหมายไทย",
+       "หน่วยงานโดยตรง / เอกสารราชการ / พ.ร.บ."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "h": "จุดแข็ง-จุดอ่อนของแต่ละแหล่ง",
+     "headers": [
+      "แหล่ง",
+      "น่าเชื่อถือ",
+      "ทันสมัย",
+      "เหมาะกับ"
+     ],
+     "rows": [
+      [
+       "Standard textbook",
+       "สูงมาก",
+       "ช้า (หลายปี)",
+       "ปูพื้นฐาน กว้าง"
+      ],
+      [
+       "Clinical practice guideline",
+       "สูง (ขึ้นกับผู้จัดทำ)",
+       "ปานกลาง",
+       "คำถามปฏิบัติ actionable ที่สุด"
+      ],
+      [
+       "Systematic review / meta-analysis",
+       "สูง (มี protocol)",
+       "ปานกลาง",
+       "สรุปหลักฐานคำถามเฉพาะ"
+      ],
+      [
+       "Narrative review",
+       "ปานกลาง (bias ผู้เขียน)",
+       "ปานกลาง",
+       "เข้าใจหัวข้อใหม่ที่ยังไม่มีในตำรา"
+      ],
+      [
+       "Original research",
+       "แปรผันตาม method ต้อง appraise",
+       "ใหม่สุด",
+       "คำถามที่ตรงกับ research question"
+      ],
+      [
+       "UpToDate",
+       "สูง (อัปเดตต่อเนื่อง มี grade)",
+       "สูง",
+       "คำถามคลินิกหน้างาน"
+      ],
+      [
+       "เว็บบอร์ด / social media",
+       "ต่ำ ต้องพิจารณามาก",
+       "เร็ว",
+       "ไม่ควรใช้อ้างอิง"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "h": "4 มิติในการเลือกแหล่ง (จากเลกเชอร์)",
+     "items": [
+      "Credibility/Validity: textbook และ guideline ของสมาคมวิชาชีพสูงสุด → systematic review → narrative/original → เว็บบอร์ด",
+      "Currency: ยิ่งใหม่ยิ่งต้องแลกกับความน่าเชื่อถือ (original research ใหม่สุด แต่ยังไม่ผ่านการกลั่นกรอง)",
+      "Breadth vs specificity: ตำรากว้าง, original research แคบเจาะจง",
+      "Actionability: guideline พร้อมใช้กับผู้ป่วยที่สุด",
+      "ระวัง Face validity: ดูสวย/ใส่เสื้อกาวน์ ไม่ได้แปลว่าถูก ให้ดูที่ method และเนื้อหา"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "เว็บที่น่าเชื่อถือ (ตอบในข้อสอบได้)",
+     "items": [
+      "PubMed (MEDLINE, NLM/NIH) — ต้องใช้แน่นอน: ค้นงานวิจัย ด้วย keyword + MeSH",
+      "AccessMedicine (McGraw Hill): Harrison's, Katzung, Goodman & Gilman — ผ่านหอสมุดคณะ",
+      "ClinicalKey (Elsevier): Guyton & Hall, Nelson, Robbins",
+      "UpToDate (uptodate.md.chula.ac.th) — มี Summary and recommendations + grade 1A–2C, ยาจาก Lexicomp",
+      "Cochrane Library — systematic review คุณภาพสูง",
+      "Guideline: สมาคม/ราชวิทยาลัยไทย, กรมควบคุมโรค, WHO, NICE, AHA/ACC, ESC, GINA, KDIGO, ADA, IDSA",
+      "Google Scholar — ค้นได้ถึง full text แต่ปนงานคุณภาพต่ำ ใช้เสริม",
+      "AI search ที่อ้างอิงงานจริง: Semantic Scholar/Asta, Consensus, SciSpace, Perplexity (ต้องตรวจ reference)"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "เข้าถึงจากนอกคณะ",
+     "items": [
+      "CUML Off-Campus Access (EZproxy) — ล็อกอินด้วย CUNET",
+      "MDCU VPN — แนะนำมากกว่า VPN กลางของจุฬาฯ สำหรับฐานข้อมูลแพทย์",
+      "OpenAthens — ระบบยืนยันตัวตนกลางของจุฬาฯ",
+      "เข้าทางเว็บหอสมุดคณะแพทยศาสตร์ library.md.chula.ac.th → e-books / databases"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-pico",
+   "title": "2. ตั้งคำถามด้วย PICO → แปลงเป็นคำค้น",
+   "icon": "target",
+   "summary": "แยกคำถามเป็นก้อนแนวคิด (concept) → แต่ละก้อนหาคำพ้อง → OR ภายในก้อน, AND ระหว่างก้อน",
+   "blocks": [
+    {
+     "type": "table",
+     "h": "PICO",
+     "headers": [
+      "ตัว",
+      "ความหมาย",
+      "ตัวอย่าง (STEMI)"
+     ],
+     "rows": [
+      [
+       "P",
+       "Patient / Problem",
+       "ผู้ป่วย STEMI ที่จะทำ primary PCI"
+      ],
+      [
+       "I",
+       "Intervention / Exposure / Test",
+       "ticagrelor"
+      ],
+      [
+       "C",
+       "Comparison",
+       "clopidogrel"
+      ],
+      [
+       "O",
+       "Outcome",
+       "CV death, MI, stroke, major bleeding"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "h": "ขั้นตอนเขียน search strategy (เขียนตอบข้อ 1 ได้เลย)",
+     "items": [
+      "1) เขียน clinical question เป็นประโยค PICO",
+      "2) เลือก 2–3 concept หลัก (ปกติ P + I ก็พอ; O ใส่เมื่อผลเยอะเกิน)",
+      "3) แต่ละ concept: MeSH term + คำพ้อง/ตัวย่อใน [tiab] เชื่อมด้วย OR ใส่วงเล็บ",
+      "4) เชื่อม concept ด้วย AND",
+      "5) ใส่ filter: article type (RCT / Systematic review / Meta-analysis / Guideline), 5–10 ปี, Humans, English",
+      "6) ผลเยอะไป → เพิ่ม concept, ใช้ [ti] หรือ [majr], filter; ผลน้อยไป → เพิ่มคำพ้อง, ใช้ *, ตัด concept ที่ไม่จำเป็น",
+      "7) อ่าน title/abstract คัดเลือก → ดู Similar articles / Cited by → วนปรับคำค้น"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "ระดับหลักฐาน (สูง → ต่ำ)",
+     "items": [
+      "Systematic review / meta-analysis ของ RCT",
+      "Randomized controlled trial",
+      "Cohort study (prospective > retrospective)",
+      "Case-control study",
+      "Cross-sectional study",
+      "Case series / case report",
+      "Expert opinion, mechanistic/bench research",
+      "Guideline ที่ดีสร้างจากหลักฐานบนสุด และบอก grade ของคำแนะนำ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-pubmed",
+   "title": "3. PubMed: สัญลักษณ์และเทคนิค",
+   "icon": "search",
+   "summary": "PubMed ค้นด้วย keyword + MeSH ใน title/abstract (traditional search: reproducible, transparent) ต้องเขียนคำค้นให้เป็น",
+   "blocks": [
+    {
+     "type": "table",
+     "h": "สัญลักษณ์/คำสั่งที่ต้องจำ",
+     "headers": [
+      "สัญลักษณ์",
+      "ทำอะไร",
+      "ตัวอย่าง"
+     ],
+     "rows": [
+      [
+       "AND",
+       "ต้องมีทุกคำ → แคบลง",
+       "asthma AND budesonide"
+      ],
+      [
+       "OR",
+       "มีคำใดคำหนึ่ง → กว้างขึ้น (ใช้กับคำพ้อง)",
+       "stroke OR \"cerebral infarction\""
+      ],
+      [
+       "NOT",
+       "ตัดทิ้ง → ระวังตัดบทความดีทิ้ง",
+       "scabies NOT veterinary"
+      ],
+      [
+       "( )",
+       "จัดกลุ่ม ให้ OR ทำก่อน AND",
+       "(STEMI OR \"myocardial infarction\") AND ticagrelor"
+      ],
+      [
+       "\" \"",
+       "ค้นเป็นวลี (phrase) ไม่แยกคำ",
+       "\"acute pancreatitis\""
+      ],
+      [
+       "*",
+       "truncation ค้นทุกคำที่ขึ้นต้นด้วยราก (ต้องมี ≥4 ตัวอักษร)",
+       "pancreat* → pancreatitis, pancreatic"
+      ],
+      [
+       "[mh] / [MeSH Terms]",
+       "ค้นด้วย MeSH (controlled vocabulary) รวมคำลูก (explode) อัตโนมัติ",
+       "\"Diabetic Ketoacidosis\"[mh]"
+      ],
+      [
+       "[mh:noexp]",
+       "MeSH แบบไม่รวมคำลูก",
+       "\"Stroke\"[mh:noexp]"
+      ],
+      [
+       "[majr]",
+       "MeSH ที่เป็นหัวข้อหลักของบทความ → แม่นขึ้น",
+       "\"Gout\"[majr]"
+      ],
+      [
+       "/therapy, /diagnosis",
+       "MeSH subheading",
+       "\"Gout/drug therapy\"[mh]"
+      ],
+      [
+       "[tiab]",
+       "หาคำใน title หรือ abstract (ใช้กับคำใหม่ที่ยังไม่มี MeSH)",
+       "ticagrelor[tiab]"
+      ],
+      [
+       "[ti]",
+       "หาเฉพาะใน title → แคบมาก",
+       "febuxostat[ti]"
+      ],
+      [
+       "[au]",
+       "ผู้แต่ง",
+       "Wallentin L[au]"
+      ],
+      [
+       "[ta]",
+       "ชื่อวารสาร",
+       "\"N Engl J Med\"[ta]"
+      ],
+      [
+       "[pt]",
+       "ชนิดบทความ",
+       "randomized controlled trial[pt]"
+      ],
+      [
+       "[dp]",
+       "ปีตีพิมพ์",
+       "2018:2024[dp]"
+      ],
+      [
+       "[la]",
+       "ภาษา",
+       "english[la]"
+      ],
+      [
+       "[tiab:~N]",
+       "proximity: คำอยู่ห่างกันไม่เกิน N คำ",
+       "\"fluid resuscitation\"[tiab:~2]"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "h": "ข้อควรรู้ PubMed",
+     "items": [
+      "AND / OR / NOT ต้องพิมพ์ตัวใหญ่; PubMed อ่านจากซ้ายไปขวา จึงต้องใส่วงเล็บ",
+      "Automatic Term Mapping: ถ้าพิมพ์คำธรรมดา PubMed จะแปลงเป็น MeSH + คำพ้องให้เอง ดูได้ที่ Advanced → Details/History",
+      "ใส่ \" \" หรือ * จะปิด automatic term mapping ของคำนั้น",
+      "MeSH Database: หา MeSH ที่ถูก + entry terms (คำพ้อง) + subheading ได้ที่ pubmed → MeSH",
+      "บทความใหม่มากยังไม่ได้ index MeSH → ต้องใส่ [tiab] ควบคู่เสมอ",
+      "ไม่รองรับ wildcard ? กลางคำ",
+      "Filters ด้านซ้าย: Article type (Clinical Trial, RCT, Meta-Analysis, Systematic Review, Review, Guideline), Publication date, Species: Humans, Language, Age, Free full text",
+      "Clinical Queries: เลือก category Therapy / Diagnosis / Etiology / Prognosis + broad/narrow",
+      "Advanced → History: รวมผลค้นด้วย #1 AND #2",
+      "Single Citation Matcher: หา paper จากชื่อวารสาร/ปี/เล่ม",
+      "Similar articles และ Cited by: ต่อยอดจากบทความที่ใช่",
+      "Send to → Citation manager / ปุ่ม Cite (เลือก NLM = รูปแบบเดียวกับ Vancouver)"
+     ]
+    },
+    {
+     "type": "code",
+     "h": "ตัวอย่าง search string เต็ม (STEMI)",
+     "lines": [
+      "(\"ST Elevation Myocardial Infarction\"[mh] OR STEMI[tiab] OR \"acute coronary syndrome\"[tiab])",
+      "AND (ticagrelor[tiab] OR \"Ticagrelor\"[mh])",
+      "AND (clopidogrel[tiab] OR \"Clopidogrel\"[mh])",
+      "Filters: Randomized Controlled Trial, Meta-Analysis; 10 years; Humans"
+     ],
+     "note": "OR ภายในวงเล็บ (คำพ้องของ concept เดียวกัน), AND ระหว่างวงเล็บ (คนละ concept)"
+    }
+   ]
+  },
+  {
+   "id": "s4-textbook",
+   "title": "4. ใช้ AccessMedicine / UpToDate ให้คุ้ม",
+   "icon": "book",
+   "summary": "คำถามพื้นฐานไปตำราก่อนเสมอ: เลือกตำรา (หรือ publisher) ก่อนแล้วค่อยค้น",
+   "blocks": [
+    {
+     "type": "list",
+     "h": "AccessMedicine (McGraw Hill)",
+     "items": [
+      "เข้าผ่านเว็บหอสมุดคณะ (ในคณะหรือ EZproxy/VPN)",
+      "เลือกหนังสือก่อน (เช่น Harrison's 21e, Katzung) แล้วค้นในเล่ม → ได้ผลตรงกว่าค้นทั้งเว็บ",
+      "keyword สั้น ๆ เป็นภาษาอังกฤษ เช่น \"acute pancreatitis\", \"paracetamol mechanism\"",
+      "มี Drugs, Cases, Quick Reference, Images, Videos; ปุ่ม Cite ให้รูปแบบอ้างอิง",
+      "เลือกตำราจาก syllabus ของรายวิชา (หัวข้อเอกสารอ้างอิง)"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "UpToDate",
+     "items": [
+      "พิมพ์ชื่อโรค/ยา → เลือก topic ที่ตรงกับคำถาม (adult/pediatric, overview vs management)",
+      "อ่าน Summary and recommendations ก่อน (ท้ายบท) → มี grade 1 = strong, 2 = weak; A/B/C = คุณภาพหลักฐาน",
+      "Graphics: ตาราง/อัลกอริทึม; Drug interactions (Lexicomp)",
+      "ข้อดี: อัปเดตต่อเนื่อง ตอบคำถามคลินิกหน้างาน; ข้อเสีย: ยังเป็นความเห็นผู้เขียน ควรเช็ก guideline/งานวิจัยต้นทาง"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "ClinicalKey (Elsevier)",
+     "items": [
+      "Guyton & Hall, Nelson, Robbins, Goldman-Cecil; มี filter ชนิดเนื้อหา (Books / Journals / Guidelines)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-ai",
+   "title": "5. ใช้ AI ค้นข้อมูลและเขียน prompt ที่ดี",
+   "icon": "spark",
+   "summary": "AI เป็นตัวช่วยคิด (cognitive scaffold) ไม่ใช่ตัวแทนการคิด — คำตอบต้องตรวจกับแหล่งจริงทุกครั้ง",
+   "blocks": [
+    {
+     "type": "table",
+     "h": "3 แบบของการค้น",
+     "headers": [
+      "แบบ",
+      "ตัวอย่าง",
+      "ข้อดี",
+      "ข้อเสีย"
+     ],
+     "rows": [
+      [
+       "Traditional",
+       "PubMed",
+       "reproducible, transparent",
+       "ต้องเขียนคำค้น/Boolean เป็น"
+      ],
+      [
+       "AI literature search (semantic)",
+       "Semantic Scholar/Asta, Consensus, SciSpace, Elicit",
+       "ถามเป็นภาษาธรรมชาติ, อ้างงานที่มีจริง ตรวจย้อน full text ได้",
+       "ผลไม่เหมือนเดิมทุกครั้ง ต้องเช็กว่าตีความคำถามถูก"
+      ],
+      [
+       "General chatbot",
+       "ChatGPT, Gemini, Claude, Perplexity",
+       "ตอบไว อ่านง่าย ถามต่อได้",
+       "ไม่ transparent/reproducible, hallucination, อ้างอิงปลอม"
+      ],
+      [
+       "Source-grounded",
+       "NotebookLM",
+       "ตอบจากเอกสารที่อัปโหลดเท่านั้น มีเลข citation",
+       "อ่านภาพ/กราฟทางการแพทย์ได้ไม่ดี"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "h": "หลักเขียน prompt ที่ดี (R-T-C-F-C)",
+     "items": [
+      "Role: \"You are a medical librarian / clinical tutor\"",
+      "Task: บอกงานชัด เช่น \"build a PubMed search string\", \"summarize evidence\"",
+      "Context: PICO, ระดับผู้เรียน (medical student), บริบทไทย — ห้ามใส่ข้อมูลระบุตัวผู้ป่วย (PDPA)",
+      "Format: ตาราง / bullet / ความยาว / ภาษา",
+      "Constraints: \"cite only real studies with PMID or DOI\", \"say I don't know if unsure\", \"prefer guidelines, SR, RCT from last 5 years\""
+     ]
+    },
+    {
+     "type": "code",
+     "h": "ตัวอย่าง prompt",
+     "lines": [
+      "You are a medical librarian. Build a PubMed search string for this PICO:",
+      "P: adults with STEMI undergoing primary PCI; I: ticagrelor; C: clopidogrel;",
+      "O: cardiovascular death, MI, stroke, major bleeding.",
+      "Use MeSH terms and [tiab] synonyms, combine with Boolean operators,",
+      "and suggest filters. Then list 3 key RCTs or meta-analyses with PMID.",
+      "If you are unsure a study exists, say so."
+     ],
+     "note": "จากนั้นเอา PMID ไปเปิดใน PubMed เองทุกเรื่อง"
+    },
+    {
+     "type": "list",
+     "h": "keyword สำหรับ AI search (Consensus/Perplexity)",
+     "items": [
+      "ถามเป็นประโยคคำถามเต็ม: \"Does ticagrelor reduce mortality compared with clopidogrel in STEMI?\"",
+      "ระบุชนิดหลักฐาน: randomized controlled trial, systematic review, meta-analysis, guideline",
+      "ระบุเวลา/ประชากร: \"since 2019\", \"in Asian patients\"",
+      "ขอให้แสดง reference + DOI แล้วตรวจย้อนทุกครั้ง"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "ข้อจำกัดและความเสี่ยงของ AI",
+     "items": [
+      "Hallucination 3 แบบ: (1) เนื้อหาผิด (2) reference ไม่มีจริง (3) reference มีจริงแต่ตีความผลผิด",
+      "Automation bias: เชื่อเครื่องมากกว่าวิจารณญาณของตัวเอง",
+      "Model bias: ข้อมูลฝึกส่วนใหญ่จากคนผิวขาว อาจใช้กับคนไทยไม่ได้",
+      "AI dependency / cognitive offloading: สูญเสียทักษะค้นและคิดเอง",
+      "PDPA: ห้ามอัปโหลดเวชระเบียน ชื่อ HN รูปผู้ป่วยเข้า AI ทั่วไป",
+      "MDCU AI Guidance: Accountability (รับผิดชอบงานเอง), Legal compliance (PDPA), Course authority (อาจารย์กำหนด)",
+      "ลำดับที่ควร: อ่านเองก่อน → ใช้ AI อธิบายจุดที่ไม่เข้าใจ → ฝึก active recall → ติว/อธิบายให้คนอื่น"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6-appraise",
+   "title": "6. อ่าน paper เร็วและประเมินความน่าเชื่อถือ",
+   "icon": "lens",
+   "summary": "อ่านใน 9 นาที: Title → Abstract → Methods (design, P, I, C, O) → Results (primary outcome) → Discussion/limitation → Funding",
+   "blocks": [
+    {
+     "type": "list",
+     "h": "ลำดับอ่านเร็ว",
+     "items": [
+      "Title + journal + ปี → รู้ topic และชนิดงานคร่าว ๆ",
+      "Abstract (Background/Methods/Results/Conclusions) → จับ PICO, design, primary outcome",
+      "Methods: setting (ที่ไหน กี่ศูนย์ กี่ประเทศ), inclusion/exclusion, randomization, blinding, follow-up, sample size",
+      "Figure 1 (CONSORT flow) → ดูคนหลุด (loss to follow-up)",
+      "Table 1 → baseline สองกลุ่มเท่ากันไหม และคล้ายผู้ป่วยเราไหม",
+      "Results: primary outcome (ตัวเลข + 95% CI + p) แล้วค่อยดู secondary/safety",
+      "Discussion: limitation; Funding/conflict of interest; trial registration"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "ตัวแปร (variables)",
+     "items": [
+      "Independent variable = สิ่งที่ผู้วิจัยให้/เปรียบเทียบ (intervention, exposure)",
+      "Dependent variable = ผลลัพธ์ที่วัด (outcome: primary, secondary, safety)",
+      "Confounder = ปัจจัยที่สัมพันธ์ทั้ง exposure และ outcome → คุมด้วย randomization, matching, adjustment",
+      "Composite outcome = รวมหลายเหตุการณ์ (เช่น CV death + MI + stroke) → ต้องดูทีละองค์ประกอบ"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "แยก study design",
+     "items": [
+      "ผู้วิจัยเป็นคนกำหนดการรักษา? ใช่ → experimental: สุ่ม = RCT, ไม่สุ่ม = non-randomized trial",
+      "ไม่ใช่ (แค่สังเกต) → มีกลุ่มเปรียบเทียบ? มี → ดูทิศทาง: exposure → ตามไปดู outcome = cohort; มี outcome แล้วย้อนหา exposure = case-control; วัดพร้อมกันจุดเดียว = cross-sectional",
+      "ไม่มีกลุ่มเปรียบเทียบ = case report / case series",
+      "Cluster RCT = สุ่มเป็นกลุ่ม (หมู่บ้าน/โรงเรียน/เกาะ) ไม่ใช่รายคน",
+      "Factorial = ทดสอบ 2 การรักษาพร้อมกันใน 2×2 กลุ่ม",
+      "Superiority vs Non-inferiority (มี margin กำหนดไว้ล่วงหน้า)"
+     ]
+    },
+    {
+     "type": "list",
+     "h": "Internal validity (เชื่อได้ไหม)",
+     "items": [
+      "Randomization + allocation concealment",
+      "Blinding: open-label / single / double-blind",
+      "Baseline สองกลุ่มใกล้กัน",
+      "Analysis: intention-to-treat (ITT) ดีกว่า per-protocol สำหรับ superiority; non-inferiority ควรดูทั้งสอง",
+      "Loss to follow-up / หยุดยาเยอะ (>20% น่ากังวล)",
+      "หยุดการวิจัยก่อนกำหนด (early stopping) → effect อาจเกินจริงหรือ power ไม่พอ",
+      "Funding จากบริษัทยา → ระวัง bias"
+     ]
+    },
+    {
+     "type": "table",
+     "h": "ตัวเลขที่ต้องแปลได้",
+     "headers": [
+      "ค่า",
+      "สูตร/ความหมาย",
+      "แปลผล"
+     ],
+     "rows": [
+      [
+       "ARR",
+       "CER − EER",
+       "ลดความเสี่ยงจริงกี่ %"
+      ],
+      [
+       "RRR",
+       "ARR ÷ CER",
+       "ลดความเสี่ยงสัมพัทธ์"
+      ],
+      [
+       "NNT",
+       "1 ÷ ARR",
+       "ต้องรักษากี่คนเพื่อป้องกัน 1 เหตุการณ์"
+      ],
+      [
+       "NNH",
+       "1 ÷ ARI",
+       "รักษากี่คนจะเกิดอันตราย 1 ราย"
+      ],
+      [
+       "RR / OR / HR",
+       "อัตราส่วน",
+       "< 1 ลดความเสี่ยง, = 1 ไม่ต่าง, > 1 เพิ่ม"
+      ],
+      [
+       "95% CI ของอัตราส่วน",
+       "คร่อม 1 = ไม่มีนัยสำคัญ",
+       "แคบ = แม่นยำ"
+      ],
+      [
+       "95% CI ของผลต่าง",
+       "คร่อม 0 = ไม่มีนัยสำคัญ",
+       ""
+      ],
+      [
+       "p < 0.05",
+       "มีนัยสำคัญทางสถิติ",
+       "ไม่เท่ากับสำคัญทางคลินิก"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "h": "สรุปว่า \"ควรใช้ไหม\" (ตอบ 3 ด้าน)",
+     "items": [
+      "Valid? design/bias ข้างต้น",
+      "Important? ขนาดผล (ARR, NNT) + ผลเสีย (bleeding, AE) + CI",
+      "Applicable? ผู้ป่วยเราตรง inclusion ไหม, setting/ประชากร (ไทย/เอเชีย), ยามีในบัญชียาหลัก/ราคา, ความต้องการของผู้ป่วย",
+      "เขียนสรุป: \"เชื่อถือได้ระดับ… เพราะ… ผลลัพธ์… ใช้กับผู้ป่วยรายนี้ได้/ไม่ได้ เพราะ…\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7-vancouver",
+   "title": "7. เขียนอ้างอิงแบบ Vancouver",
+   "icon": "quote",
+   "summary": "ใส่เลขตามลำดับที่อ้างครั้งแรกในเนื้อหา [1], [2]… อ้างซ้ำใช้เลขเดิม แล้วเรียงรายการท้ายเรื่องตามเลข",
+   "blocks": [
+    {
+     "type": "list",
+     "h": "กฎหลัก",
+     "items": [
+      "ผู้แต่ง: นามสกุล + อักษรย่อชื่อ ไม่มีจุด (Wallentin L, Becker RC)",
+      "ผู้แต่งเกิน 6 คน: ใส่ 6 คนแรกแล้วตามด้วย et al.",
+      "ผู้แต่งเป็นองค์กร/กลุ่ม: ใส่ชื่อองค์กรแทน",
+      "ชื่อบทความ: ตัวใหญ่เฉพาะคำแรกและชื่อเฉพาะ",
+      "ชื่อวารสาร: ย่อตาม NLM (N Engl J Med, Lancet, JAMA) ไม่ใส่จุดในตัวย่อ",
+      "รูปแบบ: ปี;เล่ม(ฉบับ):หน้า → 2009;361(11):1045-57 (ย่อเลขหน้าซ้ำ)",
+      "ออนไลน์: ใส่ [Internet], [cited ปี เดือน วัน], Available from: URL หรือ doi:",
+      "ทางลัด: ปุ่ม Cite ใน PubMed → เลือก NLM"
+     ]
+    },
+    {
+     "type": "table",
+     "h": "รูปแบบ",
+     "headers": [
+      "ชนิด",
+      "รูปแบบ"
+     ],
+     "rows": [
+      [
+       "Journal article",
+       "Author AA, Author BB. Title of article. Abbrev Journal. Year;Vol(Issue):pages."
+      ],
+      [
+       "Journal + DOI",
+       "… Abbrev Journal. Year;Vol(Issue):pages. doi:10.xxxx/xxxx"
+      ],
+      [
+       "กลุ่มผู้แต่ง",
+       "Name of Study Group. Title. Abbrev Journal. Year;Vol(Issue):pages."
+      ],
+      [
+       "Book",
+       "Author/Editor AA, editors. Title of book. Edition ed. Place: Publisher; Year."
+      ],
+      [
+       "Chapter in book",
+       "Chapter Author AA. Chapter title. In: Editor BB, editors. Book title. Edition ed. Place: Publisher; Year. p. xx-yy."
+      ],
+      [
+       "E-book chapter (AccessMedicine)",
+       "Chapter Author AA. Chapter title. In: Editor BB, editors. Book title [Internet]. Edition ed. Place: Publisher; Year [cited YYYY Mon DD]. Available from: URL"
+      ],
+      [
+       "Website / guideline",
+       "Organization. Title [Internet]. Place: Publisher; Year [updated YYYY Mon DD; cited YYYY Mon DD]. Available from: URL"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "h": "ตัวอย่างจริง",
+     "lines": [
+      "1. Wallentin L, Becker RC, Budaj A, Cannon CP, Emanuelsson H, Held C, et al. Ticagrelor versus clopidogrel in patients with acute coronary syndromes. N Engl J Med. 2009;361(11):1045-57.",
+      "2. The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7.",
+      "3. Loscalzo J, Fauci AS, Kasper DL, Hauser SL, Longo DL, Jameson JL, editors. Harrison's principles of internal medicine. 21st ed. New York: McGraw Hill; 2022."
+     ],
+     "note": "สังเกต: จุด (.) หลังผู้แต่ง ชื่อเรื่อง ชื่อวารสาร; เซมิโคลอน (;) หลังปี; โคลอน (:) ก่อนเลขหน้า"
+    }
+   ]
+  }
+ ]
+}

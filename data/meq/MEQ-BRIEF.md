@@ -73,3 +73,42 @@ Use the 4 house styles below. Never use raw emoji in the UI.
 | Each `ddx[]` disease (table rows, hover card, patho chain head) | **(3B) "ไอคอนภาพจำ 64×64 ในกรอบรูปทรง (แบบ Single)"** | 64×64 like `ICON_INNER` in `assets/single/singleData.js`. Dark navy background `#0b1328` inside a geometric frame per disease group (♥ ◆ ★ △ □ ○ — e.g. ♥ cardiac, ◆ vascular, △ emergency, ○ infection). 2–3 neon pastels (`#5eead4`, `#fb7185`, `#fcd34d`, `#38bdf8`, `#a78bfa`). Optional one short word on it (e.g. BOOT, SAW 300, TEAR, CLICK!). |
 
 Patho chain (stop 6): draw each `patho[]` step as a small 3B-style node joined by arrows, cause → mechanism → symptom/lab, reading left→right on desktop and top→bottom on phone.
+
+---
+
+# UPDATE 2026-12-04: the exam format changed → "Search × Approach" (priority — do this first)
+
+The teacher changed the PLO 12.2 exam. It now focuses on **information searching**. Expected format (3 timed stations per case, no going back):
+
+| Station | key | Time | What's asked |
+|---|---|---|---|
+| 1 | `search` | 3 min | Approach the patient + how/where to search (credible sites, PubMed keywords & symbols, AI prompt) |
+| 2 | `lab` | 3 min | Interpret the patient's labs |
+| 3 | `paper` | 9 min | Read a real research paper quickly → design, setting, sample, variables, results, is it reliable, should we use it, write a Vancouver reference |
+
+The user decided: **convert the existing MEQ Case Quest (`#/meq`) to this 3-station format** (don't build a separate mode).
+
+## New data
+- `data/meq/index.json` → `examFormat` (stations + paths to guide/drills) and `systems[].examCases` (case ids that have stations).
+- 8 cases now have `examFormat: "search3"` and `stations[]` (one per system: b3 stroke, b4 scabies, b5 gout, b6 asthma, b7 STEMI, b8 pancreatitis, b9 AKI, b10 DKA). Their old `parts[]` stay in the file.
+```
+Station = { n, key: "search"|"lab"|"paper", minutes, title, info,
+            labs?: [ { test, value, ref, flag: "H"|"L"|"" } ],          // station 2 → render as a lab table, flag colors
+            paper?: { trial, citation, doi, abstract: { background, methods, results, conclusions }, note, checkedFrom[] },  // station 3
+            questions: [ { q, points, answerKey[] } ] }
+```
+- `data/meq/search/guide.json` → the study summary ("สรุปการสืบค้น"): `{ title, source, examFormat[], sections: [ { id, title, icon, summary, blocks[] } ] }`. Block types: `list {h, items[]}`, `table {h, headers[], rows[][]}`, `code {h, lines[], note}` (render `code` monospace with copy button; it holds PubMed strings/prompts/references).
+- `data/meq/search/drills.json` → `{ title, drills: [ { id, type: "choice"|"write", topic, q, choices?, answer, keyPoints?, explain } ] }`. `choice`: `answer` = index into `choices`. `write`: `answer` = model answer, `keyPoints[]` = scoring checklist. Topics: source, symbol, string, ai, design, calc, appraise, vancouver.
+
+## UI changes (all owner-only drafts, same `draftOn` gating)
+1. **`#/meq` exam mode** → cases with `stations` run as 3 timed stations (3/3/9 min). Station 3 shows the paper abstract in a readable card (sections Background/Methods/Results/Conclusions, scrollable, big font for iPad) with the questions beside/below it. Show the DOI as a link `https://doi.org/<doi>`. Cases without `stations` → keep old 4-part flow under a "Approach practice" tab.
+2. **Search guide page** (`#/meq/guide` or a tab in `#/meq`) → render `guide.json` sections as collapsible cards; the PubMed symbol table must be easy to scan (big monospace symbol column). Include the `examFormat` overview at the top.
+3. **Drill page** (`#/meq/drill`) → one drill at a time, filter by topic, `choice` = tap to answer + show `explain`; `write` = textarea → reveal model answer + keyPoints checklist (self-tick) → score. Save results in `S.meq.drills`.
+4. **Gemini grading (user chose this)**:
+   - In Settings (owner only), a field "Gemini API key" stored **only in localStorage on this device** (key `nle.geminiKey`). **Never** put it in `S`/sync/Firebase or the repo.
+   - After a station/case or a `write` drill, a button "ให้ Gemini ตรวจ" sends to the Gemini API (`generativelanguage.googleapis.com`, model `gemini-2.5-flash` or the newest flash the key allows) a prompt containing: the question, `answerKey[]`/`keyPoints[]`, `points`, and the user's answer. Ask for JSON back: `{ score, max, hits: [index of answerKey matched], missing: [..], feedback: "Thai, short" }`.
+   - Show the result next to the self-tick checklist (pre-tick the `hits`, user can override). If no key / error / offline → hide the button, self-check still works.
+   - Do not send anything else (no user data besides the answer text).
+5. Keep everything working on iPad (the exam is on iPad) and in light/dark.
+
+Medical content is Claude's: don't rewrite it; put corrections in `data/meq/NOTES.md`.

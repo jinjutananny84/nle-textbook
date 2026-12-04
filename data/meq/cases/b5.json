@@ -102,6 +102,207 @@
       }
      ]
     }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "ชายไทย 55 ปี ปวดบวมแดงร้อนโคนนิ้วหัวแม่เท้าขวาเฉียบพลันหลังดื่มเบียร์กินเครื่องใน เคยเป็นที่ข้อเท้า กิน HCTZ BMI 29",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Acute gouty arthritis (podagra) ต้องแยก septic arthritis → เจาะข้อ",
+        "รักษา flare: colchicine/NSAID/steroid",
+        "ระยะยาว: เปลี่ยน HCTZ เป็น losartan, พิจารณา urate-lowering therapy เมื่อ flare ซ้ำ; ตรวจ HLA-B*5801 ก่อนให้ allopurinol ในคนไทย"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: ผู้ป่วย gout ที่ต้องเริ่ม urate-lowering therapy; I: febuxostat; C: allopurinol; O: cardiovascular events/mortality (หรือ P: คนไทยที่จะเริ่ม allopurinol; I: ตรวจ HLA-B*5801; O: SJS/TEN)"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: ACR 2020 gout guideline, แนวทางสมาคมรูมาติสซั่มฯ → เริ่ม ULT/target urate",
+        "UpToDate: gout treatment",
+        "Textbook Harrison/Kelley → patho/crystal",
+        "PubMed: RCT febuxostat vs allopurinol, HLA-B*5801"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Gout\"[mh] OR gout[tiab]) AND (\"Febuxostat\"[mh] OR febuxostat[tiab]) AND (\"Allopurinol\"[mh] OR allopurinol[tiab]) AND (cardiovascular[tiab] OR mortality[tiab])",
+        "Filter: RCT, 10 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT จริงพร้อม PMID + บอกถ้าไม่แน่ใจ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "Synovial fluid",
+       "value": "ขุ่น WBC 18,000/µL (PMN 80%)",
+       "ref": "< 200",
+       "flag": "H"
+      },
+      {
+       "test": "Gram stain",
+       "value": "ไม่พบเชื้อ",
+       "ref": "",
+       "flag": ""
+      },
+      {
+       "test": "Crystal (polarized)",
+       "value": "needle-shaped, negatively birefringent ใน neutrophil",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "Serum uric acid",
+       "value": "7.2 mg/dL",
+       "ref": "< 6.8 (saturation)",
+       "flag": "H"
+      },
+      {
+       "test": "Cr",
+       "value": "1.1 mg/dL",
+       "ref": "0.7–1.2",
+       "flag": ""
+      },
+      {
+       "test": "Glucose",
+       "value": "112 mg/dL",
+       "ref": "70–99",
+       "flag": "H"
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Synovial WBC 2,000–50,000 = inflammatory (ไม่ถึงระดับ septic > 50,000 แต่ยังต้องรอ culture)",
+        "Monosodium urate crystal (needle, negative birefringence) = ยืนยัน gout",
+        "Uric acid 7.2 สูง (ช่วง flare อาจปกติได้)",
+        "Glucose 112 = impaired fasting glucose → metabolic syndrome"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Acute gout flare",
+        "Colchicine หรือ NSAID หรือ steroid; ส่ง culture ข้อ; หยุด HCTZ; วางแผน ULT เป้า urate < 6 หลังหาย flare + HLA-B*5801 ก่อน allopurinol"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "CARES",
+      "citation": "White WB, Saag KG, Becker MA, Borer JS, Gorelick PB, Whelton A, et al. Cardiovascular safety of febuxostat or allopurinol in patients with gout. N Engl J Med. 2018;378(13):1200-10.",
+      "doi": "10.1056/NEJMoa1710895",
+      "abstract": {
+       "background": "Concern existed about cardiovascular risk with febuxostat; the regulator required a safety trial versus allopurinol in patients with gout and cardiovascular disease.",
+       "methods": "Multicenter, double-blind, non-inferiority randomized trial. 6,190 patients with gout and established cardiovascular disease (men ≥50 y, women ≥55 y) were assigned to febuxostat (40 mg, increased to 80 mg if needed) or allopurinol (300 mg, titrated up to 600 mg; lower dose in CKD). Primary end point: composite of CV death, nonfatal MI, nonfatal stroke, or unstable angina with urgent revascularization. Non-inferiority margin: hazard ratio upper bound 1.3. Median follow-up 32 months.",
+       "results": "Primary end point: 10.8% febuxostat vs 10.4% allopurinol (P for non-inferiority = 0.002). CV death: 4.3% vs 3.2% (P=0.03). All-cause death: 7.8% vs 6.4% (P=0.04). MI 3.6% vs 3.8%. About 56% of patients discontinued study drug and many did not complete follow-up.",
+       "conclusions": "Febuxostat was noninferior to allopurinol for the composite cardiovascular end point, but all-cause and cardiovascular mortality were higher with febuxostat."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "ACC trial summary",
+       "AFP POEM 2018;98(6):385"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Randomized, double-blind, multicenter, non-inferiority trial (safety trial)"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "หลายศูนย์ในอเมริกาเหนือ",
+        "6,190 ราย gout + โรคหัวใจหลอดเลือดเดิม (MI, stroke, PVD, DM ร่วม microvascular/CVD) ชาย ≥ 50 หญิง ≥ 55 ปี"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: febuxostat vs allopurinol",
+        "ตัวแปรตาม primary: composite MACE (CV death, MI, stroke, UA ต้อง revascularization)",
+        "Secondary: CV death, all-cause death"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Primary 10.8% vs 10.4% → non-inferior (ผ่าน margin 1.3)",
+        "CV death 4.3% vs 3.2% → ARI 1.1% → NNH ≈ 90",
+        "All-cause death 7.8% vs 6.4% → NNH ≈ 71",
+        "ผล secondary เป็น hypothesis-generating แต่สัญญาณอันตรายทำให้ FDA ใส่ boxed warning"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT ขนาดใหญ่ double-blind",
+        "จุดอ่อน: หยุดยา ~56% และ loss to follow-up สูง → bias, เป็น non-inferiority (ITT อาจเอนไปทาง 'ไม่ต่าง'), ไม่มีกลุ่ม placebo, ทุนบริษัทยา (Takeda)"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ผู้ป่วยรายนี้ไม่มี CVD ชัดเจน → ไม่ตรง inclusion ทั้งหมด",
+        "First-line ยังเป็น allopurinol แต่คนไทยต้องตรวจ HLA-B*5801 ก่อน (เสี่ยง SJS/TEN)",
+        "ถ้า HLA-B*5801 บวก → febuxostat เป็นทางเลือก แต่ระวังในผู้ที่มีโรคหัวใจ"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "White WB, Saag KG, Becker MA, Borer JS, Gorelick PB, Whelton A, et al. Cardiovascular safety of febuxostat or allopurinol in patients with gout. N Engl J Med. 2018;378(13):1200-10."
+       ]
+      }
+     ]
+    }
    ]
   },
   {

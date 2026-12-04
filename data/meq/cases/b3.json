@@ -112,6 +112,210 @@
       }
      ]
     }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "ชายไทย 68 ปี ตื่นมาแขนขาขวาอ่อนแรง พูดไม่ได้ เห็นปกติครั้งสุดท้าย 22.00 น. พบอาการ 06.00 น. มาถึง 07.00 น. มี AF หยุด warfarin เอง",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Acute ischemic stroke (left MCA) จาก cardioembolism (AF) — wake-up stroke",
+        "Stroke fast track: CT/CTA brain ทันที, glucose",
+        "Last known well 9 ชม. → นอก window rtPA ปกติ (4.5 ชม.) → พิจารณา thrombectomy ถ้ามี LVO + penumbra (ถึง 24 ชม.) หรือ thrombolysis จาก MRI DWI-FLAIR mismatch"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: wake-up stroke/unknown onset ที่มี large vessel occlusion; I: mechanical thrombectomy (หรือ IV thrombolysis ตาม imaging); C: medical therapy; O: functional independence (mRS 0–2) ที่ 90 วัน และ sICH"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: AHA/ASA acute ischemic stroke, แนวทางสมาคมประสาทวิทยาฯ → window/indication",
+        "UpToDate: reperfusion therapy",
+        "Textbook Harrison: stroke syndromes/MCA",
+        "PubMed: RCT ของ thrombectomy/thrombolysis ใน extended window"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Ischemic Stroke\"[mh] OR \"acute ischemic stroke\"[tiab] OR \"wake-up stroke\"[tiab] OR \"unknown onset\"[tiab]) AND (thrombectomy[tiab] OR \"Thrombectomy\"[mh] OR alteplase[tiab] OR \"Tissue Plasminogen Activator\"[mh])",
+        "Filter: RCT, Meta-Analysis, Humans"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO (ไม่ใส่ชื่อ/HN) + ขอ search string + ขอ RCT ที่มีจริงพร้อม PMID + บอกถ้าไม่แน่ใจ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "Capillary glucose",
+       "value": "128 mg/dL",
+       "ref": "70–140",
+       "flag": ""
+      },
+      {
+       "test": "INR",
+       "value": "1.1",
+       "ref": "0.8–1.2",
+       "flag": ""
+      },
+      {
+       "test": "CT brain",
+       "value": "ไม่มีเลือดออก, early ischemic change left insula, hyperdense left MCA sign",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "CTA",
+       "value": "occlusion left M1",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "CT perfusion",
+       "value": "penumbra ใหญ่ core เล็ก",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "ECG",
+       "value": "AF",
+       "ref": "",
+       "flag": "H"
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Glucose ปกติ → ตัด hypoglycemia mimic",
+        "INR 1.1 → ไม่มีผล warfarin (หยุดยาไปแล้ว) ไม่เป็นข้อห้ามของ thrombolysis",
+        "CT ไม่มีเลือด = ischemic; hyperdense MCA = thrombus",
+        "CTA: LVO left M1 → candidate thrombectomy",
+        "Perfusion mismatch (penumbra ใหญ่) → สมองยังกู้ได้",
+        "AF = แหล่ง embolus"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Left MCA (M1) ischemic stroke จาก cardioembolism",
+        "Mechanical thrombectomy ด่วน (อยู่ใน 6–24 ชม. ที่มี mismatch); คุม BP ≤ 185/110 ก่อนทำ; ต่อมาเริ่ม anticoagulant ป้องกันซ้ำ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "NINDS rt-PA Stroke Study",
+      "citation": "The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7.",
+      "doi": "10.1056/NEJM199512143332401",
+      "abstract": {
+       "background": "Thrombolytic therapy for acute ischemic stroke had been approached cautiously because of the risk of intracerebral hemorrhage.",
+       "methods": "Randomized, double-blind, placebo-controlled trial in two parts (part 1: 291 patients; part 2: 333 patients), total 624 patients with ischemic stroke who could be treated within 3 hours of a clearly defined onset. Intravenous alteplase 0.9 mg/kg (maximum 90 mg; 10% bolus, remainder over 60 min) vs placebo. Part 1 outcome: neurologic improvement at 24 h (NIHSS). Part 2 outcome: favorable outcome at 3 months by a global test of four scales (Barthel index, modified Rankin scale, Glasgow outcome scale, NIHSS).",
+       "results": "Part 1: no significant difference in 24-hour improvement. Part 2: patients given alteplase were more likely to have minimal or no disability at 3 months (global odds ratio for favorable outcome 1.7; 95% CI 1.2–2.6). Symptomatic intracerebral hemorrhage within 36 h: 6.4% vs 0.6% (P<0.001). Mortality at 3 months did not differ significantly (about 17% vs 21%).",
+       "conclusions": "Despite an increased incidence of symptomatic intracerebral hemorrhage, treatment with intravenous t-PA within 3 hours of the onset of ischemic stroke improved clinical outcome at 3 months."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "PubMed record 7477192 (title/citation)",
+       "ClinCalc trial summary"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Randomized, double-blind, placebo-controlled trial, 2 parts, multicenter (สหรัฐอเมริกา)"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "สหรัฐอเมริกา หลายศูนย์ (NINDS)",
+        "624 ราย ischemic stroke ที่รักษาได้ภายใน 3 ชม. จาก onset ที่ชัดเจน",
+        "ตัดคนเสี่ยงเลือดออกจำนวนมาก (ICH, BP > 185/110, เพิ่งผ่าตัด, anticoagulant ที่ PT สูง ฯลฯ)"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: IV alteplase 0.9 mg/kg vs placebo",
+        "ตัวแปรตาม: part 1 = NIHSS improvement 24 ชม.; part 2 = favorable outcome 3 เดือน (global test 4 scales)",
+        "Safety: symptomatic ICH, mortality"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Global OR 1.7 (1.2–2.6) ไม่คร่อม 1 → ฟื้นตัวดีกว่ามีนัยสำคัญที่ 3 เดือน",
+        "24 ชม. ไม่ต่างกัน",
+        "sICH 6.4% vs 0.6% → ARI 5.8% → NNH ≈ 17",
+        "Mortality ไม่ต่าง"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT double-blind placebo-controlled, outcome เชิงหน้าที่",
+        "จุดอ่อน: ขนาดเล็ก (624), global test ตีความยาก, ทำในสหรัฐฯ ปี 1995 (ก่อนยุค CTA/thrombectomy)"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ใช้ไม่ได้โดยตรง: ผู้ป่วยรายนี้ last known well 9 ชม. (wake-up stroke) นอก inclusion ≤ 3 ชม.",
+        "ผู้ป่วยมี LVO + penumbra → หลักฐานที่ตรงกว่าคือ thrombectomy trials ใน extended window (DAWN/DEFUSE 3) หรือ MRI-guided thrombolysis (WAKE-UP)",
+        "สอน: ต้องตรวจว่าผู้ป่วยตรง inclusion ของ paper ไหมก่อนนำไปใช้"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7."
+       ]
+      }
+     ]
+    }
    ]
   },
   {

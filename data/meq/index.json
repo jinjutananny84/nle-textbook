@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "note": "Load this first. status: done | in-progress | planned",
   "systems": [
     {
@@ -16,7 +16,10 @@
       "cases": "data/meq/cases/b3.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b3-case-stroke"
+      ]
     },
     {
       "system": "b4",
@@ -25,7 +28,10 @@
       "cases": "data/meq/cases/b4.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b4-case-scabies"
+      ]
     },
     {
       "system": "b5",
@@ -34,7 +40,10 @@
       "cases": "data/meq/cases/b5.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b5-case-gout"
+      ]
     },
     {
       "system": "b6",
@@ -43,7 +52,10 @@
       "cases": "data/meq/cases/b6.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b6-case-asthma"
+      ]
     },
     {
       "system": "b7",
@@ -52,7 +64,10 @@
       "cases": "data/meq/cases/b7.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b7-case-stemi"
+      ]
     },
     {
       "system": "b8",
@@ -61,7 +76,10 @@
       "cases": "data/meq/cases/b8.json",
       "status": "done",
       "trailCount": 4,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b8-case-pancreatitis"
+      ]
     },
     {
       "system": "b9",
@@ -70,7 +88,10 @@
       "cases": "data/meq/cases/b9.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b9-case-aki"
+      ]
     },
     {
       "system": "b10",
@@ -79,7 +100,32 @@
       "cases": "data/meq/cases/b10.json",
       "status": "done",
       "trailCount": 3,
-      "caseCount": 3
+      "caseCount": 3,
+      "examCases": [
+        "b10-case-dka"
+      ]
     }
-  ]
+  ],
+  "examFormat": {
+    "name": "Search × Approach (PLO 12.2)",
+    "stations": [
+      {
+        "n": 1,
+        "key": "search",
+        "minutes": 3
+      },
+      {
+        "n": 2,
+        "key": "lab",
+        "minutes": 3
+      },
+      {
+        "n": 3,
+        "key": "paper",
+        "minutes": 9
+      }
+    ],
+    "guide": "data/meq/search/guide.json",
+    "drills": "data/meq/search/drills.json"
+  }
 }
