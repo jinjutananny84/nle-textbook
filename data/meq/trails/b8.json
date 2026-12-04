@@ -1,0 +1,1136 @@
+{
+ "system": "b8",
+ "systemName": "Gastrointestinal & hepatobiliary",
+ "trails": [
+  {
+   "id": "b8-acute-abdomen",
+   "title": "ปวดท้องเฉียบพลัน",
+   "titleEn": "Acute abdominal pain",
+   "character": {
+    "name": "น้องท้อง 9 ช่อง",
+    "concept": "ท้องเป็นตาราง 9 ช่องเหมือนตู้ล็อกเกอร์ แต่ละช่องมีอวัยวะโผล่หน้า: ขวาบนถุงน้ำดีหินหล่น, กลางบนตับอ่อนไฟลุก, ขวาล่างไส้ติ่งชี้นิ้ว, ซ้ายล่าง diverticulum เป็นกระเป๋า"
+   },
+   "opening": "ชายอายุ 45 ปี ดื่มสุราทุกวัน ปวดท้องกลางลิ้นปี่ร้าวทะลุหลัง อาเจียนหลายครั้ง 12 ชั่วโมง",
+   "history": [
+    "ตำแหน่งเริ่มต้นและการย้าย (รอบสะดือ → RLQ = appendicitis), การร้าว (หลัง = pancreatitis/AAA, ไหล่ขวา = biliary, ขาหนีบ = นิ่ว)",
+    "Onset: ทันทีเป็นวินาที (perforation, vascular, rupture) · ค่อยเป็นค่อยไป (inflammation)",
+    "ลักษณะ: บิดเป็นพัก (colic: นิ่ว ลำไส้อุด) · ตื้อคงที่ (inflammation) · ปวดมากเกินกว่าที่ตรวจพบ (mesenteric ischemia)",
+    "อาการร่วม: ไข้ อาเจียน (ก่อน/หลังปวด) ถ่ายไม่ออก ผายลมไม่ออก ดีซ่าน ปัสสาวะผิดปกติ",
+    "ประจำเดือนล่าสุด เพศสัมพันธ์ ตกขาว (ectopic, PID, ovarian torsion)",
+    "ปัจจัยเสี่ยง: สุรา นิ่ว (pancreatitis) · NSAID/H. pylori (perforated ulcer) · AF (mesenteric emboli) · ผ่าตัดเก่า (adhesion) · ไส้เลื่อน",
+    "ยา: NSAID, steroid, anticoagulant, ยาที่ทำให้ pancreatitis (azathioprine, valproate, didanosine)"
+   ],
+   "pe": [
+    "Vital signs (sepsis/shock), ลักษณะทั่วไป (นอนนิ่ง = peritonitis · ดิ้นไปมา = colic)",
+    "ดู: ท้องอืด แผลผ่าตัด ไส้เลื่อน Cullen/Grey Turner sign",
+    "ฟัง bowel sound (หายไป = ileus/peritonitis · high-pitched = obstruction)",
+    "คลำ: ตำแหน่งกดเจ็บ guarding rebound rigidity, Murphy sign, McBurney, Rovsing/psoas/obturator",
+    "เคาะ: liver dullness หาย (free air), shifting dullness",
+    "PR, ตรวจภายใน (cervical motion tenderness), ตรวจไส้เลื่อนทุกช่อง, ชีพจรขา/ก้อนเต้นในท้อง (AAA)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ท้องแข็งเป็นแผ่นกระดาน + ปวดทันที",
+     "think": "Perforated viscus (peptic ulcer)"
+    },
+    {
+     "sign": "ปวดมากแต่ตรวจท้องนุ่ม + AF/อายุมาก + lactate สูง",
+     "think": "Acute mesenteric ischemia"
+    },
+    {
+     "sign": "หญิงวัยเจริญพันธุ์ปวดท้องน้อย + ช็อก + ขาดประจำเดือน",
+     "think": "Ruptured ectopic pregnancy"
+    },
+    {
+     "sign": "ผู้สูงอายุปวดหลัง/ท้อง + ช็อก + ก้อนเต้น",
+     "think": "Ruptured AAA"
+    },
+    {
+     "sign": "ไข้ + ดีซ่าน + ปวดท้องขวาบน (Charcot) ± สับสน + ช็อก (Reynolds)",
+     "think": "Acute cholangitis"
+    },
+    {
+     "sign": "อาเจียน ท้องอืด ไม่ผายลม ไส้เลื่อนกดไม่กลับ",
+     "think": "Bowel obstruction / strangulation"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Perforated peptic ulcer",
+     "clue": "ปวดทันที board-like rigidity, free air ใต้กะบังลม (CXR ท่ายืน)",
+     "action": "NPO, IV fluid, NG tube, IV PPI, broad-spectrum antibiotic → ผ่าตัด (omental patch)"
+    },
+    {
+     "dx": "Severe acute pancreatitis",
+     "clue": "SIRS ต่อเนื่อง, organ failure > 48 ชม.",
+     "action": "Goal-directed IV fluid (Ringer lactate), ยาแก้ปวด, ให้อาหารทางลำไส้เร็ว, ICU · ไม่ให้ antibiotic ป้องกัน · ERCP ถ้า cholangitis ร่วม"
+    },
+    {
+     "dx": "Acute mesenteric ischemia",
+     "clue": "Pain out of proportion, lactate สูง, AF",
+     "action": "Resuscitate, heparin, CT angiography → revascularization/ตัดลำไส้ที่ตาย"
+    },
+    {
+     "dx": "Ruptured ectopic pregnancy",
+     "clue": "UPT บวก + free fluid + shock",
+     "action": "Resuscitate (2 large-bore IV, crossmatch) → ผ่าตัดด่วน"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Acute pancreatitis",
+     "ruleIn": [
+      "ปวดลิ้นปี่รุนแรงร้าวทะลุหลัง นั่งโน้มตัวไปหน้าดีขึ้น",
+      "สุรา/นิ่วในถุงน้ำดี/TG > 1,000",
+      "อาเจียนมาก"
+     ],
+     "ruleOut": [
+      "Lipase ปกติ",
+      "ท้องแข็งเป็นกระดานทันที + free air (perforation)"
+     ],
+     "tests": [
+      "Lipase/amylase > 3 เท่าค่าปกติ",
+      "Ultrasound RUQ (หานิ่ว)",
+      "LFT, TG, Ca",
+      "CBC, BUN, Cr, glucose, LDH, AST (Ranson/BISAP)",
+      "CT with contrast ถ้าวินิจฉัยไม่ชัด หรือหลัง 72 ชม. ถ้าไม่ดีขึ้น (necrosis)"
+     ],
+     "keyFinding": "2 ใน 3: ปวดท้องลักษณะเฉพาะ + lipase > 3×ULN + imaging เข้าได้",
+     "patho": [
+      "นิ่วอุด ampulla / สุราทำให้น้ำย่อยข้นและ sphincter หดตัว",
+      "Trypsinogen ถูกกระตุ้นเป็น trypsin ภายในตับอ่อน",
+      "Trypsin กระตุ้น enzyme อื่น (elastase, phospholipase, lipase) → autodigestion",
+      "Lipase ย่อยไขมันรอบตับอ่อน → fat necrosis → จับ Ca (saponification)",
+      "Inflammation → capillary leak → third spacing → hypovolemia, SIRS, ARDS"
+     ],
+     "labWhy": "Ca ต่ำจาก saponification (Ca จับกับกรดไขมัน) · Hct/BUN สูงจาก third spacing (hemoconcentration) · glucose สูงจาก islet เสียหาย/stress · ALT > 150 ชี้ว่าเป็นจากนิ่ว",
+     "tx": [
+      "IV crystalloid (Ringer lactate) ปรับตาม urine output/BUN",
+      "ยาแก้ปวด (opioid ใช้ได้)",
+      "ให้อาหารทางปากเร็วเมื่อปวดลดลง",
+      "Gallstone: cholecystectomy ใน admission เดียวกัน · ERCP ถ้ามี cholangitis",
+      "หยุดสุรา · คุม TG"
+     ],
+     "drugs": [
+      "cns-opioids",
+      "gi-ondansetron"
+     ],
+     "refs": [
+      "b8/15",
+      "b8/26",
+      "b8/36"
+     ]
+    },
+    {
+     "dx": "Acute appendicitis",
+     "ruleIn": [
+      "ปวดรอบสะดือแล้วย้ายมา RLQ",
+      "เบื่ออาหาร คลื่นไส้ (หลังปวด)",
+      "ไข้ต่ำ ๆ McBurney tenderness rebound",
+      "Rovsing, psoas, obturator sign"
+     ],
+     "ruleOut": [
+      "อาเจียนก่อนปวด (gastroenteritis)",
+      "ท้องเสียมากเด่น",
+      "UPT บวก (ectopic)"
+     ],
+     "tests": [
+      "CBC: WBC สูง left shift",
+      "UPT ในหญิง, UA",
+      "Alvarado score",
+      "Ultrasound (เด็ก/ตั้งครรภ์) หรือ CT"
+     ],
+     "keyFinding": "Appendix > 6 mm ไม่ยุบ มี periappendiceal fat stranding",
+     "patho": [
+      "ท่อ appendix อุด (fecalith, lymphoid hyperplasia)",
+      "น้ำเมือกคั่ง → ความดันสูง → venous congestion → ischemia → แบคทีเรียบุกรุก",
+      "ปวด visceral (T10) รอบสะดือ → เมื่ออักเสบถึง parietal peritoneum → ปวดตำแหน่ง RLQ ชัด",
+      "เนื้อตาย → perforation (มักหลัง 48–72 ชม.)"
+     ],
+     "labWhy": "ปวดย้ายที่เพราะ visceral afferent ไม่บอกตำแหน่งชัด (midgut → periumbilical) แต่ parietal peritoneum บอกตำแหน่งได้แม่น",
+     "tx": [
+      "NPO, IV fluid, antibiotic (ceftriaxone + metronidazole)",
+      "Appendectomy"
+     ],
+     "drugs": [
+      "ceph3",
+      "metro"
+     ],
+     "refs": [
+      "b8/36",
+      "b8/7"
+     ]
+    },
+    {
+     "dx": "Acute cholecystitis / biliary colic",
+     "ruleIn": [
+      "หญิง อ้วน อายุ 40 (4F)",
+      "ปวด RUQ หลังอาหารมัน ร้าวไหล่ขวา",
+      "Cholecystitis: ปวด > 6 ชม. + ไข้ + Murphy sign"
+     ],
+     "ruleOut": [
+      "ดีซ่านชัด/LFT แบบ obstructive (คิด choledocholithiasis/cholangitis)",
+      "ปวดหายใน 6 ชม. ไม่มีไข้ (biliary colic)"
+     ],
+     "tests": [
+      "Ultrasound: นิ่ว ผนังหนา > 3 mm pericholecystic fluid sonographic Murphy",
+      "CBC, LFT, lipase",
+      "HIDA scan ถ้า ultrasound ไม่ชัด (ไม่เห็นถุงน้ำดี)"
+     ],
+     "keyFinding": "Gallstone + wall thickening + sonographic Murphy sign",
+     "patho": [
+      "Cholesterol supersaturation (estrogen ↑ HMG-CoA, ↓ bile salt) → นิ่ว",
+      "นิ่วอุด cystic duct → ถุงน้ำดีบีบตัวต้านการอุด → colic",
+      "อุดนาน → chemical inflammation (lysolecithin) → ติดเชื้อซ้ำ"
+     ],
+     "labWhy": "Bilirubin มักปกติ เพราะอุดแค่ cystic duct ไม่ใช่ CBD · ปวดร้าวไหล่ขวาเพราะระคาย diaphragm (phrenic C3–5)",
+     "tx": [
+      "NPO, IV fluid, ยาแก้ปวด, antibiotic",
+      "Laparoscopic cholecystectomy ภายใน 72 ชม.",
+      "ผู้ป่วยเสี่ยงสูง: percutaneous cholecystostomy"
+     ],
+     "drugs": [
+      "ceph3",
+      "metro",
+      "cns-nsaids"
+     ],
+     "refs": [
+      "b8/26",
+      "b8/25"
+     ]
+    },
+    {
+     "dx": "Perforated peptic ulcer",
+     "ruleIn": [
+      "ปวดลิ้นปี่ทันทีรุนแรงแล้วกระจายทั่วท้อง",
+      "ประวัติ dyspepsia, NSAID, H. pylori, สูบบุหรี่",
+      "ท้องแข็งเป็นกระดาน liver dullness หาย"
+     ],
+     "ruleOut": [
+      "ไม่มี free air และท้องนุ่ม"
+     ],
+     "tests": [
+      "CXR ท่ายืน: free air ใต้กะบังลม",
+      "CT ถ้าไม่ชัด",
+      "Lipase (แยก pancreatitis — อาจสูงเล็กน้อยได้)"
+     ],
+     "keyFinding": "Pneumoperitoneum",
+     "patho": [
+      "แผลกัดลึกถึง serosa → ทะลุ (มักเป็น anterior duodenum)",
+      "กรด/น้ำย่อยเข้าช่องท้อง → chemical peritonitis → bacterial peritonitis"
+     ],
+     "labWhy": "Posterior duodenal ulcer มักกัด gastroduodenal artery (เลือดออก) แต่ anterior มักทะลุ",
+     "tx": [
+      "Resuscitate, NPO, NG, IV PPI, antibiotic",
+      "ผ่าตัด omental (Graham) patch",
+      "หลังผ่าตัด: H. pylori eradication, หยุด NSAID"
+     ],
+     "drugs": [
+      "gi-ppi",
+      "gi-hpylori-quad"
+     ],
+     "refs": [
+      "b8/12",
+      "b8/13"
+     ]
+    },
+    {
+     "dx": "Bowel obstruction / mesenteric ischemia",
+     "ruleIn": [
+      "Obstruction: ปวดบิด อาเจียน ท้องอืด ไม่ผายลม ผ่าตัดเก่า/ไส้เลื่อน",
+      "Ischemia: อายุมาก AF/atherosclerosis ปวดมากเกินกว่าที่ตรวจ ถ่ายมีเลือด"
+     ],
+     "ruleOut": [
+      "ถ่ายและผายลมได้ปกติ ไม่ท้องอืด"
+     ],
+     "tests": [
+      "Plain abdomen: dilated loops, air-fluid level, step-ladder",
+      "CT abdomen (หาจุดอุด, closed loop, pneumatosis)",
+      "Lactate, electrolyte"
+     ],
+     "keyFinding": "Transition point บน CT · ischemia: lactate สูง + CT angiography อุดตัน",
+     "patho": [
+      "Obstruction → ลำไส้โป่งเหนือจุดอุด → แบคทีเรียเพิ่ม/น้ำคั่ง → อาเจียน ขาดน้ำ",
+      "Strangulation → venous congestion → ischemia → perforation",
+      "Mesenteric: emboli จาก AF มักอุด SMA"
+     ],
+     "labWhy": "Metabolic alkalosis + K ต่ำ จากการอาเจียน (high obstruction) · lactate สูงเมื่อลำไส้ขาดเลือด",
+     "tx": [
+      "Drip and suck: NPO, NG decompression, IV fluid, แก้ electrolyte",
+      "ผ่าตัดเมื่อ strangulation/ไม่ดีขึ้น",
+      "Ischemia: heparin + revascularization"
+     ],
+     "drugs": [],
+     "refs": [
+      "b8/5",
+      "b8/2",
+      "b8/36"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "CBC, electrolyte, BUN/Cr, glucose",
+     "when": "ทุกราย",
+     "result": "WBC สูง = inflammation · Hct สูง = hemoconcentration · K ต่ำ/alkalosis = อาเจียน"
+    },
+    {
+     "test": "Lipase",
+     "when": "ปวดลิ้นปี่/ร้าวหลัง",
+     "result": "> 3×ULN = pancreatitis"
+    },
+    {
+     "test": "LFT",
+     "when": "ปวด RUQ/ดีซ่าน",
+     "result": "Obstructive pattern (ALP, GGT, direct bilirubin สูง) = CBD stone"
+    },
+    {
+     "test": "UPT",
+     "when": "หญิงวัยเจริญพันธุ์ทุกราย",
+     "result": "บวก = คิด ectopic ก่อน"
+    },
+    {
+     "test": "UA",
+     "when": "ปวดสีข้าง/ท้องน้อย",
+     "result": "RBC = นิ่ว · pyuria = UTI"
+    },
+    {
+     "test": "CXR ท่ายืน / plain abdomen",
+     "when": "สงสัย perforation/obstruction",
+     "result": "Free air · air-fluid level"
+    },
+    {
+     "test": "Ultrasound",
+     "when": "RUQ, ตั้งครรภ์, เด็ก, gynecologic",
+     "result": "นิ่ว cholecystitis, free fluid, appendix"
+    },
+    {
+     "test": "CT abdomen",
+     "when": "วินิจฉัยไม่ชัด/ผู้สูงอายุ/ซับซ้อน",
+     "result": "แม่นยำสูงสำหรับเกือบทุกสาเหตุ"
+    },
+    {
+     "test": "Lactate",
+     "when": "สงสัย ischemia/sepsis",
+     "result": "สูง = hypoperfusion"
+    }
+   ],
+   "examTips": [
+    "เขียน DDx ตามตำแหน่ง (9 ช่อง) และให้เหตุผลจากการร้าว/onset",
+    "ห้ามลืม UPT ในหญิงวัยเจริญพันธุ์และ ECG ในผู้สูงอายุปวดลิ้นปี่ (inferior MI)",
+    "อธิบายปวดย้ายที่ของ appendicitis ด้วย visceral vs parietal pain",
+    "Pancreatitis: อธิบาย Ca ต่ำ, Hct สูง และเขียนการรักษาด้วยสารน้ำเป็นหลัก",
+    "เขียนการรักษาเบื้องต้นแบบ NPO, IV fluid, ยาแก้ปวด, antibiotic, ปรึกษาศัลย์"
+   ]
+  },
+  {
+   "id": "b8-gi-bleed",
+   "title": "อาเจียนเป็นเลือด / ถ่ายดำ / ถ่ายเป็นเลือด",
+   "titleEn": "GI bleeding",
+   "character": {
+    "name": "น้องท่อสายยางรั่ว",
+    "concept": "สายยางยาวมีหัวเป็น Treitz ligament กั้นกลาง: ฝั่งบนรั่วเป็นกาแฟ (coffee ground) และยางมะตอยดำ (melena) ฝั่งล่างรั่วเป็นน้ำแดงสด มีเส้นเลือดขดเป็นงูที่หลอดอาหาร (varices)"
+   },
+   "opening": "ชายอายุ 60 ปี ปวดเข่ากินยาแก้ปวดประจำ ถ่ายดำเหลว 2 ครั้ง หน้ามืดเป็นลม",
+   "history": [
+    "ลักษณะเลือด: อาเจียนเลือดสด/coffee ground · ถ่ายดำเหนียวกลิ่นเหม็น (melena: UGIB) · ถ่ายเลือดสด (hematochezia: LGIB หรือ UGIB เร็วมาก)",
+    "ปริมาณ ความถี่ อาการ hypovolemia (หน้ามืด ใจสั่น เป็นลม)",
+    "Peptic ulcer: ปวดลิ้นปี่ NSAID/aspirin/steroid H. pylori",
+    "Varices: สุรา ตับแข็ง HBV/HCV ท้องโต ดีซ่าน",
+    "Mallory–Weiss: อาเจียนรุนแรงหลายครั้งก่อนมีเลือด",
+    "มะเร็ง: น้ำหนักลด กลืนลำบาก เบื่ออาหาร เปลี่ยนนิสัยการขับถ่าย",
+    "LGIB: diverticulosis (ผู้สูงอายุ ไม่ปวด), angiodysplasia, hemorrhoid (เลือดหยดตามหลังอุจจาระ), IBD (ท้องเสีย มูกเลือด), ischemic colitis",
+    "ยา: anticoagulant, antiplatelet, iron/bismuth (อุจจาระดำแต่ไม่ใช่เลือด)"
+   ],
+   "pe": [
+    "Vital signs + postural change, shock index (HR/SBP > 1)",
+    "Pallor, conjunctiva",
+    "Stigmata of chronic liver disease: jaundice, spider nevi, palmar erythema, gynecomastia, ascites, splenomegaly, caput medusae, asterixis",
+    "ตรวจท้อง: กดเจ็บลิ้นปี่, ก้อน",
+    "PR: ลักษณะอุจจาระ (melena/เลือดสด), hemorrhoid, ก้อน"
+   ],
+   "redFlags": [
+    {
+     "sign": "Shock (HR > 100, SBP < 100), postural drop",
+     "think": "เสียเลือดมาก ต้อง resuscitate ก่อน endoscopy"
+    },
+    {
+     "sign": "Glasgow–Blatchford score สูง / Rockall สูง",
+     "think": "เสี่ยงต้องการ intervention/เสียชีวิต"
+    },
+    {
+     "sign": "อาเจียนเลือดสดปริมาณมากในคนตับแข็ง",
+     "think": "Variceal bleeding"
+    },
+    {
+     "sign": "Hematochezia + shock",
+     "think": "UGIB ที่เลือดออกเร็วมากได้ (ทำ EGD ก่อน)"
+    },
+    {
+     "sign": "ซึม asterixis หลังเลือดออก",
+     "think": "Hepatic encephalopathy (เลือดเป็น protein load)"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Hypovolemic shock จาก UGIB",
+     "clue": "BP ต่ำ HR เร็ว",
+     "action": "ABC, 2 large-bore IV, crystalloid, crossmatch · PRC เป้า Hb 7–8 (restrictive; 8–9 ถ้า CAD) · IV PPI · endoscopy ภายใน 24 ชม. (หลัง resuscitate)"
+    },
+    {
+     "dx": "Acute variceal bleeding",
+     "clue": "ตับแข็ง + อาเจียนเลือดสดมาก",
+     "action": "Resuscitate (ระวังให้เลือด/น้ำมากเกินดัน portal pressure) · octreotide/terlipressin · ceftriaxone ป้องกัน SBP · EGD + band ligation ภายใน 12 ชม. · Sengstaken–Blakemore/TIPS ถ้าไม่หยุด · ป้องกัน HE ด้วย lactulose"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Peptic ulcer bleeding",
+     "ruleIn": [
+      "NSAID/aspirin, H. pylori",
+      "ปวดลิ้นปี่ (DU ปวดตอนหิว ดีขึ้นเมื่อกิน · GU ปวดหลังกิน)",
+      "Melena/coffee ground"
+     ],
+     "ruleOut": [
+      "Stigmata ตับแข็ง (คิด varices)",
+      "อาเจียนรุนแรงนำมาก่อน (Mallory–Weiss)"
+     ],
+     "tests": [
+      "CBC (Hb ช่วงแรกอาจปกติ), BUN สูง",
+      "Coagulation, crossmatch",
+      "EGD ภายใน 24 ชม.: Forrest classification",
+      "H. pylori: biopsy urease test, histology (ระหว่าง EGD)"
+     ],
+     "keyFinding": "Ulcer บน EGD · Forrest Ia/Ib (active), IIa (visible vessel) = high risk ต้อง endoscopic hemostasis",
+     "patho": [
+      "สมดุลเสีย: กรด/pepsin > mucosal defense (mucus, HCO3, PG, blood flow)",
+      "NSAID ยับยั้ง COX-1 → PG ลด → mucus/HCO3/blood flow ลด",
+      "H. pylori: urease สร้าง ammonia, ทำลาย mucosa · antrum → ยับยั้ง somatostatin → gastrin สูง → กรดสูง (DU)",
+      "แผลกัดถึง artery (posterior DU → gastroduodenal artery) → เลือดออก",
+      "เลือดถูกย่อยโดยกรด → hematin สีดำ (coffee ground/melena)"
+     ],
+     "labWhy": "BUN สูงขณะ Cr ปกติ เพราะเลือดถูกย่อยดูดซึมเป็นโปรตีน + hypovolemia · Hb แรกเข้าอาจยังปกติเพราะยังไม่มี hemodilution",
+     "tx": [
+      "Resuscitate + IV PPI (high dose bolus + infusion) ก่อน EGD",
+      "Endoscopic therapy: epinephrine injection + thermal/clip",
+      "หลังหยุด: PPI oral 8 สัปดาห์",
+      "H. pylori eradication (clarithromycin triple/bismuth quadruple) + ตรวจยืนยันการกำจัด",
+      "หยุด NSAID หรือใช้ COX-2 + PPI"
+     ],
+     "drugs": [
+      "gi-ppi",
+      "gi-hpylori-quad",
+      "b-gi-ulcer-bleed",
+      "gi-misoprostol"
+     ],
+     "refs": [
+      "b8/12",
+      "b8/13",
+      "b8/16"
+     ]
+    },
+    {
+     "dx": "Esophageal varices (portal hypertension)",
+     "ruleIn": [
+      "สุรา/HBV/HCV ตับแข็ง",
+      "อาเจียนเลือดสดปริมาณมาก",
+      "Stigmata of CLD, ascites, splenomegaly"
+     ],
+     "ruleOut": [
+      "ไม่มีโรคตับ"
+     ],
+     "tests": [
+      "EGD: varices + red wale sign",
+      "CBC (platelet ต่ำจาก hypersplenism), PT/INR, albumin, bilirubin (Child–Pugh)",
+      "Ultrasound ตับ"
+     ],
+     "keyFinding": "Bleeding varices บน EGD",
+     "patho": [
+      "Cirrhosis → ความต้านทานในตับสูง → portal HT (HVPG > 10–12)",
+      "เลือดหา collateral: left gastric vein → esophageal veins (portosystemic anastomosis)",
+      "Varices ผนังบาง ความดันสูง → แตก"
+     ],
+     "labWhy": "Platelet ต่ำจาก hypersplenism + TPO ลด · INR สูง/albumin ต่ำจากตับสร้างไม่ได้",
+     "tx": [
+      "Octreotide/terlipressin (ลด splanchnic flow)",
+      "EBL",
+      "Ceftriaxone ป้องกันติดเชื้อ",
+      "Lactulose",
+      "Secondary prophylaxis: non-selective β-blocker (propranolol/carvedilol) + EBL ซ้ำ",
+      "TIPS ถ้าเลือดออกซ้ำ"
+     ],
+     "drugs": [
+      "gi-variceal",
+      "gi-variceal-team",
+      "b-cirrhosis-portal",
+      "gi-he-lactulose",
+      "ceph3"
+     ],
+     "refs": [
+      "b8/29",
+      "b8/4",
+      "b8/16"
+     ]
+    },
+    {
+     "dx": "Mallory–Weiss tear",
+     "ruleIn": [
+      "อาเจียนรุนแรงหลายครั้งก่อนมีเลือด (สุรา, hyperemesis)",
+      "เลือดออกไม่มาก มักหยุดเอง"
+     ],
+     "ruleOut": [
+      "เจ็บอกรุนแรง + emphysema ใต้ผิวหนัง (Boerhaave = transmural rupture)"
+     ],
+     "tests": [
+      "EGD: linear tear ที่ GE junction"
+     ],
+     "keyFinding": "Mucosal tear ที่ GE junction",
+     "patho": [
+      "ความดันในกระเพาะสูงทันทีขณะอาเจียน → mucosa ฉีก (ไม่ทะลุ)"
+     ],
+     "labWhy": "Boerhaave ต่างกันคือทะลุทุกชั้น → mediastinitis, Hamman crunch",
+     "tx": [
+      "Supportive + PPI + antiemetic",
+      "Endoscopic hemostasis ถ้ายังออก"
+     ],
+     "drugs": [
+      "gi-ppi",
+      "gi-ondansetron"
+     ],
+     "refs": [
+      "b8/16",
+      "b8/8"
+     ]
+    },
+    {
+     "dx": "Lower GI bleeding (diverticular, angiodysplasia, colorectal cancer, IBD, hemorrhoid)",
+     "ruleIn": [
+      "Hematochezia",
+      "Diverticular: ผู้สูงอายุ ไม่ปวด ปริมาณมาก (มักด้านขวา)",
+      "CRC: >50 ปี เปลี่ยนนิสัยการขับถ่าย iron deficiency",
+      "Hemorrhoid: เลือดสดหยดหลังอุจจาระ"
+     ],
+     "ruleOut": [
+      "Melena + BUN:Cr สูง (คิด UGIB)",
+      "Shock ร่วม hematochezia (EGD ก่อน)"
+     ],
+     "tests": [
+      "Colonoscopy (หลังเตรียมลำไส้)",
+      "CT angiography ถ้าเลือดออกเร็ว",
+      "CBC, iron study"
+     ],
+     "keyFinding": "แหล่งเลือดออกบน colonoscopy/CTA",
+     "patho": [
+      "Diverticulum: ผนังอ่อนที่ vasa recta แทงผ่าน → vasa recta ถูกยืดและแตก",
+      "Angiodysplasia: เส้นเลือดขยายผิดปกติ (สัมพันธ์ aortic stenosis — Heyde)"
+     ],
+     "labWhy": "CRC ด้านขวามักมาด้วย iron deficiency anemia (เลือดออกช้า ๆ) ส่วนด้านซ้ายมาด้วยอุจจาระเล็กลง/อุดตัน",
+     "tx": [
+      "Resuscitate",
+      "Colonoscopic hemostasis / embolization / ผ่าตัด",
+      "รักษาตามสาเหตุ"
+     ],
+     "drugs": [
+      "heme-iron",
+      "gi-ibd"
+     ],
+     "refs": [
+      "b8/16",
+      "b8/22"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "CBC, BUN/Cr, coagulation, LFT, crossmatch",
+     "when": "ทุกราย",
+     "result": "Hb (ซ้ำทุก 4–6 ชม.) · BUN:Cr > 30 ชี้ UGIB · INR/platelet ผิดปกติ = CLD"
+    },
+    {
+     "test": "Glasgow–Blatchford score",
+     "when": "ก่อน endoscopy",
+     "result": "0–1 = เสี่ยงต่ำ OPD ได้ · สูง = admit/ต้อง intervention"
+    },
+    {
+     "test": "EGD",
+     "when": "UGIB ภายใน 24 ชม. (varices ภายใน 12 ชม.)",
+     "result": "หาแหล่ง + รักษาทันที"
+    },
+    {
+     "test": "H. pylori testing",
+     "when": "Peptic ulcer ทุกราย",
+     "result": "บวก = eradicate"
+    },
+    {
+     "test": "Colonoscopy / CT angiography",
+     "when": "LGIB",
+     "result": "หาแหล่ง"
+    },
+    {
+     "test": "Iron study",
+     "when": "Occult bleeding/anemia",
+     "result": "Ferritin ต่ำ = iron deficiency"
+    }
+   ],
+   "examTips": [
+    "เขียน resuscitation ก่อนการส่องกล้องเสมอ (ABC, IV, เลือด, PPI)",
+    "แยก UGIB กับ LGIB ด้วยลักษณะเลือด BUN:Cr และ NG aspirate",
+    "Variceal bleeding มีชุดยาเฉพาะ: vasoactive + antibiotic + EBL + lactulose",
+    "อธิบาย melena (hematin) และ BUN สูงใน UGIB",
+    "ระยะยาว: H. pylori eradication + หยุด NSAID · β-blocker ใน varices"
+   ]
+  },
+  {
+   "id": "b8-jaundice",
+   "title": "ตัวเหลืองตาเหลือง",
+   "titleEn": "Jaundice",
+   "character": {
+    "name": "น้องบิลิรูบินจราจร",
+    "concept": "บิลิรูบินเป็นรถสีเหลืองวิ่ง 3 ด่าน: ก่อนตับ (โรงงานเม็ดเลือดแตก) ในตับ (ด่าน conjugate ปิด) หลังตับ (ท่อน้ำดีมีหินขวาง → อุจจาระสีซีด ปัสสาวะสีชา)"
+   },
+   "opening": "หญิงอายุ 52 ปี ไข้หนาวสั่น ปวดท้องขวาบน ตัวเหลืองตาเหลือง 2 วัน ปัสสาวะสีชา",
+   "history": [
+    "เริ่มเมื่อไร เร็ว/ช้า · ปัสสาวะสีชา (conjugated) · อุจจาระสีซีด (obstruction) · คัน (cholestasis)",
+    "ปวดท้อง RUQ + ไข้ (cholangitis) · ไม่ปวด + น้ำหนักลด (มะเร็ง head of pancreas/cholangiocarcinoma: Courvoisier)",
+    "Hepatitis: เบื่ออาหาร คลื่นไส้ เพลียนำมาก่อน · เพศสัมพันธ์ เข็ม สัก ให้เลือด (HBV/HCV) · อาหารดิบ (HAV/HEV)",
+    "สุรา ปริมาณ ระยะเวลา",
+    "ยา/สมุนไพร: paracetamol, TB drugs, ยาต้านไทรอยด์, amoxicillin-clavulanate, statin",
+    "Hemolysis: ซีด ปัสสาวะสีโค้ก หลังกินถั่วปากอ้า/ยา (G6PD), ประวัติครอบครัว thalassemia",
+    "Gilbert: เหลืองเล็กน้อยเวลาอดอาหาร/ป่วย",
+    "พยาธิใบไม้ตับ (ปลาดิบ อีสาน) → cholangiocarcinoma"
+   ],
+   "pe": [
+    "Vital signs (sepsis), สติ (Reynolds pentad, HE)",
+    "ความเหลืองของ sclera, ซีด (hemolysis), รอยเกา",
+    "Stigmata of CLD, asterixis, ascites",
+    "ตับ: โต กดเจ็บ (hepatitis, abscess) ผิวขรุขระ (มะเร็ง) · Murphy sign · คลำถุงน้ำดีได้ไม่เจ็บ (Courvoisier)",
+    "ม้ามโต (hemolysis, portal HT)",
+    "Kayser–Fleischer ring (Wilson), ต่อมน้ำเหลือง supraclavicular ซ้าย (Virchow)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ไข้ + ดีซ่าน + ปวด RUQ ± สับสน + BP ต่ำ",
+     "think": "Acute cholangitis (Reynolds = suppurative) ต้องระบายท่อด่วน"
+    },
+    {
+     "sign": "ดีซ่าน + INR > 1.5 + encephalopathy ในคนไม่มีโรคตับเดิม",
+     "think": "Acute liver failure (เช่น paracetamol overdose)"
+    },
+    {
+     "sign": "ดีซ่านไม่ปวด น้ำหนักลด คลำถุงน้ำดีได้",
+     "think": "มะเร็งอุดท่อน้ำดีส่วนปลาย (pancreatic head)"
+    },
+    {
+     "sign": "ดีซ่าน + ซีดเร็ว + ปัสสาวะสีโค้ก",
+     "think": "Acute hemolysis (G6PD)"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Acute (suppurative) cholangitis",
+     "clue": "Charcot triad ± สับสน shock",
+     "action": "Hemoculture → IV antibiotic (ceftriaxone + metronidazole หรือ piperacillin-tazobactam) + IV fluid → biliary drainage (ERCP) ภายใน 24–48 ชม. หรือด่วนถ้า severe"
+    },
+    {
+     "dx": "Paracetamol overdose / acute liver failure",
+     "clue": "กินยาเกินขนาด, AST/ALT สูงหลายพัน, INR สูง",
+     "action": "N-acetylcysteine (ใช้ Rumack–Matthew nomogram ที่ 4 ชม.) · ส่งต่อศูนย์ปลูกถ่ายตับ"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Choledocholithiasis / acute cholangitis",
+     "ruleIn": [
+      "ประวัตินิ่ว",
+      "Charcot triad: ไข้ ดีซ่าน ปวด RUQ",
+      "ปัสสาวะสีชา อุจจาระซีด คัน"
+     ],
+     "ruleOut": [
+      "Indirect bilirubin เด่น (hemolysis/Gilbert)",
+      "AST/ALT สูงหลายพันโดย ALP ไม่สูง (hepatitis)"
+     ],
+     "tests": [
+      "LFT: direct bilirubin, ALP, GGT สูง (cholestatic)",
+      "CBC, hemoculture",
+      "Ultrasound: CBD > 6 mm, นิ่ว",
+      "MRCP / EUS ถ้า ultrasound ไม่ชัด",
+      "ERCP (วินิจฉัย + รักษา)"
+     ],
+     "keyFinding": "Cholestatic LFT + CBD dilated + นิ่วใน CBD",
+     "patho": [
+      "นิ่วจากถุงน้ำดีหลุดลง CBD (หรือ primary pigment stone จากการติดเชื้อ/พยาธิ)",
+      "อุดท่อ → bile stasis → แบคทีเรียจากลำไส้ (E. coli, Klebsiella, Enterococcus) เพิ่มจำนวน",
+      "ความดันในท่อสูง → เชื้อเข้ากระแสเลือด (cholangiovenous reflux) → sepsis",
+      "Conjugated bilirubin ไหลย้อนเข้ากระแสเลือด → ปัสสาวะสีชา · ไม่ถึงลำไส้ → อุจจาระซีด · bile salt คั่ง → คัน"
+     ],
+     "labWhy": "Direct bilirubin สูงเพราะตับ conjugate ได้แต่ขับออกไม่ได้ · ALP/GGT สูงจากเซลล์ท่อน้ำดีถูกกระตุ้น · urine urobilinogen ลดเพราะ bilirubin ไม่ถึงลำไส้ · INR อาจสูงจากดูด vit K ไม่ได้ (แก้ด้วย vit K IV)",
+     "tx": [
+      "IV antibiotic + fluid",
+      "ERCP + sphincterotomy + stone extraction (หรือ PTBD)",
+      "Vitamin K ถ้า INR สูง",
+      "ภายหลัง: cholecystectomy"
+     ],
+     "drugs": [
+      "ceph3",
+      "metro",
+      "gi-bile"
+     ],
+     "refs": [
+      "b8/26",
+      "b8/25",
+      "b8/27"
+     ]
+    },
+    {
+     "dx": "Acute viral hepatitis (HAV, HBV, HEV)",
+     "ruleIn": [
+      "Prodrome: เพลีย เบื่ออาหาร คลื่นไส้ ไข้ต่ำ ก่อนเหลือง",
+      "ปัจจัยเสี่ยงตามชนิด",
+      "ตับโตกดเจ็บ"
+     ],
+     "ruleOut": [
+      "ALP เด่นมาก + CBD โป่ง (obstruction)"
+     ],
+     "tests": [
+      "AST/ALT สูงมาก (> 1,000) มากกว่า ALP",
+      "Anti-HAV IgM, HBsAg, anti-HBc IgM, anti-HCV, anti-HEV IgM",
+      "PT/INR (บอกความรุนแรง)"
+     ],
+     "keyFinding": "Hepatocellular pattern + serology บวก (acute HBV: HBsAg + anti-HBc IgM)",
+     "patho": [
+      "ไวรัสไม่ค่อยทำลายเซลล์ตรง ๆ แต่ CD8 T-cell ฆ่าเซลล์ที่ติดเชื้อ",
+      "Hepatocyte ตาย → AST/ALT รั่ว · conjugation/excretion ลด → bilirubin ทั้งสองแบบสูง"
+     ],
+     "labWhy": "ALT > AST ใน viral hepatitis (ALT อยู่ใน cytosol ของตับเป็นหลัก) · AST:ALT > 2 ชี้ alcohol · window period ของ HBV มีแค่ anti-HBc IgM",
+     "tx": [
+      "Supportive ส่วนใหญ่หายเอง",
+      "Acute liver failure: ส่งต่อ",
+      "HBV เรื้อรัง: tenofovir/entecavir ตามข้อบ่งชี้",
+      "ป้องกัน: วัคซีน HAV/HBV"
+     ],
+     "drugs": [
+      "viral",
+      "hiv-art"
+     ],
+     "refs": [
+      "b8/28",
+      "b8/27"
+     ]
+    },
+    {
+     "dx": "Alcoholic hepatitis / cirrhosis",
+     "ruleIn": [
+      "ดื่มสุราหนักนาน",
+      "ไข้ ตับโตกดเจ็บ ดีซ่าน",
+      "Stigmata of CLD"
+     ],
+     "ruleOut": [
+      "ไม่ดื่มสุรา"
+     ],
+     "tests": [
+      "AST:ALT > 2 (AST มักไม่เกิน 300–500)",
+      "GGT สูง, MCV สูง",
+      "Maddrey discriminant function (บอกความรุนแรง)",
+      "Ultrasound"
+     ],
+     "keyFinding": "AST:ALT > 2 + GGT สูง · histo: Mallory body, ballooning, neutrophil",
+     "patho": [
+      "Alcohol → NADH/NAD สูง → fatty liver",
+      "Acetaldehyde เป็นพิษ + ROS → inflammation → fibrosis (stellate cell)"
+     ],
+     "labWhy": "AST สูงกว่าเพราะ alcohol ทำลาย mitochondria (mAST) และขาด pyridoxal phosphate ซึ่ง ALT ต้องใช้มากกว่า",
+     "tx": [
+      "หยุดสุรา, thiamine, โภชนาการ",
+      "Severe (Maddrey ≥ 32): prednisolone",
+      "Cirrhosis: ป้องกัน varices/SBP/HE"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "gi-he-lactulose"
+     ],
+     "refs": [
+      "b8/29",
+      "b8/30",
+      "b8/27"
+     ]
+    },
+    {
+     "dx": "Hemolysis / Gilbert (pre-hepatic, unconjugated)",
+     "ruleIn": [
+      "ซีด ม้ามโต ปัสสาวะสีโค้ก (intravascular)",
+      "G6PD หลังยา/ถั่วปากอ้า/ติดเชื้อ",
+      "Gilbert: เหลืองเล็กน้อยเวลาอด/ป่วย LFT อื่นปกติ"
+     ],
+     "ruleOut": [
+      "Direct bilirubin เด่น, ALP สูง"
+     ],
+     "tests": [
+      "Indirect bilirubin สูง",
+      "CBC, reticulocyte สูง, LDH สูง, haptoglobin ต่ำ",
+      "PBS: bite/blister cell (G6PD), spherocyte",
+      "Urine: urobilinogen สูง, ไม่มี bilirubin"
+     ],
+     "keyFinding": "Unconjugated hyperbilirubinemia + reticulocytosis + haptoglobin ต่ำ",
+     "patho": [
+      "RBC แตกมาก → heme → biliverdin → unconjugated bilirubin เกินความสามารถ conjugate",
+      "Gilbert: UGT1A1 ลดลงเล็กน้อย"
+     ],
+     "labWhy": "ไม่มี bilirubin ในปัสสาวะ (acholuric jaundice) เพราะ unconjugated จับ albumin ละลายน้ำไม่ได้ · urobilinogen ในปัสสาวะสูงเพราะ bilirubin ถึงลำไส้มาก",
+     "tx": [
+      "G6PD: หยุดสิ่งกระตุ้น ให้เลือดถ้าซีดมาก",
+      "Gilbert: ไม่ต้องรักษา"
+     ],
+     "drugs": [
+      "g6pd-traps"
+     ],
+     "refs": [
+      "b8/25"
+     ]
+    },
+    {
+     "dx": "Malignant obstruction (pancreatic head, cholangiocarcinoma)",
+     "ruleIn": [
+      "ดีซ่านไม่ปวด ค่อยเป็นค่อยไป น้ำหนักลด",
+      "คลำถุงน้ำดีได้ไม่เจ็บ (Courvoisier)",
+      "พยาธิใบไม้ตับ (Opisthorchis) → cholangiocarcinoma"
+     ],
+     "ruleOut": [
+      "ปวดเฉียบพลัน + ไข้ + นิ่ว"
+     ],
+     "tests": [
+      "CT pancreas protocol / MRCP",
+      "CA 19-9",
+      "EUS + biopsy"
+     ],
+     "keyFinding": "Double duct sign (CBD + pancreatic duct โป่ง)",
+     "patho": [
+      "ก้อนกดท่อน้ำดีส่วนปลายช้า ๆ → ถุงน้ำดีโป่งได้เพราะผนังยังปกติ (ต่างจากนิ่วที่ถุงน้ำดีอักเสบเรื้อรัง/ฝ่อ)"
+     ],
+     "labWhy": "Courvoisier law: ถุงน้ำดีคลำได้ไม่เจ็บ + ดีซ่าน = ไม่น่าใช่นิ่ว",
+     "tx": [
+      "Whipple ถ้าผ่าตัดได้",
+      "Biliary stent เพื่อลดเหลือง",
+      "Chemo/palliative"
+     ],
+     "drugs": [],
+     "refs": [
+      "b8/31",
+      "b8/24"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Total + direct bilirubin",
+     "when": "ทุกราย",
+     "result": "Indirect เด่น = pre-hepatic/Gilbert · direct เด่น = hepatic/post-hepatic"
+    },
+    {
+     "test": "AST, ALT, ALP, GGT",
+     "when": "ทุกราย",
+     "result": "AST/ALT เด่น = hepatocellular · ALP/GGT เด่น = cholestatic"
+    },
+    {
+     "test": "Albumin, PT/INR",
+     "when": "ทุกราย",
+     "result": "บอก synthetic function (INR แก้ด้วย vit K ได้ = cholestasis)"
+    },
+    {
+     "test": "CBC, reticulocyte, LDH, haptoglobin, PBS",
+     "when": "Indirect bilirubin เด่น/ซีด",
+     "result": "Hemolysis"
+    },
+    {
+     "test": "Ultrasound RUQ",
+     "when": "Direct เด่น (ทำก่อน)",
+     "result": "ท่อโป่ง = extrahepatic obstruction · ไม่โป่ง = intrahepatic"
+    },
+    {
+     "test": "MRCP / ERCP / CT",
+     "when": "ท่อโป่งหาสาเหตุ",
+     "result": "นิ่ว ก้อน stricture"
+    },
+    {
+     "test": "Viral serology (HAV IgM, HBsAg, anti-HBc IgM, anti-HCV)",
+     "when": "Hepatocellular pattern",
+     "result": "ชนิดไวรัส"
+    },
+    {
+     "test": "Paracetamol level, ceruloplasmin, autoimmune markers",
+     "when": "ตามประวัติ",
+     "result": "สาเหตุอื่นของตับอักเสบ"
+    }
+   ],
+   "examTips": [
+    "เริ่มคำตอบด้วยการแบ่ง pre-hepatic / hepatic / post-hepatic และบอกผลแลปที่ต่างกัน",
+    "อธิบายปัสสาวะสีชา อุจจาระซีด คัน ด้วยเส้นทาง bilirubin และ bile salt",
+    "Cholangitis: เขียน Charcot/Reynolds และย้ำว่ายาอย่างเดียวไม่พอต้องระบายท่อ",
+    "แปล HBV serology ให้ครบ (HBsAg, anti-HBs, anti-HBc IgM/IgG, HBeAg)",
+    "AST:ALT > 2 = alcohol · ALT > AST = viral"
+   ]
+  },
+  {
+   "id": "b8-diarrhea",
+   "title": "ท้องเสีย",
+   "titleEn": "Diarrhea",
+   "character": {
+    "name": "น้องไส้ปั๊มน้ำ",
+    "concept": "ลำไส้เป็นท่อมีปั๊ม 2 แบบ: ปั๊มน้ำทะลัก (secretory: cholera น้ำซาวข้าว) กับท่อโดนเชื้อเจาะมีเลือด (invasive: Shigella มูกเลือด) ถือนาฬิกาบอกเวลาฟักตัว"
+   },
+   "opening": "ชายอายุ 30 ปี ถ่ายเป็นน้ำ 10 ครั้ง ปวดบิดท้อง ไข้ หลังกินอาหารงานเลี้ยงเมื่อวาน",
+   "history": [
+    "ระยะเวลา: acute < 2 สัปดาห์ · persistent 2–4 · chronic > 4 สัปดาห์",
+    "ลักษณะ: น้ำมาก (small bowel/secretory) · มูกเลือดปริมาณน้อยบ่อย ปวดเบ่ง (colon/invasive) · เป็นมันลอยน้ำ (malabsorption) · น้ำซาวข้าว (cholera)",
+    "เวลาฟักตัวหลังกินอาหาร: 1–6 ชม. (S. aureus, B. cereus — preformed toxin) · 8–16 ชม. (C. perfringens) · > 16 ชม. (Salmonella, Campylobacter, E. coli, Vibrio)",
+    "อาหาร: ข้าวผัดค้าง (B. cereus), อาหารทะเลดิบ (V. parahaemolyticus), ไก่/ไข่ (Salmonella, Campylobacter), สลัด ขนมครีม (S. aureus)",
+    "ภาวะขาดน้ำ: กระหายน้ำ ปัสสาวะน้อย หน้ามืด",
+    "Antibiotic/นอน รพ. (C. difficile), เดินทาง (ETEC), HIV",
+    "Chronic: น้ำหนักลด ถ่ายกลางคืน (organic) · ยา · ประวัติครอบครัว IBD/มะเร็ง · นม (lactose) · ข้าวสาลี (celiac)"
+   ],
+   "pe": [
+    "Vital signs, น้ำหนัก, ภาวะขาดน้ำ (mild/moderate/severe)",
+    "ตรวจท้อง: กดเจ็บ distension peritonism",
+    "PR: เลือด มูก",
+    "Extraintestinal ของ IBD: แผลในปาก ข้ออักเสบ erythema nodosum uveitis",
+    "Thyroid (hyperthyroid), ผื่น dermatitis herpetiformis (celiac)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ขาดน้ำรุนแรง: ซึม ชีพจรเบาเร็ว BP ต่ำ ปัสสาวะไม่ออก",
+     "think": "Hypovolemic shock (cholera)"
+    },
+    {
+     "sign": "ไข้สูง ถ่ายมูกเลือด ปวดท้องมาก",
+     "think": "Invasive dysentery (Shigella, Campylobacter, EHEC, amoeba)"
+    },
+    {
+     "sign": "ถ่ายเป็นเลือดแล้วซีด เกล็ดเลือดต่ำ ไตวาย ในเด็ก",
+     "think": "HUS จาก EHEC O157:H7 (ห้าม antibiotic)"
+    },
+    {
+     "sign": "ท้องเสียหลังได้ antibiotic + ไข้ WBC สูง ท้องอืด",
+     "think": "C. difficile colitis / toxic megacolon"
+    },
+    {
+     "sign": "อายุ > 50 น้ำหนักลด เลือดปน ซีด",
+     "think": "Colorectal cancer"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Severe dehydration (cholera)",
+     "clue": "ถ่ายน้ำซาวข้าวปริมาณมาก ช็อก",
+     "action": "IV Ringer lactate 100 mL/kg (30 mL/kg ใน 30 นาที–1 ชม. แรก แล้วที่เหลือ) → ORS · doxycycline/azithromycin ลดระยะเวลา"
+    },
+    {
+     "dx": "Toxic megacolon",
+     "clue": "IBD/C. diff + ท้องอืด ไข้ tachycardia colon > 6 cm",
+     "action": "NPO, NG, IV fluid, steroid (IBD)/vanco+fidaxo (C. diff), หยุด antimotility/opioid · ผ่าตัดถ้าแย่ลง/ทะลุ"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Secretory diarrhea (Vibrio cholerae, ETEC, preformed toxin)",
+     "ruleIn": [
+      "ถ่ายน้ำปริมาณมาก ไม่มีเลือด ไม่มีไข้สูง",
+      "ไม่หยุดเมื่ออดอาหาร",
+      "Preformed toxin: อาเจียนเด่น เริ่ม 1–6 ชม."
+     ],
+     "ruleOut": [
+      "มูกเลือด ไข้สูง (invasive)",
+      "ดีขึ้นเมื่ออดอาหาร (osmotic)"
+     ],
+     "tests": [
+      "Stool exam: ไม่มี WBC/RBC",
+      "Stool osmotic gap < 50",
+      "Stool culture (TCBS ใน cholera), dark-field: darting motility",
+      "Electrolyte, BUN/Cr"
+     ],
+     "keyFinding": "Stool osmotic gap < 50 + ไม่มี WBC",
+     "patho": [
+      "Cholera toxin (A-B) → ADP-ribosylate Gs → adenylate cyclase เปิดตลอด → cAMP สูง",
+      "cAMP เปิด CFTR → Cl− หลั่งเข้าลำไส้ + ยับยั้ง NaCl absorption",
+      "น้ำตาม Cl−/Na+ ออกมา → ถ่ายน้ำปริมาณมาก",
+      "Na-glucose cotransport (SGLT1) ยังทำงาน → ORS ได้ผล"
+     ],
+     "labWhy": "Osmotic gap = 290 − 2(Na + K) ในอุจจาระ ต่ำเพราะ electrolyte เป็นตัวพาน้ำ · K ต่ำ + NAGMA จากเสีย K และ HCO3 ทางอุจจาระ",
+     "tx": [
+      "ORS (สำคัญที่สุด) หรือ IV fluid ถ้าขาดน้ำรุนแรง",
+      "Cholera: doxycycline/azithromycin",
+      "Zinc ในเด็ก"
+     ],
+     "drugs": [
+      "gi-ors-loperamide",
+      "tetra",
+      "macro"
+     ],
+     "refs": [
+      "b8/17",
+      "b8/18",
+      "b8/19",
+      "b8/21"
+     ]
+    },
+    {
+     "dx": "Invasive (inflammatory) diarrhea: Shigella, Campylobacter, Salmonella, EHEC, Entamoeba",
+     "ruleIn": [
+      "ไข้ ปวดบิด ปวดเบ่ง (tenesmus)",
+      "มูกเลือดปริมาณน้อยบ่อย",
+      "อาหาร: ไก่ (Campylobacter), ไข่ (Salmonella), เนื้อบดไม่สุก (EHEC)"
+     ],
+     "ruleOut": [
+      "ถ่ายน้ำปริมาณมากไม่มีไข้ ไม่มีเลือด"
+     ],
+     "tests": [
+      "Stool exam: WBC, RBC มาก",
+      "Stool culture",
+      "Amoeba: trophozoite กิน RBC",
+      "CBC, Cr, platelet (HUS)"
+     ],
+     "keyFinding": "Fecal WBC/RBC มาก + stool culture บวก",
+     "patho": [
+      "Shigella บุกรุก M cell → แพร่จากเซลล์สู่เซลล์ (actin) → ulcer ใน colon",
+      "Shiga toxin (Shigella/EHEC) ยับยั้ง 60S ribosome → เซลล์ตาย → ทำลาย endothelium ไต → HUS",
+      "Campylobacter → ภายหลังเกิด GBS, reactive arthritis"
+     ],
+     "labWhy": "WBC ในอุจจาระเพราะ mucosa ถูกทำลายเกิด inflammation · EHEC ไม่ให้ antibiotic เพราะเชื้อแตกปล่อย toxin มากขึ้น → HUS",
+     "tx": [
+      "ORS/fluid",
+      "Shigella: azithromycin หรือ ciprofloxacin · Campylobacter: azithromycin",
+      "Amoeba: metronidazole แล้ว paromomycin",
+      "EHEC: supportive ห้าม antibiotic/antimotility",
+      "ห้าม loperamide ใน invasive"
+     ],
+     "drugs": [
+      "macro",
+      "fq",
+      "metro",
+      "gi-loperamide-blood"
+     ],
+     "refs": [
+      "b8/19",
+      "b8/18",
+      "b8/23",
+      "b8/32"
+     ]
+    },
+    {
+     "dx": "Clostridioides difficile infection",
+     "ruleIn": [
+      "ได้ antibiotic (clindamycin, cephalosporin, FQ) หรือนอน รพ.",
+      "ถ่ายเหลว ≥ 3 ครั้ง/วัน ไข้ WBC สูง"
+     ],
+     "ruleOut": [
+      "ไม่เคยได้ antibiotic/ไม่สัมผัส รพ. (ไม่ได้ตัดทิ้งได้ทั้งหมด)"
+     ],
+     "tests": [
+      "Stool C. difficile toxin/PCR (GDH + toxin)",
+      "WBC > 15,000, Cr > 1.5 = severe",
+      "Colonoscopy: pseudomembrane"
+     ],
+     "keyFinding": "Toxin A/B บวก · pseudomembranous colitis",
+     "patho": [
+      "Antibiotic ทำลาย normal flora → spore งอก",
+      "Toxin A (enterotoxin) + B (cytotoxin) → glucosylate Rho GTPase → เซลล์ตาย → pseudomembrane"
+     ],
+     "labWhy": "Alcohol gel ไม่ฆ่า spore ต้องล้างมือด้วยสบู่",
+     "tx": [
+      "หยุด antibiotic ต้นเหตุ",
+      "Oral vancomycin หรือ fidaxomicin (metronidazole ทางเลือกเมื่อไม่มี)",
+      "Contact precaution + ล้างมือ"
+     ],
+     "drugs": [
+      "vanco",
+      "metro"
+     ],
+     "refs": [
+      "b8/19"
+     ]
+    },
+    {
+     "dx": "Chronic diarrhea: IBD, malabsorption (celiac, lactose), giardiasis",
+     "ruleIn": [
+      "> 4 สัปดาห์",
+      "IBD: มูกเลือด ปวดท้อง น้ำหนักลด extraintestinal",
+      "Malabsorption: ถ่ายเป็นมัน ลอยน้ำ กลิ่นเหม็น, ท้องอืดหลังดื่มนม",
+      "Giardia: น้ำไม่สะอาด ท้องอืด ถ่ายเป็นมัน"
+     ],
+     "ruleOut": [
+      "หายเองใน 2 สัปดาห์"
+     ],
+     "tests": [
+      "CBC, albumin, CRP, fecal calprotectin",
+      "Stool exam (Giardia cyst/trophozoite, antigen)",
+      "Anti-tTG IgA (celiac)",
+      "Colonoscopy + biopsy (IBD)",
+      "Stool osmotic gap > 125 = osmotic"
+     ],
+     "keyFinding": "UC: continuous จาก rectum, crypt abscess · Crohn: skip lesion, transmural, noncaseating granuloma · celiac: villous atrophy",
+     "patho": [
+      "UC: Th2, mucosa เท่านั้น, จาก rectum ลามต่อเนื่อง",
+      "Crohn: Th1/Th17 (NOD2), ทุกชั้น ทุกส่วน มัก terminal ileum → B12/bile salt malabsorption, fistula, stricture",
+      "Lactose intolerance: lactase ขาด → lactose ค้างดึงน้ำ (osmotic) + แบคทีเรียหมัก → แก๊ส"
+     ],
+     "labWhy": "Osmotic diarrhea หยุดเมื่ออดอาหารและ osmotic gap สูง · Crohn ที่ terminal ileum → นิ่วถุงน้ำดี (bile salt หาย) และ oxalate kidney stone (Ca จับไขมันแทน oxalate)",
+     "tx": [
+      "UC: 5-ASA → steroid → AZA/biologic",
+      "Crohn: steroid/budesonide → AZA/MTX → anti-TNF",
+      "Celiac: งด gluten",
+      "Lactose: งดนม/lactase",
+      "Giardia: metronidazole/tinidazole"
+     ],
+     "drugs": [
+      "gi-ibd",
+      "msk-mmf-aza",
+      "msk-biologics",
+      "metro"
+     ],
+     "refs": [
+      "b8/22",
+      "b8/11",
+      "b8/23"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "ประเมินภาวะขาดน้ำ + electrolyte, BUN/Cr",
+     "when": "ทุกราย/ขาดน้ำปานกลางขึ้นไป",
+     "result": "K ต่ำ, NAGMA, AKI prerenal"
+    },
+    {
+     "test": "Stool exam (WBC, RBC, parasite)",
+     "when": "ไข้/มูกเลือด/นานเกิน 1 สัปดาห์",
+     "result": "WBC/RBC = invasive · cyst/trophozoite = parasite"
+    },
+    {
+     "test": "Stool culture",
+     "when": "Dysentery, รุนแรง, ภูมิคุ้มกันต่ำ, ระบาด",
+     "result": "ระบุเชื้อและความไว"
+    },
+    {
+     "test": "C. difficile toxin",
+     "when": "หลังได้ antibiotic/นอน รพ.",
+     "result": "บวก = CDI"
+    },
+    {
+     "test": "Stool osmotic gap",
+     "when": "Chronic diarrhea",
+     "result": "< 50 = secretory · > 125 = osmotic"
+    },
+    {
+     "test": "Colonoscopy + biopsy, anti-tTG, fecal calprotectin",
+     "when": "Chronic/สงสัย IBD/มะเร็ง",
+     "result": "IBD, CRC, celiac"
+    }
+   ],
+   "examTips": [
+    "เขียนเชื้อตามเวลาฟักตัวและอาหาร (ตาราง food poisoning) พร้อมเหตุผล",
+    "แยก secretory/osmotic/invasive ด้วยลักษณะอุจจาระและ stool osmotic gap",
+    "อธิบายกลไก cholera toxin → cAMP → CFTR และทำไม ORS ได้ผล (SGLT1)",
+    "ห้าม loperamide ใน invasive และห้าม antibiotic ใน EHEC (HUS)",
+    "แยก UC กับ Crohn เป็นตาราง (ตำแหน่ง ความลึก histology ภาวะแทรกซ้อน)"
+   ]
+  }
+ ]
+}

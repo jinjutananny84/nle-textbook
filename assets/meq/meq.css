@@ -1445,3 +1445,386 @@ html[data-theme="dark"] .meq-wrap {
   .meq-parrow .ic-h { display: none; }
   .meq-parrow .ic-v { display: inline-block; }
 }
+
+/* =========================================================================
+   SEARCH × APPROACH UPDATE (3-Station Labs, Paper Abstract, Guide, Drills, Gemini)
+   ========================================================================= */
+.meq-hub-tabs { flex-wrap: wrap; }
+.meq-pill-tag.is-amber {
+  background: var(--meq-amber-soft);
+  color: var(--meq-amber);
+  border-color: rgba(252, 211, 77, 0.4);
+}
+.meq-subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.meq-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--meq-border);
+  background: var(--meq-card);
+  color: var(--meq-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.meq-subtab.is-active {
+  background: var(--meq-teal-soft);
+  border-color: var(--meq-teal);
+  color: var(--meq-teal);
+}
+
+/* Station 2: Lab Table */
+.meq-lab-wrap {
+  margin-top: 10px;
+}
+.meq-lab-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--meq-teal);
+  margin-bottom: 6px;
+}
+.meq-lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 420px;
+  font-size: 13.5px;
+}
+.meq-lab-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--meq-sub);
+  border-bottom: 1px solid var(--meq-border);
+  font-size: 12px;
+}
+.meq-lab-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--meq-border);
+}
+.meq-lab-row.is-high { background: var(--meq-rose-soft); }
+.meq-lab-row.is-low { background: rgba(56, 189, 248, 0.10); }
+.meq-lab-val { font-weight: 700; }
+.meq-flag-pill {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.meq-flag-pill.is-h { background: #e11d48; color: #ffffff; }
+.meq-flag-pill.is-l { background: #0284c7; color: #ffffff; }
+
+/* Station 3: Research Paper Abstract Card */
+.meq-paper-card {
+  margin-top: 10px;
+  background: var(--meq-card);
+  border: 1.5px solid var(--meq-teal);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meq-paper-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meq-paper-trial {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #0f1f3d;
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.5);
+}
+.meq-doi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--meq-teal);
+  text-decoration: none;
+}
+.meq-doi-link:hover { text-decoration: underline; }
+.meq-paper-cite {
+  font-size: 12.5px;
+  color: var(--meq-muted);
+  background: var(--meq-sub);
+  padding: 8px 10px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+.meq-paper-body {
+  max-height: 58vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meq-paper-sec p {
+  margin: 3px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.meq-paper-sh {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--meq-teal);
+}
+.meq-paper-note {
+  font-size: 11.5px;
+  color: var(--meq-muted);
+  border-top: 1px solid var(--meq-border);
+  padding-top: 8px;
+}
+.meq-exam-grid.is-paper-layout {
+  grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1fr);
+}
+
+/* Search Guide (#/meq/guide) */
+.meq-fmt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.meq-fmt-card {
+  background: var(--meq-sub);
+  border: 1px solid var(--meq-border);
+  border-radius: 14px;
+  padding: 12px;
+}
+.meq-fmt-card.st-search { border-top: 3px solid #38bdf8; }
+.meq-fmt-card.st-lab { border-top: 3px solid #fb7185; }
+.meq-fmt-card.st-paper { border-top: 3px solid #5eead4; }
+.meq-fmt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.meq-fmt-n { font-size: 11.5px; font-weight: 800; color: var(--meq-teal); }
+.meq-fmt-min { font-size: 11.5px; font-weight: 700; color: var(--meq-amber); }
+.meq-fmt-title { font-weight: 800; font-size: 14.5px; }
+.meq-fmt-desc { margin: 4px 0 0; font-size: 12.5px; color: var(--meq-muted); }
+
+.meq-gsec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meq-gsec {
+  background: var(--meq-card);
+  border: 1px solid var(--meq-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.meq-gsec-hd {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--meq-fg);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.meq-gsec-left { display: flex; align-items: flex-start; gap: 10px; }
+.meq-gsec-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--meq-teal-soft);
+  color: var(--meq-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.meq-gsec-hd h3 { margin: 0; font-size: 15px; }
+.meq-gsec-hd p { margin: 3px 0 0; font-size: 12.5px; color: var(--meq-muted); }
+.meq-gsec-chev { color: var(--meq-muted); flex-shrink: 0; }
+.meq-gsec-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--meq-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.meq-gblk-h {
+  margin: 10px 0 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--meq-teal);
+}
+.meq-sym-table .meq-sym-col {
+  min-width: 125px;
+  white-space: nowrap;
+}
+.meq-sym-table .meq-sym-col code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: #0f1f3d;
+  color: #5eead4;
+}
+.meq-code-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+.meq-code-pre {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0b1328;
+  color: #e2e8f0;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.meq-code-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--meq-muted);
+}
+.meq-btn.is-copied {
+  border-color: var(--meq-teal);
+  color: var(--meq-teal);
+}
+
+/* Search Drills (#/meq/drill) & Gemini Grader Card */
+.meq-drill-q {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.meq-drill-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meq-choice-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--meq-border);
+  background: var(--meq-sub);
+  color: var(--meq-fg);
+  font-family: inherit;
+  font-size: 14.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.meq-choice-btn:hover:not(:disabled) { border-color: var(--meq-teal); }
+.meq-choice-ltr {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--meq-card);
+  border: 1px solid var(--meq-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.meq-choice-btn.is-correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+.meq-choice-btn.is-wrong {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.14);
+}
+.meq-drill-fb {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.meq-drill-fb.is-ok { background: var(--meq-teal-soft); border: 1px solid var(--meq-teal); }
+.meq-drill-fb.is-bad { background: var(--meq-rose-soft); border: 1px solid var(--meq-rose); }
+.meq-drill-wacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.meq-drill-model {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--meq-sub);
+  border: 1px solid var(--meq-border);
+}
+.meq-drill-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--meq-border);
+}
+.meq-ai-card {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--meq-violet-soft);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  font-size: 13.5px;
+}
+.meq-ai-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--meq-violet);
+}
+.meq-ai-fb { margin: 6px 0 0; }
+.meq-ai-miss { margin-top: 6px; }
+.meq-ai-miss ul { margin: 4px 0 0; padding-left: 18px; }
+
+@media (max-width: 960px) {
+  .meq-exam-grid.is-paper-layout,
+  .meq-fmt-grid {
+    grid-template-columns: 1fr;
+  }
+  .meq-paper-body { max-height: 46vh; }
+}

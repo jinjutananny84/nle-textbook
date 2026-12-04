@@ -1,0 +1,807 @@
+{
+ "system": "b10",
+ "systemName": "Endocrine",
+ "trails": [
+  {
+   "id": "b10-polyuria",
+   "title": "ปัสสาวะบ่อย กระหายน้ำ น้ำตาลสูง",
+   "titleEn": "Polyuria, polydipsia, hyperglycemia",
+   "character": {
+    "name": "น้องเหยือกน้ำตาลรั่ว",
+    "concept": "เหยือกน้ำหวานมีรูรั่วด้านล่าง (glucose ล้นไตเป็น osmotic diuresis) ข้าง ๆ มีลูกโป่งคีโตนกลิ่นผลไม้ (DKA) และกุญแจ ADH หายไป (DI)"
+   },
+   "opening": "เด็กหญิงอายุ 14 ปี ปัสสาวะบ่อย กระหายน้ำ น้ำหนักลด 3 สัปดาห์ วันนี้อาเจียน ปวดท้อง หายใจหอบลึก",
+   "history": [
+    "Polyuria: ปริมาณ (> 3 L/วัน), กลางคืน, เริ่มเฉียบพลัน/ค่อยเป็น",
+    "กระหายน้ำ ชอบน้ำเย็น (DI) · กินจุ น้ำหนักลด (DM ที่ขาด insulin)",
+    "อาการ DKA: คลื่นไส้อาเจียน ปวดท้อง หายใจหอบลึก ซึม · ปัจจัยกระตุ้น: ติดเชื้อ ขาดยา insulin MI ยา steroid",
+    "HHS: ผู้สูงอายุ T2DM ดื่มน้ำได้น้อย ซึมสับสนค่อยเป็นค่อยไป",
+    "DI: ผ่าตัด/บาดเจ็บศีรษะ เนื้องอก pituitary, lithium (nephrogenic), Ca สูง K ต่ำ",
+    "Primary polydipsia: โรคจิตเวช ยาที่ทำให้ปากแห้ง",
+    "ประวัติครอบครัว DM, อ้วน, PCOS, เบาหวานขณะตั้งครรภ์ · autoimmune อื่น (T1DM: thyroid, celiac)",
+    "Hypercalcemia: ท้องผูก ปวดกระดูก นิ่ว สับสน"
+   ],
+   "pe": [
+    "Vital signs, GCS, น้ำหนัก BMI",
+    "ภาวะขาดน้ำ: mucous membrane, skin turgor, capillary refill, orthostatic BP",
+    "Kussmaul breathing, กลิ่นผลไม้ (acetone)",
+    "Acanthosis nigricans (insulin resistance)",
+    "หาแหล่งติดเชื้อ (ปอด ปัสสาวะ ผิวหนัง เท้า)",
+    "Visual field (pituitary tumor), fundoscopy (DR), ตรวจเท้า/sensation (neuropathy)"
+   ],
+   "redFlags": [
+    {
+     "sign": "หายใจหอบลึก กลิ่นผลไม้ ปวดท้อง ซึม",
+     "think": "DKA"
+    },
+    {
+     "sign": "ผู้สูงอายุซึมมาก ขาดน้ำรุนแรง glucose > 600",
+     "think": "HHS"
+    },
+    {
+     "sign": "K < 3.3 ใน DKA",
+     "think": "ห้ามเริ่ม insulin ก่อนแก้ K (เสี่ยง arrhythmia)"
+    },
+    {
+     "sign": "เด็ก DKA ปวดหัว ซึมลง HR ช้า BP สูงระหว่างรักษา",
+     "think": "Cerebral edema"
+    },
+    {
+     "sign": "Na > 155 ซึม ไม่ได้ดื่มน้ำ",
+     "think": "DI ที่เข้าน้ำไม่ได้ → hypernatremia รุนแรง"
+    },
+    {
+     "sign": "เหงื่อแตก ใจสั่น สับสน ชักในคนใช้ insulin/sulfonylurea",
+     "think": "Hypoglycemia"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Diabetic ketoacidosis",
+     "clue": "Glucose > 250, pH < 7.3, HCO3 < 18, ketone บวก, AG สูง",
+     "action": "1) NSS 1 L ใน 1 ชม. (เด็กระวัง cerebral edema) · 2) เช็ก K: < 3.3 ให้ K ก่อน · 3) RI IV 0.1 U/kg/hr · 4) glucose < 200–250 เติม D5 ให้ insulin ต่อจน AG ปิด · 5) แก้ K ระหว่างทาง · 6) รักษาสาเหตุ · 7) ทับซ้อน SC insulin 1–2 ชม. ก่อนหยุด IV"
+    },
+    {
+     "dx": "Hyperosmolar hyperglycemic state",
+     "clue": "Glucose > 600, Posm > 320, pH > 7.3, ketone น้อย, ซึม",
+     "action": "สารน้ำเป็นหลัก (ขาดน้ำ 8–12 L) · insulin ขนาดต่ำหลังให้น้ำ · แก้ Na ช้า ๆ · ป้องกัน thrombosis"
+    },
+    {
+     "dx": "Severe hypoglycemia",
+     "clue": "Glucose < 54 หรือมีอาการทางสมอง",
+     "action": "50% glucose 50 mL IV (เด็ก 10% 2–5 mL/kg) หรือ glucagon IM · sulfonylurea: ให้ glucose ต่อเนื่อง ± octreotide"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Type 1 DM with DKA",
+     "ruleIn": [
+      "อายุน้อย ผอม น้ำหนักลด",
+      "เริ่มเร็วเป็นสัปดาห์",
+      "Kussmaul, ketone สูง"
+     ],
+     "ruleOut": [
+      "อ้วน acanthosis ประวัติครอบครัวชัด (T2DM แต่ DKA ก็เกิดได้)",
+      "pH ปกติ ketone ต่ำ (HHS)"
+     ],
+     "tests": [
+      "Capillary/plasma glucose",
+      "Serum ketone (β-hydroxybutyrate), urine ketone",
+      "VBG/ABG: pH, HCO3",
+      "Electrolyte → AG, corrected Na",
+      "BUN/Cr, serum osmolality",
+      "CBC, หาการติดเชื้อ (UA, CXR, hemoculture), ECG",
+      "HbA1c, C-peptide ต่ำ, anti-GAD/IA-2"
+     ],
+     "keyFinding": "HAGMA + ketone สูง + glucose สูง · C-peptide ต่ำ + anti-GAD บวก",
+     "patho": [
+      "Autoimmune (HLA-DR3/DR4) T-cell ทำลาย β-cell → insulin ขาดสัมบูรณ์",
+      "Insulin ต่ำ + glucagon สูง → gluconeogenesis, glycogenolysis → glucose สูง",
+      "Glucose เกิน renal threshold (~180) → glycosuria → osmotic diuresis → ขาดน้ำ, polyuria/polydipsia",
+      "Lipolysis → free fatty acid → ตับ β-oxidation → ketone (acetoacetate, β-hydroxybutyrate)",
+      "Ketoacid → HAGMA → Kussmaul breathing (ชดเชยด้วยการเป่า CO2)"
+     ],
+     "labWhy": "K ในเลือดอาจสูงทั้งที่ร่างกายขาด K เพราะไม่มี insulin + acidosis + hyperosmolality ดึง K ออกนอกเซลล์ แต่ K หายไปทางปัสสาวะ → พอให้ insulin K จะตกฮวบ · Na ต่ำเทียมจาก glucose ดึงน้ำออกนอกเซลล์ (corrected Na = Na + 1.6 × (glucose − 100)/100) · urine ketone strip ตรวจ acetoacetate ไม่ใช่ β-OHB",
+     "tx": [
+      "ตามขั้นตอน DKA (สารน้ำ → K → insulin → dextrose)",
+      "หลังพ้นวิกฤต: basal-bolus insulin, SMBG, สอนการฉีด/การรับมือวันป่วย (sick day)",
+      "คัดกรอง thyroid/celiac"
+     ],
+     "drugs": [
+      "endo-dm",
+      "b-thyroid-dka"
+     ],
+     "refs": [
+      "b10/25",
+      "b10/24",
+      "b10/23",
+      "b9/12"
+     ]
+    },
+    {
+     "dx": "Type 2 DM / HHS",
+     "ruleIn": [
+      "ผู้ใหญ่ อ้วน acanthosis nigricans ประวัติครอบครัว",
+      "อาการค่อยเป็นค่อยไป",
+      "HHS: ผู้สูงอายุ ซึม ขาดน้ำมาก"
+     ],
+     "ruleOut": [
+      "Ketone สูง pH ต่ำ (DKA)"
+     ],
+     "tests": [
+      "FPG ≥ 126, 2-h OGTT ≥ 200, HbA1c ≥ 6.5% หรือ random ≥ 200 + อาการ",
+      "HHS: glucose > 600, Posm > 320",
+      "Lipid, Cr, UACR, fundoscopy"
+     ],
+     "keyFinding": "เกณฑ์วินิจฉัย DM · HHS = hyperosmolality โดยไม่มี ketoacidosis ชัด",
+     "patho": [
+      "Insulin resistance (อ้วน, visceral fat) + β-cell เสื่อมหน้าที่ทีละน้อย",
+      "ยังมี insulin พอยับยั้ง lipolysis → ketone ไม่มาก",
+      "Osmotic diuresis ยาวนาน + ดื่มน้ำไม่พอ → hyperosmolality → ซึม"
+     ],
+     "labWhy": "HHS ไม่มี ketoacidosis เพราะ insulin ที่เหลือเล็กน้อยพอยับยั้ง lipolysis ได้ (ต้องการ insulin น้อยกว่าการคุมน้ำตาล)",
+     "tx": [
+      "ปรับพฤติกรรม + metformin เป็นยาแรก",
+      "ASCVD/HF/CKD: SGLT2i หรือ GLP-1 RA",
+      "HHS: สารน้ำเป็นหลัก + insulin"
+     ],
+     "drugs": [
+      "endo-dm",
+      "endo-dm-alc"
+     ],
+     "refs": [
+      "b10/24",
+      "b10/26",
+      "b10/25"
+     ]
+    },
+    {
+     "dx": "Diabetes insipidus (central / nephrogenic)",
+     "ruleIn": [
+      "ปัสสาวะมาก เจือจาง กระหายน้ำเย็น",
+      "Central: ผ่าตัด/บาดเจ็บศีรษะ craniopharyngioma, sarcoid · Nephrogenic: lithium, Ca สูง, K ต่ำ, กรรมพันธุ์ (V2R)"
+     ],
+     "ruleOut": [
+      "Glucose สูง (osmotic diuresis)",
+      "Urine osm เข้มข้นขึ้นเมื่องดน้ำ (primary polydipsia)"
+     ],
+     "tests": [
+      "Serum Na/osm สูงหรือปกติสูง, urine osm < 300 (ต่ำ)",
+      "Water deprivation test: urine osm ไม่เพิ่ม",
+      "Desmopressin test: เพิ่ม > 50% = central · ไม่เพิ่ม = nephrogenic",
+      "Copeptin",
+      "MRI pituitary (central)"
+     ],
+     "keyFinding": "Urine เจือจางทั้งที่ serum osm สูง · ตอบสนอง desmopressin = central",
+     "patho": [
+      "Central: supraoptic/paraventricular nucleus หรือ posterior pituitary เสีย → ADH ไม่หลั่ง",
+      "Nephrogenic: V2 receptor/aquaporin-2 ที่ collecting duct ไม่ตอบสนอง (lithium เข้าทาง ENaC ยับยั้ง)",
+      "ดูดน้ำกลับไม่ได้ → ปัสสาวะเจือจางมาก → Na สูงถ้าดื่มไม่ทัน"
+     ],
+     "labWhy": "Primary polydipsia: serum Na ต่ำ-ปกติ และงดน้ำแล้ว urine เข้มข้นได้ · DI: serum Na สูง-ปกติ และงดน้ำแล้วยังเจือจาง",
+     "tx": [
+      "Central: desmopressin",
+      "Nephrogenic: หยุด lithium, thiazide + จำกัดเกลือ, amiloride (lithium), NSAID",
+      "ดื่มน้ำให้พอ"
+     ],
+     "drugs": [
+      "cns-lithium"
+     ],
+     "refs": [
+      "b10/6",
+      "b9/9"
+     ]
+    },
+    {
+     "dx": "Hypercalcemia (polyuria จาก nephrogenic DI)",
+     "ruleIn": [
+      "ท้องผูก ปวดกระดูก นิ่ว สับสน ('bones, stones, groans, moans')",
+      "มะเร็ง, ใช้ thiazide/vit D"
+     ],
+     "ruleOut": [
+      "Ca ปกติ"
+     ],
+     "tests": [
+      "Ca (corrected) / ionized Ca",
+      "PTH: สูง = primary HPT · ต่ำ = มะเร็ง (PTHrP)/vit D",
+      "PO4, ALP, Cr"
+     ],
+     "keyFinding": "Ca สูง + PTH สูง = primary hyperparathyroidism",
+     "patho": [
+      "Ca สูงไปกระตุ้น CaSR ที่ thick ascending limb และ collecting duct → ลดการตอบสนองต่อ ADH"
+     ],
+     "labWhy": "PTH ต่ำในมะเร็งเพราะ Ca สูงกดการหลั่ง PTH ตามปกติ (feedback)",
+     "tx": [
+      "NSS IV → bisphosphonate ± calcitonin",
+      "ผ่าตัด parathyroid adenoma"
+     ],
+     "drugs": [
+      "msk-bisphos"
+     ],
+     "refs": [
+      "b10/15",
+      "b10/13"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Plasma glucose + HbA1c",
+     "when": "ทุกรายที่ polyuria",
+     "result": "≥ 200 + อาการ หรือ HbA1c ≥ 6.5% = DM"
+    },
+    {
+     "test": "Serum ketone (β-OHB) + VBG",
+     "when": "Glucose สูง + อาการไม่สบาย",
+     "result": "Ketone สูง pH < 7.3 HCO3 < 18 = DKA"
+    },
+    {
+     "test": "Electrolyte (Na, K, Cl, HCO3), BUN/Cr, serum osm",
+     "when": "DKA/HHS/DI",
+     "result": "AG = Na − (Cl + HCO3) · corrected Na · Posm > 320 = HHS"
+    },
+    {
+     "test": "Serum/urine osm + water deprivation test",
+     "when": "Polyuria โดย glucose ปกติ",
+     "result": "Urine เจือจางทั้งที่งดน้ำ = DI · เข้มข้นได้ = primary polydipsia"
+    },
+    {
+     "test": "Ca, PTH, K",
+     "when": "Polyuria ไม่ทราบสาเหตุ",
+     "result": "Ca สูง/K ต่ำ = nephrogenic DI"
+    },
+    {
+     "test": "หาสาเหตุกระตุ้น DKA: CBC, UA, CXR, hemoculture, ECG, troponin, lipase",
+     "when": "DKA/HHS",
+     "result": "Infection, MI, pancreatitis"
+    }
+   ],
+   "examTips": [
+    "ใน DKA ต้องเขียนลำดับ: fluid → ตรวจ K → insulin → dextrose → หาสาเหตุ และให้เหตุผลว่าทำไมต้องรู้ K ก่อน",
+    "คำนวณ AG และ corrected Na ให้เห็นในคำตอบ",
+    "แยก DKA กับ HHS ด้วย pH, ketone, osmolality และระดับความรู้สึกตัว",
+    "Polyuria ที่ glucose ปกติ: คิด DI, primary polydipsia, Ca สูง, K ต่ำ",
+    "เขียนแผนระยะยาว: insulin regimen, sick day rules, คัดกรองภาวะแทรกซ้อน"
+   ]
+  },
+  {
+   "id": "b10-thyroid",
+   "title": "ใจสั่น น้ำหนักลด / อ้วน เฉื่อย ขี้หนาว (ไทรอยด์)",
+   "titleEn": "Thyroid: hyper vs hypo",
+   "character": {
+    "name": "น้องผีเสื้อไทรอยด์สองโหมด",
+    "concept": "ผีเสื้อคอปีกสองสี: ปีกแดงร้อนเร่งเครื่อง ตาโปน (Graves) กับปีกฟ้าง่วงหนาวบวม (Hashimoto) มีปุ่ม TSH อยู่บนหัวเป็นตัวสั่งการ"
+   },
+   "opening": "หญิงอายุ 30 ปี ใจสั่น ขี้ร้อน เหงื่อออก น้ำหนักลด 5 กิโลกรัมใน 2 เดือน ทั้งที่กินมากขึ้น",
+   "history": [
+    "Hyperthyroid: ใจสั่น ขี้ร้อน เหงื่อออก มือสั่น น้ำหนักลดทั้งที่กินจุ ถ่ายบ่อย นอนไม่หลับ ประจำเดือนน้อย กล้ามเนื้อต้นแขนขาอ่อนแรง",
+    "Hypothyroid: เหนื่อยง่าย ขี้หนาว น้ำหนักขึ้น ท้องผูก ผิวแห้ง ผมร่วง เสียงแหบ ประจำเดือนมาก ความจำช้า",
+    "คอโต: เมื่อไร เจ็บไหม (subacute thyroiditis เจ็บ + ไข้ หลัง URI) กลืน/หายใจลำบาก",
+    "ตา: ตาโปน แสบ เห็นภาพซ้อน (Graves ophthalmopathy)",
+    "หลังคลอด (postpartum thyroiditis), ยา amiodarone/lithium/iodine contrast, กิน thyroid hormone เอง (factitious)",
+    "ประวัติครอบครัว autoimmune, ฉายแสงที่คอ",
+    "Periodic paralysis: อ่อนแรงทันทีหลังกินแป้งมาก/ออกกำลัง (thyrotoxic periodic paralysis ในชายเอเชีย)"
+   ],
+   "pe": [
+    "HR (AF?), BP (pulse pressure กว้างใน hyper), อุณหภูมิ, น้ำหนัก",
+    "คอ: ต่อมโตแบบ diffuse/nodular, bruit (Graves), กดเจ็บ (subacute), ต่อมน้ำเหลือง",
+    "ตา: lid lag, lid retraction, proptosis, ophthalmoplegia",
+    "มือ: fine tremor, ผิวอุ่นชื้น, onycholysis · pretibial myxedema (Graves)",
+    "Hypo: bradycardia, ผิวแห้งเย็น, non-pitting edema, delayed relaxation of DTR",
+    "Proximal muscle weakness, signs ของ HF"
+   ],
+   "redFlags": [
+    {
+     "sign": "ไข้สูง HR > 140 AF สับสน คลื่นไส้อาเจียน ดีซ่าน หลังติดเชื้อ/ผ่าตัด/คลอด",
+     "think": "Thyroid storm (Burch–Wartofsky ≥ 45)"
+    },
+    {
+     "sign": "ซึม อุณหภูมิต่ำ HR ช้า Na ต่ำ glucose ต่ำ ในผู้สูงอายุ hypothyroid",
+     "think": "Myxedema coma"
+    },
+    {
+     "sign": "ไข้ เจ็บคอ แผลในปาก ระหว่างกิน methimazole/PTU",
+     "think": "Agranulocytosis → หยุดยา ตรวจ CBC ด่วน"
+    },
+    {
+     "sign": "ตามัว เห็นภาพสีซีด",
+     "think": "Optic neuropathy จาก Graves ophthalmopathy (ต้องรักษาด่วน)"
+    },
+    {
+     "sign": "อ่อนแรงทั้งตัวทันที K ต่ำ",
+     "think": "Thyrotoxic periodic paralysis"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Thyroid storm",
+     "clue": "Thyrotoxicosis + ไข้สูง + tachyarrhythmia + สับสน/GI",
+     "action": "ลำดับ: 1) Propranolol (ลด HR + ลด T4→T3) · 2) PTU (ยับยั้งการสร้าง + ลด peripheral conversion) · 3) Iodine (Lugol/SSKI) อย่างน้อย 1 ชม. หลัง PTU · 4) Hydrocortisone · 5) ลดไข้ด้วย paracetamol (ห้าม aspirin) · รักษาตัวกระตุ้น ICU"
+    },
+    {
+     "dx": "Myxedema coma",
+     "clue": "Hypothyroid + ซึม + hypothermia + hypotension + Na ต่ำ",
+     "action": "IV hydrocortisone ก่อน (เผื่อ adrenal insufficiency) → IV levothyroxine · อุ่นร่างกายช้า ๆ · ช่วยหายใจ · แก้ Na/glucose"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Graves disease",
+     "ruleIn": [
+      "หญิงอายุน้อย",
+      "คอโตแบบ diffuse มี bruit",
+      "Ophthalmopathy, pretibial myxedema",
+      "อาการนานหลายเดือน"
+     ],
+     "ruleOut": [
+      "คอเจ็บ ไข้ ESR สูง (subacute)",
+      "RAIU ต่ำ"
+     ],
+     "tests": [
+      "TSH ต่ำมาก, FT4 (± FT3) สูง",
+      "TRAb (TSI) บวก",
+      "RAIU: สูงกระจายทั่ว",
+      "CBC, LFT ก่อนเริ่มยา"
+     ],
+     "keyFinding": "TSH ต่ำ + FT4 สูง + TRAb บวก + RAIU สูงทั่วต่อม",
+     "patho": [
+      "Autoantibody (TSI) กระตุ้น TSH receptor (type II hypersensitivity แบบกระตุ้น)",
+      "ต่อมโตและสร้าง T4/T3 มาก → negative feedback กด TSH",
+      "T3 เพิ่ม Na-K ATPase, β-adrenergic receptor → BMR สูง ใจสั่น ขี้ร้อน",
+      "Antibody จับ TSHR บน orbital fibroblast → GAG สะสม + กล้ามเนื้อตาบวม → ตาโปน"
+     ],
+     "labWhy": "TSH ต่ำเพราะ feedback (สาเหตุจากต่อมเอง ไม่ใช่ pituitary) · RAIU สูงเพราะต่อมกำลังสร้างฮอร์โมนจริง ต่างจาก thyroiditis ที่ฮอร์โมนรั่วออกมา · ALP สูง/Ca สูงเล็กน้อยจาก bone turnover",
+     "tx": [
+      "Propranolol คุมอาการ",
+      "Methimazole (ตั้งครรภ์ไตรมาสแรกใช้ PTU) 12–18 เดือน",
+      "RAI (ห้ามในครรภ์, ophthalmopathy รุนแรง) หรือ thyroidectomy",
+      "ติดตาม CBC/LFT · เลิกบุหรี่ (ตาแย่ลง)"
+     ],
+     "drugs": [
+      "endo-antithyroid",
+      "endo-thyroid-bb"
+     ],
+     "refs": [
+      "b10/11",
+      "b10/9",
+      "b10/8"
+     ]
+    },
+    {
+     "dx": "Thyroiditis (subacute / painless / postpartum)",
+     "ruleIn": [
+      "Subacute (de Quervain): คอเจ็บ ไข้ หลัง URI ESR สูง",
+      "Painless/postpartum: หลังคลอด 1–6 เดือน ไม่เจ็บ"
+     ],
+     "ruleOut": [
+      "Ophthalmopathy (Graves)",
+      "RAIU สูง"
+     ],
+     "tests": [
+      "TSH ต่ำ FT4 สูง",
+      "RAIU ต่ำ",
+      "ESR/CRP สูง (subacute)",
+      "Anti-TPO บวก (postpartum/painless)"
+     ],
+     "keyFinding": "Thyrotoxicosis + RAIU ต่ำ",
+     "patho": [
+      "Follicle ถูกทำลาย → ฮอร์โมนที่เก็บไว้รั่วออกมา (ไม่ได้สร้างเพิ่ม)",
+      "ระยะ: thyrotoxic → hypothyroid → หายเป็นปกติ"
+     ],
+     "labWhy": "RAIU ต่ำเพราะต่อมเสียหายไม่ได้จับ iodine สร้างฮอร์โมนใหม่ · ยาต้านไทรอยด์ไม่ได้ผลเพราะไม่ได้สร้างเพิ่ม",
+     "tx": [
+      "β-blocker",
+      "Subacute: NSAID หรือ prednisolone",
+      "ไม่ใช้ยาต้านไทรอยด์",
+      "ระยะ hypo: levothyroxine ชั่วคราว"
+     ],
+     "drugs": [
+      "endo-thyroid-bb",
+      "cns-nsaids",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b10/11",
+      "b10/9"
+     ]
+    },
+    {
+     "dx": "Toxic multinodular goiter / toxic adenoma",
+     "ruleIn": [
+      "ผู้สูงอายุ คลำได้ก้อน",
+      "อาการ cardiac เด่น (AF)",
+      "หลังได้ iodine contrast (Jod-Basedow)"
+     ],
+     "ruleOut": [
+      "TRAb บวก ตาโปน"
+     ],
+     "tests": [
+      "TSH ต่ำ",
+      "Thyroid scan: hot nodule(s) ส่วนอื่นถูกกด"
+     ],
+     "keyFinding": "Hot nodule บน scan",
+     "patho": [
+      "TSH receptor activating mutation ใน nodule → ทำงานอิสระ ไม่ขึ้นกับ TSH"
+     ],
+     "labWhy": "เนื้อต่อมส่วนอื่นไม่จับ iodine เพราะ TSH ถูกกด",
+     "tx": [
+      "Methimazole ชั่วคราว → RAI หรือผ่าตัด"
+     ],
+     "drugs": [
+      "endo-antithyroid"
+     ],
+     "refs": [
+      "b10/11",
+      "b10/12"
+     ]
+    },
+    {
+     "dx": "Primary hypothyroidism (Hashimoto)",
+     "ruleIn": [
+      "หญิงวัยกลางคน",
+      "ขี้หนาว น้ำหนักขึ้น ท้องผูก ผิวแห้ง",
+      "คอโตแบบยางไม่เจ็บ"
+     ],
+     "ruleOut": [
+      "TSH ต่ำ/ปกติ + FT4 ต่ำ (central hypothyroid)"
+     ],
+     "tests": [
+      "TSH สูง FT4 ต่ำ",
+      "Anti-TPO บวก",
+      "Lipid (LDL สูง), CK สูง, Na ต่ำ, anemia"
+     ],
+     "keyFinding": "TSH สูง + FT4 ต่ำ + anti-TPO บวก · histo: lymphocytic infiltrate + germinal center + Hürthle cell",
+     "patho": [
+      "Autoimmune (HLA-DR5) T-cell + antibody ทำลาย follicle",
+      "T4/T3 ลด → TSH สูง → ต่อมโต (goiter)",
+      "BMR ลด, GAG สะสมใน dermis (myxedema)"
+     ],
+     "labWhy": "LDL สูงเพราะ LDL receptor ลด · CK สูงจาก myopathy · Na ต่ำจาก GFR ลด/ADH · เสี่ยง thyroid lymphoma",
+     "tx": [
+      "Levothyroxine กินตอนท้องว่าง (แยกจาก Fe/Ca)",
+      "ปรับขนาดตาม TSH ทุก 6–8 สัปดาห์",
+      "ผู้สูงอายุ/CAD เริ่มขนาดต่ำ"
+     ],
+     "drugs": [
+      "endo-t4",
+      "endo-t4-minerals"
+     ],
+     "refs": [
+      "b10/10",
+      "b10/9"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "TSH (ตัวคัดกรองแรก) + FT4",
+     "when": "ทุกรายที่สงสัยโรคไทรอยด์",
+     "result": "TSH ต่ำ FT4 สูง = primary hyper · TSH สูง FT4 ต่ำ = primary hypo · TSH ต่ำ/ปกติ FT4 ต่ำ = central"
+    },
+    {
+     "test": "FT3",
+     "when": "TSH ต่ำแต่ FT4 ปกติ",
+     "result": "T3 toxicosis"
+    },
+    {
+     "test": "TRAb / anti-TPO",
+     "when": "แยกสาเหตุ",
+     "result": "TRAb = Graves · anti-TPO = Hashimoto/postpartum"
+    },
+    {
+     "test": "RAIU / thyroid scan",
+     "when": "Thyrotoxicosis ที่ไม่ชัดว่า Graves (ห้ามในครรภ์)",
+     "result": "สูงทั่ว = Graves · hot nodule = toxic adenoma · ต่ำ = thyroiditis/exogenous"
+    },
+    {
+     "test": "Ultrasound + FNA",
+     "when": "คลำได้ nodule",
+     "result": "ประเมินมะเร็ง"
+    },
+    {
+     "test": "CBC, LFT",
+     "when": "ก่อนและระหว่างให้ยาต้านไทรอยด์",
+     "result": "Agranulocytosis, hepatitis (PTU)"
+    },
+    {
+     "test": "ECG",
+     "when": "ใจสั่น",
+     "result": "Sinus tachy, AF"
+    }
+   ],
+   "examTips": [
+    "แปล TFT เป็นขั้น: TSH ก่อน → FT4 → บอกว่าเป็นระดับต่อม (primary) หรือ pituitary (central)",
+    "แยก Graves กับ thyroiditis ด้วย RAIU และเขียนเหตุผลว่าทำไมยาต้านไทรอยด์ใช้ไม่ได้ใน thyroiditis",
+    "Thyroid storm ต้องเขียนลำดับยาและเหตุผล (PTU ก่อน iodine)",
+    "ผลข้างเคียงยา: methimazole teratogen ไตรมาสแรก · PTU hepatotoxic · ทั้งคู่ agranulocytosis",
+    "Myxedema coma ให้ hydrocortisone ก่อน levothyroxine"
+   ]
+  },
+  {
+   "id": "b10-adrenal",
+   "title": "อ่อนเพลีย ความดันต่ำ ผิวคล้ำ / หน้ากลม ความดันสูง K ต่ำ (ต่อมหมวกไต)",
+   "titleEn": "Adrenal: insufficiency vs excess",
+   "character": {
+    "name": "น้องหมวกไตสามชั้น",
+    "concept": "หมวกสามชั้น (GFR: เกลือ-น้ำตาล-เซ็กส์) บนไต โหมดขาด = ตัวซีดแต่ผิวคล้ำ (ACTH สูง) โหมดเกิน = หน้ากลมพระจันทร์ หนอกควาย ลายแตกสีม่วง"
+   },
+   "opening": "หญิงอายุ 40 ปี อ่อนเพลียมาก น้ำหนักลด เวียนหัวเวลาลุกยืน ผิวคล้ำขึ้น 3 เดือน วันนี้อาเจียน ปวดท้อง ความดันต่ำ",
+   "history": [
+    "Insufficiency: อ่อนเพลีย เบื่ออาหาร น้ำหนักลด คลื่นไส้ ปวดท้อง หน้ามืดเวลาลุก อยากกินเค็ม ผิวคล้ำ",
+    "ใช้ steroid นาน แล้วหยุดทันที (secondary/tertiary AI ที่พบบ่อยสุด)",
+    "สาเหตุ primary: autoimmune (ร่วม thyroid, T1DM, vitiligo), TB, HIV/CMV, เลือดออกในต่อม (anticoagulant, meningococcemia)",
+    "Excess (Cushing): น้ำหนักขึ้นส่วนกลาง หน้ากลม ลายแตกสีม่วง ช้ำง่าย กล้ามเนื้อต้นแขนขาอ่อน ประจำเดือนผิดปกติ ซึมเศร้า",
+    "ใช้ steroid ทุกรูปแบบ (ยาลูกกลอน/ยาชุด) → iatrogenic Cushing",
+    "HT + K ต่ำ: ตะคริว อ่อนแรง ปัสสาวะมาก (Conn)",
+    "Episodic: ปวดหัว เหงื่อออก ใจสั่น ความดันพุ่งเป็นพัก ๆ (pheochromocytoma)"
+   ],
+   "pe": [
+    "BP ท่านอน-ยืน, HR, น้ำหนัก BMI, distribution ของไขมัน",
+    "Hyperpigmentation: รอยพับฝ่ามือ เหงือก แผลเป็น หัวนม (ACTH สูง = primary)",
+    "Vitiligo (autoimmune)",
+    "Cushing: moon face, buffalo hump, supraclavicular fat pad, purple striae > 1 cm, thin skin, bruise, proximal weakness, hirsutism, acne",
+    "Visual field (pituitary tumor)",
+    "ภาวะขาดน้ำ, ไข้ (crisis จากติดเชื้อ)"
+   ],
+   "redFlags": [
+    {
+     "sign": "BP ต่ำไม่ตอบสนองต่อสารน้ำ/vasopressor + ปวดท้อง อาเจียน",
+     "think": "Adrenal crisis"
+    },
+    {
+     "sign": "Na ต่ำ + K สูง + glucose ต่ำ + eosinophil สูง",
+     "think": "Primary adrenal insufficiency"
+    },
+    {
+     "sign": "ผู้ใช้ steroid นานเจ็บป่วยหนัก/ผ่าตัด ไม่ได้เพิ่มขนาดยา",
+     "think": "Adrenal crisis (ต้องใช้ stress dose)"
+    },
+    {
+     "sign": "HT รุนแรงเป็นพัก ๆ + เหงื่อ ใจสั่น ปวดหัว",
+     "think": "Pheochromocytoma crisis"
+    },
+    {
+     "sign": "เด็กแรกเกิดอวัยวะเพศกำกวม/อาเจียน Na ต่ำ K สูง",
+     "think": "CAH 21-hydroxylase deficiency (salt-wasting)"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Adrenal crisis",
+     "clue": "Shock + ปวดท้อง อาเจียน Na ต่ำ K สูง glucose ต่ำ",
+     "action": "เจาะ cortisol/ACTH แล้วให้ทันที ห้ามรอผล: hydrocortisone 100 mg IV แล้ว 50 mg q6h (หรือ 200 mg/24 ชม.) + NSS + D5 · รักษาสาเหตุกระตุ้น"
+    },
+    {
+     "dx": "Pheochromocytoma hypertensive crisis",
+     "clue": "BP สูงมาก ปวดหัว เหงื่อ ใจสั่น",
+     "action": "α-blocker ก่อน (phentolamine IV) · ห้ามให้ β-blocker ก่อน α (unopposed α → BP พุ่ง)"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Primary adrenal insufficiency (Addison)",
+     "ruleIn": [
+      "Hyperpigmentation",
+      "Hypotension, อยากกินเค็ม",
+      "Na ต่ำ K สูง",
+      "Autoimmune อื่นร่วม"
+     ],
+     "ruleOut": [
+      "ไม่มี hyperpigmentation และ K ปกติ (secondary)"
+     ],
+     "tests": [
+      "Morning cortisol ต่ำ (< 3–5 µg/dL)",
+      "ACTH สูง",
+      "Cosyntropin (ACTH stimulation) test: cortisol ไม่ขึ้น",
+      "Renin สูง aldosterone ต่ำ",
+      "Anti-21-hydroxylase antibody, CT adrenal (TB: calcification)"
+     ],
+     "keyFinding": "Cortisol ต่ำ + ACTH สูง + ไม่ตอบสนองต่อ cosyntropin",
+     "patho": [
+      "Autoimmune ทำลาย adrenal cortex ทั้ง 3 ชั้น (> 90% ก่อนมีอาการ)",
+      "Cortisol ต่ำ → ไม่มี negative feedback → ACTH และ POMC สูง",
+      "POMC แตกเป็น MSH → melanocyte → ผิวคล้ำ",
+      "Aldosterone ต่ำ → เสีย Na (hypovolemia) และคั่ง K, H+",
+      "Cortisol ต่ำ → gluconeogenesis ลด, vascular tone ต่อ catecholamine ลด → BP ต่ำ glucose ต่ำ"
+     ],
+     "labWhy": "K สูงและ NAGMA เพราะไม่มี aldosterone ขับ K/H ที่ collecting duct · Na ต่ำจากเสีย Na + ADH หลั่งเพิ่ม (cortisol ต่ำ) · eosinophil สูงเพราะ cortisol ปกติกด eosinophil · secondary AI ไม่มี K สูงเพราะ aldosterone อยู่ใต้ RAAS ไม่ใช่ ACTH",
+     "tx": [
+      "Hydrocortisone 15–25 mg/วัน แบ่ง 2–3 มื้อ (มื้อเช้ามากสุด)",
+      "Fludrocortisone (primary)",
+      "Sick day rules: เพิ่ม 2–3 เท่าเมื่อป่วย, ฉีดเมื่ออาเจียน, medical alert card",
+      "รักษาสาเหตุ (TB)"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "endo-steroid-stop"
+     ],
+     "refs": [
+      "b10/22",
+      "b10/19",
+      "b10/32"
+     ]
+    },
+    {
+     "dx": "Secondary/tertiary AI (หยุด steroid, pituitary)",
+     "ruleIn": [
+      "ใช้ steroid นาน > 3 สัปดาห์ หยุดทันที",
+      "Pituitary tumor/Sheehan",
+      "ไม่มีผิวคล้ำ K ปกติ"
+     ],
+     "ruleOut": [
+      "ACTH สูง hyperpigmentation"
+     ],
+     "tests": [
+      "Cortisol ต่ำ ACTH ต่ำ/ปกติ",
+      "Pituitary hormone อื่น, MRI"
+     ],
+     "keyFinding": "Cortisol ต่ำ + ACTH ต่ำ",
+     "patho": [
+      "Exogenous steroid กด CRH/ACTH → zona fasciculata ฝ่อ → หยุดยาทันทีต่อมสร้างไม่ทัน"
+     ],
+     "labWhy": "Aldosterone ปกติเพราะ zona glomerulosa ขึ้นกับ RAAS จึงไม่มี K สูง",
+     "tx": [
+      "Hydrocortisone replacement + ค่อย ๆ ลด steroid (taper)",
+      "ไม่ต้องใช้ fludrocortisone"
+     ],
+     "drugs": [
+      "endo-steroid-stop",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b10/22",
+      "b10/5",
+      "b10/20"
+     ]
+    },
+    {
+     "dx": "Cushing syndrome",
+     "ruleIn": [
+      "Purple striae กว้าง, proximal weakness, bruising (จำเพาะกว่า)",
+      "HT, DM, osteoporosis, ซึมเศร้า",
+      "ใช้ steroid/ยาลูกกลอน"
+     ],
+     "ruleOut": [
+      "อ้วนทั่วไปที่ไม่มี striae/weakness และ screening test ปกติ"
+     ],
+     "tests": [
+      "Screening (2 ใน 3): 24-h urine free cortisol, late-night salivary cortisol, 1-mg overnight dexamethasone suppression",
+      "ACTH: ต่ำ = adrenal · สูง = pituitary/ectopic",
+      "High-dose dex: กดได้ = Cushing disease · กดไม่ได้ = ectopic",
+      "MRI pituitary/CT adrenal/CT chest"
+     ],
+     "keyFinding": "Cortisol ไม่ถูกกดด้วย dexamethasone · ACTH แยกตำแหน่ง",
+     "patho": [
+      "Cortisol เกิน → gluconeogenesis + insulin resistance → DM",
+      "Protein catabolism → กล้ามเนื้อลีบ ผิวบาง striae ช้ำง่าย",
+      "Fat redistribution (central)",
+      "Mineralocorticoid effect (cortisol ล้น 11β-HSD2) → HT, K ต่ำ",
+      "ยับยั้ง osteoblast + ลดการดูด Ca → osteoporosis"
+     ],
+     "labWhy": "Cushing disease (pituitary) ยังมี feedback บางส่วนจึงกดได้ด้วย high-dose dex · ectopic ACTH (small cell) กดไม่ได้และมัก K ต่ำมาก",
+     "tx": [
+      "Iatrogenic: ค่อย ๆ ลด steroid",
+      "Pituitary: transsphenoidal surgery",
+      "Adrenal: adrenalectomy",
+      "Ectopic: รักษามะเร็ง · ketoconazole/metyrapone"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "endo-steroid-bone"
+     ],
+     "refs": [
+      "b10/20",
+      "b6/22"
+     ]
+    },
+    {
+     "dx": "Primary hyperaldosteronism (Conn)",
+     "ruleIn": [
+      "HT ดื้อยา/อายุน้อย",
+      "K ต่ำ metabolic alkalosis",
+      "ไม่บวม (aldosterone escape)"
+     ],
+     "ruleOut": [
+      "Renin สูง (renovascular, diuretic)"
+     ],
+     "tests": [
+      "Aldosterone/renin ratio สูง (renin ต่ำ)",
+      "Confirm: saline suppression",
+      "CT adrenal → adrenal vein sampling"
+     ],
+     "keyFinding": "Aldosterone สูง + renin ต่ำ",
+     "patho": [
+      "Adenoma/bilateral hyperplasia สร้าง aldosterone อิสระ",
+      "ENaC ดูด Na → HT · ขับ K, H → K ต่ำ alkalosis",
+      "Volume สูงกด renin"
+     ],
+     "labWhy": "ไม่บวมเพราะ ANP + pressure natriuresis (escape)",
+     "tx": [
+      "Adenoma: laparoscopic adrenalectomy",
+      "Hyperplasia: spironolactone/eplerenone"
+     ],
+     "drugs": [],
+     "refs": [
+      "b10/21",
+      "b9/11"
+     ]
+    },
+    {
+     "dx": "Pheochromocytoma",
+     "ruleIn": [
+      "Episodic headache, sweating, tachycardia (triad)",
+      "HT เป็นพัก ๆ/ดื้อยา",
+      "MEN2, VHL, NF1"
+     ],
+     "ruleOut": [
+      "Metanephrine ปกติ"
+     ],
+     "tests": [
+      "Plasma free metanephrine หรือ 24-h urine metanephrine",
+      "CT/MRI adrenal",
+      "MIBG scan"
+     ],
+     "keyFinding": "Metanephrine สูง + adrenal mass",
+     "patho": [
+      "เนื้องอก chromaffin cell หลั่ง catecholamine เป็นพัก ๆ",
+      "α1 → vasoconstriction (HT) · β1 → ใจสั่น"
+     ],
+     "labWhy": "วัด metanephrine (ตัว metabolite จาก COMT ในเนื้องอก) ไวกว่าวัด catecholamine ที่หลั่งเป็นพัก ๆ",
+     "tx": [
+      "Phenoxybenzamine (α) 10–14 วัน → β-blocker → ผ่าตัด",
+      "ให้สารน้ำ/เกลือก่อนผ่าตัด"
+     ],
+     "drugs": [],
+     "refs": [
+      "b10/18",
+      "b10/17"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Electrolyte, glucose, CBC",
+     "when": "ทุกราย",
+     "result": "Na ต่ำ K สูง glucose ต่ำ eosinophil สูง = primary AI · K ต่ำ alkalosis = Conn/Cushing"
+    },
+    {
+     "test": "Morning (8 am) cortisol + ACTH",
+     "when": "สงสัย AI",
+     "result": "Cortisol < 3–5 = AI · ACTH สูง = primary · ต่ำ = secondary"
+    },
+    {
+     "test": "Cosyntropin stimulation test",
+     "when": "Cortisol ก้ำกึ่ง",
+     "result": "Cortisol ไม่ถึง 18–20 µg/dL = AI"
+    },
+    {
+     "test": "1-mg overnight dex / 24-h UFC / late-night salivary cortisol",
+     "when": "สงสัย Cushing",
+     "result": "ผิดปกติ ≥ 2 test = Cushing"
+    },
+    {
+     "test": "Aldosterone/renin ratio",
+     "when": "HT + K ต่ำ หรือ HT ดื้อยา",
+     "result": "สูง = primary aldosteronism"
+    },
+    {
+     "test": "Plasma/urine metanephrine",
+     "when": "HT episodic/adrenal incidentaloma",
+     "result": "สูง = pheochromocytoma"
+    },
+    {
+     "test": "CT adrenal / MRI pituitary",
+     "when": "หลังยืนยันทางชีวเคมีแล้วเท่านั้น",
+     "result": "หาตำแหน่ง (incidentaloma พบบ่อย)"
+    }
+   ],
+   "examTips": [
+    "ใน adrenal crisis เขียนว่าให้ hydrocortisone ทันทีหลังเจาะเลือด ไม่รอผล",
+    "อธิบาย hyperpigmentation ด้วย POMC → MSH และอธิบายว่าทำไม secondary AI ไม่มี K สูง",
+    "ลำดับวินิจฉัย endocrine: ยืนยันทางชีวเคมีก่อน แล้วค่อยหาตำแหน่งด้วย imaging",
+    "Pheo: α-blocker ก่อน β-blocker เสมอ พร้อมเหตุผล",
+    "สอน sick day rules และ medical alert card ในแผนการรักษาระยะยาว"
+   ]
+  }
+ ]
+}

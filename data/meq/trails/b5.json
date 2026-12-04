@@ -1,0 +1,903 @@
+{
+ "system": "b5",
+ "systemName": "Musculoskeletal",
+ "trails": [
+  {
+   "id": "b5-joint",
+   "title": "ปวดข้อ ข้อบวม",
+   "titleEn": "Joint pain & swelling",
+   "character": {
+    "name": "น้องข้อต่อเข็มคริสตัล",
+    "concept": "ข้อต่อสองหัวกระดูก: ข้างในมีเข็มแหลมผลึกยูริก (gout) แบคทีเรียบุก (septic) และผ้าห่ม synovium หนาเป็นปุยกัดกระดูก (RA pannus) นับนิ้วบอกจำนวนข้อ"
+   },
+   "opening": "ชายอายุ 55 ปี ปวดบวมแดงร้อนที่โคนนิ้วหัวแม่เท้าขวาเฉียบพลันตอนตี 3 หลังงานเลี้ยงเบียร์",
+   "history": [
+    "จำนวนข้อ: mono (septic, crystal, trauma) · oligo 2–4 (ReA, PsA, AS) · poly ≥ 5 (RA, SLE, viral, OA มือ)",
+    "Onset: ชั่วโมง (crystal, septic) · สัปดาห์–เดือน (RA, OA)",
+    "การกระจาย: symmetric small joints MCP/PIP (RA) · DIP + ข้อรับน้ำหนัก (OA) · โคนนิ้วหัวแม่เท้า (gout) · เข่า/ข้อมือผู้สูงอายุ (CPPD)",
+    "Inflammatory vs mechanical: ข้อฝืดตอนเช้า > 1 ชม. ดีขึ้นเมื่อใช้งาน (inflammatory) · ปวดมากขึ้นเมื่อใช้ ฝืด < 30 นาที (OA)",
+    "ไข้ หนาวสั่น, แหล่งติดเชื้อ, IVDU, ข้อเทียม, ฉีดยาเข้าข้อ (septic)",
+    "หนองใน/เพศสัมพันธ์ (gonococcal: migratory + tenosynovitis + pustule) · ท้องเสีย/UTI 1–4 สัปดาห์ก่อน (reactive)",
+    "ยา: thiazide, loop, aspirin ขนาดต่ำ, cyclosporine, pyrazinamide (uric สูง) · สุรา เบียร์ เครื่องในสัตว์ น้ำหวาน fructose",
+    "อาการนอกข้อ: ผื่น แผลในปาก ผมร่วง (SLE) · ตาแดง ปัสสาวะแสบ (ReA) · ผื่น psoriasis เล็บ (PsA) · ปวดหลังตอนเช้า (AS)"
+   ],
+   "pe": [
+    "Vital signs (ไข้)",
+    "ข้อ: บวม แดง ร้อน กดเจ็บ effusion, ROM (septic เจ็บทุกทิศทาง)",
+    "จำนวนและการกระจายของข้อที่เป็น",
+    "Tophi (หู ข้อศอก), rheumatoid nodule",
+    "Deformity: ulnar deviation, swan-neck, boutonnière (RA) · Heberden/Bouchard node (OA)",
+    "ผิวหนัง: psoriasis, malar rash, pustule (gonococcal), keratoderma blennorrhagicum",
+    "ตา (uveitis/conjunctivitis), หัวใจ (murmur → endocarditis/ARF)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ข้อเดียวบวมแดงร้อน + ไข้",
+     "think": "Septic arthritis จนกว่าจะพิสูจน์ได้ว่าไม่ใช่ → ต้องเจาะข้อ"
+    },
+    {
+     "sign": "ข้อเทียม/IVDU/DM/ภูมิต่ำ + ข้ออักเสบ",
+     "think": "Septic arthritis (S. aureus)"
+    },
+    {
+     "sign": "เด็กปวดสะโพก เดินไม่ได้ ไข้ (Kocher criteria)",
+     "think": "Septic hip (ต้องผ่าตัดด่วน)"
+    },
+    {
+     "sign": "ข้ออักเสบ + ไข้ + ผื่น + ไตอักเสบ",
+     "think": "SLE flare / vasculitis"
+    },
+    {
+     "sign": "RA + ปวดคอ ชามือ อ่อนแรง",
+     "think": "Atlantoaxial subluxation (ระวังตอนใส่ท่อช่วยหายใจ)"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Septic arthritis",
+     "clue": "Acute monoarthritis + ไข้, synovial WBC > 50,000 PMN > 90%",
+     "action": "Arthrocentesis (gram stain, culture, crystal, cell count) + hemoculture ก่อนยา → empirical IV antibiotic (cloxacillin/cefazolin; vancomycin ถ้าเสี่ยง MRSA; ceftriaxone ถ้าสงสัย gonococcus) → ระบายข้อ (needle aspiration ซ้ำ/arthroscopic/open washout)"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Acute gouty arthritis",
+     "ruleIn": [
+      "ชายวัยกลางคน/หญิงหลังหมดประจำเดือน",
+      "Monoarthritis เฉียบพลัน ตอนกลางคืน ปวดสุดใน 24 ชม.",
+      "1st MTP (podagra) ข้อเท้า เข่า",
+      "ตัวกระตุ้น: สุรา เบียร์ อาหาร purine thiazide ขาดน้ำ ผ่าตัด"
+     ],
+     "ruleOut": [
+      "Synovial fluid ไม่มี MSU crystal",
+      "Gram stain/culture บวก (แต่อาจเป็นร่วมกันได้)"
+     ],
+     "tests": [
+      "Arthrocentesis: needle-shaped, negatively birefringent crystal (เหลืองเมื่อขนานแกน) ใน neutrophil",
+      "Synovial WBC 2,000–50,000",
+      "Serum uric acid (อาจปกติช่วง acute)",
+      "Cr, glucose, lipid",
+      "X-ray (chronic): punched-out erosion with overhanging edge"
+     ],
+     "keyFinding": "MSU crystal (needle, negative birefringence) ใน synovial fluid",
+     "patho": [
+      "Uric acid สูง (ขับออกลดลง 90% หรือสร้างมาก) → อิ่มตัวเกิน → ตกผลึก MSU ในข้อที่อุณหภูมิต่ำ (ปลายเท้า)",
+      "Macrophage กลืนผลึก → NLRP3 inflammasome → IL-1β",
+      "IL-1β ดึง neutrophil → acute inflammation รุนแรง",
+      "เรื้อรัง: tophi + กระดูกกร่อน · ไต: urate nephropathy, นิ่ว uric acid"
+     ],
+     "labWhy": "Serum uric acid ช่วง acute อาจปกติ/ต่ำเพราะ IL-6/cortisol เพิ่มการขับ จึงไม่ใช้ตัดการวินิจฉัย · thiazide/loop แข่งขับกับ urate ที่ proximal tubule (OAT) → uric สูง",
+     "tx": [
+      "Acute: NSAID (indomethacin/naproxen) หรือ colchicine ขนาดต่ำ (1.2 mg แล้ว 0.6 mg ใน 1 ชม.) หรือ steroid (ไตไม่ดี/แพ้ NSAID)",
+      "ไม่เริ่ม/ไม่หยุด allopurinol ช่วง acute (ถ้ากินอยู่ให้กินต่อ)",
+      "Urate-lowering therapy เมื่อ ≥ 2 attacks/ปี, tophi, นิ่ว, CKD: allopurinol (เริ่มต่ำ, คัด HLA-B*5801) หรือ febuxostat เป้า uric < 6 mg/dL",
+      "Prophylaxis colchicine 3–6 เดือนเมื่อเริ่ม ULT",
+      "เปลี่ยน thiazide เป็น losartan, ลดสุรา/fructose/purine, ลดน้ำหนัก"
+     ],
+     "drugs": [
+      "msk-colchicine",
+      "msk-nsaid-nonsel",
+      "msk-xoi",
+      "msk-uricosuric",
+      "msk-gout-proph",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b5/4",
+      "b5/23",
+      "b5/5"
+     ]
+    },
+    {
+     "dx": "Septic arthritis",
+     "ruleIn": [
+      "Acute monoarthritis (เข่าบ่อยสุด) + ไข้",
+      "Risk: RA, DM, ข้อเทียม, IVDU, ฉีดยาเข้าข้อ, ภูมิต่ำ",
+      "ปวดมากขยับไม่ได้ทุกทิศทาง"
+     ],
+     "ruleOut": [
+      "Synovial WBC < 2,000",
+      "Culture ลบในคนไม่ได้รับยามาก่อน"
+     ],
+     "tests": [
+      "Synovial fluid: WBC > 50,000 (PMN > 90%), gram stain, culture, crystal",
+      "Hemoculture",
+      "CBC, ESR, CRP, procalcitonin",
+      "Gonococcus: NAAT จาก urethra/cervix/pharynx"
+     ],
+     "keyFinding": "Synovial WBC > 50,000 + gram stain/culture บวก",
+     "patho": [
+      "Hematogenous seeding ของ synovium (vascular ไม่มี basement membrane) หรือ direct inoculation",
+      "S. aureus ทั่วไป · N. gonorrhoeae วัยหนุ่มสาว · Salmonella ใน sickle cell",
+      "Neutrophil protease + toxin → ทำลาย cartilage ภายในไม่กี่วัน"
+     ],
+     "labWhy": "Synovial glucose ต่ำ lactate สูงจากแบคทีเรีย/neutrophil ใช้ · ต้องรีบระบายเพราะ cartilage ถูกทำลายถาวรเร็ว",
+     "tx": [
+      "IV antibiotic 2–4 สัปดาห์ (cloxacillin/cefazolin; vancomycin ถ้า MRSA; ceftriaxone สำหรับ gonococcus + รักษา chlamydia ร่วม)",
+      "Joint drainage",
+      "กายภาพ"
+     ],
+     "drugs": [
+      "cloxa",
+      "ceph1",
+      "vanco",
+      "ceph3"
+     ],
+     "refs": [
+      "b5/3",
+      "b5/23",
+      "b5/10"
+     ]
+    },
+    {
+     "dx": "Rheumatoid arthritis",
+     "ruleIn": [
+      "หญิงวัยกลางคน",
+      "Symmetric polyarthritis ข้อเล็ก MCP, PIP, ข้อมือ (เว้น DIP)",
+      "Morning stiffness > 1 ชม. > 6 สัปดาห์",
+      "Rheumatoid nodule, deformity"
+     ],
+     "ruleOut": [
+      "DIP เด่น + Heberden node (OA)",
+      "Psoriasis/dactylitis (PsA)"
+     ],
+     "tests": [
+      "RF, anti-CCP (จำเพาะกว่า)",
+      "ESR, CRP",
+      "CBC (anemia of chronic disease)",
+      "X-ray มือ: periarticular osteopenia, marginal erosion, joint space แคบสม่ำเสมอ",
+      "ก่อนให้ยา: HBV, HCV, TB, LFT, Cr"
+     ],
+     "keyFinding": "Anti-CCP บวก + erosion ที่ขอบข้อ",
+     "patho": [
+      "HLA-DR4 + สูบบุหรี่ → citrullination ของโปรตีน → anti-CCP",
+      "CD4 T-cell + B-cell + macrophage ใน synovium → TNF-α, IL-1, IL-6",
+      "Synovium หนาเป็น pannus กัดกร่อน cartilage และกระดูก",
+      "RANKL → osteoclast → marginal erosion",
+      "Extra-articular: nodule, ILD, scleritis, vasculitis, Felty (splenomegaly + neutropenia)"
+     ],
+     "labWhy": "Anemia of chronic disease จาก IL-6 → hepcidin สูง → ferritin สูง iron ต่ำ · RF คือ IgM ต่อ Fc ของ IgG (ไม่จำเพาะ)",
+     "tx": [
+      "Methotrexate (anchor drug) + folic acid ภายใน 3 เดือนแรก",
+      "Bridging steroid ขนาดต่ำ/NSAID คุมอาการ",
+      "ไม่ดีขึ้น: combination (HCQ, SSZ, leflunomide) หรือ biologic (anti-TNF, anti-IL-6, rituximab, abatacept) / JAK inhibitor",
+      "คัดกรอง TB/HBV ก่อน biologic, วัคซีน",
+      "กายภาพ, ประเมิน CV risk"
+     ],
+     "drugs": [
+      "msk-mtx",
+      "msk-hcq",
+      "msk-ssz-lef",
+      "msk-biologics",
+      "msk-ra-combo",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b5/2",
+      "b5/23"
+     ]
+    },
+    {
+     "dx": "Osteoarthritis",
+     "ruleIn": [
+      "อายุ > 50, อ้วน, ใช้งานหนัก",
+      "ปวดมากขึ้นเมื่อใช้ ดีขึ้นเมื่อพัก",
+      "Morning stiffness < 30 นาที",
+      "เข่า สะโพก DIP (Heberden) PIP (Bouchard) CMC นิ้วโป้ง",
+      "Crepitus, bony enlargement"
+     ],
+     "ruleOut": [
+      "ข้อบวมแดงร้อนชัด",
+      "Morning stiffness นาน + inflammatory marker สูง"
+     ],
+     "tests": [
+      "Clinical",
+      "X-ray: joint space แคบไม่สม่ำเสมอ, osteophyte, subchondral sclerosis, subchondral cyst",
+      "ESR/CRP ปกติ, synovial WBC < 2,000"
+     ],
+     "keyFinding": "X-ray 4 อย่าง: joint space narrowing, osteophyte, sclerosis, cyst",
+     "patho": [
+      "Mechanical stress + อายุ → chondrocyte สร้าง MMP มากกว่าซ่อม → cartilage เสื่อม",
+      "Subchondral bone รับแรงมากขึ้น → sclerosis + cyst",
+      "Osteophyte จากการซ่อมแซมที่ขอบข้อ"
+     ],
+     "labWhy": "Synovial fluid เป็น non-inflammatory (WBC < 2,000) แยกจาก inflammatory arthritis",
+     "tx": [
+      "ลดน้ำหนัก ออกกำลังกล้ามเนื้อต้นขา",
+      "Paracetamol, topical NSAID → oral NSAID/COX-2 (ระวังไต/GI/CV)",
+      "Intra-articular steroid",
+      "Total knee/hip replacement"
+     ],
+     "drugs": [
+      "cns-pcm",
+      "msk-topical",
+      "msk-cox2",
+      "msk-nsaid-nonsel"
+     ],
+     "refs": [
+      "b5/1",
+      "b5/5"
+     ]
+    },
+    {
+     "dx": "Reactive arthritis / spondyloarthritis",
+     "ruleIn": [
+      "1–4 สัปดาห์หลังท้องเสีย (Shigella, Salmonella, Campylobacter, Yersinia) หรือ Chlamydia",
+      "Asymmetric oligoarthritis ขา, enthesitis, dactylitis",
+      "Conjunctivitis, urethritis",
+      "HLA-B27"
+     ],
+     "ruleOut": [
+      "Synovial culture บวก (septic)"
+     ],
+     "tests": [
+      "Synovial fluid: inflammatory culture ลบ",
+      "Chlamydia NAAT, stool culture",
+      "HLA-B27",
+      "X-ray SI joint"
+     ],
+     "keyFinding": "Sterile inflammatory arthritis หลังติดเชื้อ",
+     "patho": [
+      "Molecular mimicry/antigen ของแบคทีเรียค้างใน synovium + HLA-B27"
+     ],
+     "labWhy": "เพาะเชื้อในข้อไม่ขึ้นเพราะเป็น immune reaction ไม่ใช่เชื้อในข้อ",
+     "tx": [
+      "NSAID",
+      "Intra-articular steroid",
+      "รักษา Chlamydia (doxycycline) และคู่นอน",
+      "เรื้อรัง: sulfasalazine"
+     ],
+     "drugs": [
+      "msk-nsaid-nonsel",
+      "msk-ssz-lef",
+      "tetra"
+     ],
+     "refs": [
+      "b5/23",
+      "b5/3"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Arthrocentesis: cell count, gram stain, culture, crystal",
+     "when": "ทุกราย acute monoarthritis ที่มี effusion",
+     "result": "< 2,000 non-inflammatory · 2,000–50,000 inflammatory/crystal · > 50,000 septic · needle −ve = gout · rhomboid +ve = CPPD"
+    },
+    {
+     "test": "CBC, ESR, CRP, hemoculture",
+     "when": "ไข้/สงสัย septic",
+     "result": "Inflammation/bacteremia"
+    },
+    {
+     "test": "Serum uric acid, Cr",
+     "when": "สงสัย gout (วัดซ้ำหลัง acute 2 สัปดาห์)",
+     "result": "Baseline ก่อน ULT"
+    },
+    {
+     "test": "RF, anti-CCP, ANA, anti-dsDNA, C3/C4",
+     "when": "Polyarthritis",
+     "result": "RA, SLE"
+    },
+    {
+     "test": "X-ray ข้อ",
+     "when": "Chronic",
+     "result": "OA (osteophyte), RA (marginal erosion + osteopenia), gout (punched-out + overhanging edge), CPPD (chondrocalcinosis)"
+    },
+    {
+     "test": "HBV, HCV, TB (IGRA/CXR), LFT, Cr",
+     "when": "ก่อน DMARD/biologic",
+     "result": "ความปลอดภัย"
+    }
+   ],
+   "examTips": [
+    "Acute monoarthritis: ต้องเขียนว่าจะเจาะข้อทุกครั้ง และแปลผล synovial fluid เป็น 3 กลุ่ม",
+    "Gout: ห้ามเริ่มหรือหยุด allopurinol ช่วง acute และต้องให้ prophylaxis เมื่อเริ่ม ULT พร้อมเหตุผล",
+    "อธิบายว่าทำไม serum uric อาจปกติขณะ acute attack",
+    "RA: เขียน MTX + folic acid และการคัดกรองก่อน biologic",
+    "แยก inflammatory vs mechanical pain ด้วย morning stiffness"
+   ]
+  },
+  {
+   "id": "b5-back-pain",
+   "title": "ปวดหลัง ปวดร้าวลงขา",
+   "titleEn": "Back pain & radiculopathy",
+   "character": {
+    "name": "น้องกระดูกสันหลังตึกซ้อน",
+    "concept": "กระดูกสันหลังเป็นตึกซ้อนกัน มีเยลลี่หมอนรองกระดูกปลิ้นกดสายไฟ (disc → root) ชั้นล่างสุดเป็นหางม้า (cauda equina) และป้ายแดง 'มะเร็ง/ติดเชื้อ/กระดูกหัก'"
+   },
+   "opening": "ชายอายุ 40 ปี ยกของหนักแล้วปวดหลังร้าวลงขาซ้ายถึงนิ้วโป้งเท้า 3 วัน วันนี้ปัสสาวะไม่ออก ชารอบก้น",
+   "history": [
+    "Mechanical vs inflammatory: ดีขึ้นเมื่อพัก (mechanical) · ปวดตอนเช้าฝืดนาน ดีขึ้นเมื่อออกกำลัง อายุ < 40 (AS)",
+    "ร้าวลงใต้เข่า ตาม dermatome + ชา อ่อนแรง (radiculopathy) · ไอ จาม เบ่ง แล้วแย่ลง (disc)",
+    "Red flags: อายุ < 20 หรือ > 50, ประวัติมะเร็ง, น้ำหนักลด, ไข้, IVDU/ภูมิต่ำ, ใช้ steroid/osteoporosis, บาดเจ็บรุนแรง, ปวดกลางคืน/ขณะพัก",
+    "Cauda equina: ปัสสาวะไม่ออก/กลั้นไม่ได้, ชารอบก้น (saddle anesthesia), อ่อนแรงขาสองข้าง, หย่อนสมรรถภาพทางเพศ",
+    "Neurogenic claudication: ปวดชาขาเมื่อเดิน ดีขึ้นเมื่อนั่งก้ม (spinal stenosis) vs vascular claudication",
+    "TB: ไอเรื้อรัง ไข้ต่ำ ๆ น้ำหนักลด (Pott disease)",
+    "อาการนอกข้อของ AS: uveitis, IBD, psoriasis"
+   ],
+   "pe": [
+    "ดูแนวกระดูกสันหลัง, gibbus (TB), กดเจ็บที่ spinous process (fracture/infection/tumor)",
+    "ROM, Schober test (AS)",
+    "Straight leg raise (L5/S1), crossed SLR (จำเพาะ), femoral stretch (L3/4)",
+    "Neuro ขาสองข้าง: L4 (ข้อเข่า reflex, เหยียดเข่า, ชาด้านใน shin) · L5 (กระดกนิ้วโป้งเท้า, ชาหลังเท้า, ไม่มี reflex ประจำ) · S1 (ข้อเท้า reflex, plantarflexion, ชาข้างเท้า/ฝ่าเท้า)",
+    "Saddle sensation, anal tone, post-void residual",
+    "ชีพจรเท้า (vascular claudication), AAA"
+   ],
+   "redFlags": [
+    {
+     "sign": "Retention/incontinence + saddle anesthesia + อ่อนแรงขาสองข้าง",
+     "think": "Cauda equina syndrome → MRI + ผ่าตัดด่วน"
+    },
+    {
+     "sign": "ประวัติมะเร็ง + ปวดกลางคืน + น้ำหนักลด",
+     "think": "Spinal metastasis"
+    },
+    {
+     "sign": "ไข้ + IVDU/bacteremia + กดเจ็บกระดูก",
+     "think": "Spinal epidural abscess / vertebral osteomyelitis"
+    },
+    {
+     "sign": "ผู้สูงอายุ/steroid + ปวดทันทีหลังล้มเล็กน้อย",
+     "think": "Osteoporotic compression fracture"
+    },
+    {
+     "sign": "ปวดหลังทันที + ช็อก + ก้อนเต้นในท้อง",
+     "think": "Ruptured AAA"
+    },
+    {
+     "sign": "Progressive motor deficit",
+     "think": "ต้อง imaging และส่งต่อเร็ว"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Cauda equina syndrome",
+     "clue": "Saddle anesthesia + retention + bilateral leg symptoms",
+     "action": "MRI L-S spine ด่วน → surgical decompression (discectomy) ภายใน 48 ชม. (เร็วที่สุด)"
+    },
+    {
+     "dx": "Spinal epidural abscess",
+     "clue": "Triad: ปวดหลัง + ไข้ + neuro deficit",
+     "action": "MRI with gadolinium · hemoculture · IV vancomycin + ceftriaxone/cefepime · surgical drainage ถ้ามี neuro deficit"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Lumbar disc herniation with radiculopathy",
+     "ruleIn": [
+      "อายุ 30–50 ยกของ/ก้ม",
+      "ปวดร้าวลงใต้เข่าตาม dermatome",
+      "SLR บวก (< 60°)",
+      "Neuro deficit ตาม root"
+     ],
+     "ruleOut": [
+      "Red flag",
+      "ปวดเฉพาะหลังไม่ร้าว (mechanical back pain)"
+     ],
+     "tests": [
+      "ส่วนใหญ่ไม่ต้อง imaging ใน 6 สัปดาห์แรกถ้าไม่มี red flag",
+      "MRI เมื่อ red flag, neuro deficit progressive, ไม่ดีขึ้น 6 สัปดาห์, วางแผนผ่าตัด"
+     ],
+     "keyFinding": "MRI: disc herniation กด root ตรงกับอาการ",
+     "patho": [
+      "Annulus fibrosus เสื่อม/ฉีก → nucleus pulposus ปลิ้นออก (มักไป posterolateral เพราะ PLL บางตรงนั้น)",
+      "Posterolateral L4/5 disc กด L5 root (root ที่ออกต่ำกว่า 1 ระดับ)",
+      "กดทับ + inflammatory mediator จาก nucleus → radicular pain",
+      "Central herniation ขนาดใหญ่ → cauda equina"
+     ],
+     "labWhy": "Lumbar disc กด root ระดับล่าง (L4/5 → L5) เพราะ root ที่ระดับเดียวกัน (L4) ออกทาง foramen ด้านบนไปก่อนแล้ว · cervical root ออกเหนือกระดูกชื่อเดียวกัน (C5/6 → C6)",
+     "tx": [
+      "Conservative 6 สัปดาห์: ยาแก้ปวด (NSAID/paracetamol), active ไม่ bed rest นาน, กายภาพ",
+      "Neuropathic: gabapentin/pregabalin",
+      "Epidural steroid injection",
+      "ผ่าตัด: cauda equina, progressive deficit, ปวดดื้อ"
+     ],
+     "drugs": [
+      "msk-nsaid-nonsel",
+      "msk-neuropathic",
+      "cns-pcm",
+      "msk-relax"
+     ],
+     "refs": [
+      "b5/14",
+      "b3/3"
+     ]
+    },
+    {
+     "dx": "Cauda equina syndrome",
+     "ruleIn": [
+      "Saddle anesthesia",
+      "Urinary retention (overflow) / incontinence, anal tone ลด",
+      "อ่อนแรง/ชาขาสองข้าง (LMN)",
+      "Large central disc, tumor, abscess, hematoma"
+     ],
+     "ruleOut": [
+      "Bladder/bowel ปกติ saddle sensation ปกติ"
+     ],
+     "tests": [
+      "MRI ด่วน",
+      "Post-void residual > 200 mL"
+     ],
+     "keyFinding": "Central compression ของ cauda equina บน MRI",
+     "patho": [
+      "Nerve root S2–S4 ถูกกด → parasympathetic ของ bladder (detrusor) + sensation รอบ perineum เสีย → retention + saddle anesthesia",
+      "LMN lesion: reflex หาย flaccid"
+     ],
+     "labWhy": "Cauda equina เป็น LMN (root) ต่างจาก conus medullaris ที่มี UMN ปน",
+     "tx": [
+      "Emergency decompression"
+     ],
+     "drugs": [],
+     "refs": [
+      "b5/14",
+      "b3/7"
+     ]
+    },
+    {
+     "dx": "Ankylosing spondylitis",
+     "ruleIn": [
+      "ชาย < 40",
+      "Inflammatory back pain: เป็นค่อยเป็น > 3 เดือน ฝืดตอนเช้า ดีขึ้นเมื่อออกกำลัง ปวดกลางคืนช่วงหลัง",
+      "Uveitis, enthesitis, IBD, psoriasis",
+      "Schober ลด chest expansion ลด"
+     ],
+     "ruleOut": [
+      "ดีขึ้นเมื่อพัก (mechanical)"
+     ],
+     "tests": [
+      "X-ray/MRI SI joint: sacroiliitis",
+      "HLA-B27",
+      "ESR/CRP"
+     ],
+     "keyFinding": "Bilateral sacroiliitis · ระยะท้าย bamboo spine (syndesmophyte)",
+     "patho": [
+      "HLA-B27 + IL-23/IL-17 → enthesitis ที่ SI joint และ spine",
+      "Inflammation → new bone formation (syndesmophyte) → ankylosis"
+     ],
+     "labWhy": "RF ลบ (seronegative spondyloarthropathy)",
+     "tx": [
+      "NSAID + ออกกำลังกาย/ยืดเหยียด",
+      "Anti-TNF/anti-IL-17 ถ้าไม่ตอบสนอง",
+      "Sulfasalazine ใช้ได้กับข้อส่วนปลายเท่านั้น"
+     ],
+     "drugs": [
+      "msk-nsaid-nonsel",
+      "msk-biologics",
+      "msk-ssz-lef"
+     ],
+     "refs": [
+      "b5/23"
+     ]
+    },
+    {
+     "dx": "Spinal metastasis / infection (TB, pyogenic)",
+     "ruleIn": [
+      "ประวัติมะเร็ง (breast, prostate, lung, kidney, thyroid)",
+      "ปวดกลางคืน/ขณะพัก น้ำหนักลด",
+      "TB: gibbus, ไข้ต่ำ ๆ, cold abscess · pyogenic: ไข้, IVDU, bacteremia"
+     ],
+     "ruleOut": [
+      "MRI ปกติ"
+     ],
+     "tests": [
+      "MRI whole spine with contrast",
+      "ESR/CRP, CBC, ALP, Ca, PSA, SPEP",
+      "Biopsy (CT-guided)",
+      "Hemoculture (pyogenic)"
+     ],
+     "keyFinding": "Metastasis: ทำลาย vertebral body/pedicle (winking owl) disc ปกติ · infection: ทำลาย disc + endplate ติดกัน 2 ระดับ",
+     "patho": [
+      "Batson venous plexus (ไม่มีลิ้น) → มะเร็ง prostate/breast ไปกระดูกสันหลัง",
+      "TB: hematogenous → anterior vertebral body → disc → แพร่ใต้ ALL → collapse (gibbus)"
+     ],
+     "labWhy": "ติดเชื้อมักทำลาย disc space ด้วย (disc avascular ในผู้ใหญ่แต่เชื้อลามผ่าน endplate) ส่วนมะเร็งมัก spare disc",
+     "tx": [
+      "Metastasis: dexamethasone ถ้ากด cord, radiotherapy, surgery",
+      "TB: anti-TB 9–12 เดือน ± ผ่าตัด",
+      "Pyogenic: IV antibiotic 6 สัปดาห์ ± drainage"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "tb-inh",
+      "tb-rif",
+      "vanco"
+     ],
+     "refs": [
+      "b5/10",
+      "b5/9",
+      "b6/28"
+     ]
+    },
+    {
+     "dx": "Osteoporotic vertebral compression fracture",
+     "ruleIn": [
+      "หญิงวัยหมดประจำเดือน/ผู้สูงอายุ/steroid",
+      "ปวดทันทีหลังไอ ก้ม หรือล้มเบา ๆ",
+      "หลังค่อม ส่วนสูงลด"
+     ],
+     "ruleOut": [
+      "ไข้, น้ำหนักลด (คิด infection/malignancy)"
+     ],
+     "tests": [
+      "X-ray: wedge/compression fracture",
+      "BMD (DXA): T-score ≤ −2.5",
+      "Ca, PO4, ALP, vit D, Cr, TSH, SPEP (ตัดสาเหตุรอง)"
+     ],
+     "keyFinding": "Fragility fracture = osteoporosis โดยไม่ต้องรอ BMD",
+     "patho": [
+      "Estrogen ลด → RANKL สูง OPG ต่ำ → osteoclast ทำงานเกิน → trabecular bone บาง",
+      "Vertebral body (trabecular มาก) ยุบก่อน"
+     ],
+     "labWhy": "Ca, PO4, ALP ปกติใน primary osteoporosis (ถ้าผิดปกติคิด osteomalacia/hyperparathyroid/myeloma)",
+     "tx": [
+      "ยาแก้ปวด, calcitonin ระยะสั้น, กายภาพ, brace",
+      "Bisphosphonate (alendronate) + Ca + vit D",
+      "Denosumab, teriparatide (รุนแรง)",
+      "ป้องกันล้ม"
+     ],
+     "drugs": [
+      "msk-bisphos",
+      "endo-steroid-bone"
+     ],
+     "refs": [
+      "b5/6",
+      "b5/7"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "ไม่ต้อง imaging",
+     "when": "Acute low back pain < 6 สัปดาห์ ไม่มี red flag",
+     "result": "ส่วนใหญ่หายเอง"
+    },
+    {
+     "test": "MRI spine (with contrast ถ้าสงสัย infection/tumor)",
+     "when": "Red flag, cauda equina, progressive deficit, ไม่ดีขึ้น 6 สัปดาห์",
+     "result": "Disc, compression, abscess, metastasis"
+    },
+    {
+     "test": "X-ray spine",
+     "when": "บาดเจ็บ, ผู้สูงอายุ/osteoporosis, AS",
+     "result": "Fracture, sacroiliitis"
+    },
+    {
+     "test": "CBC, ESR/CRP, ALP, Ca, PSA, SPEP, hemoculture",
+     "when": "สงสัย infection/malignancy",
+     "result": "Systemic cause"
+    },
+    {
+     "test": "Post-void residual",
+     "when": "สงสัย cauda equina",
+     "result": "> 200 mL = retention"
+    },
+    {
+     "test": "HLA-B27, SI joint imaging",
+     "when": "Inflammatory back pain",
+     "result": "Axial spondyloarthritis"
+    }
+   ],
+   "examTips": [
+    "เขียน red flags ของปวดหลังให้ครบและบอกว่าเมื่อไรต้อง MRI",
+    "Localize root จาก motor/sensory/reflex (L4, L5, S1) และอธิบายว่า disc L4/5 กด L5",
+    "Cauda equina: ตรวจ saddle sensation, anal tone, PVR → MRI + ผ่าตัดด่วน",
+    "แยก inflammatory vs mechanical back pain",
+    "Neurogenic vs vascular claudication (ท่าทาง vs ระยะทาง/ชีพจร)"
+   ]
+  },
+  {
+   "id": "b5-bone-pain",
+   "title": "ปวดกระดูก กระดูกหักง่าย",
+   "titleEn": "Bone pain & fragility",
+   "character": {
+    "name": "น้องกระดูกฟองน้ำ",
+    "concept": "กระดูกเป็นฟองน้ำมีรูพรุน (osteoporosis) มีรูทะลุแบบหมัดเจาะ (myeloma punched-out) และเด็กขาโก่งถือกล่องนมไม่มีวิตามินดี (rickets)"
+   },
+   "opening": "ชายอายุ 66 ปี ปวดหลังและซี่โครงมา 3 เดือน อ่อนเพลีย ซีด ท้องผูก ปัสสาวะบ่อย",
+   "history": [
+    "ลักษณะปวด: ปวดลึกตลอด ปวดกลางคืน (tumor, myeloma) · หลังล้มเบา ๆ (fragility)",
+    "อาการ systemic: น้ำหนักลด ไข้ ซีด ติดเชื้อบ่อย (myeloma)",
+    "Hypercalcemia: ท้องผูก ปัสสาวะมาก กระหายน้ำ สับสน นิ่ว",
+    "ประวัติมะเร็ง (breast, prostate, lung, kidney, thyroid)",
+    "Osteomyelitis: ไข้ ปวดเฉพาะที่ แผลเรื้อรัง (DM foot), sickle cell (Salmonella), ผ่าตัดใส่โลหะ",
+    "Risk osteoporosis: วัยหมดประจำเดือน steroid ผอม สูบบุหรี่ สุรา ประวัติครอบครัวกระดูกสะโพกหัก",
+    "เด็ก: ขาโก่ง เดินช้า ไม่โดนแดด ทานนมน้อย (rickets) · กระดูกหักบ่อย ตาขาวสีฟ้า หูตึง (OI)",
+    "Bone tumor วัยรุ่น: ปวดรอบเข่ากลางคืน ก้อน (osteosarcoma) · ปวดกลางคืนหายด้วย aspirin (osteoid osteoma)"
+   ],
+   "pe": [
+    "Pallor, กดเจ็บกระดูก, ก้อน, deformity (หลังค่อม ขาโก่ง)",
+    "ส่วนสูงลด",
+    "Neuro exam (cord compression)",
+    "ตับม้ามโต ต่อมน้ำเหลือง (hematologic malignancy)",
+    "Blue sclera, ฟัน (OI)",
+    "Rickets: rachitic rosary, Harrison groove, wrist widening, frontal bossing"
+   ],
+   "redFlags": [
+    {
+     "sign": "ปวดหลัง + ขาอ่อนแรง + ระดับความรู้สึก",
+     "think": "Spinal cord compression (metastasis/myeloma)"
+    },
+    {
+     "sign": "Ca > 14 หรือสับสน ซึม",
+     "think": "Severe hypercalcemia"
+    },
+    {
+     "sign": "Cr สูงเร็ว + anemia + ปวดกระดูกในผู้สูงอายุ",
+     "think": "Multiple myeloma (cast nephropathy)"
+    },
+    {
+     "sign": "ไข้ + ปวดกระดูกเฉพาะที่ในเด็ก/DM",
+     "think": "Acute osteomyelitis"
+    },
+    {
+     "sign": "Pathological fracture",
+     "think": "Metastasis, myeloma, primary bone tumor"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Severe hypercalcemia",
+     "clue": "Ca > 14 mg/dL หรือมีอาการทางสมอง",
+     "action": "NSS IV 200–300 mL/hr (ติดตาม urine output) → zoledronic acid IV · calcitonin ระยะสั้น (ออกฤทธิ์เร็ว) · steroid ถ้าเป็นจาก myeloma/lymphoma/vit D · dialysis ถ้าไตวาย"
+    },
+    {
+     "dx": "Malignant cord compression",
+     "clue": "ปวดหลัง + neuro deficit",
+     "action": "Dexamethasone + MRI whole spine ด่วน + radiotherapy/surgery"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Multiple myeloma",
+     "ruleIn": [
+      "อายุ > 60",
+      "CRAB: hyperCalcemia, Renal failure, Anemia, Bone lesion",
+      "ติดเชื้อบ่อย",
+      "Protein สูงแต่ albumin ต่ำ"
+     ],
+     "ruleOut": [
+      "SPEP/sFLC ปกติ"
+     ],
+     "tests": [
+      "CBC, PBS: rouleaux",
+      "Ca, Cr, total protein, albumin (globulin gap สูง)",
+      "SPEP + immunofixation: M-spike",
+      "Serum free light chain ratio",
+      "UPEP: Bence Jones protein (dipstick ลบ!)",
+      "Bone marrow: clonal plasma cell ≥ 10%",
+      "Skeletal survey/low-dose CT/PET: lytic lesion",
+      "β2-microglobulin, LDH (staging)"
+     ],
+     "keyFinding": "M-protein + clonal plasma cell ≥ 10% + CRAB",
+     "patho": [
+      "Clonal plasma cell ใน bone marrow สร้าง monoclonal Ig/light chain",
+      "Myeloma cell หลั่ง RANKL, IL-6 + ยับยั้ง osteoblast (DKK1) → lytic lesion แบบ punched-out ไม่มี sclerosis",
+      "Bone resorption → Ca สูง",
+      "Light chain ตกตะกอนกับ Tamm–Horsfall ใน distal tubule → cast nephropathy + hypercalcemia + dehydration → ไตวาย",
+      "แย่งที่ marrow → anemia · normal Ig ลด → ติดเชื้อ (encapsulated)"
+     ],
+     "labWhy": "Bone scan มักลบ/ALP ปกติเพราะไม่มี osteoblastic activity (ต้องใช้ skeletal survey) · urine dipstick ไม่จับ light chain (จับ albumin) · rouleaux จาก protein สูงลด zeta potential · ESR สูงมาก · anion gap ต่ำได้ (IgG มีประจุบวก)",
+     "tx": [
+      "Induction: bortezomib + lenalidomide + dexamethasone (± daratumumab)",
+      "Autologous stem cell transplant (ผู้ที่เหมาะสม)",
+      "Bisphosphonate/denosumab ป้องกัน skeletal event",
+      "แก้ Ca, ดื่มน้ำ, หลีกเลี่ยง NSAID/contrast",
+      "วัคซีน, ป้องกันติดเชื้อ"
+     ],
+     "drugs": [
+      "msk-bisphos",
+      "endo-steroids"
+     ],
+     "refs": [
+      "b5/7",
+      "b10/15"
+     ]
+    },
+    {
+     "dx": "Osteoporosis",
+     "ruleIn": [
+      "หญิงหลังหมดประจำเดือน, ผู้สูงอายุ, steroid",
+      "Fragility fracture: สะโพก กระดูกสันหลัง ข้อมือ (Colles)",
+      "ไม่มีอาการจนกว่าจะหัก"
+     ],
+     "ruleOut": [
+      "Ca/PO4/ALP ผิดปกติ (คิด osteomalacia, HPT, Paget)"
+     ],
+     "tests": [
+      "DXA: T-score ≤ −2.5 (ผู้ใหญ่) · Z-score สำหรับคนอายุน้อย",
+      "FRAX",
+      "Ca, PO4, ALP, 25-OH vit D, Cr, TSH, PTH, SPEP (ตัด secondary)"
+     ],
+     "keyFinding": "T-score ≤ −2.5 หรือ fragility fracture",
+     "patho": [
+      "Peak bone mass + อัตราการสูญเสีย",
+      "Estrogen ลด → osteoclast อายุยาวขึ้น (RANKL สูง) → resorption > formation",
+      "Steroid: ยับยั้ง osteoblast + ลดการดูด Ca"
+     ],
+     "labWhy": "Mineralization ปกติ (แค่ปริมาณกระดูกน้อย) จึง Ca/PO4/ALP ปกติ ต่างจาก osteomalacia ที่ mineralization ผิด (Ca/PO4 ต่ำ ALP สูง)",
+     "tx": [
+      "Ca 1,000–1,200 mg + vit D 800–1,000 IU",
+      "Bisphosphonate (alendronate: กินตอนเช้าท้องว่าง ยืน/นั่งตรง 30 นาที; SE: esophagitis, ONJ, atypical femur fracture)",
+      "Denosumab, teriparatide (anabolic), raloxifene",
+      "ออกกำลังกายลงน้ำหนัก ป้องกันล้ม เลิกบุหรี่"
+     ],
+     "drugs": [
+      "msk-bisphos",
+      "endo-steroid-bone"
+     ],
+     "refs": [
+      "b5/6",
+      "b5/7"
+     ]
+    },
+    {
+     "dx": "Osteomalacia / rickets (vitamin D deficiency)",
+     "ruleIn": [
+      "ปวดกระดูกทั่ว กดเจ็บ proximal muscle weakness (เดินเป็ด)",
+      "ไม่โดนแดด, malabsorption, CKD, anticonvulsant",
+      "เด็ก: ขาโก่ง rachitic rosary wrist widening"
+     ],
+     "ruleOut": [
+      "Ca/PO4/ALP ปกติ"
+     ],
+     "tests": [
+      "Ca ต่ำ/ปกติ, PO4 ต่ำ, ALP สูง, PTH สูง, 25-OH vit D ต่ำ",
+      "X-ray: Looser zone (pseudofracture) · rickets: metaphyseal cupping/fraying"
+     ],
+     "keyFinding": "ALP สูง + PO4 ต่ำ + vit D ต่ำ + Looser zone",
+     "patho": [
+      "Vit D ต่ำ → ดูด Ca/PO4 จากลำไส้ลด → Ca ต่ำ → secondary HPT",
+      "PTH เพิ่มการขับ PO4 → PO4 ต่ำ",
+      "Ca × PO4 ไม่พอ → osteoid ไม่ mineralize → กระดูกนิ่ม (เด็ก: growth plate ผิดปกติ)"
+     ],
+     "labWhy": "ALP สูงจาก osteoblast ทำงานเพิ่มเพื่อพยายาม mineralize · PO4 ต่ำเป็นตัวสำคัญ (PTH phosphaturia)",
+     "tx": [
+      "Vit D (ergocalciferol/cholecalciferol) loading + Ca",
+      "CKD: calcitriol (active form) เพราะขาด 1α-hydroxylase",
+      "แก้สาเหตุ"
+     ],
+     "drugs": [],
+     "refs": [
+      "b5/7",
+      "b10/14",
+      "b10/13"
+     ]
+    },
+    {
+     "dx": "Osteomyelitis",
+     "ruleIn": [
+      "เด็ก: ไข้ ปวดเฉพาะที่ metaphysis กระดูกยาว ไม่ยอมใช้แขนขา",
+      "ผู้ใหญ่: DM foot ulcer (probe to bone +), หลังผ่าตัด, IVDU (vertebra)",
+      "Sickle cell: Salmonella"
+     ],
+     "ruleOut": [
+      "MRI ปกติ"
+     ],
+     "tests": [
+      "CBC, ESR, CRP, hemoculture",
+      "X-ray (ช้า 10–14 วัน: periosteal reaction, lytic)",
+      "MRI (ไวที่สุด)",
+      "Bone biopsy/culture"
+     ],
+     "keyFinding": "MRI marrow edema + bone culture บวก · chronic: sequestrum + involucrum",
+     "patho": [
+      "Hematogenous: เด็กเลือดไหลช้าใน metaphyseal sinusoid → เชื้อเกาะ (S. aureus)",
+      "หนองในกระดูก → ความดันสูง → ขาดเลือด → sequestrum (กระดูกตาย)",
+      "Periosteum สร้างกระดูกใหม่ล้อม → involucrum"
+     ],
+     "labWhy": "X-ray ปกติในช่วงแรกเพราะต้องสูญเสีย bone mineral 30–50% ก่อนจึงเห็น",
+     "tx": [
+      "IV antibiotic (cloxacillin/cefazolin; vancomycin ถ้า MRSA) 4–6 สัปดาห์",
+      "Debridement เอา sequestrum ออก (chronic)",
+      "DM foot: คุมน้ำตาล off-loading"
+     ],
+     "drugs": [
+      "cloxa",
+      "ceph1",
+      "vanco",
+      "clinda"
+     ],
+     "refs": [
+      "b5/10"
+     ]
+    },
+    {
+     "dx": "Primary bone tumor / bone metastasis",
+     "ruleIn": [
+      "Osteosarcoma: วัยรุ่น รอบเข่า (distal femur/proximal tibia metaphysis) ปวดกลางคืน ก้อน",
+      "Ewing: เด็ก diaphysis ไข้",
+      "Giant cell tumor: 20–40 ปี epiphysis (soap bubble)",
+      "Metastasis: ผู้สูงอายุ ประวัติมะเร็ง"
+     ],
+     "ruleOut": [
+      "Imaging ปกติ"
+     ],
+     "tests": [
+      "X-ray: osteosarcoma (sunburst, Codman triangle) · Ewing (onion skin)",
+      "MRI ระยะลุกลามเฉพาะที่",
+      "Biopsy",
+      "ALP, LDH",
+      "CT chest (osteosarcoma แพร่ไปปอด)"
+     ],
+     "keyFinding": "Codman triangle/sunburst = osteosarcoma · onion skin + t(11;22) = Ewing",
+     "patho": [
+      "Osteosarcoma: RB/p53 mutation · tumor สร้าง osteoid",
+      "Prostate metastasis เป็น osteoblastic (sclerotic) · ส่วนใหญ่อื่นเป็น lytic"
+     ],
+     "labWhy": "ALP สูงใน osteoblastic lesion (osteosarcoma, prostate metastasis) แต่ไม่สูงใน myeloma",
+     "tx": [
+      "Osteosarcoma: neoadjuvant chemo + limb salvage surgery",
+      "Ewing: chemo + radiation/surgery",
+      "Metastasis: radiotherapy, bisphosphonate, fixation"
+     ],
+     "drugs": [
+      "msk-bisphos"
+     ],
+     "refs": [
+      "b5/9"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "CBC, ESR, Ca, PO4, ALP, Cr, albumin, total protein",
+     "when": "ปวดกระดูกทุกราย",
+     "result": "Anemia + Ca สูง + Cr สูง + globulin gap = myeloma · ALP สูง PO4 ต่ำ = osteomalacia"
+    },
+    {
+     "test": "SPEP + immunofixation + serum free light chain",
+     "when": "สงสัย myeloma",
+     "result": "M-spike, κ/λ ratio ผิดปกติ"
+    },
+    {
+     "test": "PTH, 25-OH vitamin D",
+     "when": "Ca/PO4 ผิดปกติ",
+     "result": "Primary HPT vs vit D deficiency vs malignancy (PTH ต่ำ)"
+    },
+    {
+     "test": "X-ray / skeletal survey / MRI",
+     "when": "ปวดเฉพาะที่/หาการกระจาย",
+     "result": "Lytic vs blastic, fracture, osteomyelitis"
+    },
+    {
+     "test": "DXA",
+     "when": "Risk osteoporosis/fragility fracture",
+     "result": "T-score"
+    },
+    {
+     "test": "Bone marrow biopsy / bone biopsy",
+     "when": "ยืนยัน myeloma/tumor/osteomyelitis",
+     "result": "Diagnosis"
+    }
+   ],
+   "examTips": [
+    "Myeloma: เขียน CRAB และอธิบายกลไกแต่ละตัว รวมทั้งทำไม bone scan/ALP ปกติ",
+    "แยก osteoporosis vs osteomalacia vs HPT ด้วย Ca, PO4, ALP, PTH เป็นตาราง",
+    "Hypercalcemia: NSS ก่อน แล้ว bisphosphonate (calcitonin ออกฤทธิ์เร็วแต่สั้น)",
+    "วิธีกิน alendronate และผลข้างเคียงเป็นคำถามยอดนิยม",
+    "Bone tumor: บอกตำแหน่ง (epiphysis/metaphysis/diaphysis) และ X-ray sign"
+   ]
+  }
+ ]
+}

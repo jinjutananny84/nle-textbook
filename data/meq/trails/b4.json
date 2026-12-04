@@ -1,0 +1,869 @@
+{
+ "system": "b4",
+ "systemName": "Skin",
+ "trails": [
+  {
+   "id": "b4-blister-drug",
+   "title": "ผื่นตุ่มน้ำ ผิวหลุดลอก / ผื่นแพ้ยา",
+   "titleEn": "Blistering rash & severe drug eruption",
+   "character": {
+    "name": "น้องผิวลอกบัลลูน",
+    "concept": "ผิวเป็นแผ่นสติกเกอร์สองชั้น: ตุ่มน้ำตึงใต้ผิว (BP แยกใต้ basement) กับตุ่มน้ำแตกง่ายลอกเป็นแผ่น (PV/SJS-TEN แยกใน epidermis) ถือแคปซูลยาที่มีกุญแจ HLA"
+   },
+   "opening": "หญิงอายุ 32 ปี เริ่มยากันชัก carbamazepine 3 สัปดาห์ก่อน ไข้ เจ็บปาก ตาแดง มีผื่นแดงคล้ำ ตุ่มน้ำ และผิวลอกที่ลำตัว",
+   "history": [
+    "ยาใหม่ทั้งหมดใน 8 สัปดาห์ (ชื่อยา วันเริ่ม) รวมยาสมุนไพร: allopurinol, carbamazepine, phenytoin, lamotrigine, sulfonamide (cotrimoxazole), nevirapine, NSAID (oxicam), aminopenicillin",
+    "Latency: SJS/TEN 4–28 วัน · DRESS 2–8 สัปดาห์ · urticaria/anaphylaxis นาที–ชั่วโมง · fixed drug eruption ซ้ำที่เดิมเมื่อกินยาเดิม",
+    "อาการนำ: ไข้ เจ็บคอ เจ็บตา ก่อนผื่น 1–3 วัน (SJS/TEN)",
+    "Mucosa: ปาก ตา อวัยวะเพศ (≥ 2 ตำแหน่งชี้ SJS/TEN)",
+    "อาการระบบ: ตัวเหลือง หน้าบวม ต่อมน้ำเหลืองโต (DRESS)",
+    "การติดเชื้อนำ: HSV (erythema multiforme), Mycoplasma",
+    "ผู้สูงอายุ ตุ่มน้ำตึงคัน ไม่มีแผลในปาก (BP) · วัยกลางคน แผลในปากนำ ตุ่มน้ำแตกง่าย (PV)",
+    "ประวัติแพ้ยาเดิม เชื้อชาติ (HLA-B*1502 ในคนไทย/จีน)"
+   ],
+   "pe": [
+    "Vital signs, ภาวะขาดน้ำ",
+    "ลักษณะผื่น: target lesion (typical 3 ชั้น = EM · atypical flat = SJS/TEN), purpuric macule, ตุ่มน้ำตึง/แตกง่าย",
+    "ประเมิน % BSA ที่ผิวหลุดลอก (< 10% SJS, 10–30% overlap, > 30% TEN)",
+    "Nikolsky sign (บวกใน SJS/TEN, PV, SSSS · ลบใน BP)",
+    "Mucosa: ตา (conjunctivitis, pseudomembrane) ปาก อวัยวะเพศ",
+    "หน้าบวม ต่อมน้ำเหลือง ตับโต (DRESS)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ผิวลอก + Nikolsky + mucosa ≥ 2 แห่ง + ไข้",
+     "think": "SJS/TEN"
+    },
+    {
+     "sign": "ไข้ หน้าบวม ผื่นทั่วตัว eosinophil สูง ตับอักเสบ หลังยา 2–8 สัปดาห์",
+     "think": "DRESS"
+    },
+    {
+     "sign": "ลมพิษ + BP ต่ำ/หายใจลำบาก",
+     "think": "Anaphylaxis"
+    },
+    {
+     "sign": "TEN + BSA > 30% + SCORTEN สูง",
+     "think": "เสียชีวิตสูง ต้อง burn unit/ICU"
+    },
+    {
+     "sign": "เด็กเล็กผิวแดงลอกเป็นแผ่น ไม่มี mucosa",
+     "think": "Staphylococcal scalded skin syndrome"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "SJS/TEN",
+     "clue": "ผิวลอก + mucosa + ยาใหม่",
+     "action": "หยุดยาที่สงสัยทันที (สำคัญที่สุด) · ดูแลแบบ burn unit: สารน้ำ อุณหภูมิ แผล โภชนาการ ป้องกันติดเชื้อ (ไม่ให้ antibiotic ป้องกัน) · ปรึกษาจักษุ · พิจารณา cyclosporine/IVIG/etanercept"
+    },
+    {
+     "dx": "DRESS",
+     "clue": "ผื่น + ไข้ + eosinophilia + organ involvement",
+     "action": "หยุดยา · systemic steroid (prednisolone 0.5–1 mg/kg) ค่อย ๆ ลดนาน · ติดตามตับ ไต หัวใจ ไทรอยด์ (ระยะยาว)"
+    },
+    {
+     "dx": "Anaphylaxis",
+     "clue": "ผิวหนัง + ระบบหายใจ/ไหลเวียน",
+     "action": "Epinephrine IM 0.5 mg ทันที"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "SJS / TEN",
+     "ruleIn": [
+      "ยาเสี่ยงสูงใน 4–28 วัน",
+      "ไข้ เจ็บตา เจ็บคอนำ",
+      "Atypical target/dusky macule → ตุ่มน้ำ ผิวลอก Nikolsky +",
+      "Mucosa ≥ 2 ตำแหน่ง"
+     ],
+     "ruleOut": [
+      "Typical target ที่แขนขา mucosa น้อย ตามหลัง HSV (EM major)",
+      "ไม่มี mucosa + เด็ก (SSSS)"
+     ],
+     "tests": [
+      "Skin biopsy: full-thickness epidermal necrosis, subepidermal split, inflammation น้อย",
+      "CBC, electrolyte, BUN, glucose, bicarbonate (SCORTEN)",
+      "HLA-B*1502 (CBZ), HLA-B*5801 (allopurinol)"
+     ],
+     "keyFinding": "Full-thickness keratinocyte necrosis บน biopsy · BSA detachment กำหนด SJS/TEN",
+     "patho": [
+      "ยา/metabolite จับ HLA (เช่น HLA-B*1502 กับ carbamazepine) → present ให้ CD8 T-cell",
+      "Cytotoxic T-cell + NK → granulysin, Fas–FasL, perforin/granzyme → keratinocyte apoptosis กว้าง",
+      "Epidermis ทั้งชั้นตายหลุดจาก dermis → Nikolsky +",
+      "เสียหน้าที่ barrier → เสียน้ำ โปรตีน ความร้อน ติดเชื้อ (เหมือน burn)"
+     ],
+     "labWhy": "Type IV (T-cell mediated) hypersensitivity จึงต้องใช้เวลาหลายวันหลังเริ่มยา · คัดกรอง HLA-B*1502 ก่อนให้ carbamazepine ในคนเอเชีย",
+     "tx": [
+      "หยุดยาต้นเหตุ + ห้ามใช้ยากลุ่มเดียวกัน (cross-reactivity: aromatic anticonvulsant)",
+      "Supportive แบบ burn",
+      "ดูแลตา (lubricant, steroid eye drop, amniotic membrane)",
+      "Cyclosporine/IVIG/etanercept ตามสถาบัน",
+      "บัตรแพ้ยา + บันทึกในระบบ"
+     ],
+     "drugs": [
+      "cns-cbz",
+      "msk-xoi",
+      "msk-cni",
+      "tmpsmx"
+     ],
+     "refs": [
+      "b4/19",
+      "b4/16",
+      "b4/3"
+     ]
+    },
+    {
+     "dx": "DRESS",
+     "ruleIn": [
+      "ยา 2–8 สัปดาห์ (allopurinol, anticonvulsant, sulfa, dapsone)",
+      "ไข้ หน้าบวม ผื่น morbilliform ทั่วตัว",
+      "Lymphadenopathy, eosinophilia, atypical lymphocyte, hepatitis/nephritis"
+     ],
+     "ruleOut": [
+      "ผิวลอกกว้างร่วม mucosa รุนแรง (SJS/TEN)"
+     ],
+     "tests": [
+      "CBC: eosinophil, atypical lymphocyte",
+      "LFT, Cr, UA, TSH, troponin",
+      "RegiSCAR score",
+      "HHV-6 reactivation"
+     ],
+     "keyFinding": "Eosinophilia + internal organ involvement",
+     "patho": [
+      "Drug-specific T-cell + reactivation ของ herpesvirus (HHV-6) → inflammation หลายระบบ",
+      "Eosinophil จาก IL-5"
+     ],
+     "labWhy": "Thyroiditis/autoimmune อาจเกิดตามหลังหลายเดือน จึงต้องติดตามระยะยาว",
+     "tx": [
+      "หยุดยา",
+      "Systemic steroid ค่อย ๆ ลด 6–8 สัปดาห์ขึ้นไป",
+      "ติดตาม organ function"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "msk-xoi",
+      "dapsone"
+     ],
+     "refs": [
+      "b4/19"
+     ]
+    },
+    {
+     "dx": "Pemphigus vulgaris",
+     "ruleIn": [
+      "อายุ 40–60",
+      "แผลในปากนำมาก่อนหลายสัปดาห์",
+      "ตุ่มน้ำแตกง่าย เหลือแผลถลอก Nikolsky +"
+     ],
+     "ruleOut": [
+      "ตุ่มน้ำตึงไม่แตก ไม่มีแผลในปาก (BP)"
+     ],
+     "tests": [
+      "Biopsy: suprabasal acantholysis ('tombstone')",
+      "DIF: IgG + C3 แบบ net-like/fishnet รอบ keratinocyte",
+      "Anti-desmoglein 3 (± 1)"
+     ],
+     "keyFinding": "Intraepidermal (suprabasal) split + intercellular IgG",
+     "patho": [
+      "IgG ต่อ desmoglein 3 (desmosome) → keratinocyte หลุดจากกัน (acantholysis) → type II hypersensitivity"
+     ],
+     "labWhy": "Dsg3 มีมากใน mucosa จึงแผลในปากเด่น · Nikolsky บวกเพราะแยกใน epidermis",
+     "tx": [
+      "Systemic steroid + rituximab (หรือ AZA/MMF)",
+      "ดูแลแผล"
+     ],
+     "drugs": [
+      "endo-steroids",
+      "msk-mmf-aza",
+      "msk-biologics"
+     ],
+     "refs": [
+      "b4/3"
+     ]
+    },
+    {
+     "dx": "Bullous pemphigoid",
+     "ruleIn": [
+      "ผู้สูงอายุ > 60",
+      "คันมาก ตุ่มน้ำตึงใหญ่บนผื่นแดง/ลมพิษ",
+      "ไม่มี/มีแผลในปากน้อย"
+     ],
+     "ruleOut": [
+      "Nikolsky +, แผลในปากเด่น (PV)"
+     ],
+     "tests": [
+      "Biopsy: subepidermal blister + eosinophil",
+      "DIF: linear IgG + C3 ที่ basement membrane",
+      "Anti-BP180/BP230"
+     ],
+     "keyFinding": "Subepidermal split + linear IgG/C3 ที่ BMZ",
+     "patho": [
+      "IgG ต่อ hemidesmosome (BP180/BP230) → complement + eosinophil → แยกใต้ epidermis"
+     ],
+     "labWhy": "ตุ่มน้ำตึงไม่แตกง่ายเพราะหลังคาเป็น epidermis ทั้งชั้น · Nikolsky ลบ",
+     "tx": [
+      "Potent topical steroid (clobetasol) ทั่วตัว",
+      "Systemic steroid/doxycycline + nicotinamide/MTX"
+     ],
+     "drugs": [
+      "derm-steroid",
+      "endo-steroids",
+      "tetra"
+     ],
+     "refs": [
+      "b4/3",
+      "b4/21"
+     ]
+    },
+    {
+     "dx": "Erythema multiforme / SSSS / fixed drug eruption",
+     "ruleIn": [
+      "EM: typical target 3 ชั้นที่แขนขา หลัง HSV",
+      "SSSS: เด็กเล็ก ไข้ ผิวแดงเจ็บ ลอกรอบปาก ไม่มี mucosa",
+      "FDE: วงคล้ำตำแหน่งเดิมซ้ำทุกครั้งที่กินยา (NSAID, sulfa, tetracycline)"
+     ],
+     "ruleOut": [
+      "Mucosa รุนแรง + ผิวลอกกว้าง (SJS/TEN)"
+     ],
+     "tests": [
+      "Clinical, HSV PCR",
+      "SSSS: culture จากแหล่งติดเชื้อ (ไม่ใช่จากตุ่ม), biopsy แยกที่ granular layer"
+     ],
+     "keyFinding": "SSSS: split ที่ granular layer (superficial) จาก exfoliative toxin ตัด desmoglein 1",
+     "patho": [
+      "EM: HSV antigen ในผิว → T-cell response",
+      "SSSS: toxin เข้ากระแสเลือด → ตัด Dsg1 (มีในชั้นบน epidermis) → ลอกตื้น ไม่มี mucosa (mucosa มี Dsg3)"
+     ],
+     "labWhy": "SSSS เพาะเชื้อจากตุ่มไม่ขึ้นเพราะเป็นผลจาก toxin ที่มาทางกระแสเลือด",
+     "tx": [
+      "EM: acyclovir ป้องกันถ้าเป็นซ้ำ",
+      "SSSS: anti-staph (cloxacillin) + ดูแลผิว",
+      "FDE: หยุดยา"
+     ],
+     "drugs": [
+      "acyl",
+      "cloxa"
+     ],
+     "refs": [
+      "b4/19",
+      "b4/23",
+      "b4/26"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "ทบทวนยาทั้งหมดเทียบเวลา (drug chart)",
+     "when": "ทุกรายที่สงสัยแพ้ยา",
+     "result": "หายาต้นเหตุ (ALDEN algorithm)"
+    },
+    {
+     "test": "CBC, LFT, Cr, electrolyte, glucose",
+     "when": "SJS/TEN/DRESS",
+     "result": "Eosinophilia, organ involvement, SCORTEN"
+    },
+    {
+     "test": "Skin biopsy (H&E) + DIF",
+     "when": "ตุ่มน้ำไม่ทราบสาเหตุ",
+     "result": "ระดับการแยกและ pattern ของ immunofluorescence"
+    },
+    {
+     "test": "Serum anti-Dsg1/3, anti-BP180/230",
+     "when": "Autoimmune bullous disease",
+     "result": "PV vs BP"
+    },
+    {
+     "test": "HLA-B*1502 / B*5801",
+     "when": "ก่อนเริ่ม carbamazepine / allopurinol ในกลุ่มเสี่ยง",
+     "result": "บวก = หลีกเลี่ยงยา"
+    }
+   ],
+   "examTips": [
+    "เขียน drug timeline และระยะ latency ของแต่ละ reaction เพื่อหายาต้นเหตุ",
+    "แยก SJS/SJS-TEN overlap/TEN ด้วย % BSA และให้คะแนน SCORTEN",
+    "อธิบาย PV vs BP ด้วยระดับการแยก, antigen (desmoglein vs hemidesmosome), DIF และ Nikolsky",
+    "การรักษาที่สำคัญที่สุดของ SCAR คือหยุดยา + ให้บัตรแพ้ยา",
+    "พูดถึงการคัดกรอง HLA ก่อนให้ยา (pharmacogenomics) เป็นจุดได้คะแนน"
+   ]
+  },
+  {
+   "id": "b4-itchy-rash",
+   "title": "ผื่นคัน / ผื่นแดงเป็นขุย",
+   "titleEn": "Itchy & scaly rash",
+   "character": {
+    "name": "น้องผิวคันขี้เกา",
+    "concept": "ผิวมีมือเกาไม่หยุด รอบตัวมีตัวการ 4 ตัว: ตัวไรขุดอุโมงค์ (scabies) วงแหวนเชื้อรา (tinea) ฟองลมพิษ (urticaria) และแผ่นเงินขุยหนา (psoriasis)"
+   },
+   "opening": "เด็กชายอายุ 9 ปี คันมากโดยเฉพาะกลางคืน มีตุ่มที่ง่ามนิ้ว ข้อมือ รอบสะดือ 3 สัปดาห์ น้องสาวก็คันเหมือนกัน",
+   "history": [
+    "ระยะเวลา: ลมพิษแต่ละวงหายใน < 24 ชม. (urticaria) · เป็นเรื้อรังเป็นพัก ๆ (eczema, psoriasis)",
+    "คันมากกลางคืน + คนในบ้านคันด้วย (scabies)",
+    "ตำแหน่ง: ง่ามนิ้ว ข้อมือ รักแร้ สะดือ อวัยวะเพศ (scabies) · ข้อพับ (atopic) · extensor ศอกเข่า หนังศีรษะ (psoriasis) · ตามรูปสิ่งที่สัมผัส (contact dermatitis) · ขาหนีบ ฝ่าเท้า (tinea)",
+    "ภูมิแพ้ส่วนตัว/ครอบครัว: หอบหืด แพ้อากาศ (atopic)",
+    "สิ่งที่สัมผัส: นิกเกิล เครื่องสำอาง ยาง ยาทา (contact) · อาหาร ยา แมลง (urticaria)",
+    "ยาทาที่ใช้: steroid ทาเชื้อราแล้วผื่นลาม (tinea incognito)",
+    "ข้ออักเสบ เล็บผิดปกติ (psoriatic arthritis) · ตัวกระตุ้น psoriasis: strep, lithium, β-blocker, หยุด steroid"
+   ],
+   "pe": [
+    "ลักษณะผื่น: wheal (urticaria), papule + burrow (scabies), annular ขอบนูนแดงตรงกลางจาง (tinea), plaque ขุยเงินขอบชัด (psoriasis), vesicle/oozing/lichenification (eczema)",
+    "ตำแหน่งและการกระจาย",
+    "Auspitz sign, Koebner phenomenon, nail pitting/onycholysis (psoriasis)",
+    "Dermographism (urticaria)",
+    "Secondary infection: crust สีน้ำผึ้ง (impetigo)",
+    "ตรวจคนในครอบครัว (scabies)"
+   ],
+   "redFlags": [
+    {
+     "sign": "ลมพิษ + ปากบวม หายใจลำบาก BP ต่ำ",
+     "think": "Anaphylaxis/angioedema"
+    },
+    {
+     "sign": "Angioedema ซ้ำโดยไม่มีลมพิษ + ใช้ ACEI",
+     "think": "Bradykinin-mediated angioedema (ไม่ตอบสนองต่อ antihistamine)"
+    },
+    {
+     "sign": "Crusted scabies (ขุยหนามาก) ในผู้สูงอายุ/ภูมิต่ำ",
+     "think": "Norwegian scabies ติดต่อรุนแรง"
+    },
+    {
+     "sign": "ผื่นแดงทั้งตัว > 90% BSA",
+     "think": "Erythroderma (เสียน้ำ ความร้อน ติดเชื้อ)"
+    },
+    {
+     "sign": "ตุ่มหนองทั่วตัว + ไข้ หลังหยุด steroid ในผู้ป่วย psoriasis",
+     "think": "Generalized pustular psoriasis"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Anaphylaxis",
+     "clue": "ลมพิษ + airway/breathing/circulation",
+     "action": "Epinephrine IM 0.5 mg · IV fluid · H1/H2 blocker + steroid เป็นยาเสริม · สังเกตอาการ biphasic"
+    },
+    {
+     "dx": "Erythroderma",
+     "clue": "ผื่นแดงลอกทั่วตัว",
+     "action": "Admit, สารน้ำ อุณหภูมิ โภชนาการ, emollient, หาสาเหตุ (psoriasis, eczema, ยา, lymphoma)"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Scabies",
+     "ruleIn": [
+      "คันมากกลางคืน",
+      "หลายคนในบ้านเป็น",
+      "Papule + burrow ที่ง่ามนิ้ว ข้อมือ สะดือ อวัยวะเพศ (เด็กเล็ก: ฝ่ามือฝ่าเท้า ศีรษะ)"
+     ],
+     "ruleOut": [
+      "ไม่มีใครในบ้านคันเลยและไม่มี burrow"
+     ],
+     "tests": [
+      "Skin scraping + mineral oil: เห็นตัวไร ไข่ อุจจาระ",
+      "Dermoscopy: delta-wing jet sign"
+     ],
+     "keyFinding": "Sarcoptes scabiei บน scraping",
+     "patho": [
+      "ตัวเมียขุดอุโมงค์ใน stratum corneum วางไข่",
+      "Type IV hypersensitivity ต่อตัวไร/ไข่/อุจจาระ → คัน (ปรากฏ 3–6 สัปดาห์หลังติดครั้งแรก, เร็วขึ้นถ้าติดซ้ำ)"
+     ],
+     "labWhy": "คันนานหลายสัปดาห์แม้รักษาหายแล้ว เพราะ hypersensitivity ยังอยู่ ไม่ได้แปลว่ารักษาล้มเหลว",
+     "tx": [
+      "Permethrin 5% ทาทั้งตัวตั้งแต่คอลงไป (เด็กเล็กรวมศีรษะ) ทิ้งไว้ 8–14 ชม. ซ้ำ 1 สัปดาห์",
+      "รักษาทุกคนในบ้านพร้อมกัน",
+      "ซักเสื้อผ้า เครื่องนอนน้ำร้อน หรือใส่ถุงปิด 3 วัน",
+      "Ivermectin oral ในรายรุนแรง/crusted",
+      "Antihistamine บรรเทาคัน"
+     ],
+     "drugs": [
+      "helminth",
+      "resp-antihistamine"
+     ],
+     "refs": [
+      "b4/28"
+     ]
+    },
+    {
+     "dx": "Atopic dermatitis / contact dermatitis",
+     "ruleIn": [
+      "Atopic: เด็ก คันเรื้อรัง ข้อพับ (ทารก: แก้ม extensor) ภูมิแพ้ครอบครัว ผิวแห้ง",
+      "Contact: ผื่นตรงตำแหน่งสัมผัส (นิกเกิลที่หัวเข็มขัด/ต่างหู)"
+     ],
+     "ruleOut": [
+      "Burrow, คนในบ้านคัน (scabies)",
+      "ขอบนูนวงแหวน KOH บวก (tinea)"
+     ],
+     "tests": [
+      "Clinical",
+      "Patch test (allergic contact)",
+      "IgE สูง (atopic, ไม่จำเป็น)"
+     ],
+     "keyFinding": "Acute: vesicle oozing · chronic: lichenification",
+     "patho": [
+      "Atopic: filaggrin mutation → barrier เสีย → สารก่อแพ้ซึมเข้า → Th2 (IL-4/13) → คัน → เกา → barrier เสียมากขึ้น (itch-scratch cycle)",
+      "Allergic contact: type IV (sensitization → elicitation 48–72 ชม.)",
+      "Irritant contact: สารระคายทำลายผิวตรง ไม่ผ่านภูมิคุ้มกัน"
+     ],
+     "labWhy": "Patch test อ่านที่ 48 และ 96 ชม. เพราะเป็น delayed (type IV)",
+     "tx": [
+      "Emollient ทุกวัน (สำคัญ)",
+      "Topical steroid ตามความแรงและตำแหน่ง (หน้า/ข้อพับใช้อ่อน)",
+      "Topical calcineurin inhibitor (ใบหน้า)",
+      "Antihistamine กลุ่ม sedating ช่วยนอน",
+      "หลีกเลี่ยงสิ่งกระตุ้น/สารแพ้",
+      "Severe: dupilumab, cyclosporine"
+     ],
+     "drugs": [
+      "derm-steroid",
+      "derm-cni-bpo",
+      "resp-antihistamine"
+     ],
+     "refs": [
+      "b4/18",
+      "b4/21"
+     ]
+    },
+    {
+     "dx": "Urticaria",
+     "ruleIn": [
+      "Wheal คันมาก แต่ละวงหายใน < 24 ชม. ไม่ทิ้งรอย",
+      "ตัวกระตุ้น: อาหาร ยา แมลง ติดเชื้อ ความร้อน/แรงกด"
+     ],
+     "ruleOut": [
+      "แต่ละวงอยู่นาน > 24 ชม. ทิ้งรอยช้ำ (urticarial vasculitis)"
+     ],
+     "tests": [
+      "Clinical",
+      "Chronic (> 6 สัปดาห์): CBC, ESR/CRP, TSH ตามข้อบ่งชี้"
+     ],
+     "keyFinding": "Transient wheal + dermographism",
+     "patho": [
+      "Mast cell degranulation (IgE-mediated type I หรือ non-IgE เช่น NSAID, opioid, contrast) → histamine → vasodilation + permeability ใน dermis ชั้นบน → wheal",
+      "Angioedema = เหมือนกันแต่อยู่ใน deep dermis/subcutaneous"
+     ],
+     "labWhy": "ACEI angioedema เกิดจาก bradykinin คั่ง (ไม่ใช่ histamine) จึงไม่มีลมพิษและไม่ตอบสนอง antihistamine",
+     "tx": [
+      "หลีกเลี่ยงตัวกระตุ้น",
+      "Second-generation H1 antihistamine (เพิ่มได้ถึง 4 เท่า)",
+      "Short course steroid ถ้ารุนแรง",
+      "Chronic ดื้อยา: omalizumab"
+     ],
+     "drugs": [
+      "resp-antihistamine",
+      "resp-epinephrine"
+     ],
+     "refs": [
+      "b4/18",
+      "b4/16"
+     ]
+    },
+    {
+     "dx": "Dermatophytosis (tinea)",
+     "ruleIn": [
+      "Annular plaque ขอบนูนแดงมีขุย ตรงกลางจาง ขยายออก",
+      "ขาหนีบ (cruris), ลำตัว (corporis), เท้า (pedis), ศีรษะ (capitis เด็ก)",
+      "เหงื่อออกมาก อับชื้น สัมผัสสัตว์"
+     ],
+     "ruleOut": [
+      "KOH ลบ",
+      "Plaque ขุยเงินหนาที่ extensor (psoriasis)"
+     ],
+     "tests": [
+      "KOH: septate hyphae",
+      "Wood lamp (Microsporum เรืองเขียว)",
+      "Culture"
+     ],
+     "keyFinding": "Septate branching hyphae ใน KOH",
+     "patho": [
+      "Dermatophyte (Trichophyton, Microsporum, Epidermophyton) ใช้ keratin เป็นอาหาร อยู่ใน stratum corneum/ผม/เล็บ",
+      "ขยายออกเป็นวง ขอบนอกอักเสบ (active)"
+     ],
+     "labWhy": "ทา steroid ทำให้ผื่นจางลงแต่เชื้อลามมากขึ้น (tinea incognito) และ KOH เป็นบวกง่าย",
+     "tx": [
+      "Topical azole/terbinafine 2–4 สัปดาห์",
+      "Tinea capitis/onychomycosis: oral griseofulvin/terbinafine",
+      "ห้ามใช้ steroid-antifungal combination"
+     ],
+     "drugs": [
+      "azole",
+      "set7-steroid-tinea"
+     ],
+     "refs": [
+      "b4/27"
+     ]
+    },
+    {
+     "dx": "Psoriasis",
+     "ruleIn": [
+      "Well-demarcated erythematous plaque + silvery scale",
+      "Extensor (ศอก เข่า) หนังศีรษะ sacrum",
+      "Nail pitting, onycholysis, oil spot",
+      "Auspitz sign, Koebner"
+     ],
+     "ruleOut": [
+      "KOH บวก",
+      "คันกลางคืนมาก + burrow"
+     ],
+     "tests": [
+      "Clinical",
+      "Biopsy ถ้าไม่ชัด: parakeratosis, Munro microabscess, elongated rete ridge, thinned suprapapillary plate"
+     ],
+     "keyFinding": "Plaque ขุยเงิน + nail change + histology เข้าได้",
+     "patho": [
+      "Th17/IL-23 axis → keratinocyte proliferation เร็ว (turnover 3–5 วัน แทน 28)",
+      "Keratinocyte ไม่ทันเจริญเต็ม → parakeratosis (ยังมี nucleus ใน stratum corneum) + granular layer บาง",
+      "Capillary ขยายใกล้ผิว → Auspitz sign (ขูดแล้วเลือดซึมเป็นจุด)"
+     ],
+     "labWhy": "Systemic steroid ห้ามใช้เพราะหยุดแล้ว rebound เป็น pustular/erythrodermic psoriasis · lithium, β-blocker, antimalarial กระตุ้นได้",
+     "tx": [
+      "Topical: steroid, vitamin D analog (calcipotriol), coal tar, salicylic acid",
+      "Phototherapy (NB-UVB)",
+      "Systemic: methotrexate, cyclosporine, acitretin",
+      "Biologic: anti-TNF, anti-IL-17, anti-IL-23",
+      "Screen psoriatic arthritis, metabolic syndrome"
+     ],
+     "drugs": [
+      "derm-steroid",
+      "msk-mtx",
+      "msk-cni",
+      "msk-biologics",
+      "derm-retinoid"
+     ],
+     "refs": [
+      "b4/22",
+      "b4/21"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Skin scraping (mineral oil)",
+     "when": "สงสัย scabies",
+     "result": "ตัวไร/ไข่"
+    },
+    {
+     "test": "KOH preparation",
+     "when": "ผื่นขุยวงแหวน/ขาหนีบ/เท้า/เล็บ",
+     "result": "Septate hyphae = dermatophyte · pseudohyphae = Candida · spaghetti and meatballs = Malassezia"
+    },
+    {
+     "test": "Patch test",
+     "when": "สงสัย allergic contact dermatitis",
+     "result": "บวกที่ 48–96 ชม."
+    },
+    {
+     "test": "Skin biopsy",
+     "when": "การวินิจฉัยไม่ชัด",
+     "result": "Pattern ทาง histology"
+    },
+    {
+     "test": "CBC, LFT, Cr, HBV/HCV, TB screening",
+     "when": "ก่อนให้ systemic/biologic",
+     "result": "ปลอดภัยต่อการใช้ยา"
+    }
+   ],
+   "examTips": [
+    "บรรยายผื่นด้วยศัพท์ dermatology (primary lesion, สี ขอบ ขุย การกระจาย) เป็นคะแนนในช่วงตรวจร่างกาย",
+    "Scabies: เขียนการรักษาทุกคนในบ้าน วิธีทายา และการทำความสะอาดเสื้อผ้า",
+    "ห้ามใช้ steroid ทาเชื้อรา และห้าม systemic steroid ใน psoriasis พร้อมเหตุผล",
+    "เลือก potency ของ topical steroid ตามตำแหน่ง/อายุ (finger-tip unit)",
+    "Urticaria: บอกว่าเป็น type I และ non-IgE mast cell activation ได้ (NSAID)"
+   ]
+  },
+  {
+   "id": "b4-skin-infection",
+   "title": "ผิวแดงร้อนบวม / แผล / ผื่นชาไม่คัน",
+   "titleEn": "Skin infection, ulcer & anesthetic patch",
+   "character": {
+    "name": "น้องผิวโดนบุก",
+    "concept": "ผิวสามชั้นมีผู้บุกรุก: Strep ลามแดงเป็นแผ่น (cellulitis/erysipelas) แบคทีเรียกินเนื้อลงลึกถึง fascia (necrotizing) วงด่างชาไม่มีเหงื่อ (leprosy) และแผลกดไม่เจ็บขอบแข็ง (chancre)"
+   },
+   "opening": "ชายอายุ 38 ปี มีวงด่างสีจางที่แขน 6 เดือน ไม่คัน เวลาโดนของร้อนไม่รู้สึก",
+   "history": [
+    "Cellulitis: แผลนำ รอยแตกที่เท้า (tinea pedis) แมลงกัด ขาบวมเรื้อรัง DM",
+    "ปวดมากเกินกว่าที่เห็น ลามเร็ว ไข้สูง ผิวมีตุ่มน้ำสีม่วง (necrotizing fasciitis) · สัมผัสน้ำทะเล/อาหารทะเลดิบ + ตับแข็ง (Vibrio vulnificus)",
+    "Leprosy: วงด่างชา ไม่มีเหงื่อ ขนร่วง · ชามือเท้า อ่อนแรง · สัมผัสผู้ป่วยในบ้าน ถิ่นระบาด",
+    "Syphilis: แผลที่อวัยวะเพศไม่เจ็บ 3–4 สัปดาห์หลังมีเพศสัมพันธ์ · ผื่นฝ่ามือฝ่าเท้า ไข้ ต่อมน้ำเหลืองโต (secondary)",
+    "Herpes zoster: ปวดแสบนำก่อนผื่นตามแนว dermatome ข้างเดียว",
+    "ภูมิคุ้มกัน: HIV, DM, steroid",
+    "เพศสัมพันธ์ ป้องกันไหม คู่นอน"
+   ],
+   "pe": [
+    "Vital signs (sepsis)",
+    "Cellulitis: แดง ร้อน กดเจ็บ ขอบไม่ชัด · erysipelas: ขอบนูนชัด (ใบหน้า/ขา)",
+    "Necrotizing: crepitus, bullae, ผิวคล้ำ, ชาที่ผิว, ปวดเกินกว่าที่เห็น",
+    "Leprosy: ทดสอบการรับความรู้สึกในวงด่าง (cotton wisp, ร้อน-เย็น), คลำเส้นประสาทโต (ulnar, common peroneal, great auricular), ตรวจกล้ามเนื้อ/ตา",
+    "Syphilis: chancre ขอบแข็งไม่เจ็บ, ต่อมน้ำเหลืองขาหนีบ, ผื่นฝ่ามือฝ่าเท้า, condyloma lata",
+    "ตรวจหาแผลที่เท้าใน DM"
+   ],
+   "redFlags": [
+    {
+     "sign": "ปวดมากเกินผื่น ลามเร็ว bullae crepitus ไข้ช็อก",
+     "think": "Necrotizing fasciitis"
+    },
+    {
+     "sign": "ผื่นรอบตา/หน้าผาก + ปลายจมูก (Hutchinson sign)",
+     "think": "Herpes zoster ophthalmicus (เสี่ยงตา)"
+    },
+    {
+     "sign": "Leprosy + ปวดเส้นประสาท อ่อนแรงใหม่ ผื่นแดงบวมขึ้นใหม่",
+     "think": "Lepra reaction (type 1 reversal / type 2 ENL)"
+    },
+    {
+     "sign": "ซิฟิลิส + ตามัว/หูอื้อ/อาการทางระบบประสาท",
+     "think": "Neurosyphilis/ocular syphilis ต้อง IV penicillin"
+    },
+    {
+     "sign": "Zoster กระจายหลาย dermatome ในภูมิต่ำ",
+     "think": "Disseminated zoster ต้อง IV acyclovir"
+    }
+   ],
+   "emergencies": [
+    {
+     "dx": "Necrotizing fasciitis",
+     "clue": "Pain out of proportion + systemic toxicity",
+     "action": "ผ่าตัด debridement ด่วน (สำคัญที่สุด) + broad-spectrum antibiotic (carbapenem/pip-tazo + vancomycin + clindamycin ยับยั้ง toxin) + resuscitation"
+    },
+    {
+     "dx": "Severe ENL (type 2 lepra reaction)",
+     "clue": "ตุ่มแดงกดเจ็บ ไข้ ปวดข้อ neuritis ในผู้ป่วย LL",
+     "action": "Prednisolone (neuritis) · thalidomide (ห้ามในหญิงตั้งครรภ์) · ให้ MDT ต่อ"
+    }
+   ],
+   "ddx": [
+    {
+     "dx": "Leprosy (Hansen disease)",
+     "ruleIn": [
+      "วงด่างสีจาง/แดง ชา ไม่มีเหงื่อ ขนร่วง",
+      "เส้นประสาทส่วนปลายโต",
+      "สัมผัสผู้ป่วยนาน"
+     ],
+     "ruleOut": [
+      "วงด่างไม่ชา (pityriasis alba, vitiligo, tinea versicolor)",
+      "KOH บวก"
+     ],
+     "tests": [
+      "Slit skin smear: AFB (bacterial index)",
+      "Skin biopsy: granuloma ตาม nerve (TT) หรือ foamy macrophage + AFB จำนวนมาก (LL)",
+      "Anti-PGL-1 (LL สูง)",
+      "Lepromin test (บวกใน TT)"
+     ],
+     "keyFinding": "Cardinal signs ≥ 1: anesthetic patch, thickened nerve, AFB บน slit skin smear",
+     "patho": [
+      "M. leprae ชอบอุณหภูมิต่ำ (ผิว เส้นประสาทส่วนปลาย หู จมูก) เข้า Schwann cell",
+      "TT: Th1 (IFN-γ, IL-2) แข็งแรง → granuloma จำกัดเชื้อ → patch น้อย เชื้อน้อย แต่ทำลายเส้นประสาทเร็ว",
+      "LL: Th2 (IL-4, IL-10) → คุมเชื้อไม่ได้ → เชื้อมาก ผื่นมาก leonine facies ขอบตาไม่มีขน",
+      "เส้นประสาทถูกทำลาย → ชา → บาดเจ็บซ้ำ → แผล นิ้วกุด"
+     ],
+     "labWhy": "Lepromin test บวกใน TT เพราะมี cell-mediated immunity · AFB บน smear มากใน LL · เพาะเชื้อไม่ได้ (เลี้ยงใน armadillo/footpad หนู)",
+     "tx": [
+      "WHO MDT: PB (1–5 patch) 6 เดือน, MB (> 5 patch/smear บวก) 12 เดือน: rifampicin รายเดือน + dapsone + clofazimine",
+      "ตรวจ G6PD ก่อน dapsone",
+      "ดูแลเท้า/มือ/ตา ป้องกันพิการ",
+      "ตรวจผู้สัมผัส + single-dose rifampicin"
+     ],
+     "drugs": [
+      "dapsone",
+      "tb-rif",
+      "clofa",
+      "leprosy-duo"
+     ],
+     "refs": [
+      "b4/25",
+      "b3/28"
+     ]
+    },
+    {
+     "dx": "Syphilis",
+     "ruleIn": [
+      "Primary: chancre ไม่เจ็บ ขอบแข็ง + ต่อมน้ำเหลืองโตไม่เจ็บ",
+      "Secondary: ผื่นไม่คันรวมฝ่ามือฝ่าเท้า, condyloma lata, ผมร่วงหย่อม, ไข้",
+      "เพศสัมพันธ์ไม่ป้องกัน"
+     ],
+     "ruleOut": [
+      "แผลเจ็บหลายแผล (HSV, chancroid)"
+     ],
+     "tests": [
+      "Dark-field microscopy จาก chancre",
+      "Non-treponemal: VDRL/RPR (titer ใช้ติดตาม)",
+      "Treponemal: TPHA/FTA-ABS (บวกตลอดชีวิต)",
+      "HIV และ STI อื่น",
+      "LP ถ้ามีอาการทางประสาท/ตา"
+     ],
+     "keyFinding": "RPR + TPHA บวก · dark-field เห็น spirochete",
+     "patho": [
+      "T. pallidum เข้าทาง mucosa → endarteritis obliterans + plasma cell → chancre",
+      "แพร่กระจายทางเลือด → secondary (ผื่นทั่วตัว)",
+      "Latent → tertiary: gumma, aortitis (vasa vasorum), tabes dorsalis"
+     ],
+     "labWhy": "VDRL ตรวจ antibody ต่อ cardiolipin (ไม่จำเพาะ, false + ใน SLE ตั้งครรภ์) ใช้ติดตามการรักษา (ลด ≥ 4 เท่า) · Jarisch–Herxheimer reaction หลังฉีดยาจาก spirochete ตายปล่อยสาร",
+     "tx": [
+      "Benzathine penicillin G 2.4 MU IM ครั้งเดียว (early)",
+      "Late latent: สัปดาห์ละครั้ง × 3",
+      "Neurosyphilis: aqueous penicillin G IV 10–14 วัน",
+      "แพ้ penicillin: doxycycline (ห้ามในครรภ์ → desensitize)",
+      "รักษาคู่นอน, ติดตาม RPR ที่ 6, 12 เดือน"
+     ],
+     "drugs": [
+      "pen-gv",
+      "penicillin",
+      "tetra"
+     ],
+     "refs": [
+      "b4/24"
+     ]
+    },
+    {
+     "dx": "Cellulitis / erysipelas",
+     "ruleIn": [
+      "แดง ร้อน บวม กดเจ็บ ลามจากแผล",
+      "ไข้",
+      "Erysipelas: ขอบนูนชัด (Strep pyogenes)"
+     ],
+     "ruleOut": [
+      "สองข้างพร้อมกันไม่มีไข้ (stasis dermatitis)",
+      "Pain out of proportion/crepitus (necrotizing)"
+     ],
+     "tests": [
+      "Clinical",
+      "Hemoculture ถ้ามีไข้สูง/ภูมิต่ำ",
+      "Ultrasound หา abscess, Doppler แยก DVT"
+     ],
+     "keyFinding": "Clinical diagnosis",
+     "patho": [
+      "Strep pyogenes (erysipelas, dermis ชั้นบน + lymphatic → ขอบชัด) / S. aureus (cellulitis, ลึกกว่า, หนอง)",
+      "Hyaluronidase/streptokinase ช่วยให้ Strep ลามเร็ว"
+     ],
+     "labWhy": "Erysipelas ขอบชัดเพราะอยู่ในชั้นตื้นและลามทาง lymphatic",
+     "tx": [
+      "Non-purulent: cloxacillin/dicloxacillin หรือ cephalexin (cover Strep + MSSA)",
+      "Purulent/abscess: incision and drainage ± antibiotic",
+      "ยกขาสูง รักษา tinea pedis"
+     ],
+     "drugs": [
+      "cloxa",
+      "ceph1",
+      "clinda"
+     ],
+     "refs": [
+      "b4/23"
+     ]
+    },
+    {
+     "dx": "Necrotizing fasciitis",
+     "ruleIn": [
+      "ปวดมากเกินผื่น ลามเร็วเป็นชั่วโมง",
+      "Bullae ม่วงดำ crepitus ผิวชา",
+      "DM, สุรา, IVDU, ตับแข็ง + น้ำทะเล"
+     ],
+     "ruleOut": [
+      "อาการคงที่ ปวดสมสัดส่วน"
+     ],
+     "tests": [
+      "LRINEC score (CRP, WBC, Hb, Na, Cr, glucose)",
+      "CT: gas ใน fascia",
+      "Surgical exploration: finger test (fascia หลุดง่าย น้ำเทาขุ่น 'dishwater')"
+     ],
+     "keyFinding": "Necrotic fascia ขณะผ่าตัด",
+     "patho": [
+      "Type I polymicrobial (DM) · Type II Strep pyogenes (± S. aureus) · Vibrio, Clostridium",
+      "Toxin + thrombosis ของหลอดเลือดที่ fascia → ischemia → necrosis ลามตาม fascial plane",
+      "เส้นประสาทผิวหนังถูกทำลาย → ชา"
+     ],
+     "labWhy": "Clindamycin ยับยั้งการสร้าง toxin (protein synthesis) และไม่ขึ้นกับ inoculum (Eagle effect ของ penicillin)",
+     "tx": [
+      "Emergency surgical debridement ซ้ำ ๆ",
+      "Carbapenem/pip-tazo + vancomycin + clindamycin",
+      "ICU resuscitation, IVIG (strep TSS)"
+     ],
+     "drugs": [
+      "mero-imi",
+      "vanco",
+      "clinda"
+     ],
+     "refs": [
+      "b4/23",
+      "b5/10"
+     ]
+    },
+    {
+     "dx": "Herpes zoster",
+     "ruleIn": [
+      "ปวดแสบ/คันนำ 1–3 วัน",
+      "Grouped vesicles บนฐานแดงตาม dermatome ข้างเดียว ไม่ข้ามเส้นกลาง",
+      "ผู้สูงอายุ/ภูมิต่ำ"
+     ],
+     "ruleOut": [
+      "Vesicle กระจายทั่วตัวหลายระยะ (varicella)",
+      "ไม่ตาม dermatome (contact dermatitis)"
+     ],
+     "tests": [
+      "Clinical",
+      "Tzanck: multinucleated giant cell",
+      "PCR"
+     ],
+     "keyFinding": "Dermatomal vesicular eruption",
+     "patho": [
+      "VZV latent ใน dorsal root/cranial nerve ganglion หลัง varicella",
+      "Cell-mediated immunity ลด → reactivate → เดินตามเส้นประสาทออกผิว",
+      "เส้นประสาทอักเสบ → postherpetic neuralgia"
+     ],
+     "labWhy": "Hutchinson sign (ปลายจมูก) = nasociliary branch ของ V1 ซึ่งเลี้ยงตาด้วย จึงเสี่ยง keratitis/uveitis",
+     "tx": [
+      "Acyclovir 800 mg 5 ครั้ง/วัน หรือ valacyclovir 7 วัน ภายใน 72 ชม.",
+      "ยาแก้ปวด, gabapentin/amitriptyline สำหรับ PHN",
+      "HZO: ส่งจักษุแพทย์",
+      "วัคซีน recombinant zoster (≥ 50 ปี)"
+     ],
+     "drugs": [
+      "acyl",
+      "msk-neuropathic"
+     ],
+     "refs": [
+      "b4/26",
+      "b3/27"
+     ]
+    }
+   ],
+   "workup": [
+    {
+     "test": "Sensation testing ในวงด่าง + คลำเส้นประสาท",
+     "when": "วงด่างเรื้อรัง",
+     "result": "ชา + nerve โต = leprosy"
+    },
+    {
+     "test": "Slit skin smear (AFB) / biopsy",
+     "when": "สงสัย leprosy",
+     "result": "จัด PB/MB"
+    },
+    {
+     "test": "RPR/VDRL + TPHA, HIV",
+     "when": "แผลอวัยวะเพศ/ผื่นฝ่ามือฝ่าเท้า",
+     "result": "Syphilis และ STI ร่วม"
+    },
+    {
+     "test": "Tzanck smear / PCR",
+     "when": "ตุ่มน้ำกลุ่ม",
+     "result": "HSV/VZV"
+    },
+    {
+     "test": "CBC, CRP, Na, Cr, glucose (LRINEC), CT",
+     "when": "สงสัย necrotizing",
+     "result": "แต่ห้ามเลื่อนการผ่าตัด"
+    },
+    {
+     "test": "G6PD",
+     "when": "ก่อน dapsone",
+     "result": "พร่อง = เสี่ยง hemolysis"
+    }
+   ],
+   "examTips": [
+    "Leprosy: เขียน cardinal signs + จัด PB/MB + สูตร MDT + การดูแลป้องกันพิการและผู้สัมผัส",
+    "อธิบาย TT vs LL ด้วย Th1 vs Th2 (spectrum ของภูมิคุ้มกัน)",
+    "Syphilis: แยก non-treponemal (ติดตาม) vs treponemal (ยืนยัน) และ Jarisch–Herxheimer",
+    "Necrotizing fasciitis: ผ่าตัดคือการรักษาหลัก ไม่ใช่แค่ antibiotic",
+    "Zoster: ให้ยาภายใน 72 ชม. และระวัง HZO"
+   ]
+  }
+ ]
+}

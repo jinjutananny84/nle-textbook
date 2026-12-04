@@ -1,0 +1,426 @@
+{
+ "title": "Drill ฝึกสืบค้น",
+ "drills": [
+  {
+   "id": "d01",
+   "type": "choice",
+   "topic": "source",
+   "q": "\"กลไกการออกฤทธิ์ของ paracetamol คืออะไร\" ควรค้นที่ไหนก่อน",
+   "choices": [
+    "Standard textbook เช่น Katzung ใน AccessMedicine",
+    "PubMed filter RCT",
+    "Facebook กลุ่มแพทย์",
+    "Clinical practice guideline"
+   ],
+   "answer": 0,
+   "explain": "General question → textbook ก่อนเสมอ"
+  },
+  {
+   "id": "d02",
+   "type": "choice",
+   "topic": "source",
+   "q": "\"ยาเบาหวานตัวแรกที่ควรใช้ในคนไทย\" เหมาะกับแหล่งใดที่สุด",
+   "choices": [
+    "Guyton & Hall",
+    "แนวทางเวชปฏิบัติโรคเบาหวานของไทย",
+    "Case report ใน PubMed",
+    "Wikipedia"
+   ],
+   "answer": 1,
+   "explain": "Practical/context-specific question → guideline ที่ตรงบริบทประชากร"
+  },
+  {
+   "id": "d03",
+   "type": "choice",
+   "topic": "source",
+   "q": "\"มีหลักฐานไหมว่าการคัดกรอง PSA ลดอัตราตาย\" ควรค้นอะไร",
+   "choices": [
+    "ตำราสรีรวิทยา",
+    "Original research / systematic review ใน PubMed",
+    "เว็บโรงพยาบาลเอกชน",
+    "ถาม ChatGPT แล้วใช้คำตอบเลย"
+   ],
+   "answer": 1,
+   "explain": "Evidence-needed question → research"
+  },
+  {
+   "id": "d04",
+   "type": "choice",
+   "topic": "source",
+   "q": "\"ค่าใช้จ่ายผ่าตัดต่อมลูกหมากใน รพ.จุฬาฯ\" ควรหาที่ไหน",
+   "choices": [
+    "PubMed",
+    "UpToDate",
+    "ติดต่อหน่วยงาน/ฝ่ายสิทธิประโยชน์ของ รพ.",
+    "Harrison's"
+   ],
+   "answer": 2,
+   "explain": "ข้อมูลเฉพาะสถาบันไม่มีในวารสาร ต้องติดต่อโดยตรง"
+  },
+  {
+   "id": "d05",
+   "type": "choice",
+   "topic": "source",
+   "q": "ข้อใดถูกเกี่ยวกับ Google Scholar เทียบกับ PubMed",
+   "choices": [
+    "Google Scholar ค้นแค่ abstract",
+    "Google Scholar ค้นถึง full text แต่ปนงานคุณภาพต่ำ",
+    "PubMed ค้น full text ทุกบทความ",
+    "ทั้งสองมี MeSH"
+   ],
+   "answer": 1,
+   "explain": "PubMed จับคู่ keyword/MeSH ใน title-abstract, Scholar ค้นกว้างถึง full text"
+  },
+  {
+   "id": "d06",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "อยากได้ทั้ง pancreatitis, pancreatic, pancreatectomy ด้วยคำเดียว ใช้อะไร",
+   "choices": [
+    "pancreat*",
+    "\"pancreat\"",
+    "pancreat?",
+    "pancreat[mh]"
+   ],
+   "answer": 0,
+   "explain": "* = truncation (PubMed ไม่รองรับ ?)"
+  },
+  {
+   "id": "d07",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "ผลค้นน้อยเกินไป ควรทำอะไร",
+   "choices": [
+    "เพิ่มคำพ้องเชื่อมด้วย OR",
+    "เพิ่ม concept ด้วย AND",
+    "ใช้ [ti] แทน [tiab]",
+    "ใส่ filter RCT"
+   ],
+   "answer": 0,
+   "explain": "OR ขยาย, AND/[ti]/filter ทำให้แคบลง"
+  },
+  {
+   "id": "d08",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "ทำไม \"reduce mortality but not metastasis\" ถึงหายไปเมื่อค้น cancer NOT metastasis",
+   "choices": [
+    "PubMed ค้นผิด",
+    "NOT ตัดทุกบทความที่มีคำนั้นแม้จะพูดถึงแค่ประโยคเดียว",
+    "ต้องพิมพ์ not ตัวเล็ก",
+    "เพราะไม่มี MeSH"
+   ],
+   "answer": 1,
+   "explain": "ใช้ NOT อย่างระวัง (กับดักจากเลกเชอร์)"
+  },
+  {
+   "id": "d09",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "ข้อใดเขียนถูกเพื่อหา (asthma หรือ wheeze) และ budesonide",
+   "choices": [
+    "asthma OR wheeze AND budesonide",
+    "(asthma OR wheeze) AND budesonide",
+    "asthma AND wheeze OR budesonide",
+    "\"asthma wheeze budesonide\""
+   ],
+   "answer": 1,
+   "explain": "ใส่วงเล็บให้ OR ทำก่อน"
+  },
+  {
+   "id": "d10",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "[majr] ต่างจาก [mh] อย่างไร",
+   "choices": [
+    "[majr] = MeSH ที่เป็นหัวข้อหลักของบทความ → แคบและแม่นกว่า",
+    "[majr] = ค้นเฉพาะชื่อผู้แต่ง",
+    "[majr] = ค้นใน full text",
+    "เหมือนกัน"
+   ],
+   "answer": 0,
+   "explain": ""
+  },
+  {
+   "id": "d11",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "ยาใหม่ที่เพิ่งออก 2 เดือน ควรค้นด้วยอะไรเป็นหลัก",
+   "choices": [
+    "[mh]",
+    "[tiab]",
+    "[majr]",
+    "[pt]"
+   ],
+   "answer": 1,
+   "explain": "บทความใหม่/คำใหม่อาจยังไม่ได้ index MeSH"
+  },
+  {
+   "id": "d12",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "ใส่ \"acute pancreatitis\" ในเครื่องหมายคำพูดมีผลอย่างไร",
+   "choices": [
+    "ค้นเป็นวลีติดกัน และปิด automatic term mapping",
+    "ค้นแต่ละคำแยกกัน",
+    "ค้นเฉพาะ MeSH",
+    "ค้นเฉพาะ title"
+   ],
+   "answer": 0,
+   "explain": ""
+  },
+  {
+   "id": "d13",
+   "type": "choice",
+   "topic": "symbol",
+   "q": "อยากได้เฉพาะ RCT ตีพิมพ์ปี 2018–2024 ใช้ tag ใด",
+   "choices": [
+    "randomized controlled trial[pt] AND 2018:2024[dp]",
+    "RCT[tiab] AND 2018[au]",
+    "randomized[ta] AND 2018:2024[la]",
+    "trial[mh] NOT 2018"
+   ],
+   "answer": 0,
+   "explain": "[pt] = publication type, [dp] = date of publication"
+  },
+  {
+   "id": "d14",
+   "type": "write",
+   "topic": "string",
+   "q": "เขียน PubMed search string: ผู้ป่วย gout มี HLA-B*5801 กับการแพ้ allopurinol แบบรุนแรง (SJS/TEN)",
+   "answer": "(\"Gout\"[mh] OR gout[tiab]) AND (\"Allopurinol\"[mh] OR allopurinol[tiab]) AND (\"HLA-B*58:01\"[tiab] OR \"HLA-B*5801\"[tiab] OR \"HLA-B Antigens\"[mh]) AND (\"Stevens-Johnson Syndrome\"[mh] OR \"toxic epidermal necrolysis\"[tiab] OR \"severe cutaneous adverse reaction*\"[tiab])",
+   "keyPoints": [
+    "มี concept ยา allopurinol",
+    "มี concept HLA-B*5801",
+    "มี concept SJS/TEN/SCAR",
+    "ใช้ OR ภายในวงเล็บ AND ระหว่างวงเล็บ",
+    "ใช้ MeSH และ [tiab]"
+   ],
+   "explain": "OR ภายในแต่ละ concept, AND ระหว่าง concept, ใส่ MeSH + [tiab]"
+  },
+  {
+   "id": "d15",
+   "type": "write",
+   "topic": "string",
+   "q": "เขียน PICO + search string: เด็ก DKA การให้สารน้ำเร็วเทียบช้า กับ cerebral edema",
+   "answer": "P: children with DKA; I: rapid fluid; C: slow fluid; O: cerebral edema/neurologic outcome\n(\"Diabetic Ketoacidosis\"[mh] OR DKA[tiab]) AND (child*[tiab] OR pediatric[tiab] OR \"Child\"[mh]) AND (\"Fluid Therapy\"[mh] OR \"fluid infusion rate*\"[tiab] OR \"fluid resuscitation\"[tiab]) AND (\"Brain Edema\"[mh] OR \"cerebral edema\"[tiab] OR \"brain injury\"[tiab])",
+   "keyPoints": [
+    "PICO ครบ 4 ตัว",
+    "concept DKA + เด็ก",
+    "concept fluid",
+    "concept cerebral edema",
+    "Boolean/วงเล็บถูก"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "d16",
+   "type": "write",
+   "topic": "string",
+   "q": "เขียน search string หา systematic review เรื่อง ivermectin กับ scabies ภายใน 10 ปี",
+   "answer": "(\"Scabies\"[mh] OR scabies[tiab]) AND (\"Ivermectin\"[mh] OR ivermectin[tiab]) AND (systematic review[pt] OR meta-analysis[pt]) AND 2016:2026[dp]",
+   "keyPoints": [
+    "2 concept",
+    "[pt] หรือ filter SR/MA",
+    "จำกัดปี"
+   ],
+   "explain": "หรือใช้ filter Article type + Publication date ด้านซ้าย"
+  },
+  {
+   "id": "d17",
+   "type": "choice",
+   "topic": "ai",
+   "q": "ข้อใดเป็น prompt ที่เหมาะสมที่สุดในการใช้ AI ค้นข้อมูลผู้ป่วย",
+   "choices": [
+    "\"นายสมชาย HN 123456 ผล lab แนบ ช่วยวินิจฉัย\"",
+    "\"As a medical librarian, build a PubMed search for adults with acute pancreatitis comparing aggressive vs moderate fluids; cite only real RCTs with PMID; say if unsure\"",
+    "\"บอกวิธีรักษาตับอ่อนอักเสบ\"",
+    "\"เขียนรายงานผู้ป่วยให้หน่อย\""
+   ],
+   "answer": 1,
+   "explain": "มี role/task/PICO/constraint และไม่ใส่ข้อมูลระบุตัวผู้ป่วย (PDPA)"
+  },
+  {
+   "id": "d18",
+   "type": "choice",
+   "topic": "ai",
+   "q": "AI อ้าง paper ที่ไม่มีอยู่จริง คือ hallucination แบบใด",
+   "choices": [
+    "เนื้อหาผิด",
+    "Fabricated reference",
+    "ตีความ paper จริงผิด",
+    "Automation bias"
+   ],
+   "answer": 1,
+   "explain": "Hallucination 3 แบบ: เนื้อหาผิด, อ้างอิงปลอม, อ้างอิงจริงแต่ตีความผิด"
+  },
+  {
+   "id": "d19",
+   "type": "choice",
+   "topic": "ai",
+   "q": "แพทย์เชื่อคำแนะนำของระบบ AI ทั้งที่อาการผู้ป่วยไม่เข้ากัน คือ",
+   "choices": [
+    "Model bias",
+    "Automation bias",
+    "Selection bias",
+    "Recall bias"
+   ],
+   "answer": 1,
+   "explain": ""
+  },
+  {
+   "id": "d20",
+   "type": "choice",
+   "topic": "ai",
+   "q": "เครื่องมือใดตอบจากเอกสารที่ผู้ใช้อัปโหลดเท่านั้น",
+   "choices": [
+    "ChatGPT",
+    "Perplexity",
+    "NotebookLM",
+    "Google Scholar"
+   ],
+   "answer": 2,
+   "explain": "Source-grounded citation ลด hallucination"
+  },
+  {
+   "id": "d21",
+   "type": "choice",
+   "topic": "design",
+   "q": "สุ่มหมู่บ้าน 3 แห่งให้ได้การรักษาต่างกัน แล้ววัดความชุกของโรคทั้งหมู่บ้าน",
+   "choices": [
+    "Cohort",
+    "Cluster randomized trial",
+    "Case-control",
+    "Cross-sectional"
+   ],
+   "answer": 1,
+   "explain": "หน่วยที่สุ่มคือกลุ่ม ไม่ใช่รายคน"
+  },
+  {
+   "id": "d22",
+   "type": "choice",
+   "topic": "design",
+   "q": "เลือกผู้ป่วย SJS 100 คนกับคนไม่เป็น 200 คน ย้อนดูว่ามี HLA-B*5801 หรือไม่",
+   "choices": [
+    "Case-control",
+    "Cohort",
+    "RCT",
+    "Case series"
+   ],
+   "answer": 0,
+   "explain": "เริ่มจาก outcome ย้อนหา exposure"
+  },
+  {
+   "id": "d23",
+   "type": "choice",
+   "topic": "design",
+   "q": "ทดสอบน้ำเกลือ 0.9% vs 0.45% และ ให้เร็ว vs ช้า พร้อมกันใน 4 กลุ่ม",
+   "choices": [
+    "Crossover",
+    "Factorial RCT",
+    "Cohort",
+    "Non-inferiority"
+   ],
+   "answer": 1,
+   "explain": "2×2 factorial"
+  },
+  {
+   "id": "d24",
+   "type": "choice",
+   "topic": "calc",
+   "q": "อัตราเกิดเหตุการณ์ กลุ่มควบคุม 11.7% กลุ่มยาใหม่ 9.8% NNT ประมาณเท่าไร",
+   "choices": [
+    "10",
+    "53",
+    "19",
+    "100"
+   ],
+   "answer": 1,
+   "explain": "ARR = 1.9% → NNT = 1/0.019 ≈ 53"
+  },
+  {
+   "id": "d25",
+   "type": "choice",
+   "topic": "calc",
+   "q": "HR 0.84 (95% CI 0.77–0.92) แปลว่า",
+   "choices": [
+    "ไม่มีนัยสำคัญ",
+    "ลดความเสี่ยงสัมพัทธ์ราว 16% และมีนัยสำคัญ",
+    "เพิ่มความเสี่ยง 84%",
+    "ลดความเสี่ยงสัมบูรณ์ 16%"
+   ],
+   "answer": 1,
+   "explain": "CI ไม่คร่อม 1; 1−0.84 = 16% (relative)"
+  },
+  {
+   "id": "d26",
+   "type": "choice",
+   "topic": "calc",
+   "q": "RR 1.00 (95% CI 0.93–1.09) แปลว่า",
+   "choices": [
+    "ดีกว่าชัดเจน",
+    "ไม่ต่างกันอย่างมีนัยสำคัญ",
+    "แย่กว่าชัดเจน",
+    "ต้องดู p ก่อนเท่านั้น"
+   ],
+   "answer": 1,
+   "explain": "CI คร่อม 1"
+  },
+  {
+   "id": "d27",
+   "type": "choice",
+   "topic": "appraise",
+   "q": "การวิเคราะห์ที่นับผู้ป่วยตามกลุ่มที่ถูกสุ่ม แม้ไม่ได้รับยาตามกำหนด คือ",
+   "choices": [
+    "Per-protocol",
+    "Intention-to-treat",
+    "As-treated",
+    "Subgroup"
+   ],
+   "answer": 1,
+   "explain": "ITT รักษาประโยชน์ของ randomization"
+  },
+  {
+   "id": "d28",
+   "type": "choice",
+   "topic": "vancouver",
+   "q": "ข้อใดเขียนแบบ Vancouver ถูก",
+   "choices": [
+    "Wallentin L, Becker RC, Budaj A, Cannon CP, Emanuelsson H, Held C, et al. Ticagrelor versus clopidogrel in patients with acute coronary syndromes. N Engl J Med. 2009;361(11):1045-57.",
+    "Wallentin, L. et al. (2009). Ticagrelor versus clopidogrel in patients with acute coronary syndromes. New England Journal of Medicine, 361(11), 1045–1057.",
+    "L. Wallentin, R.C. Becker. \"Ticagrelor versus Clopidogrel\" NEJM 2009 p.1045",
+    "Wallentin L et al, 2009, N Engl J Med 361:1045"
+   ],
+   "answer": 0,
+   "explain": "ตัวเลือก 2 คือ APA"
+  },
+  {
+   "id": "d29",
+   "type": "write",
+   "topic": "vancouver",
+   "q": "แก้ให้ถูกแบบ Vancouver: \"Kuppermann, N., Ghetti, S., Schunk, J.E., Stoner, M.J., Rewers, A., McManemy, J.K., Glaser, N.S. (2018). Clinical Trial of Fluid Infusion Rates for Pediatric Diabetic Ketoacidosis. New England Journal of Medicine 378(24) 2275-2287\"",
+   "answer": "Kuppermann N, Ghetti S, Schunk JE, Stoner MJ, Rewers A, McManemy JK, et al. Clinical trial of fluid infusion rates for pediatric diabetic ketoacidosis. N Engl J Med. 2018;378(24):2275-87.",
+   "keyPoints": [
+    "ชื่อผู้แต่งไม่มีจุด/คอมมาระหว่างอักษรย่อ",
+    "เกิน 6 คน → et al.",
+    "ชื่อเรื่องตัวใหญ่เฉพาะคำแรก",
+    "ย่อชื่อวารสาร N Engl J Med",
+    "ปี;เล่ม(ฉบับ):หน้า และย่อเลขหน้า"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "d30",
+   "type": "write",
+   "topic": "vancouver",
+   "q": "เขียนอ้างอิง Vancouver ของหนังสือ Harrison's principles of internal medicine ฉบับที่ 21 (บรรณาธิการ Loscalzo J, Fauci AS, Kasper DL, Hauser SL, Longo DL, Jameson JL; McGraw Hill, New York, 2022)",
+   "answer": "Loscalzo J, Fauci AS, Kasper DL, Hauser SL, Longo DL, Jameson JL, editors. Harrison's principles of internal medicine. 21st ed. New York: McGraw Hill; 2022.",
+   "keyPoints": [
+    "มี editors.",
+    "21st ed.",
+    "Place: Publisher; Year."
+   ],
+   "explain": ""
+  }
+ ]
+}

@@ -3509,7 +3509,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v221</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v222</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5697,8 +5697,12 @@
         renderSidebar();
         document.title = '12 — nannie compre website';
         if (window.MEQ_TRAIL_VIEW && window.MEQ_TRAIL_VIEW.renderMeqHubPage) {
+          const sub = (parts[1] || '').toLowerCase();
+          const initialTab = parts[0] === 'meq'
+            ? (sub === 'guide' ? 'guide' : sub === 'drill' ? 'drill' : 'quest')
+            : 'trail';
           window.MEQ_TRAIL_VIEW.renderMeqHubPage(view, {
-            initialTab: parts[0] === 'meq' ? 'quest' : 'trail',
+            initialTab,
             state: S,
             save,
             focusSys: params.get('sys') || '',
@@ -5821,10 +5825,10 @@
   var DRAFT_REGISTRY = [
     {
       key: 'meqTrail',
-      title: '12 — ตามรอยอาการ (6 ด่าน) + Mock Test MEQ (PLO 12.2)',
-      area: 'เมนู 12 (#/trail · #/meq) บน Topbar ไอคอนน้องหัวใจ B7 กรอบสีรุ้ง, Sidebar และแท็บ 12 ในแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'รวม 2 โหมดในปุ่มเดียว สลับแท็บด้านบนได้ทันที: ① ตามรอยอาการ — แผนที่ระบบ B2–B10 สไตล์ Ida Monument Valley อ่านจาก data/meq/index.json + ตัวละคร Bauhaus Lineless + บันได 6 ด่าน + ตาราง Rule in/out พร้อม Hover Card + ห่วงโซ่ Patho มีลูกศร + ลิงก์ Pokedrug/ตำรา + โหมดซ่อนเฉลย ② Mock Test MEQ — จำลองสอบ 4 Parts จับเวลา ล็อกคำตอบทีละตอน พิมพ์บน iPad สบาย + โหมดฝึกซ้อมแอบดูเฉลยได้ + ติ๊กตรวจคะแนนเองพร้อมกราฟคะแนน (ซิงค์ S.meq ข้ามเครื่อง)',
-      added: 'v220 · v221'
+      title: '12 — Search × Approach (ตามรอยอาการ B3–B10 + Mock Test 3 ด่าน + สรุปสืบค้น + Drill + Gemini ตรวจ)',
+      area: 'เมนู 12 (#/trail · #/meq · #/meq/guide · #/meq/drill) บน Topbar, Sidebar และแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: '4 แท็บในปุ่มเดียวสำหรับสอบ PLO 12.2: ① ตามรอยอาการ B3–B10 (บันได 6 ด่าน + ตัวละคร Bauhaus + ห่วงโซ่ Patho) ② Mock Test 3 ด่านแนวใหม่ (Search 3m / Lab 3m ตาราง Flag สี / Paper 9m Abstract+DOI) + แท็บ Approach 4 Parts 24 เคส + ปุ่ม "ให้ Gemini ตรวจ" ③ สรุปการสืบค้น (การ์ดพับได้ + ตารางสัญลักษณ์ PubMed + ปุ่มคัดลอก) ④ Drill สืบค้น (choice & write + Gemini ตรวจ)',
+      added: 'v220 · v221 · v222'
     },
     {
       key: 'ariel',
@@ -6443,6 +6447,15 @@
         <button type="button" class="btn" id="owCheerPreview">🫀 ดูตัวอย่างป๊อปอัปให้กำลังใจ</button>
       </div>
       ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
+      <div class="owner-rules" style="margin-bottom:14px">
+        <h3>✨ Gemini API Key สำหรับตรวจคำตอบ MEQ (เก็บเฉพาะเครื่องนี้)</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">เก็บไว้เฉพาะใน <code>localStorage['nle.geminiKey']</code> ของเครื่องนี้เท่านั้น <b>ไม่ซิงค์ขึ้น Cloud / Firestore</b> — เมื่อตั้งค่าแล้ว ปุ่ม <b>"ให้ Gemini ตรวจ"</b> จะโผล่ในหน้าตรวจคำตอบของ <b>12 (Mock Test &amp; Write Drill)</b></p>
+        <div class="owner-bar" style="margin:0">
+          <input id="owMeqGemKey" type="password" placeholder="AIza..." value="${esc(window.MEQ_GEMINI ? window.MEQ_GEMINI.getKey() : '')}" style="flex:1;min-width:210px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px">
+          <button type="button" class="btn primary" id="owMeqGemSave">💾 บันทึก Key</button>
+          <button type="button" class="btn" id="owMeqGemDel">🗑️ ลบ Key</button>
+        </div>
+      </div>
       ${needRules ? `<div class="owner-rules">
         <h3>⚙️ ตั้งค่าสิทธิ์ Firestore ครั้งแรก (ทำครั้งเดียว 15 วินาที)</h3>
         <p>เพื่อให้ปุ่ม <b>Publish ให้เพื่อนใช้เลย</b> อัปเดตให้เพื่อนทุกคนได้ทันที กรุณานำ Rules ด้านล่างไปวางใน Firebase Console → Firestore Database → Rules แล้วกด <b>Publish</b>:</p>
@@ -6462,6 +6475,19 @@
       <div class="owner-list">
         ${pubList.length ? owSorted(pubList).map(itemHtml).join('') : '<p class="empty">ยังไม่มีฟีเจอร์ที่ Publish</p>'}
       </div>`;
+    const owGemSave = $('#owMeqGemSave', view);
+    if (owGemSave && window.MEQ_GEMINI) owGemSave.onclick = () => {
+      const val = ($('#owMeqGemKey', view).value || '').trim();
+      window.MEQ_GEMINI.setKey(val);
+      toast(val ? 'บันทึก Gemini Key เฉพาะเครื่องนี้แล้ว' : 'ลบ Gemini Key แล้ว');
+    };
+    const owGemDel = $('#owMeqGemDel', view);
+    if (owGemDel && window.MEQ_GEMINI) owGemDel.onclick = () => {
+      window.MEQ_GEMINI.setKey('');
+      const inp = $('#owMeqGemKey', view);
+      if (inp) inp.value = '';
+      toast('ลบ Gemini Key ออกจากเครื่องนี้แล้ว');
+    };
     view.querySelectorAll('[data-ow-sort]').forEach(b => b.onclick = () => {
       try { localStorage.setItem('nle-owner-sort', b.dataset.owSort); } catch (_) {}
       vOwner();

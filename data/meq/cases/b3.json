@@ -1,0 +1,540 @@
+{
+ "system": "b3",
+ "cases": [
+  {
+   "id": "b3-case-stroke",
+   "trailId": "b3-weakness",
+   "title": "ชายมี AF ตื่นมาแขนขาขวาอ่อนแรง พูดไม่ได้",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "ชายไทยอายุ 68 ปี ญาติพามาห้องฉุกเฉินด้วยแขนขาขวาอ่อนแรงและพูดไม่ได้",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม (ระบุสิ่งที่สำคัญที่สุดต่อการรักษา)",
+       "points": 6,
+       "answerKey": [
+        "เวลาที่เห็นปกติครั้งสุดท้าย (last seen normal) — สำคัญที่สุดต่อการให้ rtPA/thrombectomy",
+        "ลักษณะ onset ทันที/ค่อยเป็น, อาการร่วม: ปวดหัว อาเจียน ชัก หมดสติ",
+        "Risk factor: HT DM DLP AF สูบบุหรี่ stroke/TIA เดิม",
+        "ยา: anticoagulant (warfarin/DOAC), antiplatelet",
+        "ข้อห้าม rtPA: ผ่าตัด/บาดเจ็บ/เลือดออกล่าสุด, stroke/head trauma ใน 3 เดือน, ICH เดิม",
+        "DM ใช้ insulin (hypoglycemia เลียนแบบ)",
+        "ความสามารถช่วยเหลือตัวเองก่อนป่วย (mRS)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ภรรยาเห็นปกติดีตอนเข้านอน 22.00 น. ตื่นมา 06.00 น. พบอาการ มาถึง รพ. 07.00 น. เป็น HT และ AF ได้ warfarin แต่หยุดเองมา 2 เดือน ไม่มีปวดหัว ไม่ชัก",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม และตรวจอะไรข้างเตียงทันที",
+       "points": 5,
+       "answerKey": [
+        "Vital signs (BP, HR ไม่สม่ำเสมอ), capillary glucose ทันที",
+        "GCS, NIHSS",
+        "การพูด: แยก aphasia (expressive/receptive) กับ dysarthria",
+        "CN: facial palsy แบบ UMN, gaze deviation, visual field",
+        "Motor/sensory/reflex/Babinski, cerebellar",
+        "หัวใจ (AF, murmur), carotid bruit"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "BP 176/98, HR 108 irregular, glucose 128 · GCS E4V1M6 · non-fluent aphasia (เข้าใจคำสั่งได้บางส่วน) · ตามองไปซ้าย · มุมปากขวาตก หน้าผากย่นได้ · แขนขวา grade 1 ขาขวา grade 3 · Babinski ขวา +",
+     "questions": [
+      {
+       "q": "Localize รอยโรคและให้ provisional diagnosis พร้อมเหตุผล",
+       "points": 6,
+       "answerKey": [
+        "Left MCA territory (superior division) — aphasia (Broca), หน้า/แขนอ่อนกว่าขา, ตามองไปข้างรอยโรค (ซ้าย)",
+        "UMN facial palsy (เว้นหน้าผากเพราะ bilateral innervation)",
+        "Acute ischemic stroke จาก cardioembolism (AF ขาด warfarin)",
+        "DDx: ICH, hypoglycemia (ตัดแล้ว), Todd paralysis"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรด่วน และให้ rtPA ได้ไหม",
+       "points": 6,
+       "answerKey": [
+        "Non-contrast CT brain ทันที (ตัด hemorrhage)",
+        "CTA head & neck หา large vessel occlusion",
+        "CBC, PT/INR, aPTT, electrolyte, Cr, glucose, ECG, troponin",
+        "rtPA ไม่ได้: last seen normal 22.00 น. → มาถึง 9 ชม. (> 4.5 ชม., wake-up stroke)",
+        "พิจารณา mechanical thrombectomy ถ้ามี LVO และ mismatch ภายใน 24 ชม. (CT perfusion/MRI)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "CT brain: ไม่มีเลือดออก มี early ischemic change บริเวณ left insula, hyperdense left MCA sign · CTA: occlusion ของ left M1 · CT perfusion: penumbra ใหญ่ · INR 1.1 · ECG: AF",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Acute ischemic stroke, left MCA (M1) occlusion จาก cardioembolism (AF ไม่ได้รับ anticoagulant)"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิดของอาการ และทำไม CT ระยะแรกอาจไม่เห็น infarct",
+       "points": 6,
+       "answerKey": [
+        "AF → เลือดไหลวนใน left atrial appendage → thrombus → หลุดไปอุด left MCA",
+        "ขาด O2/glucose → ATP ลด → Na-K ATPase ล้ม → cytotoxic edema → glutamate excitotoxicity → neuron ตาย",
+        "Core infarct + penumbra ที่ยังกู้ได้",
+        "Broca area (inferior frontal gyrus) + motor cortex ของหน้า/แขน (lateral) → aphasia + อ่อนแรง",
+        "Frontal eye field เสีย → ตามองไปข้างรอยโรค",
+        "CT เห็น hypodensity ต่อเมื่อน้ำสะสมพอ (6–24 ชม.) จึงใช้ CT เพื่อตัด hemorrhage"
+       ]
+      },
+      {
+       "q": "การรักษาเฉียบพลันและระยะยาว",
+       "points": 7,
+       "answerKey": [
+        "Mechanical thrombectomy (LVO + penumbra ภายใน 24 ชม.)",
+        "BP ≤ 185/110 ก่อน/หลัง thrombectomy",
+        "Stroke unit: swallowing test ก่อนให้กิน, ป้องกัน aspiration/DVT, คุม glucose/ไข้",
+        "Anticoagulant (DOAC) สำหรับ AF เริ่มหลัง 3–14 วันตามขนาด infarct (ไม่ใช่ทันที)",
+        "Statin high intensity, คุม BP",
+        "กายภาพ/อรรถบำบัด (speech therapy)",
+        "สอนอาการเตือน BE-FAST และความสำคัญของการกินยาต่อเนื่อง"
+       ]
+      }
+     ]
+    }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "ชายไทย 68 ปี ตื่นมาแขนขาขวาอ่อนแรง พูดไม่ได้ เห็นปกติครั้งสุดท้าย 22.00 น. พบอาการ 06.00 น. มาถึง 07.00 น. มี AF หยุด warfarin เอง",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Acute ischemic stroke (left MCA) จาก cardioembolism (AF) — wake-up stroke",
+        "Stroke fast track: CT/CTA brain ทันที, glucose",
+        "Last known well 9 ชม. → นอก window rtPA ปกติ (4.5 ชม.) → พิจารณา thrombectomy ถ้ามี LVO + penumbra (ถึง 24 ชม.) หรือ thrombolysis จาก MRI DWI-FLAIR mismatch"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: wake-up stroke/unknown onset ที่มี large vessel occlusion; I: mechanical thrombectomy (หรือ IV thrombolysis ตาม imaging); C: medical therapy; O: functional independence (mRS 0–2) ที่ 90 วัน และ sICH"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: AHA/ASA acute ischemic stroke, แนวทางสมาคมประสาทวิทยาฯ → window/indication",
+        "UpToDate: reperfusion therapy",
+        "Textbook Harrison: stroke syndromes/MCA",
+        "PubMed: RCT ของ thrombectomy/thrombolysis ใน extended window"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Ischemic Stroke\"[mh] OR \"acute ischemic stroke\"[tiab] OR \"wake-up stroke\"[tiab] OR \"unknown onset\"[tiab]) AND (thrombectomy[tiab] OR \"Thrombectomy\"[mh] OR alteplase[tiab] OR \"Tissue Plasminogen Activator\"[mh])",
+        "Filter: RCT, Meta-Analysis, Humans"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO (ไม่ใส่ชื่อ/HN) + ขอ search string + ขอ RCT ที่มีจริงพร้อม PMID + บอกถ้าไม่แน่ใจ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "Capillary glucose",
+       "value": "128 mg/dL",
+       "ref": "70–140",
+       "flag": ""
+      },
+      {
+       "test": "INR",
+       "value": "1.1",
+       "ref": "0.8–1.2",
+       "flag": ""
+      },
+      {
+       "test": "CT brain",
+       "value": "ไม่มีเลือดออก, early ischemic change left insula, hyperdense left MCA sign",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "CTA",
+       "value": "occlusion left M1",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "CT perfusion",
+       "value": "penumbra ใหญ่ core เล็ก",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "ECG",
+       "value": "AF",
+       "ref": "",
+       "flag": "H"
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Glucose ปกติ → ตัด hypoglycemia mimic",
+        "INR 1.1 → ไม่มีผล warfarin (หยุดยาไปแล้ว) ไม่เป็นข้อห้ามของ thrombolysis",
+        "CT ไม่มีเลือด = ischemic; hyperdense MCA = thrombus",
+        "CTA: LVO left M1 → candidate thrombectomy",
+        "Perfusion mismatch (penumbra ใหญ่) → สมองยังกู้ได้",
+        "AF = แหล่ง embolus"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Left MCA (M1) ischemic stroke จาก cardioembolism",
+        "Mechanical thrombectomy ด่วน (อยู่ใน 6–24 ชม. ที่มี mismatch); คุม BP ≤ 185/110 ก่อนทำ; ต่อมาเริ่ม anticoagulant ป้องกันซ้ำ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "NINDS rt-PA Stroke Study",
+      "citation": "The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7.",
+      "doi": "10.1056/NEJM199512143332401",
+      "abstract": {
+       "background": "Thrombolytic therapy for acute ischemic stroke had been approached cautiously because of the risk of intracerebral hemorrhage.",
+       "methods": "Randomized, double-blind, placebo-controlled trial in two parts (part 1: 291 patients; part 2: 333 patients), total 624 patients with ischemic stroke who could be treated within 3 hours of a clearly defined onset. Intravenous alteplase 0.9 mg/kg (maximum 90 mg; 10% bolus, remainder over 60 min) vs placebo. Part 1 outcome: neurologic improvement at 24 h (NIHSS). Part 2 outcome: favorable outcome at 3 months by a global test of four scales (Barthel index, modified Rankin scale, Glasgow outcome scale, NIHSS).",
+       "results": "Part 1: no significant difference in 24-hour improvement. Part 2: patients given alteplase were more likely to have minimal or no disability at 3 months (global odds ratio for favorable outcome 1.7; 95% CI 1.2–2.6). Symptomatic intracerebral hemorrhage within 36 h: 6.4% vs 0.6% (P<0.001). Mortality at 3 months did not differ significantly (about 17% vs 21%).",
+       "conclusions": "Despite an increased incidence of symptomatic intracerebral hemorrhage, treatment with intravenous t-PA within 3 hours of the onset of ischemic stroke improved clinical outcome at 3 months."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "PubMed record 7477192 (title/citation)",
+       "ClinCalc trial summary"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Randomized, double-blind, placebo-controlled trial, 2 parts, multicenter (สหรัฐอเมริกา)"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "สหรัฐอเมริกา หลายศูนย์ (NINDS)",
+        "624 ราย ischemic stroke ที่รักษาได้ภายใน 3 ชม. จาก onset ที่ชัดเจน",
+        "ตัดคนเสี่ยงเลือดออกจำนวนมาก (ICH, BP > 185/110, เพิ่งผ่าตัด, anticoagulant ที่ PT สูง ฯลฯ)"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: IV alteplase 0.9 mg/kg vs placebo",
+        "ตัวแปรตาม: part 1 = NIHSS improvement 24 ชม.; part 2 = favorable outcome 3 เดือน (global test 4 scales)",
+        "Safety: symptomatic ICH, mortality"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Global OR 1.7 (1.2–2.6) ไม่คร่อม 1 → ฟื้นตัวดีกว่ามีนัยสำคัญที่ 3 เดือน",
+        "24 ชม. ไม่ต่างกัน",
+        "sICH 6.4% vs 0.6% → ARI 5.8% → NNH ≈ 17",
+        "Mortality ไม่ต่าง"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT double-blind placebo-controlled, outcome เชิงหน้าที่",
+        "จุดอ่อน: ขนาดเล็ก (624), global test ตีความยาก, ทำในสหรัฐฯ ปี 1995 (ก่อนยุค CTA/thrombectomy)"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ใช้ไม่ได้โดยตรง: ผู้ป่วยรายนี้ last known well 9 ชม. (wake-up stroke) นอก inclusion ≤ 3 ชม.",
+        "ผู้ป่วยมี LVO + penumbra → หลักฐานที่ตรงกว่าคือ thrombectomy trials ใน extended window (DAWN/DEFUSE 3) หรือ MRI-guided thrombolysis (WAKE-UP)",
+        "สอน: ต้องตรวจว่าผู้ป่วยตรง inclusion ของ paper ไหมก่อนนำไปใช้"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3-case-meningitis",
+   "trailId": "b3-headache",
+   "title": "ชายไข้ ปวดหัว คอแข็ง สับสน",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "ชายไทยอายุ 25 ปี มาด้วยไข้และปวดศีรษะ 1 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "Onset ทันที (thunderclap) หรือค่อยเป็นค่อยไป, ลักษณะ ความรุนแรง",
+        "คอแข็ง อาเจียน กลัวแสง",
+        "สับสน ซึม ชัก พฤติกรรมเปลี่ยน (encephalitis)",
+        "ผื่น",
+        "การติดเชื้อนำ: หูอักเสบ ไซนัส ปอดอักเสบ",
+        "ภูมิคุ้มกันต่ำ HIV, ม้ามถูกตัด, สัมผัสผู้ป่วย (หอพัก ค่ายทหาร)",
+        "ยาที่ได้ก่อนมา (antibiotic ทำให้ CSF culture ลบ)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ปวดศีรษะทั่ว ๆ ค่อยเป็นมากขึ้น ไข้สูง อาเจียน 3 ครั้ง กลัวแสง ญาติบอกว่าเริ่มพูดสับสน อยู่หอพักนักศึกษา ไม่มีโรคประจำตัว ไม่ได้กินยา",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs, GCS",
+        "Neck stiffness, Kernig, Brudzinski",
+        "ผิวหนัง: petechiae/purpura",
+        "Fundoscopy (papilledema)",
+        "Focal neuro deficit, CN",
+        "หู คอ จมูก ปอด (แหล่งติดเชื้อ)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "T 39.6 °C, HR 120, BP 100/60, RR 22 · GCS E3V4M6 · neck stiffness +, Kernig + · มี petechiae ที่ขาและลำตัว · ไม่มี papilledema · ไม่มี focal deficit",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Acute bacterial meningitis น่าจะเป็น Neisseria meningitidis (meningococcal meningitis ± meningococcemia)",
+        "เหตุผล: ไข้ ปวดหัว คอแข็ง สับสน + petechiae + อยู่หอพัก",
+        "DDx: pneumococcal, viral meningitis, HSV encephalitis, SAH"
+       ]
+      },
+      {
+       "q": "ลำดับการส่งตรวจและการรักษาเบื้องต้น",
+       "points": 7,
+       "answerKey": [
+        "Hemoculture 2 ขวด",
+        "ให้ dexamethasone + ceftriaxone (± vancomycin) ภายใน 1 ชม. ไม่รอ LP",
+        "GCS ลด (≤ 10 ไม่ถึง แต่สับสน) พิจารณา CT ก่อน LP ตามข้อบ่งชี้ แต่ห้ามเลื่อนยา",
+        "LP: opening pressure, cell count, protein, glucose (คู่กับ serum glucose), gram stain, culture, PCR",
+        "CBC, electrolyte, coagulation (DIC), lactate",
+        "IV fluid ดูแล sepsis",
+        "Droplet precaution"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "CSF: opening pressure 32 cmH2O, ขุ่น · WBC 2,400/µL (PMN 92%) · protein 220 mg/dL · glucose 18 mg/dL (serum 110) · gram stain: gram-negative diplococci · Plt 90,000 · PT ยาว",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Meningococcal meningitis with meningococcemia and early DIC"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิดและเหตุผลของผล CSF และ petechiae",
+       "points": 7,
+       "answerKey": [
+        "N. meningitidis colonize nasopharynx → invade bloodstream (capsule ต้าน phagocytosis/complement)",
+        "ข้าม BBB → inflammation ใน subarachnoid space",
+        "PMN สูงจาก acute bacterial inflammation",
+        "Glucose ต่ำ (CSF/serum < 0.4) เพราะแบคทีเรีย/neutrophil ใช้ + การขนส่งผ่าน BBB ลด",
+        "Protein สูงจาก BBB รั่ว · opening pressure สูงจาก edema/ขัดขวางการดูดกลับ CSF",
+        "LOS (endotoxin) → cytokine storm → endothelial damage + DIC → petechiae/purpura, platelet ต่ำ"
+       ]
+      },
+      {
+       "q": "การรักษาและการป้องกันผู้สัมผัส",
+       "points": 6,
+       "answerKey": [
+        "Ceftriaxone 2 g IV q12h 7 วัน (หยุด vancomycin เมื่อยืนยันเชื้อ)",
+        "Dexamethasone (ประโยชน์ชัดในเชื้อ pneumococcus; หยุดได้เมื่อยืนยันเป็น meningococcus)",
+        "รักษา sepsis/DIC: fluid, vasopressor, blood product ตามข้อบ่งชี้",
+        "Droplet precaution 24 ชม. หลังเริ่มยา",
+        "Chemoprophylaxis ผู้สัมผัสใกล้ชิด (เพื่อนร่วมห้อง, บุคลากรที่ใส่ท่อ): rifampicin 2 วัน / ciprofloxacin ครั้งเดียว / ceftriaxone IM ครั้งเดียว",
+        "รายงานโรค, วัคซีน meningococcal"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3-case-status",
+   "trailId": "b3-altered-consciousness",
+   "title": "ชายชักไม่หยุด",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "ชายไทยอายุ 35 ปี ญาติพามาด้วยอาการชักเกร็งกระตุกทั้งตัว 15 นาที ขณะนี้ยังชักอยู่",
+     "questions": [
+      {
+       "q": "สิ่งที่ต้องทำทันทีและข้อมูลที่ต้องถามญาติ",
+       "points": 6,
+       "answerKey": [
+        "ABC: จัดท่าตะแคง suction O2 ติด monitor เปิด IV",
+        "Capillary glucose ทันที",
+        "ถามว่าเริ่มชักเมื่อไร ลักษณะ เป็น focal ก่อนไหม ฟื้นระหว่างครั้งไหม",
+        "ประวัติลมชักและยาที่ใช้/ขาดยา",
+        "สุรา ยาเสพติด ยาเกินขนาด บาดเจ็บศีรษะ",
+        "ไข้ ปวดหัว คอแข็ง ก่อนชัก",
+        "DM ใช้ยา, โรคตับ/ไต"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "เป็นลมชักมา 5 ปี ได้ phenytoin แต่หยุดเอง 1 สัปดาห์เพราะยาหมด เมื่อคืนดื่มเหล้าหนักและนอนดึก ชักครั้งแรก 20 นาทีก่อนมา ยังไม่ฟื้นก็ชักซ้ำ ไม่มีไข้ ไม่มีบาดเจ็บศีรษะ glucose 98",
+     "questions": [
+      {
+       "q": "Diagnosis ขณะนี้และการรักษาตามลำดับเวลา",
+       "points": 7,
+       "answerKey": [
+        "Generalized convulsive status epilepticus (ชัก > 5 นาที/ซ้ำโดยไม่ฟื้น) จากขาดยา + alcohol + อดนอน",
+        "Thiamine 100 mg IV (ดื่มสุรา) ก่อน glucose ถ้าต้องให้",
+        "Lorazepam 4 mg IV (0.1 mg/kg) หรือ diazepam 10 mg IV ซ้ำได้ 1 ครั้งใน 5 นาที",
+        "ถ้ายังชัก: fosphenytoin/phenytoin 20 mg/kg IV (≤ 50 mg/min, monitor ECG/BP) หรือ valproate 40 mg/kg หรือ levetiracetam 60 mg/kg",
+        "ถ้ายังชัก (refractory): ใส่ท่อ + midazolam/propofol infusion + continuous EEG",
+        "ตรวจ electrolyte, ระดับ phenytoin, CK, ABG"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "หลังให้ diazepam 2 ครั้งและ phenytoin load ชักหยุด แต่ 40 นาทีต่อมายังไม่รู้สึกตัว GCS E1V2M4 ไม่มีกระตุกให้เห็น pupil 3 mm เท่ากัน ตอบสนองต่อแสง T 38.2 °C",
+     "questions": [
+      {
+       "q": "ต้องคิดถึงอะไร และจะส่งตรวจอะไรเพิ่ม",
+       "points": 6,
+       "answerKey": [
+        "Non-convulsive status epilepticus (ชักใต้ผิวที่ไม่เห็นการกระตุก)",
+        "Post-ictal state ที่นานผิดปกติ / ผลจากยา",
+        "สาเหตุอื่น: CNS infection (ไข้), head injury ระหว่างชัก, metabolic",
+        "EEG ด่วน",
+        "CT brain",
+        "LP ถ้า CT ไม่มีข้อห้าม (ไข้ + ซึม)",
+        "Electrolyte, Ca, Mg, LFT, ammonia, CK, lactate, phenytoin level"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "EEG: ไม่มี epileptiform discharge แต่มี diffuse slowing · CT brain ปกติ · CSF ปกติ · Na 138, Ca 9.0, Mg 1.4 (ต่ำ) · CK 3,200 · lactate (ซ้ำ) 1.8 · phenytoin level 4 µg/mL (ต่ำ, เป้า 10–20) · 4 ชม. ต่อมาเริ่มรู้สึกตัว ไข้ลง",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Convulsive status epilepticus จากขาดยากันชัก (phenytoin ต่ำ) ร่วมกับ alcohol และอดนอน + prolonged post-ictal state + rhabdomyolysis + hypomagnesemia"
+       ]
+      },
+      {
+       "q": "อธิบายกลไกที่ชักนานแล้ว benzodiazepine ได้ผลน้อยลง และเหตุผลของ CK สูง ไข้ lactate",
+       "points": 6,
+       "answerKey": [
+        "ชักต่อเนื่อง → GABA-A receptor ถูก internalize ออกจาก synapse → benzodiazepine มีเป้าหมายน้อยลง",
+        "NMDA/AMPA receptor ถูกนำขึ้นมาที่ผิวเซลล์มากขึ้น → excitation เพิ่ม",
+        "จึงต้องให้ benzodiazepine เร็วและเพิ่มยากลุ่มอื่น",
+        "CK สูงจากกล้ามเนื้อหดตัวรุนแรง (rhabdomyolysis) → เสี่ยง AKI",
+        "ไข้จากกล้ามเนื้อทำงานหนัก (ไม่จำเป็นต้องติดเชื้อ)",
+        "Lactate สูงช่วงแรกจาก anaerobic metabolism แล้วลดลงเองใน 1–2 ชม."
+       ]
+      },
+      {
+       "q": "การดูแลต่อและก่อนกลับบ้าน",
+       "points": 7,
+       "answerKey": [
+        "IV fluid ป้องกัน AKI จาก rhabdo ติดตาม CK/Cr",
+        "แก้ Mg, thiamine ต่อ, เฝ้าระวัง alcohol withdrawal (benzodiazepine)",
+        "เริ่ม phenytoin maintenance ปรับตามระดับยา หรือพิจารณาเปลี่ยนเป็น levetiracetam/valproate",
+        "สอนผลข้างเคียง phenytoin: gingival hyperplasia, hirsutism, nystagmus/ataxia, teratogen, CYP inducer",
+        "ห้ามหยุดยาเอง, จัดระบบรับยาต่อเนื่อง",
+        "งดสุรา นอนให้พอ",
+        "ห้ามขับรถจนไม่ชักตามระยะที่กำหนด, ไม่ว่ายน้ำคนเดียว, สอนครอบครัวจัดท่าเวลาชัก"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

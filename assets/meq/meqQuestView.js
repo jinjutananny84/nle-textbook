@@ -1,4 +1,4 @@
-/* MEQ Case Quest (#/meq) — 4-Part Timed Exam Simulation + Self-Grading Checklist + Score Chart */
+/* MEQ Case Quest (#/meq) — 3-Station "Search x Approach" (3/3/9 min) + 4-Part Approach Practice + Gemini Grader */
 (function () {
   'use strict';
 
@@ -9,9 +9,7 @@
   }
 
   const CACHE = window.__MEQ_DATA_CACHE || (window.__MEQ_DATA_CACHE = {
-    index: null,
-    trails: {},
-    cases: {}
+    index: null, trails: {}, cases: {}, guide: null, drills: null
   });
 
   async function loadIndex() {
@@ -48,9 +46,7 @@
 
   function fmtTime(sec) {
     const s = Math.max(0, Math.floor(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
 
   function fmtDate(ts) {
@@ -63,9 +59,15 @@
     }
   }
 
-  // Score calculation for a question given ticked checklist indices:
-  // If answerKey has >= points items (e.g. "อย่างน้อย 6 ข้อ" with 7 keys), each tick = 1 pt capped at q.points.
-  // If answerKey has < points items, scale proportionally to q.points (rounded to 0.5).
+  function hasSearch3(c) {
+    return !!(c && Array.isArray(c.stations) && c.stations.length);
+  }
+
+  function getStages(c, format) {
+    if (format === 'search3' && hasSearch3(c)) return c.stations;
+    return (c && c.parts) || [];
+  }
+
   function calcQuestionScore(q, tickedSet) {
     const pts = Number(q.points || 0);
     const keys = q.answerKey || [];
@@ -75,12 +77,63 @@
     return Math.min(pts, Math.round((n / keys.length) * pts * 2) / 2);
   }
 
-  function calcCaseTotalPoints(c) {
-    return (c.parts || []).reduce((sum, p) => sum + (p.questions || []).reduce((qs, q) => qs + Number(q.points || 0), 0), 0);
+  function calcTotalPoints(stages) {
+    return (stages || []).reduce((sum, p) => sum + (p.questions || []).reduce((qs, q) => qs + Number(q.points || 0), 0), 0);
   }
 
-  function calcCaseTotalMinutes(c) {
-    return (c.parts || []).reduce((sum, p) => sum + Number(p.minutes || 0), 0);
+  function calcTotalMinutes(stages) {
+    return (stages || []).reduce((sum, p) => sum + Number(p.minutes || 0), 0);
+  }
+
+  function renderLabTable(labs) {
+    if (!Array.isArray(labs) || !labs.length) return '';
+    return `<div class="meq-lab-wrap">
+      <div class="meq-lab-title">ผลตรวจทางห้องปฏิบัติการ (Lab Results)</div>
+      <div class="meq-table-scroll">
+        <table class="meq-lab-table">
+          <thead><tr><th>รายการตรวจ</th><th>ค่าที่ได้</th><th>ค่าปกติ (Ref)</th><th>Flag</th></tr></thead>
+          <tbody>
+            ${labs.map(l => {
+              const fl = String(l.flag || '').toUpperCase();
+              const cls = fl === 'H' ? ' is-high' : fl === 'L' ? ' is-low' : '';
+              return `<tr class="meq-lab-row${cls}">
+                <td><strong>${esc(l.test)}</strong></td>
+                <td class="meq-lab-val">${esc(l.value)}</td>
+                <td class="meq-muted">${esc(l.ref || '—')}</td>
+                <td>${fl ? `<span class="meq-flag-pill ${fl === 'H' ? 'is-h' : 'is-l'}">${esc(fl)}</span>` : '<span class="meq-muted">—</span>'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }
+
+  function renderPaperCard(paper, ART) {
+    if (!paper) return '';
+    const abs = paper.abstract || {};
+    const doiUrl = paper.doi ? 'https://doi.org/' + encodeURIComponent(paper.doi).replace(/%2F/gi, '/') : '';
+    const secs = [
+      ['Background', abs.background],
+      ['Methods', abs.methods],
+      ['Results', abs.results],
+      ['Conclusions', abs.conclusions]
+    ].filter(([, v]) => v);
+
+    return `<article class="meq-paper-card">
+      <div class="meq-paper-top">
+        ${paper.trial ? `<span class="meq-paper-trial">${esc(paper.trial)}</span>` : ''}
+        ${doiUrl ? `<a class="meq-doi-link" href="${doiUrl}" target="_blank" rel="noopener">${ART.ic('link', 13)} DOI: ${esc(paper.doi)}</a>` : ''}
+      </div>
+      ${paper.citation ? `<div class="meq-paper-cite">${esc(paper.citation)}</div>` : ''}
+      <div class="meq-paper-body">
+        ${secs.map(([h, txt]) => `<div class="meq-paper-sec">
+          <div class="meq-paper-sh">${esc(h)}</div>
+          <p>${esc(txt)}</p>
+        </div>`).join('')}
+      </div>
+      ${paper.note ? `<div class="meq-paper-note">${esc(paper.note)}${(paper.checkedFrom && paper.checkedFrom.length) ? ' · แหล่งตรวจ: ' + esc(paper.checkedFrom.join(', ')) : ''}</div>` : ''}
+    </article>`;
   }
 
   function renderMeqQuestPage(container, ctx) {
@@ -96,23 +149,28 @@
     const isPanel = !!opts.isPanel;
     const onOpenTrail = typeof opts.onOpenTrail === 'function' ? opts.onOpenTrail : null;
 
-    if (!S.meq || typeof S.meq !== 'object') S.meq = { attempts: [] };
+    if (!S.meq || typeof S.meq !== 'object') S.meq = { attempts: [], drills: {} };
     if (!Array.isArray(S.meq.attempts)) S.meq.attempts = [];
 
     let indexData = null;
-    const allCases = []; // { ...caseObj, system, systemName, trailObj }
+    const allCases = [];
     let timerId = null;
 
     const state = {
-      screen: 'lobby', // lobby | exam | review
+      screen: 'lobby',      // lobby | exam | review
+      lobbyTab: 'search3',  // search3 (8 exam cases) | parts4 (approach practice)
       sysFilter: 'all',
-      mode: 'exam', // exam | practice
+      mode: 'exam',         // exam | practice
+      activeFormat: 'search3',
       activeCase: null,
       partIdx: 0,
-      lockedParts: {}, // { 0: true, 1: true }
-      answers: {}, // { 'p0q0': 'text...' }
-      peeks: {}, // { 'p0q0': true } in practice mode
-      ticks: {}, // { 'p0q0': Set([0, 2, ...]) }
+      lockedParts: {},
+      answers: {},
+      peeks: {},
+      ticks: {},
+      aiResults: {},        // { qkey: { score, max, hits, missing, feedback, model } }
+      aiBusy: {},           // { qkey: true }
+      aiErrors: {},         // { qkey: 'msg' }
       remainingSec: 0,
       curAttemptId: null,
       confirmEmpty: false
@@ -125,9 +183,10 @@
     function startPartTimer() {
       stopTimer();
       if (state.mode !== 'exam' || state.screen !== 'exam' || !state.activeCase) return;
-      const part = state.activeCase.parts[state.partIdx];
+      const stages = getStages(state.activeCase, state.activeFormat);
+      const part = stages[state.partIdx];
       if (!part) return;
-      state.remainingSec = Math.max(1, Number(part.minutes || 8)) * 60;
+      state.remainingSec = Math.max(1, Number(part.minutes || 3)) * 60;
       updateTimerDOM();
       timerId = setInterval(() => {
         if (!container.isConnected || state.screen !== 'exam' || state.mode !== 'exam') {
@@ -148,21 +207,25 @@
       const wrap = container.querySelector('#meqTimerBadge');
       if (el) el.textContent = fmtTime(state.remainingSec);
       if (wrap) {
-        wrap.classList.toggle('is-warn', state.remainingSec <= 120 && state.remainingSec > 30);
-        wrap.classList.toggle('is-crit', state.remainingSec <= 30);
+        wrap.classList.toggle('is-warn', state.remainingSec <= 60 && state.remainingSec > 20);
+        wrap.classList.toggle('is-crit', state.remainingSec <= 20);
       }
     }
 
-    function beginCase(c, mode) {
+    function beginCase(c, mode, format) {
       stopTimer();
       state.activeCase = c;
-      state.mode = mode || state.mode || 'exam';
+      state.activeFormat = (format === 'parts4' || !hasSearch3(c)) ? 'parts4' : 'search3';
+      state.mode = mode || 'exam';
       state.screen = 'exam';
       state.partIdx = 0;
       state.lockedParts = {};
       state.answers = {};
       state.peeks = {};
       state.ticks = {};
+      state.aiResults = {};
+      state.aiBusy = {};
+      state.aiErrors = {};
       state.curAttemptId = 'meq-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
       state.confirmEmpty = false;
       renderExam();
@@ -175,6 +238,7 @@
       if (!c) return;
       stopTimer();
       state.activeCase = c;
+      state.activeFormat = (att.format === 'search3' && hasSearch3(c)) ? 'search3' : 'parts4';
       state.mode = att.mode || 'exam';
       state.screen = 'review';
       state.answers = Object.assign({}, att.answers || {});
@@ -182,6 +246,9 @@
       Object.entries(att.ticks || {}).forEach(([k, arr]) => {
         state.ticks[k] = new Set(Array.isArray(arr) ? arr : []);
       });
+      state.aiResults = Object.assign({}, att.aiResults || {});
+      state.aiBusy = {};
+      state.aiErrors = {};
       state.curAttemptId = att.id;
       renderReview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -190,18 +257,17 @@
     function persistCurrentAttempt() {
       if (!state.activeCase || !state.curAttemptId) return;
       const c = state.activeCase;
-      const total = calcCaseTotalPoints(c);
+      const stages = getStages(c, state.activeFormat);
+      const total = calcTotalPoints(stages);
       let earned = 0;
-      (c.parts || []).forEach((p, pi) => {
+      stages.forEach((p, pi) => {
         (p.questions || []).forEach((q, qi) => {
           earned += calcQuestionScore(q, state.ticks[`p${pi}q${qi}`]);
         });
       });
       const pct = total ? Math.round((earned / total) * 100) : 0;
       const ticksPlain = {};
-      Object.entries(state.ticks).forEach(([k, set]) => {
-        ticksPlain[k] = [...set];
-      });
+      Object.entries(state.ticks).forEach(([k, set]) => { ticksPlain[k] = [...set]; });
       const rec = {
         id: state.curAttemptId,
         ts: Date.now(),
@@ -209,12 +275,14 @@
         caseId: c.id,
         caseTitle: c.title,
         trailId: c.trailId || '',
+        format: state.activeFormat,
         mode: state.mode,
         earned,
         total,
         pct,
         answers: Object.assign({}, state.answers),
-        ticks: ticksPlain
+        ticks: ticksPlain,
+        aiResults: Object.assign({}, state.aiResults)
       };
       const idx = S.meq.attempts.findIndex(a => a.id === rec.id);
       if (idx >= 0) {
@@ -229,7 +297,6 @@
 
     function lockAndAdvance(isTimeout) {
       if (!state.activeCase) return;
-      // Save current textareas before leaving part
       container.querySelectorAll('textarea[data-qkey]').forEach(ta => {
         state.answers[ta.dataset.qkey] = ta.value;
       });
@@ -237,9 +304,10 @@
       state.confirmEmpty = false;
       stopTimer();
 
-      if (state.partIdx + 1 < state.activeCase.parts.length) {
+      const stages = getStages(state.activeCase, state.activeFormat);
+      if (state.partIdx + 1 < stages.length) {
         state.partIdx += 1;
-        renderExam(isTimeout ? 'หมดเวลา Part ก่อนหน้าแล้ว — ระบบล็อกคำตอบและเลื่อนมา Part ถัดไปอัตโนมัติ' : '');
+        renderExam(isTimeout ? 'หมดเวลาด่านก่อนหน้าแล้ว — ระบบล็อกคำตอบและเลื่อนมาด่านถัดไปอัตโนมัติ' : '');
         if (state.mode === 'exam') startPartTimer();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -250,7 +318,7 @@
       }
     }
 
-    container.innerHTML = `<div class="meq-wrap"><div class="meq-loading">${ART.ic('quest', 20)} กำลังโหลดเคส MEQ…</div></div>`;
+    container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}"><div class="meq-loading">${ART.ic('quest', 20)} กำลังโหลดเคส MEQ…</div></div>`;
 
     async function init() {
       try {
@@ -274,17 +342,16 @@
         if (opts.focusCaseId) {
           const hit = allCases.find(c => c.id === opts.focusCaseId);
           if (hit) {
-            beginCase(hit, opts.mode === 'practice' ? 'practice' : 'exam');
+            beginCase(hit, opts.mode === 'practice' ? 'practice' : 'exam', hasSearch3(hit) ? 'search3' : 'parts4');
             return;
           }
         }
         renderLobby();
       } catch (err) {
-        container.innerHTML = `<div class="meq-wrap"><p class="empty">โหลดข้อมูลเคส MEQ ไม่สำเร็จ: ${esc(err.message)}</p></div>`;
+        container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}"><p class="empty">โหลดข้อมูลเคส MEQ ไม่สำเร็จ: ${esc(err.message)}</p></div>`;
       }
     }
 
-    /* ---------- SCORE CHART PER SYSTEM (SVG) ---------- */
     function renderScoreChartSVG(systems, attempts) {
       const bySys = {};
       systems.forEach(s => { bySys[s.system] = { code: s.system.toUpperCase(), sum: 0, count: 0, status: s.status }; });
@@ -330,55 +397,62 @@
       state.screen = 'lobby';
       const systems = (indexData && indexData.systems) || [];
       const attempts = S.meq.attempts || [];
+      const search3Cases = allCases.filter(hasSearch3);
+      const pool = state.lobbyTab === 'search3' ? search3Cases : allCases;
 
-      const bestByCase = {};
+      const bestByKey = {};
       attempts.forEach(a => {
-        if (!bestByCase[a.caseId] || a.pct > bestByCase[a.caseId]) bestByCase[a.caseId] = a.pct;
+        const k = a.caseId + '|' + (a.format || 'parts4');
+        if (!bestByKey[k] || a.pct > bestByKey[k]) bestByKey[k] = a.pct;
       });
 
       const filteredCases = state.sysFilter === 'all'
-        ? allCases
-        : allCases.filter(c => c.system === state.sysFilter);
+        ? pool
+        : pool.filter(c => c.system === state.sysFilter);
 
       const sysFiltersHtml = `<button type="button" class="meq-sys-pill${state.sysFilter === 'all' ? ' is-active' : ''} is-done" data-qsys="all">
         <span class="meq-sys-code">ทั้งหมด</span>
-        <span class="meq-sys-st">${allCases.length} เคส</span>
+        <span class="meq-sys-st">${pool.length} เคส</span>
       </button>` + systems.map(s => {
-        const cnt = allCases.filter(c => c.system === s.system).length;
+        const cnt = pool.filter(c => c.system === s.system).length;
         return `<button type="button" class="meq-sys-pill${state.sysFilter === s.system ? ' is-active' : ''}${cnt ? ' is-done' : ' is-planned'}" data-qsys="${esc(s.system)}">
           <span class="meq-sys-code">${esc(s.system.toUpperCase())}</span>
           <span class="meq-sys-short">${esc(ART.SYS_SHORT[s.system] || s.systemName)}</span>
-          <span class="meq-sys-st">${cnt ? cnt + ' เคส' : 'เร็ว ๆ นี้'}</span>
+          <span class="meq-sys-st">${cnt ? cnt + ' เคส' : '—'}</span>
         </button>`;
       }).join('');
 
+      const fmt = state.lobbyTab;
       const casesHtml = filteredCases.length ? `<div class="meq-case-grid">
         ${filteredCases.map(c => {
-          const totalMin = calcCaseTotalMinutes(c);
-          const totalPts = calcCaseTotalPoints(c);
-          const best = bestByCase[c.id];
+          const stages = getStages(c, fmt);
+          const totalMin = calcTotalMinutes(stages);
+          const totalPts = calcTotalPoints(stages);
+          const best = bestByKey[c.id + '|' + fmt];
+          const paperTrial = fmt === 'search3' && stages[2] && stages[2].paper && stages[2].paper.trial;
           return `<article class="meq-case-card">
             <div class="meq-cc-top">
               <div class="meq-cc-char">${ART.renderCharacterSVG(c.trailObj || { id: c.trailId, title: c.title }, 68, c.system)}</div>
               <div class="meq-cc-head">
                 <div class="meq-cc-tags">
                   <span class="meq-pill-tag">${esc(c.system.toUpperCase())}</span>
+                  ${paperTrial ? `<span class="meq-pill-tag is-amber">${esc(paperTrial)}</span>` : ''}
                   ${best != null ? `<span class="meq-score-pill ${best >= 80 ? 'ok' : best >= 60 ? 'mid' : 'low'}">สูงสุด ${best}%</span>` : ''}
                 </div>
                 <h3>${esc(c.title)}</h3>
                 <div class="meq-cc-meta">
-                  <span>${ART.ic('layers', 13)} ${(c.parts || []).length} Parts</span>
+                  <span>${ART.ic('layers', 13)} ${fmt === 'search3' ? '3 ด่าน (3/3/9m)' : stages.length + ' Parts'}</span>
                   <span>${ART.ic('timer', 13)} ${totalMin} นาที</span>
                   <span>${ART.ic('checkBox', 13)} ${totalPts} คะแนน</span>
                 </div>
               </div>
             </div>
             <div class="meq-cc-acts">
-              <button type="button" class="meq-btn meq-btn-primary" data-start-case="${esc(c.id)}" data-start-mode="exam">
+              <button type="button" class="meq-btn meq-btn-primary" data-start-case="${esc(c.id)}" data-start-mode="exam" data-start-fmt="${fmt}">
                 ${ART.ic('timer', 15)} สอบจับเวลา
               </button>
-              <button type="button" class="meq-btn meq-btn-ghost" data-start-case="${esc(c.id)}" data-start-mode="practice">
-                ${ART.ic('play', 15)} โหมดฝึกซ้อม
+              <button type="button" class="meq-btn meq-btn-ghost" data-start-case="${esc(c.id)}" data-start-mode="practice" data-start-fmt="${fmt}">
+                ${ART.ic('play', 15)} ฝึกซ้อม
               </button>
               ${c.trailId ? `<button type="button" class="meq-btn meq-btn-subtle" data-go-trail="${esc(c.trailId)}">${ART.ic('trail', 14)} อ่านอาการ</button>` : ''}
             </div>
@@ -387,7 +461,6 @@
       </div>` : `<div class="meq-coming-card">
         <div class="meq-coming-ic">${ART.ic('quest', 28)}</div>
         <h3>ยังไม่มีเคสในระบบนี้</h3>
-        <p>กำลังทยอยเพิ่มเคสลง <code>data/meq/index.json</code> — เมื่อเพิ่มแล้วเคสจะโผล่ขึ้นมาให้อัตโนมัติ</p>
       </div>`;
 
       const histHtml = attempts.length ? `<div class="meq-hist-list">
@@ -396,7 +469,7 @@
             <button type="button" class="meq-hist-main" data-open-att="${esc(a.id)}">
               <span class="meq-pill-tag">${esc((a.system || '').toUpperCase())}</span>
               <span class="meq-hist-title">${esc(a.caseTitle || a.caseId)}</span>
-              <span class="meq-hist-mode">${a.mode === 'practice' ? 'ฝึกซ้อม' : 'สอบจริง'}</span>
+              <span class="meq-hist-mode">${a.format === 'search3' ? '3 ด่าน' : '4 Parts'} · ${a.mode === 'practice' ? 'ฝึกซ้อม' : 'สอบจริง'}</span>
               <span class="meq-hist-date">${esc(fmtDate(a.ts))}</span>
               <strong class="meq-score-pill ${a.pct >= 80 ? 'ok' : a.pct >= 60 ? 'mid' : 'low'}">${a.earned}/${a.total} (${a.pct}%)</strong>
             </button>
@@ -405,36 +478,27 @@
         `).join('')}
       </div>` : `<p class="meq-muted" style="margin:8px 0 0">ยังไม่มีประวัติการทำเคส — ลองเริ่มเคสแรกได้เลย!</p>`;
 
-      const lobbyHeaderHtml = embedded ? '' : `<div class="meq-header">
-          <div class="meq-header-left">
-            <div class="meq-emblem-raw">${ART.renderLogoIconSVG(44)}</div>
-            <div>
-              <div class="meq-title-row">
-                <h1 class="meq-h1">12 · Mock Test MEQ</h1>
-                <span class="meq-pill-tag">จำลองสอบ PLO 12.2 · 4 Parts ล็อกทีละตอน</span>
-              </div>
-              <p class="meq-sub">ฝึกเขียนตอบบน iPad แบบสอบจริง จับเวลาทีละ Part ส่งแล้วแก้ไขย้อนหลังไม่ได้ · ตรวจคำตอบเองพร้อมบันทึกกราฟคะแนน</p>
-            </div>
-          </div>
-          <div class="meq-header-acts">
-            <a class="meq-btn meq-btn-ghost" href="#/trail">${ART.ic('trail', 16)} ตามรอยอาการ</a>
-          </div>
-        </div>`;
-
       container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
-        ${lobbyHeaderHtml}
+        <div class="meq-subtab-bar">
+          <button type="button" class="meq-subtab${state.lobbyTab === 'search3' ? ' is-active' : ''}" data-ltab="search3">
+            ${ART.ic('timer', 15)} <span>แนวสอบใหม่ 3 ด่าน (Search × Approach · ${search3Cases.length} เคส)</span>
+          </button>
+          <button type="button" class="meq-subtab${state.lobbyTab === 'parts4' ? ' is-active' : ''}" data-ltab="parts4">
+            ${ART.ic('steth', 15)} <span>Approach Practice 4 Parts (${allCases.length} เคส)</span>
+          </button>
+        </div>
 
         <div class="meq-sys-bar">${sysFiltersHtml}</div>
 
         <section class="meq-section-card">
           <div class="meq-sec-head">
             <div>
-              <span class="meq-sec-kicker">CASE LIBRARY</span>
-              <h2 class="meq-h2">เลือกเคสฝึกทำ</h2>
+              <span class="meq-sec-kicker">${state.lobbyTab === 'search3' ? 'SEARCH × APPROACH · 3 STATIONS (3 / 3 / 9 MIN)' : 'APPROACH PRACTICE · 4 PARTS'}</span>
+              <h2 class="meq-h2">${state.lobbyTab === 'search3' ? 'เลือกเคสจำลองสอบ 3 ด่าน' : 'เลือกเคสฝึก Approach 4 ตอน'}</h2>
             </div>
             <div class="meq-mode-hint">
-              <span>${ART.ic('lock', 13)} โหมดสอบจริง: จับเวลา + ล็อกตอน</span>
-              <span>${ART.ic('eye', 13)} โหมดฝึกซ้อม: ไม่จับเวลา + แอบดูเฉลยได้</span>
+              <span>${ART.ic('lock', 13)} สอบจับเวลา: ล็อกด่านห้ามย้อน</span>
+              <span>${ART.ic('eye', 13)} ฝึกซ้อม: ไม่จับเวลา + แอบดูเฉลยได้</span>
             </div>
           </div>
           ${casesHtml}
@@ -464,13 +528,16 @@
         </div>
       </div>`;
 
+      container.querySelectorAll('[data-ltab]').forEach(b => {
+        b.onclick = () => { state.lobbyTab = b.dataset.ltab; state.sysFilter = 'all'; renderLobby(); };
+      });
       container.querySelectorAll('[data-qsys]').forEach(b => {
         b.onclick = () => { state.sysFilter = b.dataset.qsys; renderLobby(); };
       });
       container.querySelectorAll('[data-start-case]').forEach(b => {
         b.onclick = () => {
           const c = allCases.find(x => x.id === b.dataset.startCase);
-          if (c) beginCase(c, b.dataset.startMode);
+          if (c) beginCase(c, b.dataset.startMode, b.dataset.startFmt);
         };
       });
       container.querySelectorAll('[data-open-att]').forEach(b => {
@@ -499,34 +566,52 @@
     function renderExam(noticeMsg) {
       const c = state.activeCase;
       if (!c) return renderLobby();
-      const parts = c.parts || [];
-      const part = parts[state.partIdx];
+      const isSearch3 = state.activeFormat === 'search3';
+      const stages = getStages(c, state.activeFormat);
+      const stage = stages[state.partIdx];
       const isExam = state.mode === 'exam';
-      const isLast = state.partIdx === parts.length - 1;
+      const isLast = state.partIdx === stages.length - 1;
 
-      const stepperHtml = parts.map((p, i) => {
+      const stepperHtml = stages.map((p, i) => {
         const locked = !!state.lockedParts[i];
         const cur = i === state.partIdx;
         const canJump = !isExam;
+        const label = isSearch3 ? `ด่าน ${p.n}: ${p.title || p.key}` : `Part ${p.n}`;
         return `<button type="button" class="meq-step-pill${cur ? ' is-cur' : ''}${locked ? ' is-locked' : ''}" ${canJump ? `data-jump-part="${i}"` : 'disabled'}>
           ${locked ? ART.ic('lock', 12) : cur ? ART.ic('play', 12) : ''}
-          <span>Part ${p.n}</span>
+          <span>${esc(label)}</span>
           <small>${p.minutes}m</small>
         </button>`;
       }).join('');
 
-      // Cumulative info from Part 1 up to current partIdx (no answers shown)
-      const infoCardsHtml = parts.slice(0, state.partIdx + 1).map((p, i) => {
-        const isCurrent = i === state.partIdx;
-        return `<div class="meq-info-block${isCurrent ? ' is-new' : ' is-prev'}">
-          <div class="meq-info-hd">
-            <span>${ART.ic('info', 14)} ข้อมูล Part ${p.n}${isCurrent ? ' (ใหม่)' : ' (ก่อนหน้า)'}</span>
-          </div>
-          <div class="meq-info-body">${esc(p.info || '').replace(/\n/g, '<br>')}</div>
+      // Left column: cumulative info (+ Lab table on Station 2, + Paper card on Station 3!)
+      let infoColHtml = '';
+      if (isSearch3) {
+        // Show Station 1 vignette always as clinical context, plus current station's info/labs/paper
+        const s1 = stages[0];
+        if (state.partIdx > 0 && s1) {
+          infoColHtml += `<div class="meq-info-block is-prev">
+            <div class="meq-info-hd">${ART.ic('info', 14)} โจทย์ผู้ป่วย (ด่าน 1)</div>
+            <div class="meq-info-body">${esc(s1.info || '').replace(/\n/g, '<br>')}</div>
+          </div>`;
+        }
+        infoColHtml += `<div class="meq-info-block is-new">
+          <div class="meq-info-hd">${ART.ic('info', 14)} ด่าน ${stage.n}: ${esc(stage.title || '')}</div>
+          <div class="meq-info-body">${esc(stage.info || '').replace(/\n/g, '<br>')}</div>
         </div>`;
-      }).join('');
+        if (stage.labs) infoColHtml += renderLabTable(stage.labs);
+        if (stage.paper) infoColHtml += renderPaperCard(stage.paper, ART);
+      } else {
+        infoColHtml = stages.slice(0, state.partIdx + 1).map((p, i) => {
+          const isCurrent = i === state.partIdx;
+          return `<div class="meq-info-block${isCurrent ? ' is-new' : ' is-prev'}">
+            <div class="meq-info-hd"><span>${ART.ic('info', 14)} ข้อมูล Part ${p.n}${isCurrent ? ' (ใหม่)' : ' (ก่อนหน้า)'}</span></div>
+            <div class="meq-info-body">${esc(p.info || '').replace(/\n/g, '<br>')}</div>
+          </div>`;
+        }).join('');
+      }
 
-      const questionsHtml = (part.questions || []).map((q, qi) => {
+      const questionsHtml = (stage.questions || []).map((q, qi) => {
         const qkey = `p${state.partIdx}q${qi}`;
         const val = state.answers[qkey] || '';
         const peeking = !isExam && !!state.peeks[qkey];
@@ -535,7 +620,7 @@
             <div class="meq-q-title"><strong>ข้อ ${qi + 1}.</strong> ${esc(q.q)}</div>
             <span class="meq-pts-badge">${q.points} คะแนน</span>
           </div>
-          <textarea class="meq-textarea" data-qkey="${esc(qkey)}" rows="5" placeholder="พิมพ์คำตอบที่นี่ (รองรับการพิมพ์บน iPad เหมือนห้องสอบจริง)…">${esc(val)}</textarea>
+          <textarea class="meq-textarea" data-qkey="${esc(qkey)}" rows="${isSearch3 ? 4 : 5}" placeholder="พิมพ์คำตอบที่นี่ (รองรับการพิมพ์บน iPad เหมือนห้องสอบจริง)…">${esc(val)}</textarea>
           ${!isExam ? `<div class="meq-peek-bar">
             <button type="button" class="meq-btn meq-btn-subtle" data-peek="${esc(qkey)}">
               ${ART.ic(peeking ? 'eyeOff' : 'eye', 14)} ${peeking ? 'ซ่อนเฉลย' : 'แอบดูเฉลย (โหมดฝึกซ้อม)'}
@@ -553,11 +638,11 @@
           <div class="meq-exam-top">
             <div class="meq-exam-id">
               <button type="button" class="meq-btn meq-btn-ghost meq-btn-sm" id="meqExitExam">${ART.ic('back', 14)} ออก</button>
-              <span class="meq-pill-tag">${esc(c.system.toUpperCase())}</span>
+              <span class="meq-pill-tag">${esc(c.system.toUpperCase())} · ${isSearch3 ? '3 ด่าน' : '4 Parts'}</span>
               <strong class="meq-exam-title">${esc(c.title)}</strong>
             </div>
             <div class="meq-exam-right">
-              <button type="button" class="meq-btn meq-btn-sm ${isExam ? 'meq-btn-ghost' : 'meq-btn-amber'}" id="meqSwitchMode" title="สลับโหมดสอบจริง / ฝึกซ้อม">
+              <button type="button" class="meq-btn meq-btn-sm ${isExam ? 'meq-btn-ghost' : 'meq-btn-amber'}" id="meqSwitchMode">
                 ${ART.ic(isExam ? 'lock' : 'unlock', 14)} ${isExam ? 'โหมดสอบจริง' : 'โหมดฝึกซ้อม'}
               </button>
               ${isExam ? `<div class="meq-timer-badge" id="meqTimerBadge">
@@ -570,40 +655,36 @@
 
         ${noticeMsg ? `<div class="meq-notice">${ART.ic('timer', 15)} ${esc(noticeMsg)}</div>` : ''}
 
-        <div class="meq-exam-grid">
+        <div class="meq-exam-grid${stage.paper ? ' is-paper-layout' : ''}">
           <section class="meq-info-col">
-            <h2 class="meq-col-h">${ART.ic('book', 16)} ข้อมูลผู้ป่วยสะสม (Part 1–${part.n})</h2>
-            <div class="meq-info-stack">${infoCardsHtml}</div>
+            <h2 class="meq-col-h">${ART.ic('book', 16)} ${stage.paper ? 'งานวิจัยสำหรับอ่าน (Station 3)' : stage.labs ? 'ข้อมูลผู้ป่วย & ผลแลป (Station 2)' : 'ข้อมูลผู้ป่วย'}</h2>
+            <div class="meq-info-stack">${infoColHtml}</div>
           </section>
 
           <section class="meq-q-col">
-            <h2 class="meq-col-h">${ART.ic('quest', 16)} คำถาม Part ${part.n} / ${parts.length}</h2>
+            <h2 class="meq-col-h">${ART.ic('quest', 16)} คำถาม${isSearch3 ? `ด่าน ${stage.n}: ${esc(stage.title || '')}` : ` Part ${stage.n} / ${stages.length}`}</h2>
             <div class="meq-q-stack">${questionsHtml}</div>
 
             <div class="meq-submit-bar">
               ${state.confirmEmpty ? `<div class="meq-confirm-row">
-                <span>ยังมีช่องที่ไม่ได้พิมพ์คำตอบ ต้องการส่งและล็อก Part ${part.n} เลยไหม?</span>
+                <span>ยังมีช่องที่ไม่ได้พิมพ์คำตอบ ต้องการส่งและล็อกตอนนี้เลยไหม?</span>
                 <button type="button" class="meq-btn meq-btn-danger" id="meqConfirmLock">ยืนยันส่งตอนนี้</button>
                 <button type="button" class="meq-btn meq-btn-ghost" id="meqCancelLock">พิมพ์ต่อ</button>
               </div>` : `<button type="button" class="meq-btn meq-btn-primary meq-btn-lg" id="meqSubmitPart">
-                ${ART.ic('send', 16)} ${isLast ? 'ส่ง Part สุดท้าย & ตรวจคะแนน' : `ส่ง Part ${part.n} ตอนนี้ (ล็อกคำตอบ & ไป Part ${part.n + 1})`}
+                ${ART.ic('send', 16)} ${isLast ? 'ส่งด่านสุดท้าย & ตรวจคะแนน' : `ส่งด่าน ${stage.n} ตอนนี้ (ล็อกคำตอบ & ไปด่าน ${stage.n + 1})`}
               </button>`}
             </div>
           </section>
         </div>
       </div>`;
 
-      // Auto-save textarea typing & auto-grow height for iPad comfort
       container.querySelectorAll('textarea[data-qkey]').forEach(ta => {
         const autoGrow = () => {
           ta.style.height = 'auto';
-          ta.style.height = Math.max(128, ta.scrollHeight + 4) + 'px';
+          ta.style.height = Math.max(112, ta.scrollHeight + 4) + 'px';
         };
         autoGrow();
-        ta.addEventListener('input', () => {
-          state.answers[ta.dataset.qkey] = ta.value;
-          autoGrow();
-        });
+        ta.addEventListener('input', () => { state.answers[ta.dataset.qkey] = ta.value; autoGrow(); });
       });
 
       const exitBtn = container.querySelector('#meqExitExam');
@@ -618,27 +699,16 @@
       };
 
       container.querySelectorAll('[data-jump-part]').forEach(b => {
-        b.onclick = () => {
-          state.partIdx = +b.dataset.jumpPart;
-          renderExam();
-        };
+        b.onclick = () => { state.partIdx = +b.dataset.jumpPart; renderExam(); };
       });
-
       container.querySelectorAll('[data-peek]').forEach(b => {
-        b.onclick = () => {
-          state.peeks[b.dataset.peek] = !state.peeks[b.dataset.peek];
-          renderExam();
-        };
+        b.onclick = () => { state.peeks[b.dataset.peek] = !state.peeks[b.dataset.peek]; renderExam(); };
       });
 
       const subBtn = container.querySelector('#meqSubmitPart');
       if (subBtn) subBtn.onclick = () => {
-        const hasEmpty = (part.questions || []).some((_, qi) => !(state.answers[`p${state.partIdx}q${qi}`] || '').trim());
-        if (hasEmpty && isExam && !state.confirmEmpty) {
-          state.confirmEmpty = true;
-          renderExam();
-          return;
-        }
+        const hasEmpty = (stage.questions || []).some((_, qi) => !(state.answers[`p${state.partIdx}q${qi}`] || '').trim());
+        if (hasEmpty && isExam && !state.confirmEmpty) { state.confirmEmpty = true; renderExam(); return; }
         lockAndAdvance(false);
       };
       const confBtn = container.querySelector('#meqConfirmLock');
@@ -647,16 +717,19 @@
       if (cancBtn) cancBtn.onclick = () => { state.confirmEmpty = false; renderExam(); };
     }
 
-    /* ---------- REVIEW & SELF-GRADING CHECKLIST SCREEN ---------- */
+    /* ---------- REVIEW & SELF-GRADING + GEMINI GRADER SCREEN ---------- */
     function renderReview() {
       stopTimer();
       const c = state.activeCase;
       if (!c) return renderLobby();
-      const totalPts = calcCaseTotalPoints(c);
+      const isSearch3 = state.activeFormat === 'search3';
+      const stages = getStages(c, state.activeFormat);
+      const totalPts = calcTotalPoints(stages);
+      const hasGem = window.MEQ_GEMINI && window.MEQ_GEMINI.hasKey();
 
       function computeTotals() {
         let earned = 0;
-        (c.parts || []).forEach((p, pi) => {
+        stages.forEach((p, pi) => {
           (p.questions || []).forEach((q, qi) => {
             earned += calcQuestionScore(q, state.ticks[`p${pi}q${qi}`]);
           });
@@ -667,22 +740,38 @@
 
       const { earned, pct } = computeTotals();
 
-      const partsReviewHtml = (c.parts || []).map((p, pi) => `
+      const partsReviewHtml = stages.map((p, pi) => `
         <section class="meq-rev-part">
           <div class="meq-rev-phd">
-            <span class="meq-pill-tag">Part ${p.n}</span>
+            <span class="meq-pill-tag">${isSearch3 ? `ด่าน ${p.n}: ${esc(p.title || p.key)}` : `Part ${p.n}`}</span>
             <p class="meq-rev-pinfo">${esc(p.info || '').replace(/\n/g, '<br>')}</p>
+            ${p.labs ? renderLabTable(p.labs) : ''}
+            ${p.paper ? renderPaperCard(p.paper, ART) : ''}
           </div>
           ${(p.questions || []).map((q, qi) => {
             const qkey = `p${pi}q${qi}`;
             const userAns = (state.answers[qkey] || '').trim();
             const set = state.ticks[qkey] || (state.ticks[qkey] = new Set());
             const qScore = calcQuestionScore(q, set);
+            const ai = state.aiResults[qkey];
+            const busy = !!state.aiBusy[qkey];
+            const aiErr = state.aiErrors[qkey];
             return `<div class="meq-rev-q">
               <div class="meq-rev-qhead">
                 <h4>ข้อ ${qi + 1}. ${esc(q.q)}</h4>
-                <span class="meq-qscore-pill" data-qscore="${esc(qkey)}">${qScore} / ${q.points} คะแนน</span>
+                <div class="meq-detail-acts">
+                  ${hasGem ? `<button type="button" class="meq-btn meq-btn-sm meq-btn-accent" data-gem-q="${esc(qkey)}" ${busy ? 'disabled' : ''}>
+                    ${ART.ic('spark', 13)} ${busy ? 'กำลังตรวจ…' : 'ให้ Gemini ตรวจ'}
+                  </button>` : ''}
+                  <span class="meq-qscore-pill" data-qscore="${esc(qkey)}">${qScore} / ${q.points} คะแนน</span>
+                </div>
               </div>
+              ${aiErr ? `<div class="meq-notice">${esc(aiErr)}</div>` : ''}
+              ${ai ? `<div class="meq-ai-card">
+                <div class="meq-ai-hd">${ART.ic('spark', 14)} <strong>Gemini แนะนำ: ${ai.score} / ${ai.max}</strong> <span class="meq-muted">(ติ๊กข้อที่ตรงให้แล้ว แก้เองได้)</span></div>
+                ${ai.feedback ? `<p class="meq-ai-fb">${esc(ai.feedback)}</p>` : ''}
+                ${(ai.missing && ai.missing.length) ? `<div class="meq-ai-miss"><b>ประเด็นที่ยังขาด:</b><ul>${ai.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+              </div>` : ''}
               <div class="meq-rev-split">
                 <div class="meq-rev-ans">
                   <div class="meq-rev-lbl">คำตอบที่เขียนไว้</div>
@@ -709,9 +798,9 @@
       container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
         <div class="meq-rev-banner">
           <div class="meq-rev-bleft">
-            <span class="meq-pill-tag">${esc(c.system.toUpperCase())} · ตรวจคำตอบด้วยตนเอง</span>
+            <span class="meq-pill-tag">${esc(c.system.toUpperCase())} · ${isSearch3 ? 'Search × Approach 3 ด่าน' : 'Approach 4 Parts'} · ตรวจคำตอบ</span>
             <h1 class="meq-h1">${esc(c.title)}</h1>
-            <p class="meq-sub">ติ๊กประเด็นในเกณฑ์เฉลยที่เขียนครอบคลุม ระบบจะคำนวณ % และบันทึกคะแนนลงประวัติให้อัตโนมัติ</p>
+            <p class="meq-sub">ติ๊กประเด็นในเกณฑ์เฉลยที่เขียนครอบคลุม${hasGem ? ' หรือกด "ให้ Gemini ตรวจ" ในแต่ละข้อแล้วปรับติ๊กเองได้' : ''} ระบบจะคำนวณ % และบันทึกคะแนนให้อัตโนมัติ</p>
           </div>
           <div class="meq-rev-scorebox">
             <div class="meq-rev-pct" id="meqTotalPct">${pct}%</div>
@@ -728,7 +817,6 @@
         <div class="meq-rev-stack">${partsReviewHtml}</div>
       </div>`;
 
-      // Bind live self-check ticks + auto-save
       container.querySelectorAll('input[data-tick-q]').forEach(inp => {
         inp.addEventListener('change', () => {
           const qkey = inp.dataset.tickQ;
@@ -738,10 +826,9 @@
           else set.delete(ki);
           inp.closest('.meq-chk-item').classList.toggle('is-checked', inp.checked);
 
-          // Update individual question pill + total score live
           const m = qkey.match(/^p(\d+)q(\d+)$/);
           if (m) {
-            const q = c.parts[+m[1]].questions[+m[2]];
+            const q = stages[+m[1]].questions[+m[2]];
             const pill = container.querySelector(`[data-qscore="${qkey}"]`);
             if (pill) pill.textContent = `${calcQuestionScore(q, set)} / ${q.points} คะแนน`;
           }
@@ -754,6 +841,33 @@
         });
       });
 
+      container.querySelectorAll('[data-gem-q]').forEach(b => {
+        b.onclick = async () => {
+          const qkey = b.dataset.gemQ;
+          const m = qkey.match(/^p(\d+)q(\d+)$/);
+          if (!m || !window.MEQ_GEMINI) return;
+          const q = stages[+m[1]].questions[+m[2]];
+          state.aiBusy[qkey] = true;
+          delete state.aiErrors[qkey];
+          renderReview();
+          try {
+            const res = await window.MEQ_GEMINI.grade({
+              question: q.q,
+              answerKey: q.answerKey || [],
+              points: q.points || 0,
+              userAnswer: (state.answers[qkey] || '').trim()
+            });
+            state.aiResults[qkey] = res;
+            state.ticks[qkey] = new Set(res.hits || []);
+            persistCurrentAttempt();
+          } catch (e) {
+            state.aiErrors[qkey] = 'เรียก Gemini ไม่สำเร็จ: ' + (e.message || e);
+          }
+          state.aiBusy[qkey] = false;
+          renderReview();
+        };
+      });
+
       container.querySelectorAll('[data-go-trail]').forEach(b => {
         b.onclick = () => {
           const tid = b.dataset.goTrail;
@@ -762,7 +876,7 @@
         };
       });
       const redoBtn = container.querySelector('#meqRedoCase');
-      if (redoBtn) redoBtn.onclick = () => beginCase(c, state.mode);
+      if (redoBtn) redoBtn.onclick = () => beginCase(c, state.mode, state.activeFormat);
       const backBtn = container.querySelector('#meqBackLobby');
       if (backBtn) backBtn.onclick = () => renderLobby();
     }

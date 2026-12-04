@@ -1,0 +1,564 @@
+{
+ "system": "b8",
+ "cases": [
+  {
+   "id": "b8-case-pancreatitis",
+   "trailId": "b8-acute-abdomen",
+   "title": "ชายดื่มสุราปวดลิ้นปี่ร้าวทะลุหลัง",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "ชายไทยอายุ 45 ปี มาห้องฉุกเฉินด้วยปวดท้อง 12 ชั่วโมง",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ตำแหน่ง การร้าว (หลัง ไหล่) ลักษณะปวด onset ความรุนแรง ท่าที่ดีขึ้น",
+        "อาเจียน (ก่อน/หลังปวด) ไข้ ดีซ่าน การถ่าย/ผายลม",
+        "ประวัติสุรา (ปริมาณ ครั้งสุดท้าย) นิ่วในถุงน้ำดี",
+        "ยา NSAID/steroid (ulcer) azathioprine/valproate (pancreatitis)",
+        "อาการ ulcer: ปวดลิ้นปี่สัมพันธ์อาหาร ถ่ายดำ",
+        "Risk factor ของ MI (แยก inferior MI)",
+        "ประวัติ TG สูง ผ่าตัด/ERCP"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ปวดลิ้นปี่ตลอดเวลา ร้าวทะลุหลัง เริ่มหลังดื่มเหล้าหนักเมื่อคืน นั่งโน้มตัวไปข้างหน้าดีขึ้น อาเจียน 5 ครั้งไม่มีเลือด ดื่มเหล้าขาววันละครึ่งขวด 10 ปี ไม่กินยา ไม่เคยมีนิ่ว",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs ครบ + SpO2 (SIRS, ARDS)",
+        "ภาวะขาดน้ำ",
+        "ตรวจท้อง: กดเจ็บ guarding rebound rigidity, bowel sound, liver dullness",
+        "Cullen sign/Grey Turner sign (hemorrhagic pancreatitis)",
+        "Jaundice, stigmata of CLD",
+        "ปอด: effusion (มักซ้าย)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "T 38.0 °C, HR 118, BP 104/66, RR 24, SpO2 95% · เยื่อบุแห้ง · กดเจ็บลิ้นปี่มี guarding ไม่มี rigidity bowel sound ลดลง liver dullness ปกติ ไม่มี Cullen/Grey Turner · ไม่เหลือง",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Acute alcoholic pancreatitis",
+        "เหตุผล: ปวดลิ้นปี่ร้าวหลัง ดีขึ้นเมื่อโน้มตัว อาเจียน หลังดื่มหนัก",
+        "DDx: perforated peptic ulcer, acute cholecystitis/cholangitis, inferior MI, mesenteric ischemia, AAA"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรบ้าง",
+       "points": 6,
+       "answerKey": [
+        "Serum lipase (amylase)",
+        "CBC, BUN/Cr, electrolyte, Ca, glucose",
+        "LFT, LDH, triglyceride",
+        "ABG/lactate",
+        "Ultrasound RUQ หานิ่ว",
+        "CXR ท่ายืน (free air, effusion), ECG",
+        "CT abdomen เมื่อวินิจฉัยไม่ชัด/ไม่ดีขึ้นหลัง 72 ชม."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Lipase 2,400 U/L (ปกติ < 60) · WBC 16,800 · Hct 48% · BUN 30 · Cr 1.4 · Ca 7.6 mg/dL · glucose 210 · AST 180, ALT 60 · TG 220 · CXR: ไม่มี free air, small left pleural effusion · US: ไม่พบนิ่ว ตับมีไขมันสะสม",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Acute alcoholic pancreatitis (เกณฑ์ 2/3: ปวดลักษณะเฉพาะ + lipase > 3×ULN) มีลักษณะเสี่ยงรุนแรง (SIRS, BUN สูง, Hct สูง)"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสภาพ และเหตุผลของ Ca ต่ำ, Hct/BUN สูง, glucose สูง, AST > ALT",
+       "points": 7,
+       "answerKey": [
+        "Alcohol → protein plug, sphincter spasm, toxic metabolite → trypsinogen ถูกกระตุ้นภายในตับอ่อน",
+        "Trypsin กระตุ้น enzyme อื่น → autodigestion, inflammation → SIRS",
+        "Lipase ย่อยไขมัน → fatty acid จับ Ca (saponification) → Ca ต่ำ",
+        "Capillary leak → third spacing → hemoconcentration (Hct สูง) + prerenal (BUN สูง)",
+        "Islet เสียหาย + stress hormone → glucose สูง",
+        "AST:ALT > 2 = alcoholic liver injury",
+        "Pleural effusion จาก enzyme ผ่าน diaphragm"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 6,
+       "answerKey": [
+        "Goal-directed IV fluid (Ringer lactate 5–10 mL/kg/hr) ติดตาม urine output, BUN, Hct",
+        "ยาแก้ปวด (opioid) + antiemetic",
+        "เริ่มอาหารทางปากเร็วเมื่อปวดลดลง ไม่ต้อง NPO นาน",
+        "ไม่ให้ antibiotic ป้องกัน (ให้เมื่อมี infected necrosis)",
+        "Thiamine, เฝ้าระวัง alcohol withdrawal (benzodiazepine)",
+        "ติดตาม organ failure · CT หลัง 72 ชม. ถ้าไม่ดีขึ้น",
+        "หยุดสุรา ให้คำปรึกษา"
+       ]
+      }
+     ]
+    }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "ชาย 45 ปี ดื่มสุราหนัก ปวดลิ้นปี่ร้าวทะลุหลัง 12 ชม. โน้มตัวไปหน้าดีขึ้น อาเจียน T 38.0 HR 118 BP 104/66 เยื่อบุแห้ง",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Acute pancreatitis (alcohol) สงสัยและประเมินความรุนแรง (SIRS, BISAP)",
+        "IV fluid (lactated Ringer's) แบบ goal-directed, analgesia, NPO สั้น ๆ แล้วเริ่มอาหารเร็ว",
+        "ส่ง lipase, LFT, TG, Ca, US หานิ่ว"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: ผู้ป่วย acute pancreatitis; I: aggressive IV fluid resuscitation; C: moderate fluid; O: moderately severe/severe pancreatitis และ fluid overload"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: ACG 2024 / AGA acute pancreatitis, แนวทางสมาคมแพทย์ระบบทางเดินอาหารฯ",
+        "UpToDate: management of acute pancreatitis",
+        "Textbook Harrison/Sleisenger → patho, Atlanta classification",
+        "PubMed: RCT/meta-analysis เรื่อง fluid"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Pancreatitis\"[mh] OR \"acute pancreatitis\"[tiab]) AND (\"Fluid Therapy\"[mh] OR \"fluid resuscitation\"[tiab] OR \"aggressive hydration\"[tiab] OR \"Ringer's Lactate\"[mh])",
+        "Filter: RCT, Meta-Analysis, 5 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT/guideline จริงพร้อม PMID"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "Lipase",
+       "value": "2,400 U/L",
+       "ref": "< 60",
+       "flag": "H"
+      },
+      {
+       "test": "WBC",
+       "value": "16,800 /µL",
+       "ref": "4,000–10,000",
+       "flag": "H"
+      },
+      {
+       "test": "Hct",
+       "value": "48%",
+       "ref": "40–50 (ชาย)",
+       "flag": "H"
+      },
+      {
+       "test": "BUN / Cr",
+       "value": "30 / 1.4 mg/dL",
+       "ref": "BUN 7–20, Cr 0.7–1.2",
+       "flag": "H"
+      },
+      {
+       "test": "Ca",
+       "value": "7.6 mg/dL",
+       "ref": "8.5–10.5",
+       "flag": "L"
+      },
+      {
+       "test": "Glucose",
+       "value": "210 mg/dL",
+       "ref": "70–140",
+       "flag": "H"
+      },
+      {
+       "test": "AST / ALT",
+       "value": "180 / 60 U/L",
+       "ref": "< 40",
+       "flag": "H"
+      },
+      {
+       "test": "TG",
+       "value": "220 mg/dL",
+       "ref": "< 150",
+       "flag": "H"
+      },
+      {
+       "test": "US",
+       "value": "ไม่พบนิ่ว fatty liver",
+       "ref": "",
+       "flag": ""
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Lipase > 3 เท่า + อาการ = ยืนยัน acute pancreatitis (2 ใน 3 เกณฑ์)",
+        "Hct 48 ค่อนบน + BUN 30 = hemoconcentration/hypovolemia → พยากรณ์รุนแรง (BUN > 20 ใน BISAP)",
+        "Ca ต่ำ = saponification ไขมัน → รุนแรง",
+        "AST:ALT > 2 = alcohol",
+        "TG 220 ไม่ใช่สาเหตุ (ต้อง > 1,000)",
+        "ไม่พบนิ่ว → ไม่ใช่ biliary",
+        "SIRS ≥ 2 (T 38, HR 118, WBC 16,800)"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Alcoholic acute pancreatitis ความเสี่ยงรุนแรงสูง (SIRS, BUN สูง)",
+        "LR goal-directed (moderate), ประเมิน HR/urine/BUN ซ้ำ, analgesia, monitor organ failure, เริ่มอาหารเร็ว, CT เฉพาะถ้าไม่ดีขึ้น 48–72 ชม."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "WATERFALL",
+      "citation": "de-Madaria E, Buxbaum JL, Maisonneuve P, García García de Paredes A, Zapater P, Guilabert L, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis. N Engl J Med. 2022;387(11):989-1000.",
+      "doi": "10.1056/NEJMoa2202884",
+      "abstract": {
+       "background": "Early aggressive hydration is widely recommended for acute pancreatitis, but evidence is limited.",
+       "methods": "Investigator-initiated, multicenter, open-label, randomized controlled trial at 18 centers in India, Italy, Mexico, and Spain. Adults with acute pancreatitis (revised Atlanta) presenting within 24 h of pain, without moderately severe or severe disease at enrollment, were assigned to aggressive resuscitation with lactated Ringer's (20 mL/kg bolus then 3 mL/kg/h) or moderate resuscitation (1.5 mL/kg/h; 10 mL/kg bolus only if hypovolemic), with goal-directed reassessment at 12, 24, 48, and 72 h. Primary outcome: development of moderately severe or severe pancreatitis. Main safety outcome: fluid overload. Planned sample 744.",
+       "results": "The trial was halted at the first interim analysis (249 patients) because of safety concerns. Moderately severe or severe pancreatitis: 22.1% aggressive vs 17.3% moderate (adjusted RR 1.30; 95% CI 0.78–2.18; P=0.32). Fluid overload: 20.5% vs 6.3% (adjusted RR 2.85; 95% CI 1.36–5.94; P=0.004).",
+       "conclusions": "Early aggressive fluid resuscitation resulted in a higher incidence of fluid overload without improvement in clinical outcomes."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "ACG Evidence-Based GI summary (Kumar & Gardner 2022)",
+       "Northwestern PCCM summary"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Multicenter, open-label (unblinded), randomized controlled superiority trial — หยุดก่อนกำหนดเพราะ safety"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "18 ศูนย์ใน 4 ประเทศ: อินเดีย อิตาลี เม็กซิโก สเปน",
+        "249 ราย (วางแผน 744) ผู้ใหญ่ acute pancreatitis มาภายใน 24 ชม. ยังไม่รุนแรงตอนเข้า ตัดคนมี HF/ไตวาย/cirrhosis"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: aggressive vs moderate LR resuscitation",
+        "ตัวแปรตาม primary: moderately severe/severe pancreatitis",
+        "Safety: fluid overload"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Primary 22.1% vs 17.3% RR 1.30 (0.78–2.18) CI คร่อม 1 → ไม่ต่าง (aggressive ไม่ช่วย)",
+        "Fluid overload 20.5% vs 6.3% RR 2.85 (1.36–5.94) → อันตรายชัด ARI 14.2% → NNH ≈ 7"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT หลายประเทศ, outcome ชัด, DSMB หยุดเพื่อความปลอดภัย",
+        "จุดอ่อน: open-label, หยุดก่อนกำหนด (power ไม่พอสำหรับ primary), ส่วนใหญ่เป็น mild AP, ตัดคนรุนแรงออก"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ใช้ได้บางส่วน: ผู้ป่วยรายนี้มี SIRS/BUN สูงและ hypovolemia → ตาม protocol moderate ได้ bolus 10 mL/kg แล้ว 1.5 mL/kg/h และประเมินซ้ำ",
+        "หลีกเลี่ยงการให้สารน้ำมากเกินแบบเหมารวม; ใช้ goal-directed",
+        "ถ้าเป็น severe ตั้งแต่ต้น paper นี้ไม่ได้ศึกษา"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "de-Madaria E, Buxbaum JL, Maisonneuve P, García García de Paredes A, Zapater P, Guilabert L, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis. N Engl J Med. 2022;387(11):989-1000."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b8-case-ugib",
+   "trailId": "b8-gi-bleed",
+   "title": "ชายกินยาแก้ปวดข้อ ถ่ายดำ หน้ามืด",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "ชายไทยอายุ 60 ปี มาด้วยถ่ายอุจจาระสีดำ 1 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ลักษณะอุจจาระ (ดำเหนียวเหม็น/เลือดสด) จำนวนครั้ง อาเจียนเป็นเลือด",
+        "อาการ hypovolemia: หน้ามืด เป็นลม ใจสั่น",
+        "ปวดลิ้นปี่/dyspepsia",
+        "ยา: NSAID, aspirin, anticoagulant, steroid, iron/bismuth",
+        "สุรา โรคตับ HBV/HCV",
+        "อาเจียนรุนแรงก่อน (Mallory–Weiss)",
+        "น้ำหนักลด เบื่ออาหาร กลืนลำบาก (มะเร็ง)",
+        "โรคประจำตัว CAD (เป้า Hb)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ถ่ายดำเหลวเหนียว 2 ครั้ง ลุกเข้าห้องน้ำแล้วหน้ามืดเป็นลม ปวดเข่ากิน diclofenac + aspirin ที่ซื้อเองมา 1 เดือน มีแสบลิ้นปี่ตอนหิว ไม่ดื่มสุรา ไม่มีโรคตับ",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs + postural BP/HR",
+        "Pallor, capillary refill",
+        "Stigmata of CLD",
+        "ตรวจท้อง กดเจ็บลิ้นปี่, peritonism",
+        "PR ดูลักษณะอุจจาระ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "HR 118, BP 92/60 (ลุกนั่ง HR 134), RR 20 · ซีด CRT 3 วินาที · ไม่มี stigmata of CLD · กดเจ็บลิ้นปี่เล็กน้อย · PR: melena",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และการรักษาเบื้องต้นทันที",
+       "points": 6,
+       "answerKey": [
+        "UGIB จาก NSAID-induced peptic ulcer (น่าจะ DU) with hypovolemia",
+        "2 large-bore IV + crystalloid",
+        "Crossmatch เตรียม PRC",
+        "IV PPI (high dose)",
+        "NPO, ติดตาม vital signs/urine output",
+        "หยุด NSAID/aspirin"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไรบ้าง",
+       "points": 5,
+       "answerKey": [
+        "CBC (Hb, platelet), BUN/Cr",
+        "PT/INR, aPTT",
+        "Group & crossmatch",
+        "LFT, electrolyte",
+        "EGD ภายใน 24 ชม. (หลัง resuscitate) + H. pylori test"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "Hb 7.2 g/dL · Plt 280,000 · BUN 52 · Cr 1.0 · INR 1.0 · EGD: ulcer 1.5 cm ที่ posterior wall duodenal bulb มี visible vessel (Forrest IIa) · rapid urease test positive",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Bleeding duodenal ulcer (Forrest IIa) จาก NSAID + H. pylori with acute blood loss anemia"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิดและเหตุผลของ BUN สูงโดย Cr ปกติ และอุจจาระดำ",
+       "points": 6,
+       "answerKey": [
+        "NSAID ยับยั้ง COX-1 → PG ลด → mucus/HCO3/blood flow ลด",
+        "H. pylori ที่ antrum → somatostatin ลด → gastrin/กรดสูง → duodenal ulcer",
+        "Posterior DU กัด gastroduodenal artery → เลือดออก",
+        "Hb เปลี่ยนเป็น hematin โดยกรด/แบคทีเรีย → melena",
+        "เลือดในลำไส้ถูกย่อยดูดซึมเป็นโปรตีน → urea สูง + prerenal → BUN:Cr > 30"
+       ]
+      },
+      {
+       "q": "การรักษาต่อ",
+       "points": 7,
+       "answerKey": [
+        "Endoscopic hemostasis: epinephrine injection + thermal coagulation/clip (dual therapy)",
+        "PRC เป้า Hb 7–8",
+        "IV PPI infusion 72 ชม. แล้วเปลี่ยนเป็นกิน",
+        "H. pylori eradication (bismuth quadruple หรือ clarithromycin triple 14 วัน) + ยืนยันด้วย UBT",
+        "หยุด NSAID/aspirin (ถ้าจำเป็น: paracetamol, topical, COX-2 + PPI)",
+        "เฝ้าระวังเลือดออกซ้ำ · ถ้าซ้ำ: repeat EGD → embolization/ผ่าตัด"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b8-case-cholangitis",
+   "trailId": "b8-jaundice",
+   "title": "หญิงไข้หนาวสั่น ตัวเหลือง ปวดชายโครงขวา",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "หญิงไทยอายุ 52 ปี มาด้วยตัวเหลืองตาเหลือง 2 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "ปัสสาวะสีชา อุจจาระสีซีด คัน",
+        "ปวดท้อง (ตำแหน่ง ร้าว) ไข้ หนาวสั่น",
+        "ประวัตินิ่ว ปวดหลังอาหารมัน",
+        "สุรา ยา สมุนไพร paracetamol",
+        "ปัจจัยเสี่ยง viral hepatitis",
+        "น้ำหนักลด เบื่ออาหาร (มะเร็ง) ปลาดิบ (พยาธิใบไม้ตับ)",
+        "อาการซีด ปัสสาวะสีโค้ก (hemolysis)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ไข้หนาวสั่น ปวดชายโครงขวาร้าวไปสะบักขวา ปัสสาวะสีชา อุจจาระสีซีด เคยปวดท้องหลังกินอาหารมันเป็นพัก ๆ 1 ปี ไม่ดื่มสุรา ไม่ใช้ยา",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "Vital signs (sepsis), สติ (Reynolds)",
+        "Sclera icterus, รอยเกา",
+        "ตรวจท้อง: กดเจ็บ RUQ, Murphy sign, ตับโต, คลำถุงน้ำดี (Courvoisier)",
+        "Stigmata of CLD",
+        "ม้ามโต, ซีด"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 9,
+     "info": "T 39.4 °C, HR 112, BP 100/64, RR 22 รู้สึกตัวดี · ตาเหลือง · กดเจ็บ RUQ ตับไม่โต คลำถุงน้ำดีไม่ได้ ไม่มี stigmata of CLD",
+     "questions": [
+      {
+       "q": "Provisional diagnosis พร้อมเหตุผล",
+       "points": 4,
+       "answerKey": [
+        "Acute cholangitis จาก choledocholithiasis",
+        "Charcot triad ครบ: ไข้ ดีซ่าน ปวด RUQ",
+        "ประวัติ biliary colic + อุจจาระซีด ปัสสาวะสีชา = obstructive jaundice",
+        "DDx: acute cholecystitis + Mirizzi, pancreatitis, liver abscess, malignant obstruction"
+       ]
+      },
+      {
+       "q": "จะส่งตรวจอะไร และเริ่มรักษาอะไร",
+       "points": 6,
+       "answerKey": [
+        "CBC, hemoculture × 2",
+        "LFT (bilirubin direct/total, ALP, GGT, AST, ALT), lipase",
+        "PT/INR, BUN/Cr, lactate",
+        "Ultrasound RUQ",
+        "เริ่ม IV antibiotic (ceftriaxone + metronidazole) + IV fluid ทันทีหลังเจาะเลือด"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "WBC 18,000 · TB 6.2, DB 5.0 mg/dL · ALP 480, GGT 520 · AST 140, ALT 160 · INR 1.5 · lipase ปกติ · US: CBD 12 mm มีนิ่ว 8 mm ที่ distal CBD, gallstones หลายก้อน · hemoculture: E. coli",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Acute cholangitis (moderate) from choledocholithiasis with E. coli bacteremia + cholelithiasis"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิสภาพ และเหตุผลของ direct bilirubin/ALP สูง, ปัสสาวะสีชา, อุจจาระซีด, INR สูง",
+       "points": 7,
+       "answerKey": [
+        "นิ่วจากถุงน้ำดีหลุดอุด CBD → bile stasis → แบคทีเรียลำไส้ขึ้นมาเพิ่มจำนวน",
+        "ความดันในท่อสูง → cholangiovenous reflux → bacteremia",
+        "ตับ conjugate ได้แต่ขับไม่ได้ → direct bilirubin ย้อนเข้าเลือด",
+        "Direct bilirubin ละลายน้ำ → ขับทางปัสสาวะ → สีชา",
+        "Bilirubin ไม่ถึงลำไส้ → ไม่มี stercobilin → อุจจาระซีด",
+        "ALP/GGT สูงจากการกระตุ้นเยื่อบุท่อน้ำดี",
+        "ไม่มี bile salt → ดูดซึม vit K ไม่ได้ → INR สูง"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 6,
+       "answerKey": [
+        "IV antibiotic ต่อตามผลเพาะเชื้อ (รวม 4–7 วันหลังระบายท่อ)",
+        "ERCP + sphincterotomy + stone extraction ภายใน 24–48 ชม.",
+        "Vitamin K IV แก้ INR",
+        "IV fluid, ติดตาม sepsis",
+        "Laparoscopic cholecystectomy ใน admission เดียวกันหรือเร็วที่สุด ป้องกันเป็นซ้ำ"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

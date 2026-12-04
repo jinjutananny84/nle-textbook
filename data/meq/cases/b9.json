@@ -1,0 +1,547 @@
+{
+ "system": "b9",
+ "cases": [
+  {
+   "id": "b9-case-psgn",
+   "trailId": "b9-edema-urine",
+   "title": "เด็กชายหนังตาบวม ปัสสาวะสีโค้ก",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "เด็กชายไทยอายุ 8 ปี มารดาพามาด้วยหนังตาบวม 2 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม พร้อมเหตุผล",
+       "points": 6,
+       "answerKey": [
+        "บวมเริ่มที่ไหน กระจายไปไหน บวมตอนเช้า",
+        "ลักษณะปัสสาวะ: สี (โค้ก/น้ำล้างเนื้อ), ฟอง, ปริมาณลดลง",
+        "การติดเชื้อนำ: เจ็บคอ/แผลผิวหนัง กี่สัปดาห์ก่อน (แยก PSGN กับ IgA)",
+        "อาการ HT: ปวดหัว ตามัว ชัก",
+        "อาการ volume overload: หอบ นอนราบไม่ได้",
+        "อาการระบบอื่น: ผื่น ปวดข้อ ปวดท้อง (HSP/SLE)",
+        "ประวัติโรคไตในครอบครัว (Alport: หูตึง ตาผิดปกติ)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ปัสสาวะสีน้ำล้างเนื้อ ออกน้อยลง ปวดหัวเล็กน้อย เคยมีไข้เจ็บคอเมื่อ 2 สัปดาห์ก่อน หายเองไม่ได้กินยา ไม่มีผื่น ไม่ปวดข้อ ไม่ปวดท้อง",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "BP (เทียบ percentile ตามอายุ), ชีพจร, RR, น้ำหนัก",
+        "ตำแหน่ง/ความรุนแรงของบวม, ascites, effusion",
+        "Volume overload: JVP, crepitation, gallop, ตับโต",
+        "ตรวจคอ ทอนซิล ผิวหนัง (impetigo)",
+        "ผื่น purpura, ข้อ, ระบบประสาท (hypertensive encephalopathy)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "BP 150/95 mmHg (> P99), HR 96, RR 24, บวมรอบตา กดบุ๋มที่ขาเล็กน้อย ปอดใส ไม่มีผื่น ทอนซิลปกติ",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 5,
+       "answerKey": [
+        "Acute nephritic syndrome น่าจะเป็น post-streptococcal GN",
+        "เหตุผล: hematuria + บวม + HT + oliguria หลังเจ็บคอ 2 สัปดาห์ในเด็กวัยเรียน",
+        "DDx: IgA nephropathy (แต่ latent period สั้น 1–3 วัน), HSP nephritis, MPGN, lupus nephritis"
+       ]
+      },
+      {
+       "q": "ส่งตรวจอะไรบ้าง",
+       "points": 6,
+       "answerKey": [
+        "UA + sediment (dysmorphic RBC, RBC cast, protein)",
+        "BUN, Cr, electrolyte (K)",
+        "C3, C4",
+        "ASO titer / anti-DNase B",
+        "Throat swab culture",
+        "Albumin, UPCR",
+        "CXR ถ้าสงสัย overload"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "UA: RBC numerous, dysmorphic, RBC cast +, protein 2+\nBUN 30, Cr 1.1 mg/dL (สูงสำหรับอายุ), K 5.0\nC3 ต่ำ (40 mg/dL), C4 ปกติ, ASO 800 Todd units, Albumin 3.4 g/dL",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 2,
+       "answerKey": [
+        "Post-streptococcal glomerulonephritis with hypertension and mild AKI"
+       ]
+      },
+      {
+       "q": "อธิบายพยาธิกำเนิด และเหตุผลของ C3 ต่ำ RBC cast และ HT",
+       "points": 7,
+       "answerKey": [
+        "Nephritogenic GAS antigen (SpeB, NAPlr) → immune complex ใน glomerulus (subepithelial hump)",
+        "Activate complement ผ่าน alternative pathway → C3 ถูกใช้ไป (C4 ปกติ)",
+        "Inflammation + neutrophil + endocapillary proliferation → GBM เสียหาย → RBC รั่ว",
+        "RBC cast เกิดจากเม็ดเลือดแดงอัดใน tubule กับ Tamm–Horsfall protein = ยืนยันเลือดออกจาก glomerulus",
+        "GFR ลด → Na/น้ำคั่ง → บวม + HT (volume-dependent)",
+        "ASO สูง = เพิ่งติด strep"
+       ]
+      },
+      {
+       "q": "การรักษาและการติดตาม",
+       "points": 6,
+       "answerKey": [
+        "จำกัดเกลือและน้ำ ชั่งน้ำหนัก บันทึก I/O",
+        "Furosemide ลด volume และ BP ± ยาลดความดัน (CCB)",
+        "Penicillin V 10 วัน กำจัดเชื้อ (ลดการแพร่)",
+        "ติดตาม K, Cr, BP",
+        "ตรวจ C3 ซ้ำที่ 6–8 สัปดาห์ (ควรกลับปกติ ถ้าไม่ = คิด MPGN/SLE)",
+        "Hematuria อาจอยู่ได้หลายเดือน พยากรณ์โรคดีในเด็ก"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b9-case-aki",
+   "trailId": "b9-aki",
+   "title": "หญิงสูงอายุท้องเสีย กินยาแก้ปวด ปัสสาวะน้อย",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 8,
+     "info": "หญิงไทยอายุ 72 ปี มาด้วยอ่อนเพลีย ปัสสาวะออกน้อย 2 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม (แบ่งตามกลุ่มสาเหตุ)",
+       "points": 7,
+       "answerKey": [
+        "Prerenal: อาเจียน ท้องเสีย กินน้อย เลือดออก หน้ามืด",
+        "ยา: NSAID, ACEI/ARB, diuretic, antibiotic (aminoglycoside), contrast",
+        "Intrinsic: ไข้ ผื่นหลังเริ่มยา, ปัสสาวะสีโค้ก ปวดกล้ามเนื้อ",
+        "Postrenal: ปัสสาวะไม่พุ่ง ปวดท้องน้อย ปวดเอว ประวัตินิ่ว/มะเร็ง",
+        "โรคประจำตัว: DM, HT, CKD (Cr เดิม), HF",
+        "อาการ uremia: คลื่นไส้ ซึม คัน",
+        "อาการ hyperK: ใจสั่น อ่อนแรง"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 8,
+     "info": "ท้องเสียเป็นน้ำ 6–8 ครั้ง/วัน 4 วัน กินได้น้อย ปวดเข่าจึงซื้อ diclofenac กินวันละ 3 ครั้ง 1 สัปดาห์ เป็น HT กิน enalapril และ HCTZ Cr เดิมเมื่อ 3 เดือนก่อน 1.0 mg/dL ใจสั่นเล็กน้อย",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 5,
+       "answerKey": [
+        "BP/HR ท่านอนและนั่ง (orthostatic)",
+        "Volume status: mucous membrane, skin turgor, JVP, capillary refill",
+        "บวม crepitation (overload)",
+        "คลำ/เคาะ bladder, PR ถ้าจำเป็น",
+        "ผื่น, asterixis, pericardial rub, กำลังกล้ามเนื้อ"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "BP 92/58 (ลุกนั่งลดเหลือ 78/50) HR 112, เยื่อบุแห้ง JVP แฟบ ไม่บวม ปอดใส bladder ไม่โป่ง ไม่มีผื่น ไม่มี asterixis",
+     "questions": [
+      {
+       "q": "Provisional diagnosis พร้อมเหตุผล",
+       "points": 4,
+       "answerKey": [
+        "AKI น่าจะเป็น prerenal จาก hypovolemia (ท้องเสีย) ร่วมกับ NSAID + ACEI + diuretic ('triple whammy')",
+        "ถ้าเป็นนาน/BP ต่ำนาน อาจกลายเป็น ATN",
+        "ไม่มีลักษณะ postrenal (bladder ไม่โป่ง) หรือ AIN (ไม่มีผื่น)"
+       ]
+      },
+      {
+       "q": "ส่งตรวจอะไรบ้าง (ระบุสิ่งที่ต้องทำด่วน)",
+       "points": 6,
+       "answerKey": [
+        "ECG ทันที (หา hyperK)",
+        "BUN, Cr, electrolyte (K, Na, HCO3), glucose",
+        "UA + sediment",
+        "Urine Na, Cr → FENa",
+        "VBG/ABG (acidosis)",
+        "Ultrasound KUB ถ้าไม่ตอบสนองต่อสารน้ำ",
+        "Stool exam/culture ตามความเหมาะสม"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 12,
+     "info": "ECG: tall peaked T wave, QRS 100 ms\nBUN 68, Cr 3.4, Na 133, K 6.8, Cl 108, HCO3 14\nUA: sp.gr 1.025 hyaline cast เล็กน้อย ไม่มี RBC/WBC\nUrine Na 10 mEq/L, FENa 0.4%",
+     "questions": [
+      {
+       "q": "Final diagnosis",
+       "points": 3,
+       "answerKey": [
+        "Prerenal AKI จาก hypovolemia + NSAID + ACEI + diuretic",
+        "Severe hyperkalemia with ECG change",
+        "Normal anion gap metabolic acidosis (AG = 133 − 108 − 14 = 11) จากการเสีย HCO3 ทางท้องเสีย"
+       ]
+      },
+      {
+       "q": "อธิบายเหตุผลของ BUN:Cr, FENa และ K สูง",
+       "points": 6,
+       "answerKey": [
+        "BUN:Cr = 20 ขึ้นไป เพราะ ADH/flow ช้า → urea ถูกดูดกลับ แต่ Cr ไม่ถูกดูดกลับ",
+        "FENa < 1% เพราะ tubule ยังดีและ RAAS ทำงานเก็บ Na",
+        "Sp.gr สูงเพราะ ADH ดูดน้ำกลับ",
+        "NSAID ยับยั้ง PG ที่ขยาย afferent + ACEI ยับยั้ง Ang II ที่หด efferent → GFR ตก",
+        "K สูง: GFR ลด + ACEI ลด aldosterone + acidosis ดึง K ออกนอกเซลล์",
+        "ท้องเสียเสีย HCO3 → NAGMA"
+       ]
+      },
+      {
+       "q": "การรักษาตามลำดับ",
+       "points": 7,
+       "answerKey": [
+        "10% Ca gluconate 10 mL IV ช้า ๆ (stabilize membrane) ซ้ำได้ถ้า ECG ไม่ดีขึ้น",
+        "RI 10 U + 50% glucose 50 mL IV, salbutamol nebulize",
+        "NaHCO3 พิจารณาเพราะ acidosis",
+        "ขับ K: K-binding resin, (diuretic เมื่อ volume ปกติ), dialysis ถ้าไม่ตอบสนอง",
+        "IV NSS แก้ hypovolemia ติดตาม urine output",
+        "หยุด diclofenac, enalapril, HCTZ ชั่วคราว",
+        "ติดตาม K, Cr ซ้ำ · สอนเลี่ยง NSAID"
+       ]
+      }
+     ]
+    }
+   ],
+   "examFormat": "search3",
+   "stations": [
+    {
+     "n": 1,
+     "key": "search",
+     "minutes": 3,
+     "title": "Approach + สืบค้นข้อมูล",
+     "info": "หญิง 72 ปี ท้องเสีย 4 วัน กิน diclofenac + enalapril + HCTZ ปัสสาวะออกน้อย BP 92/58 orthostatic เยื่อบุแห้ง ใจสั่น",
+     "questions": [
+      {
+       "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+       "points": 2,
+       "answerKey": [
+        "Prerenal AKI (volume depletion + NSAID + ACEI + diuretic: 'triple whammy') ระวัง hyperkalemia",
+        "ECG + K ด่วน; ถ้า K สูงมี ECG change: calcium gluconate, insulin + glucose, salbutamol, ลด K ออก",
+        "หยุด NSAID/ACEI/HCTZ, IV crystalloid, monitor urine; dialysis ถ้ามี refractory indication (AEIOU)"
+       ]
+      },
+      {
+       "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+       "points": 2,
+       "answerKey": [
+        "P: ผู้ป่วย AKI รุนแรงใน ICU ที่ไม่มี emergency indication; I: เริ่ม dialysis เร็ว (accelerated); C: standard (รอ indication); O: 90-day mortality, dialysis dependence"
+       ]
+      },
+      {
+       "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+       "points": 2,
+       "answerKey": [
+        "Guideline: KDIGO AKI guideline, แนวทางสมาคมโรคไตฯ",
+        "UpToDate: hyperkalemia emergency, AKI evaluation",
+        "Textbook Harrison/Brenner → prerenal vs ATN",
+        "PubMed: RCT timing of RRT"
+       ]
+      },
+      {
+       "q": "เขียน PubMed search string พร้อม filter",
+       "points": 3,
+       "answerKey": [
+        "(\"Acute Kidney Injury\"[mh] OR \"acute kidney injury\"[tiab]) AND (\"Renal Replacement Therapy\"[mh] OR dialysis[tiab]) AND (timing[tiab] OR early[tiab] OR accelerated[tiab])",
+        "Filter: RCT, Meta-Analysis, 10 years"
+       ]
+      },
+      {
+       "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+       "points": 1,
+       "answerKey": [
+        "Role + PICO + ขอ search string + ขอ RCT จริงพร้อม PMID; ไม่ใส่ชื่อ/HN"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "key": "lab",
+     "minutes": 3,
+     "title": "แปลผลแลป",
+     "info": "ผลตรวจ",
+     "labs": [
+      {
+       "test": "ECG",
+       "value": "tall peaked T, QRS 100 ms",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "BUN / Cr",
+       "value": "68 / 3.4 mg/dL (baseline Cr 1.0)",
+       "ref": "",
+       "flag": "H"
+      },
+      {
+       "test": "Na",
+       "value": "133",
+       "ref": "135–145",
+       "flag": "L"
+      },
+      {
+       "test": "K",
+       "value": "6.8",
+       "ref": "3.5–5.0",
+       "flag": "H"
+      },
+      {
+       "test": "Cl",
+       "value": "108",
+       "ref": "98–106",
+       "flag": "H"
+      },
+      {
+       "test": "HCO3",
+       "value": "14",
+       "ref": "22–26",
+       "flag": "L"
+      },
+      {
+       "test": "UA",
+       "value": "sp.gr 1.025, hyaline cast, no RBC/WBC",
+       "ref": "",
+       "flag": ""
+      },
+      {
+       "test": "Urine Na / FENa",
+       "value": "10 mEq/L / 0.4%",
+       "ref": "",
+       "flag": ""
+      }
+     ],
+     "questions": [
+      {
+       "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+       "points": 4,
+       "answerKey": [
+        "Cr 3.4 จาก 1.0 = AKI KDIGO stage 3 (≥ 3 เท่า)",
+        "BUN:Cr = 20 + FENa < 1% + urine Na < 20 + sp.gr สูง + hyaline cast = prerenal",
+        "K 6.8 + peaked T = severe hyperkalemia มี ECG change (emergency)",
+        "AG = 133 − (108 + 14) = 11 → normal AG metabolic acidosis จากท้องเสีย (สูญเสีย HCO3)",
+        "Na ต่ำเล็กน้อยจาก hypovolemia + thiazide"
+       ]
+      },
+      {
+       "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+       "points": 2,
+       "answerKey": [
+        "Prerenal AKI stage 3 + severe hyperkalemia + NAGMA จาก diarrhea",
+        "Calcium gluconate IV ทันที → insulin+glucose, salbutamol → NSS/IV fluid, หยุดยา → ถ้า K ไม่ลง/ปัสสาวะไม่ออก = emergency dialysis"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "key": "paper",
+     "minutes": 9,
+     "title": "อ่านงานวิจัย",
+     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "paper": {
+      "trial": "STARRT-AKI",
+      "citation": "STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-51.",
+      "doi": "10.1056/NEJMoa2000741",
+      "abstract": {
+       "background": "The optimal timing of renal-replacement therapy (RRT) in critically ill patients with acute kidney injury without urgent indications is uncertain.",
+       "methods": "Multinational, randomized controlled trial (NCT02568722) in critically ill adults with severe AKI (KDIGO stage 2–3) without an urgent indication for dialysis. Accelerated strategy: RRT started within 12 h after eligibility. Standard strategy: RRT discouraged unless conventional indications developed or AKI persisted beyond 72 h. Primary outcome: death from any cause at 90 days. 3,019 patients randomized; 2,927 in modified intention-to-treat analysis.",
+       "results": "RRT received: 96.8% accelerated vs 61.8% standard. Death at 90 days: 43.9% vs 43.7% (RR 1.00; 95% CI 0.93–1.09; P=0.92). Among survivors, dependence on RRT at 90 days: 10.4% vs 6.0% (RR 1.74; 95% CI 1.24–2.43). Adverse events: 23.0% vs 16.5% (P<0.001).",
+       "conclusions": "Among critically ill patients with acute kidney injury, an accelerated RRT strategy was not associated with lower 90-day mortality than a standard strategy, and was associated with more adverse events and RRT dependence."
+      },
+      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "checkedFrom": [
+       "Queen's University Belfast Pure (abstract)",
+       "NEJM Journal Watch"
+      ]
+     },
+     "questions": [
+      {
+       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "points": 2,
+       "answerKey": [
+        "Multinational, randomized controlled trial, open-label (ปกปิดไม่ได้), superiority"
+       ]
+      },
+      {
+       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "points": 2,
+       "answerKey": [
+        "หลายประเทศ ICU (Canadian Critical Care Trials Group, ANZICS, UK, Ireland ฯลฯ)",
+        "3,019 ราย critically ill, AKI KDIGO 2–3, ไม่มี emergency indication (เช่น K > 6.0, pH < 7.2, ปอดบวมน้ำ)"
+       ]
+      },
+      {
+       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "points": 2,
+       "answerKey": [
+        "ตัวแปรต้น: accelerated vs standard timing of RRT",
+        "ตัวแปรตาม primary: all-cause mortality 90 วัน",
+        "Secondary/safety: RRT dependence, adverse events (hypotension, hypophosphatemia)"
+       ]
+      },
+      {
+       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "points": 3,
+       "answerKey": [
+        "Mortality 43.9% vs 43.7% RR 1.00 (0.93–1.09) CI คร่อม 1 → ไม่ต่าง",
+        "RRT dependence มากขึ้น RR 1.74 → อันตราย",
+        "AE 23.0% vs 16.5% → NNH ≈ 15",
+        "กลุ่ม standard 38% ไม่ต้อง dialysis เลย"
+       ]
+      },
+      {
+       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "points": 2,
+       "answerKey": [
+        "จุดแข็ง: RCT ใหญ่ที่สุดเรื่องนี้ หลายประเทศ outcome hard (mortality)",
+        "จุดอ่อน: open-label, clinician ตัดสินใจเริ่ม RRT ในกลุ่ม standard ไม่เหมือนกัน, ใช้ modified ITT"
+       ]
+      },
+      {
+       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "points": 2,
+       "answerKey": [
+        "ไม่ใช้ตรง ๆ: ผู้ป่วยรายนี้มี K 6.8 + ECG change = urgent indication ซึ่ง trial ตัดออก",
+        "ผู้ป่วยเป็น prerenal AKI ที่น่าจะฟื้นด้วยสารน้ำ ไม่ได้อยู่ ICU",
+        "หลักการ: ถ้าไม่มี emergency indication ไม่ต้องรีบ dialysis; ถ้า hyperK ดื้อการรักษา → dialysis ทันที"
+       ]
+      },
+      {
+       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "points": 1,
+       "answerKey": [
+        "STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med. 2020;383(3):240-51."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b9-case-pyelo",
+   "trailId": "b9-flank-dysuria",
+   "title": "หญิงสาวไข้หนาวสั่น ปวดเอว",
+   "parts": [
+    {
+     "n": 1,
+     "minutes": 7,
+     "info": "หญิงไทยอายุ 28 ปี มาด้วยไข้หนาวสั่น 2 วัน",
+     "questions": [
+      {
+       "q": "จะซักประวัติอะไรเพิ่มเติม",
+       "points": 6,
+       "answerKey": [
+        "อาการทางเดินปัสสาวะ: แสบขัด บ่อย กลั้นไม่อยู่ ปัสสาวะขุ่น/เป็นเลือด",
+        "ปวดเอว ลักษณะ ร้าวไปไหน (นิ่ว)",
+        "คลื่นไส้อาเจียน กินได้ไหม",
+        "ประจำเดือนล่าสุด/โอกาสตั้งครรภ์",
+        "ตกขาว เพศสัมพันธ์ (STI/PID)",
+        "ประวัติ UTI/นิ่ว, DM, ภูมิคุ้มกันต่ำ, ได้ antibiotic ล่าสุด, แพ้ยา",
+        "อาการระบบอื่นแยกแหล่งไข้ (ไอ ปวดท้องน้อยขวา)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "minutes": 7,
+     "info": "ปัสสาวะแสบขัด บ่อย 4 วันก่อน แล้วมีไข้หนาวสั่น ปวดเอวขวาตื้อ ๆ คลื่นไส้ อาเจียน 2 ครั้ง ไม่มีตกขาว ประจำเดือนปกติ ล่าสุด 2 สัปดาห์ก่อน ไม่แพ้ยา",
+     "questions": [
+      {
+       "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+       "points": 4,
+       "answerKey": [
+        "Vital signs (sepsis)",
+        "CVA tenderness",
+        "ตรวจท้อง: suprapubic tenderness, McBurney, Murphy",
+        "ภาวะขาดน้ำ",
+        "ตรวจภายในถ้าสงสัย PID"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "minutes": 10,
+     "info": "T 39.0 °C, HR 108, BP 112/70, RR 20 · CVA tenderness ขวา · suprapubic tenderness เล็กน้อย ท้องนุ่ม ไม่มี guarding",
+     "questions": [
+      {
+       "q": "Provisional diagnosis และ DDx",
+       "points": 4,
+       "answerKey": [
+        "Acute pyelonephritis ขวา (uncomplicated)",
+        "เหตุผล: cystitis นำ → ไข้ หนาวสั่น ปวดเอว CVA tenderness",
+        "DDx: นิ่วร่วมติดเชื้อ, appendicitis (retrocecal), PID, cholecystitis"
+       ]
+      },
+      {
+       "q": "ส่งตรวจอะไรบ้าง",
+       "points": 5,
+       "answerKey": [
+        "UA + microscopy",
+        "Urine culture + sensitivity (ก่อนให้ยา)",
+        "CBC, BUN/Cr",
+        "Urine pregnancy test",
+        "Hemoculture ถ้ารุนแรง",
+        "Ultrasound KUB ถ้าสงสัยนิ่ว/ไม่ดีขึ้นใน 72 ชม."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "minutes": 10,
+     "info": "UA: WBC > 100/HPF, WBC cast +, RBC 10–20, nitrite +, leukocyte esterase +\nUrine pregnancy test: negative · WBC 16,000 (N 85%) · Cr 0.8\nUrine culture (วันที่ 2): E. coli > 10^5 CFU/mL ไวต่อ ceftriaxone, ciprofloxacin",
+     "questions": [
+      {
+       "q": "Final diagnosis และพยาธิกำเนิด",
+       "points": 6,
+       "answerKey": [
+        "Acute pyelonephritis from E. coli",
+        "E. coli จากลำไส้ไปอยู่บริเวณ periurethral → ท่อปัสสาวะหญิงสั้น → ascending infection",
+        "Type 1 fimbriae เกาะกระเพาะปัสสาวะ · P fimbriae เกาะเยื่อบุไต",
+        "Neutrophil เข้า interstitium → WBC cast (บอกว่าอักเสบที่ไต)",
+        "Nitrite บวกเพราะ E. coli เปลี่ยน nitrate เป็น nitrite"
+       ]
+      },
+      {
+       "q": "การรักษา",
+       "points": 5,
+       "answerKey": [
+        "Ceftriaxone IV (อาเจียน กินไม่ได้) แล้วเปลี่ยนเป็นยากินตาม culture เช่น ciprofloxacin รวม 7 วัน",
+        "IV fluid, ยาลดไข้, ยาแก้คลื่นไส้",
+        "ติดตามไข้ภายใน 48–72 ชม. ถ้าไม่ลง ทำ ultrasound/CT หา obstruction/abscess",
+        "แนะนำดื่มน้ำ ปัสสาวะหลังมีเพศสัมพันธ์"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

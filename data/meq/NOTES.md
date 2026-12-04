@@ -21,3 +21,8 @@
 ## 4. รายละเอียดความปลอดภัยของ UI & Bug Fix จากการทดสอบ
 - ใช้ attribute `data-meq-reveal` แทน `data-reveal` สำหรับโหมดซ่อนเฉลยใน `#/trail` เพื่อไม่ให้ชนกับ click handler กลาง `[data-reveal]` ของตำราใน `assets/app.js`
 - กำหนด `font-size: 16px` ให้ `textarea` ใน `#/meq` เพื่อกัน iPadOS/iOS Safari ซูมหน้าจออัตโนมัติตอนพิมพ์คำตอบ และใช้ `flex-wrap: wrap` ในห่วงโซ่ Pathophysiology (Stop 6) บน Desktop + เรียงบนลงล่างบนมือถือเพื่อไม่ให้เนื้อหาล้นขอบ
+
+## 5. อัปเดตแนวสอบใหม่ "Search × Approach" (`v222`)
+- **4 แท็บในฟีเจอร์ `12`:** รวม **ตามรอยอาการ (`#/trail`)**, **Mock Test 3 ด่าน (`#/meq`)**, **สรุปการสืบค้น (`#/meq/guide`)**, และ **Drill สืบค้น (`#/meq/drill`)** ไว้ในหัวหน้าเว็บเดียว
+- **Mock Test 3 ด่าน (`search3`):** 8 เคสที่มี `stations[]` (B3–B10) รันแบบ 3 ด่านจับเวลา 3/3/9 นาที (Station 2 แสดงตาราง Lab พร้อม Flag สี `H`/`L`, Station 3 แสดง Paper Abstract แบ่งหัวข้อ Background/Methods/Results/Conclusions + ลิงก์ DOI อ่านง่ายบน iPad) และเก็บโหมด 4 Parts เดิมไว้ในแท็บย่อย "Approach Practice 4 Parts"
+- **Gemini ตรวจคำตอบ (`assets/meq/meqGemini.js`):** เก็บ API Key เฉพาะใน `localStorage['nle.geminiKey']` (ตั้งค่าได้ในหน้า `#/owner` เฉพาะเจ้าของ ไม่ซิงค์ขึ้น Cloud / Firebase) และส่งเฉพาะคำถาม + answerKey + points + คำตอบของนิสิตไปตรวจ โดยติ๊ก `hits` ให้อัตโนมัติและให้ผู้ใช้ปรับแก้เองได้

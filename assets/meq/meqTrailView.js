@@ -720,17 +720,18 @@
     init();
   }
 
-  /* Unified MEQ Hub: combines Symptom Trail (อ่าน 6 ด่าน) + Mock Test MEQ (จำลองสอบ 4 Parts) in 1 page */
+  /* Unified MEQ Hub ("12"): Symptom Trail + 3-Station Mock Test + Search Guide + Search Drills */
   function renderMeqHubPage(container, ctx) {
     const ART = window.MEQ_ART;
     if (!ART) {
-      container.innerHTML = '<p class="empty">กำลังโหลด MEQ…</p>';
+      container.innerHTML = '<p class="empty">กำลังโหลด 12…</p>';
       return;
     }
     const opts = ctx || {};
     const isPanel = !!opts.isPanel;
     const _pk = opts.persistKey ? opts.persistKey + '-hub' : '';
-    let activeTab = opts.initialTab === 'quest' ? 'quest' : 'trail';
+    const VALID_TABS = ['trail', 'quest', 'guide', 'drill'];
+    let activeTab = VALID_TABS.includes(opts.initialTab) ? opts.initialTab : 'trail';
     let pendingCaseId = opts.focusCaseId || '';
     let pendingTrailId = opts.focusId || '';
     let pendingSys = opts.focusSys || '';
@@ -738,7 +739,7 @@
     if (_pk && !opts.focusCaseId && !opts.focusId && !opts.initialTab) {
       try {
         const sv = localStorage.getItem(_pk);
-        if (sv === 'quest' || sv === 'trail') activeTab = sv;
+        if (VALID_TABS.includes(sv)) activeTab = sv;
       } catch (_) {}
     }
 
@@ -749,17 +750,23 @@
           <div>
             <div class="meq-title-row">
               <h1 class="meq-h1">12</h1>
-              <span class="meq-pill-tag">PLO 12.2 MEQ · ตามรอยอาการ &amp; Mock Test</span>
+              <span class="meq-pill-tag">PLO 12.2 · Search × Approach</span>
             </div>
-            <p class="meq-sub">อ่านตามรอยอาการ 6 ด่าน หรือสลับกด Mock Test จำลองสอบจับเวลา 4 Parts ได้ทันทีจากด้านบน</p>
+            <p class="meq-sub">ตามรอยอาการ 6 ด่าน · Mock Test 3 ด่าน (3/3/9 นาที) · สรุปการสืบค้น · Drill ฝึกสืบค้น</p>
           </div>
         </div>
-        <div class="meq-hub-tabs" role="tablist" aria-label="สลับโหมด MEQ">
+        <div class="meq-hub-tabs" role="tablist" aria-label="สลับโหมด 12">
           <button type="button" class="meq-hub-tab" data-hub-tab="trail" role="tab">
-            ${ART.ic('trail', 16)} <span>ตามรอยอาการ</span>
+            ${ART.ic('trail', 15)} <span>ตามรอยอาการ</span>
           </button>
           <button type="button" class="meq-hub-tab is-mock" data-hub-tab="quest" role="tab">
-            ${ART.ic('timer', 16)} <span>Mock Test MEQ</span>
+            ${ART.ic('timer', 15)} <span>Mock Test 3 ด่าน</span>
+          </button>
+          <button type="button" class="meq-hub-tab" data-hub-tab="guide" role="tab">
+            ${ART.ic('book', 15)} <span>สรุปการสืบค้น</span>
+          </button>
+          <button type="button" class="meq-hub-tab" data-hub-tab="drill" role="tab">
+            ${ART.ic('spark', 15)} <span>Drill สืบค้น</span>
           </button>
         </div>
       </div>
@@ -795,6 +802,23 @@
           pendingCaseId = '';
         } else {
           bodyEl.innerHTML = '<p class="empty">กำลังโหลด Mock Test MEQ…</p>';
+        }
+      } else if (tab === 'guide') {
+        if (window.MEQ_SEARCH_VIEW && window.MEQ_SEARCH_VIEW.renderMeqGuidePage) {
+          window.MEQ_SEARCH_VIEW.renderMeqGuidePage(bodyEl, { embedded: true, isPanel });
+        } else {
+          bodyEl.innerHTML = '<p class="empty">กำลังโหลดสรุปการสืบค้น…</p>';
+        }
+      } else if (tab === 'drill') {
+        if (window.MEQ_SEARCH_VIEW && window.MEQ_SEARCH_VIEW.renderMeqDrillPage) {
+          window.MEQ_SEARCH_VIEW.renderMeqDrillPage(bodyEl, {
+            state: opts.state,
+            save: opts.save,
+            embedded: true,
+            isPanel
+          });
+        } else {
+          bodyEl.innerHTML = '<p class="empty">กำลังโหลด Drill ฝึกสืบค้น…</p>';
         }
       } else {
         renderMeqTrailPage(bodyEl, {

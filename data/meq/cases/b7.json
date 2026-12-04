@@ -11,15 +11,19 @@
           "minutes": 8,
           "info": "ชายไทยอายุ 58 ปี อาชีพพนักงานบริษัท มาห้องฉุกเฉินด้วยอาการเจ็บหน้าอก 40 นาทีก่อนมาโรงพยาบาล",
           "questions": [
-            { "q": "จะซักประวัติอะไรเพิ่มเติม (อย่างน้อย 6 ข้อ) พร้อมบอกเหตุผล", "points": 6, "answerKey": [
-              "ลักษณะการเจ็บ (แน่นทับ/แหลม/ฉีก) เพื่อแยก ischemic vs dissection vs pleuritic",
-              "ตำแหน่งและการร้าว (กราม แขนซ้าย หลัง)",
-              "เริ่มตอนออกแรงหรือพัก ระยะเวลา และสิ่งที่ทำให้ดีขึ้น/แย่ลง (พัก, NTG, ท่าทาง, หายใจ)",
-              "อาการร่วม: เหงื่อแตก คลื่นไส้ หอบ ใจสั่น หน้ามืด",
-              "Risk factor: DM, HT, DLP, สูบบุหรี่, ประวัติครอบครัว",
-              "ประวัติที่ชี้โรคอื่น: นอนนาน/ขาบวม (PE), Marfan/HT (dissection), ไข้หวัดนำ (pericarditis), แสบร้อนหลังอาหาร (GERD)",
-              "ยาที่ใช้ เช่น PDE5 inhibitor (ห้ามให้ nitrate) และประวัติแพ้ยา"
-            ] }
+            {
+              "q": "จะซักประวัติอะไรเพิ่มเติม (อย่างน้อย 6 ข้อ) พร้อมบอกเหตุผล",
+              "points": 6,
+              "answerKey": [
+                "ลักษณะการเจ็บ (แน่นทับ/แหลม/ฉีก) เพื่อแยก ischemic vs dissection vs pleuritic",
+                "ตำแหน่งและการร้าว (กราม แขนซ้าย หลัง)",
+                "เริ่มตอนออกแรงหรือพัก ระยะเวลา และสิ่งที่ทำให้ดีขึ้น/แย่ลง (พัก, NTG, ท่าทาง, หายใจ)",
+                "อาการร่วม: เหงื่อแตก คลื่นไส้ หอบ ใจสั่น หน้ามืด",
+                "Risk factor: DM, HT, DLP, สูบบุหรี่, ประวัติครอบครัว",
+                "ประวัติที่ชี้โรคอื่น: นอนนาน/ขาบวม (PE), Marfan/HT (dissection), ไข้หวัดนำ (pericarditis), แสบร้อนหลังอาหาร (GERD)",
+                "ยาที่ใช้ เช่น PDE5 inhibitor (ห้ามให้ nitrate) และประวัติแพ้ยา"
+              ]
+            }
           ]
         },
         {
@@ -27,13 +31,17 @@
           "minutes": 8,
           "info": "เจ็บแน่นกลางหน้าอกเหมือนมีของหนักทับ ร้าวไปกรามและแขนซ้าย เริ่มขณะนั่งดูทีวี ไม่ดีขึ้นเมื่อพัก มีเหงื่อแตกและคลื่นไส้ เป็นเบาหวาน 10 ปี ความดันสูง สูบบุหรี่ 1 ซองต่อวัน 30 ปี\nตรวจร่างกาย: BT 37.0 °C, BP 150/90 mmHg (แขนขวา), PR 98/min regular, RR 22/min, SpO2 96% room air, ตัวเย็นเหงื่อออก",
           "questions": [
-            { "q": "จะตรวจร่างกายอะไรเพิ่มเติม เพื่อหาอะไร", "points": 5, "answerKey": [
-              "วัด BP และคลำชีพจรแขนซ้ายเทียบแขนขวา (หา aortic dissection)",
-              "ดู JVP และฟังปอดหา crepitation (หา HF/pulmonary edema)",
-              "ฟังหัวใจหา S3/S4, murmur ใหม่ (MR จาก papillary muscle, AR จาก dissection), friction rub",
-              "ตรวจทรวงอกหา tracheal shift, เสียงหายใจลดข้างเดียว (pneumothorax)",
-              "ตรวจขาบวมข้างเดียว (DVT → PE) และชีพจรส่วนปลาย"
-            ] }
+            {
+              "q": "จะตรวจร่างกายอะไรเพิ่มเติม เพื่อหาอะไร",
+              "points": 5,
+              "answerKey": [
+                "วัด BP และคลำชีพจรแขนซ้ายเทียบแขนขวา (หา aortic dissection)",
+                "ดู JVP และฟังปอดหา crepitation (หา HF/pulmonary edema)",
+                "ฟังหัวใจหา S3/S4, murmur ใหม่ (MR จาก papillary muscle, AR จาก dissection), friction rub",
+                "ตรวจทรวงอกหา tracheal shift, เสียงหายใจลดข้างเดียว (pneumothorax)",
+                "ตรวจขาบวมข้างเดียว (DVT → PE) และชีพจรส่วนปลาย"
+              ]
+            }
           ]
         },
         {
@@ -41,21 +49,29 @@
           "minutes": 10,
           "info": "BP แขนซ้าย 148/88 mmHg ชีพจรเท่ากันสองข้าง JVP ไม่โป่ง ปอดมี fine crepitation เล็กน้อยที่ฐานปอดทั้งสองข้าง หัวใจได้ยิน S4 ไม่มี murmur ไม่มี friction rub ขาไม่บวม",
           "questions": [
-            { "q": "ให้การวินิจฉัยเบื้องต้นพร้อมเหตุผล และให้ differential diagnosis อย่างน้อย 3 โรค", "points": 5, "answerKey": [
-              "Provisional dx: Acute coronary syndrome (สงสัย STEMI) เพราะเจ็บแน่นทับร้าวกราม/แขนซ้ายขณะพัก > 20 นาที มีเหงื่อแตก และมี risk factor หลายข้อ (DM, HT, สูบบุหรี่, ชาย)",
-              "DDx: Aortic dissection — แต่ BP/ชีพจรสองแขนเท่ากัน ไม่เจ็บฉีกร้าวหลัง",
-              "DDx: Pulmonary embolism — แต่ไม่มี risk/ขาบวม SpO2 ปกติดี",
-              "DDx: Acute pericarditis — แต่ไม่มี friction rub และไม่ได้ขึ้นกับท่า",
-              "DDx อื่น: tension pneumothorax, GERD/esophageal spasm"
-            ] },
-            { "q": "จะส่งตรวจทางห้องปฏิบัติการ/ตรวจพิเศษอะไร เพื่ออะไร", "points": 5, "answerKey": [
-              "ECG 12 leads ภายใน 10 นาที (หา ST elevation, localize territory)",
-              "Cardiac troponin (hs-Troponin) ที่ 0 และ 1–3 ชม.",
-              "CBC, electrolyte (K, Mg), BUN/Cr (ก่อนฉีดสี/ให้ยา), coagulation",
-              "Blood sugar, lipid profile",
-              "CXR (ดู pulmonary edema, wide mediastinum)",
-              "Echocardiography (regional wall motion abnormality, complication)"
-            ] }
+            {
+              "q": "ให้การวินิจฉัยเบื้องต้นพร้อมเหตุผล และให้ differential diagnosis อย่างน้อย 3 โรค",
+              "points": 5,
+              "answerKey": [
+                "Provisional dx: Acute coronary syndrome (สงสัย STEMI) เพราะเจ็บแน่นทับร้าวกราม/แขนซ้ายขณะพัก > 20 นาที มีเหงื่อแตก และมี risk factor หลายข้อ (DM, HT, สูบบุหรี่, ชาย)",
+                "DDx: Aortic dissection — แต่ BP/ชีพจรสองแขนเท่ากัน ไม่เจ็บฉีกร้าวหลัง",
+                "DDx: Pulmonary embolism — แต่ไม่มี risk/ขาบวม SpO2 ปกติดี",
+                "DDx: Acute pericarditis — แต่ไม่มี friction rub และไม่ได้ขึ้นกับท่า",
+                "DDx อื่น: tension pneumothorax, GERD/esophageal spasm"
+              ]
+            },
+            {
+              "q": "จะส่งตรวจทางห้องปฏิบัติการ/ตรวจพิเศษอะไร เพื่ออะไร",
+              "points": 5,
+              "answerKey": [
+                "ECG 12 leads ภายใน 10 นาที (หา ST elevation, localize territory)",
+                "Cardiac troponin (hs-Troponin) ที่ 0 และ 1–3 ชม.",
+                "CBC, electrolyte (K, Mg), BUN/Cr (ก่อนฉีดสี/ให้ยา), coagulation",
+                "Blood sugar, lipid profile",
+                "CXR (ดู pulmonary edema, wide mediastinum)",
+                "Echocardiography (regional wall motion abnormality, complication)"
+              ]
+            }
           ]
         },
         {
@@ -63,26 +79,248 @@
           "minutes": 14,
           "info": "ECG: ST elevation 3 mm ที่ lead II, III, aVF และ ST depression ที่ I, aVL\nhs-Troponin T 280 ng/L (ปกติ < 14)\nCBC ปกติ, K 4.0 mmol/L, Cr 1.0 mg/dL, FBS 210 mg/dL, LDL 168 mg/dL\nCXR: mild interstitial edema, mediastinum ไม่กว้าง",
           "questions": [
-            { "q": "การวินิจฉัยสุดท้ายคืออะไร และหลอดเลือดใดน่าจะอุดตัน", "points": 3, "answerKey": [
-              "Acute inferior wall STEMI",
-              "ST↑ II, III, aVF + reciprocal ST↓ I, aVL",
-              "หลอดเลือดที่อุด: Right coronary artery (ส่วนน้อยเป็น LCx)"
-            ] },
-            { "q": "อธิบายพยาธิสรีรวิทยาของอาการเจ็บหน้าอก และการที่ troponin สูงขึ้น", "points": 5, "answerKey": [
-              "Atherosclerotic plaque ใน coronary (risk: DM, HT, smoking, LDL สูง) มี fibrous cap บาง",
-              "Plaque rupture → collagen/tissue factor โผล่ → platelet adhesion, aggregation + coagulation cascade → thrombus อุดหลอดเลือดสนิท",
-              "กล้ามเนื้อหัวใจขาด O2 → anaerobic metabolism → lactate, adenosine กระตุ้นปลายประสาท sympathetic afferent → เจ็บ ร้าวตาม dermatome T1–T4 (แขนซ้าย กราม)",
-              "Transmural ischemia → ST elevation",
-              "เซลล์กล้ามเนื้อหัวใจตาย เยื่อหุ้มเซลล์แตก → troponin รั่วเข้ากระแสเลือด (จำเพาะต่อกล้ามเนื้อหัวใจ)"
-            ] },
-            { "q": "จงสั่งการรักษา", "points": 6, "answerKey": [
-              "Aspirin 300 mg เคี้ยว + P2Y12 inhibitor (clopidogrel/ticagrelor) loading",
-              "Anticoagulant: heparin",
-              "Reperfusion: primary PCI ภายใน 90 นาที หรือ fibrinolysis ภายใน 30 นาทีถ้าไม่มี PCI",
-              "ระวัง nitrate ใน inferior MI เพราะอาจมี RV infarct (ทำ right-sided ECG V4R) → BP ตก ให้ IV fluid แทน",
-              "O2 เมื่อ SpO2 < 90%, morphine ถ้ายังปวด",
-              "หลังจากนั้น: beta-blocker, ACEI, high-intensity statin, คุมน้ำตาล, เลิกบุหรี่, cardiac rehab"
-            ] }
+            {
+              "q": "การวินิจฉัยสุดท้ายคืออะไร และหลอดเลือดใดน่าจะอุดตัน",
+              "points": 3,
+              "answerKey": [
+                "Acute inferior wall STEMI",
+                "ST↑ II, III, aVF + reciprocal ST↓ I, aVL",
+                "หลอดเลือดที่อุด: Right coronary artery (ส่วนน้อยเป็น LCx)"
+              ]
+            },
+            {
+              "q": "อธิบายพยาธิสรีรวิทยาของอาการเจ็บหน้าอก และการที่ troponin สูงขึ้น",
+              "points": 5,
+              "answerKey": [
+                "Atherosclerotic plaque ใน coronary (risk: DM, HT, smoking, LDL สูง) มี fibrous cap บาง",
+                "Plaque rupture → collagen/tissue factor โผล่ → platelet adhesion, aggregation + coagulation cascade → thrombus อุดหลอดเลือดสนิท",
+                "กล้ามเนื้อหัวใจขาด O2 → anaerobic metabolism → lactate, adenosine กระตุ้นปลายประสาท sympathetic afferent → เจ็บ ร้าวตาม dermatome T1–T4 (แขนซ้าย กราม)",
+                "Transmural ischemia → ST elevation",
+                "เซลล์กล้ามเนื้อหัวใจตาย เยื่อหุ้มเซลล์แตก → troponin รั่วเข้ากระแสเลือด (จำเพาะต่อกล้ามเนื้อหัวใจ)"
+              ]
+            },
+            {
+              "q": "จงสั่งการรักษา",
+              "points": 6,
+              "answerKey": [
+                "Aspirin 300 mg เคี้ยว + P2Y12 inhibitor (clopidogrel/ticagrelor) loading",
+                "Anticoagulant: heparin",
+                "Reperfusion: primary PCI ภายใน 90 นาที หรือ fibrinolysis ภายใน 30 นาทีถ้าไม่มี PCI",
+                "ระวัง nitrate ใน inferior MI เพราะอาจมี RV infarct (ทำ right-sided ECG V4R) → BP ตก ให้ IV fluid แทน",
+                "O2 เมื่อ SpO2 < 90%, morphine ถ้ายังปวด",
+                "หลังจากนั้น: beta-blocker, ACEI, high-intensity statin, คุมน้ำตาล, เลิกบุหรี่, cardiac rehab"
+              ]
+            }
+          ]
+        }
+      ],
+      "examFormat": "search3",
+      "stations": [
+        {
+          "n": 1,
+          "key": "search",
+          "minutes": 3,
+          "title": "Approach + สืบค้นข้อมูล",
+          "info": "ชายไทย 58 ปี เจ็บแน่นหน้าอกร้าวไปกรามและแขนซ้าย 40 นาที เหงื่อแตก เป็น DM, HT สูบบุหรี่ ECG: ST elevation II, III, aVF",
+          "questions": [
+            {
+              "q": "Approach: ให้การวินิจฉัยเบื้องต้นและสิ่งที่ต้องทำทันที (สั้น ๆ)",
+              "points": 2,
+              "answerKey": [
+                "Inferior wall STEMI",
+                "Activate cath lab: primary PCI ภายใน 90–120 นาที (ถ้าไม่ได้ ให้ fibrinolysis ภายใน 30 นาที)",
+                "Aspirin + P2Y12 inhibitor loading, anticoagulant, ตรวจ right-sided ECG (V4R) ก่อนให้ nitrate"
+              ]
+            },
+            {
+              "q": "ตั้ง clinical question แบบ PICO 1 ข้อที่ต้องค้นเพื่อดูแลผู้ป่วยรายนี้",
+              "points": 2,
+              "answerKey": [
+                "P: ผู้ป่วย STEMI ที่จะทำ primary PCI; I: ticagrelor; C: clopidogrel; O: CV death/MI/stroke และ major bleeding"
+              ]
+            },
+            {
+              "q": "จะค้นข้อมูลจากแหล่งใด (อย่างน้อย 3 แหล่ง) เพื่อตอบคำถามอะไร และทำไมน่าเชื่อถือ",
+              "points": 2,
+              "answerKey": [
+                "Guideline: AHA/ACC หรือ ESC ACS guideline, แนวทางสมาคมแพทย์โรคหัวใจฯ → คำถามปฏิบัติ (เลือก P2Y12, เวลา reperfusion)",
+                "UpToDate topic STEMI management → สรุปพร้อม grade",
+                "Textbook Harrison (AccessMedicine) → patho/พื้นฐาน",
+                "PubMed → RCT/meta-analysis เปรียบเทียบยา"
+              ]
+            },
+            {
+              "q": "เขียน PubMed search string พร้อม filter",
+              "points": 3,
+              "answerKey": [
+                "(\"ST Elevation Myocardial Infarction\"[mh] OR STEMI[tiab] OR \"acute coronary syndrome*\"[tiab]) AND (ticagrelor[tiab] OR \"Ticagrelor\"[mh]) AND (clopidogrel[tiab] OR \"Clopidogrel\"[mh])",
+                "Filter: Randomized Controlled Trial / Meta-Analysis, 10 years, Humans"
+              ]
+            },
+            {
+              "q": "เขียน prompt สำหรับใช้ AI ช่วยค้น (ระวัง PDPA)",
+              "points": 1,
+              "answerKey": [
+                "Role (medical librarian) + PICO โดยไม่ใส่ชื่อ/HN ผู้ป่วย + ขอ MeSH/Boolean + ให้อ้างงานจริงพร้อม PMID และบอกถ้าไม่แน่ใจ → นำ PMID ไปตรวจใน PubMed"
+              ]
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "key": "lab",
+          "minutes": 3,
+          "title": "แปลผลแลป",
+          "info": "ผลตรวจที่ห้องฉุกเฉิน",
+          "labs": [
+            {
+              "test": "ECG",
+              "value": "ST elevation 3 mm II, III, aVF; ST depression I, aVL",
+              "ref": "",
+              "flag": "H"
+            },
+            {
+              "test": "hs-Troponin T",
+              "value": "280 ng/L",
+              "ref": "< 14",
+              "flag": "H"
+            },
+            {
+              "test": "K",
+              "value": "4.0 mmol/L",
+              "ref": "3.5–5.0",
+              "flag": ""
+            },
+            {
+              "test": "Cr",
+              "value": "1.0 mg/dL",
+              "ref": "0.7–1.2",
+              "flag": ""
+            },
+            {
+              "test": "FBS",
+              "value": "210 mg/dL",
+              "ref": "70–99",
+              "flag": "H"
+            },
+            {
+              "test": "LDL",
+              "value": "168 mg/dL",
+              "ref": "< 55 (very high risk)",
+              "flag": "H"
+            },
+            {
+              "test": "CXR",
+              "value": "mild interstitial edema, mediastinum ไม่กว้าง",
+              "ref": "",
+              "flag": "H"
+            }
+          ],
+          "questions": [
+            {
+              "q": "แปลผลแลปที่ผิดปกติแต่ละตัว (คำนวณค่าที่จำเป็น)",
+              "points": 4,
+              "answerKey": [
+                "ST elevation ใน inferior leads + reciprocal depression I, aVL = inferior STEMI (RCA ส่วนใหญ่)",
+                "Troponin สูงมาก = myocardial necrosis",
+                "FBS 210 = DM คุมไม่ดี (stress hyperglycemia ร่วม)",
+                "LDL 168 สูงเกินเป้า < 55 → high-intensity statin",
+                "CXR interstitial edema = Killip II; mediastinum ไม่กว้างช่วยลด dissection"
+              ]
+            },
+            {
+              "q": "สรุปการวินิจฉัยจากแลป และสิ่งที่ต้องทำต่อทันที",
+              "points": 2,
+              "answerKey": [
+                "Inferior STEMI Killip II",
+                "Primary PCI ด่วน + DAPT + high-intensity statin, ตรวจ V4R หา RV infarct ก่อนให้ nitrate"
+              ]
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "key": "paper",
+          "minutes": 9,
+          "title": "อ่านงานวิจัย",
+          "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+          "paper": {
+            "trial": "PLATO",
+            "citation": "Wallentin L, Becker RC, Budaj A, Cannon CP, Emanuelsson H, Held C, et al. Ticagrelor versus clopidogrel in patients with acute coronary syndromes. N Engl J Med. 2009;361(11):1045-57.",
+            "doi": "10.1056/NEJMoa0904327",
+            "abstract": {
+              "background": "Ticagrelor is a reversible, direct-acting oral P2Y12 antagonist with faster and more consistent platelet inhibition than clopidogrel.",
+              "methods": "Multicenter, multinational, randomized, double-blind trial. 18,624 patients hospitalized with ACS (with or without ST elevation; onset within 24 h) were assigned to ticagrelor (180 mg loading, then 90 mg twice daily) or clopidogrel (300–600 mg loading, then 75 mg daily) for up to 12 months, on top of aspirin. Primary efficacy end point: composite of death from vascular causes, MI, or stroke at 12 months. Primary safety end point: major bleeding.",
+              "results": "Primary end point: 9.8% ticagrelor vs 11.7% clopidogrel (HR 0.84; 95% CI 0.77–0.92; P<0.001). Death from any cause: 4.5% vs 5.9% (HR 0.78; 95% CI 0.69–0.91; P<0.001). MI 5.8% vs 6.9%; stent thrombosis 2.2% vs 2.9%. Major bleeding: 11.6% vs 11.2% (P=0.43). Dyspnea 13.8% vs 7.8% (P<0.001).",
+              "conclusions": "In patients with ACS, ticagrelor significantly reduced vascular death, MI, and stroke compared with clopidogrel, without an increase in overall major bleeding."
+            },
+            "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+            "checkedFrom": [
+              "ACC trial summary (acc.org)",
+              "NPS Australian Prescriber"
+            ]
+          },
+          "questions": [
+            {
+              "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+              "points": 2,
+              "answerKey": [
+                "Randomized, double-blind, multicenter, multinational, superiority RCT (phase 3)"
+              ]
+            },
+            {
+              "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+              "points": 2,
+              "answerKey": [
+                "หลายประเทศหลายศูนย์ (multinational)",
+                "18,624 ราย ACS ทั้ง STEMI และ NSTE-ACS อาการภายใน 24 ชม.",
+                "STEMI ต้องวางแผนทำ primary PCI"
+              ]
+            },
+            {
+              "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+              "points": 2,
+              "answerKey": [
+                "ตัวแปรต้น: ticagrelor vs clopidogrel (ร่วมกับ aspirin)",
+                "ตัวแปรตาม primary: vascular death/MI/stroke ที่ 12 เดือน (composite)",
+                "Safety: major bleeding; อื่น ๆ: all-cause death, stent thrombosis, dyspnea"
+              ]
+            },
+            {
+              "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+              "points": 3,
+              "answerKey": [
+                "Primary 9.8% vs 11.7%, HR 0.84 (0.77–0.92) CI ไม่คร่อม 1 → มีนัยสำคัญ",
+                "ARR 1.9% → NNT ≈ 53 ใน 12 เดือน",
+                "Major bleeding 11.6% vs 11.2% p=0.43 ไม่ต่าง",
+                "Dyspnea มากขึ้น (13.8% vs 7.8%) → NNH ≈ 17"
+              ]
+            },
+            {
+              "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+              "points": 2,
+              "answerKey": [
+                "จุดแข็ง: RCT ขนาดใหญ่ double-blind หลายประเทศ, hard outcome, ITT",
+                "จุดอ่อน: composite outcome, ทุนจากบริษัทยา (AstraZeneca), ผลในบางภูมิภาคแตกต่าง"
+              ]
+            },
+            {
+              "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+              "points": 2,
+              "answerKey": [
+                "ใช้ได้: ผู้ป่วยเป็น STEMI ทำ primary PCI ตรง inclusion",
+                "ไม่มีข้อห้าม (ไม่มีประวัติ ICH, ไม่มี bleeding)",
+                "พิจารณาค่าใช้จ่าย/สิทธิ์การรักษา และผลข้างเคียงหอบเหนื่อย",
+                "สอดคล้องกับ guideline ที่แนะนำ ticagrelor/prasugrel มากกว่า clopidogrel"
+              ]
+            },
+            {
+              "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+              "points": 1,
+              "answerKey": [
+                "Wallentin L, Becker RC, Budaj A, Cannon CP, Emanuelsson H, Held C, et al. Ticagrelor versus clopidogrel in patients with acute coronary syndromes. N Engl J Med. 2009;361(11):1045-57."
+              ]
+            }
           ]
         }
       ]
@@ -97,15 +335,19 @@
           "minutes": 8,
           "info": "หญิงไทยอายุ 66 ปี มาด้วยเหนื่อยง่ายมากขึ้น 2 สัปดาห์",
           "questions": [
-            { "q": "จะซักประวัติอะไรเพิ่มเติม พร้อมเหตุผล", "points": 6, "answerKey": [
-              "ระดับการออกแรงที่เหนื่อย (NYHA)",
-              "Orthopnea, PND, ไอตอนกลางคืน (ชี้ left HF)",
-              "ขาบวม ท้องโต อืดแน่นใต้ชายโครงขวา (right HF)",
-              "เจ็บหน้าอก ใจสั่น (ischemia, arrhythmia เป็นสาเหตุ/ตัวกระตุ้น)",
-              "ไข้ ไอมีเสมหะ (infection กระตุ้น หรือ pneumonia)",
-              "โรคเดิม: HT, DM, MI, ลิ้นหัวใจ/ไข้รูมาติก, ไทรอยด์, ไต, ตับ",
-              "ยา: ขาดยา, NSAIDs, CCB; อาหารเค็ม; ปัสสาวะเป็นฟอง (nephrotic)"
-            ] }
+            {
+              "q": "จะซักประวัติอะไรเพิ่มเติม พร้อมเหตุผล",
+              "points": 6,
+              "answerKey": [
+                "ระดับการออกแรงที่เหนื่อย (NYHA)",
+                "Orthopnea, PND, ไอตอนกลางคืน (ชี้ left HF)",
+                "ขาบวม ท้องโต อืดแน่นใต้ชายโครงขวา (right HF)",
+                "เจ็บหน้าอก ใจสั่น (ischemia, arrhythmia เป็นสาเหตุ/ตัวกระตุ้น)",
+                "ไข้ ไอมีเสมหะ (infection กระตุ้น หรือ pneumonia)",
+                "โรคเดิม: HT, DM, MI, ลิ้นหัวใจ/ไข้รูมาติก, ไทรอยด์, ไต, ตับ",
+                "ยา: ขาดยา, NSAIDs, CCB; อาหารเค็ม; ปัสสาวะเป็นฟอง (nephrotic)"
+              ]
+            }
           ]
         },
         {
@@ -113,14 +355,18 @@
           "minutes": 8,
           "info": "เหนื่อยเวลาเดินในบ้าน ต้องนอนหนุนหมอน 3 ใบ ตื่นมาหอบกลางดึก ขาบวมสองข้าง 1 สัปดาห์ เป็นความดันสูง 15 ปี กินยาไม่สม่ำเสมอ 3 ปีก่อนเคยเจ็บหน้าอกรุนแรงแต่ไม่ได้ไปโรงพยาบาล ช่วงนี้ปวดเข่ากินยาแก้ปวดจากร้านยาทุกวัน\nตรวจร่างกาย: BP 160/96, PR 110 regular, RR 26, SpO2 91% room air, นั่งหอบ",
           "questions": [
-            { "q": "จะตรวจร่างกายอะไรเพิ่มเติม", "points": 5, "answerKey": [
-              "JVP และ hepatojugular reflux",
-              "ตำแหน่ง apex beat (displaced = LV dilate), heave",
-              "ฟังหัวใจ: S3, S4, murmur (MR, AS)",
-              "ฟังปอด: crepitation, pleural effusion",
-              "คลำตับ ascites, pitting edema ระดับไหน",
-              "ตรวจหา anemia/thyroid (ตัวกระตุ้น)"
-            ] }
+            {
+              "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+              "points": 5,
+              "answerKey": [
+                "JVP และ hepatojugular reflux",
+                "ตำแหน่ง apex beat (displaced = LV dilate), heave",
+                "ฟังหัวใจ: S3, S4, murmur (MR, AS)",
+                "ฟังปอด: crepitation, pleural effusion",
+                "คลำตับ ascites, pitting edema ระดับไหน",
+                "ตรวจหา anemia/thyroid (ตัวกระตุ้น)"
+              ]
+            }
           ]
         },
         {
@@ -128,22 +374,30 @@
           "minutes": 10,
           "info": "JVP 8 cm เหนือ sternal angle, apex beat ที่ 6th ICS anterior axillary line, S3 gallop, pansystolic murmur grade 2/6 ที่ apex, fine crepitation ครึ่งล่างปอดทั้งสองข้าง ตับโต 3 cm, pitting edema 2+ ถึงหน้าแข้ง",
           "questions": [
-            { "q": "การวินิจฉัยเบื้องต้นพร้อมเหตุผล และสาเหตุ/ตัวกระตุ้นที่คิดถึง", "points": 5, "answerKey": [
-              "Acute decompensated heart failure (biventricular, น่าจะ HFrEF)",
-              "เหตุผล left HF: orthopnea, PND, crepitation, S3; right HF: JVP สูง, ตับโต, ขาบวม",
-              "Apex เลื่อน + S3 → LV dilate (systolic dysfunction)",
-              "สาเหตุ: ischemic cardiomyopathy จาก silent/old MI (เคยเจ็บอกรุนแรง) + hypertensive heart disease",
-              "ตัวกระตุ้น: กิน NSAIDs (เก็บเกลือน้ำ), คุม BP ไม่ดี/ขาดยา",
-              "MR murmur น่าจะเป็น functional MR จาก LV dilate"
-            ] },
-            { "q": "จะส่งตรวจอะไร", "points": 5, "answerKey": [
-              "NT-proBNP/BNP",
-              "CXR: cardiomegaly, pulmonary congestion, effusion",
-              "ECG: Q wave เก่า, LVH, arrhythmia",
-              "Echocardiography: LVEF, wall motion, valve",
-              "Troponin (ACS เป็นตัวกระตุ้นไหม)",
-              "CBC, electrolyte, BUN/Cr, LFT, TSH, glucose, lipid"
-            ] }
+            {
+              "q": "การวินิจฉัยเบื้องต้นพร้อมเหตุผล และสาเหตุ/ตัวกระตุ้นที่คิดถึง",
+              "points": 5,
+              "answerKey": [
+                "Acute decompensated heart failure (biventricular, น่าจะ HFrEF)",
+                "เหตุผล left HF: orthopnea, PND, crepitation, S3; right HF: JVP สูง, ตับโต, ขาบวม",
+                "Apex เลื่อน + S3 → LV dilate (systolic dysfunction)",
+                "สาเหตุ: ischemic cardiomyopathy จาก silent/old MI (เคยเจ็บอกรุนแรง) + hypertensive heart disease",
+                "ตัวกระตุ้น: กิน NSAIDs (เก็บเกลือน้ำ), คุม BP ไม่ดี/ขาดยา",
+                "MR murmur น่าจะเป็น functional MR จาก LV dilate"
+              ]
+            },
+            {
+              "q": "จะส่งตรวจอะไร",
+              "points": 5,
+              "answerKey": [
+                "NT-proBNP/BNP",
+                "CXR: cardiomegaly, pulmonary congestion, effusion",
+                "ECG: Q wave เก่า, LVH, arrhythmia",
+                "Echocardiography: LVEF, wall motion, valve",
+                "Troponin (ACS เป็นตัวกระตุ้นไหม)",
+                "CBC, electrolyte, BUN/Cr, LFT, TSH, glucose, lipid"
+              ]
+            }
           ]
         },
         {
@@ -151,27 +405,39 @@
           "minutes": 14,
           "info": "NT-proBNP 4,800 pg/mL, troponin ปกติ, Na 131, K 4.6, Cr 1.4 mg/dL, Hb 12\nECG: sinus tachycardia, pathologic Q wave V1–V4, LVH\nCXR: CTR 0.62, cephalization, Kerley B lines, bilateral small pleural effusion\nEcho: LVEF 30%, anterior wall akinesia, LV dilate, moderate functional MR",
           "questions": [
-            { "q": "การวินิจฉัยสุดท้าย", "points": 2, "answerKey": [
-              "Acute decompensated HFrEF (LVEF 30%) จาก ischemic cardiomyopathy (old anterior MI) ร่วมกับ hypertensive heart disease",
-              "Precipitated by NSAIDs และ uncontrolled HT"
-            ] },
-            { "q": "อธิบายพยาธิสรีรวิทยาของอาการหอบ ขาบวม และผล Na ต่ำ, BNP สูง", "points": 6, "answerKey": [
-              "Old MI → กล้ามเนื้อตายเป็น scar → LV บีบตัวลด → SV/CO ลด",
-              "CO ลด → ไตรับเลือดน้อย → RAAS + sympathetic + ADH ↑ → เก็บ Na/น้ำ, vasoconstriction (afterload ↑)",
-              "Preload ↑ → LVEDP ↑ → pulmonary capillary hydrostatic pressure ↑ → น้ำเข้า interstitium/ถุงลม → หอบ, orthopnea (นอนราบเลือดไหลกลับมากขึ้น), crepitation",
-              "Pressure ย้อนไปหัวใจขวา → systemic venous pressure ↑ → JVP ↑ ตับโต edema (Starling)",
-              "BNP หลั่งจาก ventricle ที่ถูกยืด (wall stress ↑)",
-              "Na ต่ำ = dilutional hyponatremia จาก ADH ↑ เก็บน้ำมากกว่าเกลือ",
-              "NSAIDs ยับยั้ง prostaglandin ที่ขยาย afferent arteriole → เก็บเกลือน้ำ + Cr ขึ้น"
-            ] },
-            { "q": "จงสั่งการรักษา", "points": 6, "answerKey": [
-              "ท่านั่ง, O2 (target SpO2 > 90%)",
-              "IV furosemide ลดน้ำเกิน, ติดตาม urine output, น้ำหนัก, electrolyte, Cr",
-              "หยุด NSAIDs, จำกัดเกลือ/น้ำ",
-              "เมื่อ stable เริ่ม GDMT: ACEI/ARB/ARNI + beta-blocker (carvedilol/bisoprolol) + MRA (spironolactone, ระวัง K) + SGLT2 inhibitor",
-              "Secondary prevention CAD: aspirin, statin",
-              "ประเมิน ischemia/revascularization, พิจารณา ICD ถ้า EF ≤ 35% หลังรักษา 3 เดือน"
-            ] }
+            {
+              "q": "การวินิจฉัยสุดท้าย",
+              "points": 2,
+              "answerKey": [
+                "Acute decompensated HFrEF (LVEF 30%) จาก ischemic cardiomyopathy (old anterior MI) ร่วมกับ hypertensive heart disease",
+                "Precipitated by NSAIDs และ uncontrolled HT"
+              ]
+            },
+            {
+              "q": "อธิบายพยาธิสรีรวิทยาของอาการหอบ ขาบวม และผล Na ต่ำ, BNP สูง",
+              "points": 6,
+              "answerKey": [
+                "Old MI → กล้ามเนื้อตายเป็น scar → LV บีบตัวลด → SV/CO ลด",
+                "CO ลด → ไตรับเลือดน้อย → RAAS + sympathetic + ADH ↑ → เก็บ Na/น้ำ, vasoconstriction (afterload ↑)",
+                "Preload ↑ → LVEDP ↑ → pulmonary capillary hydrostatic pressure ↑ → น้ำเข้า interstitium/ถุงลม → หอบ, orthopnea (นอนราบเลือดไหลกลับมากขึ้น), crepitation",
+                "Pressure ย้อนไปหัวใจขวา → systemic venous pressure ↑ → JVP ↑ ตับโต edema (Starling)",
+                "BNP หลั่งจาก ventricle ที่ถูกยืด (wall stress ↑)",
+                "Na ต่ำ = dilutional hyponatremia จาก ADH ↑ เก็บน้ำมากกว่าเกลือ",
+                "NSAIDs ยับยั้ง prostaglandin ที่ขยาย afferent arteriole → เก็บเกลือน้ำ + Cr ขึ้น"
+              ]
+            },
+            {
+              "q": "จงสั่งการรักษา",
+              "points": 6,
+              "answerKey": [
+                "ท่านั่ง, O2 (target SpO2 > 90%)",
+                "IV furosemide ลดน้ำเกิน, ติดตาม urine output, น้ำหนัก, electrolyte, Cr",
+                "หยุด NSAIDs, จำกัดเกลือ/น้ำ",
+                "เมื่อ stable เริ่ม GDMT: ACEI/ARB/ARNI + beta-blocker (carvedilol/bisoprolol) + MRA (spironolactone, ระวัง K) + SGLT2 inhibitor",
+                "Secondary prevention CAD: aspirin, statin",
+                "ประเมิน ischemia/revascularization, พิจารณา ICD ถ้า EF ≤ 35% หลังรักษา 3 เดือน"
+              ]
+            }
           ]
         }
       ]
@@ -186,14 +452,18 @@
           "minutes": 7,
           "info": "หญิงไทยอายุ 72 ปี มาด้วยใจสั่น 1 วัน",
           "questions": [
-            { "q": "จะซักประวัติอะไรเพิ่มเติม", "points": 6, "answerKey": [
-              "ลักษณะใจสั่น: เร็ว/ช้า สม่ำเสมอไหม เริ่ม-หยุดทันทีไหม เป็นต่อเนื่องหรือเป็นพัก ๆ",
-              "อาการ unstable: เจ็บอก หอบ หน้ามืด หมดสติ",
-              "อาการ stroke/emboli: แขนขาอ่อนแรง พูดไม่ชัด",
-              "สาเหตุ: HT, โรคหัวใจ/ลิ้นหัวใจ, hyperthyroid (น้ำหนักลด ขี้ร้อน), ดื่มเหล้า, OSA, ปอด",
-              "ยา/สาร: theophylline, salbutamol, กาแฟ, ยาลดน้ำหนัก",
-              "ประวัติเลือดออก/ล้มบ่อย (ประเมินก่อนให้ anticoagulant)"
-            ] }
+            {
+              "q": "จะซักประวัติอะไรเพิ่มเติม",
+              "points": 6,
+              "answerKey": [
+                "ลักษณะใจสั่น: เร็ว/ช้า สม่ำเสมอไหม เริ่ม-หยุดทันทีไหม เป็นต่อเนื่องหรือเป็นพัก ๆ",
+                "อาการ unstable: เจ็บอก หอบ หน้ามืด หมดสติ",
+                "อาการ stroke/emboli: แขนขาอ่อนแรง พูดไม่ชัด",
+                "สาเหตุ: HT, โรคหัวใจ/ลิ้นหัวใจ, hyperthyroid (น้ำหนักลด ขี้ร้อน), ดื่มเหล้า, OSA, ปอด",
+                "ยา/สาร: theophylline, salbutamol, กาแฟ, ยาลดน้ำหนัก",
+                "ประวัติเลือดออก/ล้มบ่อย (ประเมินก่อนให้ anticoagulant)"
+              ]
+            }
           ]
         },
         {
@@ -201,13 +471,17 @@
           "minutes": 7,
           "info": "ใจสั่นเต้นแรงไม่สม่ำเสมอ เหนื่อยเล็กน้อย ไม่มีเจ็บอก ไม่หมดสติ เป็นความดันสูงและเบาหวาน น้ำหนักลด 4 kg ใน 2 เดือน ขี้ร้อน\nตรวจร่างกาย: BP 130/80, PR 136/min irregularly irregular, apical HR 150, RR 20, SpO2 97%",
           "questions": [
-            { "q": "จะตรวจร่างกายอะไรเพิ่มเติม", "points": 4, "answerKey": [
-              "Pulse deficit (apical − radial)",
-              "ตรวจไทรอยด์: คอพอก, tremor, eye signs, ผิวชื้นอุ่น",
-              "ฟังหัวใจหา murmur (MS/MR)",
-              "หา signs ของ HF (JVP, crepitation, edema)",
-              "Neuro exam หา stroke"
-            ] }
+            {
+              "q": "จะตรวจร่างกายอะไรเพิ่มเติม",
+              "points": 4,
+              "answerKey": [
+                "Pulse deficit (apical − radial)",
+                "ตรวจไทรอยด์: คอพอก, tremor, eye signs, ผิวชื้นอุ่น",
+                "ฟังหัวใจหา murmur (MS/MR)",
+                "หา signs ของ HF (JVP, crepitation, edema)",
+                "Neuro exam หา stroke"
+              ]
+            }
           ]
         },
         {
@@ -215,15 +489,19 @@
           "minutes": 10,
           "info": "Pulse deficit 14/min, ต่อมไทรอยด์โต diffuse ไม่เจ็บ, fine tremor, ไม่มี murmur, ไม่มี signs ของ HF, neuro ปกติ",
           "questions": [
-            { "q": "การวินิจฉัยเบื้องต้นพร้อมเหตุผล และจะส่งตรวจอะไร", "points": 6, "answerKey": [
-              "Atrial fibrillation with rapid ventricular response (stable) เพราะชีพจร irregularly irregular + pulse deficit",
-              "สาเหตุ/ตัวกระตุ้นที่สงสัย: hyperthyroidism (น้ำหนักลด ขี้ร้อน คอพอก tremor) + HT",
-              "ECG 12 leads ยืนยัน AF",
-              "TFT (TSH, FT4)",
-              "Electrolyte, Cr, CBC, glucose",
-              "Echocardiography: LA size, LV function, valve",
-              "คำนวณ CHA2DS2-VASc และ HAS-BLED"
-            ] }
+            {
+              "q": "การวินิจฉัยเบื้องต้นพร้อมเหตุผล และจะส่งตรวจอะไร",
+              "points": 6,
+              "answerKey": [
+                "Atrial fibrillation with rapid ventricular response (stable) เพราะชีพจร irregularly irregular + pulse deficit",
+                "สาเหตุ/ตัวกระตุ้นที่สงสัย: hyperthyroidism (น้ำหนักลด ขี้ร้อน คอพอก tremor) + HT",
+                "ECG 12 leads ยืนยัน AF",
+                "TFT (TSH, FT4)",
+                "Electrolyte, Cr, CBC, glucose",
+                "Echocardiography: LA size, LV function, valve",
+                "คำนวณ CHA2DS2-VASc และ HAS-BLED"
+              ]
+            }
           ]
         },
         {
@@ -231,19 +509,27 @@
           "minutes": 12,
           "info": "ECG: no P wave, irregular RR, narrow QRS, ventricular rate 140\nTSH < 0.01 mIU/L, FT4 3.8 ng/dL (สูง), TRAb positive\nEcho: LVEF 60%, LA 45 mm, ไม่มี valvular disease",
           "questions": [
-            { "q": "การวินิจฉัยสุดท้าย และอธิบายกลไกที่ hyperthyroid ทำให้เกิด AF และทำไม AF จึงเสี่ยง stroke", "points": 6, "answerKey": [
-              "AF with RVR secondary to Graves' disease (TRAb positive)",
-              "Thyroid hormone ↑ beta-adrenergic receptor + sensitivity ต่อ catecholamine, ลด atrial refractory period → automaticity และ re-entry ง่าย",
-              "Atrium ไม่บีบตัว → เลือดค้างใน LA appendage (stasis) → thrombus → หลุดไปอุดสมอง",
-              "Pulse deficit เพราะบาง beat ventricle เติมเลือดไม่พอจนคลำชีพจรไม่ได้"
-            ] },
-            { "q": "จงสั่งการรักษา", "points": 6, "answerKey": [
-              "Rate control: beta-blocker (propranolol ช่วยอาการ thyrotoxicosis ด้วย)",
-              "รักษา Graves: methimazole (antithyroid drug) → พิจารณา RAI/ผ่าตัดภายหลัง",
-              "Anticoagulant ตาม CHA2DS2-VASc (หญิง + อายุ ≥ 65/75 + HT + DM = สูง) → DOAC หรือ warfarin",
-              "ส่วนใหญ่กลับเป็น sinus rhythm เมื่อไทรอยด์ปกติ; ถ้า AF > 48 ชม. ต้อง anticoagulant ก่อน cardioversion",
-              "ติดตาม TFT, CBC/LFT จาก antithyroid drug"
-            ] }
+            {
+              "q": "การวินิจฉัยสุดท้าย และอธิบายกลไกที่ hyperthyroid ทำให้เกิด AF และทำไม AF จึงเสี่ยง stroke",
+              "points": 6,
+              "answerKey": [
+                "AF with RVR secondary to Graves' disease (TRAb positive)",
+                "Thyroid hormone ↑ beta-adrenergic receptor + sensitivity ต่อ catecholamine, ลด atrial refractory period → automaticity และ re-entry ง่าย",
+                "Atrium ไม่บีบตัว → เลือดค้างใน LA appendage (stasis) → thrombus → หลุดไปอุดสมอง",
+                "Pulse deficit เพราะบาง beat ventricle เติมเลือดไม่พอจนคลำชีพจรไม่ได้"
+              ]
+            },
+            {
+              "q": "จงสั่งการรักษา",
+              "points": 6,
+              "answerKey": [
+                "Rate control: beta-blocker (propranolol ช่วยอาการ thyrotoxicosis ด้วย)",
+                "รักษา Graves: methimazole (antithyroid drug) → พิจารณา RAI/ผ่าตัดภายหลัง",
+                "Anticoagulant ตาม CHA2DS2-VASc (หญิง + อายุ ≥ 65/75 + HT + DM = สูง) → DOAC หรือ warfarin",
+                "ส่วนใหญ่กลับเป็น sinus rhythm เมื่อไทรอยด์ปกติ; ถ้า AF > 48 ชม. ต้อง anticoagulant ก่อน cardioversion",
+                "ติดตาม TFT, CBC/LFT จาก antithyroid drug"
+              ]
+            }
           ]
         }
       ]
