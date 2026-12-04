@@ -4,7 +4,7 @@
   'use strict';
 
   const FB_VER = '11.6.0';
-  const CACHE_NAME = 'nle-tb-v219';
+  const CACHE_NAME = 'nle-tb-v222';
   const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const MAX_IMG_CHARS = 760000; // เผื่อให้เล็กกว่าลิมิต 1MB ของ Firestore document เสมอ
 
@@ -243,6 +243,25 @@
       if (!kwSeen.has(sig)) { kwSeen.add(sig); kw.push(item); }
     }
     out.kw = kw;
+
+    // meq: รวมประวัติการทำเคส MEQ และผล Drill สืบค้นจากทั้งสองฝั่งโดยไม่ซ้ำ (ไม่ยุ่งกับ nle.geminiKey)
+    const meqMap = new Map();
+    for (const item of [...((older.meq && older.meq.attempts) || []), ...((newer.meq && newer.meq.attempts) || [])]) {
+      if (!item || !item.id) continue;
+      const prev = meqMap.get(item.id);
+      if (!prev || (item.ts || 0) >= (prev.ts || 0)) meqMap.set(item.id, item);
+    }
+    const drillOut = Object.assign({}, (older.meq && older.meq.drills) || {});
+    for (const [did, rec] of Object.entries((newer.meq && newer.meq.drills) || {})) {
+      const prev = drillOut[did];
+      if (!prev || ((rec && rec.ts) || 0) >= ((prev && prev.ts) || 0)) drillOut[did] = rec;
+    }
+    if (meqMap.size || Object.keys(drillOut).length) {
+      out.meq = {
+        attempts: [...meqMap.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 80),
+        drills: drillOut
+      };
+    }
 
     // เก็บ plan / lastRead / geminiKey ถ้าฝั่งใหม่ยังไม่ได้ตั้ง
     out.plan = newer.plan || older.plan;

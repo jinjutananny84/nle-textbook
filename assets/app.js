@@ -2118,7 +2118,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/trail">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -2417,7 +2417,10 @@
     bone: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>',
     babie: '<circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="13" r="5.5"/><path d="M11.6 7.8c-.6 1.2.6 2.5 1.8 2 .8-.3.4-1.2-.3-.9-.6.3-.3 1.4.8 1.2M10.4 14.8q1.6 1.4 3.2 0"/><circle cx="9.8" cy="12.6" r=".85" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.6" r=".85" fill="currentColor" stroke="none"/>',
     ariel: '<path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z"/>',
-    lungs: '<path d="M12 4v6m0 0-2.5 2M12 10l2.5 2M9.5 8.5C6 8.5 4 12.5 4.5 17c.5 2.5 3.2 2.5 5 1V8.5ZM14.5 8.5c3.5 0 5.5 4 5 8.5-.5 2.5-3.2 2.5-5 1V8.5Z"/>'
+    lungs: '<path d="M12 4v6m0 0-2.5 2M12 10l2.5 2M9.5 8.5C6 8.5 4 12.5 4.5 17c.5 2.5 3.2 2.5 5 1V8.5ZM14.5 8.5c3.5 0 5.5 4 5 8.5-.5 2.5-3.2 2.5-5 1V8.5Z"/>',
+    trail: '<path d="M5 19c2-4 5-5 7-5s5-1 7-5"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="19" cy="9" r="2"/>',
+    quest: '<path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4M9.5 11.5h5M9.5 15h3.5"/><path d="m14.5 16.5 1.5 1.5 3-3"/>',
+    siren: '<path d="M7 18v-5a5 5 0 0 1 10 0v5M5 18h14v2H5ZM12 4v2M5.5 7.5l1.4 1.4M18.5 7.5l-1.4 1.4"/>'
   };
   /* ---------- ไอคอนสถาปัตยกรรมเรขาคณิตสไตล์ Monument Valley ---------- */
   const ICON_MV = {
@@ -2512,10 +2515,13 @@
     bone: '<polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5" fill="currentColor" fill-opacity=".16"/><polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5"/>',
     babie: '<circle cx="12" cy="12.5" r="8.5" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="13" r="5.4"/><path d="M11.6 7.8c-.6 1.2.6 2.5 1.8 2 .8-.3.4-1.2-.3-.9-.6.3-.3 1.4.8 1.2M10.4 14.8q1.6 1.4 3.2 0"/><circle cx="9.8" cy="12.6" r=".85" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.6" r=".85" fill="currentColor" stroke="none"/>',
     ariel: '<circle cx="12" cy="11.5" r="3.8" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z" fill="currentColor" fill-opacity=".18"/>',
-    lungs: '<polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5" fill="currentColor" fill-opacity=".16"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5" fill="currentColor" fill-opacity=".16"/><path d="M12 4v6.5m0 0-2 1.8m2-1.8 2 1.8"/><polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5"/>'
+    lungs: '<polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5" fill="currentColor" fill-opacity=".16"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5" fill="currentColor" fill-opacity=".16"/><path d="M12 4v6.5m0 0-2 1.8m2-1.8 2 1.8"/><polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5"/>',
+    trail: '<polygon points="5,17 7,19 5,21 3,19" fill="currentColor" fill-opacity=".18"/><polygon points="12,12 14,14 12,16 10,14" fill="currentColor" fill-opacity=".18"/><polygon points="19,7 21,9 19,11 17,9" fill="currentColor" fill-opacity=".18"/><path d="M6.5 17.5 10.5 14.5M13.5 12.5 17.5 9.5"/>',
+    quest: '<polygon points="6,3 15,3 19,7 19,21 6,21" fill="currentColor" fill-opacity=".12"/><polygon points="6,3 15,3 19,7 19,21 6,21"/><path d="M15 3v4h4M9.5 11.5h5M9.5 15.5h3.5"/>',
+    siren: '<polygon points="12,5 17.5,12 17.5,18 6.5,18 6.5,12" fill="currentColor" fill-opacity=".16"/><polygon points="12,5 17.5,12 17.5,18 6.5,18 6.5,12"/><path d="M4.5 18h15M12 2.5V5M5 7l2 1.5M19 7l-2 1.5"/>'
   };
   const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '🦴': 'bone', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👥': 'users', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
-  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '🫁': 'lungs', '👆': 'tap', '👶': 'babie', '🐚': 'ariel' };
+  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '🫁': 'lungs', '👆': 'tap', '👶': 'babie', '🐚': 'ariel', '🧭': 'trail', '📜': 'quest', '🚨': 'siren' };
   const EMO = Object.assign({}, EMO_BASE, EMO_EXTRA);
   const EMO_BASE_RE = new RegExp(`(${Object.keys(EMO_BASE).join('|')})\\ufe0f?`, 'gu');
   const EMO_ALL_RE = new RegExp(`(${Object.keys(EMO).join('|')})\\ufe0f?`, 'gu');
@@ -3503,7 +3509,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v219</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v222</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5686,6 +5692,30 @@
         }
         return;
       }
+      if (parts[0] === 'trail' || parts[0] === 'meq' || parts[0] === '12') {
+        if (!draftOn('meqTrail')) { location.hash = '#/'; return; }
+        renderSidebar();
+        document.title = '12 — nannie compre website';
+        if (window.MEQ_TRAIL_VIEW && window.MEQ_TRAIL_VIEW.renderMeqHubPage) {
+          const sub = (parts[1] || '').toLowerCase();
+          const initialTab = parts[0] === 'meq'
+            ? (sub === 'guide' ? 'guide' : sub === 'drill' ? 'drill' : 'quest')
+            : 'trail';
+          window.MEQ_TRAIL_VIEW.renderMeqHubPage(view, {
+            initialTab,
+            state: S,
+            save,
+            focusSys: params.get('sys') || '',
+            focusId: params.get('id') || '',
+            focusCaseId: params.get('case') || '',
+            mode: params.get('mode') || '',
+            onOpenDrug: id => openPokedrugDrug(id)
+          });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด 12…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'numbers') return vNumbers(params);
       if (parts[0] === 'flows') return vFlows(params);
       if (parts[0] === 'drugs') return vDrugs(parts[1], params);
@@ -5793,6 +5823,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'meqTrail',
+      title: '12 — Search × Approach (ตามรอยอาการ B3–B10 + Mock Test 3 ด่าน + สรุปสืบค้น + Drill + Gemini ตรวจ)',
+      area: 'เมนู 12 (#/trail · #/meq · #/meq/guide · #/meq/drill) บน Topbar, Sidebar และแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: '4 แท็บในปุ่มเดียวสำหรับสอบ PLO 12.2: ① ตามรอยอาการ B3–B10 (บันได 6 ด่าน + ตัวละคร Bauhaus + ห่วงโซ่ Patho) ② Mock Test 3 ด่านแนวใหม่ (Search 3m / Lab 3m ตาราง Flag สี / Paper 9m Abstract+DOI) + แท็บ Approach 4 Parts 24 เคส + ปุ่ม "ให้ Gemini ตรวจ" ③ สรุปการสืบค้น (การ์ดพับได้ + ตารางสัญลักษณ์ PubMed + ปุ่มคัดลอก) ④ Drill สืบค้น (choice & write + Gemini ตรวจ)',
+      added: 'v220 · v221 · v222'
+    },
     {
       key: 'ariel',
       title: 'Ariel — แผนที่ปรสิตวิทยาการแพทย์ (34 เชื้อครบ 14 กล่อง + X-Ray อวัยวะ + ตารางสรุปแยก Parasite)',
@@ -6243,6 +6280,8 @@
     if (dzBtn) dzBtn.hidden = !draftOn('defizuzy');
     const svBtn = $('#survivalBtn');
     if (svBtn) svBtn.hidden = !draftOn('survivalMode');
+    const mtBtn = $('#meqTrailBtn');
+    if (mtBtn) mtBtn.hidden = !draftOn('meqTrail');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }
@@ -6408,6 +6447,15 @@
         <button type="button" class="btn" id="owCheerPreview">🫀 ดูตัวอย่างป๊อปอัปให้กำลังใจ</button>
       </div>
       ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
+      <div class="owner-rules" style="margin-bottom:14px">
+        <h3>✨ Gemini API Key สำหรับตรวจคำตอบ MEQ (เก็บเฉพาะเครื่องนี้)</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">เก็บไว้เฉพาะใน <code>localStorage['nle.geminiKey']</code> ของเครื่องนี้เท่านั้น <b>ไม่ซิงค์ขึ้น Cloud / Firestore</b> — เมื่อตั้งค่าแล้ว ปุ่ม <b>"ให้ Gemini ตรวจ"</b> จะโผล่ในหน้าตรวจคำตอบของ <b>12 (Mock Test &amp; Write Drill)</b></p>
+        <div class="owner-bar" style="margin:0">
+          <input id="owMeqGemKey" type="password" placeholder="AIza..." value="${esc(window.MEQ_GEMINI ? window.MEQ_GEMINI.getKey() : '')}" style="flex:1;min-width:210px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px">
+          <button type="button" class="btn primary" id="owMeqGemSave">💾 บันทึก Key</button>
+          <button type="button" class="btn" id="owMeqGemDel">🗑️ ลบ Key</button>
+        </div>
+      </div>
       ${needRules ? `<div class="owner-rules">
         <h3>⚙️ ตั้งค่าสิทธิ์ Firestore ครั้งแรก (ทำครั้งเดียว 15 วินาที)</h3>
         <p>เพื่อให้ปุ่ม <b>Publish ให้เพื่อนใช้เลย</b> อัปเดตให้เพื่อนทุกคนได้ทันที กรุณานำ Rules ด้านล่างไปวางใน Firebase Console → Firestore Database → Rules แล้วกด <b>Publish</b>:</p>
@@ -6427,6 +6475,19 @@
       <div class="owner-list">
         ${pubList.length ? owSorted(pubList).map(itemHtml).join('') : '<p class="empty">ยังไม่มีฟีเจอร์ที่ Publish</p>'}
       </div>`;
+    const owGemSave = $('#owMeqGemSave', view);
+    if (owGemSave && window.MEQ_GEMINI) owGemSave.onclick = () => {
+      const val = ($('#owMeqGemKey', view).value || '').trim();
+      window.MEQ_GEMINI.setKey(val);
+      toast(val ? 'บันทึก Gemini Key เฉพาะเครื่องนี้แล้ว' : 'ลบ Gemini Key แล้ว');
+    };
+    const owGemDel = $('#owMeqGemDel', view);
+    if (owGemDel && window.MEQ_GEMINI) owGemDel.onclick = () => {
+      window.MEQ_GEMINI.setKey('');
+      const inp = $('#owMeqGemKey', view);
+      if (inp) inp.value = '';
+      toast('ลบ Gemini Key ออกจากเครื่องนี้แล้ว');
+    };
     view.querySelectorAll('[data-ow-sort]').forEach(b => b.onclick = () => {
       try { localStorage.setItem('nle-owner-sort', b.dataset.owSort); } catch (_) {}
       vOwner();
@@ -10409,7 +10470,8 @@
     ten: { label: 'TEN', flag: 'ten', full: '#/ten' },
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
-    defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' }
+    defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' },
+    trail: { label: '12', flag: 'meqTrail', full: '#/trail' }
   };
   const spEl = document.createElement('aside');
   spEl.className = 'study-panel';
@@ -10429,6 +10491,7 @@
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
         <button type="button" class="sp-tab" data-sp-kind="defizuzy">Defizuzy</button>
+        <button type="button" class="sp-tab" data-sp-kind="trail">12</button>
       </div>
       <div class="study-panel-acts">
         <button type="button" class="sp-act" id="spFull" title="เปิดเต็มหน้า">⤢</button>
@@ -10453,6 +10516,7 @@
       : p === 'babie' ? 'babie'
       : p === 'ariel' ? 'ariel'
       : p === 'defizuzy' ? 'defizuzy'
+      : p === 'trail' || p === 'meq' || p === '12' ? 'trail'
       : '';
   };
   const spKindOk = k => !!SP_KINDS[k] && draftOn(SP_KINDS[k].flag);
@@ -10593,6 +10657,16 @@
         persistKey: pk,
         hoverCard: draftOn('dzHoverCard'),
         onOpenPatient: id => openDoctorCard(id)
+      });
+    } else if (kind === 'trail') {
+      if (!window.MEQ_TRAIL_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด 12…</p>'; return; }
+      window.MEQ_TRAIL_VIEW.renderMeqHubPage(spBody, {
+        state: S,
+        save,
+        focusId: targetId || '',
+        persistKey: pk,
+        isPanel: true,
+        onOpenDrug: id => openPokedrugDrug(id)
       });
     } else {
       spBody.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
@@ -10950,7 +11024,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy'], ['#meqTrailBtn', 'trail']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
