@@ -10535,21 +10535,12 @@
     pop.hidden = !_ctmOutfitOpen;
     if (!_ctmOutfitOpen) return;
     const curOid = S.coupleOutfit || 'default';
-    const pr = _chTreeCur ? chReadProgress(_chTreeCur) : { done: 0, total: 0, pct: 0 };
-    const chLabel = _chTreeCur ? `${esc(_chTreeCur.title)} · ${pr.done}/${pr.total} (${pr.pct}%)` : '';
-    pop.innerHTML = `
-      <div class="ctm-pop-hd"><span>💖 เปลี่ยนชุดคู่เดิน</span><button type="button" class="ctm-pop-x" id="ctmPopClose">×</button></div>
-      ${chLabel ? `<div class="ctm-pop-sub">${chLabel}</div>` : ''}
-      <div class="ctm-pop-grid">
+    pop.innerHTML = `<div class="ctm-pop-grid">
         ${COUPLE_OUTFITS.map(o => `
-          <button type="button" class="ctm-pop-card${curOid === o.id ? ' on' : ''}" data-oid="${o.id}">
+          <button type="button" class="ctm-pop-card${curOid === o.id ? ' on' : ''}" data-oid="${o.id}" title="${esc(o.name)}">
             <div class="ctm-pop-art">${coupleHeartSVG(o.id, 72, 'pv-' + o.id)}</div>
-            <b>${esc(o.name.split(' · ')[0])}</b>
-            <small>${esc(o.sub)}</small>
           </button>`).join('')}
       </div>`;
-    const cl = $('#ctmPopClose', pop);
-    if (cl) cl.onclick = () => { _ctmOutfitOpen = false; pop.hidden = true; };
     pop.querySelectorAll('.ctm-pop-card').forEach(b => {
       b.onclick = () => {
         S.coupleOutfit = b.dataset.oid;
