@@ -1,0 +1,328 @@
+{
+  "system": "b7",
+  "systemName": "B7 ระบบหัวใจและหลอดเลือด",
+  "trails": [
+    {
+      "id": "b7-chest-pain",
+      "title": "เจ็บหน้าอก",
+      "titleEn": "Chest pain",
+      "character": { "name": "น้องหัวใจแน่น", "concept": "หัวใจถือก้อนหินกดทับหน้าอก ข้าง ๆ มีเงา 4 ตัวร้ายที่ห้ามพลาด (MI, Dissection, PE, Tension pneumothorax)" },
+      "opening": "ชายอายุ 58 ปี เป็นเบาหวาน ความดันสูง สูบบุหรี่ มาด้วยเจ็บแน่นหน้าอกตรงกลาง 40 นาที",
+      "history": [
+        "OPQRST: เริ่มเมื่อไร ตอนออกแรงหรือพัก ลักษณะแน่นทับ/แหลม/ฉีก ร้าวไปไหน (กราม แขนซ้าย หลัง) นานกี่นาที",
+        "อาการร่วม: เหงื่อแตก ใจสั่น หอบ คลื่นไส้ เป็นลม",
+        "ปัจจัยที่ทำให้ดีขึ้น/แย่ลง: พักหรือ NTG แล้วหาย · หายใจลึก/เปลี่ยนท่าแล้วเจ็บ (pleuritic/positional) · กดแล้วเจ็บ",
+        "Risk factor หลอดเลือด: DM, HT, DLP, สูบบุหรี่, ประวัติครอบครัว premature CAD, ใช้โคเคน",
+        "ประวัติที่ชี้โรคอื่น: นอนติดเตียง/เดินทางไกล/ยาคุม (PE) · Marfan/HT คุมไม่ได้ (dissection) · ไข้หวัดนำมาก่อน (pericarditis/myocarditis) · แสบร้อนหลังอาหาร (GERD)"
+      ],
+      "pe": [
+        "Vital signs + วัด BP และคลำชีพจร 2 แขนเทียบกัน",
+        "ดูเหงื่อ ซีด JVP ฟังเสียงปอด crepitation",
+        "ฟังหัวใจ: murmur ใหม่ (MR จาก papillary rupture, AR จาก dissection), S3, pericardial friction rub",
+        "ตรวจขา: บวมข้างเดียว (DVT → PE)",
+        "ตรวจทรวงอก: trachea deviation, ลมรั่ว (tension pneumothorax), กดเจ็บผนังอก"
+      ],
+      "redFlags": [
+        { "sign": "เจ็บแน่นตอนพัก > 20 นาที หรือเหงื่อแตก", "think": "ACS" },
+        { "sign": "เจ็บฉีกร้าวทะลุหลัง + BP สองแขนต่างกัน > 20 mmHg", "think": "Aortic dissection" },
+        { "sign": "หอบเหนื่อยเฉียบพลัน + HR เร็ว + SpO2 ต่ำ + ขาบวมข้างเดียว", "think": "Pulmonary embolism" },
+        { "sign": "BP ต่ำ + JVP โป่ง + เสียงหัวใจเบา", "think": "Cardiac tamponade" },
+        { "sign": "Trachea เบี้ยว + เสียงหายใจหายข้างเดียว + BP ต่ำ", "think": "Tension pneumothorax" },
+        { "sign": "อาเจียนแรงแล้วเจ็บอก + subcutaneous emphysema", "think": "Esophageal rupture (Boerhaave)" }
+      ],
+      "emergencies": [
+        { "dx": "STEMI", "clue": "ST elevation ≥ 2 leads ติดกัน หรือ new LBBB", "action": "Aspirin เคี้ยว + P2Y12 inhibitor + anticoagulant · Primary PCI ภายใน 90 นาที (หรือ fibrinolysis ภายใน 30 นาทีถ้า PCI ไม่ได้)" },
+        { "dx": "Aortic dissection", "clue": "tearing pain ร้าวหลัง, BP 2 แขนต่าง, AR murmur, wide mediastinum", "action": "คุม HR < 60 และ SBP 100–120 ด้วย IV beta-blocker ก่อน vasodilator · CT angiography · ห้ามให้ fibrinolytic/anticoagulant" },
+        { "dx": "Massive PE", "clue": "shock + RV strain (S1Q3T3, RV dilate)", "action": "O2, anticoagulant, systemic thrombolysis ถ้า hemodynamic ไม่คงที่" },
+        { "dx": "Cardiac tamponade", "clue": "Beck triad (hypotension, JVP ↑, muffled heart sound) + pulsus paradoxus", "action": "Pericardiocentesis" },
+        { "dx": "Tension pneumothorax", "clue": "trachea เบี้ยวไปฝั่งตรงข้าม + hyperresonance", "action": "Needle decompression ทันที ไม่ต้องรอ CXR แล้วใส่ ICD" }
+      ],
+      "ddx": [
+        {
+          "dx": "Acute coronary syndrome (STEMI / NSTEMI / UA)",
+          "ruleIn": ["แน่นทับ substernal ร้าวกราม/แขนซ้าย", "เจ็บตอนพัก > 20 นาที หรือ crescendo", "เหงื่อแตก คลื่นไส้", "มี risk factor หลายข้อ"],
+          "ruleOut": ["เจ็บแหลมตรงจุด กดแล้วเจ็บ", "เจ็บสั้นเป็นวินาที", "เปลี่ยนเมื่อหายใจหรือเปลี่ยนท่า"],
+          "tests": ["ECG 12 leads ภายใน 10 นาที (ทำซ้ำทุก 15–30 นาทีถ้ายังเจ็บ)", "hs-Troponin 0 และ 1–3 ชม.", "CBC, electrolyte, Cr, lipid, glucose", "Echo: regional wall motion abnormality"],
+          "keyFinding": "STEMI = ST↑ + troponin ↑ · NSTEMI = ไม่มี ST↑ แต่ troponin ↑ · UA = troponin ปกติ",
+          "patho": ["Atherosclerotic plaque (fibrous cap บาง, lipid core ใหญ่)", "Plaque rupture → collagen โผล่ → platelet adhesion/aggregation + coagulation", "Thrombus อุดหลอดเลือด coronary (สนิท = STEMI / ไม่สนิท = NSTE-ACS)", "กล้ามเนื้อหัวใจขาดเลือด → anaerobic metabolism → lactate กระตุ้นปลายประสาทปวด", "เซลล์ตาย → troponin รั่วออกจากเซลล์ → ตรวจพบในเลือด"],
+          "labWhy": "Troponin เป็นโปรตีนในกล้ามเนื้อหัวใจโดยเฉพาะ จะขึ้นเมื่อเซลล์ตายเท่านั้น จึงแยก NSTEMI ออกจาก UA ได้ · ST elevation เกิดจาก injury current ของกล้ามเนื้อที่ขาดเลือดเต็มความหนา (transmural)",
+          "tx": ["MONA-B ตามข้อบ่งชี้: O2 ถ้า SpO2 < 90%, Aspirin 300 mg เคี้ยว, NTG SL (ห้ามถ้า RV infarct/BP ต่ำ/ใช้ PDE5-i), Morphine ถ้ายังปวด", "Dual antiplatelet (Aspirin + Clopidogrel/Ticagrelor) + Heparin/Enoxaparin", "STEMI: primary PCI หรือ fibrinolysis (streptokinase/tenecteplase)", "หลังจากนั้น: beta-blocker, ACEI/ARB, high-intensity statin, เลิกบุหรี่"],
+          "drugs": ["cns-opioids"],
+          "refs": ["b7/18", "b7/19", "b7/20", "b7/15"]
+        },
+        {
+          "dx": "Aortic dissection",
+          "ruleIn": ["เจ็บฉีกรุนแรงทันทีร้าวทะลุหลัง", "HT คุมไม่ดี, Marfan, bicuspid AV", "BP/pulse 2 แขนต่าง", "diastolic murmur (AR)"],
+          "ruleOut": ["ค่อย ๆ เจ็บมากขึ้น", "BP 2 แขนเท่ากันและ CXR mediastinum ปกติ (ไม่ตัดได้ 100%)"],
+          "tests": ["CT angiography (เลือกถ้า hemodynamic stable)", "TEE ถ้าไม่ stable", "CXR: wide mediastinum"],
+          "keyFinding": "Intimal flap แบ่ง true/false lumen บน CTA",
+          "patho": ["HT เรื้อรัง / cystic medial degeneration ทำให้ media อ่อน", "Intima ฉีก → เลือดแทรกเข้าชั้น media", "False lumen ลามตามแนวยาว", "ลามไปปิดแขนง (subclavian → pulse ต่าง, coronary → MI, carotid → stroke) หรือย้อนไป aortic root (AR, tamponade)"],
+          "labWhy": "ถ้า dissection ลามไปปิด RCA ECG อาจเหมือน inferior STEMI จึงต้องถามประวัติให้ดีก่อนให้ยาละลายลิ่มเลือด",
+          "tx": ["Stanford A (ascending) → ผ่าตัดด่วน", "Stanford B → คุม BP/HR ด้วย IV beta-blocker (esmolol/labetalol)", "ห้าม thrombolytic"],
+          "drugs": [],
+          "refs": ["b7/29"]
+        },
+        {
+          "dx": "Pulmonary embolism",
+          "ruleIn": ["หอบเฉียบพลัน + pleuritic chest pain", "tachycardia, SpO2 ต่ำ", "risk: นอนนาน, หลังผ่าตัด, มะเร็ง, ตั้งครรภ์, ยาคุม", "ขาบวมข้างเดียว"],
+          "ruleOut": ["Wells score ต่ำ + D-dimer ปกติ"],
+          "tests": ["Wells score → D-dimer (ถ้า probability ต่ำ)", "CT pulmonary angiography", "ECG: sinus tachycardia (พบบ่อยสุด), S1Q3T3", "ABG: hypoxemia, respiratory alkalosis, A–a gradient กว้าง"],
+          "keyFinding": "Filling defect ใน pulmonary artery บน CTPA",
+          "patho": ["Virchow triad: stasis + endothelial injury + hypercoagulability", "DVT ที่ขาหลุดลอยไปอุด pulmonary artery", "Dead space ↑ (V/Q สูง) + ปล่อย mediator → bronchoconstriction และ shunt → hypoxemia", "Afterload RV เพิ่มเฉียบพลัน → RV dilate → RV failure/shock"],
+          "labWhy": "Hypoxemia ทำให้หายใจเร็ว → PaCO2 ต่ำ (respiratory alkalosis) · A–a gradient กว้างเพราะ V/Q mismatch ไม่ใช่ hypoventilation",
+          "tx": ["Anticoagulant: heparin/LMWH → warfarin หรือ DOAC อย่างน้อย 3 เดือน", "Massive PE: thrombolysis", "ห้ามใช้ anticoagulant ได้ → IVC filter"],
+          "drugs": [],
+          "refs": ["b7/30", "b6/20"]
+        },
+        {
+          "dx": "Acute pericarditis",
+          "ruleIn": ["เจ็บแหลม ดีขึ้นเมื่อนั่งโน้มตัวไปข้างหน้า แย่ลงเมื่อนอนราบ", "มีไข้หวัดนำมาก่อน หรือหลัง MI/uremia/SLE", "pericardial friction rub"],
+          "ruleOut": ["เจ็บแน่นตอนออกแรงไม่ขึ้นกับท่า", "ST↑ เฉพาะ territory เดียวพร้อม reciprocal ST↓"],
+          "tests": ["ECG: diffuse concave ST↑ + PR depression", "Echo: effusion", "CRP/ESR, troponin (ขึ้นได้ถ้ามี myocarditis)"],
+          "keyFinding": "Diffuse ST↑ ทุก lead (ยกเว้น aVR) + PR depression",
+          "patho": ["Virus/autoimmune/uremia ทำให้ pericardium อักเสบ", "เยื่อหุ้มหัวใจ 2 ชั้นที่อักเสบเสียดสีกัน → friction rub", "อักเสบคลุมผิวหัวใจทั้งหมด → ST↑ ทุก lead ไม่เป็นตาม territory หลอดเลือด", "สร้างน้ำเพิ่ม → effusion → tamponade ได้"],
+          "labWhy": "PR depression เกิดจาก atrial injury current · ST↑ แบบ diffuse เพราะไม่ใช่การอุดหลอดเลือดเส้นเดียว",
+          "tx": ["NSAIDs (ibuprofen/aspirin) + colchicine 3 เดือน (ลดการเป็นซ้ำ)", "Post-MI pericarditis ใช้ aspirin (เลี่ยง NSAID อื่น)", "Tamponade → pericardiocentesis"],
+          "drugs": ["msk-colchicine", "cns-nsaids"],
+          "refs": ["b7/23"]
+        },
+        {
+          "dx": "Stable angina (Chronic coronary syndrome)",
+          "ruleIn": ["เจ็บแน่นตอนออกแรง หายเมื่อพักหรือ NTG ภายใน 5 นาที", "รูปแบบเดิมมานาน"],
+          "ruleOut": ["เจ็บตอนพัก ถี่ขึ้น แรงขึ้น (= UA)"],
+          "tests": ["ECG ตอนพัก (มักปกติ)", "Exercise stress test / stress imaging", "Coronary angiography ถ้าความเสี่ยงสูง"],
+          "keyFinding": "ST depression ระหว่าง exercise stress test",
+          "patho": ["Plaque ตีบคงที่ > 70%", "ตอนพักเลือดพอ แต่ออกแรง O2 demand ↑ (HR × contractility × wall tension)", "Supply–demand mismatch → subendocardial ischemia → ST depression"],
+          "labWhy": "Subendocardium ขาดเลือดก่อนเพราะอยู่ไกลจาก epicardial coronary และถูกบีบมากที่สุดช่วง systole",
+          "tx": ["NTG SL ตอนเจ็บ", "Beta-blocker / CCB ลด O2 demand", "Aspirin + statin + คุม risk factor", "Revascularization ถ้ายาไม่ได้ผล"],
+          "drugs": [],
+          "refs": ["b7/16", "b7/20"]
+        },
+        {
+          "dx": "GERD / Musculoskeletal chest pain",
+          "ruleIn": ["แสบร้อนหลังอาหาร เปรี้ยวขึ้นคอ ดีขึ้นด้วยยาลดกรด (GERD)", "กดแล้วเจ็บตรงจุด เจ็บตามท่าทาง (costochondritis)"],
+          "ruleOut": ["ต้องตัด ACS ด้วย ECG + troponin ก่อนเสมอ"],
+          "tests": ["ECG + troponin ปกติ", "ลองยา PPI (GERD)"],
+          "keyFinding": "เป็นการวินิจฉัยหลังตัดโรคอันตรายแล้ว",
+          "patho": ["GERD: LES หย่อน → กรดย้อนกัดเยื่อบุหลอดอาหาร", "Costochondritis: อักเสบรอยต่อกระดูกอ่อนซี่โครง"],
+          "labWhy": "",
+          "tx": ["GERD: PPI + ปรับพฤติกรรม", "MSK: NSAIDs/paracetamol"],
+          "drugs": ["gi-ppi", "cns-nsaids"],
+          "refs": ["b8/12"]
+        }
+      ],
+      "workup": [
+        { "test": "ECG 12 leads", "when": "ทุกรายภายใน 10 นาที", "result": "ST↑ ตาม territory = STEMI · diffuse ST↑ + PR↓ = pericarditis · S1Q3T3/sinus tachy = PE · ST↓ = ischemia" },
+        { "test": "hs-Troponin (0, 1–3 ชม.)", "when": "สงสัย ACS", "result": "ขึ้น = myocardial injury (NSTEMI/STEMI/myocarditis) · ขึ้นเร็วสุดคือ myoglobin แต่ไม่จำเพาะ" },
+        { "test": "CXR", "when": "ทุกรายที่ไม่ใช่ STEMI ชัด", "result": "wide mediastinum = dissection · pneumothorax · pulmonary edema · free air ใต้กะบังลม" },
+        { "test": "Echocardiography", "when": "สงสัย tamponade/RWMA/RV strain", "result": "effusion + RV diastolic collapse = tamponade · RV dilate = PE" },
+        { "test": "CT angiography", "when": "สงสัย dissection หรือ PE", "result": "intimal flap / filling defect" }
+      ],
+      "examTips": [
+        "MEQ ชอบให้เขียน DDx ของ chest pain อย่างน้อย 4 โรคที่ห้ามพลาด: ACS, aortic dissection, PE, tension pneumothorax (+ tamponade, esophageal rupture)",
+        "เขียนเหตุผลของ DDx ทุกตัว เช่น 'คิดถึง dissection เพราะเจ็บฉีกร้าวหลังและ BP สองแขนต่างกัน'",
+        "การรักษา STEMI ต้องเขียนเวลาด้วย: door-to-balloon < 90 นาที, door-to-needle < 30 นาที"
+      ]
+    },
+    {
+      "id": "b7-dyspnea-edema",
+      "title": "เหนื่อยหอบ นอนราบไม่ได้ ขาบวม",
+      "titleEn": "Dyspnea + orthopnea + edema (Heart failure)",
+      "character": { "name": "น้องปั๊มล้า", "concept": "หัวใจเป็นปั๊มน้ำที่เหนื่อยหอบ น้ำล้นท่อย้อนไปท่วมปอด (ซ้าย) และท่วมขา/ตับ (ขวา)" },
+      "opening": "หญิงอายุ 65 ปี มาด้วยเหนื่อยง่ายขึ้นเรื่อย ๆ 2 สัปดาห์ ต้องนอนหนุนหมอน 3 ใบ ขาบวมทั้งสองข้าง",
+      "history": [
+        "ระดับความเหนื่อย (NYHA class): ออกแรงมาก/ปานกลาง/น้อย/ตอนพัก",
+        "Orthopnea, paroxysmal nocturnal dyspnea (PND), ไอตอนกลางคืน",
+        "บวม: บวมกดบุ๋มไหม เป็นสองข้างไหม บวมตอนเย็น น้ำหนักขึ้นเร็ว",
+        "หาสาเหตุ: เคย MI/เจ็บอก, HT, ลิ้นหัวใจ/ไข้รูมาติก, ดื่มเหล้า, ไทรอยด์, เคมีบำบัด (anthracycline)",
+        "หาตัวกระตุ้น (FAILURE): ขาดยา, กินเค็ม, arrhythmia (AF), ischemia, infection, ยา NSAID/CCB/TZD, ไต",
+        "แยกสาเหตุบวมอื่น: ปัสสาวะเป็นฟอง (nephrotic), ตาเหลืองท้องโต (cirrhosis), กิน CCB"
+      ],
+      "pe": [
+        "Vital signs, SpO2, น้ำหนักตัว",
+        "JVP สูง, hepatojugular reflux",
+        "ฟังหัวใจ: S3 gallop, murmur (MR/AS), displaced apex beat",
+        "ฟังปอด: fine crepitation ทั้งสองข้าง, pleural effusion",
+        "ตับโต, ascites, pitting edema"
+      ],
+      "redFlags": [
+        { "sign": "หอบตอนพัก SpO2 < 90% เสมหะฟองสีชมพู", "think": "Acute pulmonary edema" },
+        { "sign": "BP ต่ำ ปลายมือเท้าเย็น ปัสสาวะออกน้อย ซึม", "think": "Cardiogenic shock" },
+        { "sign": "เจ็บอกร่วมด้วย", "think": "ACS เป็นสาเหตุ" },
+        { "sign": "ใจสั่นไม่สม่ำเสมอ HR > 120", "think": "AF with RVR กระตุ้น HF" }
+      ],
+      "emergencies": [
+        { "dx": "Acute cardiogenic pulmonary edema", "clue": "หอบมาก, crepitation ทั่วปอด, CXR bat-wing", "action": "นั่งตัวตรง, O2/NIV (CPAP), IV furosemide, NTG ถ้า BP ไม่ต่ำ" },
+        { "dx": "Cardiogenic shock", "clue": "SBP < 90, cold & wet, lactate สูง", "action": "Inotrope (dobutamine) ± vasopressor (norepinephrine), หาสาเหตุ (MI → PCI)" }
+      ],
+      "ddx": [
+        {
+          "dx": "Heart failure with reduced EF (HFrEF)",
+          "ruleIn": ["Orthopnea/PND", "JVP ↑, S3, crepitation, edema", "เคย MI หรือ dilated cardiomyopathy", "apex เลื่อนออกด้านข้าง"],
+          "ruleOut": ["BNP/NT-proBNP ปกติ (ตัด HF ได้ดี)"],
+          "tests": ["NT-proBNP/BNP", "CXR: cardiomegaly, cephalization, Kerley B lines, effusion", "Echo: LVEF ≤ 40%", "ECG: Q wave เก่า, LVH, AF", "Cr, electrolyte, TSH, CBC"],
+          "keyFinding": "Echo LVEF ≤ 40% + BNP สูง",
+          "patho": ["กล้ามเนื้อหัวใจเสีย (MI, cardiomyopathy) → บีบตัวลด → SV/CO ลด", "ไตรับเลือดน้อย → RAAS + sympathetic ทำงาน → เก็บเกลือน้ำ, vasoconstriction", "Preload ↑ → LVEDP ↑ → pulmonary venous pressure ↑ → น้ำซึมเข้าถุงลม (pulmonary edema)", "Right-sided: venous pressure ↑ → JVP ↑, ตับโต, ขาบวม", "Neurohormone ทำให้ remodeling แย่ลงเรื่อย ๆ (vicious cycle)"],
+          "labWhy": "BNP หลั่งจาก ventricle ที่ถูกยืด (wall stress) จึงสูงใน HF · Na ต่ำได้จาก ADH ↑ (dilutional) · Cr ขึ้นจาก cardiorenal",
+          "tx": ["ลดน้ำเกิน: loop diuretic (furosemide)", "ยาที่ลดอัตราตาย (4 เสาหลัก): ACEI/ARB/ARNI + beta-blocker (carvedilol, bisoprolol, metoprolol succinate) + MRA (spironolactone) + SGLT2-i", "จำกัดเกลือ, ชั่งน้ำหนักทุกวัน", "เลี่ยง NSAIDs, non-DHP CCB, TZD"],
+          "drugs": ["endo-dm"],
+          "refs": ["b7/21", "b7/22", "b7/28"]
+        },
+        {
+          "dx": "HF with preserved EF (HFpEF)",
+          "ruleIn": ["ผู้สูงอายุ HT นาน อ้วน DM", "S4, LVH บน ECG"],
+          "ruleOut": ["EF ลดลง"],
+          "tests": ["Echo: EF ≥ 50% + diastolic dysfunction + LVH/LA โต", "BNP"],
+          "keyFinding": "EF ปกติแต่ LV แข็ง เติมเลือดไม่ได้",
+          "patho": ["HT นาน → concentric LVH → ventricle แข็ง (compliance ลด)", "เติมเลือดช่วง diastole ได้น้อย → ต้องใช้ความดันสูง → LA/pulmonary pressure ↑"],
+          "labWhy": "S4 เกิดจาก atrium บีบเลือดเข้าหา ventricle ที่แข็ง",
+          "tx": ["Diuretic คุมน้ำ", "คุม BP, HR, AF", "SGLT2-i"],
+          "drugs": [],
+          "refs": ["b7/21", "b7/26"]
+        },
+        {
+          "dx": "Valvular heart disease (AS / MR / MS)",
+          "ruleIn": ["มี murmur", "AS: angina-syncope-dyspnea ผู้สูงอายุ, ejection systolic murmur ร้าวคอ", "MS: ไข้รูมาติกตอนเด็ก, AF, opening snap + diastolic rumble"],
+          "ruleOut": ["ไม่มี murmur และ echo ลิ้นปกติ"],
+          "tests": ["Echo", "ECG (LA enlargement/AF ใน MS)", "CXR"],
+          "keyFinding": "Echo เห็นลิ้นตีบ/รั่ว",
+          "patho": ["AS: afterload ↑ → LVH → ไม่พอ → HF", "MS: เลือดค้างใน LA → LA โต → pulmonary congestion + AF", "MR: volume overload → LV dilate"],
+          "labWhy": "",
+          "tx": ["Diuretic, คุม HR", "ผ่าตัดเปลี่ยนลิ้น/TAVI เมื่อมีอาการ", "MS ที่มี AF → anticoagulant (warfarin)"],
+          "drugs": [],
+          "refs": ["b7/24", "b7/25"]
+        },
+        {
+          "dx": "สาเหตุบวมที่ไม่ใช่หัวใจ: Nephrotic syndrome / Cirrhosis",
+          "ruleIn": ["Nephrotic: ปัสสาวะฟอง, บวมรอบตาตอนเช้า, albumin ต่ำ, proteinuria > 3.5 g/d", "Cirrhosis: ดื่มเหล้า/HBV, ดีซ่าน, ascites, spider nevi"],
+          "ruleOut": ["JVP ไม่สูง (ใน HF มักสูง)"],
+          "tests": ["UA + UPCR, albumin, lipid", "LFT, albumin, INR, U/S ตับ"],
+          "keyFinding": "JVP ปกติ + albumin ต่ำ",
+          "patho": ["Albumin ต่ำ → oncotic pressure ↓ → น้ำออกนอกหลอดเลือด (Starling)"],
+          "labWhy": "",
+          "tx": ["รักษาตามสาเหตุ"],
+          "drugs": [],
+          "refs": ["b9/18", "b8/29", "b7/31"]
+        }
+      ],
+      "workup": [
+        { "test": "NT-proBNP / BNP", "when": "แยกหอบจาก HF vs ปอด", "result": "ปกติ = ตัด HF ได้ · สูง = HF (สูงได้ใน CKD, ผู้สูงอายุ)" },
+        { "test": "CXR", "when": "ทุกราย", "result": "cardiomegaly (CTR > 0.5), cephalization, Kerley B, bat-wing, effusion" },
+        { "test": "Echocardiography", "when": "ทุกรายที่สงสัย HF", "result": "LVEF, ลิ้นหัวใจ, wall motion, pericardium" },
+        { "test": "ECG", "when": "ทุกราย", "result": "Q wave เก่า, LVH, AF, LBBB" },
+        { "test": "Cr, Na, K, TSH, CBC, troponin", "when": "หาตัวกระตุ้นและสาเหตุ", "result": "Na ต่ำ = พยากรณ์ไม่ดี · K สำคัญก่อนให้ MRA/ACEI" }
+      ],
+      "examTips": [
+        "เขียนอาการแยก Left HF (หอบ, orthopnea, PND, crepitation) กับ Right HF (JVP, ตับโต, ขาบวม)",
+        "อธิบายพยาธิ RAAS กับ Starling force ให้ครบ",
+        "ยาที่ลดตายใน HFrEF: ACEI/ARB/ARNI, beta-blocker, MRA, SGLT2-i · diuretic ลดอาการเท่านั้น"
+      ]
+    },
+    {
+      "id": "b7-palpitation-syncope",
+      "title": "ใจสั่น / หน้ามืดเป็นลม",
+      "titleEn": "Palpitation & Syncope",
+      "character": { "name": "น้องจังหวะเพี้ยน", "concept": "หัวใจถือกลองตีผิดจังหวะ บางทีเร็วรัว บางทีหยุดจนล้มหมดสติ" },
+      "opening": "หญิงอายุ 72 ปี มาด้วยใจสั่น เหนื่อย 1 วัน ชีพจรเต้นไม่สม่ำเสมอ",
+      "history": [
+        "ใจสั่น: เร็ว/ช้า สม่ำเสมอไหม เริ่มและหยุดทันทีไหม (AVNRT) เป็นนานเท่าไร",
+        "อาการร่วม: เจ็บอก หอบ หน้ามืด หมดสติ",
+        "Syncope: เกิดตอนไหน (ยืนนาน/เบ่ง/ไอ = reflex, ลุกยืน = orthostatic, ออกแรง/นอนอยู่ = cardiac), มีอาการเตือนก่อนไหม, ฟื้นเร็วไหม, ชัก/กัดลิ้น/ปัสสาวะราด (แยก seizure)",
+        "โรคเดิม: โรคหัวใจ, HT, ไทรอยด์, ประวัติครอบครัว sudden death (long QT, HCM, Brugada)",
+        "ยา/สาร: ยาที่ยืด QT, digoxin, beta-blocker, diuretic (K ต่ำ), กาแฟ แอลกอฮอล์"
+      ],
+      "pe": [
+        "ชีพจร: เร็ว/ช้า irregularly irregular, pulse deficit",
+        "BP นอนและยืน (orthostatic hypotension: SBP ลด ≥ 20)",
+        "ฟังหัวใจ: murmur (AS, HCM)",
+        "ตรวจไทรอยด์, signs ของ HF, neuro exam หลังหมดสติ"
+      ],
+      "redFlags": [
+        { "sign": "หมดสติตอนออกแรง หรือขณะนอน", "think": "Cardiac syncope (AS, HCM, VT)" },
+        { "sign": "ไม่มีอาการเตือนก่อนหมดสติ + บาดเจ็บ", "think": "Arrhythmia" },
+        { "sign": "ญาติเสียชีวิตกะทันหันอายุน้อย", "think": "Long QT / HCM / Brugada" },
+        { "sign": "ใจสั่นร่วมกับ BP ต่ำ เจ็บอก ซึม", "think": "Unstable tachyarrhythmia" },
+        { "sign": "HR < 40 + หน้ามืด", "think": "Complete heart block" }
+      ],
+      "emergencies": [
+        { "dx": "Unstable tachyarrhythmia", "clue": "HR เร็ว + hypotension/ซึม/เจ็บอก/HF", "action": "Synchronized cardioversion ทันที" },
+        { "dx": "Pulseless VT / VF", "clue": "หมดสติไม่มีชีพจร", "action": "CPR + defibrillation (unsynchronized) + adrenaline/amiodarone" },
+        { "dx": "Symptomatic bradycardia / 3° AV block", "clue": "HR ช้า + หน้ามืด/BP ต่ำ", "action": "Atropine (ไม่ได้ผลใน infranodal block) → transcutaneous pacing → permanent pacemaker" },
+        { "dx": "Torsades de pointes", "clue": "QT ยาว + VT รูปบิด", "action": "IV MgSO4, แก้ K, หยุดยาที่ยืด QT" }
+      ],
+      "ddx": [
+        {
+          "dx": "Atrial fibrillation",
+          "ruleIn": ["ชีพจร irregularly irregular", "ผู้สูงอายุ, HT, MS, hyperthyroid, ดื่มเหล้า", "pulse deficit"],
+          "ruleOut": ["ECG มี P wave ชัดหน้า QRS ทุกตัว"],
+          "tests": ["ECG: ไม่มี P wave, RR ไม่สม่ำเสมอ", "TSH, electrolyte", "Echo (LA size, ลิ้นหัวใจ, LV)", "CHA2DS2-VASc, HAS-BLED"],
+          "keyFinding": "Irregularly irregular narrow QRS ไม่มี P wave",
+          "patho": ["LA ยืด/fibrosis (HT, MS, อายุ) → ectopic focus จาก pulmonary vein + multiple re-entry", "Atrium สั่นพลิ้ว ไม่บีบตัว → เสีย atrial kick (CO ลด 20–30%)", "เลือดค้างใน LA appendage → thrombus → stroke"],
+          "labWhy": "ต้องเช็ก TSH เพราะ hyperthyroid กระตุ้น beta receptor ทำให้เกิด AF ได้",
+          "tx": ["Unstable → cardioversion", "Rate control: beta-blocker, non-DHP CCB (diltiazem), digoxin (ถ้า HF)", "Rhythm control: amiodarone/cardioversion (ถ้า AF > 48 ชม. ต้อง anticoagulant ก่อน 3 สัปดาห์ หรือทำ TEE)", "Anticoagulant ตาม CHA2DS2-VASc: DOAC หรือ warfarin (MS/ลิ้นเทียมต้อง warfarin)"],
+          "drugs": [],
+          "refs": ["b7/13", "b7/14"]
+        },
+        {
+          "dx": "PSVT (AVNRT)",
+          "ruleIn": ["หญิงอายุน้อย ใจสั่นเร็วสม่ำเสมอ เริ่มและหยุดทันที", "หยุดได้ด้วย vagal maneuver"],
+          "ruleOut": ["QRS กว้าง (คิด VT ก่อน)"],
+          "tests": ["ECG: narrow regular tachycardia 150–250, P ซ่อนใน QRS"],
+          "keyFinding": "Regular narrow complex tachycardia",
+          "patho": ["AV node มี 2 ทาง (fast/slow pathway) → re-entry วนในตัว AV node"],
+          "labWhy": "",
+          "tx": ["Vagal maneuver (modified Valsalva, carotid sinus massage)", "IV adenosine (block AV node ชั่วคราว)", "Unstable → cardioversion", "Recurrent → catheter ablation"],
+          "drugs": [],
+          "refs": ["b7/13", "b7/14"]
+        },
+        {
+          "dx": "Ventricular tachycardia / Torsades",
+          "ruleIn": ["โรคหัวใจเดิม (MI เก่า, cardiomyopathy)", "ยาที่ยืด QT, K/Mg ต่ำ"],
+          "ruleOut": [],
+          "tests": ["ECG: wide complex tachycardia, QTc", "K, Mg, Ca", "Echo"],
+          "keyFinding": "Wide QRS regular tachycardia (VT) · QT ยาว + polymorphic VT บิดรอบแกน (Torsades)",
+          "patho": ["Scar จาก MI เก่าเป็นวงจร re-entry ใน ventricle", "QT ยาว → early afterdepolarization → Torsades"],
+          "labWhy": "K และ Mg ต่ำทำให้ repolarization ช้า QT ยาวขึ้น เสี่ยง Torsades",
+          "tx": ["Pulseless → defibrillation", "Stable VT → amiodarone", "Torsades → MgSO4", "ป้องกัน → ICD"],
+          "drugs": [],
+          "refs": ["b7/13", "b7/11"]
+        },
+        {
+          "dx": "Bradyarrhythmia / AV block",
+          "ruleIn": ["HR ช้า หน้ามืด หมดสติ (Stokes–Adams)", "ผู้สูงอายุ, inferior MI, ยา beta-blocker/digoxin/CCB, K สูง"],
+          "ruleOut": [],
+          "tests": ["ECG: PR ยาว (1°), Mobitz I/II, 3° (P กับ QRS ไม่สัมพันธ์)", "K, TSH, digoxin level"],
+          "keyFinding": "AV dissociation = 3° AV block",
+          "patho": ["Fibrosis/ischemia ของระบบนำไฟฟ้า → การนำจาก atrium ไป ventricle ถูกกั้น", "Ventricle ต้องใช้ escape rhythm ที่ช้า → CO ลด → สมองขาดเลือดชั่วคราว"],
+          "labWhy": "",
+          "tx": ["หยุดยาที่ทำให้ช้า", "Atropine (ได้ผลใน AV nodal block)", "Mobitz II / 3° → pacemaker"],
+          "drugs": [],
+          "refs": ["b7/12"]
+        },
+        {
+          "dx": "Reflex (vasovagal) / Orthostatic syncope",
+          "ruleIn": ["ยืนนาน ร้อน เห็นเลือด เจ็บ มีอาการเตือน (เหงื่อ คลื่นไส้ ตาลาย)", "Orthostatic: ลุกยืนแล้วเป็น, ขาดน้ำ, ยาลดความดัน, autonomic neuropathy (DM, Parkinson)"],
+          "ruleOut": ["หมดสติตอนออกแรง/นอน, โรคหัวใจโครงสร้าง, ECG ผิดปกติ"],
+          "tests": ["Orthostatic BP", "ECG", "Tilt table test (เคสที่ไม่ชัด)"],
+          "keyFinding": "SBP ลด ≥ 20 หรือ DBP ลด ≥ 10 ภายใน 3 นาทีหลังยืน (orthostatic)",
+          "patho": ["Vasovagal: trigger → parasympathetic ↑ (HR ช้า) + sympathetic ↓ (หลอดเลือดขยาย) → BP ตก → สมองขาดเลือดชั่วคราว", "Orthostatic: ยืนแล้วเลือดไปกองที่ขา baroreflex ชดเชยไม่ทัน"],
+          "labWhy": "",
+          "tx": ["Vasovagal: หลีกเลี่ยง trigger, นอนยกขา, counter-pressure maneuver", "Orthostatic: ดื่มน้ำ เกลือ ปรับยา ลุกช้า ๆ ถุงน่องรัด"],
+          "drugs": [],
+          "refs": ["b7/9"]
+        }
+      ],
+      "workup": [
+        { "test": "ECG 12 leads", "when": "ทุกราย", "result": "AF, AV block, QTc ยาว, WPW (delta wave), Brugada, LVH (HCM)" },
+        { "test": "K, Mg, Ca, TSH, CBC", "when": "ทุกรายที่มี arrhythmia", "result": "K/Mg ต่ำ → QT ยาว · TSH ต่ำ → AF" },
+        { "test": "Echo", "when": "สงสัยโรคหัวใจโครงสร้าง", "result": "AS, HCM, LV dysfunction, LA โต" },
+        { "test": "Holter / event monitor", "when": "อาการเป็นพัก ๆ", "result": "จับ arrhythmia ช่วงมีอาการ" }
+      ],
+      "examTips": [
+        "Syncope ต้องแยก 3 กลุ่ม: reflex, orthostatic, cardiac (arrhythmia/structural) และเขียน red flag ของ cardiac syncope",
+        "AF ต้องเขียน 3 เรื่อง: rate/rhythm control + anticoagulant ตาม CHA2DS2-VASc + หาสาเหตุ (TSH, echo)",
+        "Unstable tachycardia = synchronized cardioversion · pulseless VT/VF = defibrillation"
+      ]
+    }
+  ]
+}
