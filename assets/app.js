@@ -5827,7 +5827,7 @@
     {
       key: 'meqTrail',
       title: '12 — Search × Approach (ตามรอยอาการ B3–B10 + Mock Test 3 ด่าน + สรุปสืบค้น + Drill + Gemini ตรวจ)',
-      area: 'เมนู 12 (#/trail · #/meq · #/meq/guide · #/meq/drill) บน Topbar, Sidebar และแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
+      area: 'เมนู 12 (#/trail · #/meq · #/meq/guide · #/meq/drill) บน Topbar และ Sidebar เปิดเต็มหน้าอิสระ (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: '4 แท็บในปุ่มเดียวสำหรับสอบ PLO 12.2: ① ตามรอยอาการ B3–B10 (บันได 6 ด่าน + ตัวละคร Bauhaus + ห่วงโซ่ Patho) ② Mock Test 3 ด่านแนวใหม่ (Search 3m / Lab 3m ตาราง Flag สี / Paper 9m Abstract+DOI) + แท็บ Approach 4 Parts 24 เคส + ปุ่ม "ให้ Gemini ตรวจ" ③ สรุปการสืบค้น (การ์ดพับได้ + ตารางสัญลักษณ์ PubMed + ปุ่มคัดลอก) ④ Drill สืบค้น (choice & write + Gemini ตรวจ)',
       added: 'v220 · v221 · v222'
     },
@@ -10816,8 +10816,7 @@
     ten: { label: 'TEN', flag: 'ten', full: '#/ten' },
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
-    defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' },
-    trail: { label: '12', flag: 'meqTrail', full: '#/trail' }
+    defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' }
   };
   const spEl = document.createElement('aside');
   spEl.className = 'study-panel';
@@ -10837,7 +10836,6 @@
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
         <button type="button" class="sp-tab" data-sp-kind="defizuzy">Defizuzy</button>
-        <button type="button" class="sp-tab" data-sp-kind="trail">12</button>
       </div>
       <div class="study-panel-acts">
         <button type="button" class="sp-act" id="spFull" title="เปิดเต็มหน้า">⤢</button>
@@ -10862,7 +10860,6 @@
       : p === 'babie' ? 'babie'
       : p === 'ariel' ? 'ariel'
       : p === 'defizuzy' ? 'defizuzy'
-      : p === 'trail' || p === 'meq' || p === '12' ? 'trail'
       : '';
   };
   const spKindOk = k => !!SP_KINDS[k] && draftOn(SP_KINDS[k].flag);
@@ -11003,16 +11000,6 @@
         persistKey: pk,
         hoverCard: draftOn('dzHoverCard'),
         onOpenPatient: id => openDoctorCard(id)
-      });
-    } else if (kind === 'trail') {
-      if (!window.MEQ_TRAIL_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด 12…</p>'; return; }
-      window.MEQ_TRAIL_VIEW.renderMeqHubPage(spBody, {
-        state: S,
-        save,
-        focusId: targetId || '',
-        persistKey: pk,
-        isPanel: true,
-        onOpenDrug: id => openPokedrugDrug(id)
       });
     } else {
       spBody.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
@@ -11370,7 +11357,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy'], ['#meqTrailBtn', 'trail']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
