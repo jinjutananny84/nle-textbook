@@ -3509,7 +3509,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v223</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v224</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5934,7 +5934,7 @@
       title: 'ป๊อปอัปเปิดตัว PLO 12 (4 หน้า: วิธีใช้ · เว็บยังอยู่+ล็อกอิน · ขอ feedback · ไปเล่นเลย) + ลิงก์ส่ง Feedback',
       area: 'กล่องลอยกลางจอตอนเปิดเว็บ (ขึ้นครั้งเดียวต่อคน) + ลิงก์ "💬 ส่ง Feedback" ในเมนูข้าง',
       desc: 'แนะนำฟีเจอร์ 12 (Search × Approach) และวิธีใช้ → บอกว่าเว็บยังใช้ต่อได้หลังสอบ ฝากบอกต่อรุ่นน้อง + ทิปให้ล็อกอินกัน progress หาย → ฟอร์ม feedback (ดาว + 3 คำถาม ส่งเข้าแท็บ Feedback ของเจ้าของ) → ปุ่มเริ่ม PLO 12 · ข้อความทั้งหมดแก้ได้ในหน้าเจ้าของ (กล่อง "ป๊อปอัปเปิดตัว PLO 12") · ต้องวาง Firestore Rules ชุดใหม่ (ส่วน feedback) ก่อน',
-      added: 'v223'
+      added: 'v224'
     },
     {
       key: 'featAnnounce',
