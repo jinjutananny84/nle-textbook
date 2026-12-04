@@ -56,6 +56,8 @@
     const opts = ctx || {};
     const _pk = opts.persistKey || '';
     const isPanel = !!opts.isPanel;
+    const embedded = !!opts.embedded;
+    const onOpenQuest = typeof opts.onOpenQuest === 'function' ? opts.onOpenQuest : null;
 
     const state = {
       sys: opts.focusSys || '',
@@ -209,7 +211,7 @@
                 <button type="button" class="meq-btn meq-btn-primary" data-open-trail="${esc(t.id)}">
                   ${ART.ic('trail', 15)} เดินตามรอย 6 ด่าน
                 </button>
-                ${linkedCases.length ? `<a class="meq-btn meq-btn-ghost" href="#/meq?case=${encodeURIComponent(linkedCases[0].id)}" data-stop-prop="1">${ART.ic('quest', 15)} ฝึกเคส MEQ</a>` : ''}
+                ${linkedCases.length ? `<button type="button" class="meq-btn meq-btn-ghost" data-open-quest="${esc(linkedCases[0].id)}" data-stop-prop="1">${ART.ic('quest', 15)} ทำ Mock Test</button>` : ''}
               </div>
             </article>`;
           }).join('')}
@@ -222,10 +224,9 @@
         </div>`;
       }
 
-      container.innerHTML = `<div class="meq-wrap${isPanel ? ' is-panel' : ''}">
-        <div class="meq-header">
+      const headerHtml = embedded ? '' : `<div class="meq-header">
           <div class="meq-header-left">
-            <div class="meq-emblem">${ART.ic('trail', 22)}</div>
+            <div class="meq-emblem-raw">${ART.renderLogoIconSVG(44)}</div>
             <div>
               <div class="meq-title-row">
                 <h1 class="meq-h1">ตามรอยอาการ</h1>
@@ -235,9 +236,12 @@
             </div>
           </div>
           <div class="meq-header-acts">
-            <a class="meq-btn meq-btn-accent" href="#/meq">${ART.ic('quest', 16)} ไปหน้า MEQ Case Quest</a>
+            <a class="meq-btn meq-btn-accent" href="#/meq">${ART.ic('quest', 16)} Mock Test MEQ</a>
           </div>
-        </div>
+        </div>`;
+
+      container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
+        ${headerHtml}
 
         <div class="meq-sys-bar">${sysPillsHtml}</div>
 
@@ -285,6 +289,14 @@
       });
       container.querySelectorAll('[data-mlayer]').forEach(b => {
         b.onclick = () => { state.mapLayers[b.dataset.mlayer] = !state.mapLayers[b.dataset.mlayer]; renderHome(); };
+      });
+      container.querySelectorAll('[data-open-quest]').forEach(b => {
+        b.addEventListener('click', e => {
+          e.stopPropagation();
+          const cid = b.dataset.openQuest;
+          if (onOpenQuest) onOpenQuest(cid);
+          else location.hash = '#/meq?case=' + encodeURIComponent(cid);
+        });
       });
       container.querySelectorAll('[data-open-trail]').forEach(el => {
         el.addEventListener('click', e => {
@@ -541,14 +553,14 @@
         <ul class="meq-list">${trail.examTips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       </section>` : '';
 
-      container.innerHTML = `<div class="meq-wrap${isPanel ? ' is-panel' : ''}">
+      container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
         <div class="meq-detail-top">
           <button type="button" class="meq-btn meq-btn-ghost" id="meqBackToMap">${ART.ic('back', 15)} กลับแผนที่</button>
           <div class="meq-detail-acts">
             <button type="button" class="meq-btn${state.hideAns ? ' meq-btn-amber' : ' meq-btn-ghost'}" id="meqHideAnsBtn">
               ${ART.ic(state.hideAns ? 'eyeOff' : 'eye', 15)} ซ่อนเฉลย: ${state.hideAns ? 'เปิด' : 'ปิด'}
             </button>
-            ${linkedCase ? `<a class="meq-btn meq-btn-accent" href="#/meq?case=${encodeURIComponent(linkedCase.id)}">${ART.ic('quest', 15)} ทำเคส MEQ อาการนี้</a>` : ''}
+            ${linkedCase ? `<button type="button" class="meq-btn meq-btn-accent" data-open-quest="${esc(linkedCase.id)}">${ART.ic('quest', 15)} ทำ Mock Test อาการนี้</button>` : ''}
           </div>
         </div>
 
@@ -595,9 +607,16 @@
         </div>
       </div>`;
 
-      // Bind detail interactions
+      // Back & Mock Test buttons
       const backBtn = container.querySelector('#meqBackToMap');
       if (backBtn) backBtn.onclick = () => { state.trailId = ''; savePersist(); renderHome(); };
+      container.querySelectorAll('[data-open-quest]').forEach(b => {
+        b.onclick = () => {
+          const cid = b.dataset.openQuest;
+          if (onOpenQuest) onOpenQuest(cid);
+          else location.hash = '#/meq?case=' + encodeURIComponent(cid);
+        };
+      });
 
       const hideBtn = container.querySelector('#meqHideAnsBtn');
       if (hideBtn) hideBtn.onclick = () => {
@@ -701,8 +720,110 @@
     init();
   }
 
+  /* Unified MEQ Hub: combines Symptom Trail (อ่าน 6 ด่าน) + Mock Test MEQ (จำลองสอบ 4 Parts) in 1 page */
+  function renderMeqHubPage(container, ctx) {
+    const ART = window.MEQ_ART;
+    if (!ART) {
+      container.innerHTML = '<p class="empty">กำลังโหลด MEQ…</p>';
+      return;
+    }
+    const opts = ctx || {};
+    const isPanel = !!opts.isPanel;
+    const _pk = opts.persistKey ? opts.persistKey + '-hub' : '';
+    let activeTab = opts.initialTab === 'quest' ? 'quest' : 'trail';
+    let pendingCaseId = opts.focusCaseId || '';
+    let pendingTrailId = opts.focusId || '';
+    let pendingSys = opts.focusSys || '';
+
+    if (_pk && !opts.focusCaseId && !opts.focusId && !opts.initialTab) {
+      try {
+        const sv = localStorage.getItem(_pk);
+        if (sv === 'quest' || sv === 'trail') activeTab = sv;
+      } catch (_) {}
+    }
+
+    container.innerHTML = `<div class="meq-wrap${isPanel ? ' is-panel' : ''}">
+      <div class="meq-header meq-hub-header">
+        <div class="meq-header-left">
+          <div class="meq-emblem-raw">${ART.renderLogoIconSVG(46)}</div>
+          <div>
+            <div class="meq-title-row">
+              <h1 class="meq-h1">12</h1>
+              <span class="meq-pill-tag">PLO 12.2 MEQ · ตามรอยอาการ &amp; Mock Test</span>
+            </div>
+            <p class="meq-sub">อ่านตามรอยอาการ 6 ด่าน หรือสลับกด Mock Test จำลองสอบจับเวลา 4 Parts ได้ทันทีจากด้านบน</p>
+          </div>
+        </div>
+        <div class="meq-hub-tabs" role="tablist" aria-label="สลับโหมด MEQ">
+          <button type="button" class="meq-hub-tab" data-hub-tab="trail" role="tab">
+            ${ART.ic('trail', 16)} <span>ตามรอยอาการ</span>
+          </button>
+          <button type="button" class="meq-hub-tab is-mock" data-hub-tab="quest" role="tab">
+            ${ART.ic('timer', 16)} <span>Mock Test MEQ</span>
+          </button>
+        </div>
+      </div>
+      <div class="meq-hub-body" id="meqHubBody"></div>
+    </div>`;
+
+    const bodyEl = container.querySelector('#meqHubBody');
+
+    function syncTabs() {
+      container.querySelectorAll('[data-hub-tab]').forEach(b => {
+        const on = b.dataset.hubTab === activeTab;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function mountTab(tab, extra) {
+      activeTab = tab;
+      if (_pk) { try { localStorage.setItem(_pk, tab); } catch (_) {} }
+      syncTabs();
+      bodyEl.innerHTML = '';
+      if (tab === 'quest') {
+        if (window.MEQ_QUEST_VIEW && window.MEQ_QUEST_VIEW.renderMeqQuestPage) {
+          window.MEQ_QUEST_VIEW.renderMeqQuestPage(bodyEl, {
+            state: opts.state,
+            save: opts.save,
+            embedded: true,
+            isPanel,
+            focusCaseId: (extra && extra.caseId) || pendingCaseId || '',
+            mode: (extra && extra.mode) || opts.mode || '',
+            onOpenTrail: tid => mountTab('trail', { trailId: tid })
+          });
+          pendingCaseId = '';
+        } else {
+          bodyEl.innerHTML = '<p class="empty">กำลังโหลด Mock Test MEQ…</p>';
+        }
+      } else {
+        renderMeqTrailPage(bodyEl, {
+          embedded: true,
+          isPanel,
+          persistKey: opts.persistKey || '',
+          focusSys: (extra && extra.sys) || pendingSys || '',
+          focusId: (extra && extra.trailId) || pendingTrailId || '',
+          onOpenDrug: opts.onOpenDrug,
+          onOpenQuest: cid => mountTab('quest', { caseId: cid })
+        });
+        pendingTrailId = '';
+        pendingSys = '';
+      }
+    }
+
+    container.querySelectorAll('[data-hub-tab]').forEach(b => {
+      b.onclick = () => {
+        if (b.dataset.hubTab === activeTab && !pendingCaseId && !pendingTrailId) return;
+        mountTab(b.dataset.hubTab);
+      };
+    });
+
+    mountTab(activeTab);
+  }
+
   window.MEQ_TRAIL_VIEW = {
     renderMeqTrailPage,
+    renderMeqHubPage,
     loadIndex
   };
 })();

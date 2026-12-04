@@ -2118,7 +2118,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/trail">🧭 ตามรอยอาการ</a>' : ''}${draftOn('meqQuest') ? '<a href="#/meq">📜 MEQ Quest</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/trail">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -3509,7 +3509,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v220</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v221</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5692,34 +5692,23 @@
         }
         return;
       }
-      if (parts[0] === 'trail') {
+      if (parts[0] === 'trail' || parts[0] === 'meq' || parts[0] === '12') {
         if (!draftOn('meqTrail')) { location.hash = '#/'; return; }
         renderSidebar();
-        document.title = 'ตามรอยอาการ (Symptom Trail) — nannie compre website';
-        if (window.MEQ_TRAIL_VIEW && window.MEQ_TRAIL_VIEW.renderMeqTrailPage) {
-          window.MEQ_TRAIL_VIEW.renderMeqTrailPage(view, {
+        document.title = '12 — nannie compre website';
+        if (window.MEQ_TRAIL_VIEW && window.MEQ_TRAIL_VIEW.renderMeqHubPage) {
+          window.MEQ_TRAIL_VIEW.renderMeqHubPage(view, {
+            initialTab: parts[0] === 'meq' ? 'quest' : 'trail',
+            state: S,
+            save,
             focusSys: params.get('sys') || '',
             focusId: params.get('id') || '',
+            focusCaseId: params.get('case') || '',
+            mode: params.get('mode') || '',
             onOpenDrug: id => openPokedrugDrug(id)
           });
         } else {
-          view.innerHTML = '<p class="empty">กำลังโหลดตามรอยอาการ…</p>';
-        }
-        return;
-      }
-      if (parts[0] === 'meq') {
-        if (!draftOn('meqQuest')) { location.hash = '#/'; return; }
-        renderSidebar();
-        document.title = 'MEQ Case Quest — nannie compre website';
-        if (window.MEQ_QUEST_VIEW && window.MEQ_QUEST_VIEW.renderMeqQuestPage) {
-          window.MEQ_QUEST_VIEW.renderMeqQuestPage(view, {
-            state: S,
-            save,
-            focusCaseId: params.get('case') || '',
-            mode: params.get('mode') || ''
-          });
-        } else {
-          view.innerHTML = '<p class="empty">กำลังโหลด MEQ Case Quest…</p>';
+          view.innerHTML = '<p class="empty">กำลังโหลด 12…</p>';
         }
         return;
       }
@@ -5832,17 +5821,10 @@
   var DRAFT_REGISTRY = [
     {
       key: 'meqTrail',
-      title: 'ตามรอยอาการ (Symptom Trail) — แผนที่อาการ B2–B10 + บันได 6 ด่านเตรียมสอบ MEQ',
-      area: 'เมนู Trail (#/trail) บน Topbar, Sidebar และแท็บ Trail ในแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่ระบบ B2–B10 สไตล์ Ida Monument Valley เรืองแสง (สลับมุมหอคอย/กลุ่มดาว + เปิด/ปิดเลเยอร์) อ่านรายชื่อระบบอัตโนมัติจาก data/meq/index.json (เริ่มที่ B7) · การ์ดตัวละครอาการสไตล์ Bauhaus Lineless · บันได 6 ด่าน (Presenting → Red flag → Emergency → ตารางเทียบ Rule in/out พร้อม Hover Card → Workup → ห่วงโซ่ Pathophysiology มีลูกศร + Lab Why + Treatment + ลิงก์ Pokedrug และกล่องตำรา + MEQ Exam Tips) · โหมดซ่อนเฉลยแตะเปิดทีละจุด',
-      added: 'v220'
-    },
-    {
-      key: 'meqQuest',
-      title: 'MEQ Case Quest — จำลองสอบ MEQ 4 Parts จับเวลา ล็อกคำตอบ + ตรวจเองพร้อมกราฟคะแนน',
-      area: 'เมนู MEQ (#/meq) บน Topbar และ Sidebar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'จำลองสอบ PLO 12.2 MEQ บน iPad: แสดงข้อมูลผู้ป่วยสะสมทีละ Part (1→4) พร้อมตัวจับเวลานับถอยหลัง ส่งแล้วล็อกคำตอบแก้ไขย้อนหลังไม่ได้ · ช่องพิมพ์ textarea 16px พิมพ์สบายบน iPad · โหมดฝึกซ้อมไม่จับเวลาและแอบดูเฉลยได้ · จบเคสตรวจคำตอบเองแบบ Checklist คำนวณ % อัตโนมัติ พร้อมปุ่ม "อ่านเนื้อหาอาการนี้" เชื่อม #/trail และบันทึกประวัติลง S.meq (ซิงค์ข้ามเครื่อง) + กราฟคะแนนเฉลี่ยแยกตามระบบ',
-      added: 'v220'
+      title: '12 — ตามรอยอาการ (6 ด่าน) + Mock Test MEQ (PLO 12.2)',
+      area: 'เมนู 12 (#/trail · #/meq) บน Topbar ไอคอนน้องหัวใจ B7 กรอบสีรุ้ง, Sidebar และแท็บ 12 ในแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'รวม 2 โหมดในปุ่มเดียว สลับแท็บด้านบนได้ทันที: ① ตามรอยอาการ — แผนที่ระบบ B2–B10 สไตล์ Ida Monument Valley อ่านจาก data/meq/index.json + ตัวละคร Bauhaus Lineless + บันได 6 ด่าน + ตาราง Rule in/out พร้อม Hover Card + ห่วงโซ่ Patho มีลูกศร + ลิงก์ Pokedrug/ตำรา + โหมดซ่อนเฉลย ② Mock Test MEQ — จำลองสอบ 4 Parts จับเวลา ล็อกคำตอบทีละตอน พิมพ์บน iPad สบาย + โหมดฝึกซ้อมแอบดูเฉลยได้ + ติ๊กตรวจคะแนนเองพร้อมกราฟคะแนน (ซิงค์ S.meq ข้ามเครื่อง)',
+      added: 'v220 · v221'
     },
     {
       key: 'ariel',
@@ -6296,8 +6278,6 @@
     if (svBtn) svBtn.hidden = !draftOn('survivalMode');
     const mtBtn = $('#meqTrailBtn');
     if (mtBtn) mtBtn.hidden = !draftOn('meqTrail');
-    const mqBtn = $('#meqQuestBtn');
-    if (mqBtn) mqBtn.hidden = !draftOn('meqQuest');
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }
@@ -10465,7 +10445,7 @@
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
     defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' },
-    trail: { label: 'Trail', flag: 'meqTrail', full: '#/trail' }
+    trail: { label: '12', flag: 'meqTrail', full: '#/trail' }
   };
   const spEl = document.createElement('aside');
   spEl.className = 'study-panel';
@@ -10485,7 +10465,7 @@
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
         <button type="button" class="sp-tab" data-sp-kind="defizuzy">Defizuzy</button>
-        <button type="button" class="sp-tab" data-sp-kind="trail">Trail</button>
+        <button type="button" class="sp-tab" data-sp-kind="trail">12</button>
       </div>
       <div class="study-panel-acts">
         <button type="button" class="sp-act" id="spFull" title="เปิดเต็มหน้า">⤢</button>
@@ -10510,7 +10490,7 @@
       : p === 'babie' ? 'babie'
       : p === 'ariel' ? 'ariel'
       : p === 'defizuzy' ? 'defizuzy'
-      : p === 'trail' ? 'trail'
+      : p === 'trail' || p === 'meq' || p === '12' ? 'trail'
       : '';
   };
   const spKindOk = k => !!SP_KINDS[k] && draftOn(SP_KINDS[k].flag);
@@ -10653,8 +10633,10 @@
         onOpenPatient: id => openDoctorCard(id)
       });
     } else if (kind === 'trail') {
-      if (!window.MEQ_TRAIL_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลดตามรอยอาการ…</p>'; return; }
-      window.MEQ_TRAIL_VIEW.renderMeqTrailPage(spBody, {
+      if (!window.MEQ_TRAIL_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด 12…</p>'; return; }
+      window.MEQ_TRAIL_VIEW.renderMeqHubPage(spBody, {
+        state: S,
+        save,
         focusId: targetId || '',
         persistKey: pk,
         isPanel: true,

@@ -606,8 +606,41 @@
     </svg>`;
   }
 
+  let _logoUid = 0;
+  function renderLogoIconSVG(size) {
+    const sz = size || 28;
+    const gid = 'meqRb' + (++_logoUid);
+    return `<svg class="meq-logo-svg" viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">
+      <defs>
+        <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f43f5e"/>
+          <stop offset="22%" stop-color="#fb923c"/>
+          <stop offset="44%" stop-color="#fde047"/>
+          <stop offset="66%" stop-color="#34d399"/>
+          <stop offset="84%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#a855f7"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="5.2" fill="#0b1630" stroke="url(#${gid})" stroke-width="2.1"/>
+      <!-- B7 Middle-aged man heart character (น้องหัวใจแน่น) -->
+      <path d="M12,19.4 C7.1,16.1 5.6,12.5 7.2,9.7 C8.5,7.4 11.1,8 12,9.8 C12.9,8 15.5,7.4 16.8,9.7 C18.4,12.5 16.9,16.1 12,19.4 Z" fill="#fda4af"/>
+      <path d="M12,9.8 C12.9,8 15.5,7.4 16.8,9.7 C18.4,12.5 16.9,16.1 12,19.4 Z" fill="#fb7185" opacity="0.65"/>
+      <!-- Neat middle-aged hair swoop -->
+      <path d="M7.6,9.2 C8.8,6.7 11.5,6.4 13.8,7.3 C15.1,7.8 16.1,8.5 16.4,9.4 C14.6,8.4 12.6,8.4 12,9.4 C11.1,8.3 9.2,8.4 7.6,9.2 Z" fill="#334155"/>
+      <!-- Dark round eyes -->
+      <circle cx="9.9" cy="12" r="0.95" fill="#0f172a"/>
+      <circle cx="14.1" cy="12" r="0.95" fill="#0f172a"/>
+      <!-- Cute minimalist mustache (middle-aged man) -->
+      <path d="M10.1,13.6 Q11,13 12,13.6 Q13,13 13.9,13.6" fill="none" stroke="#334155" stroke-width="1.05" stroke-linecap="round"/>
+      <!-- Heavy stone block pressing on chest -->
+      <polygon points="8.6,15.2 12,14.1 15.4,15.2 14.7,18.2 9.3,18.2" fill="#64748b"/>
+      <polygon points="8.6,15.2 12,14.1 12,18.2 9.3,18.2" fill="#94a3b8"/>
+    </svg>`;
+  }
+
   window.MEQ_ART = {
     ic,
+    renderLogoIconSVG,
     renderCharacterSVG,
     renderDdxIconSVG,
     renderPathoNodeSVG,

@@ -92,6 +92,9 @@
     const opts = ctx || {};
     const S = opts.state || {};
     const saveState = typeof opts.save === 'function' ? opts.save : () => {};
+    const embedded = !!opts.embedded;
+    const isPanel = !!opts.isPanel;
+    const onOpenTrail = typeof opts.onOpenTrail === 'function' ? opts.onOpenTrail : null;
 
     if (!S.meq || typeof S.meq !== 'object') S.meq = { attempts: [] };
     if (!Array.isArray(S.meq.attempts)) S.meq.attempts = [];
@@ -377,7 +380,7 @@
               <button type="button" class="meq-btn meq-btn-ghost" data-start-case="${esc(c.id)}" data-start-mode="practice">
                 ${ART.ic('play', 15)} โหมดฝึกซ้อม
               </button>
-              ${c.trailId ? `<a class="meq-btn meq-btn-subtle" href="#/trail?id=${encodeURIComponent(c.trailId)}">${ART.ic('trail', 14)} อ่านอาการ</a>` : ''}
+              ${c.trailId ? `<button type="button" class="meq-btn meq-btn-subtle" data-go-trail="${esc(c.trailId)}">${ART.ic('trail', 14)} อ่านอาการ</button>` : ''}
             </div>
           </article>`;
         }).join('')}
@@ -402,22 +405,24 @@
         `).join('')}
       </div>` : `<p class="meq-muted" style="margin:8px 0 0">ยังไม่มีประวัติการทำเคส — ลองเริ่มเคสแรกได้เลย!</p>`;
 
-      container.innerHTML = `<div class="meq-wrap">
-        <div class="meq-header">
+      const lobbyHeaderHtml = embedded ? '' : `<div class="meq-header">
           <div class="meq-header-left">
-            <div class="meq-emblem quest">${ART.ic('quest', 22)}</div>
+            <div class="meq-emblem-raw">${ART.renderLogoIconSVG(44)}</div>
             <div>
               <div class="meq-title-row">
-                <h1 class="meq-h1">MEQ Case Quest</h1>
+                <h1 class="meq-h1">12 · Mock Test MEQ</h1>
                 <span class="meq-pill-tag">จำลองสอบ PLO 12.2 · 4 Parts ล็อกทีละตอน</span>
               </div>
               <p class="meq-sub">ฝึกเขียนตอบบน iPad แบบสอบจริง จับเวลาทีละ Part ส่งแล้วแก้ไขย้อนหลังไม่ได้ · ตรวจคำตอบเองพร้อมบันทึกกราฟคะแนน</p>
             </div>
           </div>
           <div class="meq-header-acts">
-            <a class="meq-btn meq-btn-ghost" href="#/trail">${ART.ic('trail', 16)} กลับหน้าตามรอยอาการ</a>
+            <a class="meq-btn meq-btn-ghost" href="#/trail">${ART.ic('trail', 16)} ตามรอยอาการ</a>
           </div>
-        </div>
+        </div>`;
+
+      container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
+        ${lobbyHeaderHtml}
 
         <div class="meq-sys-bar">${sysFiltersHtml}</div>
 
@@ -472,6 +477,13 @@
         b.onclick = () => {
           const att = S.meq.attempts.find(x => x.id === b.dataset.openAtt);
           if (att) openPastAttempt(att);
+        };
+      });
+      container.querySelectorAll('[data-go-trail]').forEach(b => {
+        b.onclick = () => {
+          const tid = b.dataset.goTrail;
+          if (onOpenTrail) onOpenTrail(tid);
+          else location.hash = '#/trail?id=' + encodeURIComponent(tid);
         };
       });
       container.querySelectorAll('[data-del-att]').forEach(b => {
@@ -536,7 +548,7 @@
         </div>`;
       }).join('');
 
-      container.innerHTML = `<div class="meq-wrap meq-exam-wrap">
+      container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'} meq-exam-wrap${isPanel ? ' is-panel' : ''}">
         <div class="meq-exam-sticky">
           <div class="meq-exam-top">
             <div class="meq-exam-id">
@@ -694,7 +706,7 @@
         </section>
       `).join('');
 
-      container.innerHTML = `<div class="meq-wrap">
+      container.innerHTML = `<div class="${embedded ? 'meq-inner' : 'meq-wrap'}${isPanel ? ' is-panel' : ''}">
         <div class="meq-rev-banner">
           <div class="meq-rev-bleft">
             <span class="meq-pill-tag">${esc(c.system.toUpperCase())} · ตรวจคำตอบด้วยตนเอง</span>
@@ -708,7 +720,7 @@
         </div>
 
         <div class="meq-rev-acts">
-          ${c.trailId ? `<a class="meq-btn meq-btn-accent" href="#/trail?id=${encodeURIComponent(c.trailId)}">${ART.ic('trail', 16)} อ่านเนื้อหาอาการนี้</a>` : ''}
+          ${c.trailId ? `<button type="button" class="meq-btn meq-btn-accent" data-go-trail="${esc(c.trailId)}">${ART.ic('trail', 16)} อ่านเนื้อหาอาการนี้</button>` : ''}
           <button type="button" class="meq-btn meq-btn-primary" id="meqRedoCase">${ART.ic('redo', 15)} ทำเคสนี้อีกครั้ง</button>
           <button type="button" class="meq-btn meq-btn-ghost" id="meqBackLobby">${ART.ic('back', 15)} กลับหน้ารวมเคส</button>
         </div>
@@ -742,6 +754,13 @@
         });
       });
 
+      container.querySelectorAll('[data-go-trail]').forEach(b => {
+        b.onclick = () => {
+          const tid = b.dataset.goTrail;
+          if (onOpenTrail) onOpenTrail(tid);
+          else location.hash = '#/trail?id=' + encodeURIComponent(tid);
+        };
+      });
       const redoBtn = container.querySelector('#meqRedoCase');
       if (redoBtn) redoBtn.onclick = () => beginCase(c, state.mode);
       const backBtn = container.querySelector('#meqBackLobby');

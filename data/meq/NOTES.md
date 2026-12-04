@@ -2,9 +2,10 @@
 
 บันทึกการตัดสินใจระหว่างพัฒนาฟีเจอร์ **ตามรอยอาการ (`#/trail`)** และ **MEQ Case Quest (`#/meq`)** ตาม `data/meq/MEQ-BRIEF.md`:
 
-## 1. การแยก Flag ใน `DRAFT_REGISTRY` (Owner-Only Draft)
-- แยกลงทะเบียนเป็น 2 flag คือ `meqTrail` (`#/trail` + แท็บ `Trail` ใน Study Side Panel) และ `meqQuest` (`#/meq`) เพื่อให้เจ้าของสามารถกด Publish แยกกันหรือพร้อมกันได้จากหน้า `#/owner`
-- ทั้งสองฟีเจอร์ซ่อนไว้เฉพาะบัญชีเจ้าของ (`jinjuta.nanny84@docchula.com`) และ `localhost` ตามกฎใน `AGENTS.md`
+## 1. การรวมเป็นฟีเจอร์เดียวชื่อ "12" (`v221`)
+- รวมปุ่มบน Topbar, Sidebar, Study Side Panel และ `DRAFT_REGISTRY` (`meqTrail`) เป็นฟีเจอร์เดียวชื่อ **12** (ไอคอนน้องหัวใจ B7 ชายวัยกลางคน กรอบสีรุ้งสไตล์ TEN)
+- ด้านบนของหน้ามีแท็บสลับทันทีระหว่าง **ตามรอยอาการ (6 ด่าน)** และ **Mock Test MEQ (สอบจับเวลา 4 Parts)** และยังคงรองรับทั้งลิงก์ `#/trail`, `#/meq`, และ `#/12`
+- ซ่อนไว้เฉพาะบัญชีเจ้าของ (`jinjuta.nanny84@docchula.com`) และ `localhost` ตามกฎใน `AGENTS.md`
 
 ## 2. สูตรคำนวณคะแนนตรวจเอง (Self-Grading Checklist ใน `#/meq`)
 - ในบางข้อจำนวนรายการใน `answerKey[]` มากกว่าคะแนนเต็ม `points` (เช่น `points: 6` แต่มี 7 ประเด็นเพราะโจทย์ถาม "อย่างน้อย 6 ข้อ") และบางข้อมีรายการน้อยกว่าคะแนนเต็ม
