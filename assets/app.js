@@ -2118,7 +2118,7 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/trail">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a><a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/trail">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -3509,7 +3509,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v224</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v225</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5790,6 +5790,7 @@
       renderSidebar(m && CH[m[1]] ? m[1] : undefined, m && m[2] ? +m[2] : undefined);
       return;
     }
+    if (e.target.closest('#fbOpen')) { e.preventDefault(); openFeedbackModal(); return; }
     if (e.target.closest('#uiToggle')) {
       e.preventDefault(); setUiStyle(uiStyle() === 'pixel' ? 'monument' : 'pixel'); return;
     }
@@ -5821,7 +5822,7 @@
   }
   /* 🔒 โหมด "ของเจ้าของ" (jinjuta.nanny84@docchula.com) — รายการ Unpublished & ปุ่ม Publish */
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
-  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
+  var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /feedback/{fbId} {\n      allow create: if request.resource.data.keys().hasOnly(['rating', 'liked', 'improve', 'ideas', 'src', 'ver', 'at', 'uid', 'name', 'email'])\n        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5\n        && request.resource.data.liked is string && request.resource.data.liked.size() <= 2000\n        && request.resource.data.improve is string && request.resource.data.improve.size() <= 2000\n        && request.resource.data.ideas is string && request.resource.data.ideas.size() <= 2000\n        && request.resource.data.src is string && request.resource.data.src.size() <= 40\n        && request.resource.data.ver is string && request.resource.data.ver.size() <= 40\n        && request.resource.data.at == request.time\n        && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));\n      allow read, delete: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
       key: 'meqTrail',
@@ -5927,6 +5928,13 @@
       area: 'หน้าอ่านบท B5 กล่อง 6–25 (กล่อง 1–5 เหมือนเดิม)',
       desc: 'โหลดเนื้อหากล่อง 6–25 จาก data/b5-lite.md แทน b5.md: เก็บกับดักข้อสอบ อาจารย์เน้น ตารางยา รูป flashcard และคำถามหยุดคิดไว้ครบ ตัดคำบรรยายยาว/รายละเอียดนอกข้อสอบออก เลขกล่องเดิมทั้งหมด (ข้อสอบ flowchart การ์ด Doctor Mode ยังลิงก์ถูก) · เพื่อนยังเห็นฉบับเต็มเดิม · Publish = เพื่อนเห็นฉบับย่อ',
       added: 'v171'
+    },
+    {
+      key: 'plo12Launch',
+      title: 'ป๊อปอัปเปิดตัว PLO 12 (4 หน้า: วิธีใช้ · เว็บยังอยู่+ล็อกอิน · ขอ feedback · ไปเล่นเลย) + ลิงก์ส่ง Feedback',
+      area: 'กล่องลอยกลางจอตอนเปิดเว็บ (ขึ้นครั้งเดียวต่อคน) + ลิงก์ "💬 ส่ง Feedback" ในเมนูข้าง',
+      desc: 'แนะนำฟีเจอร์ 12 (Search × Approach) และวิธีใช้ → บอกว่าเว็บยังใช้ต่อได้หลังสอบ ฝากบอกต่อรุ่นน้อง + ทิปให้ล็อกอินกัน progress หาย → ฟอร์ม feedback (ดาว + 3 คำถาม ส่งเข้าแท็บ Feedback ของเจ้าของ) → ปุ่มเริ่ม PLO 12 · ข้อความทั้งหมดแก้ได้ในหน้าเจ้าของ (กล่อง "ป๊อปอัปเปิดตัว PLO 12") · ต้องวาง Firestore Rules ชุดใหม่ (ส่วน feedback) ก่อน',
+      added: 'v225'
     },
     {
       key: 'featAnnounce',
@@ -6444,6 +6452,7 @@
         ${unpubList.length ? `<button type="button" class="btn primary" id="owPubAll"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ทั้งหมด (${unpubList.length})</button>` : ''}
         <button type="button" class="btn" id="owCopyList">📋 คัดลอกรายการ Unpublished</button>
         <button type="button" class="btn" id="owAnnPreview">🎉 ดูตัวอย่างป๊อปอัปฟีเจอร์ใหม่</button>
+        <button type="button" class="btn" id="owPloPv0">📣 ดูตัวอย่างป๊อปอัป PLO 12</button>
         <button type="button" class="btn" id="owCheerPreview">🫀 ดูตัวอย่างป๊อปอัปให้กำลังใจ</button>
       </div>
       ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
@@ -6455,6 +6464,32 @@
           <button type="button" class="btn primary" id="owMeqGemSave">💾 บันทึก Key</button>
           <button type="button" class="btn" id="owMeqGemDel">🗑️ ลบ Key</button>
         </div>
+      </div>
+      <div class="owner-rules" id="owPloBox" style="margin-bottom:14px">
+        <h3>📣 ป๊อปอัปเปิดตัว PLO 12 (แก้ข้อความเอง)</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">ขึ้นครั้งเดียวต่อคน หลังกด Publish รายการ <b>ป๊อปอัปเปิดตัว PLO 12</b> ด้านล่าง · แก้ข้อความแล้วกด <b>Publish ข้อความ</b> เพื่อนเห็นทันที · ตอนนี้ใช้: <b>${window.NLE_SYNC && window.NLE_SYNC.getContentMeta && window.NLE_SYNC.getContentMeta('launchPlo12') ? 'ข้อความที่แก้แล้ว (' + new Date(window.NLE_SYNC.getContentMeta('launchPlo12').updatedAt).toLocaleString('th-TH') + ')' : 'ข้อความเริ่มต้น'}</b></p>
+        <div class="ow-pl-grid">${(() => {
+          const c = plo12Cfg();
+          const F = (path, label, val, rows) => `<label class="ow-pl-f"><span>${esc(label)}</span>${rows ? `<textarea rows="${rows}" data-plf="${path}">${esc(val)}</textarea>` : `<input type="text" data-plf="${path}" value="${esc(val)}">`}</label>`;
+          return `<fieldset><legend>หน้า 1 · แนะนำ + วิธีใช้</legend>${F('p1.kicker', 'ป้ายเล็ก', c.p1.kicker)}${F('p1.title', 'หัวเรื่อง', c.p1.title)}${F('p1.tagline', 'คำโปรย', c.p1.tagline, 2)}${F('p1.steps', 'ขั้นตอน (1 บรรทัด = 1 ขั้น · หัวข้อ | คำอธิบาย)', c.p1.steps.map(x => x.h + ' | ' + x.p).join('\n'), 6)}</fieldset>
+            <fieldset><legend>หน้า 2 · เว็บยังอยู่ + ล็อกอิน</legend>${F('p2.kicker', 'ป้ายเล็ก', c.p2.kicker)}${F('p2.title', 'หัวเรื่อง', c.p2.title)}${F('p2.body', 'ข้อความ', c.p2.body, 3)}${F('p2.tip', 'Tip ล็อกอิน', c.p2.tip, 3)}${F('p2.login', 'ปุ่มล็อกอิน', c.p2.login)}</fieldset>
+            <fieldset><legend>หน้า 3 · ขอ feedback</legend>${F('p3.kicker', 'ป้ายเล็ก', c.p3.kicker)}${F('p3.title', 'หัวเรื่อง', c.p3.title)}${F('p3.intro', 'คำอธิบาย', c.p3.intro, 2)}${F('p3.q1', 'คำถาม 1', c.p3.q1)}${F('p3.q2', 'คำถาม 2', c.p3.q2)}${F('p3.q3', 'คำถาม 3', c.p3.q3)}</fieldset>
+            <fieldset><legend>หน้า 4 · ไปเล่นเลย</legend>${F('p4.kicker', 'ป้ายเล็ก', c.p4.kicker)}${F('p4.title', 'หัวเรื่อง', c.p4.title)}${F('p4.body', 'ข้อความ', c.p4.body, 2)}${F('p4.cta', 'ปุ่ม', c.p4.cta)}</fieldset>`;
+        })()}</div>
+        <div class="owner-bar" style="margin:10px 0 0">
+          <button type="button" class="btn" id="owPloPreview">👁️ ดูตัวอย่าง (ข้อความในฟอร์ม)</button>
+          <button type="button" class="btn primary" id="owPloSave"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ข้อความ</button>
+          <button type="button" class="btn" id="owPloReset"${!signedInAsOwner ? ' disabled' : ''}>↩️ คืนค่าเริ่มต้น</button>
+        </div>
+      </div>
+      <div class="owner-rules" id="owFbBox" style="margin-bottom:14px">
+        <h3>💬 Feedback จากเพื่อน</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">มาจากหน้า 3 ของป๊อปอัป และลิงก์ "💬 ส่ง Feedback" ในเมนูข้าง · อ่าน/ลบได้เฉพาะบัญชีเจ้าของ</p>
+        <div class="owner-bar" style="margin:0">
+          <button type="button" class="btn primary" id="owFbLoad"${!signedInAsOwner ? ' disabled' : ''}>📥 โหลด feedback</button>
+          <button type="button" class="btn" id="owFbCsv">📋 คัดลอกเป็น CSV</button>
+        </div>
+        <div id="owFbList"></div>
       </div>
       ${needRules ? `<div class="owner-rules">
         <h3>⚙️ ตั้งค่าสิทธิ์ Firestore ครั้งแรก (ทำครั้งเดียว 15 วินาที)</h3>
@@ -6494,6 +6529,76 @@
     });
     const annPv = $('#owAnnPreview', view);
     if (annPv) annPv.onclick = () => showFeatureAnnounce(FEATURE_ANNOUNCE[0], true);
+    const ploPv0 = $('#owPloPv0', view);
+    if (ploPv0) ploPv0.onclick = () => showPlo12Launch(true);
+    const ploForm = () => {
+      const c = plo12Cfg();
+      view.querySelectorAll('[data-plf]').forEach(el => {
+        const [pg, f] = el.dataset.plf.split('.');
+        if (f === 'steps') {
+          c[pg].steps = el.value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+            const i = l.indexOf('|');
+            return i < 0 ? { h: l, p: '' } : { h: l.slice(0, i).trim(), p: l.slice(i + 1).trim() };
+          });
+        } else c[pg][f] = el.value;
+      });
+      return c;
+    };
+    const ploPv = $('#owPloPreview', view);
+    if (ploPv) ploPv.onclick = () => showPlo12Launch(true, ploForm());
+    const ploSave = $('#owPloSave', view);
+    if (ploSave) ploSave.onclick = async () => {
+      ploSave.disabled = true;
+      try { await window.NLE_SYNC.setContent('launchPlo12', ploForm()); toast('🚀 อัปเดตข้อความป๊อปอัปให้เพื่อนแล้ว'); vOwner(); }
+      catch (e) { ploSave.disabled = false; handlePublishErr(e); }
+    };
+    const ploReset = $('#owPloReset', view);
+    if (ploReset) ploReset.onclick = async () => {
+      if (!confirm('คืนข้อความป๊อปอัปเป็นค่าเริ่มต้น?')) return;
+      try { await window.NLE_SYNC.setContent('launchPlo12', null); toast('↩️ คืนค่าเริ่มต้นแล้ว'); vOwner(); }
+      catch (e) { handlePublishErr(e); }
+    };
+    let fbRows = [];
+    const fbList = $('#owFbList', view);
+    const fbDraw = () => {
+      if (!fbList) return;
+      const rated = fbRows.filter(r => r.rating > 0);
+      const avg = rated.length ? (rated.reduce((a, r) => a + r.rating, 0) / rated.length).toFixed(1) : '–';
+      fbList.innerHTML = `<p class="ow-fb-sum">ทั้งหมด <b>${fbRows.length}</b> รายการ · ดาวเฉลี่ย <b>${avg}</b> (${rated.length} คนให้ดาว)</p>` + fbRows.map(r => `<div class="ow-fb-item">
+          <div class="ow-fb-hd"><span class="ow-fb-stars">${r.rating ? '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) : 'ไม่ได้ให้ดาว'}</span>
+            <span>${esc(r.name || r.email || 'ไม่ระบุชื่อ')}${r.email && r.name ? ' · ' + esc(r.email) : ''}</span>
+            <span>${r.at ? new Date(r.at).toLocaleString('th-TH') : ''} · ${esc(r.src || '')}</span>
+            <button type="button" class="btn small" data-fb-del="${esc(r.id)}">🗑️</button></div>
+          ${r.liked ? `<p><b>ชอบ:</b> ${esc(r.liked)}</p>` : ''}${r.improve ? `<p><b>อยากให้ปรับ:</b> ${esc(r.improve)}</p>` : ''}${r.ideas ? `<p><b>อยากได้เพิ่ม:</b> ${esc(r.ideas)}</p>` : ''}
+        </div>`).join('');
+      fbList.querySelectorAll('[data-fb-del]').forEach(b => b.onclick = async () => {
+        if (!confirm('ลบ feedback นี้? (ลบแล้วกู้คืนไม่ได้)')) return;
+        try { await window.NLE_SYNC.deleteFeedback(b.dataset.fbDel); fbRows = fbRows.filter(r => r.id !== b.dataset.fbDel); fbDraw(); }
+        catch (e) { toast('ลบไม่สำเร็จ: ' + (e && e.message ? e.message : e)); }
+      });
+    };
+    const fbLoad = $('#owFbLoad', view);
+    if (fbLoad) fbLoad.onclick = async () => {
+      fbLoad.disabled = true;
+      if (fbList) fbList.innerHTML = '<p>กำลังโหลด…</p>';
+      try { fbRows = await window.NLE_SYNC.listFeedback(); fbDraw(); }
+      catch (e) {
+        const denied = e && (e.code === 'permission-denied' || /permission/i.test(e.message || ''));
+        if (fbList) fbList.innerHTML = denied
+          ? `<div class="owner-notice">⚠️ ยังอ่าน feedback ไม่ได้ เพราะ Firestore Rules ยังไม่มีส่วน <code>feedback</code> กรุณาคัดลอก Rules ด้านล่างไปวางใน Firebase Console → Firestore → Rules แล้วกด Publish</div><pre class="owner-rules"><code>${esc(FIRESTORE_RULES)}</code></pre><div class="owner-bar"><button type="button" class="btn primary" id="owFbRules">📋 คัดลอก Rules</button><a class="btn" href="https://console.firebase.google.com/project/jinjutananny84-6965c/firestore/rules" target="_blank" rel="noopener">🔗 เปิดหน้า Firebase Rules</a></div>`
+          : `<p>โหลดไม่สำเร็จ: ${esc(e && e.message ? e.message : String(e))}</p>`;
+        const rb = $('#owFbRules', view);
+        if (rb) rb.onclick = () => { navigator.clipboard.writeText(FIRESTORE_RULES).then(() => toast('📋 คัดลอก Rules แล้ว')); };
+      }
+      fbLoad.disabled = false;
+    };
+    const fbCsv = $('#owFbCsv', view);
+    if (fbCsv) fbCsv.onclick = () => {
+      if (!fbRows.length) { toast('กด "โหลด feedback" ก่อน'); return; }
+      const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const csv = ['at,rating,name,email,liked,improve,ideas,src'].concat(fbRows.map(r => [r.at ? new Date(r.at).toISOString() : '', r.rating, r.name, r.email, r.liked, r.improve, r.ideas, r.src].map(q).join(','))).join('\n');
+      navigator.clipboard.writeText(csv).then(() => toast('📋 คัดลอก CSV แล้ว (วางใน Google Sheets ได้)'));
+    };
     const chPv = $('#owCheerPreview', view);
     if (chPv) chPv.onclick = () => showExamCheer(true);
     const pvBtn = $('#owPreviewBtn', view);
@@ -6750,8 +6855,242 @@
       showExamCheer(false);
     }, 1600);
   }
+
+  /* 📣 ป๊อปอัปเปิดตัว PLO 12 — 4 หน้า · ข้อความแก้ได้จากหน้าเจ้าของ (appConfig/launchPlo12) · ขึ้นครั้งเดียวต่อคน */
+  var PLO12_LAUNCH_DEFAULT = {
+    p1: {
+      kicker: 'ฟีเจอร์ใหม่',
+      title: 'PLO 12',
+      tagline: 'ซ้อมสอบ PLO 12.2 แบบ Search × Approach',
+      steps: [
+        { h: 'อ่านสรุปการสืบค้น', p: 'สัญลักษณ์ PubMed, หลักเขียน prompt, อ่าน paper เร็ว, Vancouver' },
+        { h: 'ฝึก Drill 30 ข้อ', p: 'เลือกแหล่งข้อมูล เขียน search string แปลผล CI/NNT' },
+        { h: 'ทำเคสจับเวลาเหมือนจริง', p: 'Search 3 นาที → Lab 3 นาที → Paper 9 นาที ส่งแล้วย้อนแก้ไม่ได้' },
+        { h: 'ตรวจคำตอบ', p: 'ให้ Gemini ช่วยตรวจ หรือเทียบกับเฉลยแล้วติ๊กเอง' },
+        { h: 'ตามรอยอาการ', p: 'ทวน approach ทีละระบบ B3–B10' }
+      ]
+    },
+    p2: {
+      kicker: 'ฝากบอกต่อ',
+      title: 'สอบ Compre จบแล้ว แต่เว็บยังอยู่นะ',
+      body: 'เนื้อหาทุกบท Pokedrug และฟีเจอร์ทั้งหมดยังเปิดทบทวนได้ตลอด\nฝากบอกต่อรุ่นน้องด้วยนะ',
+      tip: 'ล็อกอิน Google ไว้ ความคืบหน้า (ติ๊ก, จำได้แล้ว, คะแนน) จะซิงก์ขึ้น cloud ไม่หายเวลาเว็บอัปเดตใหญ่หรือเปลี่ยนเครื่อง',
+      login: 'ล็อกอินเลย'
+    },
+    p3: {
+      kicker: 'Feedback',
+      title: 'ช่วยบอกหน่อย อยากให้เว็บดีขึ้นยังไง',
+      intro: 'feedback จะถูกนำไปพัฒนาเว็บให้รุ่นน้อง และเทอมหน้าของรุ่นเรา',
+      q1: 'ชอบอะไร',
+      q2: 'อยากให้ปรับอะไร',
+      q3: 'อยากได้วิชา/ฟีเจอร์อะไรเพิ่ม'
+    },
+    p4: {
+      kicker: 'พร้อมแล้ว',
+      title: 'ไปลองกันเลย',
+      body: 'เปิด PLO 12 ได้ตลอดจากปุ่ม 12 บนแถบด้านบน',
+      cta: 'เริ่ม PLO 12'
+    }
+  };
+  function plo12Cfg() {
+    const c = JSON.parse(JSON.stringify(PLO12_LAUNCH_DEFAULT));
+    const o = window.NLE_SYNC && window.NLE_SYNC.getContent ? window.NLE_SYNC.getContent('launchPlo12') : null;
+    if (o && typeof o === 'object') {
+      ['p1', 'p2', 'p3', 'p4'].forEach(k => {
+        if (o[k] && typeof o[k] === 'object') Object.keys(o[k]).forEach(f => { if (o[k][f] != null && o[k][f] !== '') c[k][f] = o[k][f]; });
+      });
+    }
+    if (!Array.isArray(c.p1.steps)) c.p1.steps = PLO12_LAUNCH_DEFAULT.p1.steps;
+    return c;
+  }
+  var PLO12_KEY = 'plo12-launch';
+  var _plTimer = 0;
+  function plNl(t) { return esc(t || '').replace(/\n/g, '<br>'); }
+  function fbFormHtml(c3, signed) {
+    return `<div class="pl-fb">
+      <div class="pl-stars" role="radiogroup" aria-label="ให้ดาว">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="pl-star" data-star="${n}" aria-label="${n} ดาว">★</button>`).join('')}</div>
+      <label class="pl-q"><span>${esc(c3.q1)}</span><textarea rows="2" maxlength="2000" data-fbq="liked"></textarea></label>
+      <label class="pl-q"><span>${esc(c3.q2)}</span><textarea rows="2" maxlength="2000" data-fbq="improve"></textarea></label>
+      <label class="pl-q"><span>${esc(c3.q3)}</span><textarea rows="2" maxlength="2000" data-fbq="ideas"></textarea></label>
+      ${signed ? '<label class="pl-name"><input type="checkbox" data-fbq="withName"> แนบชื่อและอีเมลไปด้วย</label>' : '<p class="pl-anon">ส่งแบบไม่ระบุชื่อ</p>'}
+    </div>`;
+  }
+  function fbBind(root) {
+    let rating = 0;
+    const stars = root.querySelectorAll('.pl-star');
+    stars.forEach(b => b.onclick = () => {
+      rating = +b.dataset.star;
+      stars.forEach(x => x.classList.toggle('on', +x.dataset.star <= rating));
+    });
+    return () => {
+      const v = k => { const el = root.querySelector(`[data-fbq="${k}"]`); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; };
+      return { rating, liked: v('liked'), improve: v('improve'), ideas: v('ideas'), withName: !!v('withName') };
+    };
+  }
+  async function fbSend(data, src, preview) {
+    if (!data.rating && !data.liked && !data.improve && !data.ideas) { toast('ยังไม่ได้กรอกอะไรเลย ให้ดาวหรือพิมพ์สักข้อนะ'); return false; }
+    if (preview) { toast('ตัวอย่าง (เจ้าของ): ไม่ได้ส่งจริง'); return true; }
+    if (!window.NLE_SYNC || !window.NLE_SYNC.submitFeedback) { toast('ส่งไม่ได้ตอนนี้ ลองใหม่อีกครั้ง'); return false; }
+    try {
+      await window.NLE_SYNC.submitFeedback(Object.assign({ src }, data));
+      toast('ขอบคุณสำหรับ feedback 💗');
+      return true;
+    } catch (e) {
+      toast('ส่ง feedback ไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+      return false;
+    }
+  }
+  function plStage() {
+    const A = window.MEQ_ART;
+    const icons = A ? ['trail', 'flask', 'book'].map((n, i) => `<div class="fa-mon fa-mon-${i} pl-ic">${A.ic(n, 58)}</div>`).join('') : '';
+    return `<div class="fa-stage pl-stage" aria-hidden="true"><i class="fa-sun"></i><i class="fa-g g1"></i><i class="fa-g g2"></i><i class="fa-g g3"></i><i class="fa-g g4"></i><i class="fa-g g5"></i>${icons}<i class="fa-floor"></i></div>`;
+  }
+  function showPlo12Launch(preview, cfgOverride) {
+    if (_faOpen) return;
+    _faOpen = true;
+    const c = cfgOverride || plo12Cfg();
+    const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
+    const signed = !!(st && st.user);
+    const pv = preview ? ' · ตัวอย่าง (เจ้าของ)' : '';
+    const ov = document.createElement('div');
+    ov.className = 'fa-ov pl-ov';
+    ov.innerHTML = `<div class="fa-card pl-card" role="dialog" aria-modal="true" aria-labelledby="plT1">
+        <button type="button" class="fa-x" aria-label="ปิด" data-pl="later"><svg viewBox="0 0 24 24">${FA_IC.close}</svg></button>
+        <section class="pl-page" data-page="0">
+          ${plStage()}
+          <div class="fa-body">
+            <p class="fa-kicker">${esc(c.p1.kicker)}${pv}</p>
+            <h2 id="plT1">${esc(c.p1.title)}</h2>
+            <p class="fa-tag">${plNl(c.p1.tagline)}</p>
+            <p class="fa-how">ใช้ยังไง</p>
+            <ol class="fa-steps">${c.p1.steps.map((x, i) => `<li><span class="fa-ic"><svg viewBox="0 0 24 24">${FA_IC[['book', 'check', 'sword', 'spark', 'map'][i % 5]]}</svg><b>${i + 1}</b></span><div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div></li>`).join('')}</ol>
+            <div class="fa-act"><button type="button" class="fa-go" data-pl="next">ต่อไป</button></div>
+          </div>
+        </section>
+        <section class="pl-page" data-page="1" hidden>
+          <div class="fa-body pl-body-top">
+            <p class="fa-kicker">${esc(c.p2.kicker)}${pv}</p>
+            <h2>${esc(c.p2.title)}</h2>
+            <p class="pl-text">${plNl(c.p2.body)}</p>
+            <div class="pl-tip"><span class="pl-tip-ic">💡</span><div><b>Tip</b><p>${plNl(c.p2.tip)}</p>
+              ${signed ? '<p class="pl-ok">✓ คุณล็อกอินอยู่แล้ว ความคืบหน้าปลอดภัย</p>' : `<button type="button" class="pl-login" data-pl="login">${esc(c.p2.login)}</button>`}</div></div>
+            <div class="fa-act"><button type="button" class="fa-go" data-pl="next">ต่อไป</button></div>
+          </div>
+        </section>
+        <section class="pl-page" data-page="2" hidden>
+          <div class="fa-body pl-body-top">
+            <p class="fa-kicker">${esc(c.p3.kicker)}${pv}</p>
+            <h2>${esc(c.p3.title)}</h2>
+            <p class="pl-text">${plNl(c.p3.intro)}</p>
+            ${fbFormHtml(c.p3, signed)}
+            <div class="fa-act"><button type="button" class="fa-go" data-pl="send">ส่ง feedback</button><button type="button" class="fa-later" data-pl="next">ข้าม</button></div>
+          </div>
+        </section>
+        <section class="pl-page" data-page="3" hidden>
+          ${plStage()}
+          <div class="fa-body">
+            <p class="fa-kicker">${esc(c.p4.kicker)}${pv}</p>
+            <h2>${esc(c.p4.title)}</h2>
+            <p class="pl-text">${plNl(c.p4.body)}</p>
+            <div class="fa-act"><button type="button" class="fa-go" data-pl="go">${esc(c.p4.cta)}</button><button type="button" class="fa-later" data-pl="later">ไว้ทีหลัง</button></div>
+          </div>
+        </section>
+        <div class="pl-dots" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i data-dot="${i}"></i>`).join('')}</div>
+      </div>`;
+    let page = 0, busy = false;
+    const pages = ov.querySelectorAll('.pl-page');
+    const show = i => {
+      page = Math.max(0, Math.min(3, i));
+      pages.forEach((el, j) => { el.hidden = j !== page; });
+      ov.querySelectorAll('[data-dot]').forEach((d, j) => d.classList.toggle('on', j === page));
+      const card = $('.pl-card', ov); if (card) card.scrollTop = 0;
+    };
+    const collect = fbBind(ov);
+    const close = how => {
+      if (!_faOpen) return;
+      _faOpen = false;
+      document.removeEventListener('keydown', onKey);
+      if (!preview) faMarkSeen({ key: PLO12_KEY }, how);
+      ov.classList.add('out');
+      setTimeout(() => ov.remove(), 260);
+      if (how === 'go') location.hash = '#/12';
+    };
+    const onKey = e => { if (e.key === 'Escape') close('later'); };
+    ov.addEventListener('click', async e => {
+      const b = e.target.closest('[data-pl]');
+      if (!b) { if (e.target === ov) close('later'); return; }
+      const a = b.dataset.pl;
+      if (a === 'next') show(page + 1);
+      else if (a === 'login') { if (window.NLE_SYNC) window.NLE_SYNC.signInGoogle(); }
+      else if (a === 'send') {
+        if (busy) return;
+        busy = true; b.disabled = true;
+        const ok = await fbSend(collect(), 'launch-plo12', preview);
+        busy = false; b.disabled = false;
+        if (ok) show(3);
+      } else close(a);
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov);
+    show(0);
+    requestAnimationFrame(() => ov.classList.add('in'));
+  }
+  function openFeedbackModal() {
+    if (_faOpen) return;
+    _faOpen = true;
+    const c3 = plo12Cfg().p3;
+    const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
+    const ov = document.createElement('div');
+    ov.className = 'fa-ov pl-ov';
+    ov.innerHTML = `<div class="fa-card pl-card" role="dialog" aria-modal="true" aria-labelledby="plFbT">
+        <button type="button" class="fa-x" aria-label="ปิด" data-pl="close"><svg viewBox="0 0 24 24">${FA_IC.close}</svg></button>
+        <div class="fa-body pl-body-top">
+          <p class="fa-kicker">${esc(c3.kicker)}</p>
+          <h2 id="plFbT">${esc(c3.title)}</h2>
+          <p class="pl-text">${plNl(c3.intro)}</p>
+          ${fbFormHtml(c3, !!(st && st.user))}
+          <div class="fa-act"><button type="button" class="fa-go" data-pl="send">ส่ง feedback</button><button type="button" class="fa-later" data-pl="close">ปิด</button></div>
+        </div>
+      </div>`;
+    const collect = fbBind(ov);
+    const close = () => {
+      if (!_faOpen) return;
+      _faOpen = false;
+      document.removeEventListener('keydown', onKey);
+      ov.classList.add('out');
+      setTimeout(() => ov.remove(), 260);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    let busy = false;
+    ov.addEventListener('click', async e => {
+      const b = e.target.closest('[data-pl]');
+      if (!b) { if (e.target === ov) close(); return; }
+      if (b.dataset.pl === 'send') {
+        if (busy) return;
+        busy = true; b.disabled = true;
+        const ok = await fbSend(collect(), 'menu', false);
+        busy = false; b.disabled = false;
+        if (ok) close();
+      } else close();
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => ov.classList.add('in'));
+  }
+  function maybePlo12Launch() {
+    clearTimeout(_plTimer);
+    _plTimer = setTimeout(() => {
+      if (_faOpen || !isPublished('plo12Launch') || faSeen({ key: PLO12_KEY })) return;
+      const st = window.NLE_SYNC ? window.NLE_SYNC.getState() : null;
+      if (st && (st.status === 'connecting' || st.status === 'syncing')) { maybePlo12Launch(); return; }
+      if (location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') return;
+      showPlo12Launch(false);
+    }, 2600);
+  }
+  window.NLE_OWNER = { isOwner: () => isOwner() && !_friendPreview, toast: m => toast(m) };
   maybeExamCheer();
   maybeFeatureAnnounce();
+  maybePlo12Launch();
   notifyOwnerUI();
   if (window.NLE_SYNC) {
     window.NLE_SYNC.init({
@@ -6777,16 +7116,23 @@
         // วาดรูปใหม่ถ้าหน้าปัจจุบันมีรูปที่เคยขึ้น missing
         if (view.querySelector('.uimg.missing')) route();
       },
+      onContentChange: k => {
+        const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
+        if (k === 'meqGuide' && /guide/.test(cur) && !window.__MEQ_GUIDE_EDITING) { try { delete (window.__MEQ_DATA_CACHE || {}).guide; } catch (_) {} route(); }
+        if (INDEX && cur === 'owner' && !document.querySelector('#owPloBox textarea:focus, #owPloBox input:focus')) vOwner();
+      },
       onFlagsChange: () => {
         notifyOwnerUI();
         maybeExamCheer();
         maybeFeatureAnnounce();
+        maybePlo12Launch();
         if (INDEX && location.hash.replace(/^#\/?/, '').split('?')[0] === 'owner') vOwner();
       },
       onChange: st => {
         syncOwnerPreview(st);
         maybeExamCheer();
         maybeFeatureAnnounce();
+        maybePlo12Launch();
         updateAuthBtn(st);
         const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
         if (INDEX && cur === 'sync') vSync();

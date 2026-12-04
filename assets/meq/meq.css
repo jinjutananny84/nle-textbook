@@ -1828,3 +1828,15 @@ html[data-theme="dark"] .meq-wrap {
   }
   .meq-paper-body { max-height: 46vh; }
 }
+
+/* ✏️ Owner guide editor (v223) */
+.meq-ged-bar{display:grid;gap:8px}
+.meq-ged-sec{padding:12px 14px;display:grid;gap:8px}
+.meq-ged-blk{display:grid;gap:6px;border:1px dashed var(--meq-border);border-radius:12px;padding:8px 10px}
+.meq-ged-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.meq-ged-row .meq-ged-in{flex:1;min-width:160px}
+.meq-ged-in{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:9px;border:1px solid var(--meq-border);background:var(--meq-bg);color:var(--meq-fg);font:inherit;font-size:15px}
+.meq-ged-title{font-weight:700;font-size:16px}
+.meq-ged-body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.5}
+.meq-ged-type{font-size:12px;font-weight:700;color:var(--meq-teal);background:var(--meq-teal-soft);border-radius:999px;padding:2px 9px}
+.meq-ged-hint{color:var(--meq-muted);font-size:12px}
