@@ -2336,3 +2336,15 @@ body.draft-mac15-fix.focus.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat
 .tool.grp-open{background:var(--surface2)}
 .nav-subtabs{margin-bottom:12px}
 @media (max-width:620px){.nav-pop .nav-pop-item{min-width:56px;padding:6px 5px}}
+/* 📖 Guide: การ์ดฟังก์ชัน + โหมดแก้ไขของเจ้าของ */
+.gf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.gf-card{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.gf-card h4{margin:0 0 2px;font-size:15px}
+.gf-card h4 a{text-decoration:none;color:inherit}
+.gf-card p{margin:0;font-size:13.5px;line-height:1.5;opacity:.85}
+.gf-ic{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;font-size:24px}
+.gf-ic svg{width:32px;height:32px}
+.guide-own{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 auto 12px;padding:8px 10px;border:1.5px dashed var(--accent);border-radius:12px}
+.guide-own small{opacity:.7}
+.guide-tb{display:flex;flex-wrap:wrap;gap:4px}
+.guide-body.editing{outline:2px dashed var(--accent);outline-offset:6px;border-radius:8px}

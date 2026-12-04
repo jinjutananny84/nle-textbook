@@ -3510,7 +3510,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v227</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v228</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3692,7 +3692,24 @@
     const newPanel = newItems.length ? `<div class="panel"><h3>5. ฟีเจอร์ใหม่ &amp; กิมมิคกระตุ้นการอ่าน ✨ <small style="font-weight:400;opacity:.7">(${newItems.length} รายการ)</small></h3>
         <ul class="guide-list">${newItems.join('')}</ul>
       </div>` : '';
-    view.innerHTML = `<div class="hero"><h1>📖 คู่มือการใช้งาน</h1><p>สรุปวิธีใช้เว็บอ่านเตรียมสอบให้คุ้มที่สุด (อ่านจบใน 1 นาที)</p></div>
+    const defHTML = `<div class="hero"><h1>📖 คู่มือการใช้งาน</h1><p>สรุปวิธีใช้เว็บอ่านเตรียมสอบให้คุ้มที่สุด (อ่านจบใน 1 นาที)</p></div>
+      <div class="panel"><h3>ฟังก์ชันในแถบด้านบน</h3>
+        <div class="gf-grid">
+          <div class="gf-card"><span class="gf-ic" data-ic='.home-btn'></span><div><h4><a href="#/">Home</a></h4><p>หน้าแรก เลือกบทที่จะอ่าน ดูความคืบหน้า และทางลัดไปทวนวันนี้ / จุดอ่อนสุด</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#quizBtn'></span><div><h4><a href="#/quiz">Mock</a></h4><p>สุ่มข้อสอบตามบท (กรองเฉพาะข้อที่ยังไม่ทำหรือยังไม่แม่นได้) หรือทำ Mock Exam แยกตามปี 74–79 จับเวลาเหมือนสอบจริง</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#reviewBtn'></span><div><h4><a href="#/review">Review</a></h4><p>ทวนกล่องและ keyword ที่ถึงรอบความจำวันนี้ + แท็บข้อผิด รวมทุกข้อที่เคยตอบผิดไว้ทำซ้ำจนแม่น</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='.tool[href="#/cards"]'></span><div><h4><a href="#/cards">Cards</a></h4><p>Flashcard จาก keyword ที่เก็บไว้ พลิกท่องเร็ว ๆ ก่อนนอนหรือระหว่างรอ</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='.tool[href="#/stats"]'></span><div><h4><a href="#/stats">Stats</a></h4><p>ดูจุดอ่อนรายบทและรายกล่อง จากผลประเมินตัวเองและคะแนนข้อสอบ</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#pharmamonBtn'></span><div><h4><a href="#/pokedrug">Pokedrug</a></h4><p>สมุดยาสไตล์โปเกม่อน แยกกลุ่มยา กลไก ข้อบ่งใช้ ผลข้างเคียงที่ออกสอบบ่อย</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#doctorModeBtn'></span><div><h4><a href="#/doctor">Doctor &amp; Chart</a></h4><p>การ์ดคนไข้ cutpoint + diagnosis tree และแท็บ Flowchart วินิจฉัยแยกตามบท</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#atlasBtn'></span><div><h4><a href="#/kissnie">Atlas</a></h4><p>แผนที่ภาพจำรายระบบ กดแล้วเลือก Kissnie (ไต) · The Bone (กระดูก) · Single (หัวใจ) · Alveole (ปอด) · TEN brain (ประสาท) · Babie (สืบพันธุ์) · Ariel (ปรสิต)</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#defizuzyBtn'></span><div><h4><a href="#/defizuzy">Defizuzy</a></h4><p>แผนที่ขาด/เกินวิตามินและแร่ธาตุ พร้อมคู่เทียบแยกโรคที่ชอบออก</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#compreBtn'></span><div><h4><a href="#/survival">Compre</a></h4><p>กดแล้วเลือก Survival (keyword + กับดัก high-yield ก่อนเข้าห้องสอบ) หรือ 12 (PLO 12.2 ตามรอยอาการ สืบค้น Mock 3 ด่าน)</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='.tool[href="#/numbers"]'></span><div><h4><a href="#/numbers">Numbers</a></h4><p>รวม cutpoint ค่าแล็บ และสูตรที่ต้องจำ เปิด Cover mode ปิดคำตอบไว้ท่องได้</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='.tool[href="#/keywords"]'></span><div><h4><a href="#/keywords">Keywords</a></h4><p>keyword ที่ลากคลุมเก็บจากเนื้อหา รวมไว้ที่เดียวเพื่อทบทวน</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#authBtn'></span><div><h4><a href="#/sync">Sync</a></h4><p>ล็อกอิน Google เพื่อซิงก์ข้ามเครื่อง ติดตั้งเป็นแอป และโหลดทุกบทไว้อ่านออฟไลน์</p></div></div>
+        </div>
+      </div>
       <div class="panel"><h3>1. เริ่มต้นใช้งาน (ไม่ต้องล็อกอินก่อนก็ได้)</h3>
         <ul class="guide-list">
           <li>เปิดอ่านบทเรียนและทำข้อสอบได้ทันที ข้อมูลทั้งหมดจะบันทึกไว้ในเครื่องอัตโนมัติ</li>
@@ -3706,19 +3723,13 @@
           <li><b>ประเมิน 5 ระดับท้ายกล่อง:</b> ช่วยเว็บจัดลำดับทบทวนและหาจุดอ่อน (เช่น สีชมพู 🧠 จำเยอะ / ★–★★ ยังไม่แม่น)</li>
         </ul>
       </div>
-      <div class="panel"><h3>3. ทำข้อสอบ &amp; เคลียร์จุดอ่อน</h3>
-        <ul class="guide-list">
-          <li><b>ข้อสอบท้ายกล่อง:</b> ทำแล้วระบบจำคำตอบให้ ข้อที่ตอบผิดจะเข้ากอง <a href="#/wrong">📕 Mistakes</a> อัตโนมัติ (พอทำซ้ำจนถูกจะออกจากกองเอง)</li>
-          <li><a href="#/quiz">📝 Quiz</a>: สุ่มข้อสอบเลือกบทได้ หรือกรองเฉพาะหัวข้อที่ยังไม่แม่น / ข้อที่ยังไม่เคยทำ</li>
-          <li><a href="#/mock">⏱️ Mock Exam แยกตามปี</a>: จำลองทำข้อสอบจริงแยกตามปี (74–79, Mock) จับเวลา + ส่งคำตอบทีเดียว + ดูคะแนนแยกตามบท</li>
-        </ul>
-      </div>
-      <div class="panel"><h3>4. เครื่องมือช่วยจำ &amp; ใช้งานออฟไลน์</h3>
-        <ul class="guide-list">
-          <li><b>ช่วยจำ:</b> <a href="#/cards">🃏 Cards</a> (Flashcards), <a href="#/review">📅 Review</a> (ทวนตามรอบความจำ), <a href="#/db">💊 Drug&amp;Bug</a>, <a href="#/numbers">🔢 Numbers</a>, <a href="#/flows">🩺 Flowchart</a>, <a href="#/drill">🧠 Drill</a></li>
-          <li><b>ออฟไลน์ &amp; AI:</b> เข้า <a href="#/sync">☁️ Sync</a> เพื่อติดตั้งเป็นแอป (PWA), กดโหลดทุกบทไว้ใช้ออฟไลน์, ใส่ Gemini API Key ฟรี และสลับธีม Monument Valley / Pixel Classic ได้</li>
-        </ul>
-      </div>
+`;
+    const custom = window.NLE_SYNC && window.NLE_SYNC.getContent ? window.NLE_SYNC.getContent('siteGuide') : null;
+    const meta = window.NLE_SYNC && window.NLE_SYNC.getContentMeta ? window.NLE_SYNC.getContentMeta('siteGuide') : null;
+    const body = custom && typeof custom.html === 'string' && custom.html.trim() ? guideSanitize(custom.html) : defHTML;
+    const own = isOwner() && !_friendPreview;
+    const ownBar = own ? `<div class="guide-own" id="guideOwn"><button class="btn small" id="gEdit">✏️ แก้ไข Guide</button>${custom ? `<small>แก้ล่าสุด ${meta && meta.updatedAt ? esc(new Date(meta.updatedAt).toLocaleString('th-TH')) : ''} · เพื่อนเห็นเวอร์ชันนี้</small>` : '<small>ตอนนี้ใช้ข้อความเริ่มต้น · กดแก้ไขแล้วบันทึก เพื่อนจะเห็นทันที</small>'}</div>` : '';
+    view.innerHTML = `${ownBar}<div id="guideBody" class="guide-body">${body}</div>
       ${newPanel}
       <div class="choice">
         <a class="btn primary" href="#/">🏠 กลับหน้าแรก</a>
@@ -3726,7 +3737,82 @@
         <a class="btn" href="#/sync">☁️ ตั้งค่า Sync / ออฟไลน์</a>
       </div>`;
     window.scrollTo(0, 0);
+    guideIcons($('#guideBody'));
+    if (own) guideBindEditor(defHTML, !!custom);
   }
+  // ✏️ Guide แก้ได้โดยเจ้าของ → เก็บที่ Firestore appConfig/siteGuide (realtime) · เพื่อนเห็นทันที
+  function guideIcons(root) {
+    if (!root) return;
+    root.querySelectorAll('.gf-ic[data-ic]').forEach(sp => {
+      let src = null; try { src = document.querySelector('.topbar ' + sp.dataset.ic); } catch (_) {}
+      if (!src) { sp.textContent = ''; return; }
+      const svg = src.querySelector('svg');
+      if (svg) { const c = svg.cloneNode(true); c.removeAttribute('width'); c.removeAttribute('height'); sp.innerHTML = ''; sp.appendChild(c); }
+      else sp.textContent = (src.childNodes[0] && src.childNodes[0].nodeType === 3 ? src.childNodes[0].textContent : '').trim();
+    });
+    iconize(root);
+  }
+  function guideSanitize(html) {
+    const t = document.createElement('template'); t.innerHTML = String(html || '');
+    t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,input,textarea,select,button').forEach(el => el.remove());
+    t.content.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(a => {
+        const n = a.name.toLowerCase();
+        if (n.startsWith('on') || n === 'contenteditable' || n === 'style' && /expression|url\(/i.test(a.value)) el.removeAttribute(a.name);
+        else if ((n === 'href' || n === 'src') && /^\s*(javascript|data|vbscript):/i.test(a.value)) el.removeAttribute(a.name);
+      });
+    });
+    return t.innerHTML;
+  }
+  function guideBindEditor(defHTML, hasCustom) {
+    const bar = $('#guideOwn'), bodyEl = $('#guideBody');
+    if (!bar || !bodyEl) return;
+    const startEdit = () => {
+      window.__SITE_GUIDE_EDITING = true;
+      bodyEl.contentEditable = 'true'; bodyEl.classList.add('editing'); bodyEl.focus();
+      bar.innerHTML = `<div class="guide-tb">
+        <button class="btn small" data-c="bold" title="ตัวหนา"><b>B</b></button>
+        <button class="btn small" data-c="italic" title="ตัวเอียง"><i>I</i></button>
+        <button class="btn small" data-c="h3" title="หัวข้อ">H</button>
+        <button class="btn small" data-c="p" title="ข้อความปกติ">¶</button>
+        <button class="btn small" data-c="insertUnorderedList" title="รายการ">• list</button>
+        <button class="btn small" data-c="link" title="ใส่ลิงก์ เช่น #/mock">link</button>
+        <button class="btn small" data-c="panel" title="เพิ่มกล่องหัวข้อใหม่ท้ายสุด">+ กล่อง</button>
+      </div><div class="guide-tb">
+        <button class="btn small primary" id="gSave">💾 บันทึก &amp; อัปเดตให้เพื่อน</button>
+        <button class="btn small" id="gCancel">ยกเลิก</button>
+        ${hasCustom ? '<button class="btn small" id="gReset">↩ คืนค่าเริ่มต้น</button>' : ''}
+      </div><small>พิมพ์แก้ในหน้าได้เลย · ลิงก์ในเว็บใช้รูปแบบ #/mock, #/review</small>`;
+      iconize(bar);
+      bar.querySelectorAll('[data-c]').forEach(b => {
+        b.addEventListener('mousedown', e => e.preventDefault());
+        b.onclick = () => {
+          const c = b.dataset.c;
+          if (c === 'h3' || c === 'p') document.execCommand('formatBlock', false, c);
+          else if (c === 'link') { const u = prompt('ลิงก์ (เช่น #/mock หรือ https://...)'); if (u) document.execCommand('createLink', false, u); }
+          else if (c === 'panel') { const d = document.createElement('div'); d.className = 'panel'; d.innerHTML = '<h3>หัวข้อใหม่</h3><ul class="guide-list"><li>รายละเอียด</li></ul>'; bodyEl.appendChild(d); }
+          else document.execCommand(c, false, null);
+        };
+      });
+      const done = () => { window.__SITE_GUIDE_EDITING = false; };
+      $('#gCancel', bar).onclick = () => { done(); vGuide(); };
+      const push = async (val, msg) => {
+        if (!window.NLE_SYNC || !window.NLE_SYNC.setContent) { toast('ยังเชื่อมต่อ Cloud ไม่ได้'); return; }
+        bar.querySelectorAll('button').forEach(b => b.disabled = true);
+        try { await window.NLE_SYNC.setContent('siteGuide', val); done(); toast(msg); vGuide(); }
+        catch (e) { toast('บันทึกไม่สำเร็จ: ' + (e && e.message || e)); bar.querySelectorAll('button').forEach(b => b.disabled = false); }
+      };
+      $('#gSave', bar).onclick = () => {
+        const cl = bodyEl.cloneNode(true); cl.querySelectorAll('.gf-ic[data-ic]').forEach(x => x.innerHTML = '');
+        const html = guideSanitize(cl.innerHTML).trim();
+        if (!html) { toast('Guide ว่างเปล่า — ใช้ปุ่มคืนค่าเริ่มต้นแทน'); return; }
+        push({ html, v: 1 }, '📖 อัปเดต Guide ให้เพื่อนแล้ว');
+      };
+      const rs = $('#gReset', bar); if (rs) rs.onclick = () => { if (confirm('คืน Guide เป็นข้อความเริ่มต้นของเว็บ?')) push(null, '↩ คืนค่าเริ่มต้นแล้ว'); };
+    };
+    $('#gEdit', bar).onclick = startEdit;
+  }
+
   async function vHome() {
     await loadAll();
     renderSidebar();
@@ -7225,6 +7311,7 @@
       },
       onContentChange: k => {
         const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
+        if (k === 'siteGuide' && cur === 'guide' && !window.__SITE_GUIDE_EDITING) vGuide();
         if (k === 'meqGuide' && /guide/.test(cur) && !window.__MEQ_GUIDE_EDITING) { try { delete (window.__MEQ_DATA_CACHE || {}).guide; } catch (_) {} route(); }
         if (INDEX && cur === 'owner' && !document.querySelector('#owPloBox textarea:focus, #owPloBox input:focus')) vOwner();
       },
