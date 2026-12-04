@@ -2324,3 +2324,15 @@ body.draft-mac15-fix.focus.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat
 .ow-fb-hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85em;opacity:.9}
 .ow-fb-hd .btn{margin-left:auto}
 .ow-fb-stars{color:#de9e3b;letter-spacing:.06em;font-size:1.1em}
+/* 🧭 navV2: แถบเด้งเลือกกลุ่ม (Atlas / Compre) ใต้แถบบน + แท็บย่อยบนหน้า */
+.nav-pop{position:fixed;z-index:120;max-width:calc(100vw - 16px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow,0 10px 30px rgba(0,0,0,.18));padding:8px 10px 10px;animation:navPopIn .16s ease-out}
+@keyframes navPopIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nav-pop-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0 2px 6px}
+.nav-pop-row{display:flex;flex-wrap:wrap;gap:4px}
+.nav-pop .nav-pop-item{flex-direction:column;justify-content:center;gap:3px;min-width:62px;padding:7px 8px;font-size:13px;border-radius:10px}
+.nav-pop .nav-pop-item .ic{width:26px;height:26px}
+.nav-pop .nav-pop-item span{display:block!important;font-size:11.5px;white-space:nowrap}
+.nav-pop .nav-pop-item.on{background:var(--surface2);outline:1.5px solid var(--accent)}
+.tool.grp-open{background:var(--surface2)}
+.nav-subtabs{margin-bottom:12px}
+@media (max-width:620px){.nav-pop .nav-pop-item{min-width:56px;padding:6px 5px}}

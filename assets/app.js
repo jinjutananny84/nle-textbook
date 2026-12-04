@@ -2118,7 +2118,8 @@
       }
       return out + '</div>';
     };
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 Quiz</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a><a href="#/db">💊 Drug & Bug</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a><a href="#/drill">🧠 Name drill</a>${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}<a href="#/notes">🗒️ My notes</a><a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const nv2 = draftOn('navV2'), nvHide = nv2 && !(isOwner() && !_friendPreview);
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -3509,7 +3510,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v226</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v227</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5825,6 +5826,13 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /feedback/{fbId} {\n      allow create: if request.resource.data.keys().hasOnly(['rating', 'liked', 'improve', 'ideas', 'src', 'ver', 'at', 'uid', 'name', 'email'])\n        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5\n        && request.resource.data.liked is string && request.resource.data.liked.size() <= 2000\n        && request.resource.data.improve is string && request.resource.data.improve.size() <= 2000\n        && request.resource.data.ideas is string && request.resource.data.ideas.size() <= 2000\n        && request.resource.data.src is string && request.resource.data.src.size() <= 40\n        && request.resource.data.ver is string && request.resource.data.ver.size() <= 40\n        && request.resource.data.at == request.time\n        && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));\n      allow read, delete: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
+      key: 'navV2',
+      title: 'จัดเมนูแถบบนใหม่ระยะยาว (Mock · Review รวมข้อผิด · Doctor & Chart · Atlas · Compre)',
+      area: 'แถบเมนูด้านบน (Topbar) + Sidebar + แท็บบนหน้า Review/Mistakes และ Doctor/Flowchart (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เปลี่ยนชื่อปุ่ม Quiz → Mock · รวม Mistakes เข้า Review (หน้าเดียว 2 แท็บ ทวนวันนี้ | ข้อผิด) · รวม Flowchart เข้า Doctor เป็น Doctor & Chart (คนที่ยังใช้ Doctor ไม่ได้เห็นปุ่ม Flowchart เดิม) · ปุ่ม Atlas เด้งแถบเลือก Kissnie / The Bone / Single / Alveole / TEN / Babie / Ariel · ปุ่ม Compre เด้งแถบเลือก Survival / 12 · ซ่อนปุ่ม Drug&Bug, Drill, Notes จากเพื่อน (หน้าเดิมยังเปิดจากลิงก์อื่นได้)',
+      added: 'v227'
+    },
+    {
       key: 'meqTrail',
       title: '12 — Search × Approach (ตามรอยอาการ B3–B10 + Mock Test 3 ด่าน + สรุปสืบค้น + Drill + Gemini ตรวจ)',
       area: 'เมนู 12 (#/trail · #/meq · #/meq/guide · #/meq/drill) บน Topbar และ Sidebar เปิดเต็มหน้าอิสระ (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -6263,6 +6271,104 @@
       bar.remove();
     }
   }
+  /* ---------- 🧭 navV2: จัดเมนูแถบบนใหม่ (Mock · Review · Doctor & Chart · Atlas · Compre) ----------
+     ปุ่มเดิมยังอยู่ใน DOM ทั้งหมด แค่ซ่อน/เปลี่ยนชื่อ — ปิด flag แล้วกลับเป็นเมนูเดิม 100% */
+  const NAV_GROUPS = {
+    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel']] },
+    compre: { label: 'Compre', items: [['#survivalBtn', 'survivalMode'], ['#meqTrailBtn', 'meqTrail']] }
+  };
+  function navV2On() { return draftOn('navV2'); }
+  function navDoctorChart() { return navV2On() && draftOn('doctorMode'); }
+  function setToolLabel(el, txt, title) {
+    if (!el) return;
+    if (el.dataset.lbl0 == null) { const sp = el.querySelector('span'); el.dataset.lbl0 = sp ? sp.textContent : ''; el.dataset.ttl0 = el.title || ''; }
+    const sp = el.querySelector('span');
+    if (sp) sp.textContent = txt == null ? el.dataset.lbl0 : txt;
+    el.title = title == null ? el.dataset.ttl0 : title;
+  }
+  function applyNavV2() {
+    const v2 = navV2On();
+    document.documentElement.classList.toggle('nav-v2', v2);
+    setToolLabel($('#quizBtn'), v2 ? 'Mock' : null, v2 ? 'Mock: สุ่มข้อสอบตามบท + Mock Exam แยกตามปี' : null);
+    const wb = $('#wrongBtn'); if (wb) wb.hidden = v2;
+    setToolLabel($('#reviewBtn'), null, v2 ? 'Review: ทวนวันนี้ + ข้อผิด (Mistakes)' : null);
+    const friend = v2 && !(isOwner() && !_friendPreview);
+    ['#dbBtn', '#drillBtn', '#notesBtn'].forEach(sel => { const el = $(sel); if (el) el.hidden = friend; });
+    const dc = navDoctorChart();
+    const fb = $('#flowsBtn'); if (fb) fb.hidden = dc;
+    setToolLabel($('#doctorModeBtn'), dc ? 'Doctor & Chart' : null, dc ? 'Doctor & Chart: การ์ดคนไข้ Cutpoint & Diagnosis Tree + Flowchart' : null);
+    Object.entries(NAV_GROUPS).forEach(([k, g]) => {
+      const on = g.items.filter(([, f]) => draftOn(f));
+      g.items.forEach(([sel, f]) => { const el = $(sel); if (el && v2) el.hidden = true; });
+      const gb = $('#' + k + 'Btn'); if (gb) gb.hidden = !v2 || !on.length;
+    });
+    if (!v2) closeNavPop();
+    syncNavSubTabs();
+  }
+  let _navPopKey = '';
+  function closeNavPop() { const p = $('#navPop'); if (p) p.remove(); _navPopKey = ''; document.querySelectorAll('.tool.grp-open').forEach(x => x.classList.remove('grp-open')); }
+  function openNavPop(k) {
+    if (_navPopKey === k) { closeNavPop(); return; }
+    closeNavPop();
+    const g = NAV_GROUPS[k], btn = $('#' + k + 'Btn');
+    if (!g || !btn) return;
+    const pop = document.createElement('div');
+    pop.id = 'navPop'; pop.className = 'nav-pop'; pop.setAttribute('role', 'menu');
+    pop.innerHTML = `<div class="nav-pop-h">${esc(g.label)}</div><div class="nav-pop-row"></div>`;
+    const row = pop.querySelector('.nav-pop-row');
+    g.items.filter(([, f]) => draftOn(f)).forEach(([sel]) => {
+      const src = $(sel); if (!src) return;
+      const a = src.cloneNode(true);
+      a.removeAttribute('id'); a.hidden = false; a.className = 'tool nav-pop-item'; a.setAttribute('role', 'menuitem');
+      a.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+      if (location.hash.split('?')[0] === src.getAttribute('href')) a.classList.add('on');
+      // ส่งต่อคลิกให้ปุ่มเดิม → คงพฤติกรรมเดิม (เช่น เปิดแผงข้างตอนอ่านบทบนจอคอม)
+      a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closeNavPop(); src.click(); });
+      row.appendChild(a);
+    });
+    document.body.appendChild(pop);
+    const top = document.querySelector('.topbar'), r = btn.getBoundingClientRect();
+    pop.style.top = ((top ? top.getBoundingClientRect().bottom : r.bottom) + 6) + 'px';
+    const w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    pop.style.left = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    btn.classList.add('grp-open');
+    _navPopKey = k;
+  }
+  Object.keys(NAV_GROUPS).forEach(k => {
+    const b = $('#' + k + 'Btn');
+    if (b) b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openNavPop(k); });
+  });
+  document.addEventListener('click', e => { if (_navPopKey && !e.target.closest('#navPop')) closeNavPop(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && _navPopKey) closeNavPop(); });
+  addEventListener('hashchange', closeNavPop);
+  addEventListener('resize', () => { if (_navPopKey) closeNavPop(); });
+  // แท็บย่อยบนหน้า (Review | ข้อผิด) และ (Doctor | Flowchart) — วางไว้บนสุดของ #view
+  function navSubTabsFor(page) {
+    if (!navV2On()) return null;
+    if (page === 'review' || page === 'wrong') {
+      const nW = Object.keys(S.wrong || {}).length, nD = dueItems().length;
+      return [['#/review', `📅 ทวนวันนี้${nD ? ` (${nD})` : ''}`, page === 'review'], ['#/wrong', `📕 ข้อผิด${nW ? ` (${nW})` : ''}`, page === 'wrong']];
+    }
+    if ((page === 'doctor' || page === 'doctormode' || page === 'flows') && navDoctorChart())
+      return [['#/doctor', '🩺 Doctor', page !== 'flows'], ['#/flows', '🧩 Flowchart', page === 'flows']];
+    return null;
+  }
+  function syncNavSubTabs() {
+    const view = $('#view'); if (!view) return;
+    const page = location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[0];
+    const tabs = navSubTabsFor(page);
+    let bar = view.querySelector(':scope > .nav-subtabs');
+    if (!tabs) { if (bar) bar.remove(); return; }
+    const html = tabs.map(([h, t, on]) => `<a class="btn small${on ? ' primary' : ''}" href="${h}">${esc(t)}</a>`).join('');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'mode-tabs nav-subtabs'; view.prepend(bar); }
+    else if (view.firstElementChild !== bar) view.prepend(bar);
+    if (bar.dataset.h !== html) { bar.dataset.h = html; bar.innerHTML = html; iconize(bar); }
+  }
+  (function () {
+    const view = $('#view'); if (!view || !window.MutationObserver) return;
+    let t = 0;
+    new MutationObserver(() => { if (!navV2On()) return; clearTimeout(t); t = setTimeout(syncNavSubTabs, 30); }).observe(view, { childList: true });
+  })();
   function notifyOwnerUI() {
     const on = isOwner();
     document.documentElement.classList.toggle('owner-preview', on);
@@ -6290,6 +6396,7 @@
     if (svBtn) svBtn.hidden = !draftOn('survivalMode');
     const mtBtn = $('#meqTrailBtn');
     if (mtBtn) mtBtn.hidden = !draftOn('meqTrail');
+    applyNavV2();
     updateOwnerBadge();
     _onOwnerChange.forEach(fn => { try { fn(on); } catch (_) {} });
   }
