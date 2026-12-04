@@ -1,4 +1,4 @@
-/* The Bone — Minimalist Ida Musculoskeletal Anatomy & Exam Map */
+/* The Bone — Minimalist TAN Musculoskeletal Anatomy & Exam Map */
 .tb-wrap {
   max-width: 1380px;
   margin: 0 auto;
@@ -275,7 +275,7 @@
 }
 .tb-body-badge:hover { transform: scale(1.22); }
 
-/* Layer Info Strip below Ida */
+/* Layer Info Strip below TAN */
 .tb-atlas-strip {
   margin-top: 8px;
   display: grid;

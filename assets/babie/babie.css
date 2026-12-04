@@ -1,5 +1,5 @@
 /* =========================================================================
-   Babie — Minimalist Ida Reproductive & Embryology Exam Map (babie.css)
+   Babie — Minimalist TAN Reproductive & Embryology Exam Map (babie.css)
    ========================================================================= */
 .bb-wrap {
   max-width: 1380px;
@@ -290,7 +290,7 @@
 }
 .bb-body-badge:hover { transform: scale(1.22); }
 
-/* Layer Info Strip below Ida Babie */
+/* Layer Info Strip below TAN Babie */
 .bb-atlas-strip {
   margin-top: 8px;
   display: grid;

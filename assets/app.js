@@ -637,7 +637,7 @@
     const kind = idx % 4;
     const aura = isCur ? `<circle cx="0" cy="-9" r="12" fill="#5eead4" opacity=".32" class="mv-pulse"/>` : '';
     if (kind === 0) {
-      // Cone-hat traveler (Ida style)
+      // Cone-hat traveler (TAN style)
       return `${aura}<polygon points="0,-13 4.2,-1.5 -4.2,-1.5" fill="#ffffff"/>
         <polygon points="0,-13 4.2,-1.5 0,-1.5" fill="${cloak}" opacity=".4"/>
         <circle cx="0" cy="-14.4" r="1.7" fill="#1e2745"/>
@@ -862,7 +862,7 @@
         <polygon points="462,150 496,134 510,142 476,158" fill="#e8edff"/>
         <path d="M460 266v-44a16 16 0 0 1 32 0v44z" fill="${dark ? '#251e4f' : '#9bc2d4'}"/>
         <path d="M468 266v-30a8 8 0 0 1 16 0v30z" fill="#ffe28a" opacity=".88"/>
-        <!-- Tiny white Ida-style guardian atop the cyan moon bridge -->
+        <!-- Tiny white TAN-style guardian atop the cyan moon bridge -->
         <g class="mv-traveler" transform="translate(520,86)">
           <polygon points="0,-10 3.2,-1 -3.2,-1" fill="#ffffff"/>
           <polygon points="0,-16.5 2.5,-10 -2.5,-10" fill="#ffffff"/>
@@ -1119,7 +1119,7 @@
           <path d="M448 176v-26a12 12 0 0 1 24 0v26z" fill="${p.ar}"/>
           <!-- Pink switch crystal -->
           <polygon points="460,104 468,108 460,112 452,108" fill="${p.sw}"/>
-          <!-- Tiny white Ida at the forest citadel portal -->
+          <!-- Tiny white TAN at the forest citadel portal -->
           <g class="mv-traveler" transform="translate(460,144) scale(.92)">
             <polygon points="0,-12 4,-1 -4,-1" fill="#ffffff"/>
             <circle cx="0" cy="-13.4" r="1.7" fill="#1e2745"/>
@@ -1905,7 +1905,7 @@
         }
       }
 
-      // 6. วงแหวนกระโดด + ตัว Ida + อนุภาค
+      // 6. วงแหวนกระโดด + ตัว TAN + อนุภาค
       for (const rg of rings) {
         ctx.save(); ctx.strokeStyle = rg.col; ctx.globalAlpha = Math.max(0, rg.life / 0.38); ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(rg.x, rg.y, rg.r, rg.r * 0.4, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
@@ -2652,7 +2652,7 @@
         </g>
       </svg>`;
     }
-    // ตัวการ์ตูนมุมขวาสำหรับ Sticky สีเหลือง: น้อง Ida ยืนบน Totem ทองคำ (สไตล์ Monument Valley)
+    // ตัวการ์ตูนมุมขวาสำหรับ Sticky สีเหลือง: น้อง TAN ยืนบน Totem ทองคำ (สไตล์ Monument Valley)
     return `<svg viewBox="0 0 36 36" aria-hidden="true">
       <g transform="translate(18,26)">
         <polygon points="-7,-1 0,-4.5 7,-1 0,2.5" fill="#fde047"/>
@@ -2758,7 +2758,7 @@
         <line class="kw-wf" x1="266" y1="36" x2="266" y2="92" stroke="#e0f2fe" stroke-width="1.2" stroke-dasharray="5 4"/>
         <line class="kw-wf" x1="270" y1="40" x2="270" y2="92" stroke="#5eead4" stroke-width="1" stroke-dasharray="4 5"/>
         <ellipse cx="268" cy="94" rx="11" ry="3.5" fill="#7ce0d3" opacity=".45"/>
-        <!-- น้อง Ida ตัวจิ๋วบนสะพานซ้าย -->
+        <!-- น้อง TAN ตัวจิ๋วบนสะพานซ้าย -->
         <g transform="translate(124,48)" class="kw-bob">
           <polygon points="0,-7 -3.4,1 3.4,1" fill="#fff"/>
           <circle cx="0" cy="-8.5" r="2" fill="#1e293b"/>
@@ -3177,7 +3177,7 @@
       </svg>
     </div>` : `<div class="kw-art" aria-hidden="true">
       <svg viewBox="0 0 360 108" preserveAspectRatio="xMidYMid meet">
-        <!-- ปราสาทเขียวมิ้นต์ Monument Valley 1 (Ida + Crow + Totem ทอง + ธงเหลือง + กล่องลอย) -->
+        <!-- ปราสาทเขียวมิ้นต์ Monument Valley 1 (TAN + Crow + Totem ทอง + ธงเหลือง + กล่องลอย) -->
         <g transform="translate(52,58)"><g class="nt-cube"><polygon points="0,-10 10,-5 0,0 -10,-5" fill="#99f6e4"/><polygon points="-10,-5 0,0 0,11 -10,6" fill="#2dd4bf"/><polygon points="10,-5 0,0 0,11 10,6" fill="#0f766e"/></g></g>
         <g transform="translate(304,50)"><g class="nt-cube2"><polygon points="0,-7 7,-3.5 0,0 -7,-3.5" fill="#fde047"/><polygon points="-7,-3.5 0,0 0,8 -7,4.5" fill="#f59e0b"/><polygon points="7,-3.5 0,0 0,8 7,4.5" fill="#b45309"/></g></g>
         <g transform="translate(264,78)"><g class="nt-cube"><polygon points="0,-5 7,-2 0,1 -7,-2" fill="#99f6e4"/><polygon points="-7,-2 0,1 0,6 -7,3" fill="#2dd4bf"/><polygon points="7,-2 0,1 0,6 7,3" fill="#0d9488"/></g></g>
@@ -3197,7 +3197,7 @@
         <polygon points="168,54 186,62 186,86 168,78" fill="#facc15"/>
         <polygon points="186,62 204,54 204,78 186,86" fill="#ca8a04"/>
         <circle cx="177" cy="68" r="4.5" fill="#1e1b4b" stroke="#fff" stroke-width="1.4"/>
-        <!-- น้อง Ida บนบันได -->
+        <!-- น้อง TAN บนบันได -->
         <g transform="translate(148,66)"><g class="kw-bob">
           <line x1="-1.5" y1="0" x2="-1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><line x1="1.5" y1="0" x2="1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/>
           <polygon points="0,-10 -5,0 5,0" fill="#fff"/>
@@ -3674,7 +3674,7 @@
     const newItems = [
       isPublished('round2Rating') && `<li><b>ประเมินอ่านรอบ 2 &amp; แถบสารบัญ 2 สี:</b> ท้ายแต่ละกล่องมีช่องประเมิน <b>รอบ 1</b> และ <b>รอบ 2</b> เรียงซ้าย-ขวาให้เห็นพัฒนาการ (เช่น ★ → ★★★★) กล่องที่ประเมินครบ 2 รอบแถบซ้ายจะแบ่งเป็น <b>2 สี (ซ้ายรอบ 1 / ขวารอบ 2)</b> และวงแหวนหน้าหลักจะนับจากรอบล่าสุด</li>`,
       (isPublished('underwaterReefTimer') || isPublished('reefTankExpand')) && `<li><b>จับเวลาอ่าน + Tank ปราสาทใต้น้ำ 🪸:</b> กดปุ่มจับเวลามุมขวาล่าง (ตั้งเวลาอ่านเองเป็นนาทีได้) ทุก 30 นาทีที่อ่านสะสมในวันนั้นจะปลดล็อกปะการัง/สัตว์ทะเลเพิ่ม 1 ชนิด (ครบ 16 ชนิดที่ 8 ชม.)${isPublished('reefTankExpand') ? ' · กดปุ่ม <b>⤢</b> บนกรอบขวาเพื่อขยายตู้ปลาออกด้านข้าง ดูปราสาท 5 ชั้น + วาฬ + นางเงือก และกด <b>🐟 ให้อาหารปลา</b> ให้ปลาเรืองแสงหรือแตะน้ำปล่อยฟองแก้เครียดได้!' : ''}</li>`,
-      isPublished('anatomySidebarInfographic') && `<li><b>น้อง Ida Anatomy ด้านซ้ายหน้าอ่านบท:</b> บนหน้าจอคอมจะมีหุ่นน้อง Ida ลอยด้านซ้ายพร้อมหน้าต่างคริสตัลโชว์อวัยวะที่จะ <b>เรืองแสงอัตโนมัติตามบทที่กำลังอ่าน</b> (แตะดูชื่ออวัยวะได้ และกด <b>–</b> เพื่อย่อเป็นน้อง Ida ตัวจิ๋วได้ตลอดเวลา)</li>`,
+      isPublished('anatomySidebarInfographic') && `<li><b>น้อง TAN Anatomy ด้านซ้ายหน้าอ่านบท:</b> บนหน้าจอคอมจะมีหุ่นน้อง TAN ลอยด้านซ้ายพร้อมหน้าต่างคริสตัลโชว์อวัยวะที่จะ <b>เรืองแสงอัตโนมัติตามบทที่กำลังอ่าน</b> (แตะดูชื่ออวัยวะได้ และกด <b>–</b> เพื่อย่อเป็นน้อง TAN ตัวจิ๋วได้ตลอดเวลา)</li>`,
       (isPublished('noteNeonMascot') || isPublished('notePopViewportArt')) && `<li><b>Sticky Note 2 สี + สติ๊กเกอร์น่ารัก 🗒️:</b> ลากคลุมข้อความแล้วเลือก 🗒️ เพื่อแปะโน้ต เลือกได้ทั้ง <b>สีเหลือง</b> และ <b>สีเขียวนีออน</b> พร้อมตัวการ์ตูน Monument Valley มุมขวาล่าง</li>`,
       isPublished('drugBloomTree') && `<li><b>ต้นไม้ผลิดอกจำยา &amp; เชื้อ 🌸:</b> ในหน้า <a href="#/db">💊 Drug &amp; Bug</a> กดปุ่ม <b>+ จำได้</b> บนการ์ดยาหรือเชื้อ ยิ่งจำได้เยอะ ดอกไม้กังหันหลากสีและผีเสื้อสีฟ้าจะค่อย ๆ ผลิบานเต็มต้น</li>`,
       isPublished('mazeReviewQuest') && `<li><b>เขาวงกตมรกตปลดล็อกคริสตัล 🧩:</b> ในหน้า <a href="#/wrong">📕 Mistakes</a>, <a href="#/review">📅 Review</a> และ <a href="#/mock">⏱️ Mock Exam</a> ยิ่งเคลียร์ข้อผิดหรือทวนครบ น้อง Ro จะเดินเหยียบสวิตช์สีชมพูไปปลดล็อกคริสตัลสีม่วงกลางวิหาร</li>`,
@@ -4011,7 +4011,7 @@
   // แถบความคืบหน้าการอ่านใต้แถบบน (ฉากท้องฟ้า + สนามหญ้า + น้องหมอวิ่งตามตำแหน่งที่อ่าน)
   const rwrap = document.createElement('div'); rwrap.className = 'readbar-wrap'; rwrap.hidden = true;
   const rbar = document.createElement('div'); rbar.className = 'readbar'; rwrap.appendChild(rbar);
-  // น้อง Ida สายรุ้ง (Pastel Prism — เฉพาะเจ้าของผ่าน draftOn('rainbowIdaReadbar'))
+  // น้อง TAN สายรุ้ง (Pastel Prism — เฉพาะเจ้าของผ่าน draftOn('rainbowIdaReadbar'))
   const idaRunner = document.createElement('span');
   idaRunner.className = 'ida-rb-runner';
   idaRunner.setAttribute('aria-hidden', 'true');
@@ -5843,7 +5843,7 @@
       key: 'ariel',
       title: 'Ariel — แผนที่ปรสิตวิทยาการแพทย์ (34 เชื้อครบ 14 กล่อง + X-Ray อวัยวะ + ตารางสรุปแยก Parasite)',
       area: 'เมนู Ariel (#/ariel) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่ปรสิตวิทยาการแพทย์สไตล์ Ida / Monument Valley คู่กับน้อง Ariel เงือกน้อย X-Ray 4 เลเยอร์ (GI & ตับ/ท่อน้ำดี · ปอด & สมอง/ตา · เลือด/น้ำเหลือง · ผิวหนัง/กล้ามเนื้อ/GU) + ไอคอน SVG ปรสิต 34 ตัวระยะออกสอบสไตล์โปเกม่อนไร้กรอบพร้อมวงแสงเรืองจาง ๆ และแอนิเมชัน wink แยกสีตามวงศ์ (Intestinal Nematodes แสงรุ้ง) + Hover Card กลางจอ + Pop-up เต็ม + ตารางสรุปแยก Parasite กรองได้ตามวงศ์/อวัยวะ/ยาหลัก/กลุ่มพิเศษ',
+      desc: 'แผนที่ปรสิตวิทยาการแพทย์สไตล์ TAN / Monument Valley คู่กับน้อง Ariel เงือกน้อย X-Ray 4 เลเยอร์ (GI & ตับ/ท่อน้ำดี · ปอด & สมอง/ตา · เลือด/น้ำเหลือง · ผิวหนัง/กล้ามเนื้อ/GU) + ไอคอน SVG ปรสิต 34 ตัวระยะออกสอบสไตล์โปเกม่อนไร้กรอบพร้อมวงแสงเรืองจาง ๆ และแอนิเมชัน wink แยกสีตามวงศ์ (Intestinal Nematodes แสงรุ้ง) + Hover Card กลางจอ + Pop-up เต็ม + ตารางสรุปแยก Parasite กรองได้ตามวงศ์/อวัยวะ/ยาหลัก/กลุ่มพิเศษ',
       added: 'v215'
     },
     {
@@ -5855,30 +5855,30 @@
     },
     {
       key: 'alveole',
-      title: 'Alveole — แผนที่ระบบทางเดินหายใจและปอด Ida (34 โรคภาพจำ + PFT · V/Q/ABG · Lung CA/TB)',
+      title: 'Alveole — แผนที่ระบบทางเดินหายใจและปอด TAN (34 โรคภาพจำ + PFT · V/Q/ABG · Lung CA/TB)',
       area: 'เมนู Alveole (#/alveole) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่ระบบทางเดินหายใจและปอดสไตล์ Ida คู่ปอดแฝด (แยกตา 2 ตัว) สลับได้ 2 มุมมอง (มุมภายนอก Lungs & Pleura / ผ่ากลางหลอดลม-ถุงลม) + 4 ชั้นโครงสร้าง (กลีบปอด/Pleura · ทางเดินหายใจ · สรีรวิทยา/PFT · หลอดเลือด/พยาธิ) + 34 โรคภาพจำจาก B6 & KT-RS พร้อม Hover Card ตรงกลางจอและโหมดซ่อนเฉลย + 3 แผนภาพรวม (PFT Flow–Volume Loop · V/Q West Zones/O2–Hb/ABG · Lung Cancer/Pneumonia/ยา TB RIPE)',
+      desc: 'แผนที่ระบบทางเดินหายใจและปอดสไตล์ TAN คู่ปอดแฝด (แยกตา 2 ตัว) สลับได้ 2 มุมมอง (มุมภายนอก Lungs & Pleura / ผ่ากลางหลอดลม-ถุงลม) + 4 ชั้นโครงสร้าง (กลีบปอด/Pleura · ทางเดินหายใจ · สรีรวิทยา/PFT · หลอดเลือด/พยาธิ) + 34 โรคภาพจำจาก B6 & KT-RS พร้อม Hover Card ตรงกลางจอและโหมดซ่อนเฉลย + 3 แผนภาพรวม (PFT Flow–Volume Loop · V/Q West Zones/O2–Hb/ABG · Lung Cancer/Pneumonia/ยา TB RIPE)',
       added: 'v219'
     },
     {
       key: 'single',
-      title: 'Single — แผนที่หัวใจและหลอดเลือด Ida (32 โรคภาพจำ + ECG/MI · Murmur · CHD)',
+      title: 'Single — แผนที่หัวใจและหลอดเลือด TAN (32 โรคภาพจำ + ECG/MI · Murmur · CHD)',
       area: 'เมนู Single (#/single) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่ระบบหัวใจและหลอดเลือดสไตล์ Ida มินิมอล สลับได้ 2 มุมมอง (มุมภายนอก / ผ่ากลาง 4 ห้อง) + 4 ชั้นโครงสร้าง (ห้องและเยื่อหุ้ม · ลิ้น 4 ลิ้นและจุดฟัง · ระบบนำไฟฟ้าและ ECG · หลอดเลือดเลี้ยงหัวใจและหลอดเลือดใหญ่) + 32 โรคภาพจำจาก B7 กดเปิด Pop-up การ์ดคนไข้พร้อมโหมดซ่อนเฉลย + 3 แผนภาพรวม (ECG Localization & MI Timeline · Valvular Murmur & Maneuvers · Congenital Heart Disease)',
+      desc: 'แผนที่ระบบหัวใจและหลอดเลือดสไตล์ TAN มินิมอล สลับได้ 2 มุมมอง (มุมภายนอก / ผ่ากลาง 4 ห้อง) + 4 ชั้นโครงสร้าง (ห้องและเยื่อหุ้ม · ลิ้น 4 ลิ้นและจุดฟัง · ระบบนำไฟฟ้าและ ECG · หลอดเลือดเลี้ยงหัวใจและหลอดเลือดใหญ่) + 32 โรคภาพจำจาก B7 กดเปิด Pop-up การ์ดคนไข้พร้อมโหมดซ่อนเฉลย + 3 แผนภาพรวม (ECG Localization & MI Timeline · Valvular Murmur & Maneuvers · Congenital Heart Disease)',
       added: 'v203'
     },
     {
       key: 'ten',
-      title: 'TEN — แผนที่สมอง ก้านสมอง ไขสันหลังสไตล์ Ida (ครบ B3 36 ภาพจำ + Cord Map · Rule of 4 · CNS Tumors)',
+      title: 'TEN — แผนที่สมอง ก้านสมอง ไขสันหลังสไตล์ TAN (ครบ B3 36 ภาพจำ + Cord Map · Rule of 4 · CNS Tumors)',
       area: 'เมนู TEN (#/ten) บน Topbar และ Sidebar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่ระบบประสาทสไตล์ Ida / Monument Valley (สลับมุม Lateral ↔ Ventral) พร้อม 4 ชั้นโครงสร้าง (สมอง-ไขสันหลัง · Pathways & Tracts · CN I–XII & Nuclei · หลอดเลือด Circle of Willis/CSF) + ไอคอน SVG ภาพจำเฉพาะตัว 36 โรคจาก B3 กดเปิด Pop-up การ์ดคนไข้พร้อมโหมดซ่อนเฉลยและลิงก์ไปบท B3 + แผนภาพ 3 ชุด (Spinal Cord Cross-Section 7 โรค · Brainstem Rule of 4 · CNS Tumors เด็ก vs ผู้ใหญ่)',
+      desc: 'แผนที่ระบบประสาทสไตล์ TAN / Monument Valley (สลับมุม Lateral ↔ Ventral) พร้อม 4 ชั้นโครงสร้าง (สมอง-ไขสันหลัง · Pathways & Tracts · CN I–XII & Nuclei · หลอดเลือด Circle of Willis/CSF) + ไอคอน SVG ภาพจำเฉพาะตัว 36 โรคจาก B3 กดเปิด Pop-up การ์ดคนไข้พร้อมโหมดซ่อนเฉลยและลิงก์ไปบท B3 + แผนภาพ 3 ชุด (Spinal Cord Cross-Section 7 โรค · Brainstem Rule of 4 · CNS Tumors เด็ก vs ผู้ใหญ่)',
       added: 'v200'
     },
     {
       key: 'survivalArt',
       title: 'Survival Art — Mascot 14 หมวด + ฉาก Survival World แบบ Monument Valley',
       area: 'หน้า Survival (#/survival) · หัวการ์ดทุกกล่อง & แผนที่เกาะลอยฟ้า (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'เพิ่ม Mascot วาดใหม่ 14 หมวดประจำหัวการ์ดกล่อง และฉากแผนที่เกาะลอยฟ้า Monument Valley (Survival World) แสดงหอคอยประจำบทที่สว่างตาม % การจำ + น้อง Ida + ธีม PLO 8 สวนแห่งการเยียวยา · เพื่อนยังเห็นหน้า Survival แบบเดิม',
+      desc: 'เพิ่ม Mascot วาดใหม่ 14 หมวดประจำหัวการ์ดกล่อง และฉากแผนที่เกาะลอยฟ้า Monument Valley (Survival World) แสดงหอคอยประจำบทที่สว่างตาม % การจำ + น้อง TAN + ธีม PLO 8 สวนแห่งการเยียวยา · เพื่อนยังเห็นหน้า Survival แบบเดิม',
       added: 'v199'
     },
     {
@@ -5890,9 +5890,9 @@
     },
     {
       key: 'defizuzy',
-      title: 'Defizuzy (แผนที่ขาด/เกินวิตามิน แร่ธาตุ & PEM · Ida X-Ray · Gen 6 Kalos · Evolution · คู่เทียบแยกโรค)',
+      title: 'Defizuzy (แผนที่ขาด/เกินวิตามิน แร่ธาตุ & PEM · TAN X-Ray · Gen 6 Kalos · Evolution · คู่เทียบแยกโรค)',
       area: 'เมนู Defizuzy (#/defizuzy) โลโก้ Florges กรอบหัวใจ (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'ฟังก์ชันสรุปการขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร 13 ตัวนำร่อง (Gen 6 Kalos): แผนที่ร่างกาย Ida X-Ray กดดูอวัยวะที่ถูกโจมตี, สลับโหมดขาด (Deficiency) ↔ เกิน (Toxicity), สายวิวัฒนาการฟอร์มสาร (Active Form ตัวแรกเสมอ), โซนคู่เทียบแยกโรค 6 คู่, ลิงก์การ์ด Doctor Mode / Kissnie และข้อสอบเก่า NLE',
+      desc: 'ฟังก์ชันสรุปการขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร 13 ตัวนำร่อง (Gen 6 Kalos): แผนที่ร่างกาย TAN X-Ray กดดูอวัยวะที่ถูกโจมตี, สลับโหมดขาด (Deficiency) ↔ เกิน (Toxicity), สายวิวัฒนาการฟอร์มสาร (Active Form ตัวแรกเสมอ), โซนคู่เทียบแยกโรค 6 คู่, ลิงก์การ์ด Doctor Mode / Kissnie และข้อสอบเก่า NLE',
       added: 'v192'
     },
     {
@@ -5911,9 +5911,9 @@
     },
     {
       key: 'theBone',
-      title: 'The Bone — แผนที่โครงกระดูก Ida + โรค MS ทั้งร่างกาย (ครบตาราง 10.3 + Long Bone Tumor Map)',
+      title: 'The Bone — แผนที่โครงกระดูก TAN + โรค MS ทั้งร่างกาย (ครบตาราง 10.3 + Long Bone Tumor Map)',
       area: 'เมนู The Bone (#/bone) บน Topbar และ Sidebar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่โครงกระดูกสไตล์ Ida มินิมอล (หันหน้า/หันหลัง) พร้อม 4 ชั้นโครงสร้าง (กระดูก · กล้ามเนื้อสำคัญ · เส้นประสาทครบ 31 เส้นจากตาราง 10.3 · เส้นเลือดสำคัญ) + ไอคอนภาพจำของแต่ละโรคแปะบนตัว Ida กดเปิด Pop-up การ์ดคนไข้พร้อมจุดออกข้อสอบและลิงก์ไปบท B5/KT-MSK + แผนภาพ Long Bone แยกเนื้องอกกระดูก 8 โรค',
+      desc: 'แผนที่โครงกระดูกสไตล์ TAN มินิมอล (หันหน้า/หันหลัง) พร้อม 4 ชั้นโครงสร้าง (กระดูก · กล้ามเนื้อสำคัญ · เส้นประสาทครบ 31 เส้นจากตาราง 10.3 · เส้นเลือดสำคัญ) + ไอคอนภาพจำของแต่ละโรคแปะบนตัว TAN กดเปิด Pop-up การ์ดคนไข้พร้อมจุดออกข้อสอบและลิงก์ไปบท B5/KT-MSK + แผนภาพ Long Bone แยกเนื้องอกกระดูก 8 โรค',
       added: 'v181'
     },
     {
@@ -5960,9 +5960,9 @@
     },
     {
       key: 'rainbowIdaReadbar',
-      title: 'น้อง Ida สายรุ้ง (Pastel Prism) วิ่งตามตำแหน่งที่อ่านบนแถบเดิม',
+      title: 'น้อง TAN สายรุ้ง (Pastel Prism) วิ่งตามตำแหน่งที่อ่านบนแถบเดิม',
       area: 'แถบความคืบหน้าการอ่านด้านบน (.readbar-wrap) (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'เปลี่ยนตัววิ่งบนแถบอ่านด้านบนเป็นน้อง Ida หมวกกรวยขาวสไตล์ Monument Valley พร้อมริบบิ้นสายรุ้งพาสเทล 6 เฉด ผ้าคลุมรุ้ง และประกายดาว วิ่งตามจังหวะที่เลื่อนอ่านบนพื้นหลังแถบเดิม (เฉพาะเจ้าของ ส่วนเพื่อนเห็นตัวเดิม)',
+      desc: 'เปลี่ยนตัววิ่งบนแถบอ่านด้านบนเป็นน้อง TAN หมวกกรวยขาวสไตล์ Monument Valley พร้อมริบบิ้นสายรุ้งพาสเทล 6 เฉด ผ้าคลุมรุ้ง และประกายดาว วิ่งตามจังหวะที่เลื่อนอ่านบนพื้นหลังแถบเดิม (เฉพาะเจ้าของ ส่วนเพื่อนเห็นตัวเดิม)',
       added: 'v166'
     },
     {
@@ -5974,9 +5974,9 @@
     },
     {
       key: 'mac15LayoutDockFix',
-      title: 'จัดหน้าสมดุลจอ MacBook Air 15" + Pokedrug 6 คอลัมน์ + กันแถบ Pokémon/ต้นไม้/Ida ทับกัน',
-      area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · Ida) (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น Ida·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
+      title: 'จัดหน้าสมดุลจอ MacBook Air 15" + Pokedrug 6 คอลัมน์ + กันแถบ Pokémon/ต้นไม้/TAN ทับกัน',
+      area: 'หน้าหลัก, Pokedrug Dex, และแถบข้าง (Pokémon · ต้นไม้ · TAN) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'คุมสัดส่วนความกว้างหน้าหลักให้สวยคมเหมือนจอ 13", Pokedrug Dex เรียง 6→5→4→3→2 คอลัมน์ตามขนาดจอ, ย่อแถบ Pokémon ตามหน้าจอไม่ทับเนื้อหา และจัดลำดับชั้น TAN·ต้นไม้·Pokémon ไม่ซ้อนทับกันเสมอ',
       added: 'v153'
     },
     {
@@ -6053,7 +6053,7 @@
       key: 'doctorMode',
       title: 'Doctor Mode (การ์ดคนไข้ Cutpoint & Diagnosis Tree · ครบ 82 การ์ด: Endo/Repro + Neuro B3 + MSK B5 + Heme/ID + Cardio/Resp + GI/Renal + Pediatrics)',
       area: 'เมนู Doctor (#/doctor) + ปุ่มลัดใน Numbers & Flowchart (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'การ์ดคนไข้แนวนอน 3 โซน (ID Portrait + Full-Body บนแท่น Ida สีคลินิกจริง + แลป + แถบสี Visual Cutpoint Gauge & Mini Diagnosis Tree เชื่อมตรงกับข้อมูลเดิมในเว็บ) พร้อม Blind Cutpoint Mode และกรองตามระบบ/อาการ',
+      desc: 'การ์ดคนไข้แนวนอน 3 โซน (ID Portrait + Full-Body บนแท่น TAN สีคลินิกจริง + แลป + แถบสี Visual Cutpoint Gauge & Mini Diagnosis Tree เชื่อมตรงกับข้อมูลเดิมในเว็บ) พร้อม Blind Cutpoint Mode และกรองตามระบบ/อาการ',
       added: 'v148'
     },
     {
@@ -6067,7 +6067,7 @@
       key: 'pomoMiniCastle',
       title: 'ปุ่มจับเวลาย่อขนาดแบบเขาวงกตสี่เหลี่ยม',
       area: 'Widget จับเวลา (มุมขวาล่าง)',
-      desc: 'เปลี่ยนปุ่มจับเวลาตอนย่อจากวงกลม เป็นเขาวงกตสี่เหลี่ยม Monument Valley ที่มีตัวน้อง Ida เดินตามเวลาเหมือนหน้าจับเวลาเต็ม',
+      desc: 'เปลี่ยนปุ่มจับเวลาตอนย่อจากวงกลม เป็นเขาวงกตสี่เหลี่ยม Monument Valley ที่มีตัวน้อง TAN เดินตามเวลาเหมือนหน้าจับเวลาเต็ม',
       added: 'v81'
     },
     {
@@ -6102,7 +6102,7 @@
       key: 'notePopViewportArt',
       title: 'หน้าต่าง Star & Sticky Note พอดีจอ + กราฟิก Monument Valley',
       area: 'ป๊อปอัป ★ Star note & 🗒️ Sticky note',
-      desc: 'จัดกล่องโน้ตขนาดเท่ากล่อง Keyword ลอยกลางจอไม่ต้องเลื่อน พร้อมกราฟิกปราสาท Ida/Crow (★) และ Ro & ลูก (Sticky) เบลนด์กลืนพื้นหลังด้านล่าง',
+      desc: 'จัดกล่องโน้ตขนาดเท่ากล่อง Keyword ลอยกลางจอไม่ต้องเลื่อน พร้อมกราฟิกปราสาท TAN/Crow (★) และ Ro & ลูก (Sticky) เบลนด์กลืนพื้นหลังด้านล่าง',
       added: 'v90'
     },
     {
@@ -6191,9 +6191,9 @@
     },
     {
       key: 'skyGardenDrugFarm',
-      title: 'สวนลอยฟ้า Monument Valley ไร้กรอบ (Light & Dark + สัตว์ 3–4 ตัว + น้อง Ida ขยิบตา + T2/T3)',
+      title: 'สวนลอยฟ้า Monument Valley ไร้กรอบ (Light & Dark + สัตว์ 3–4 ตัว + น้อง TAN ขยิบตา + T2/T3)',
       area: 'หน้าแรก (#/) + Drug & Bug (#/db) + Drill (#/drill) + หน้าต่างย่อขยายมุมซ้ายบน',
-      desc: 'สวนลอยฟ้า Monument Valley เรขาคณิตมินิมอลไร้กรอบ (ขอบสี่เหลี่ยมฟุ้งกลืนเมฆ) รองรับทั้ง Light (Cloud Citadel) และ Dark (Obsidian Midnight) มีสัตว์รายละเอียด 3–4 ตัวตั้งแต่ 0% น้อง Ida ขยิบตาบนสะพานกลาง อัปเกรด T2 (สายไฟ/ลูกสัตว์/เถาดอกไม้) และ T3 (ออโรร่า/ลูกบาศก์ลอย/มงกุฎ+Totem) พร้อมโหมดเต็มจอและปุ่มพรีวิว',
+      desc: 'สวนลอยฟ้า Monument Valley เรขาคณิตมินิมอลไร้กรอบ (ขอบสี่เหลี่ยมฟุ้งกลืนเมฆ) รองรับทั้ง Light (Cloud Citadel) และ Dark (Obsidian Midnight) มีสัตว์รายละเอียด 3–4 ตัวตั้งแต่ 0% น้อง TAN ขยิบตาบนสะพานกลาง อัปเกรด T2 (สายไฟ/ลูกสัตว์/เถาดอกไม้) และ T3 (ออโรร่า/ลูกบาศก์ลอย/มงกุฎ+Totem) พร้อมโหมดเต็มจอและปุ่มพรีวิว',
       added: 'v125'
     },
     {
@@ -7321,7 +7321,7 @@
               <g id="${p}Cry"><polygon points="184,54 190,61 184,66 178,61" fill="#ff7c6e" stroke="#fff" stroke-width=".7"/></g>
             </g>
             <g transform="translate(86,152)"><ellipse cx="0" cy="4" rx="3.4" ry="4.8" fill="#111827"/><circle cx="0" cy="-2" r="2.6" fill="#111827"/><polygon points="2,-3 7,-1 2,0" fill="#111827"/><circle cx=".6" cy="-2.2" r=".9" fill="#fff"/></g>
-            <g id="${p}Ida" transform="translate(95,156)"><g class="pm-bob"><ellipse cx="0" cy="3" rx="4.2" ry="1.8" fill="rgba(0,0,0,.32)"/><line x1="-1.5" y1="0" x2="-1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><line x1="1.5" y1="0" x2="1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><polygon points="0,-10 -5,0 5,0" fill="#fff"/><circle cx="0" cy="-12" r="2.7" fill="#1e293b"/><polygon points="0,-24 -3.8,-12 3.8,-12" fill="#fff"/></g></g>
+            <g id="${p}TAN" transform="translate(95,156)"><g class="pm-bob"><ellipse cx="0" cy="3" rx="4.2" ry="1.8" fill="rgba(0,0,0,.32)"/><line x1="-1.5" y1="0" x2="-1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><line x1="1.5" y1="0" x2="1.5" y2="3" stroke="#1e293b" stroke-width="1.2"/><polygon points="0,-10 -5,0 5,0" fill="#fff"/><circle cx="0" cy="-12" r="2.7" fill="#1e293b"/><polygon points="0,-24 -3.8,-12 3.8,-12" fill="#fff"/></g></g>
           </svg>`;
     const TREE_BLOSSOMS = [
       { x: 96, y: 50, s: 1.0, c1: '#ff7043', c2: '#f442c5', c3: '#ffab76' },
@@ -8647,7 +8647,7 @@
           const th = getPomoTheme();
           toast(th === 'tree' ? '✨ ต้นไม้ศักดิ์สิทธิ์ผลิบานเต็มต้นแล้ว! ครบเวลาอ่าน'
             : th === 'twin' ? '✨ ทั้งสองคนมาบรรจบกันที่หอคอยทวิภพแล้ว! ครบเวลาอ่าน'
-            : '✨ Ida ถึงยอดปราสาทแล้ว! ครบเวลาอ่าน');
+            : '✨ TAN ถึงยอดปราสาทแล้ว! ครบเวลาอ่าน');
           syncReef(true);
         }
       }, 1000);
@@ -8760,7 +8760,7 @@
       if (th === 'castle') {
         const pt = interpPts(PATH, p);
         const tilt = p > 0.35 && p < 0.78 ? -6 : 0;
-        const ida = $(`#${pref}Ida`, wrap); if (ida) ida.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+        const ida = $(`#${pref}TAN`, wrap); if (ida) ida.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
         for (let k = 0; k < 6; k++) { const el = $(`#${pref}T${k}`, wrap); if (el) el.setAttribute('opacity', p >= (k + 1) * 0.11 ? '.95' : '.28'); }
         const br = $(`#${pref}Bridge`, wrap); if (br) br.style.transform = `rotate(${spin + tilt}deg)`;
         const cr = $(`#${pref}Cry`, wrap); if (cr) cr.setAttribute('transform', p >= 1 ? 'translate(0,-4) scale(1.15)' : 'translate(0,0)');
@@ -8878,7 +8878,7 @@
   }
   initPomodoro();
 
-  /* 🫀 Floating Monument Valley Ida + Borderless Selectable Companion Organs (anatomySidebarInfographic) */
+  /* 🫀 Floating Monument Valley TAN + Borderless Selectable Companion Organs (anatomySidebarInfographic) */
   let _anatCur = null, _anatCompRendered = null;
   const ANAT_COMPS = [
     {
@@ -9079,7 +9079,7 @@
       </defs>
     </svg>
     <div class="anat-tab anat-mini-strip" id="anatTab" hidden>
-      <button type="button" class="anat-mini-ida" id="anatExpand" title="ขยายน้อง Ida Anatomy">
+      <button type="button" class="anat-mini-ida" id="anatExpand" title="ขยายน้อง TAN Anatomy">
         <svg viewBox="0 0 44 68" aria-hidden="true">
           <polygon points="22,60 36,65 22,68 8,65" fill="#5eead4" opacity=".28"/>
           <line x1="19" y1="48" x2="19" y2="61" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
@@ -9091,7 +9091,7 @@
           <circle cx="22" cy="15" r="5.2" fill="#f8fafc"/>
           <polygon points="22,2 27,12 17,12" fill="#5eead4"/>
         </svg>
-        <span class="anat-mini-lbl">Ida</span>
+        <span class="anat-mini-lbl">TAN</span>
       </button>
       <div class="anat-mini-organs" id="anatMiniStrip">${miniStripBtns}</div>
     </div>
@@ -9189,7 +9189,7 @@
       <div class="anat-comp" id="anatComp" hidden></div>
       <div class="anat-bar" id="anatBar">
         ${miniStripBtns}
-        <button type="button" class="anat-mbtn anat-mbtn-x" data-comp="none" title="ซ่อนอวัยวะเสริม (เหลือน้อง Ida ตัวเดียว)">×</button>
+        <button type="button" class="anat-mbtn anat-mbtn-x" data-comp="none" title="ซ่อนอวัยวะเสริม (เหลือน้อง TAN ตัวเดียว)">×</button>
       </div>
       <div class="anat-pill"><span class="anat-sys" id="anatSys">Anatomy</span> · <span class="anat-ft" id="anatFt">กำลังอ่าน</span></div>
     </div>`;
@@ -9373,7 +9373,7 @@
               <polygon points="10,-7 0,-2 0,9 10,4" fill="#133442"/>
               <polygon points="0,-9 6,-6 0,-3 -6,-6" fill="#fff" opacity=".8"/>
             </g>
-            <!-- น้อง Ida ยืนมองต้นไม้ -->
+            <!-- น้อง TAN ยืนมองต้นไม้ -->
             <g transform="translate(8,18)">
               <ellipse cx="0" cy="3" rx="4" ry="1.6" fill="rgba(0,0,0,.22)"/>
               <line x1="-1.2" y1="0" x2="-1.2" y2="3" stroke="#1e293b" stroke-width="1.1"/><line x1="1.2" y1="0" x2="1.2" y2="3" stroke="#1e293b" stroke-width="1.1"/>

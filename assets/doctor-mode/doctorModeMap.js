@@ -297,7 +297,7 @@
             <path d="M30,43 A3.5,5 0 0 1 37,43 L37,55 L30,55 Z" fill="${p.winGlow}" opacity="0.82"/>
           </g>
 
-          <!-- Bottom Entrance Portal + Tiny Ida -->
+          <!-- Bottom Entrance Portal + Tiny TAN -->
           <polygon points="478,632 518,652 542,640 502,620" fill="${p.coralTop}"/>
           <polygon points="478,632 518,652 518,668 478,648" fill="${p.coralL}"/>
           <polygon points="518,652 542,640 542,656 518,668" fill="${p.coralR}"/>
@@ -319,7 +319,7 @@
             <circle cx="0" cy="0" r="2.4" fill="#fbbf24"/>
           </g>
 
-          <!-- Sweeping Mid Coral Archway Bridge + 3 Arches + Mid Ida -->
+          <!-- Sweeping Mid Coral Archway Bridge + 3 Arches + Mid TAN -->
           <polygon points="444,458 564,394 580,402 460,466" fill="${p.coralTop}"/>
           <polygon points="444,458 460,466 460,486 444,478" fill="${p.coralL}"/>
           <polygon points="460,466 580,402 580,422 460,486" fill="${p.coralR}"/>

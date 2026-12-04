@@ -174,7 +174,7 @@
   box-shadow: inset 0 0 0 2px rgba(94, 234, 212, 0.6);
 }
 
-/* Interactive Princess Ida Click Hitbox */
+/* Interactive Princess TAN Click Hitbox */
 .sf-ida-hit {
   position: absolute;
   left: 55.6%;
@@ -473,7 +473,7 @@
 }
 .sf-drawer-fs-btn:hover { border-color: var(--accent); }
 
-/* Mini Toast for Princess Ida */
+/* Mini Toast for Princess TAN */
 .sf-mini-toast {
   position: fixed;
   bottom: 22px;

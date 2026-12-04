@@ -8,7 +8,7 @@
     }[c]));
   }
 
-  // 1. Organ coordinates on Ida X-Ray SVG (280x480)
+  // 1. Organ coordinates on TAN X-Ray SVG (280x480)
   const ORGANS = {
     brain:   { name: 'สมอง / CNS',            x: 140, y: 72,  color: '#a855f7' },
     eye:     { name: 'ดวงตา',                 x: 140, y: 81,  color: '#0284c7' },
@@ -507,7 +507,7 @@
 
   function idaXraySVG() {
     return `
-      <svg class="dz-ida-svg" id="dzIdaSvg" viewBox="0 0 280 480" aria-label="Ida X-Ray Anatomy Map">
+      <svg class="dz-ida-svg" id="dzIdaSvg" viewBox="0 0 280 480" aria-label="TAN X-Ray Anatomy Map">
         <defs>
           <filter id="dzGlow" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="4.5" result="b"/>
@@ -716,7 +716,7 @@
           ${evoHTML}
           <div class="dz-split-2">
             <div class="dz-panel-block" style="margin-bottom:0">
-              <div class="dz-block-title" style="text-align:center;color:var(--dz-muted)">${isTox ? 'ภาพผู้ป่วยเมื่อเกิน (Toxicity)' : 'ภาพผู้ป่วยเมื่อขาด (Ida)'}</div>
+              <div class="dz-block-title" style="text-align:center;color:var(--dz-muted)">${isTox ? 'ภาพผู้ป่วยเมื่อเกิน (Toxicity)' : 'ภาพผู้ป่วยเมื่อขาด (TAN)'}</div>
               ${patientSignSVG(activeN.id, state.mode)}
             </div>
             <div>
@@ -787,7 +787,7 @@
                   <h1 class="dz-title">Defizuzy</h1>
                   <span class="dz-pill">Owner Draft · 13 ตัว (Gen 6 Kalos)</span>
                 </div>
-                <p class="dz-subtxt">แผนที่การขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร — กดโปเกม่อนหรืออวัยวะบนตัว Ida เพื่อสำรวจ</p>
+                <p class="dz-subtxt">แผนที่การขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร — กดโปเกม่อนหรืออวัยวะบนตัว TAN เพื่อสำรวจ</p>
               </div>
             </div>
             <div class="dz-tabs">
@@ -840,7 +840,7 @@
               <div class="dz-card dz-map-box">
                 <div class="dz-map-top">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    <span class="dz-sec-label">Ida X-Ray Attack Map</span>
+                    <span class="dz-sec-label">TAN X-Ray Attack Map</span>
                     <span class="dz-mode-tag ${isTox ? 'is-tox' : 'is-def'}">${isTox ? 'โหมด: เกิน (Toxicity — ตัวมีป้าย TOX! ออกสอบบ่อย)' : 'โหมด: ขาด (Deficiency)'}</span>
                   </div>
                   <button type="button" class="dz-link-btn" data-reset-map="1">รีเซ็ตมุมมอง</button>
@@ -928,7 +928,7 @@
             <section class="dz-card dz-diff-wrap">
               <div style="margin-bottom:12px">
                 <h2 style="margin:0 0 2px;font-size:15px;font-weight:800">Defizuzy National Dex (13 ตัว)</h2>
-                <p class="dz-subtxt">กดการ์ดเพื่อกลับไปดูจุดโจมตีบนตัว Ida X-Ray</p>
+                <p class="dz-subtxt">กดการ์ดเพื่อกลับไปดูจุดโจมตีบนตัว TAN X-Ray</p>
               </div>
               <div class="dz-dex-grid">
                 ${filtered.map(n => `
@@ -946,7 +946,7 @@
         </div>
       `;
 
-      // Highlight organs & draw animated beams on Ida SVG
+      // Highlight organs & draw animated beams on TAN SVG
       const idaSvg = container.querySelector('#dzIdaSvg');
       if (idaSvg) {
         const hlSet = state.organFilter ? new Set([state.organFilter]) : new Set(curOrgans);

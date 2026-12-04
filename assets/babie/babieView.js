@@ -1,5 +1,5 @@
 /* =========================================================================
-   BABIE_VIEW — Interactive Minimalist Ida Babie & Uterus Map + 3 Grouped Maps
+   BABIE_VIEW — Interactive Minimalist TAN Babie & Uterus Map + 3 Grouped Maps
    ========================================================================= */
 (function () {
   'use strict';
@@ -140,7 +140,7 @@
               <div class="bb-wing-grid" id="bbLeftWing"></div>
             </div>
 
-            <!-- Center Ida Babie & Uterus Stage -->
+            <!-- Center TAN Babie & Uterus Stage -->
             <div class="bb-stage">
               <div class="bb-stage-top">
                 <span class="bb-view-tag" id="bbViewTag">REPRO &amp; OB-GYN · มุมระบบสืบพันธุ์ &amp; การตั้งครรภ์</span>
@@ -190,7 +190,7 @@
                   <path class="bb-star" d="M68,512 l1.6,3.8 3.8,1.6 -3.8,1.6 -1.6,3.8 -1.6,-3.8 -3.8,-1.6 3.8,-1.6 Z" fill="#38bdf8" style="animation-delay:1.6s"/>
                 </g>
 
-                <!-- Isometric Diamond Pedestal (Monument Valley / Ida Stage) -->
+                <!-- Isometric Diamond Pedestal (Monument Valley / TAN Stage) -->
                 <g transform="translate(0, -2)">
                   <ellipse cx="230" cy="598" rx="98" ry="11" fill="#020617" opacity="0.58"/>
                   <polygon points="230,556 308,582 230,608 152,582" fill="#86efac" opacity="0.9"/>

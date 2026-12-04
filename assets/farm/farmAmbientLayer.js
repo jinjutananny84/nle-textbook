@@ -1,4 +1,4 @@
-/* Sky Garden Farm — Pure Monument Valley Geometric SVG Artwork (Light & Dark + Rich 0% Base + T2/T3 Evolutions + Winking Ida) */
+/* Sky Garden Farm — Pure Monument Valley Geometric SVG Artwork (Light & Dark + Rich 0% Base + T2/T3 Evolutions + Winking TAN) */
 (function () {
   const PAL = {
     light: {
@@ -525,7 +525,7 @@
         </g>
       </g>
 
-      <!-- Central Monument Valley Mint Bridge + Winking Ida -->
+      <!-- Central Monument Valley Mint Bridge + Winking TAN -->
       <g>
         <polygon points="432,442 560,366 694,433 670,448 560,392 456,456" fill="${P.mintTop}"/>
         <polygon points="432,442 560,366 560,384 432,460" fill="${P.mintL}"/>

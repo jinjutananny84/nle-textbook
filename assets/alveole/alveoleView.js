@@ -1,4 +1,4 @@
-/* Alveole — Interactive Minimalist Ida Twin-Lungs Respiratory Map & Visual Mnemonic Pop-up View */
+/* Alveole — Interactive Minimalist TAN Twin-Lungs Respiratory Map & Visual Mnemonic Pop-up View */
 (function () {
   'use strict';
 
@@ -54,7 +54,7 @@
                   <h1 class="av-title">ALVEOLE</h1>
                   <span class="av-badge">B6 &amp; KT-RS Respiratory · ${D.CARDS.length} โรคภาพจำ + 4 เลเยอร์ + 3 แผนภาพรวม</span>
                 </div>
-                <p class="av-sub">ชี้เมาส์ที่ไอคอนภาพจำบนปอด Ida เพื่ออ่านทันที หรือคลิกเปิด Pop-up การ์ดคนไข้และจุดออกข้อสอบ MDCU (B6 + KT-RS)</p>
+                <p class="av-sub">ชี้เมาส์ที่ไอคอนภาพจำบนปอด TAN เพื่ออ่านทันที หรือคลิกเปิด Pop-up การ์ดคนไข้และจุดออกข้อสอบ MDCU (B6 + KT-RS)</p>
               </div>
             </div>
 
@@ -83,11 +83,11 @@
               <div class="av-wing-grid" id="avLeftWing"></div>
             </div>
 
-            <!-- Center Ida Twin-Lungs Stage -->
+            <!-- Center TAN Twin-Lungs Stage -->
             <div class="av-stage">
               <div class="av-stage-top">
                 <span class="av-view-tag" id="avViewTag">EXTERIOR · มุมภายนอก (Lungs &amp; Pleura)</span>
-                <span class="av-hover-lbl" id="avHoverLbl">เลื่อนเมาส์แตะไอคอนบนปอด Ida เพื่ออ่านทันที</span>
+                <span class="av-hover-lbl" id="avHoverLbl">เลื่อนเมาส์แตะไอคอนบนปอด TAN เพื่ออ่านทันที</span>
               </div>
 
               <svg class="av-svg" viewBox="0 0 460 630" id="avLungSvg">
@@ -187,7 +187,7 @@
                     <path d="M256,174 C304,174 346,244 354,338 C360,404 350,456 316,466 C284,474 258,452 250,424 C264,394 260,350 248,324 L248,216 C248,190 248,174 256,174 Z"
                           fill="#5eead4" fill-opacity="0.06" stroke="#5eead4" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.7"/>
 
-                    <!-- EXTERIOR VIEW: Twin Cute Pastel Ida Lungs (Each lung is its own character with 2 round eyes!) -->
+                    <!-- EXTERIOR VIEW: Twin Cute Pastel TAN Lungs (Each lung is its own character with 2 round eyes!) -->
                     <g class="av-ext" filter="url(#avGlow)">
                       <!-- Right Lung Character (Viewer's Left: 3 lobes) -->
                       <path d="M202,184 C160,184 124,250 118,336 C113,396 122,444 150,452 C178,460 202,440 206,416 L206,220 C206,196 206,184 202,184 Z"
@@ -905,7 +905,7 @@
       if (state.hoveredId === id) return;
       state.hoveredId = id;
       const c = D.CARDS.find(x => x.id === id);
-      el('#avHoverLbl').textContent = c ? `${c.short} — ${c.sub}` : 'เลื่อนเมาส์แตะไอคอนบนปอด Ida เพื่ออ่านทันที';
+      el('#avHoverLbl').textContent = c ? `${c.short} — ${c.sub}` : 'เลื่อนเมาส์แตะไอคอนบนปอด TAN เพื่ออ่านทันที';
       container.querySelectorAll('.av-chip').forEach(ch => {
         ch.classList.toggle('is-hovered', ch.dataset.card === id);
       });

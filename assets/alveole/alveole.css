@@ -1,4 +1,4 @@
-/* Alveole — Minimalist Ida Respiratory Anatomy & Exam Map */
+/* Alveole — Minimalist TAN Respiratory Anatomy & Exam Map */
 .av-wrap {
   max-width: 1380px;
   margin: 0 auto;
@@ -284,7 +284,7 @@
 }
 .av-body-badge:hover { transform: scale(1.22); }
 
-/* Layer Info Strip below Ida Lungs */
+/* Layer Info Strip below TAN Lungs */
 .av-atlas-strip {
   margin-top: 8px;
   display: grid;
