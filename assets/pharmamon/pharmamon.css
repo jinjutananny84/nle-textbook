@@ -615,7 +615,7 @@
   background: rgba(148, 163, 184, 0.16);
 }
 
-/* Interactive SE Emblems + Ida Wink, Float & Glitter Animations */
+/* Interactive SE Emblems + TAN Wink, Float & Glitter Animations */
 .pm-emblem-btn { cursor: pointer; }
 .pm-emblem-btn:hover .pm-emblem-halo { opacity: 0.68; }
 .pm-float { animation: pmFloat 4.4s ease-in-out infinite; }

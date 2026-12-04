@@ -293,7 +293,7 @@
               ${ART.portraitSVG(card, dark, 'g')}
             </div>
 
-            <!-- Middle: Mini Floating Full-Body Ida + Rainbow / Angel Overlay -->
+            <!-- Middle: Mini Floating Full-Body TAN + Rainbow / Angel Overlay -->
             <div class="dm-mini-float-slot">
               <div class="dm-mini-float-inner dm-stage">
                 ${reviewOverlayHTML(lv, 'mini', 'gm-' + card.id, child)}
@@ -455,7 +455,7 @@
               <div>
                 <span class="dm-pill-badge">OWNER PREVIEW · ${cards.length} CARDS</span>
                 <h1>🩺 Doctor Mode</h1>
-                <p>การ์ดคนไข้ ID สไตล์ <b>Ida โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · กดตุ้ม <b>1·2·3</b> เพื่อทวน 3 รอบ (สายรุ้ง → วิบวับ → นางฟ้า)</p>
+                <p>การ์ดคนไข้ ID สไตล์ <b>TAN โปร่งแสง + อวัยวะเรืองแสงตามโรค</b> · กดตุ้ม <b>1·2·3</b> เพื่อทวน 3 รอบ (สายรุ้ง → วิบวับ → นางฟ้า)</p>
               </div>
               <div class="dm-hero-controls">
                 <div class="dm-progress-box">
@@ -534,7 +534,7 @@
             <div class="dm-lightbox" id="dmLightbox">
               <div class="dm-lightbox-inner">
                 <div class="dm-lightbox-h">
-                  <b>${esc(zoomCard.title)} — ${ui.zoomType === 'portrait' ? 'ID Portrait' : 'Full-Body + Ida Pedestal'}</b>
+                  <b>${esc(zoomCard.title)} — ${ui.zoomType === 'portrait' ? 'ID Portrait' : 'Full-Body + TAN Pedestal'}</b>
                   <button type="button" class="dm-lightbox-close" id="dmCloseZoom">✕</button>
                 </div>
                 <div class="dm-lightbox-svg dm-stage">

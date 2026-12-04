@@ -1,4 +1,4 @@
-/* Doctor Mode — Translucent Ida / Monument Valley 2D Vector SVG Art Engine (Endo/Repro + Nervous System) */
+/* Doctor Mode — Translucent TAN / Monument Valley 2D Vector SVG Art Engine (Endo/Repro + Nervous System) */
 (function () {
   'use strict';
 
@@ -34,7 +34,7 @@
     return rows;
   }
 
-  /* 3-face shaded isometric Ida pedestal (lit top, left face, shaded right face) + accent rim */
+  /* 3-face shaded isometric TAN pedestal (lit top, left face, shaded right face) + accent rim */
   function idaPedestalSVG(accent, isDark) {
     const top = isDark ? '#2a3156' : '#ece4dc';
     const top2 = isDark ? '#222846' : '#e2d7cc';

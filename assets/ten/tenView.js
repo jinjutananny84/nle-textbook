@@ -1,4 +1,4 @@
-/* TEN — Interactive Minimalist Ida Nervous System Map & Visual Mnemonic Pop-up View (B3) */
+/* TEN — Interactive Minimalist TAN Nervous System Map & Visual Mnemonic Pop-up View (B3) */
 (function () {
   'use strict';
 

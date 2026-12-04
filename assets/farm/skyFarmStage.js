@@ -69,7 +69,7 @@
     return `<div class="sf-stage${compact ? ' is-compact' : ''}${dark ? ' is-dark' : ' is-light'}" data-sf-stage>
       <div class="sf-stage-art">${svgArt}</div>
       ${interactiveHtml}
-      <button type="button" class="sf-ida-hit" data-sf-ida title="ทักทายน้อง Ida ✦" aria-label="น้อง Ida"></button>
+      <button type="button" class="sf-ida-hit" data-sf-ida title="ทักทายน้อง TAN ✦" aria-label="น้อง TAN"></button>
       ${previewHtml}
     </div>`;
   }
@@ -308,7 +308,7 @@
     root.querySelectorAll('[data-sf-ida]').forEach(btn => {
       btn.onclick = e => {
         e.stopPropagation();
-        showMiniToast('น้อง Ida ขยิบตาให้กำลังใจ! ✦ สู้ ๆ นะคะ');
+        showMiniToast('น้อง TAN ขยิบตาให้กำลังใจ! ✦ สู้ ๆ นะคะ');
       };
     });
 

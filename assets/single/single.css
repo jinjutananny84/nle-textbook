@@ -1,4 +1,4 @@
-/* Single — Minimalist Ida Cardiovascular Anatomy & Exam Map */
+/* Single — Minimalist TAN Cardiovascular Anatomy & Exam Map */
 .sg-wrap {
   max-width: 1380px;
   margin: 0 auto;
@@ -285,7 +285,7 @@
 }
 .sg-body-badge:hover { transform: scale(1.22); }
 
-/* Layer Info Strip below Ida Heart */
+/* Layer Info Strip below TAN Heart */
 .sg-atlas-strip {
   margin-top: 8px;
   display: grid;

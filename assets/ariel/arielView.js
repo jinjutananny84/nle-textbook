@@ -228,7 +228,7 @@
                   </g>
                 </g>
 
-                <!-- Isometric Diamond Pedestal (Monument Valley / Ida Stage) -->
+                <!-- Isometric Diamond Pedestal (Monument Valley / TAN Stage) -->
                 <g transform="translate(0, 2)">
                   <ellipse cx="230" cy="602" rx="102" ry="12" fill="#020617" opacity="0.62"/>
                   <polygon points="230,558 312,585 230,612 148,585" fill="#5eead4" opacity="0.9"/>

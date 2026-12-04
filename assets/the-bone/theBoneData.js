@@ -250,7 +250,7 @@
       trap:'ยาที่ "สร้าง" กระดูกตัวเดียว = Teriparatide (PTH analog) · ลดการสลาย = Bisphosphonate / Denosumab (anti-RANKL) / Raloxifene!' }
   ];
 
-  // Complete 4-Layer Anatomical Atlas Summary (Displayed below Ida dynamically for Anterior / Posterior!)
+  // Complete 4-Layer Anatomical Atlas Summary (Displayed below TAN dynamically for Anterior / Posterior!)
   const ATLAS = {
     anterior: {
       bone: 'Clavicle · Sternum · Ribs · Humerus (Surgical neck, Supracondylar) · Radius/Ulna · Scaphoid/Lunate · Pelvis (ASIS) · Femur (Neck) · Patella · Tibia/Fibula (Fibular neck) · 1st MTP',

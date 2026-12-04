@@ -1,5 +1,5 @@
 /* Doctor Mode — Parts 2–5 Art Extension (Heme/ID · Cardio/Resp · GI/Renal · Peds)
-   Lineless translucent Ida / Monument Valley 2D vector art. Wraps window.DOCTOR_MODE_ART:
+   Lineless translucent TAN / Monument Valley 2D vector art. Wraps window.DOCTOR_MODE_ART:
    new artKeys are drawn here, everything else falls through to the original engine. */
 (function () {
   'use strict';
@@ -53,7 +53,7 @@
       </filter>`;
   }
 
-  /* Lineless 3-face isometric Ida pedestal (light top, lit left, shaded right) + accent rim plate */
+  /* Lineless 3-face isometric TAN pedestal (light top, lit left, shaded right) + accent rim plate */
   function pedestal(accent, isDark) {
     const top = isDark ? '#2a3156' : '#ece4dc';
     const top2 = isDark ? '#222846' : '#e2d7cc';

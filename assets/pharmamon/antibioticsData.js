@@ -1,6 +1,6 @@
 /* Pharmamon / Drug-Mon — Master Antibiotics Dataset (Cells, Protein, DNA/RNA, TB, Bosses, Tag-Team, Rivals) */
 (function () {
-  // SE / PK Glowing Organ & Symbol Emblem Definitions (Ida-style floating glowing emblems)
+  // SE / PK Glowing Organ & Symbol Emblem Definitions (TAN-style floating glowing emblems)
   const SE_EMBLEMS = {
     allergy:   { id: 'allergy',   label: 'แพ้ยา / Anaphylaxis',    organ: 'ภูมิคุ้มกัน',   color: '#f472b6', short: 'Anaphylaxis' },
     shield:    { id: 'shield',    label: 'เกราะกันเอนไซม์ / คู่หู', organ: 'ตัวช่วยเสริม', color: '#5eead4', short: 'Partner/BLI' },
@@ -164,14 +164,14 @@
       accent: '#3b82f6', secondary: '#fde047',
       partner: 'Cilastatin (กันเอนไซม์ไต DHP-1 ให้ Imipenem)',
       emblems: [
-        { type: 'hourglass', x: 142, y: 44, title: 'Extended Infusion 3–4 ชม.', desc: 'Meropenem แบบหยดช้า 3–4 ชม. เพิ่มเวลา %fT>MIC ให้ฆ่าเชื้อดื้อยาแรงขึ้น (เหมือนนาฬิกาทรายของ Ida!)' },
+        { type: 'hourglass', x: 142, y: 44, title: 'Extended Infusion 3–4 ชม.', desc: 'Meropenem แบบหยดช้า 3–4 ชม. เพิ่มเวลา %fT>MIC ให้ฆ่าเชื้อดื้อยาแรงขึ้น (เหมือนนาฬิกาทรายของ TAN!)' },
         { type: 'lightning', x: 36, y: 44, title: 'Imipenem เสี่ยงชัก (CNS)', desc: 'Imipenem ลด Seizure threshold สูงกว่า Meropenem จึงเลี่ยงใช้ในโรคทางสมอง/Meningitis' },
         { type: 'kidney', x: 142, y: 100, title: 'คู่หู Cilastatin กันไต', desc: 'Imipenem ต้องให้คู่ Cilastatin เพื่อยับยั้ง Renal DHP-1 ไม่ให้ยาถูกทำลายและเกิดพิษต่อไต' }
       ],
       kills: ['ESBL-producing Enterobacterales (ยาหลัก!)', 'Pseudomonas aeruginosa', 'Anaerobes & Gram+ ทั่วไป', 'Febrile Neutropenia / Nocardia CNS (Imipenem)'],
       traps: ['ไม่คลุม MRSA, VRE, Stenotrophomonas maltophilia, CRAB/CRE'],
       pk: 'IV · ปรับโดสตามไต · Meropenem เข้า CNS ปลอดภัยกว่า Imipenem',
-      pearls: 'Lucario กิมมิคเหมือน Ida เป๊ะ: นาฬิกาทราย (Extended infusion 3–4 ชม.) + สายฟ้าชัก (Imipenem) + โล่ Cilastatin',
+      pearls: 'Lucario กิมมิคเหมือน TAN เป๊ะ: นาฬิกาทราย (Extended infusion 3–4 ชม.) + สายฟ้าชัก (Imipenem) + โล่ Cilastatin',
       tagTeams: ['fn-duo', 'nocardia-duo'], rivals: []
     },
     {

@@ -1,5 +1,5 @@
 /* MEQ Art Engine — 4 House Graphic Styles for Symptom Trail (#/trail) & MEQ Case Quest (#/meq)
-   (1) Ida Monument Valley Glowing Geometric (viewBox 460x630)
+   (1) TAN Monument Valley Glowing Geometric (viewBox 460x630)
    (2) Bauhaus Lineless Symptom Characters (viewBox 100x100, zero outlines)
    (3A) 24x24 Monochrome Line Art Icons
    (3B) 64x64 Iconic Disease Memory Badges in Geometric Frames + Patho Chain Nodes
@@ -380,7 +380,7 @@
   }
 
   /* =========================================================================
-     STYLE (1): Ida Monument Valley Glowing Geometric (viewBox 460x630)
+     STYLE (1): TAN Monument Valley Glowing Geometric (viewBox 460x630)
      (A) System Map (B2–B10) with toggleable layers + switchable views
      (B) 6-Stop Stepping-Stone Staircase Hero for Symptom Trail
      ========================================================================= */

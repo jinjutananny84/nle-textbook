@@ -1,4 +1,4 @@
-/* The Bone — Interactive Minimalist Ida Skeletal Map & Visual Mnemonic Pop-up View */
+/* The Bone — Interactive Minimalist TAN Skeletal Map & Visual Mnemonic Pop-up View */
 (function () {
   'use strict';
 
@@ -72,7 +72,7 @@
                   <h1 class="tb-title">THE BONE</h1>
                   <span class="tb-badge">ครบตาราง 10.3 (31 เส้น) + กล้าม/หลอดเลือด/กระดูก + Long Bone Tumor Map</span>
                 </div>
-                <p class="tb-sub">คลิกไอคอนภาพจำบนตัว Ida หรือแถบด้านข้าง เพื่อเปิด Pop-up การ์ดคนไข้และจุดออกข้อสอบ B5 / KT-MSK</p>
+                <p class="tb-sub">คลิกไอคอนภาพจำบนตัว TAN หรือแถบด้านข้าง เพื่อเปิด Pop-up การ์ดคนไข้และจุดออกข้อสอบ B5 / KT-MSK</p>
               </div>
             </div>
 
@@ -101,11 +101,11 @@
               <div class="tb-wing-grid" id="tbLeftWing"></div>
             </div>
 
-            <!-- Center Ida Skeleton -->
+            <!-- Center TAN Skeleton -->
             <div class="tb-stage">
               <div class="tb-stage-top">
                 <span class="tb-view-tag" id="tbViewTag">ANTERIOR · หันหน้า</span>
-                <span class="tb-hover-lbl" id="tbHoverLbl">คลิกไอคอนโรคบนตัว Ida เพื่อเปิด Pop-up</span>
+                <span class="tb-hover-lbl" id="tbHoverLbl">คลิกไอคอนโรคบนตัว TAN เพื่อเปิด Pop-up</span>
               </div>
 
               <svg class="tb-svg" viewBox="0 0 460 650" id="tbIdaSvg">
@@ -159,13 +159,13 @@
                   <polygon points="302,598 230,622 230,627 302,603" fill="#0f766e" opacity="0.85"/>
                 </g>
 
-                <!-- Ida Aura + Geometric Dress + Diamond X-Ray Window -->
+                <!-- TAN Aura + Geometric Dress + Diamond X-Ray Window -->
                 <ellipse cx="230" cy="270" rx="86" ry="200" fill="#5eead4" opacity="0.11" filter="url(#tbSoftAura)"/>
                 <polygon points="230,118 148,448 230,448" fill="url(#tbDressL)"/>
                 <polygon points="230,118 312,448 230,448" fill="url(#tbDressR)"/>
                 <polygon points="230,142 158,284 230,418 302,284" fill="url(#tbDiamondWin)" stroke="#5eead4" stroke-width="1.6" stroke-opacity="0.72"/>
 
-                <!-- Pure Ida Head (2 solid round dark eyes, NO highlights, NO nose/mouth) + Cone Hat -->
+                <!-- Pure TAN Head (2 solid round dark eyes, NO highlights, NO nose/mouth) + Cone Hat -->
                 <g filter="url(#tbIdaGlow)">
                   <circle cx="230" cy="91" r="27" fill="#ffffff"/>
                   <g class="tb-ant">

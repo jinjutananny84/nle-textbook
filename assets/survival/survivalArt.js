@@ -418,7 +418,7 @@
     return s;
   }
 
-  /* 3-face shaded isometric floating island pedestal (Ida pedestal style) */
+  /* 3-face shaded isometric floating island pedestal (TAN pedestal style) */
   function islandBaseSVG(th, isCur, dark) {
     const top = dark ? '#2a335c' : '#f4eee8';
     const left = dark ? '#1d2446' : '#dfd3c7';
@@ -444,7 +444,7 @@
     return s;
   }
 
-  /* Ida (white cone-hat traveler) standing on current island */
+  /* TAN (white cone-hat traveler) standing on current island */
   function idaTravelerSVG(trail) {
     return `<g class="sv-w-ida" transform="translate(15,-2)" style="pointer-events:none">
       <circle cx="0" cy="-9" r="10" fill="${trail || '#5eead4'}" opacity="0.32"/>
@@ -611,7 +611,7 @@
       }
     }
 
-    /* Islands + Mini Towers + Labels + Ida */
+    /* Islands + Mini Towers + Labels + TAN */
     const islands = nodes.map((nd, idx) => {
       const ch = nd.ch;
       const th = ch.theme || {};

@@ -1,4 +1,4 @@
-/* Pharmamon / Drug-Mon — Bauhaus Overlap Lineless SVG Engine (v137: On-Body White Line-Art SE, Glowing Bosses, Ida Wink & Glitter) */
+/* Pharmamon / Drug-Mon — Bauhaus Overlap Lineless SVG Engine (v137: On-Body White Line-Art SE, Glowing Bosses, TAN Wink & Glitter) */
 (function () {
   // Minimal White Line-Art SVG Icons for SE Organs (matching Monument Valley theme, zero raw emojis)
   const LINE_ICON_PATHS = {

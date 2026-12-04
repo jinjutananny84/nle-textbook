@@ -1639,7 +1639,7 @@ body.has-chtree .anat-tab{top:48%}
 .hqr-p{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .hqr-bar{position:absolute;left:0;bottom:0;height:2.5px;background:var(--hqr-c,var(--accent));opacity:.85;pointer-events:none}
 
-/* ===== v153 Owner Draft: Non-Overlapping Left Stack (Ida · Tree · Pokemon Dock) ===== */
+/* ===== v153 Owner Draft: Non-Overlapping Left Stack (TAN · Tree · Pokemon Dock) ===== */
 body.draft-mac15-fix.has-pm-dock .main{padding-bottom:calc(96px + var(--pm-dock-h,58px))}
 body.draft-mac15-fix.has-pm-dock .sidebar{padding-bottom:calc(var(--pm-dock-h,58px) + 18px)}
 
@@ -1660,7 +1660,7 @@ body.draft-mac15-fix.focus.has-pm-dock .chtree-mini{bottom:calc(var(--pm-dock-h,
   body.draft-mac15-fix .chtree-mini{width:42px;height:42px}
 }
 
-/* Ida (.anat-dock & .anat-tab) guaranteed vertical clearance above Tree & Pokemon Dock */
+/* TAN (.anat-dock & .anat-tab) guaranteed vertical clearance above Tree & Pokemon Dock */
 body.draft-mac15-fix.has-chtree .anat-dock,
 body.draft-mac15-fix.has-chtree .anat-tab{
   top:auto;
@@ -1820,7 +1820,7 @@ body.draft-mac15-fix.focus.has-pm-dock:not(.has-chtree):not(.has-chtree-mini) .a
   .pm-hd-mon { width: 28px; height: 28px; }
 }
 
-/* === Owner-Only Draft: Pastel Prism Rainbow Ida Reading Runner (.readbar) === */
+/* === Owner-Only Draft: Pastel Prism Rainbow TAN Reading Runner (.readbar) === */
 .ida-rb-runner { display: none; }
 body.draft-rainbow-ida .readbar-wrap .readbar {
   background: linear-gradient(90deg, #FF85A1, #FFB677, #FFE58F, #80ED99, #7CC6FE, #C8A2FF) !important;
@@ -2324,3 +2324,15 @@ body.draft-mac15-fix.focus.has-chtree-mini:has(.chtree-mini.is-custom-ida) .anat
 .ow-fb-hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85em;opacity:.9}
 .ow-fb-hd .btn{margin-left:auto}
 .ow-fb-stars{color:#de9e3b;letter-spacing:.06em;font-size:1.1em}
+/* 🧭 navV2: แถบเด้งเลือกกลุ่ม (Atlas / Compre) ใต้แถบบน + แท็บย่อยบนหน้า */
+.nav-pop{position:fixed;z-index:120;max-width:calc(100vw - 16px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow,0 10px 30px rgba(0,0,0,.18));padding:8px 10px 10px;animation:navPopIn .16s ease-out}
+@keyframes navPopIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nav-pop-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0 2px 6px}
+.nav-pop-row{display:flex;flex-wrap:wrap;gap:4px}
+.nav-pop .nav-pop-item{flex-direction:column;justify-content:center;gap:3px;min-width:62px;padding:7px 8px;font-size:13px;border-radius:10px}
+.nav-pop .nav-pop-item .ic{width:26px;height:26px}
+.nav-pop .nav-pop-item span{display:block!important;font-size:11.5px;white-space:nowrap}
+.nav-pop .nav-pop-item.on{background:var(--surface2);outline:1.5px solid var(--accent)}
+.tool.grp-open{background:var(--surface2)}
+.nav-subtabs{margin-bottom:12px}
+@media (max-width:620px){.nav-pop .nav-pop-item{min-width:56px;padding:6px 5px}}

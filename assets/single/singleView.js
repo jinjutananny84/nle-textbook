@@ -1,4 +1,4 @@
-/* Single — Interactive Minimalist Ida Cardiovascular Map & Visual Mnemonic Pop-up View */
+/* Single — Interactive Minimalist TAN Cardiovascular Map & Visual Mnemonic Pop-up View */
 (function () {
   'use strict';
 
@@ -75,7 +75,7 @@
                   <h1 class="sg-title">SINGLE</h1>
                   <span class="sg-badge">B7 Cardiovascular · 32 โรคภาพจำ + 4 เลเยอร์ + 3 แผนภาพรวม</span>
                 </div>
-                <p class="sg-sub">คลิกไอคอนภาพจำบนตัวหัวใจ Ida หรือแถบซ้าย-ขวา เพื่อเปิด Pop-up การ์ดคนไข้และจุดออกข้อสอบ MDCU (B7)</p>
+                <p class="sg-sub">คลิกไอคอนภาพจำบนตัวหัวใจ TAN หรือแถบซ้าย-ขวา เพื่อเปิด Pop-up การ์ดคนไข้และจุดออกข้อสอบ MDCU (B7)</p>
               </div>
             </div>
 
@@ -104,11 +104,11 @@
               <div class="sg-wing-grid" id="sgLeftWing"></div>
             </div>
 
-            <!-- Center Ida Heart Stage -->
+            <!-- Center TAN Heart Stage -->
             <div class="sg-stage">
               <div class="sg-stage-top">
                 <span class="sg-view-tag" id="sgViewTag">EXTERIOR · มุมภายนอก</span>
-                <span class="sg-hover-lbl" id="sgHoverLbl">คลิกไอคอนโรคบนหัวใจ Ida เพื่อเปิด Pop-up</span>
+                <span class="sg-hover-lbl" id="sgHoverLbl">คลิกไอคอนโรคบนหัวใจ TAN เพื่อเปิด Pop-up</span>
               </div>
 
               <svg class="sg-svg" viewBox="0 0 460 630" id="sgHeartSvg">
