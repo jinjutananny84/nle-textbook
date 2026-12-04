@@ -730,8 +730,8 @@
     const opts = ctx || {};
     const isPanel = !!opts.isPanel;
     const _pk = opts.persistKey ? opts.persistKey + '-hub' : '';
-    const VALID_TABS = ['trail', 'quest', 'guide', 'drill'];
-    let activeTab = VALID_TABS.includes(opts.initialTab) ? opts.initialTab : 'trail';
+    const VALID_TABS = ['guide', 'drill', 'quest', 'trail'];
+    let activeTab = VALID_TABS.includes(opts.initialTab) ? opts.initialTab : 'guide';
     let pendingCaseId = opts.focusCaseId || '';
     let pendingTrailId = opts.focusId || '';
     let pendingSys = opts.focusSys || '';
@@ -752,21 +752,21 @@
               <h1 class="meq-h1">12</h1>
               <span class="meq-pill-tag">PLO 12.2 · Search × Approach</span>
             </div>
-            <p class="meq-sub">ตามรอยอาการ 6 ด่าน · Mock Test 3 ด่าน (3/3/9 นาที) · สรุปการสืบค้น · Drill ฝึกสืบค้น</p>
+            <p class="meq-sub">เนื้อหาการสืบค้น · Drill ฝึกสืบค้น · Mock Quiz 3 ด่าน (3/3/9 นาที) · ตามรอยอาการ 6 ด่าน</p>
           </div>
         </div>
         <div class="meq-hub-tabs" role="tablist" aria-label="สลับโหมด 12">
-          <button type="button" class="meq-hub-tab" data-hub-tab="trail" role="tab">
-            ${ART.ic('trail', 15)} <span>ตามรอยอาการ</span>
-          </button>
-          <button type="button" class="meq-hub-tab is-mock" data-hub-tab="quest" role="tab">
-            ${ART.ic('timer', 15)} <span>Mock Test 3 ด่าน</span>
-          </button>
           <button type="button" class="meq-hub-tab" data-hub-tab="guide" role="tab">
-            ${ART.ic('book', 15)} <span>สรุปการสืบค้น</span>
+            ${ART.ic('book', 15)} <span>เนื้อหา</span>
           </button>
           <button type="button" class="meq-hub-tab" data-hub-tab="drill" role="tab">
-            ${ART.ic('spark', 15)} <span>Drill สืบค้น</span>
+            ${ART.ic('spark', 15)} <span>Drill</span>
+          </button>
+          <button type="button" class="meq-hub-tab is-mock" data-hub-tab="quest" role="tab">
+            ${ART.ic('timer', 15)} <span>Mock Quiz</span>
+          </button>
+          <button type="button" class="meq-hub-tab" data-hub-tab="trail" role="tab">
+            ${ART.ic('trail', 15)} <span>ตามรอย</span>
           </button>
         </div>
       </div>
