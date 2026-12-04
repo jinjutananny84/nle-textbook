@@ -3510,7 +3510,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v228</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v229</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6604,6 +6604,23 @@
     renderOnlineBody();
   }
 
+  var _owPloOpen = false, _owFbCache = null, _owFbAt = 0;
+  const OW_POP_TABS = [['wait', '🔜 รอปล่อย'], ['live', '🟢 กำลังขึ้น'], ['ended', '✅ จบแล้ว']];
+  const OW_POP_ST = { draft: 'ยังไม่ Publish', sched: 'ตั้งเวลาไว้', live: 'กำลังขึ้นให้เพื่อน', ended: 'จบแล้ว' };
+  function owPopList() {
+    const now = Date.now(), d = t => new Date(t).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+    const L = [];
+    const plo = isPublished('plo12Launch');
+    L.push({ id: 'plo12', ic: '📣', name: 'ป๊อปอัปเปิดตัว PLO 12 (4 หน้า)', st: plo ? 'live' : 'draft', note: plo ? 'ขึ้นครั้งเดียวต่อคน' : 'จะขึ้นเมื่อกด Publish รายการ plo12Launch ด้านล่าง', pv: () => showPlo12Launch(true), edit: true });
+    FEATURE_ANNOUNCE.forEach(a => {
+      const live = isPublished(a.flag) && isPublished('featAnnounce');
+      L.push({ id: 'fa-' + a.key, ic: '🎉', name: 'ป๊อปอัปฟีเจอร์ใหม่: ' + a.title, st: live ? 'live' : 'draft', note: live ? 'ขึ้นครั้งเดียวต่อคน' : `จะขึ้นเมื่อ Publish ${a.flag} + featAnnounce`, pv: () => showFeatureAnnounce(a, true) });
+    });
+    const ec = EXAM_CHEER;
+    L.push({ id: 'cheer', ic: '🫀', name: 'ป๊อปอัปให้กำลังใจก่อนสอบ', st: now > ec.until ? 'ended' : now < ec.from ? 'sched' : 'live', note: `${d(ec.from)} – ${d(ec.until)}`, pv: () => showExamCheer(true) });
+    L.forEach(x => { x.tab = x.st === 'live' ? 'live' : x.st === 'ended' ? 'ended' : 'wait'; });
+    return L;
+  }
   function vOwner() {
     renderSidebar();
     if (!isOwner()) {
@@ -6620,6 +6637,10 @@
     const owSorted = list => draftsByCreated(list, owSortNew);
     const needRules = fs.error === 'permission-denied';
     const rulesCode = FIRESTORE_RULES;
+    // 📣 รวมป๊อปอัปทุกตัว แยกแท็บ รอปล่อย / กำลังขึ้น / จบแล้ว
+    const owPops = owPopList();
+    let owPopTab = 'live';
+    try { owPopTab = localStorage.getItem('nle-owner-poptab') || (owPops.some(x => x.tab === 'live') ? 'live' : 'wait'); } catch (_) {}
     const itemHtml = f => {
       const pub = isPublished(f.key);
       return `<div class="owner-item ${pub ? 'is-pub' : 'is-draft'}">
@@ -6644,9 +6665,6 @@
         <button type="button" class="btn${_friendPreview ? ' primary' : ''}" id="owPreviewBtn">${_friendPreview ? '👑 กลับสู่มุมมองเจ้าของ' : '👁️ ทดลองดูมุมมองเพื่อน'}</button>
         ${unpubList.length ? `<button type="button" class="btn primary" id="owPubAll"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ทั้งหมด (${unpubList.length})</button>` : ''}
         <button type="button" class="btn" id="owCopyList">📋 คัดลอกรายการ Unpublished</button>
-        <button type="button" class="btn" id="owAnnPreview">🎉 ดูตัวอย่างป๊อปอัปฟีเจอร์ใหม่</button>
-        <button type="button" class="btn" id="owPloPv0">📣 ดูตัวอย่างป๊อปอัป PLO 12</button>
-        <button type="button" class="btn" id="owCheerPreview">🫀 ดูตัวอย่างป๊อปอัปให้กำลังใจ</button>
       </div>
       ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
       <div class="owner-rules" style="margin-bottom:14px">
@@ -6658,8 +6676,12 @@
           <button type="button" class="btn" id="owMeqGemDel">🗑️ ลบ Key</button>
         </div>
       </div>
-      <div class="owner-rules" id="owPloBox" style="margin-bottom:14px">
-        <h3>📣 ป๊อปอัปเปิดตัว PLO 12 (แก้ข้อความเอง)</h3>
+      <div class="owner-rules ow-pop-hub" style="margin-bottom:14px">
+        <h3>📣 ป๊อปอัปทั้งหมด</h3>
+        <div class="mode-tabs ow-pop-tabs">${OW_POP_TABS.map(([k, t]) => { const n = owPops.filter(x => x.tab === k).length; return `<button type="button" class="btn small${owPopTab === k ? ' primary' : ''}" data-pop-tab="${k}">${t} (${n})</button>`; }).join('')}</div>
+        <div class="ow-pop-list">${(() => { const L = owPops.filter(x => x.tab === owPopTab); return L.length ? L.map(x => `<div class="ow-pop-row"><span class="ow-pop-ic">${x.ic}</span><div class="ow-pop-txt"><b>${esc(x.name)}</b><small><span class="owner-badge ${x.st === 'live' ? 'pub' : 'draft'}">${esc(OW_POP_ST[x.st])}</span> ${esc(x.note)}</small></div><div class="ow-pop-act"><button type="button" class="btn small" data-pop-pv="${x.id}">👁️ ดูตัวอย่าง</button>${x.edit ? `<button type="button" class="btn small" data-pop-edit="${x.id}">✏️ แก้ข้อความ</button>` : ''}</div></div>`).join('') : '<p class="empty">ไม่มีป๊อปอัปในหมวดนี้</p>'; })()}</div>
+      <details class="ow-pl-det" id="owPloDet"${_owPloOpen ? ' open' : ''}><summary>✏️ แก้ข้อความป๊อปอัปเปิดตัว PLO 12</summary>
+      <div id="owPloBox">
         <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">ขึ้นครั้งเดียวต่อคน หลังกด Publish รายการ <b>ป๊อปอัปเปิดตัว PLO 12</b> ด้านล่าง · แก้ข้อความแล้วกด <b>Publish ข้อความ</b> เพื่อนเห็นทันที · ตอนนี้ใช้: <b>${window.NLE_SYNC && window.NLE_SYNC.getContentMeta && window.NLE_SYNC.getContentMeta('launchPlo12') ? 'ข้อความที่แก้แล้ว (' + new Date(window.NLE_SYNC.getContentMeta('launchPlo12').updatedAt).toLocaleString('th-TH') + ')' : 'ข้อความเริ่มต้น'}</b></p>
         <div class="ow-pl-grid">${(() => {
           const c = plo12Cfg();
@@ -6674,12 +6696,13 @@
           <button type="button" class="btn primary" id="owPloSave"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ข้อความ</button>
           <button type="button" class="btn" id="owPloReset"${!signedInAsOwner ? ' disabled' : ''}>↩️ คืนค่าเริ่มต้น</button>
         </div>
+      </div></details>
       </div>
       <div class="owner-rules" id="owFbBox" style="margin-bottom:14px">
         <h3>💬 Feedback จากเพื่อน</h3>
         <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">มาจากหน้า 3 ของป๊อปอัป และลิงก์ "💬 ส่ง Feedback" ในเมนูข้าง · อ่าน/ลบได้เฉพาะบัญชีเจ้าของ</p>
         <div class="owner-bar" style="margin:0">
-          <button type="button" class="btn primary" id="owFbLoad"${!signedInAsOwner ? ' disabled' : ''}>📥 โหลด feedback</button>
+          <button type="button" class="btn primary" id="owFbLoad"${!signedInAsOwner ? ' disabled' : ''}>🔄 รีเฟรช feedback</button>
           <button type="button" class="btn" id="owFbCsv">📋 คัดลอกเป็น CSV</button>
         </div>
         <div id="owFbList"></div>
@@ -6720,10 +6743,11 @@
       try { localStorage.setItem('nle-owner-sort', b.dataset.owSort); } catch (_) {}
       vOwner();
     });
-    const annPv = $('#owAnnPreview', view);
-    if (annPv) annPv.onclick = () => showFeatureAnnounce(FEATURE_ANNOUNCE[0], true);
-    const ploPv0 = $('#owPloPv0', view);
-    if (ploPv0) ploPv0.onclick = () => showPlo12Launch(true);
+    view.querySelectorAll('[data-pop-tab]').forEach(b => b.onclick = () => { try { localStorage.setItem('nle-owner-poptab', b.dataset.popTab); } catch (_) {} vOwner(); });
+    view.querySelectorAll('[data-pop-pv]').forEach(b => b.onclick = () => { const x = owPops.find(o => o.id === b.dataset.popPv); if (x) x.pv(); });
+    view.querySelectorAll('[data-pop-edit]').forEach(b => b.onclick = () => { const d = $('#owPloDet', view); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    const ploDet = $('#owPloDet', view);
+    if (ploDet) ploDet.addEventListener('toggle', () => { _owPloOpen = ploDet.open; });
     const ploForm = () => {
       const c = plo12Cfg();
       view.querySelectorAll('[data-plf]').forEach(el => {
@@ -6751,7 +6775,7 @@
       try { await window.NLE_SYNC.setContent('launchPlo12', null); toast('↩️ คืนค่าเริ่มต้นแล้ว'); vOwner(); }
       catch (e) { handlePublishErr(e); }
     };
-    let fbRows = [];
+    let fbRows = _owFbCache || [];
     const fbList = $('#owFbList', view);
     const fbDraw = () => {
       if (!fbList) return;
@@ -6773,8 +6797,8 @@
     const fbLoad = $('#owFbLoad', view);
     if (fbLoad) fbLoad.onclick = async () => {
       fbLoad.disabled = true;
-      if (fbList) fbList.innerHTML = '<p>กำลังโหลด…</p>';
-      try { fbRows = await window.NLE_SYNC.listFeedback(); fbDraw(); }
+      if (fbList && !_owFbCache) fbList.innerHTML = '<p>กำลังโหลด…</p>';
+      try { fbRows = await window.NLE_SYNC.listFeedback(); _owFbCache = fbRows; fbDraw(); }
       catch (e) {
         const denied = e && (e.code === 'permission-denied' || /permission/i.test(e.message || ''));
         if (fbList) fbList.innerHTML = denied
@@ -6785,6 +6809,9 @@
       }
       fbLoad.disabled = false;
     };
+    // 💬 โหลด feedback ให้อัตโนมัติทุกครั้งที่เปิดหน้า (โชว์ของเดิมก่อน แล้วรีเฟรชเบื้องหลัง)
+    if (_owFbCache) fbDraw();
+    if (fbLoad && signedInAsOwner && Date.now() - _owFbAt > 15000) { _owFbAt = Date.now(); fbLoad.onclick(); }
     const fbCsv = $('#owFbCsv', view);
     if (fbCsv) fbCsv.onclick = () => {
       if (!fbRows.length) { toast('กด "โหลด feedback" ก่อน'); return; }
@@ -6792,8 +6819,6 @@
       const csv = ['at,rating,name,email,liked,improve,ideas,src'].concat(fbRows.map(r => [r.at ? new Date(r.at).toISOString() : '', r.rating, r.name, r.email, r.liked, r.improve, r.ideas, r.src].map(q).join(','))).join('\n');
       navigator.clipboard.writeText(csv).then(() => toast('📋 คัดลอก CSV แล้ว (วางใน Google Sheets ได้)'));
     };
-    const chPv = $('#owCheerPreview', view);
-    if (chPv) chPv.onclick = () => showExamCheer(true);
     const pvBtn = $('#owPreviewBtn', view);
     if (pvBtn) pvBtn.onclick = () => { _friendPreview = !_friendPreview; notifyOwnerUI(); vOwner(); };
     const cpRules = $('#owCopyRules', view);
