@@ -10257,8 +10257,283 @@
       <div class="chtg-stage" id="chtgStage"></div>
       <div class="chtg-hud-bot"><div class="chtg-tip" id="chtgTip"></div></div>
     </div>
-    <button type="button" class="chtree-mini" id="chTreeMini" hidden title="ขยายต้นไม้ประจำบท"></button>`;
+    <button type="button" class="chtree-mini" id="chTreeMini" hidden title="ขยายต้นไม้ประจำบท"></button>
+    <div class="ctm-outfit-pop" id="ctmOutfitPop" hidden></div>`;
   document.body.appendChild(chTreeHost);
+  const COUPLE_OUTFITS = [
+    { id: 'default', name: 'ชุดเดิม · มาการอง & นักศึกษา', sub: 'ฟ้ามิ้นต์ · ชุดนิสิต + ดอกบัว' },
+    { id: 'lilac',   name: 'ชุดเดทสยาม · กั๊กดำ & เชิ้ตม่วง', sub: 'กั๊กดำ-กางเกงครีม · เชิ้ตม่วงไลแลค' },
+    { id: 'ikea',    name: 'ชุด IKEA · เชิ้ตฟ้า & กั๊กเทา', sub: 'เชิ้ตฟ้า-กางเกงขาว · กั๊กเทา-ถุงชมพู' },
+    { id: 'wedding', name: 'ชุดแต่งงาน · สูทฟ้า & เจ้าสาว', sub: 'สูทลินินฟ้า · เดรสเปิดไหล่ขาว' }
+  ];
+  function coupleGuySVG(oid, uid) {
+    const rb = `url(#ctmRb-${uid})`;
+    const head = `
+      <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
+      <path d="M21.5 33.5 C22 29 26.5 28 30 28.5 C34 28 38 29.5 38.5 33.5 C36 31 33 30.8 30 31.6 C27 30.8 24 31 21.5 33.5 Z" fill="#1e2433"/>
+      <rect x="22.4" y="33.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.4"/>
+      <rect x="31.3" y="33.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.4"/>
+      <line x1="28.7" y1="35.5" x2="31.3" y2="35.5" stroke="#1e2433" stroke-width="1.3"/>`;
+    if (oid === 'lilac') {
+      // เสื้อเชิ้ตขาว + เสื้อกั๊กดำคอวี + กางเกงขายาวสีครีมขาว + รองเท้าผ้าใบขาว
+      return `<g class="ctm-char-bob">
+        <rect class="ctm-leg-a" x="22.5" y="75" width="5.8" height="20" rx="2" fill="#f5f3ec"/>
+        <rect class="ctm-leg-b" x="31.7" y="75" width="5.8" height="20" rx="2" fill="#e6e2d5"/>
+        <rect x="22" y="93" width="6.6" height="3.2" rx="1.4" fill="#ffffff" stroke="#cbd5e1" stroke-width=".6"/>
+        <rect x="31.4" y="93" width="6.6" height="3.2" rx="1.4" fill="#ffffff" stroke="#cbd5e1" stroke-width=".6"/>
+        <!-- แขนเสื้อเชิ้ตขาว -->
+        <polygon points="30,43 11,76 19,76 24,52" fill="#f8fafc"/>
+        <polygon points="30,43 49,76 41,76 36,52" fill="#e2e8f0"/>
+        <!-- เสื้อกั๊กสีดำคอวี -->
+        <polygon points="21,45 39,45 42,76 18,76" fill="#181c28"/>
+        <polygon points="30,45 39,45 42,76 30,76" fill="#0f131d"/>
+        <polygon points="26,45 30,53 34,45" fill="#ffffff"/>
+        <line x1="18" y1="76" x2="42" y2="76" stroke="${rb}" stroke-width="1.6" stroke-linecap="round"/>
+        ${head}
+      </g>`;
+    }
+    if (oid === 'ikea') {
+      // เสื้อเชิ้ตสีฟ้าอ่อน + เข็มขัดน้ำตาล + กางเกงขายาวสีขาวครีม + ถือแฟ้มสีดำ
+      return `<g class="ctm-char-bob">
+        <rect class="ctm-leg-a" x="22.5" y="75" width="5.8" height="20" rx="2" fill="#f7f5ee"/>
+        <rect class="ctm-leg-b" x="31.7" y="75" width="5.8" height="20" rx="2" fill="#e8e4d7"/>
+        <rect x="22" y="93" width="6.6" height="3.2" rx="1.4" fill="#ffffff" stroke="#94a3b8" stroke-width=".6"/>
+        <rect x="31.4" y="93" width="6.6" height="3.2" rx="1.4" fill="#ffffff" stroke="#94a3b8" stroke-width=".6"/>
+        <!-- เสื้อเชิ้ตสีฟ้าอ่อน -->
+        <polygon points="30,43 13,75 30,75" fill="#bfdbfe"/>
+        <polygon points="30,43 30,75 47,75" fill="#93c5fd"/>
+        <polygon points="27,44 30,49 33,44" fill="#eff6ff"/>
+        <!-- เข็มขัดสีน้ำตาลอ่อน -->
+        <rect x="17" y="73.5" width="26" height="2.8" rx="1" fill="#a68a6d"/>
+        <!-- แฟ้ม/สมุดสีดำที่ถือ -->
+        <g transform="translate(46,66) rotate(-14)">
+          <rect x="-5" y="-9" width="10" height="16" rx="1.5" fill="#1e293b" stroke="#64748b" stroke-width=".7"/>
+          <line x1="-2" y1="-6" x2="-2" y2="4" stroke="#94a3b8" stroke-width="1"/>
+        </g>
+        ${head}
+      </g>`;
+    }
+    if (oid === 'wedding') {
+      // สูทลินินสีฟ้า + เสื้อเชิ้ตขาวเปิดคอ + ดอกไม้กลัดอกครีมทอง + กางเกงสูทฟ้า
+      return `<g class="ctm-char-bob">
+        <rect class="ctm-leg-a" x="22.5" y="75" width="5.6" height="20" rx="1.8" fill="#4b79b8"/>
+        <rect class="ctm-leg-b" x="31.9" y="75" width="5.6" height="20" rx="1.8" fill="#3a639c"/>
+        <rect x="22" y="93" width="6.4" height="3" rx="1.2" fill="#452c1e"/>
+        <rect x="31.6" y="93" width="6.4" height="3" rx="1.2" fill="#3b2317"/>
+        <!-- เสื้อสูทลินินสีฟ้า -->
+        <polygon points="30,43 12,77 30,77" fill="#6393cf"/>
+        <polygon points="30,43 30,77 48,77" fill="#4b79b8"/>
+        <!-- เสื้อเชิ้ตขาวด้านในคอวีลึก -->
+        <polygon points="25,44 30,61 35,44" fill="#ffffff"/>
+        <polygon points="28,44 30,50 32,44" fill="#f7d3ba"/>
+        <!-- ดอกไม้กลัดอก + ผ้าเช็ดหน้าอก -->
+        <circle cx="36.5" cy="53" r="2.6" fill="#fef3c7"/>
+        <circle cx="38" cy="51.5" r="1.6" fill="#fde68a"/>
+        <rect x="35" y="57" width="4.5" height="1.6" rx=".6" fill="#ffffff"/>
+        <!-- กระดุมสูท -->
+        <circle cx="30" cy="65" r="1.4" fill="#d97706"/>
+        ${head}
+      </g>`;
+    }
+    // default: ชุดเดิม Monument Valley ฟ้า + หมวกมิ้นต์ + มาการองฟ้าไส้น้ำตาล
+    return `<g class="ctm-char-bob">
+      <rect class="ctm-leg-a" x="23.5" y="79" width="4" height="17" rx="1" fill="#e2e8f0"/>
+      <rect class="ctm-leg-b" x="32.5" y="79" width="4" height="17" rx="1" fill="#94a3b8"/>
+      <polygon points="30,43 8,80 30,80" fill="#5ce1f6"/>
+      <polygon points="30,43 30,80 52,80" fill="#2cc7e3"/>
+      <line x1="9" y1="79.2" x2="51" y2="79.2" stroke="${rb}" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="22" cy="68" r="4" fill="none" stroke="#ff5ca8" stroke-width="2.4"/>
+      <path d="M25 66 C26 63.5 24 62 23 63.5" fill="none" stroke="#ff5ca8" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="37" cy="71" r="3.4" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+      <path d="M33.5 69.5 L31.5 67.5" stroke="${rb}" stroke-width="2" stroke-linecap="round"/>
+      <g transform="translate(49, 65) rotate(-8)">
+        <rect x="-8" y="2.2" width="16" height="4.8" rx="2.4" fill="#93ddff" stroke="#5bbbe8" stroke-width=".7"/>
+        <rect x="-7.4" y="-1.4" width="14.8" height="4.2" rx="1.6" fill="#6b3f26"/>
+        <line x1="-6" y1="0.7" x2="6" y2="0.7" stroke="#8b5435" stroke-width="1" stroke-linecap="round"/>
+        <rect x="-8" y="-5.8" width="16" height="5.2" rx="2.6" fill="#bae8ff" stroke="#5bbbe8" stroke-width=".7"/>
+        <path d="M -4.5 -3.8 Q 0 -5.2 4.5 -3.8" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+      </g>
+      ${head}
+      <polygon points="30,12 20.5,29.5 30,29.5" fill="#7cf0de"/>
+      <polygon points="30,12 30,29.5 39.5,29.5" fill="#46d8c3"/>
+      <line x1="21.2" y1="28.2" x2="38.8" y2="28.2" stroke="${rb}" stroke-width="2.2" stroke-linecap="round"/>
+    </g>`;
+  }
+  function coupleGirlSVG(oid, uid) {
+    const rb = `url(#ctmRb-${uid})`;
+    const bunHead = `
+      <circle cx="38.5" cy="35.5" r="3.6" fill="#1a1d29"/>
+      <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
+      <circle cx="21.6" cy="38.2" r="1.15" fill="#fff7ed"/>
+      <path d="M21.2 35.8 C20.8 29 25.5 27.5 30.2 28 C35 28.5 38.8 30.8 38.7 36 C37.4 33.2 34.8 31.6 31.2 31.2 C27.6 30.8 24.2 33.6 21.2 35.8 Z" fill="#1a1d29"/>`;
+    if (oid === 'lilac') {
+      // เสื้อเชิ้ตโอเวอร์ไซส์สีม่วงไลแลคอ่อน + กางเกงลูกไม้ขาวขอบหยัก + รองเท้าเบจ + ถือมือถือ
+      return `<g class="ctm-char-bob-2">
+        <rect class="ctm-leg-b" x="23.5" y="79" width="3.8" height="16" rx="1" fill="#f3cbb0"/>
+        <rect class="ctm-leg-a" x="32.5" y="79" width="3.8" height="16" rx="1" fill="#cfa489"/>
+        <rect x="22.8" y="93" width="5.2" height="3" rx="1.4" fill="#a8906b"/>
+        <rect x="31.8" y="93" width="5.2" height="3" rx="1.4" fill="#927b58"/>
+        <!-- กางเกงลูกไม้ขาวขอบหยัก -->
+        <path d="M17,74 L43,74 L45,82 Q41,85 37,82 Q33,85 30,82 Q27,85 23,82 Q19,85 15,82 Z" fill="#fffdf7"/>
+        <!-- เสื้อเชิ้ตโอเวอร์ไซส์ม่วงไลแลคอ่อน -->
+        <polygon points="30,43 11,76 30,76" fill="#dfd2f7"/>
+        <polygon points="30,43 30,76 49,76" fill="#c7b5ec"/>
+        <polygon points="27,44 30,49 33,44" fill="#f7d3ba"/>
+        <line x1="30" y1="49" x2="30" y2="75" stroke="#ffffff" stroke-width="1" opacity=".7"/>
+        <!-- มือถือเซลฟี่ -->
+        <rect x="11.5" y="45" width="5.2" height="8.2" rx="1.3" fill="#fef3c7" stroke="#94a3b8" stroke-width=".7" transform="rotate(-14 14 49)"/>
+        ${bunHead}
+      </g>`;
+    }
+    if (oid === 'ikea') {
+      // เสื้อกั๊กคอวีแขนกุดเทาเข้ม + กระโปรงยาวสีดำ + กระเป๋าดำ + ถุงช้อปปิ้งชมพูสด!
+      return `<g class="ctm-char-bob-2">
+        <rect class="ctm-leg-b" x="24" y="88" width="3.6" height="7" rx="1" fill="#f3cbb0"/>
+        <rect class="ctm-leg-a" x="32.4" y="88" width="3.6" height="7" rx="1" fill="#cfa489"/>
+        <rect x="23.2" y="93.5" width="4.8" height="2.6" rx="1.2" fill="#334155"/>
+        <rect x="31.8" y="93.5" width="4.8" height="2.6" rx="1.2" fill="#1e293b"/>
+        <!-- กระโปรงยาวสีดำ -->
+        <polygon points="20,64 40,64 43,90 17,90" fill="#141824"/>
+        <polygon points="30,64 40,64 43,90 30,90" fill="#0b0e17"/>
+        <!-- เสื้อกั๊กคอวีสีเทาเข้ม -->
+        <polygon points="18,45 42,45 40,65 20,65" fill="#4b5563"/>
+        <polygon points="30,45 42,45 40,65 30,65" fill="#374151"/>
+        <polygon points="26.5,45 30,52 33.5,45" fill="#f7d3ba"/>
+        <!-- กระเป๋าสะพายดำ + ถุงชมพูสด IKEA -->
+        <rect x="38" y="56" width="6.5" height="11" rx="2.5" fill="#111827" stroke="#475569" stroke-width=".7"/>
+        <g transform="translate(12,73) rotate(10)">
+          <rect x="-4.5" y="-5.5" width="9" height="11" rx="1.4" fill="#ec4899"/>
+          <path d="M-2.5,-5.5 Q0,-9.5 2.5,-5.5" fill="none" stroke="#fbcfe8" stroke-width="1.2"/>
+        </g>
+        ${bunHead}
+      </g>`;
+    }
+    if (oid === 'wedding') {
+      // ชุดเจ้าสาวสีขาวครีมเปิดไหล่ + คอร์เซ็ทลายลูกไม้ + กระโปรงบานพริ้วสีขาว + ช่อดอกไม้เจ้าสาว
+      return `<g class="ctm-char-bob-2">
+        <!-- ผ้าคลุมเจ้าสาวโปร่งด้านหลัง -->
+        <path d="M22,28 Q14,56 12,84 L48,84 Q46,56 38,28 Z" fill="#ffffff" opacity=".22"/>
+        <!-- กระโปรงเจ้าสาวบานพริ้วสีขาวครีม -->
+        <path d="M23,60 Q10,76 5,95 L55,95 Q50,76 37,60 Z" fill="#ffffff"/>
+        <path d="M30,60 L30,95 L55,95 Q50,76 37,60 Z" fill="#f1f5f9"/>
+        <path d="M18,95 Q24,78 27,62 M42,95 Q36,78 33,62" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
+        <!-- คอร์เซ็ทเปิดไหล่ + แขนปาดไหล่ 2 ข้าง -->
+        <polygon points="23,47 37,47 35,61 25,61" fill="#fffdf7" stroke="#e2e8f0" stroke-width=".7"/>
+        <path d="M23,49 Q17,50 16,56 L22,55 Z M37,49 Q43,50 44,56 L38,55 Z" fill="#ffffff"/>
+        <line x1="27" y1="48" x2="27" y2="60" stroke="#e2e8f0" stroke-width=".8"/>
+        <line x1="30" y1="48" x2="30" y2="60" stroke="#e2e8f0" stroke-width=".8"/>
+        <line x1="33" y1="48" x2="33" y2="60" stroke="#e2e8f0" stroke-width=".8"/>
+        <!-- ช่อดอกไม้เจ้าสาวขาว-ชมพู -->
+        <g transform="translate(17,64)">
+          <circle cx="-2.5" cy="-1" r="2.6" fill="#ffffff"/><circle cx="2.5" cy="-1" r="2.6" fill="#fbcfe8"/><circle cx="0" cy="-3.2" r="2.6" fill="#fef3c7"/>
+          <path d="M-2,2 L2,2 L0,6 Z" fill="#86efac"/>
+        </g>
+        <!-- ผมลอนยาว + ที่คาดผมมุก -->
+        <path d="M20,34 C19,44 21,50 23,51 L37,51 C39,50 41,44 40,34 Z" fill="#3b2c26"/>
+        <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
+        <path d="M21.2 35.8 C20.8 29 25.5 27.5 30.2 28 C35 28.5 38.8 30.8 38.7 36 C37.4 33.2 34.8 31.6 31.2 31.2 C27.6 30.8 24.2 33.6 21.2 35.8 Z" fill="#2d211c"/>
+        <path d="M23,29 Q30,24 37,29" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
+      </g>`;
+    }
+    // default: ชุดนักศึกษาขาว-กรม + กระเป๋าดำ + ช่อดอกบัวชมพู + หมวกชมพู
+    return `<g class="ctm-char-bob-2">
+      <rect class="ctm-leg-b" x="23.5" y="79" width="3.8" height="17" rx="1" fill="#f3cbb0"/>
+      <rect class="ctm-leg-a" x="32.5" y="79" width="3.8" height="17" rx="1" fill="#cfa489"/>
+      <rect x="23" y="93.5" width="4.6" height="2.6" rx="1" fill="#1e2433"/>
+      <rect x="32.2" y="93.5" width="4.6" height="2.6" rx="1" fill="#1e2433"/>
+      <line x1="38" y1="49" x2="45" y2="61" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 1.2"/>
+      <rect x="42.5" y="60.5" width="6.5" height="9" rx="2" fill="#181c29" stroke="#334155" stroke-width=".7"/>
+      <polygon points="30,43 18.5,62 30,62" fill="#ffffff"/>
+      <polygon points="30,43 30,62 41.5,62" fill="#e8eef7"/>
+      <polygon points="30,44 26,48.5 30,50.2 34,48.5" fill="#f7d3ba"/>
+      <polygon points="18.5,62 8,80 30,80 30,62" fill="#1f2536"/>
+      <polygon points="30,62 30,80 52,80 41.5,62" fill="#141826"/>
+      <line x1="9" y1="79.2" x2="51" y2="79.2" stroke="${rb}" stroke-width="2.4" stroke-linecap="round"/>
+      <g transform="translate(15, 63) rotate(-14)">
+        <polygon points="0,12 -7,-3 0,-7 7,-3" fill="#7cb369"/>
+        <polygon points="0,12 0,-7 7,-3" fill="#5b8f4a"/>
+        <ellipse cx="-3.2" cy="-2.2" rx="2.6" ry="3.2" fill="#f472b6"/>
+        <ellipse cx="3.0" cy="-2.0" rx="2.6" ry="3.2" fill="#ec4899"/>
+        <ellipse cx="0" cy="-4.5" rx="2.7" ry="3.4" fill="#f9a8d4"/>
+      </g>
+      ${bunHead}
+      <polygon points="30,12 20.5,29.5 30,29.5" fill="#ffb3c6"/>
+      <polygon points="30,12 30,29.5 39.5,29.5" fill="#f472b6"/>
+      <line x1="21.2" y1="28.2" x2="38.8" y2="28.2" stroke="${rb}" stroke-width="2.2" stroke-linecap="round"/>
+    </g>`;
+  }
+  function coupleHeartSVG(oid, pct, uid = 'main') {
+    const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+    const t = p / 100;
+    const heartPath = 'M 90 146 C 52 120 18 94 18 58 C 18 32 39 16 62 16 C 75 16 85 23 90 33 C 95 23 105 16 118 16 C 141 16 162 32 162 58 C 162 94 128 120 90 146 Z';
+    const heartLen = 432;
+    const dashOff = (heartLen * (1 - t)).toFixed(1);
+    const guyX = (24 + t * 30).toFixed(1);
+    const girlX = (116 - t * 30).toFixed(1);
+    const met = p >= 96;
+    const rb = `url(#ctmRb-${uid})`;
+    return `<svg viewBox="0 0 180 158" aria-hidden="true">
+      <defs>
+        <linearGradient id="ctmRb-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF85A1"/>
+          <stop offset="22%" stop-color="#FFB677"/>
+          <stop offset="44%" stop-color="#FFE58F"/>
+          <stop offset="66%" stop-color="#80ED99"/>
+          <stop offset="84%" stop-color="#7CC6FE"/>
+          <stop offset="100%" stop-color="#C8A2FF"/>
+        </linearGradient>
+        <radialGradient id="ctmBg-${uid}" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="#182742" stop-opacity=".93"/>
+          <stop offset="100%" stop-color="#0b1324" stop-opacity=".96"/>
+        </radialGradient>
+      </defs>
+      <path d="${heartPath}" fill="url(#ctmBg-${uid})" stroke="rgba(255,255,255,.17)" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="${heartPath}" fill="none" stroke="${rb}" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"
+        stroke-dasharray="${heartLen}" stroke-dashoffset="${dashOff}"/>
+      <ellipse cx="90" cy="110" rx="48" ry="8" fill="${rb}" opacity=".15"/>
+      ${t > 0.15 ? `<path class="ctm-meet-heart" d="M 90 ${met ? 42 : 50} C 90 ${met ? 38 : 47} 84 ${met ? 38 : 47} 84 ${met ? 42 : 50} C 84 ${met ? 46 : 53} 90 ${met ? 49 : 56} 90 ${met ? 49 : 56} C 90 ${met ? 49 : 56} 96 ${met ? 46 : 53} 96 ${met ? 42 : 50} C 96 ${met ? 38 : 47} 90 ${met ? 38 : 47} 90 ${met ? 42 : 50} Z" fill="${met ? '#FF85A1' : '#ffb3c6'}" opacity="${(0.38 + t * 0.62).toFixed(2)}"/>` : ''}
+      ${met ? `<polygon points="78,38 79.8,40.5 78,43 76.2,40.5" fill="#FFE58F"/><polygon points="102,38 103.8,40.5 102,43 100.2,40.5" fill="#7CC6FE"/>` : ''}
+      <g transform="translate(${guyX}, 42) scale(0.68)">
+        <polygon points="30,90 50,98 30,106 10,98" fill="#1a3b52" stroke="${rb}" stroke-width="2" opacity=".9"/>
+        ${coupleGuySVG(oid, uid)}
+      </g>
+      <g transform="translate(${girlX}, 42) scale(0.68)">
+        <polygon points="30,90 50,98 30,106 10,98" fill="#1a3b52" stroke="${rb}" stroke-width="2" opacity=".9"/>
+        ${coupleGirlSVG(oid, uid)}
+      </g>
+    </svg>`;
+  }
+  let _ctmOutfitOpen = false;
+  function renderCoupleOutfitPop() {
+    const pop = $('#ctmOutfitPop', chTreeHost);
+    if (!pop) return;
+    pop.hidden = !_ctmOutfitOpen;
+    if (!_ctmOutfitOpen) return;
+    const curOid = S.coupleOutfit || 'default';
+    const pr = _chTreeCur ? chReadProgress(_chTreeCur) : { done: 0, total: 0, pct: 0 };
+    const chLabel = _chTreeCur ? `${esc(_chTreeCur.title)} · ${pr.done}/${pr.total} (${pr.pct}%)` : '';
+    pop.innerHTML = `
+      <div class="ctm-pop-hd"><span>💖 เปลี่ยนชุดคู่เดิน</span><button type="button" class="ctm-pop-x" id="ctmPopClose">×</button></div>
+      ${chLabel ? `<div class="ctm-pop-sub">${chLabel}</div>` : ''}
+      <div class="ctm-pop-grid">
+        ${COUPLE_OUTFITS.map(o => `
+          <button type="button" class="ctm-pop-card${curOid === o.id ? ' on' : ''}" data-oid="${o.id}">
+            <div class="ctm-pop-art">${coupleHeartSVG(o.id, 72, 'pv-' + o.id)}</div>
+            <b>${esc(o.name.split(' · ')[0])}</b>
+            <small>${esc(o.sub)}</small>
+          </button>`).join('')}
+      </div>`;
+    const cl = $('#ctmPopClose', pop);
+    if (cl) cl.onclick = () => { _ctmOutfitOpen = false; pop.hidden = true; };
+    pop.querySelectorAll('.ctm-pop-card').forEach(b => {
+      b.onclick = () => {
+        S.coupleOutfit = b.dataset.oid;
+        save();
+        syncChapterTreeUI(true);
+        renderCoupleOutfitPop();
+      };
+    });
+  }
   let _chTreeCur = null, _chTreeKey = '', _chTreePanelOpen = false;
   let _chGardenPv = false, _chGardenDarkOverride = null, _chGardenStats = {};
   function syncChapterTreeUI(force = false) {
@@ -10314,109 +10589,22 @@
       return;
     }
     const useCustomMini = draftOn('rainbowIdaTreeMini');
+    const curOutfit = S.coupleOutfit || 'default';
     mini.classList.toggle('is-custom-ida', useCustomMini);
-    const key = `${collapsed ? 'm' : 'f'}|${ch.id}|${treeId}|${bgId}|${pr.pct}|${isDark() ? 'd' : 'l'}|${gardenOn ? 1 : 0}|${useCustomMini ? 1 : 0}`;
+    const key = `${collapsed ? 'm' : 'f'}|${ch.id}|${treeId}|${bgId}|${pr.pct}|${isDark() ? 'd' : 'l'}|${gardenOn ? 1 : 0}|${useCustomMini ? 1 : 0}|${curOutfit}`;
     if (collapsed) {
       if (force || _chTreeKey !== key) {
         _chTreeKey = key;
         if (useCustomMini) {
-          const p = Math.max(0, Math.min(100, Math.round(pr.pct || 0)));
-          const t = p / 100;
-          const heartPath = 'M 90 146 C 52 120 18 94 18 58 C 18 32 39 16 62 16 C 75 16 85 23 90 33 C 95 23 105 16 118 16 C 141 16 162 32 162 58 C 162 94 128 120 90 146 Z';
-          const heartLen = 432;
-          const dashOff = (heartLen * (1 - t)).toFixed(1);
-          const guyX = (24 + t * 30).toFixed(1);
-          const girlX = (116 - t * 30).toFixed(1);
-          const met = p >= 96;
-          mini.innerHTML = `<svg viewBox="0 0 180 158" aria-hidden="true">
-            <defs>
-              <linearGradient id="ctmRb" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FF85A1"/>
-                <stop offset="22%" stop-color="#FFB677"/>
-                <stop offset="44%" stop-color="#FFE58F"/>
-                <stop offset="66%" stop-color="#80ED99"/>
-                <stop offset="84%" stop-color="#7CC6FE"/>
-                <stop offset="100%" stop-color="#C8A2FF"/>
-              </linearGradient>
-              <radialGradient id="ctmBg" cx="50%" cy="46%" r="54%">
-                <stop offset="0%" stop-color="#182742" stop-opacity=".93"/>
-                <stop offset="100%" stop-color="#0b1324" stop-opacity=".96"/>
-              </radialGradient>
-            </defs>
-            <path d="${heartPath}" fill="url(#ctmBg)" stroke="rgba(255,255,255,.17)" stroke-width="6.5" stroke-linejoin="round"/>
-            <path d="${heartPath}" fill="none" stroke="url(#ctmRb)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"
-              stroke-dasharray="${heartLen}" stroke-dashoffset="${dashOff}"/>
-            <ellipse cx="90" cy="110" rx="48" ry="8" fill="url(#ctmRb)" opacity=".15"/>
-            ${t > 0.15 ? `<path class="ctm-meet-heart" d="M 90 ${met ? 42 : 50} C 90 ${met ? 38 : 47} 84 ${met ? 38 : 47} 84 ${met ? 42 : 50} C 84 ${met ? 46 : 53} 90 ${met ? 49 : 56} 90 ${met ? 49 : 56} C 90 ${met ? 49 : 56} 96 ${met ? 46 : 53} 96 ${met ? 42 : 50} C 96 ${met ? 38 : 47} 90 ${met ? 38 : 47} 90 ${met ? 42 : 50} Z" fill="${met ? '#FF85A1' : '#ffb3c6'}" opacity="${(0.38 + t * 0.62).toFixed(2)}"/>` : ''}
-            ${met ? `<polygon points="78,38 79.8,40.5 78,43 76.2,40.5" fill="#FFE58F"/><polygon points="102,38 103.8,40.5 102,43 100.2,40.5" fill="#7CC6FE"/>` : ''}
-            <g transform="translate(${guyX}, 42) scale(0.68)">
-              <polygon points="30,90 50,98 30,106 10,98" fill="#1a3b52" stroke="url(#ctmRb)" stroke-width="2" opacity=".9"/>
-              <g class="ctm-char-bob">
-                <rect class="ctm-leg-a" x="23.5" y="79" width="4" height="17" rx="1" fill="#e2e8f0"/>
-                <rect class="ctm-leg-b" x="32.5" y="79" width="4" height="17" rx="1" fill="#94a3b8"/>
-                <polygon points="30,43 8,80 30,80" fill="#5ce1f6"/>
-                <polygon points="30,43 30,80 52,80" fill="#2cc7e3"/>
-                <line x1="9" y1="79.2" x2="51" y2="79.2" stroke="url(#ctmRb)" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="22" cy="68" r="4" fill="none" stroke="#ff5ca8" stroke-width="2.4"/>
-                <path d="M25 66 C26 63.5 24 62 23 63.5" fill="none" stroke="#ff5ca8" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="37" cy="71" r="3.4" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-                <path d="M33.5 69.5 L31.5 67.5" stroke="url(#ctmRb)" stroke-width="2" stroke-linecap="round"/>
-                <g transform="translate(49, 65) rotate(-8)">
-                  <rect x="-8" y="2.2" width="16" height="4.8" rx="2.4" fill="#93ddff" stroke="#5bbbe8" stroke-width=".7"/>
-                  <rect x="-7.4" y="-1.4" width="14.8" height="4.2" rx="1.6" fill="#6b3f26"/>
-                  <line x1="-6" y1="0.7" x2="6" y2="0.7" stroke="#8b5435" stroke-width="1" stroke-linecap="round"/>
-                  <rect x="-8" y="-5.8" width="16" height="5.2" rx="2.6" fill="#bae8ff" stroke="#5bbbe8" stroke-width=".7"/>
-                  <path d="M -4.5 -3.8 Q 0 -5.2 4.5 -3.8" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-                </g>
-                <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
-                <path d="M21.5 33.5 C22 29 26.5 28 30 28.5 C34 28 38 29.5 38.5 33.5 C36 31 33 30.8 30 31.6 C27 30.8 24 31 21.5 33.5 Z" fill="#1e2433"/>
-                <polygon points="30,12 20.5,29.5 30,29.5" fill="#7cf0de"/>
-                <polygon points="30,12 30,29.5 39.5,29.5" fill="#46d8c3"/>
-                <line x1="21.2" y1="28.2" x2="38.8" y2="28.2" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="22.4" y="33.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.4"/>
-                <rect x="31.3" y="33.3" width="6.3" height="4.8" rx="2.1" fill="rgba(255,255,255,.22)" stroke="#1e2433" stroke-width="1.4"/>
-                <line x1="28.7" y1="35.5" x2="31.3" y2="35.5" stroke="#1e2433" stroke-width="1.3"/>
-              </g>
-            </g>
-            <g transform="translate(${girlX}, 42) scale(0.68)">
-              <polygon points="30,90 50,98 30,106 10,98" fill="#1a3b52" stroke="url(#ctmRb)" stroke-width="2" opacity=".9"/>
-              <g class="ctm-char-bob-2">
-                <rect class="ctm-leg-b" x="23.5" y="79" width="3.8" height="17" rx="1" fill="#f3cbb0"/>
-                <rect class="ctm-leg-a" x="32.5" y="79" width="3.8" height="17" rx="1" fill="#cfa489"/>
-                <rect x="23" y="93.5" width="4.6" height="2.6" rx="1" fill="#1e2433"/>
-                <rect x="32.2" y="93.5" width="4.6" height="2.6" rx="1" fill="#1e2433"/>
-                <line x1="38" y1="49" x2="45" y2="61" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="1.5 1.2"/>
-                <rect x="42.5" y="60.5" width="6.5" height="9" rx="2" fill="#181c29" stroke="#334155" stroke-width=".7"/>
-                <polygon points="30,43 18.5,62 30,62" fill="#ffffff"/>
-                <polygon points="30,43 30,62 41.5,62" fill="#e8eef7"/>
-                <polygon points="30,44 26,48.5 30,50.2 34,48.5" fill="#f7d3ba"/>
-                <polygon points="18.5,62 8,80 30,80 30,62" fill="#1f2536"/>
-                <polygon points="30,62 30,80 52,80 41.5,62" fill="#141826"/>
-                <line x1="9" y1="79.2" x2="51" y2="79.2" stroke="url(#ctmRb)" stroke-width="2.4" stroke-linecap="round"/>
-                <g transform="translate(15, 63) rotate(-14)">
-                  <polygon points="0,12 -7,-3 0,-7 7,-3" fill="#7cb369"/>
-                  <polygon points="0,12 0,-7 7,-3" fill="#5b8f4a"/>
-                  <ellipse cx="-3.2" cy="-2.2" rx="2.6" ry="3.2" fill="#f472b6"/>
-                  <ellipse cx="3.0" cy="-2.0" rx="2.6" ry="3.2" fill="#ec4899"/>
-                  <ellipse cx="0" cy="-4.5" rx="2.7" ry="3.4" fill="#f9a8d4"/>
-                </g>
-                <circle cx="38.5" cy="35.5" r="3.4" fill="#1a1d29"/>
-                <circle cx="30" cy="35" r="8.8" fill="#f7d3ba"/>
-                <circle cx="21.6" cy="38.2" r="1.15" fill="#fff7ed"/>
-                <path d="M21.2 35.8 C20.8 29 25.5 27.5 30.2 28 C35 28.5 38.8 30.8 38.7 36 C37.4 33.2 34.8 31.6 31.2 31.2 C27.6 30.8 24.2 33.6 21.2 35.8 Z" fill="#1a1d29"/>
-                <polygon points="30,12 20.5,29.5 30,29.5" fill="#ffb3c6"/>
-                <polygon points="30,12 30,29.5 39.5,29.5" fill="#f472b6"/>
-                <line x1="21.2" y1="28.2" x2="38.8" y2="28.2" stroke="url(#ctmRb)" stroke-width="2.2" stroke-linecap="round"/>
-              </g>
-            </g>
-          </svg>`;
+          mini.innerHTML = coupleHeartSVG(curOutfit, pr.pct, 'main');
         } else {
           mini.innerHTML = chTreeOrbSVG(ch.id, pr.pct, 'mini');
         }
       }
       mini.title = HIDE_CHAPTER_TREES
-        ? `${ch.title} · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%)`
+        ? `${ch.title} · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%) · แตะเพื่อเปลี่ยนชุด`
         : (tip + ' (แตะเพื่อขยาย)');
+      if (!enabled) { _ctmOutfitOpen = false; renderCoupleOutfitPop(); }
       return;
     }
     const orb = $('#chTreeOrb', chTreeHost);
@@ -10448,14 +10636,18 @@
   };
   $('#chTreeMini', chTreeHost).onclick = () => {
     if (HIDE_CHAPTER_TREES) {
-      if (_chTreeCur) {
-        const pr = chReadProgress(_chTreeCur);
-        toast(`💖 ${_chTreeCur.title} · อ่านแล้ว ${pr.done}/${pr.total} กล่อง (${pr.pct}%)`);
-      }
+      _ctmOutfitOpen = !_ctmOutfitOpen;
+      renderCoupleOutfitPop();
       return;
     }
     S.chTreeHidden = false; S.chTreeExpanded = false; save(); syncChapterTreeUI();
   };
+  document.addEventListener('click', e => {
+    if (_ctmOutfitOpen && !e.target.closest('#ctmOutfitPop') && !e.target.closest('#chTreeMini')) {
+      _ctmOutfitOpen = false;
+      renderCoupleOutfitPop();
+    }
+  });
   $('#chtgShrink', chTreeHost).onclick = () => { S.chTreeExpanded = false; save(); syncChapterTreeUI(true); };
   $('#chtgMin', chTreeHost).onclick = () => { S.chTreeHidden = true; S.chTreeExpanded = false; save(); syncChapterTreeUI(); };
   $('#chtgPv', chTreeHost).onclick = () => { _chGardenPv = !_chGardenPv; syncChapterTreeUI(true); };
