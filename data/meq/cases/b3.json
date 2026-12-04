@@ -236,8 +236,8 @@
      "n": 3,
      "key": "paper",
      "minutes": 9,
-     "title": "อ่านงานวิจัย",
-     "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+     "title": "Read the research paper",
+     "info": "Read the study summary below and answer the questions in English.",
      "paper": {
       "trial": "NINDS rt-PA Stroke Study",
       "citation": "The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7.",
@@ -248,7 +248,7 @@
        "results": "Part 1: no significant difference in 24-hour improvement. Part 2: patients given alteplase were more likely to have minimal or no disability at 3 months (global odds ratio for favorable outcome 1.7; 95% CI 1.2–2.6). Symptomatic intracerebral hemorrhage within 36 h: 6.4% vs 0.6% (P<0.001). Mortality at 3 months did not differ significantly (about 17% vs 21%).",
        "conclusions": "Despite an increased incidence of symptomatic intracerebral hemorrhage, treatment with intravenous t-PA within 3 hours of the onset of ischemic stroke improved clinical outcome at 3 months."
       },
-      "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+      "note": "Summary written in our own words from the published abstract/trial summaries, not the original abstract. Read the full text via the DOI.",
       "checkedFrom": [
        "PubMed record 7477192 (title/citation)",
        "ClinCalc trial summary"
@@ -256,65 +256,66 @@
      },
      "questions": [
       {
-       "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+       "q": "What is the study design? (e.g., randomized, blinded, multicenter, superiority/non-inferiority)",
        "points": 2,
        "answerKey": [
-        "Randomized, double-blind, placebo-controlled trial, 2 parts, multicenter (สหรัฐอเมริกา)"
+        "Randomized, double-blind, placebo-controlled trial in 2 parts, multicenter"
        ]
       },
       {
-       "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+       "q": "Where was the study done, and who were the participants? (number, key inclusion criteria)",
        "points": 2,
        "answerKey": [
-        "สหรัฐอเมริกา หลายศูนย์ (NINDS)",
-        "624 ราย ischemic stroke ที่รักษาได้ภายใน 3 ชม. จาก onset ที่ชัดเจน",
-        "ตัดคนเสี่ยงเลือดออกจำนวนมาก (ICH, BP > 185/110, เพิ่งผ่าตัด, anticoagulant ที่ PT สูง ฯลฯ)"
+        "Multiple centers in the United States (NINDS)",
+        "624 patients with ischemic stroke treatable within 3 h of a clearly defined onset",
+        "Many bleeding-risk exclusions (ICH, BP >185/110, recent surgery, anticoagulation with raised PT, etc.)"
        ]
       },
       {
-       "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+       "q": "What are the independent variable and the dependent variables (primary and safety outcomes)?",
        "points": 2,
        "answerKey": [
-        "ตัวแปรต้น: IV alteplase 0.9 mg/kg vs placebo",
-        "ตัวแปรตาม: part 1 = NIHSS improvement 24 ชม.; part 2 = favorable outcome 3 เดือน (global test 4 scales)",
+        "Independent: IV alteplase 0.9 mg/kg vs placebo",
+        "Dependent: part 1 = NIHSS improvement at 24 h; part 2 = favorable outcome at 3 months (global test of 4 scales)",
         "Safety: symptomatic ICH, mortality"
        ]
       },
       {
-       "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+       "q": "Interpret the primary and safety results (use the numbers and 95% CI; calculate ARR/NNT if possible).",
        "points": 3,
        "answerKey": [
-        "Global OR 1.7 (1.2–2.6) ไม่คร่อม 1 → ฟื้นตัวดีกว่ามีนัยสำคัญที่ 3 เดือน",
-        "24 ชม. ไม่ต่างกัน",
+        "Global OR 1.7 (1.2–2.6); CI excludes 1 → better recovery at 3 months",
+        "No difference at 24 h",
         "sICH 6.4% vs 0.6% → ARI 5.8% → NNH ≈ 17",
-        "Mortality ไม่ต่าง"
+        "No difference in mortality"
        ]
       },
       {
-       "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+       "q": "How reliable is this study? (strengths and weaknesses)",
        "points": 2,
        "answerKey": [
-        "จุดแข็ง: RCT double-blind placebo-controlled, outcome เชิงหน้าที่",
-        "จุดอ่อน: ขนาดเล็ก (624), global test ตีความยาก, ทำในสหรัฐฯ ปี 1995 (ก่อนยุค CTA/thrombectomy)"
+        "Strengths: double-blind placebo-controlled RCT, functional outcome",
+        "Weaknesses: small (624), global test hard to interpret, done in 1995 before CTA/thrombectomy era"
        ]
       },
       {
-       "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+       "q": "Should you apply this result to this patient? Why or why not?",
        "points": 2,
        "answerKey": [
-        "ใช้ไม่ได้โดยตรง: ผู้ป่วยรายนี้ last known well 9 ชม. (wake-up stroke) นอก inclusion ≤ 3 ชม.",
-        "ผู้ป่วยมี LVO + penumbra → หลักฐานที่ตรงกว่าคือ thrombectomy trials ใน extended window (DAWN/DEFUSE 3) หรือ MRI-guided thrombolysis (WAKE-UP)",
-        "สอน: ต้องตรวจว่าผู้ป่วยตรง inclusion ของ paper ไหมก่อนนำไปใช้"
+        "Not directly: this patient was last known well 9 h ago (wake-up stroke), outside the ≤3 h inclusion",
+        "He has an LVO with large penumbra → better evidence is extended-window thrombectomy trials (DAWN/DEFUSE 3) or MRI-guided thrombolysis (WAKE-UP)",
+        "Lesson: always check whether the patient fits the paper's inclusion criteria"
        ]
       },
       {
-       "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+       "q": "Write the reference for this study in Vancouver style.",
        "points": 1,
        "answerKey": [
         "The National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-7."
        ]
       }
-     ]
+     ],
+     "lang": "en"
     }
    ]
   },

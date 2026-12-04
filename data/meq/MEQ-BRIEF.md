@@ -112,3 +112,6 @@ Station = { n, key: "search"|"lab"|"paper", minutes, title, info,
 5. Keep everything working on iPad (the exam is on iPad) and in light/dark.
 
 Medical content is Claude's: don't rewrite it; put corrections in `data/meq/NOTES.md`.
+
+### Note (2026-12-04, later): station 3 is in English
+Each `paper` station now has `lang: "en"`; its title, info, questions and answer keys are in English (the user wants the paper part in English like the real exam). Render that station's UI labels in English too (e.g. "Background / Methods / Results / Conclusions", "Submit", "Time left"). If Gemini grades it, ask for feedback in English for that station.

@@ -242,8 +242,8 @@
           "n": 3,
           "key": "paper",
           "minutes": 9,
-          "title": "อ่านงานวิจัย",
-          "info": "อ่านสรุปงานวิจัยด้านล่างแล้วตอบคำถาม",
+          "title": "Read the research paper",
+          "info": "Read the study summary below and answer the questions in English.",
           "paper": {
             "trial": "PLATO",
             "citation": "Wallentin L, Becker RC, Budaj A, Cannon CP, Emanuelsson H, Held C, et al. Ticagrelor versus clopidogrel in patients with acute coronary syndromes. N Engl J Med. 2009;361(11):1045-57.",
@@ -254,7 +254,7 @@
               "results": "Primary end point: 9.8% ticagrelor vs 11.7% clopidogrel (HR 0.84; 95% CI 0.77–0.92; P<0.001). Death from any cause: 4.5% vs 5.9% (HR 0.78; 95% CI 0.69–0.91; P<0.001). MI 5.8% vs 6.9%; stent thrombosis 2.2% vs 2.9%. Major bleeding: 11.6% vs 11.2% (P=0.43). Dyspnea 13.8% vs 7.8% (P<0.001).",
               "conclusions": "In patients with ACS, ticagrelor significantly reduced vascular death, MI, and stroke compared with clopidogrel, without an increase in overall major bleeding."
             },
-            "note": "สรุปด้วยคำของผู้จัดทำจาก abstract/บทสรุปที่ตีพิมพ์ ไม่ใช่ abstract ต้นฉบับ อ่านฉบับเต็มที่ doi",
+            "note": "Summary written in our own words from the published abstract/trial summaries, not the original abstract. Read the full text via the DOI.",
             "checkedFrom": [
               "ACC trial summary (acc.org)",
               "NPS Australian Prescriber"
@@ -262,66 +262,67 @@
           },
           "questions": [
             {
-              "q": "Study design คืออะไร (ระบุรายละเอียด เช่น randomized, blinded, multicenter, superiority/non-inferiority)",
+              "q": "What is the study design? (e.g., randomized, blinded, multicenter, superiority/non-inferiority)",
               "points": 2,
               "answerKey": [
-                "Randomized, double-blind, multicenter, multinational, superiority RCT (phase 3)"
+                "Randomized, double-blind, multicenter, multinational, superiority phase 3 RCT"
               ]
             },
             {
-              "q": "ทำวิจัยที่ไหน และกลุ่มตัวอย่างคือใคร (จำนวน, inclusion หลัก)",
+              "q": "Where was the study done, and who were the participants? (number, key inclusion criteria)",
               "points": 2,
               "answerKey": [
-                "หลายประเทศหลายศูนย์ (multinational)",
-                "18,624 ราย ACS ทั้ง STEMI และ NSTE-ACS อาการภายใน 24 ชม.",
-                "STEMI ต้องวางแผนทำ primary PCI"
+                "Multinational, many centers",
+                "18,624 patients hospitalized with ACS (STEMI or NSTE-ACS), symptom onset within 24 h",
+                "STEMI patients had planned primary PCI"
               ]
             },
             {
-              "q": "ตัวแปรต้น (independent) และตัวแปรตาม (dependent: primary/safety outcome) คืออะไร",
+              "q": "What are the independent variable and the dependent variables (primary and safety outcomes)?",
               "points": 2,
               "answerKey": [
-                "ตัวแปรต้น: ticagrelor vs clopidogrel (ร่วมกับ aspirin)",
-                "ตัวแปรตาม primary: vascular death/MI/stroke ที่ 12 เดือน (composite)",
-                "Safety: major bleeding; อื่น ๆ: all-cause death, stent thrombosis, dyspnea"
+                "Independent: ticagrelor vs clopidogrel (both with aspirin)",
+                "Primary dependent: composite of vascular death, MI, or stroke at 12 months",
+                "Safety: major bleeding; others: all-cause death, stent thrombosis, dyspnea"
               ]
             },
             {
-              "q": "แปลผล primary outcome และ safety (ใช้ตัวเลข, CI, คำนวณ ARR/NNT ถ้าทำได้)",
+              "q": "Interpret the primary and safety results (use the numbers and 95% CI; calculate ARR/NNT if possible).",
               "points": 3,
               "answerKey": [
-                "Primary 9.8% vs 11.7%, HR 0.84 (0.77–0.92) CI ไม่คร่อม 1 → มีนัยสำคัญ",
-                "ARR 1.9% → NNT ≈ 53 ใน 12 เดือน",
-                "Major bleeding 11.6% vs 11.2% p=0.43 ไม่ต่าง",
-                "Dyspnea มากขึ้น (13.8% vs 7.8%) → NNH ≈ 17"
+                "Primary 9.8% vs 11.7%, HR 0.84 (0.77–0.92); CI excludes 1 → significant",
+                "ARR 1.9% → NNT ≈ 53 over 12 months",
+                "Major bleeding 11.6% vs 11.2%, P=0.43 → no difference",
+                "More dyspnea (13.8% vs 7.8%) → NNH ≈ 17"
               ]
             },
             {
-              "q": "งานวิจัยนี้น่าเชื่อถือแค่ไหน (จุดแข็ง/จุดอ่อน)",
+              "q": "How reliable is this study? (strengths and weaknesses)",
               "points": 2,
               "answerKey": [
-                "จุดแข็ง: RCT ขนาดใหญ่ double-blind หลายประเทศ, hard outcome, ITT",
-                "จุดอ่อน: composite outcome, ทุนจากบริษัทยา (AstraZeneca), ผลในบางภูมิภาคแตกต่าง"
+                "Strengths: large double-blind RCT, many countries, hard outcomes, ITT",
+                "Weaknesses: composite outcome, industry funding (AstraZeneca), regional differences in effect"
               ]
             },
             {
-              "q": "ควรนำผลนี้มาใช้กับผู้ป่วยรายนี้หรือไม่ เพราะอะไร",
+              "q": "Should you apply this result to this patient? Why or why not?",
               "points": 2,
               "answerKey": [
-                "ใช้ได้: ผู้ป่วยเป็น STEMI ทำ primary PCI ตรง inclusion",
-                "ไม่มีข้อห้าม (ไม่มีประวัติ ICH, ไม่มี bleeding)",
-                "พิจารณาค่าใช้จ่าย/สิทธิ์การรักษา และผลข้างเคียงหอบเหนื่อย",
-                "สอดคล้องกับ guideline ที่แนะนำ ticagrelor/prasugrel มากกว่า clopidogrel"
+                "Yes: the patient has STEMI with primary PCI, which matches the inclusion criteria",
+                "No contraindication (no prior ICH, no active bleeding)",
+                "Consider cost/coverage and the dyspnea side effect",
+                "Consistent with guidelines that prefer ticagrelor/prasugrel over clopidogrel"
               ]
             },
             {
-              "q": "เขียนอ้างอิงงานวิจัยนี้แบบ Vancouver",
+              "q": "Write the reference for this study in Vancouver style.",
               "points": 1,
               "answerKey": [
                 "Wallentin L, Becker RC, Budaj A, Cannon CP, Emanuelsson H, Held C, et al. Ticagrelor versus clopidogrel in patients with acute coronary syndromes. N Engl J Med. 2009;361(11):1045-57."
               ]
             }
-          ]
+          ],
+          "lang": "en"
         }
       ]
     },
