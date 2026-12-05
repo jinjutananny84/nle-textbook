@@ -2135,6 +2135,44 @@
     };
     const nv2 = draftOn('navV2'), nvHide = nv2 && !(isOwner() && !_friendPreview);
     const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN brain</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    if (draftOn('courseShelf')) {
+      // 📚 แถบซ้ายแบบต้นไม้: วิชา ▸ กลุ่มบท ▸ บท · พับ/กางได้ทุกชั้น (จำสถานะใน S.sideOpen) · บทที่กำลังอ่านกางเองเสมอ
+      const so = S.sideOpen || {};
+      const lrM = S.lastRead && S.lastRead.h && S.lastRead.h.match(/^#\/([^/]+)/);
+      const focusId = curMeta ? curMeta.id : (lrM && ready.some(c => c.id === lrM[1]) ? lrM[1] : '');
+      const isOpen = (k, dflt) => Object.prototype.hasOwnProperty.call(so, k) ? !!so[k] : dflt;
+      let h = '', ci = 0;
+      const courses = COURSES.filter(co => courseVisible(co.id));
+      courses.forEach((co, i) => {
+        const list = ready.filter(c => courseOf(c) === co.id);
+        if (!list.length) return;
+        const hasCur = curMeta && list.some(c => c.id === curMeta.id);
+        const hasFocus = list.some(c => c.id === focusId);
+        const cOpen = hasCur || isOpen('c:' + co.id, hasFocus || (!focusId && i === 0));
+        const st = courseStats(list);
+        let body = '';
+        const groups = [...new Set(list.map(c => c.group || ''))];
+        groups.forEach(g => {
+          const gl = list.filter(c => (c.group || '') === g);
+          const gk = 'g:' + co.id + '|' + g;
+          const gCur = curMeta && gl.some(c => c.id === curMeta.id);
+          const gOpen = gCur || isOpen(gk, gl.some(c => c.id === focusId) || (!focusId && groups.length === 1));
+          let items = '';
+          gl.forEach(c => { items += chItem(c, !!(curMeta && c.id === curMeta.id), ci++); });
+          body += `<details class="side-tg" data-sk="${esc(gk)}"${gOpen ? ' open' : ''}><summary><span class="so-l">${esc(g || '📘 สรุปบท A3')}</span><small>${gl.length} บท</small></summary><div class="side-tg-body${isMv ? ' mv-ch-maze' : ''}">${items}</div></details>`;
+        });
+        h += `<details class="side-tc" data-sk="c:${esc(co.id)}"${cOpen ? ' open' : ''}><summary><span class="so-l">📚 ${esc(co.short || co.title)}</span><small>${list.length} บท · ${st.pct}%</small></summary><div class="side-tc-body">${body}</div></details>`;
+      });
+      h += curMeta ? `<details class="side-others"><summary><span class="so-l">🧰 เมนู &amp; เครื่องมือ</span></summary><div class="side-others-body">${linksHtml}</div></details>` : linksHtml;
+      sidebar.innerHTML = h;
+      // บันทึกเฉพาะตอนผู้ใช้กดเอง (event toggle ตอนวาดครั้งแรกไม่นับ)
+      sidebar.querySelectorAll('details[data-sk]>summary').forEach(sm => sm.addEventListener('click', () => {
+        const d = sm.parentElement;
+        setTimeout(() => { S.sideOpen = Object.assign({}, S.sideOpen, { [d.dataset.sk]: d.open }); save(); }, 0);
+      }));
+      const onS = $('.side-sec.on', sidebar); if (onS) onS.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     let h = '';
     if (curMeta) {
       // ตอนอ่านบทใดบทหนึ่ง: โชว์เฉพาะหัวข้อย่อยของบทที่เลือก ส่วนบทอื่นย่อไว้เป็นแถบ กดถึงจะเปิดดู
@@ -3525,7 +3563,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v233</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v234</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6001,8 +6039,8 @@
       key: 'courseShelf',
       title: 'Home ชั้นหนังสือ แยกตามวิชา + หน้าวิชา (เตรียมเพิ่มเนื้อหาวิชาอื่น)',
       area: 'หน้า Home (#/) + หน้าวิชาใหม่ (#/course/<id>) + Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'Home เปลี่ยนเป็นชั้นหนังสือ วิชาละ 1 แถว พับ/กางได้ (จำสถานะ) · แผงวันนี้ย่อเหลือแถบเล็ก · กดเปิดเล่มเข้าหน้าวิชาที่มีเครื่องมือของวิชานั้น · Survival, 12, Mock แยกปี ย้ายเข้าเล่ม NLE Step 1 และซ่อนปุ่ม Compre บน Topbar · ตั้งแชร์/ไม่แชร์รายวิชาได้ที่แท็บ วิชา ในหน้า Owner',
-      added: 'v233'
+      desc: 'Home เปลี่ยนเป็นชั้นหนังสือ วิชาละ 1 แถว พับ/กางได้ (จำสถานะ) · แผงวันนี้ย่อเหลือแถบเล็ก · กดเปิดเล่มเข้าหน้าวิชาที่มีเครื่องมือของวิชานั้น · Survival, 12, Mock แยกปี ย้ายเข้าเล่ม NLE Step 1 และซ่อนปุ่ม Compre บน Topbar · ตั้งแชร์/ไม่แชร์รายวิชาได้ที่แท็บ วิชา ในหน้า Owner · แถบซ้ายเป็นต้นไม้ วิชา ▸ กลุ่มบท ▸ บท พับ/กางได้ทุกชั้น',
+      added: 'v233 · v234'
     },
     {
       key: 'guideFeedback',

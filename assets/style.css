@@ -2438,3 +2438,14 @@ body.focus .ctm-outfit-pop { left: 14px; }
 .course-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .course-hero .btn{margin-bottom:6px}
 @media (max-width:600px){.shelf-row>summary{gap:8px;padding:10px}.shelf-open{padding:6px 9px}}
+/* 📚 แถบซ้ายแบบต้นไม้ วิชา ▸ กลุ่มบท */
+.side-tc{margin:8px 8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.side-tg{margin:4px 0 4px 6px;border-left:2px solid var(--line)}
+.side-tc>summary,.side-tg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;font-weight:700;color:var(--fg);user-select:none}
+.side-tc>summary{font-size:14px}
+.side-tg>summary{font-size:12.5px;padding:6px 10px;opacity:.9}
+.side-tc>summary::-webkit-details-marker,.side-tg>summary::-webkit-details-marker{display:none}
+.side-tc>summary .so-l::before,.side-tg>summary .so-l::before{content:"▸ ";opacity:.75;display:inline-block;transition:transform .15s}
+.side-tc[open]>summary .so-l::before,.side-tg[open]>summary .so-l::before{transform:rotate(90deg)}
+.side-tc>summary small,.side-tg>summary small{font-weight:500;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.side-tc-body{padding:0 4px 6px}
