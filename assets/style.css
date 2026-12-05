@@ -2384,3 +2384,34 @@ body.focus .ctm-outfit-pop { left: 14px; }
 .ow-pl-det{margin-top:12px}
 .ow-pl-det>summary{cursor:pointer;font-weight:600;padding:6px 0}
 @media (max-width:620px){.ow-pop-row{flex-wrap:wrap}.ow-pop-act{width:100%}}
+/* v232 · หน้าเจ้าของแบ่งแท็บ + หมวดฟีเจอร์ + กล่อง Feedback หน้า Guide */
+.ow-tabs{position:sticky;top:var(--topbar-h,56px);z-index:5;background:var(--bg);padding:8px 0;margin:6px 0 12px;border-bottom:1px solid var(--line)}
+.ow-tab-n{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:rgba(0,0,0,.08);font-size:.8em;line-height:18px;text-align:center}
+.btn.primary .ow-tab-n{background:rgba(255,255,255,.25)}
+.ow-cats{margin:10px 0 6px}
+.ow-cats-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ow-cats-hd h3{margin:0}
+.ow-cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ow-cat-chip{--c:var(--muted);border:1.5px solid var(--c);color:var(--fg);background:transparent;border-radius:999px;padding:4px 11px;font:inherit;font-size:.88em;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ow-cat-chip small{opacity:.65}
+.ow-cat-chip.on{background:var(--c);color:#fff}
+.ow-cat-chip.on small{opacity:.85}
+.ow-cat-det{margin-top:10px}
+.ow-cat-det summary{cursor:pointer;font-size:.92em;color:var(--muted)}
+.ow-cat-rows{display:grid;gap:8px;margin-top:10px}
+.ow-cat-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;background:var(--surface)}
+.ow-cat-row.is-new{border-style:dashed;border-left-style:solid}
+.ow-cat-row select,.ow-cat-row input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.ow-cat-row input{flex:1;min-width:160px}
+.ow-cat-sw{display:inline-flex;gap:4px}
+.ow-sw{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.ow-sw.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--bg) inset}
+.ow-cat-grp{--c:var(--muted);margin:16px 0 6px;padding:4px 0 4px 10px;border-left:5px solid var(--c);font-size:1em;display:flex;align-items:center;gap:6px}
+.ow-cat-grp small{font-weight:500;color:var(--muted)}
+.ow-cat-sel{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:180px}
+.guide-fb{--fa-ink:var(--fg);--fa-mut:var(--muted);--fa-gold:#de9e3b}
+.guide-fb .pl-fb{max-width:560px}
+.guide-fb .pl-stars{justify-content:flex-start}
+.guide-fb .pl-q textarea{background:var(--bg);border-color:var(--line)}
+.guide-fb-act{margin-top:12px}
+.guide-fb-done{margin:6px 0 0;font-weight:600;color:var(--ok)}
