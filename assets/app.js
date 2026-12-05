@@ -2538,7 +2538,7 @@
     for (const n of nodes) {
       re.lastIndex = 0;
       if (!re.test(n.nodeValue)) continue; re.lastIndex = 0;
-      const par = n.parentNode; if (!par || par.closest('[data-hlk],textarea,input,script,style,svg')) continue;
+      const par = n.parentNode; if (!par || par.closest('[data-hlk],textarea,input,select,script,style,svg')) continue;
       const span = document.createElement('span');
       span.innerHTML = esc(n.nodeValue).replace(re, (m, e) => ic(EMO[e]));
       par.replaceChild(span, n); span.replaceWith(...span.childNodes);
@@ -3510,7 +3510,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v231</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v232</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3729,7 +3729,16 @@
     const body = custom && typeof custom.html === 'string' && custom.html.trim() ? guideSanitize(custom.html) : defHTML;
     const own = isOwner() && !_friendPreview;
     const ownBar = own ? `<div class="guide-own" id="guideOwn"><button class="btn small" id="gEdit">✏️ แก้ไข Guide</button>${custom ? `<small>แก้ล่าสุด ${meta && meta.updatedAt ? esc(new Date(meta.updatedAt).toLocaleString('th-TH')) : ''} · เพื่อนเห็นเวอร์ชันนี้</small>` : '<small>ตอนนี้ใช้ข้อความเริ่มต้น · กดแก้ไขแล้วบันทึก เพื่อนจะเห็นทันที</small>'}</div>` : '';
-    view.innerHTML = `${ownBar}<div id="guideBody" class="guide-body">${body}</div>
+    const gfbOn = draftOn('guideFeedback');
+    const gfbSigned = !!(window.NLE_SYNC && window.NLE_SYNC.getState && window.NLE_SYNC.getState().user);
+    const gfbC3 = gfbOn ? plo12Cfg().p3 : null;
+    const gfbHtml = gfbOn ? `<div class="panel guide-fb" id="guideFb">
+        <h3>ส่ง Feedback ถึงเจ้าของเว็บ</h3>
+        <p class="muted" style="margin:2px 0 12px">${plNl(gfbC3.intro)}</p>
+        ${fbFormHtml(gfbC3, gfbSigned)}
+        <div class="guide-fb-act"><button type="button" class="btn primary" id="gfbSend">ส่ง feedback</button></div>
+      </div>` : '';
+    view.innerHTML = `${ownBar}<div id="guideBody" class="guide-body">${body}</div>${gfbHtml}
       <div class="choice">
         <a class="btn primary" href="#/">🏠 กลับหน้าแรก</a>
         <a class="btn" href="#/mock">⏱️ ลองทำ Mock Exam</a>
@@ -3738,6 +3747,19 @@
     window.scrollTo(0, 0);
     guideIcons($('#guideBody'));
     if (own) guideBindEditor(defHTML, !!custom);
+    const gfb = $('#guideFb');
+    if (gfb) {
+      const collect = fbBind(gfb);
+      const sendB = $('#gfbSend', gfb);
+      let busy = false;
+      sendB.onclick = async () => {
+        if (busy) return;
+        busy = true; sendB.disabled = true;
+        const ok = await fbSend(collect(), 'guide', false);
+        busy = false; sendB.disabled = false;
+        if (ok) gfb.innerHTML = '<h3>ส่ง Feedback ถึงเจ้าของเว็บ</h3><p class="guide-fb-done">ได้รับแล้ว ขอบคุณมาก ๆ เลย 💗 ส่งเพิ่มได้อีกเมื่อรีเฟรชหน้า</p>';
+      };
+    }
   }
   // ✏️ Guide แก้ได้โดยเจ้าของ → เก็บที่ Firestore appConfig/siteGuide (realtime) · เพื่อนเห็นทันที
   function guideIcons(root) {
@@ -5911,6 +5933,13 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /feedback/{fbId} {\n      allow create: if request.resource.data.keys().hasOnly(['rating', 'liked', 'improve', 'ideas', 'src', 'ver', 'at', 'uid', 'name', 'email'])\n        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5\n        && request.resource.data.liked is string && request.resource.data.liked.size() <= 2000\n        && request.resource.data.improve is string && request.resource.data.improve.size() <= 2000\n        && request.resource.data.ideas is string && request.resource.data.ideas.size() <= 2000\n        && request.resource.data.src is string && request.resource.data.src.size() <= 40\n        && request.resource.data.ver is string && request.resource.data.ver.size() <= 40\n        && request.resource.data.at == request.time\n        && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));\n      allow read, delete: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
+      key: 'guideFeedback',
+      title: 'กล่องส่ง Feedback ท้ายหน้าคู่มือ (Guide)',
+      area: 'ท้ายหน้าคู่มือการใช้งาน (#/guide) (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เพื่อนให้ดาวและพิมพ์ 3 คำถามเดียวกับป๊อปอัป PLO 12 แล้วกดส่งได้ในหน้า Guide เลย ไม่ต้องรอป๊อปอัป · feedback ไปขึ้นแท็บ Feedback ในหน้าเจ้าของ (ป้ายที่มา: guide) · กล่องนี้อยู่นอกส่วนที่แก้ Guide ได้ แก้ Guide แล้วกล่องไม่หาย',
+      added: 'v232'
+    },
+    {
       key: 'navV2',
       title: 'จัดเมนูแถบบนใหม่ระยะยาว (Mock · Review รวมข้อผิด · Doctor & Chart · Atlas · Compre)',
       area: 'แถบเมนูด้านบน (Topbar) + Sidebar + แท็บบนหน้า Review/Mistakes และ Doctor/Flowchart (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -6530,7 +6559,8 @@
     _onlineList = null; _onlineErr = ''; _onlineFor = ''; _usersList = null; _usersErr = '';
   }
   window.addEventListener('hashchange', () => {
-    if (location.hash.replace(/^#\/?/, '').split('?')[0] !== 'online') stopOnlineWatch();
+    const h = location.hash.replace(/^#\/?/, '').split('?')[0];
+    if (h !== 'online' && h !== 'owner') stopOnlineWatch();
   });
   function agoTh(ms) {
     if (!ms) return '-';
@@ -6593,9 +6623,12 @@
     }
     view.innerHTML = `<div class="hero"><h1>👥 ผู้ใช้ออนไลน์</h1><p>เพื่อนที่ล็อกอินอยู่และกำลังใช้งานเว็บ · อัปเดตอัตโนมัติทุก 2 นาที · เห็นได้เฉพาะเจ้าของ</p><p><button type="button" class="btn" id="onlineRefresh">🔄 รีเฟรชตอนนี้</button></p></div><div id="onlineBody"></div>`;
     const rb = $('#onlineRefresh'); if (rb) rb.onclick = () => loadOnline(true);
-    if (_onlineFor !== st.user.uid) {
+    startOnlineWatch(st.user.uid);
+  }
+  function startOnlineWatch(uid) {
+    if (_onlineFor !== uid) {
       stopOnlineWatch();
-      _onlineFor = st.user.uid;
+      _onlineFor = uid;
       loadOnline(true);
       _onlineUnsub = setInterval(() => { if (document.visibilityState === 'visible') loadOnline(false); }, 2 * 60 * 1000);
       _onlineTick = setInterval(renderOnlineBody, 30000);
@@ -6603,7 +6636,37 @@
     renderOnlineBody();
   }
 
-  var _owPloOpen = false, _owFbCache = null, _owFbAt = 0;
+  var _owPloOpen = false, _owFbCache = null, _owFbAt = 0, _owCatOpen = false;
+  const OW_TABS = [['feat', '🗂️ ฟีเจอร์'], ['fb', '💬 Feedback'], ['pop', '📣 ป๊อปอัป'], ['users', '👥 คนใช้งาน'], ['set', '⚙️ ตั้งค่า']];
+  // 🗂️ หมวดของฟีเจอร์ที่ยังไม่ Publish (เจ้าของสร้างเอง) → appConfig/ownerCats { cats: [{id,name,color,icon}], map: {featureKey: catId} }
+  const OW_CAT_COLORS = ['#2b7a78', '#df6f87', '#de9e3b', '#5b6bd6', '#8a5cc2', '#3a9d5d', '#c2563a', '#6b6f7c'];
+  const OW_CAT_ICONS = ['🗂', '📖', '🦠', '💊', '🧠', '🦴', '🩺', '🧬', '🎯', '🎨', '🧰', '💡', '🔥', '📌', '📚', '✨', '🚀', '🏷'];
+  function owCatsGet() {
+    const v = window.NLE_SYNC && window.NLE_SYNC.getContent ? window.NLE_SYNC.getContent('ownerCats') : null;
+    const o = v && typeof v === 'object' ? v : {};
+    const cats = (Array.isArray(o.cats) ? o.cats : []).filter(c => c && c.id && c.name).map(c => ({
+      id: String(c.id), name: String(c.name).slice(0, 60),
+      color: OW_CAT_COLORS.includes(c.color) ? c.color : OW_CAT_COLORS[0],
+      icon: OW_CAT_ICONS.includes(c.icon) ? c.icon : OW_CAT_ICONS[0]
+    }));
+    const ids = new Set(cats.map(c => c.id));
+    const map = {};
+    if (o.map && typeof o.map === 'object') Object.keys(o.map).forEach(k => { if (ids.has(o.map[k])) map[k] = o.map[k]; });
+    return { cats, map };
+  }
+  async function owCatsSave(o) {
+    if (!window.NLE_SYNC || !window.NLE_SYNC.setContent) throw new Error('ยังไม่ได้เชื่อมต่อ Firebase');
+    await window.NLE_SYNC.setContent('ownerCats', { cats: o.cats, map: o.map });
+  }
+  function owCatRowHtml(c, isNew) {
+    const id = isNew ? '__new' : c.id;
+    return `<div class="ow-cat-row${isNew ? ' is-new' : ''}" data-cat-row="${esc(id)}" data-color="${esc(c.color)}" style="--c:${esc(c.color)}">
+        <select data-cat-ic aria-label="ไอคอน">${OW_CAT_ICONS.map(i => `<option${i === c.icon ? ' selected' : ''}>${i}</option>`).join('')}</select>
+        <input type="text" data-cat-name maxlength="60" placeholder="${isNew ? 'ชื่อหมวดใหม่ เช่น เกม / เนื้อหาบท / UI' : 'ชื่อหมวด'}" value="${esc(isNew ? '' : c.name)}">
+        <span class="ow-cat-sw">${OW_CAT_COLORS.map(col => `<button type="button" class="ow-sw${col === c.color ? ' on' : ''}" data-sw="${col}" style="background:${col}" aria-label="สี ${col}"></button>`).join('')}</span>
+        ${isNew ? '' : `<button type="button" class="btn small" data-cat-del="${esc(c.id)}" title="ลบหมวด (ฟีเจอร์ในหมวดจะกลับไปเป็นยังไม่จัดหมวด)">🗑️</button>`}
+      </div>`;
+  }
   const OW_POP_TABS = [['wait', '🔜 รอปล่อย'], ['live', '🟢 กำลังขึ้น'], ['ended', '✅ จบแล้ว']];
   const OW_POP_ST = { draft: 'ยังไม่ Publish', sched: 'ตั้งเวลาไว้', live: 'กำลังขึ้นให้เพื่อน', ended: 'จบแล้ว' };
   function owPopList() {
@@ -6670,6 +6733,7 @@
             <h3>${esc(f.title)}</h3>
           </div>
           <div class="owner-item-act">
+            ${catSel(f)}
             <button type="button" class="btn ${pub ? '' : 'primary'}" data-pub-key="${esc(f.key)}" data-pub-next="${pub ? '0' : '1'}"${!signedInAsOwner ? ' disabled title="กรุณาล็อกอินด้วยบัญชีเจ้าของก่อน"' : ''}>${pub ? '🔒 ซ่อนกลับ (Unpublish)' : '🚀 Publish ให้เพื่อนใช้เลย'}</button>
           </div>
         </div>
@@ -6677,25 +6741,83 @@
         <p class="owner-desc">${esc(f.desc)}</p>
       </div>`;
     };
+    let owTab = 'feat';
+    try { const t = localStorage.getItem('nle-owner-tab'); if (OW_TABS.some(x => x[0] === t)) owTab = t; } catch (_) {}
+    const owCats = owCatsGet();
+    let catF = 'all';
+    try { catF = localStorage.getItem('nle-owner-catf') || 'all'; } catch (_) {}
+    if (catF !== 'all' && catF !== 'none' && !owCats.cats.some(c => c.id === catF)) catF = 'all';
+    const catOf = f => owCats.map[f.key] || '';
+    const catCount = id => unpubList.filter(f => catOf(f) === id).length;
+    const catChip = (id, label, n, col) => `<button type="button" class="ow-cat-chip${catF === id ? ' on' : ''}" data-catf="${esc(id)}"${col ? ` style="--c:${esc(col)}"` : ''}>${label} <small>${n}</small></button>`;
+    const catBoxHtml = `<div class="owner-rules ow-cats">
+        <div class="ow-cats-hd"><h3>🗂️ หมวดของฉัน</h3><button type="button" class="btn small" id="owCatAdd">+ สร้างหมวด</button></div>
+        ${owCats.cats.length ? `<div class="ow-cat-chips">${catChip('all', 'ทั้งหมด', unpubList.length)}${owCats.cats.map(c => catChip(c.id, `${c.icon} ${esc(c.name)}`, catCount(c.id), c.color)).join('')}${catChip('none', 'ยังไม่จัดหมวด', catCount(''))}</div>`
+          : '<p class="muted" style="margin:4px 0 0;font-size:.9em">ยังไม่มีหมวด กด <b>+ สร้างหมวด</b> แล้วเลือกหมวดให้ฟีเจอร์แต่ละอันจากเมนูบนการ์ดได้เลย</p>'}
+        <details class="ow-cat-det" id="owCatDet"${_owCatOpen ? ' open' : ''}><summary>✏️ จัดการหมวด (ชื่อ · สี · ไอคอน)</summary>
+          <div class="ow-cat-rows">${owCats.cats.map(c => owCatRowHtml(c, false)).join('')}${owCatRowHtml({ color: OW_CAT_COLORS[owCats.cats.length % OW_CAT_COLORS.length], icon: OW_CAT_ICONS[0] }, true)}</div>
+          <div class="owner-bar" style="margin:10px 0 0"><button type="button" class="btn primary" id="owCatSave"${!signedInAsOwner ? ' disabled' : ''}>💾 บันทึกหมวด</button></div>
+        </details>
+      </div>`;
+    const catSel = f => owCats.cats.length && !isPublished(f.key) ? `<select class="ow-cat-sel" data-cat-key="${esc(f.key)}" aria-label="หมวด"${!signedInAsOwner ? ' disabled' : ''}><option value="">ไม่มีหมวด</option>${owCats.cats.map(c => `<option value="${esc(c.id)}"${catOf(f) === c.id ? ' selected' : ''}>${c.icon} ${esc(c.name)}</option>`).join('')}</select>` : '';
+    let unpubHtml;
+    if (!unpubList.length) unpubHtml = '<div class="owner-list"><p class="empty">ไม่มีฟีเจอร์ค้างอยู่ในรายการ Draft แล้ว 🎉</p></div>';
+    else if (!owCats.cats.length) unpubHtml = `<div class="owner-list">${owSorted(unpubList).map(itemHtml).join('')}</div>`;
+    else {
+      const groups = owCats.cats.map(c => ({ id: c.id, c })).concat([{ id: '', c: { name: 'ยังไม่จัดหมวด', icon: '', color: '' } }])
+        .filter(gr => catF === 'all' || (catF === 'none' ? gr.id === '' : gr.id === catF));
+      unpubHtml = groups.map(gr => {
+        const L = owSorted(unpubList.filter(f => catOf(f) === gr.id));
+        if (!L.length && catF === 'all') return '';
+        return `<h3 class="ow-cat-grp"${gr.c.color ? ` style="--c:${esc(gr.c.color)}"` : ''}>${gr.c.icon ? gr.c.icon + ' ' : ''}${esc(gr.c.name)} <small>${L.length}</small></h3>
+          <div class="owner-list">${L.length ? L.map(itemHtml).join('') : '<p class="empty">ยังไม่มีฟีเจอร์ในหมวดนี้</p>'}</div>`;
+      }).join('');
+    }
     view.innerHTML = `<div class="hero">
         <h1>👑 เมนูของเจ้าของ <small style="font-size:.5em;opacity:.65">Draft &amp; Publish</small></h1>
         <p>บัญชีเจ้าของ: <b>${OWNER_EMAIL}</b> · ยังไม่ Publish <b>${unpubList.length}</b> รายการ · Publish แล้ว <b>${pubList.length}</b> รายการ</p>
       </div>
       <div class="owner-bar">
         <button type="button" class="btn${_friendPreview ? ' primary' : ''}" id="owPreviewBtn">${_friendPreview ? '👑 กลับสู่มุมมองเจ้าของ' : '👁️ ทดลองดูมุมมองเพื่อน'}</button>
+      </div>
+      ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
+      ${needRules ? `<div class="owner-rules">
+        <h3>⚙️ ตั้งค่าสิทธิ์ Firestore ครั้งแรก (ทำครั้งเดียว 15 วินาที)</h3>
+        <p>เพื่อให้ปุ่ม <b>Publish ให้เพื่อนใช้เลย</b> อัปเดตให้เพื่อนทุกคนได้ทันที กรุณานำ Rules ด้านล่างไปวางใน Firebase Console → Firestore Database → Rules แล้วกด <b>Publish</b>:</p>
+        <pre><code>${esc(rulesCode)}</code></pre>
+        <div class="owner-bar"><button type="button" class="btn primary" id="owCopyRules">📋 คัดลอก Rules</button><a class="btn" href="https://console.firebase.google.com/project/jinjutananny84-6965c/firestore/rules" target="_blank" rel="noopener">🔗 เปิดหน้า Firebase Rules</a></div>
+      </div>` : ''}
+      <div class="mode-tabs ow-tabs" role="tablist">${OW_TABS.map(([k, t]) => `<button type="button" role="tab" class="btn small${owTab === k ? ' primary' : ''}" data-ow-tab="${k}" aria-selected="${owTab === k}">${t}${k === 'feat' ? ` <span class="ow-tab-n">${unpubList.length}</span>` : k === 'fb' && _owFbCache ? ` <span class="ow-tab-n">${_owFbCache.length}</span>` : ''}</button>`).join('')}</div>
+      <section class="ow-pane" data-pane="feat"${owTab === 'feat' ? '' : ' hidden'}>
+      <div class="owner-bar">
         ${unpubList.length ? `<button type="button" class="btn primary" id="owPubAll"${!signedInAsOwner ? ' disabled' : ''}>🚀 Publish ทั้งหมด (${unpubList.length})</button>` : ''}
         <button type="button" class="btn" id="owCopyList">📋 คัดลอกรายการ Unpublished</button>
       </div>
-      ${!signedInAsOwner ? `<div class="owner-notice">⚠️ ตอนนี้ยังไม่ได้ล็อกอิน Google ด้วย <b>${OWNER_EMAIL}</b> — กรุณาไปที่ <a href="#/sync">☁️ Sync</a> เพื่อล็อกอินก่อนกดปุ่ม Publish ให้เพื่อนครับ</div>` : ''}
-      <div class="owner-rules" style="margin-bottom:14px">
-        <h3>✨ Gemini API Key สำหรับตรวจคำตอบ MEQ (เก็บเฉพาะเครื่องนี้)</h3>
-        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">เก็บไว้เฉพาะใน <code>localStorage['nle.geminiKey']</code> ของเครื่องนี้เท่านั้น <b>ไม่ซิงค์ขึ้น Cloud / Firestore</b> — เมื่อตั้งค่าแล้ว ปุ่ม <b>"ให้ Gemini ตรวจ"</b> จะโผล่ในหน้าตรวจคำตอบของ <b>12 (Mock Test &amp; Write Drill)</b></p>
-        <div class="owner-bar" style="margin:0">
-          <input id="owMeqGemKey" type="password" placeholder="AIza..." value="${esc(window.MEQ_GEMINI ? window.MEQ_GEMINI.getKey() : '')}" style="flex:1;min-width:210px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px">
-          <button type="button" class="btn primary" id="owMeqGemSave">💾 บันทึก Key</button>
-          <button type="button" class="btn" id="owMeqGemDel">🗑️ ลบ Key</button>
-        </div>
+      ${catBoxHtml}
+      <div class="owner-sort">
+        <span>เรียงตามเวลาสร้าง:</span>
+        <button type="button" class="btn small${owSortNew ? ' primary' : ''}" data-ow-sort="new">ใหม่ → เก่า</button>
+        <button type="button" class="btn small${owSortNew ? '' : ' primary'}" data-ow-sort="old">เก่า → ใหม่</button>
       </div>
+      <h2 class="owner-group-h">🔒 ยังไม่ Publish <small>${unpubList.length} รายการ</small></h2>
+      ${unpubHtml}
+      <h2 class="owner-group-h is-pub">🌐 Publish แล้ว <small>${pubList.length} รายการ</small></h2>
+      <div class="owner-list">
+        ${pubList.length ? owSorted(pubList).map(itemHtml).join('') : '<p class="empty">ยังไม่มีฟีเจอร์ที่ Publish</p>'}
+      </div>
+      </section>
+      <section class="ow-pane" data-pane="fb"${owTab === 'fb' ? '' : ' hidden'}>
+      <div class="owner-rules" id="owFbBox" style="margin-bottom:14px">
+        <h3>💬 Feedback จากเพื่อน</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">มาจากหน้า 3 ของป๊อปอัป ลิงก์ "💬 ส่ง Feedback" ในเมนูข้าง และกล่องท้ายหน้า Guide · อ่าน/ลบได้เฉพาะบัญชีเจ้าของ</p>
+        <div class="owner-bar" style="margin:0">
+          <button type="button" class="btn primary" id="owFbLoad"${!signedInAsOwner ? ' disabled' : ''}>🔄 รีเฟรช feedback</button>
+          <button type="button" class="btn" id="owFbCsv">📋 คัดลอกเป็น CSV</button>
+        </div>
+        <div id="owFbList"></div>
+      </div>
+      </section>
+      <section class="ow-pane" data-pane="pop"${owTab === 'pop' ? '' : ' hidden'}>
       <div class="owner-rules ow-pop-hub" style="margin-bottom:14px">
         <h3>📣 ป๊อปอัปทั้งหมด</h3>
         <div class="mode-tabs ow-pop-tabs">${OW_POP_TABS.map(([k, t]) => { const n = owPops.filter(x => x.tab === k).length; return `<button type="button" class="btn small${owPopTab === k ? ' primary' : ''}" data-pop-tab="${k}">${t} (${n})</button>`; }).join('')}</div>
@@ -6718,34 +6840,27 @@
         </div>
       </div></details>
       </div>
-      <div class="owner-rules" id="owFbBox" style="margin-bottom:14px">
-        <h3>💬 Feedback จากเพื่อน</h3>
-        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">มาจากหน้า 3 ของป๊อปอัป และลิงก์ "💬 ส่ง Feedback" ในเมนูข้าง · อ่าน/ลบได้เฉพาะบัญชีเจ้าของ</p>
+      </section>
+      <section class="ow-pane" data-pane="users"${owTab === 'users' ? '' : ' hidden'}>
+      <div class="owner-bar"><button type="button" class="btn" id="onlineRefresh">🔄 รีเฟรช</button><a class="btn" href="#/online">👥 เปิดหน้าเต็ม</a></div>
+      <div id="onlineBody"><p class="loading">กำลังโหลด…</p></div>
+      </section>
+      <section class="ow-pane" data-pane="set"${owTab === 'set' ? '' : ' hidden'}>
+      <div class="owner-rules" style="margin-bottom:14px">
+        <h3>✨ Gemini API Key สำหรับตรวจคำตอบ MEQ (เก็บเฉพาะเครื่องนี้)</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">เก็บไว้เฉพาะใน <code>localStorage['nle.geminiKey']</code> ของเครื่องนี้เท่านั้น <b>ไม่ซิงค์ขึ้น Cloud / Firestore</b> — เมื่อตั้งค่าแล้ว ปุ่ม <b>"ให้ Gemini ตรวจ"</b> จะโผล่ในหน้าตรวจคำตอบของ <b>12 (Mock Test &amp; Write Drill)</b></p>
         <div class="owner-bar" style="margin:0">
-          <button type="button" class="btn primary" id="owFbLoad"${!signedInAsOwner ? ' disabled' : ''}>🔄 รีเฟรช feedback</button>
-          <button type="button" class="btn" id="owFbCsv">📋 คัดลอกเป็น CSV</button>
+          <input id="owMeqGemKey" type="password" placeholder="AIza..." value="${esc(window.MEQ_GEMINI ? window.MEQ_GEMINI.getKey() : '')}" style="flex:1;min-width:210px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px">
+          <button type="button" class="btn primary" id="owMeqGemSave">💾 บันทึก Key</button>
+          <button type="button" class="btn" id="owMeqGemDel">🗑️ ลบ Key</button>
         </div>
-        <div id="owFbList"></div>
       </div>
-      ${needRules ? `<div class="owner-rules">
-        <h3>⚙️ ตั้งค่าสิทธิ์ Firestore ครั้งแรก (ทำครั้งเดียว 15 วินาที)</h3>
-        <p>เพื่อให้ปุ่ม <b>Publish ให้เพื่อนใช้เลย</b> อัปเดตให้เพื่อนทุกคนได้ทันที กรุณานำ Rules ด้านล่างไปวางใน Firebase Console → Firestore Database → Rules แล้วกด <b>Publish</b>:</p>
-        <pre><code>${esc(rulesCode)}</code></pre>
-        <div class="owner-bar"><button type="button" class="btn primary" id="owCopyRules">📋 คัดลอก Rules</button><a class="btn" href="https://console.firebase.google.com/project/jinjutananny84-6965c/firestore/rules" target="_blank" rel="noopener">🔗 เปิดหน้า Firebase Rules</a></div>
-      </div>` : ''}
-      <div class="owner-sort">
-        <span>เรียงตามเวลาสร้าง:</span>
-        <button type="button" class="btn small${owSortNew ? ' primary' : ''}" data-ow-sort="new">ใหม่ → เก่า</button>
-        <button type="button" class="btn small${owSortNew ? '' : ' primary'}" data-ow-sort="old">เก่า → ใหม่</button>
+      <div class="owner-rules">
+        <h3>⚙️ Firestore Rules ชุดล่าสุด</h3>
+        <p style="margin:4px 0 10px;font-size:.9em;opacity:.85">ใช้เมื่อหน้าใดขึ้นเตือนว่า permission-denied · คัดลอกไปวางใน Firebase Console → Firestore → Rules แล้วกด Publish</p>
+        <div class="owner-bar" style="margin:0"><button type="button" class="btn primary" id="owCopyRulesSet">📋 คัดลอก Rules</button><a class="btn" href="https://console.firebase.google.com/project/jinjutananny84-6965c/firestore/rules" target="_blank" rel="noopener">🔗 เปิดหน้า Firebase Rules</a></div>
       </div>
-      <h2 class="owner-group-h">🔒 ยังไม่ Publish <small>${unpubList.length} รายการ</small></h2>
-      <div class="owner-list">
-        ${unpubList.length ? owSorted(unpubList).map(itemHtml).join('') : '<p class="empty">ไม่มีฟีเจอร์ค้างอยู่ในรายการ Draft แล้ว 🎉</p>'}
-      </div>
-      <h2 class="owner-group-h is-pub">🌐 Publish แล้ว <small>${pubList.length} รายการ</small></h2>
-      <div class="owner-list">
-        ${pubList.length ? owSorted(pubList).map(itemHtml).join('') : '<p class="empty">ยังไม่มีฟีเจอร์ที่ Publish</p>'}
-      </div>`;
+      </section>`;
     const owGemSave = $('#owMeqGemSave', view);
     if (owGemSave && window.MEQ_GEMINI) owGemSave.onclick = () => {
       const val = ($('#owMeqGemKey', view).value || '').trim();
@@ -6816,7 +6931,7 @@
       fbList.innerHTML = `<p class="ow-fb-sum">ทั้งหมด <b>${fbRows.length}</b> รายการ · ดาวเฉลี่ย <b>${avg}</b> (${rated.length} คนให้ดาว)</p>` + fbRows.map(r => `<div class="ow-fb-item">
           <div class="ow-fb-hd"><span class="ow-fb-stars">${r.rating ? '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) : 'ไม่ได้ให้ดาว'}</span>
             <span>${esc(r.name || r.email || 'ไม่ระบุชื่อ')}${r.email && r.name ? ' · ' + esc(r.email) : ''}</span>
-            <span>${r.at ? new Date(r.at).toLocaleString('th-TH') : ''} · ${esc(r.src || '')}</span>
+            <span>${r.at ? new Date(r.at).toLocaleString('th-TH') : ''} · ${esc(({ guide: 'หน้า Guide', menu: 'เมนูข้าง', 'launch-plo12': 'ป๊อปอัป PLO 12' })[r.src] || r.src || '')}</span>
             <button type="button" class="btn small" data-fb-del="${esc(r.id)}">🗑️</button></div>
           ${r.liked ? `<p><b>ชอบ:</b> ${esc(r.liked)}</p>` : ''}${r.improve ? `<p><b>อยากให้ปรับ:</b> ${esc(r.improve)}</p>` : ''}${r.ideas ? `<p><b>อยากได้เพิ่ม:</b> ${esc(r.ideas)}</p>` : ''}
         </div>`).join('');
@@ -6830,7 +6945,7 @@
     if (fbLoad) fbLoad.onclick = async () => {
       fbLoad.disabled = true;
       if (fbList && !_owFbCache) fbList.innerHTML = '<p>กำลังโหลด…</p>';
-      try { fbRows = await window.NLE_SYNC.listFeedback(); _owFbCache = fbRows; fbDraw(); }
+      try { fbRows = await window.NLE_SYNC.listFeedback(); _owFbCache = fbRows; fbDraw(); const tb = view.querySelector('[data-ow-tab="fb"]'); if (tb) { let n = tb.querySelector('.ow-tab-n'); if (!n) { n = document.createElement('span'); n.className = 'ow-tab-n'; tb.append(' ', n); } n.textContent = fbRows.length; } }
       catch (e) {
         const denied = e && (e.code === 'permission-denied' || /permission/i.test(e.message || ''));
         if (fbList) fbList.innerHTML = denied
@@ -6851,6 +6966,63 @@
       const csv = ['at,rating,name,email,liked,improve,ideas,src'].concat(fbRows.map(r => [r.at ? new Date(r.at).toISOString() : '', r.rating, r.name, r.email, r.liked, r.improve, r.ideas, r.src].map(q).join(','))).join('\n');
       navigator.clipboard.writeText(csv).then(() => toast('📋 คัดลอก CSV แล้ว (วางใน Google Sheets ได้)'));
     };
+    view.querySelectorAll('[data-ow-tab]').forEach(b => b.onclick = () => {
+      const t = b.dataset.owTab;
+      try { localStorage.setItem('nle-owner-tab', t); } catch (_) {}
+      view.querySelectorAll('[data-ow-tab]').forEach(x => { const on = x === b; x.classList.toggle('primary', on); x.setAttribute('aria-selected', on); });
+      view.querySelectorAll('.ow-pane').forEach(p => { p.hidden = p.dataset.pane !== t; });
+      if (t === 'users') owStartUsers();
+    });
+    const owStartUsers = () => {
+      const rb = $('#onlineRefresh', view); if (rb) rb.onclick = () => loadOnline(true);
+      if (!signedInAsOwner) { const ob = $('#onlineBody', view); if (ob) ob.innerHTML = '<p class="muted">ล็อกอินด้วยบัญชีเจ้าของก่อนเพื่อดูคนใช้งาน</p>'; return; }
+      startOnlineWatch(st.user.uid);
+    };
+    if (owTab === 'users') owStartUsers();
+    const cpRulesSet = $('#owCopyRulesSet', view);
+    if (cpRulesSet) cpRulesSet.onclick = () => navigator.clipboard.writeText(FIRESTORE_RULES).then(() => toast('📋 คัดลอก Firestore Rules แล้ว'));
+    // 🗂️ หมวด
+    view.querySelectorAll('[data-catf]').forEach(b => b.onclick = () => { try { localStorage.setItem('nle-owner-catf', b.dataset.catf); } catch (_) {} vOwner(); });
+    const catDet = $('#owCatDet', view);
+    if (catDet) catDet.addEventListener('toggle', () => { _owCatOpen = catDet.open; });
+    const catAdd = $('#owCatAdd', view);
+    if (catAdd) catAdd.onclick = () => { if (!catDet) return; catDet.open = true; _owCatOpen = true; const inp = catDet.querySelector('.ow-cat-row.is-new [data-cat-name]'); if (inp) inp.focus(); };
+    view.querySelectorAll('.ow-cat-row').forEach(row => row.querySelectorAll('[data-sw]').forEach(sw => sw.onclick = () => {
+      row.dataset.color = sw.dataset.sw; row.style.setProperty('--c', sw.dataset.sw);
+      row.querySelectorAll('[data-sw]').forEach(x => x.classList.toggle('on', x === sw));
+    }));
+    const catSave = $('#owCatSave', view);
+    if (catSave) catSave.onclick = async () => {
+      const next = { cats: [], map: Object.assign({}, owCats.map) };
+      view.querySelectorAll('.ow-cat-row').forEach(row => {
+        const name = (row.querySelector('[data-cat-name]').value || '').trim().slice(0, 60);
+        const icon = row.querySelector('[data-cat-ic]').value;
+        const color = row.dataset.color;
+        if (row.dataset.catRow === '__new') {
+          if (name) next.cats.push({ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, icon, color });
+        } else next.cats.push({ id: row.dataset.catRow, name: name || 'ไม่มีชื่อ', icon, color });
+      });
+      catSave.disabled = true;
+      try { await owCatsSave(next); toast('💾 บันทึกหมวดแล้ว'); vOwner(); }
+      catch (e) { catSave.disabled = false; handlePublishErr(e); }
+    };
+    view.querySelectorAll('[data-cat-del]').forEach(b => b.onclick = async () => {
+      const c = owCats.cats.find(x => x.id === b.dataset.catDel);
+      if (!c) return;
+      const n = catCount(c.id);
+      if (!confirm(`ลบหมวด "${c.name}"?${n ? ` (ฟีเจอร์ ${n} อันในหมวดนี้จะกลับไปเป็น "ยังไม่จัดหมวด")` : ''}`)) return;
+      const next = { cats: owCats.cats.filter(x => x.id !== c.id), map: {} };
+      Object.keys(owCats.map).forEach(k => { if (owCats.map[k] !== c.id) next.map[k] = owCats.map[k]; });
+      try { await owCatsSave(next); toast('🗑️ ลบหมวดแล้ว'); vOwner(); }
+      catch (e) { handlePublishErr(e); }
+    });
+    view.querySelectorAll('[data-cat-key]').forEach(sel => sel.onchange = async () => {
+      const next = { cats: owCats.cats, map: Object.assign({}, owCats.map) };
+      if (sel.value) next.map[sel.dataset.catKey] = sel.value; else delete next.map[sel.dataset.catKey];
+      sel.disabled = true;
+      try { await owCatsSave(next); vOwner(); }
+      catch (e) { handlePublishErr(e); }
+    });
     const pvBtn = $('#owPreviewBtn', view);
     if (pvBtn) pvBtn.onclick = () => { _friendPreview = !_friendPreview; notifyOwnerUI(); vOwner(); };
     const cpRules = $('#owCopyRules', view);
@@ -7383,7 +7555,7 @@
         const cur = location.hash.replace(/^#\/?/, '').split('?')[0];
         if (k === 'siteGuide' && cur === 'guide' && !window.__SITE_GUIDE_EDITING) vGuide();
         if (k === 'meqGuide' && /guide/.test(cur) && !window.__MEQ_GUIDE_EDITING) { try { delete (window.__MEQ_DATA_CACHE || {}).guide; } catch (_) {} route(); }
-        if (INDEX && cur === 'owner' && !document.querySelector('#owPloBox textarea:focus, #owPloBox input:focus')) vOwner();
+        if (INDEX && cur === 'owner' && !document.querySelector('#owPloBox textarea:focus, #owPloBox input:focus, .ow-cats input:focus, .ow-cats select:focus')) vOwner();
       },
       onFlagsChange: () => {
         notifyOwnerUI();
