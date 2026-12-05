@@ -30,11 +30,26 @@
 
   /* ---------- data ---------- */
   let INDEX = null;
+  let COURSES = [];
   const CH = {};
+  /* ---------- 📚 วิชา (courses ใน chapters.json) ----------
+     แต่ละบทมี course: '<id>' · วิชาแชร์เพื่อนหรือไม่ = flag 'courseShare:<id>' ใน appConfig/flags (ตั้งจากหน้า Owner) ถ้าไม่เคยตั้ง ใช้ share ใน chapters.json */
+  function courseOf(c) { return (c && c.course) || (COURSES[0] && COURSES[0].id) || ''; }
+  function courseById(id) { return COURSES.find(x => x.id === id); }
+  function courseShared(id) {
+    const pub = window.NLE_SYNC && window.NLE_SYNC.getPublishedFlags ? window.NLE_SYNC.getPublishedFlags() : {};
+    const k = 'courseShare:' + id;
+    if (Object.prototype.hasOwnProperty.call(pub, k)) return !!pub[k];
+    const co = courseById(id); return !co || co.share !== false;
+  }
+  function courseVisible(id) { return courseShared(id) || (isOwner() && !_friendPreview); }
   async function loadIndex() {
     if (INDEX) return INDEX;
     const r = await fetch('data/chapters.json', { cache: 'no-cache' });
-    INDEX = (await r.json()).chapters;
+    const j = await r.json();
+    INDEX = j.chapters; COURSES = j.courses || [];
+    // 📚 บทในวิชาที่ยังไม่แชร์ → เพื่อนเห็นเป็น "ไม่พร้อม" ทุกหน้า (Quiz, Stats, Review ฯลฯ) · เจ้าของเห็นปกติ
+    INDEX.forEach(c => { const r0 = !!c.ready; Object.defineProperty(c, 'ready', { get: () => r0 && courseVisible(courseOf(c)), configurable: true, enumerable: true }); });
     INDEX.sort((a, b) => chNum(a.id) - chNum(b.id) || a.id.localeCompare(b.id));   // เรียงตามเลขบท B3 < B4 < … < B10 อัตโนมัติ
     return INDEX;
   }
@@ -3510,7 +3525,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v232</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v233</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3834,28 +3849,75 @@
     $('#gEdit', bar).onclick = startEdit;
   }
 
+  function chTileHTML(c) {
+    const ch = CH[c.id];
+    if (!c.ready) return `<div class="tile soon ${grpCls(c)}"><h3>${esc(c.title)}</h3><p>${esc(c.desc || 'เร็ว ๆ นี้')}</p></div>`;
+    const p = chProgress(ch);
+    const rt = readToday(c.id);
+    const lh = lastOf(c.id); const lm = lh && lh.match(/\/(\d+)$/);
+    const todayLine = `<div class="today-line"><b>Today</b> ${rt.done} boxes read · ${Math.round(rt.done * 100 / p.n)}% of chapter${rt.seen > rt.done ? ` · ${rt.seen - rt.done} in progress` : ''}<i style="width:${Math.round(rt.done * 100 / p.n)}%"></i></div>`;
+    return `<div class="tile ${grpCls(c)}${rt.done ? ' read-today' : ''}">
+      <a class="tile-main" href="#/${c.id}">${homeCoverVisual(c, ch, p)}<div class="tile-txt"><h3>${esc(c.title)}</h3><p>${esc(c.desc || '')}</p></div></a>
+      <div class="tile-acts"><a class="btn small primary" href="${lh || '#/' + c.id + '/' + (ch.sections[0] ? ch.sections[0].no : 1)}">${lm ? `📖 อ่านต่อ กล่อง ${lm[1]}` : '📖 เริ่มอ่าน'}</a><a class="btn small" href="#/quiz?ch=${c.id}">📝 Quiz</a>${rt.done ? `<span class="tile-today">วันนี้ ${rt.done} กล่อง</span>` : ''}</div>
+      <details class="tile-more"><summary>สถิติ</summary>${todayLine}${lvBar(p, true)}<div class="bar-label">ประเมินแล้ว ${p.d}/${p.n} หัวข้อ · มั่นใจ ${p.c[4]} หัวข้อ · ข้อสอบ ${Object.keys(ch.exams).length} ข้อ</div>${lvLegend(p)}</details></div>`;
+  }
+  // บทหลักก่อน แล้วตามด้วยกลุ่มพิเศษ (chapters.json → group) เช่น คลิปติวอาจารย์
+  function chGroupsHTML(list) {
+    const groups = [...new Set(list.map(c => c.group || ''))];
+    return groups.map(g => {
+      const l = list.filter(c => (c.group || '') === g);
+      if (uiStyle() === 'monument') return mvCastleGroupHTML(g || '📘 สรุปบท A3', l, !!g);
+      return `<h2 class="grid-h ${g ? 'g-clip' : 'g-main'}">${esc(g || '📘 สรุปบท A3')}</h2><div class="grid">${l.map(chTileHTML).join('')}</div>`;
+    }).join('');
+  }
+  /* ---------- 📚 courseShelf: Home ชั้นหนังสือ (วิชาละ 1 แถว พับ/กางได้) + หน้าวิชา #/course/<id> ---------- */
+  function courseStats(list) {
+    let d = 0, n = 0;
+    list.forEach(c => { const ch = c.ready && CH[c.id]; if (ch) { const p = chProgress(ch); d += p.d; n += p.n; } });
+    return { d, n, pct: n ? Math.round(d * 100 / n) : 0 };
+  }
+  function courseToolsHTML(co) {
+    const tl = (co.tools || []).filter(t => !t.flag || draftOn(t.flag));
+    return tl.length ? `<div class="course-tools">${tl.map(t => `<a class="btn small" href="${esc(t.href)}">${esc(t.label)}</a>`).join('')}</div>` : '';
+  }
+  function courseShelfHTML() {
+    const open = S.shelfOpen || {};
+    const rows = COURSES.filter(co => courseVisible(co.id)).map((co, i) => {
+      const list = INDEX.filter(c => courseOf(c) === co.id);
+      const st = courseStats(list);
+      const isOpen = Object.prototype.hasOwnProperty.call(open, co.id) ? !!open[co.id] : i === 0;
+      const lock = courseShared(co.id) ? '' : '<span class="shelf-lock">🔒 เห็นคนเดียว</span>';
+      return `<details class="shelf-row" data-course="${esc(co.id)}"${isOpen ? ' open' : ''}>
+        <summary><span class="shelf-spine"></span><span class="shelf-t"><b>${esc(co.title)}</b><small>${list.length} บท · พิชิตแล้ว ${st.pct}%</small></span>${lock}<a class="btn small shelf-open" href="#/course/${esc(co.id)}">📖 เปิดเล่ม</a></summary>
+        <div class="shelf-body">${co.desc ? `<p class="shelf-desc">${esc(co.desc)}</p>` : ''}${courseToolsHTML(co)}${chGroupsHTML(list)}</div>
+      </details>`;
+    }).join('');
+    return `<section class="course-shelf"><div class="shelf-hd"><h2>📚 ชั้นหนังสือ</h2><small>กดชื่อวิชาเพื่อพับ/กาง · กด เปิดเล่ม เพื่อดูหน้าวิชา</small></div>${rows || '<p class="empty">ยังไม่มีวิชา</p>'}</section>`;
+  }
+  function bindCourseShelf(root) {
+    root.querySelectorAll('details.shelf-row').forEach(d => {
+      d.addEventListener('toggle', () => { S.shelfOpen = Object.assign({}, S.shelfOpen, { [d.dataset.course]: d.open }); save(); });
+      const a = d.querySelector('.shelf-open');
+      if (a) a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); location.hash = a.getAttribute('href'); });
+    });
+  }
+  async function vCourse(id) {
+    await loadAll();
+    renderSidebar();
+    const co = courseById(id);
+    if (!co || !courseVisible(id)) { location.hash = '#/'; return; }
+    const list = INDEX.filter(c => courseOf(c) === id);
+    const st = courseStats(list);
+    document.title = co.title + ' — nannie compre website';
+    view.innerHTML = `<div class="hero course-hero"><a class="btn small" href="#/">↩ ชั้นหนังสือ</a><h1>📘 ${esc(co.title)}</h1>${co.desc ? `<p>${esc(co.desc)}</p>` : ''}
+      <div class="today-chips"><span>📖 <b>${list.length}</b> บท</span><span>🎯 พิชิตแล้ว <b>${st.pct}%</b> (${st.d}/${st.n} หัวข้อ)</span>${courseShared(id) ? '' : '<span>🔒 เห็นคนเดียว</span>'}</div></div>
+      ${courseToolsHTML(co)}${chGroupsHTML(list)}`;
+  }
   async function vHome() {
     await loadAll();
     renderSidebar();
-    const tile = c => {
-      const ch = CH[c.id];
-      if (!c.ready) return `<div class="tile soon ${grpCls(c)}"><h3>${esc(c.title)}</h3><p>${esc(c.desc || 'เร็ว ๆ นี้')}</p></div>`;
-      const p = chProgress(ch);
-      const rt = readToday(c.id);
-      const lh = lastOf(c.id); const lm = lh && lh.match(/\/(\d+)$/);
-      const todayLine = `<div class="today-line"><b>Today</b> ${rt.done} boxes read · ${Math.round(rt.done * 100 / p.n)}% of chapter${rt.seen > rt.done ? ` · ${rt.seen - rt.done} in progress` : ''}<i style="width:${Math.round(rt.done * 100 / p.n)}%"></i></div>`;
-      return `<div class="tile ${grpCls(c)}${rt.done ? ' read-today' : ''}">
-        <a class="tile-main" href="#/${c.id}">${homeCoverVisual(c, ch, p)}<div class="tile-txt"><h3>${esc(c.title)}</h3><p>${esc(c.desc || '')}</p></div></a>
-        <div class="tile-acts"><a class="btn small primary" href="${lh || '#/' + c.id + '/' + (ch.sections[0] ? ch.sections[0].no : 1)}">${lm ? `📖 อ่านต่อ กล่อง ${lm[1]}` : '📖 เริ่มอ่าน'}</a><a class="btn small" href="#/quiz?ch=${c.id}">📝 Quiz</a>${rt.done ? `<span class="tile-today">วันนี้ ${rt.done} กล่อง</span>` : ''}</div>
-        <details class="tile-more"><summary>สถิติ</summary>${todayLine}${lvBar(p, true)}<div class="bar-label">ประเมินแล้ว ${p.d}/${p.n} หัวข้อ · มั่นใจ ${p.c[4]} หัวข้อ · ข้อสอบ ${Object.keys(ch.exams).length} ข้อ</div>${lvLegend(p)}</details></div>`;
-    };
-    // บทหลักก่อน แล้วตามด้วยกลุ่มพิเศษ (chapters.json → group) เช่น คลิปติวอาจารย์
-    const groups = [...new Set(INDEX.map(c => c.group || ''))];
-    const tiles = groups.map(g => {
-      const list = INDEX.filter(c => (c.group || '') === g);
-      if (uiStyle() === 'monument') return mvCastleGroupHTML(g || '📘 สรุปบท A3', list, !!g);
-      return `<h2 class="grid-h ${g ? 'g-clip' : 'g-main'}">${esc(g || '📘 สรุปบท A3')}</h2><div class="grid">${list.map(tile).join('')}</div>`;
-    }).join('');
+    const shelfOn = draftOn('courseShelf');
+    const tiles = shelfOn ? courseShelfHTML() : chGroupsHTML(INDEX.filter(c => courseVisible(courseOf(c))));
     const lr = S.lastRead && S.lastRead.h.match(/^#\/([^/]+)\/(\d+)$/);
     const lrSec = lr && CH[lr[1]] && CH[lr[1]].sections.find(x => x.no === +lr[2]);
     const rtAll = readToday(); const rvDone = S.revDone && S.revDone.d === today() ? S.revDone.n : 0;
@@ -3879,7 +3941,8 @@
       readTodayDone: rtAll.done,
       streakDays: streak(),
       dbKnown: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length
-    }) : `<section class="dash"><div class="dash-h"><h2>วันนี้ควรทำอะไร</h2>${chips}</div>${planHTML()}<div class="dash-grid">${acts}</div></section>`;
+    }) : shelfOn ? `<section class="dash dash-compact"><div class="dash-h"><h2>วันนี้</h2>${chips}</div><div class="dash-grid">${acts}</div></section>`
+      : `<section class="dash"><div class="dash-h"><h2>วันนี้ควรทำอะไร</h2>${chips}</div>${planHTML()}<div class="dash-grid">${acts}</div></section>`;
     const useHomeFarm = draftOn('skyGardenDrugFarm') || draftOn('haydayDrugFarm');
     const useHomeGarden = !HIDE_CHAPTER_TREES && draftOn('chapterTreeGarden');
     const homeFarmHtml = useHomeFarm ? hdFarmCardHTML({ mode: 'home' }) : '';
@@ -3917,7 +3980,7 @@
       homeSanctuaryBlock = homeFarmBlock + homePokedrugMapHtml + homeDoctorTowerHtml;
     }
     const lastChId = lr ? lr[1] : '';
-    const homeQuickRibbon = useHomeHub ? (() => {
+    const homeQuickRibbon = useHomeHub && !shelfOn ? (() => {
       const pillFor = c => {
         const ch = CH[c.id];
         const th = mvThemeOf(c.id);
@@ -3942,8 +4005,8 @@
         ${clipList.length ? `<div class="hqr-row hqr-row-clip">${clipList.map(pillFor).join('')}</div>` : ''}
       </nav>`;
     })() : '';
-    view.innerHTML = `${heroHtml}${dashBlock}${homeSanctuaryBlock}${homeQuickRibbon}
-    <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${tiles}
+    view.innerHTML = `${heroHtml}${dashBlock}${shelfOn ? tiles : ''}${homeSanctuaryBlock}${homeQuickRibbon}
+    <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${shelfOn ? '' : tiles}
     <details class="panel legend-panel"><summary>สัญลักษณ์ในเนื้อหา</summary><div class="card think" style="margin:8px 0"><div class="lbl">🤔 หยุดคิดก่อน</div>คำถามสั้นให้ลองตอบในใจก่อนกดดูเฉลย</div><div class="card trap" style="margin:8px 0"><div class="lbl">⚠️ กับดักข้อสอบ</div>จุดที่ข้อสอบชอบหลอก</div><div class="card note" style="margin:8px 0"><div class="lbl">📌 อาจารย์เน้น</div>สิ่งที่อาจารย์ติวย้ำ</div><div class="card hint" style="margin:8px 0"><div class="lbl">🎯 อาจารย์บอกข้อสอบ</div>ข้อที่อาจารย์ผู้ออกข้อสอบยกมาหรือบอกว่าออก กด ▶ เวลา เพื่อเปิดคลิปตรงจุดนั้น</div><p style="margin:8px 0 0"><span class="tag e">ออกสอบ</span> <span class="tag s">เสริม</span> นอกคลิป <span class="tag x">ข้ามบท</span></p><div class="content legend-row"><span><b>คำสำคัญ</b> ไฮไลต์เหลือง</span><span class="hl-exam" style="display:inline-block;background:var(--hl-exam);border-left:3px solid var(--exam);padding:0 8px">ประโยคที่เคยออกสอบ</span><span><mark class="user-hl c-y">ไฮไลต์</mark> <mark class="user-hl c-g">ของ</mark> <mark class="user-hl c-b">ฉัน</mark> <mark class="user-hl c-p">มี</mark> <mark class="user-hl c-v">6</mark> <mark class="user-hl c-r">สี</mark> เลือกข้อความเอง</span></div><p class="bar-label">ปิดไฮไลต์อัตโนมัติได้ที่เมนูด้านข้าง</p></details>`;
     if (useHomeHub) {
       const hub = $('#homeSanctuaryHub', view);
@@ -3978,6 +4041,7 @@
         }
       }
     }
+    if (shelfOn) bindCourseShelf(view);
     if (useHomeFarm) bindHdFarmClicks(view);
     if (useHomeGarden) bindHomeTreeGarden(view, lr ? lr[1] : '');
     if (useHomePokedrugMap) {
@@ -5659,6 +5723,7 @@
       if (parts[0] === 'keywords') return vKeywords();
       if (parts[0] === 'survival') { if (!draftOn('survivalMode')) { location.hash = '#/'; return; } return vSurvival(params); }
       if (parts[0] === 'review') return vReview();
+      if (parts[0] === 'course') { if (!draftOn('courseShelf')) { location.hash = '#/'; return; } return vCourse(parts[1] || ''); }
       if (parts[0] === 'drill') return vDrill(params);
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
       if (parts[0] === 'pharmamon' || parts[0] === 'pokedrug') {
@@ -5932,6 +5997,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /feedback/{fbId} {\n      allow create: if request.resource.data.keys().hasOnly(['rating', 'liked', 'improve', 'ideas', 'src', 'ver', 'at', 'uid', 'name', 'email'])\n        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5\n        && request.resource.data.liked is string && request.resource.data.liked.size() <= 2000\n        && request.resource.data.improve is string && request.resource.data.improve.size() <= 2000\n        && request.resource.data.ideas is string && request.resource.data.ideas.size() <= 2000\n        && request.resource.data.src is string && request.resource.data.src.size() <= 40\n        && request.resource.data.ver is string && request.resource.data.ver.size() <= 40\n        && request.resource.data.at == request.time\n        && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));\n      allow read, delete: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'courseShelf',
+      title: 'Home ชั้นหนังสือ แยกตามวิชา + หน้าวิชา (เตรียมเพิ่มเนื้อหาวิชาอื่น)',
+      area: 'หน้า Home (#/) + หน้าวิชาใหม่ (#/course/<id>) + Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'Home เปลี่ยนเป็นชั้นหนังสือ วิชาละ 1 แถว พับ/กางได้ (จำสถานะ) · แผงวันนี้ย่อเหลือแถบเล็ก · กดเปิดเล่มเข้าหน้าวิชาที่มีเครื่องมือของวิชานั้น · Survival, 12, Mock แยกปี ย้ายเข้าเล่ม NLE Step 1 และซ่อนปุ่ม Compre บน Topbar · ตั้งแชร์/ไม่แชร์รายวิชาได้ที่แท็บ วิชา ในหน้า Owner',
+      added: 'v233'
+    },
     {
       key: 'guideFeedback',
       title: 'กล่องส่ง Feedback ท้ายหน้าคู่มือ (Guide)',
@@ -6416,6 +6488,7 @@
       g.items.forEach(([sel, f]) => { const el = $(sel); if (el && v2) el.hidden = true; });
       const gb = $('#' + k + 'Btn'); if (gb) gb.hidden = !v2 || !on.length;
     });
+    if (draftOn('courseShelf')) ['#compreBtn', '#survivalBtn', '#meqTrailBtn'].forEach(sel => { const el = $(sel); if (el) el.hidden = true; });
     if (!v2) closeNavPop();
     syncNavSubTabs();
   }
@@ -6637,7 +6710,7 @@
   }
 
   var _owPloOpen = false, _owFbCache = null, _owFbAt = 0, _owCatOpen = false;
-  const OW_TABS = [['feat', '🗂️ ฟีเจอร์'], ['fb', '💬 Feedback'], ['pop', '📣 ป๊อปอัป'], ['users', '👥 คนใช้งาน'], ['set', '⚙️ ตั้งค่า']];
+  const OW_TABS = [['feat', '🗂️ ฟีเจอร์'], ['fb', '💬 Feedback'], ['pop', '📣 ป๊อปอัป'], ['users', '👥 คนใช้งาน'], ['course', '📚 วิชา'], ['set', '⚙️ ตั้งค่า']];
   // 🗂️ หมวดของฟีเจอร์ที่ยังไม่ Publish (เจ้าของสร้างเอง) → appConfig/ownerCats { cats: [{id,name,color,icon}], map: {featureKey: catId} }
   const OW_CAT_COLORS = ['#2b7a78', '#df6f87', '#de9e3b', '#5b6bd6', '#8a5cc2', '#3a9d5d', '#c2563a', '#6b6f7c'];
   const OW_CAT_ICONS = ['🗂', '📖', '🦠', '💊', '🧠', '🦴', '🩺', '🧬', '🎯', '🎨', '🧰', '💡', '🔥', '📌', '📚', '✨', '🚀', '🏷'];
@@ -6844,6 +6917,11 @@
       <section class="ow-pane" data-pane="users"${owTab === 'users' ? '' : ' hidden'}>
       <div class="owner-bar"><button type="button" class="btn" id="onlineRefresh">🔄 รีเฟรช</button><a class="btn" href="#/online">👥 เปิดหน้าเต็ม</a></div>
       <div id="onlineBody"><p class="loading">กำลังโหลด…</p></div>
+      </section>
+      <section class="ow-pane" data-pane="course"${owTab === 'course' ? '' : ' hidden'}>
+      <div class="owner-rules"><h3>📚 แชร์วิชาให้เพื่อน</h3><p style="margin:4px 0 10px;font-size:.9em;opacity:.85">วิชาที่ไม่แชร์ เพื่อนจะไม่เห็นบทของวิชานั้นทุกหน้า (Home, Quiz, Review, Stats) · เพิ่มวิชาใหม่ที่ <code>courses</code> ใน <code>data/chapters.json</code></p>
+      ${COURSES.map(co => { const sh = courseShared(co.id); const n = INDEX.filter(c => courseOf(c) === co.id).length; return `<div class="owner-item ${sh ? 'is-pub' : 'is-draft'}"><div class="owner-item-hd"><div class="owner-item-title"><span class="owner-badge ${sh ? 'pub' : 'draft'}">${sh ? '🌐 แชร์เพื่อนอยู่' : '🔒 เห็นคนเดียว'}</span><h3>${esc(co.title)}</h3></div><div class="owner-item-act"><button type="button" class="btn ${sh ? '' : 'primary'}" data-course-share="${esc(co.id)}" data-next="${sh ? '0' : '1'}"${!signedInAsOwner ? ' disabled' : ''}>${sh ? '🔒 เลิกแชร์' : '🌐 แชร์ให้เพื่อน'}</button></div></div><div class="owner-meta"><span>📖 ${n} บท</span><code>${esc(co.id)}</code></div></div>`; }).join('') || '<p class="muted">ยังไม่มีวิชา</p>'}
+      </div>
       </section>
       <section class="ow-pane" data-pane="set"${owTab === 'set' ? '' : ' hidden'}>
       <div class="owner-rules" style="margin-bottom:14px">
@@ -7052,6 +7130,17 @@
         vOwner();
       } catch (e) { handlePublishErr(e); }
     };
+    view.querySelectorAll('[data-course-share]').forEach(btn => {
+      btn.onclick = async () => {
+        const next = btn.dataset.next === '1';
+        btn.disabled = true;
+        try {
+          await window.NLE_SYNC.setPublishedFlag('courseShare:' + btn.dataset.courseShare, next);
+          toast(next ? '🌐 แชร์วิชานี้ให้เพื่อนแล้ว' : '🔒 วิชานี้เห็นคนเดียวแล้ว');
+          vOwner();
+        } catch (e) { handlePublishErr(e); }
+      };
+    });
     view.querySelectorAll('[data-pub-key]').forEach(btn => {
       btn.onclick = async () => {
         const key = btn.dataset.pubKey;

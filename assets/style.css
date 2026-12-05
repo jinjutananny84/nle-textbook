@@ -2415,3 +2415,26 @@ body.focus .ctm-outfit-pop { left: 14px; }
 .guide-fb .pl-q textarea{background:var(--bg);border-color:var(--line)}
 .guide-fb-act{margin-top:12px}
 .guide-fb-done{margin:6px 0 0;font-weight:600;color:var(--ok)}
+
+/* 📚 courseShelf: Home ชั้นหนังสือ + หน้าวิชา */
+.dash-compact{padding:10px 14px 12px}
+.dash-compact .dash-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.course-shelf{margin:18px 0 6px}
+.shelf-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px}
+.shelf-hd h2{margin:0;font-size:1.15em;color:var(--g)}
+.shelf-hd small{opacity:.7}
+.shelf-row{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 12px;overflow:hidden}
+.shelf-row>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+.shelf-row>summary::-webkit-details-marker{display:none}
+.shelf-row>summary::after{content:"▾";margin-left:4px;opacity:.6;transition:transform .2s}
+.shelf-row:not([open])>summary::after{transform:rotate(-90deg)}
+.shelf-spine{width:8px;align-self:stretch;min-height:36px;border-radius:4px;background:var(--g)}
+.shelf-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.shelf-t b{font-size:1.05em}
+.shelf-t small{opacity:.72}
+.shelf-lock{font-size:.82em;padding:2px 8px;border-radius:99px;background:var(--surface2);white-space:nowrap}
+.shelf-body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.shelf-desc{margin:10px 0 0;opacity:.8;font-size:.92em}
+.course-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.course-hero .btn{margin-bottom:6px}
+@media (max-width:600px){.shelf-row>summary{gap:8px;padding:10px}.shelf-open{padding:6px 9px}}
