@@ -675,8 +675,8 @@
       <circle cx="0" cy="-14.1" r="1.8" fill="#fff4e4"/>
       <polygon points="-2.6,-15.2 2.6,-15.2 -0.6,-21.6" fill="${accent}"/>`;
   }
-  function mvGrandCitadelHTML(bkWarn) {
-    const ready = INDEX.filter(c => c.ready && CH[c.id]).slice().sort((a, b) => {
+  function mvGrandCitadelHTML(bkWarn, onlyCourse = '') {
+    const ready = INDEX.filter(c => c.ready && CH[c.id] && (!onlyCourse || courseOf(c) === onlyCourse)).slice().sort((a, b) => {
       const ga = a.group ? 1 : 0, gb = b.group ? 1 : 0;
       if (ga !== gb) return ga - gb;
       return chNum(a.id) - chNum(b.id) || (a.id < b.id ? -1 : 1);
@@ -3563,7 +3563,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v234</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v235</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3947,9 +3947,26 @@
     const list = INDEX.filter(c => courseOf(c) === id);
     const st = courseStats(list);
     document.title = co.title + ' — nannie compre website';
+    // กราฟิกเฉพาะวิชา (co.art) · 'compre' = แผนภาพปราสาทรวม + 3 เกาะ ที่เคยอยู่หน้า Home
+    let artHtml = '';
+    if (co.art === 'compre') {
+      if (uiStyle() === 'monument') artHtml += mvGrandCitadelHTML('', id);
+      if (draftOn('homeFloatingIslands')) {
+        const lr = S.lastRead && S.lastRead.h.match(/^#\/([^/]+)\/(\d+)$/);
+        const lrSec = lr && courseOf(INDEX.find(c => c.id === lr[1])) === id && CH[lr[1]] && CH[lr[1]].sections.find(x => x.no === +lr[2]);
+        artHtml += mvHomeIslandsHTML({
+          lrHref: lrSec ? S.lastRead.h : ('#/' + (list.find(c => c.ready) || {}).id),
+          lrSub: lrSec ? `${chTitle(lr[1])} · กล่อง ${lrSec.no}` : 'เริ่มอ่านบทแรก',
+          nWrong: Object.keys(S.wrong || {}).length, due: dueItems().length,
+          rvDone: S.revDone && S.revDone.d === today() ? S.revDone.n : 0, wk: weakestBox(),
+          readTodayDone: readToday().done, streakDays: streak(),
+          dbKnown: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length
+        });
+      }
+    }
     view.innerHTML = `<div class="hero course-hero"><a class="btn small" href="#/">↩ ชั้นหนังสือ</a><h1>📘 ${esc(co.title)}</h1>${co.desc ? `<p>${esc(co.desc)}</p>` : ''}
       <div class="today-chips"><span>📖 <b>${list.length}</b> บท</span><span>🎯 พิชิตแล้ว <b>${st.pct}%</b> (${st.d}/${st.n} หัวข้อ)</span>${courseShared(id) ? '' : '<span>🔒 เห็นคนเดียว</span>'}</div></div>
-      ${courseToolsHTML(co)}${chGroupsHTML(list)}`;
+      ${artHtml}${courseToolsHTML(co)}${chGroupsHTML(list)}`;
   }
   async function vHome() {
     await loadAll();
@@ -3970,8 +3987,10 @@
     ].join('');
     const chips = `<div class="today-chips"><span>📖 อ่านวันนี้ <b>${rtAll.done}</b> กล่อง</span><span>📅 ทวนแล้ว <b>${rvDone}</b></span><span>🔥 ต่อเนื่อง <b>${streak()}</b> วัน</span></div>`;
     const bkWarn = backupDue() ? `<a class="bk-warn" href="#/backup">💾 ${S.lastBackup ? 'ไม่ได้สำรองข้อมูลมาเกิน 7 วัน' : 'ยังไม่เคยสำรองไฮไลต์และโน้ต'} · กดเพื่อ Backup</a>` : '';
-    const heroHtml = uiStyle() === 'monument' ? mvGrandCitadelHTML(bkWarn) : `<div class="hero home-hero"><h1>nannie compre website</h1>${bkWarn}</div>`;
-    const useIslands = draftOn('homeFloatingIslands');
+    // 📚 courseShelf: แผนภาพ Compre + ปราสาท 3 เกาะ ย้ายไปหน้าเล่ม NLE1 · Home เว้นช่องกราฟิกหน้าหลักใหม่ไว้ (#homeArtSlot)
+    const heroHtml = shelfOn ? `<section class="home-art-slot" id="homeArtSlot"><div class="has-in"><h1>nannie compre website</h1><small>🎨 พื้นที่กราฟิกหน้าหลัก (รอออกแบบใหม่)</small></div>${bkWarn}</section>`
+      : uiStyle() === 'monument' ? mvGrandCitadelHTML(bkWarn) : `<div class="hero home-hero"><h1>nannie compre website</h1>${bkWarn}</div>`;
+    const useIslands = draftOn('homeFloatingIslands') && !shelfOn;
     const dashBlock = useIslands ? mvHomeIslandsHTML({
       lrHref: lrSec ? S.lastRead.h : ('#/' + (INDEX.find(c => c.ready) || {}).id),
       lrSub: lrSec ? `${chTitle(lr[1])} · กล่อง ${lrSec.no}` : 'เริ่มอ่านบทแรก',
@@ -4043,7 +4062,7 @@
         ${clipList.length ? `<div class="hqr-row hqr-row-clip">${clipList.map(pillFor).join('')}</div>` : ''}
       </nav>`;
     })() : '';
-    view.innerHTML = `${heroHtml}${dashBlock}${shelfOn ? tiles : ''}${homeSanctuaryBlock}${homeQuickRibbon}
+    view.innerHTML = `${shelfOn ? heroHtml + homeSanctuaryBlock + dashBlock + tiles : heroHtml + dashBlock + homeSanctuaryBlock}${homeQuickRibbon}
     <p class="split-hint">เลขหัวข้อในเว็บตรงกับเลขกล่องในชีท A3 เปิดคู่กันแบบ split view แล้วพิมพ์เลขกล่องที่ปุ่มมุมขวาล่างเพื่อกระโดดไปได้ทันที</p>${shelfOn ? '' : tiles}
     <details class="panel legend-panel"><summary>สัญลักษณ์ในเนื้อหา</summary><div class="card think" style="margin:8px 0"><div class="lbl">🤔 หยุดคิดก่อน</div>คำถามสั้นให้ลองตอบในใจก่อนกดดูเฉลย</div><div class="card trap" style="margin:8px 0"><div class="lbl">⚠️ กับดักข้อสอบ</div>จุดที่ข้อสอบชอบหลอก</div><div class="card note" style="margin:8px 0"><div class="lbl">📌 อาจารย์เน้น</div>สิ่งที่อาจารย์ติวย้ำ</div><div class="card hint" style="margin:8px 0"><div class="lbl">🎯 อาจารย์บอกข้อสอบ</div>ข้อที่อาจารย์ผู้ออกข้อสอบยกมาหรือบอกว่าออก กด ▶ เวลา เพื่อเปิดคลิปตรงจุดนั้น</div><p style="margin:8px 0 0"><span class="tag e">ออกสอบ</span> <span class="tag s">เสริม</span> นอกคลิป <span class="tag x">ข้ามบท</span></p><div class="content legend-row"><span><b>คำสำคัญ</b> ไฮไลต์เหลือง</span><span class="hl-exam" style="display:inline-block;background:var(--hl-exam);border-left:3px solid var(--exam);padding:0 8px">ประโยคที่เคยออกสอบ</span><span><mark class="user-hl c-y">ไฮไลต์</mark> <mark class="user-hl c-g">ของ</mark> <mark class="user-hl c-b">ฉัน</mark> <mark class="user-hl c-p">มี</mark> <mark class="user-hl c-v">6</mark> <mark class="user-hl c-r">สี</mark> เลือกข้อความเอง</span></div><p class="bar-label">ปิดไฮไลต์อัตโนมัติได้ที่เมนูด้านข้าง</p></details>`;
     if (useHomeHub) {
@@ -4097,7 +4116,7 @@
         onPickCard: id => { location.hash = id ? '#/doctor?card=' + encodeURIComponent(id) : '#/doctor'; }
       });
     }
-    if (!useIslands) bindPlan();
+    if (!useIslands && !shelfOn) bindPlan();
   }
   let _routeSeq = 0;
   let _navRoute = false;   // true = route ที่เกิดจากผู้ใช้กดเปลี่ยนหน้าเอง (hashchange) · false = รีเฟรช/เปิดแอป/ซิงก์/เปลี่ยนธีม
@@ -6039,8 +6058,8 @@
       key: 'courseShelf',
       title: 'Home ชั้นหนังสือ แยกตามวิชา + หน้าวิชา (เตรียมเพิ่มเนื้อหาวิชาอื่น)',
       area: 'หน้า Home (#/) + หน้าวิชาใหม่ (#/course/<id>) + Topbar (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'Home เปลี่ยนเป็นชั้นหนังสือ วิชาละ 1 แถว พับ/กางได้ (จำสถานะ) · แผงวันนี้ย่อเหลือแถบเล็ก · กดเปิดเล่มเข้าหน้าวิชาที่มีเครื่องมือของวิชานั้น · Survival, 12, Mock แยกปี ย้ายเข้าเล่ม NLE Step 1 และซ่อนปุ่ม Compre บน Topbar · ตั้งแชร์/ไม่แชร์รายวิชาได้ที่แท็บ วิชา ในหน้า Owner · แถบซ้ายเป็นต้นไม้ วิชา ▸ กลุ่มบท ▸ บท พับ/กางได้ทุกชั้น',
-      added: 'v233 · v234'
+      desc: 'Home เปลี่ยนเป็นชั้นหนังสือ วิชาละ 1 แถว พับ/กางได้ (จำสถานะ) · แผงวันนี้ย่อเหลือแถบเล็ก · กดเปิดเล่มเข้าหน้าวิชาที่มีเครื่องมือของวิชานั้น · Survival, 12, Mock แยกปี รวมทั้งแผนภาพปราสาท Compre และปราสาท 3 เกาะ ย้ายเข้าเล่ม NLE Step 1 (Home เว้นช่องกราฟิกหน้าหลักใหม่) และซ่อนปุ่ม Compre บน Topbar · ตั้งแชร์/ไม่แชร์รายวิชาได้ที่แท็บ วิชา ในหน้า Owner · แถบซ้ายเป็นต้นไม้ วิชา ▸ กลุ่มบท ▸ บท พับ/กางได้ทุกชั้น',
+      added: 'v233 · v234 · v235'
     },
     {
       key: 'guideFeedback',
