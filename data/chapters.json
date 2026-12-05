@@ -27,6 +27,15 @@
      "flag": "meqTrail"
     }
    ]
+  },
+  {
+   "id": "y32",
+   "title": "Final Year 3/2",
+   "short": "Y3/2",
+   "desc": "เนื้อหาสอบ Final ปี 3 เทอม 2 · เว้นช่องไว้สำหรับ 6–7 บท",
+   "share": false,
+   "art": "y32",
+   "tools": []
   }
  ],
  "chapters": [

@@ -3563,7 +3563,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v235</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v236</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3963,10 +3963,23 @@
           dbKnown: Object.keys(S.known || {}).filter(k => k.startsWith('db:')).length
         });
       }
+    } else if (co.art === 'y32' && window.Y32_HUB_VIEW) {
+      artHtml += '<div id="y32SanctumMount"></div>';
     }
     view.innerHTML = `<div class="hero course-hero"><a class="btn small" href="#/">↩ ชั้นหนังสือ</a><h1>📘 ${esc(co.title)}</h1>${co.desc ? `<p>${esc(co.desc)}</p>` : ''}
       <div class="today-chips"><span>📖 <b>${list.length}</b> บท</span><span>🎯 พิชิตแล้ว <b>${st.pct}%</b> (${st.d}/${st.n} หัวข้อ)</span>${courseShared(id) ? '' : '<span>🔒 เห็นคนเดียว</span>'}</div></div>
       ${artHtml}${courseToolsHTML(co)}${chGroupsHTML(list)}`;
+    if (co.art === 'y32' && window.Y32_HUB_VIEW) {
+      const mount = $('#y32SanctumMount', view);
+      if (mount) {
+        const y32Chapters = list.map(c => {
+          const ch = CH[c.id];
+          const p = ch ? chProgress(ch) : { d: 0, n: 0 };
+          return { ...c, pct: p.n ? Math.round(p.d * 100 / p.n) : 0 };
+        });
+        window.Y32_HUB_VIEW.renderY32Page(mount, { state: S, save, chapters: y32Chapters, hideCrumb: true });
+      }
+    }
   }
   async function vHome() {
     await loadAll();
@@ -3987,9 +4000,19 @@
     ].join('');
     const chips = `<div class="today-chips"><span>📖 อ่านวันนี้ <b>${rtAll.done}</b> กล่อง</span><span>📅 ทวนแล้ว <b>${rvDone}</b></span><span>🔥 ต่อเนื่อง <b>${streak()}</b> วัน</span></div>`;
     const bkWarn = backupDue() ? `<a class="bk-warn" href="#/backup">💾 ${S.lastBackup ? 'ไม่ได้สำรองข้อมูลมาเกิน 7 วัน' : 'ยังไม่เคยสำรองไฮไลต์และโน้ต'} · กดเพื่อ Backup</a>` : '';
-    // 📚 courseShelf: แผนภาพ Compre + ปราสาท 3 เกาะ ย้ายไปหน้าเล่ม NLE1 · Home เว้นช่องกราฟิกหน้าหลักใหม่ไว้ (#homeArtSlot)
-    const heroHtml = shelfOn ? `<section class="home-art-slot" id="homeArtSlot"><div class="has-in"><h1>nannie compre website</h1><small>🎨 พื้นที่กราฟิกหน้าหลัก (รอออกแบบใหม่)</small></div>${bkWarn}</section>`
-      : uiStyle() === 'monument' ? mvGrandCitadelHTML(bkWarn) : `<div class="hero home-hero"><h1>nannie compre website</h1>${bkWarn}</div>`;
+    // 📚 courseShelf: แผนภาพ Compre + ปราสาท 3 เกาะ ย้ายไปหน้าเล่ม NLE1 · Home แสดงต้นไม้ใหญ่ (Grand Knowledge Tree)
+    let heroHtml;
+    if (shelfOn && window.Y32_HUB_VIEW) {
+      const nleSt = courseStats(INDEX.filter(c => courseOf(c) === 'nle1'));
+      const y32St = courseStats(INDEX.filter(c => courseOf(c) === 'y32'));
+      let tot4 = 0;
+      INDEX.filter(c => courseOf(c) === 'nle1' && c.ready && CH[c.id]).forEach(c => { tot4 += chProgress(CH[c.id]).c[4]; });
+      heroHtml = `<section class="home-art-slot" id="homeArtSlot">${window.Y32_HUB_VIEW.renderHomeTreeHeroHTML({ totD: nleSt.d, totN: nleSt.n, tot4, comprePct: nleSt.pct, y32Pct: y32St.pct, bkWarn })}</section>`;
+    } else if (shelfOn) {
+      heroHtml = `<section class="home-art-slot" id="homeArtSlot"><div class="has-in"><h1>nannie compre website</h1><small>🎨 พื้นที่กราฟิกหน้าหลัก (รอออกแบบใหม่)</small></div>${bkWarn}</section>`;
+    } else {
+      heroHtml = uiStyle() === 'monument' ? mvGrandCitadelHTML(bkWarn) : `<div class="hero home-hero"><h1>nannie compre website</h1>${bkWarn}</div>`;
+    }
     const useIslands = draftOn('homeFloatingIslands') && !shelfOn;
     const dashBlock = useIslands ? mvHomeIslandsHTML({
       lrHref: lrSec ? S.lastRead.h : ('#/' + (INDEX.find(c => c.ready) || {}).id),

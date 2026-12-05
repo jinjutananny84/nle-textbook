@@ -1,0 +1,204 @@
+/* Final Year 3/2 Sanctum & Grand Knowledge Tree Home Hub (Monument Valley Style) */
+@keyframes y32FloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes y32PulseGlow {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.94; }
+}
+@keyframes y32WinkStar {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+}
+@keyframes y32FlutterA {
+  0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
+  33% { transform: translate(6px, -8px) rotate(5deg); }
+  66% { transform: translate(-4px, -13px) rotate(-2deg); }
+}
+@keyframes y32FlutterB {
+  0%, 100% { transform: translate(0px, 0px) rotate(4deg); }
+  50% { transform: translate(-8px, -10px) rotate(-6deg); }
+}
+@keyframes y32WingFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.38); }
+}
+@keyframes y32PetalDrift {
+  0% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.9; }
+  100% { transform: translate(-14px, 28px) rotate(65deg); opacity: 0; }
+}
+@keyframes y32SpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes y32SpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes y32FlagWave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(3deg) scaleX(0.95); }
+}
+
+.y32-anim-float { animation: y32FloatSlow 3.6s ease-in-out infinite; }
+.y32-anim-pulse { animation: y32PulseGlow 3s ease-in-out infinite; }
+.y32-anim-wink { animation: y32WinkStar 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-wink-2 { animation: y32WinkStar 3.4s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-wink-3 { animation: y32WinkStar 2.9s ease-in-out 1.6s infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-flutter-a { animation: y32FlutterA 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-flutter-b { animation: y32FlutterB 5.2s ease-in-out 0.8s infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-wing { animation: y32WingFlap 0.48s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-petal { animation: y32PetalDrift 4.4s ease-in infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-spin { animation: y32SpinSlow 48s linear infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-spin-rev { animation: y32SpinRev 36s linear infinite; transform-box: fill-box; transform-origin: center; }
+.y32-anim-flag { animation: y32FlagWave 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+
+.y32-tree-hero {
+  padding: 0;
+  overflow: hidden;
+}
+.y32-tree-svg,
+.y32-sanctum-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+.y32-tree-node {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.y32-tree-node:hover {
+  transform: translateY(-5px) scale(1.04);
+  filter: drop-shadow(0 0 14px rgba(94, 234, 212, 0.58));
+}
+
+.y32-portal-card {
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.y32-portal-card:hover,
+.y32-portal-card.is-active {
+  transform: translateY(-7px) scale(1.045);
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.34));
+}
+
+.y32-sanctum-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  margin: 10px 0 18px;
+}
+
+.y32-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+.y32-toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.y32-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+  background: var(--card, rgba(255, 255, 255, 0.04));
+}
+.y32-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted, #94a3b8);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.y32-seg button.on {
+  background: var(--accent, #2dd4bf);
+  color: #0b1623;
+}
+
+.y32-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.y32-slot-card {
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  background: var(--card, rgba(255, 255, 255, 0.04));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+.y32-slot-card:hover,
+.y32-slot-card.is-active {
+  transform: translateY(-2px);
+  border-color: var(--slot-c, #5eead4);
+}
+.y32-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.y32-slot-roman {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--slot-c, #5eead4) 18%, transparent);
+  color: var(--slot-c, #5eead4);
+  border: 1px solid color-mix(in srgb, var(--slot-c, #5eead4) 45%, transparent);
+}
+.y32-slot-pct {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slot-c, #5eead4);
+}
+.y32-slot-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin: 2px 0;
+}
+.y32-slot-sub {
+  font-size: 12px;
+  color: var(--muted, #94a3b8);
+}
+.y32-slot-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.2);
+  margin-top: 10px;
+  overflow: hidden;
+}
+.y32-slot-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--slot-c, #5eead4);
+}
