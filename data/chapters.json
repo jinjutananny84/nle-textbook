@@ -1,93 +1,136 @@
 {
+ "courses": [
+  {
+   "id": "nle1",
+   "title": "NLE Step 1 · Compre",
+   "short": "NLE1",
+   "desc": "สรุป A3 B3–B10 · คลิปติวอาจารย์ผู้ออกข้อสอบ · PLO 8 · ข้อสอบ MDCU74–79",
+   "share": true,
+   "tools": [
+    {
+     "href": "#/mock",
+     "label": "⏱️ Mock Exam แยกตามปี"
+    },
+    {
+     "href": "#/quiz",
+     "label": "📝 สุ่ม Quiz ทั้งเล่ม"
+    },
+    {
+     "href": "#/survival",
+     "label": "🚨 Survival",
+     "flag": "survivalMode"
+    },
+    {
+     "href": "#/12",
+     "label": "🧭 12 (PLO 12.2)",
+     "flag": "meqTrail"
+    }
+   ]
+  }
+ ],
  "chapters": [
   {
    "id": "b3",
    "title": "B3 ระบบประสาท",
    "desc": "PNS · CNS · Neuropharm · จิตเวช · 41 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b4",
    "title": "B4 ผิวหนัง",
    "desc": "โครงสร้างผิว · ผิวกับโรคระบบ · ติดเชื้อ · เนื้องอก · ยาผิว + ตา · 34 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b5",
    "title": "B5 กระดูกและกล้ามเนื้อ",
    "desc": "ข้อ · กระดูก · กล้ามเนื้อ/NMJ · แขน · ขา · ตารางยา · 25 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b6",
    "title": "B6 ระบบหายใจ",
    "desc": "Anatomy ถึง Pharmacology · 35 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b7",
    "title": "B7 ระบบหัวใจ",
    "desc": "Anatomy ถึง Antihypertensive · 35 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b8",
    "title": "B8 ระบบทางเดินอาหาร",
    "desc": "Anatomy · Physio · เชื้อ · ตับ ทางเดินน้ำดี · 36 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b10",
    "title": "B10 ต่อมไร้ท่อ",
    "desc": "Hormone basics ถึง DM/Obesity · 34 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "b9",
    "title": "B9 ไตและทางเดินปัสสาวะ",
    "desc": "Embryology ถึง Prostate · electrolyte · acid–base · GN · 31 กล่อง · ข้อสอบ MDCU74–79",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   },
   {
    "id": "kt-embryo",
    "title": "Embryology · อ.กฤตัชญ์",
    "desc": "คลิปติว Compre MDCU80 · Gametogenesis · Nervous · CVS · Resp · GI · Body wall · 15 กล่อง · ข้อที่อาจารย์ยกมา + MDCU74–79",
    "ready": true,
-   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"
+   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ",
+   "course": "nle1"
   },
   {
    "id": "kt-repro",
    "title": "Repro · อ.กฤตัชญ์",
    "desc": "คลิปติว Compre MDCU80 · Embryo/DSD · Anatomy · Physiology · STI · ครรภ์/TORCH · เนื้องอก · Gyne · 23 กล่อง · ข้อที่อาจารย์ยกมา + MDCU74–79",
    "ready": true,
-   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"
+   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ",
+   "course": "nle1"
   },
   {
    "id": "kt-msk",
    "title": "MSK (Ortho) · อ.ณภัทรพงศ์",
    "desc": "คลิปติว Compre MDCU80 · nerve injury แขน/ขา · supracondylar · bone tumor · disc herniation · OI · torticollis · ยา osteoporosis · 9 กล่อง · ข้อที่อาจารย์เฉลย 23 ข้อ",
    "ready": true,
-   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"
+   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ",
+   "course": "nle1"
   },
   {
    "id": "kt-parasit",
    "title": "Parasitology · รศ.ดร.วิวรพรรณ",
    "desc": "คลิปติว Compre MDCU80 · nematode · trematode · cestode · protozoa ลำไส้ · coccidia ใน HIV · malaria · toxo · free-living amoeba · filaria · เหา โลน หิด · 14 กล่อง · โจทย์ในสไลด์ 42 ข้อ",
    "ready": true,
-   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"
+   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ",
+   "course": "nle1"
   },
   {
    "id": "kt-rs",
    "title": "RS (ระบบหายใจ) · Dr. Sarocha",
    "desc": "คาบติวเพิ่ม NLE1 2026 · Anatomy · Physio · PFT/ABG · โรคที่พบบ่อย · Micro · Pharm · 26 กล่อง · โจทย์ในสไลด์ 124 ข้อ",
    "ready": true,
-   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ"
+   "group": "🎬 คลิปติวอาจารย์ผู้ออกข้อสอบ",
+   "course": "nle1"
   },
   {
    "id": "plo8",
    "title": "PLO 8 Holistic care",
    "desc": "ปัจจัยที่มีผลต่อโรค · ป้องกัน · รักษาที่ไม่ใช่ยา · B2–B11 · จิตสังคม · จริยธรรม · 17 กล่อง · ข้อสอบ PLO8 QBank 351 ข้อ",
-   "ready": true
+   "ready": true,
+   "course": "nle1"
   }
  ]
 }
