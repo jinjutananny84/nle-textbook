@@ -203,35 +203,15 @@
   background: var(--slot-c, #5eead4);
 }
 
-/* ===== Home: ต้นไม้ใหญ่แบบไร้กรอบ ยืดเต็มความกว้างเนื้อหา และเบลนขอบเข้ากับพื้นหลัง ===== */
+/* ===== Home: ต้นไม้ใหญ่ในกรอบการ์ดเดิม ยืดเต็มความกว้างเนื้อหาทุกอุปกรณ์ ===== */
 .home-art-slot.is-tree{
-  max-width:none;margin:0 0 10px;padding:0;min-height:0;
+  max-width:none;margin:0 0 12px;padding:0;min-height:0;
   border:0;border-radius:0;background:none;box-shadow:none;
-  display:block;text-align:left;container-type:inline-size;
+  display:block;text-align:left;
 }
-.home-art-slot.is-tree .y32-tree-hero{
-  margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;
-}
-.home-art-slot.is-tree .mv-citadel-top,
-.home-art-slot.is-tree .mv-citadel-leg{
-  border:0;background:none;justify-content:center;text-align:center;
-}
-.home-art-slot.is-tree .mv-citadel-top{padding:4px 16px 0;position:relative;z-index:1}
-.home-art-slot.is-tree .mv-citadel-leg{padding:2px 16px 0}
+.home-art-slot.is-tree .y32-tree-hero{margin:0;width:100%;container-type:inline-size}
 .home-art-slot.is-tree .y32-tree-svg{
   width:100%;
-  /* สัดส่วนเดิม 940:530 บนจอแคบ · บนจอกว้างสูงไม่เกิน 500px แล้วฉากซ้าย-ขวาขยายออกแทน */
+  /* สัดส่วนเดิม 940:530 บนจอแคบ · บนจอกว้างสูงไม่เกิน 500px แล้วฉากซ้าย-ขวาขยายเต็มกรอบแทน */
   height:min(500px, 56.38cqw);
-  margin-top:-6px;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 13%, #000 80%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0, #000 13%, #000 80%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-composite:intersect;
-}
-@media (max-width:960px){
-  .home-art-slot.is-tree .y32-tree-svg{margin-top:-2px}
 }
