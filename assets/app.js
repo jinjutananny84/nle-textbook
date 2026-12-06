@@ -3563,7 +3563,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v236</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v237</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4007,7 +4007,7 @@
       const y32St = courseStats(INDEX.filter(c => courseOf(c) === 'y32'));
       let tot4 = 0;
       INDEX.filter(c => courseOf(c) === 'nle1' && c.ready && CH[c.id]).forEach(c => { tot4 += chProgress(CH[c.id]).c[4]; });
-      heroHtml = `<section class="home-art-slot" id="homeArtSlot">${window.Y32_HUB_VIEW.renderHomeTreeHeroHTML({ totD: nleSt.d, totN: nleSt.n, tot4, comprePct: nleSt.pct, y32Pct: y32St.pct, bkWarn })}</section>`;
+      heroHtml = `<section class="home-art-slot is-tree" id="homeArtSlot">${window.Y32_HUB_VIEW.renderHomeTreeHeroHTML({ totD: nleSt.d, totN: nleSt.n, tot4, comprePct: nleSt.pct, y32Pct: y32St.pct, bkWarn })}</section>`;
     } else if (shelfOn) {
       heroHtml = `<section class="home-art-slot" id="homeArtSlot"><div class="has-in"><h1>nannie compre website</h1><small>🎨 พื้นที่กราฟิกหน้าหลัก (รอออกแบบใหม่)</small></div>${bkWarn}</section>`;
     } else {
