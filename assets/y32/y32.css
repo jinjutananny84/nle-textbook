@@ -202,3 +202,18 @@
   border-radius: 99px;
   background: var(--slot-c, #5eead4);
 }
+
+/* ===== Home: ต้นไม้ใหญ่ในกรอบการ์ดเดิม ยืดเต็มความกว้างเนื้อหาทุกอุปกรณ์ ===== */
+.home-art-slot.is-tree{
+  max-width:none;margin:0 0 12px;padding:0;min-height:0;
+  border:0;border-radius:0;background:none;box-shadow:none;
+  display:block;text-align:left;
+}
+.home-art-slot.is-tree .y32-tree-hero{margin:0;width:100%;container-type:inline-size}
+.home-art-slot.is-tree .y32-tree-svg{
+  width:100%;
+  /* สัดส่วนเดิม 940:530 บนจอแคบ · บนจอกว้างสูงไม่เกิน 500px แล้วฉากซ้าย-ขวาขยายเต็มกรอบแทน */
+  height:min(500px, 56.38cqw);
+}
+/* ทุกส่วนในหน้า Home (Hub, วันนี้, ชั้นวิชา, คำอธิบาย) กว้างเต็มความกว้างเนื้อหาเท่ากรอบต้นไม้ใหญ่ */
+.main:has(> #homeArtSlot.is-tree) > *{max-width:none;margin-left:0;margin-right:0}
