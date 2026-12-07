@@ -2134,7 +2134,7 @@
       return out + '</div>';
     };
     const nv2 = draftOn('navV2'), nvHide = nv2 && !(isOwner() && !_friendPreview);
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN brain</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN brain</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('raydie') ? '<a href="#/raydie">🩻 Raydie</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     if (draftOn('courseShelf')) {
       // 📚 แถบซ้ายแบบต้นไม้: วิชา ▸ กลุ่มบท ▸ บท · พับ/กางได้ทุกชั้น (จำสถานะใน S.sideOpen) · บทที่กำลังอ่านกางเองเสมอ
       const so = S.sideOpen || {};
@@ -2471,6 +2471,7 @@
     bone: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>',
     babie: '<circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="13" r="5.5"/><path d="M11.6 7.8c-.6 1.2.6 2.5 1.8 2 .8-.3.4-1.2-.3-.9-.6.3-.3 1.4.8 1.2M10.4 14.8q1.6 1.4 3.2 0"/><circle cx="9.8" cy="12.6" r=".85" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.6" r=".85" fill="currentColor" stroke="none"/>',
     ariel: '<path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z"/>',
+    raydie: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M12 7v10M8.5 9.5h7M8 12.5h8M9 15.5h6"/>',
     lungs: '<path d="M12 4v6m0 0-2.5 2M12 10l2.5 2M9.5 8.5C6 8.5 4 12.5 4.5 17c.5 2.5 3.2 2.5 5 1V8.5ZM14.5 8.5c3.5 0 5.5 4 5 8.5-.5 2.5-3.2 2.5-5 1V8.5Z"/>',
     trail: '<path d="M5 19c2-4 5-5 7-5s5-1 7-5"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="19" cy="9" r="2"/>',
     quest: '<path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4M9.5 11.5h5M9.5 15h3.5"/><path d="m14.5 16.5 1.5 1.5 3-3"/>',
@@ -2569,13 +2570,14 @@
     bone: '<polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5" fill="currentColor" fill-opacity=".16"/><polygon points="16.5,4 20,7.5 17.5,10 10,17.5 7.5,20 4,16.5 6.5,14 14,6.5"/>',
     babie: '<circle cx="12" cy="12.5" r="8.5" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="12.5" r="8.5"/><circle cx="12" cy="13" r="5.4"/><path d="M11.6 7.8c-.6 1.2.6 2.5 1.8 2 .8-.3.4-1.2-.3-.9-.6.3-.3 1.4.8 1.2M10.4 14.8q1.6 1.4 3.2 0"/><circle cx="9.8" cy="12.6" r=".85" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.6" r=".85" fill="currentColor" stroke="none"/>',
     ariel: '<circle cx="12" cy="11.5" r="3.8" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11.5C6.5 7 10 4.5 13 5.5c3-.8 5.5 2 4.5 6 1.2 1.8.2 4.5-2 4M7.5 11.5c-1.2 1.8-.2 4.5 2 4"/><circle cx="12" cy="11.5" r="3.8"/><circle cx="10.7" cy="11.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/><path d="M9 17.5q3 3.2 6 0-3 1.3-6 0Z" fill="currentColor" fill-opacity=".18"/>',
+    raydie: '<polygon points="4,4 20,4 20,20 4,20" fill="currentColor" fill-opacity=".12"/><polygon points="4,4 20,4 20,20 4,20"/><path d="M12 7v10M8.5 9.5h7M8 12.5h8M9 15.5h6"/>',
     lungs: '<polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5" fill="currentColor" fill-opacity=".16"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5" fill="currentColor" fill-opacity=".16"/><path d="M12 4v6.5m0 0-2 1.8m2-1.8 2 1.8"/><polygon points="10,8.5 5.5,11 4.5,17.5 8,19.5 10,17.5"/><polygon points="14,8.5 18.5,11 19.5,17.5 16,19.5 14,17.5"/>',
     trail: '<polygon points="5,17 7,19 5,21 3,19" fill="currentColor" fill-opacity=".18"/><polygon points="12,12 14,14 12,16 10,14" fill="currentColor" fill-opacity=".18"/><polygon points="19,7 21,9 19,11 17,9" fill="currentColor" fill-opacity=".18"/><path d="M6.5 17.5 10.5 14.5M13.5 12.5 17.5 9.5"/>',
     quest: '<polygon points="6,3 15,3 19,7 19,21 6,21" fill="currentColor" fill-opacity=".12"/><polygon points="6,3 15,3 19,7 19,21 6,21"/><path d="M15 3v4h4M9.5 11.5h5M9.5 15.5h3.5"/>',
     siren: '<polygon points="12,5 17.5,12 17.5,18 6.5,18 6.5,12" fill="currentColor" fill-opacity=".16"/><polygon points="12,5 17.5,12 17.5,18 6.5,18 6.5,12"/><path d="M4.5 18h15M12 2.5V5M5 7l2 1.5M19 7l-2 1.5"/>'
   };
   const EMO_BASE = { '☁': 'cloud', '🩺': 'flow', '🦴': 'bone', '💾': 'save', '🔢': 'hash', '💊': 'pill', '🧠': 'brain', '🖼': 'img', '🏠': 'home', '📝': 'quiz', '📕': 'wrong', '🃏': 'cards', '📊': 'stats', '📅': 'cal', '🗒': 'note', '🔑': 'key', '🗺': 'map', '🖍': 'hl', '🔍': 'search', '📖': 'book', '🔥': 'flame', '🎉': 'done', '🤔': 'think', '⚠': 'warn', '📌': 'pin', '📍': 'pin', '☀': 'sun', '🌙': 'moon', '↩': 'back', '✨': 'spark', '🎬': 'clip', '🎯': 'target', '📋': 'clipb', '⚙': 'gear', '✂': 'crop', '🎨': 'palette', '📲': 'phone', '📥': 'dl', '🗂': 'folder', '📚': 'stack', '🧰': 'tools', '💡': 'bulb', '✏': 'edit', '📡': 'radar', '🏛': 'temple', '👾': 'pixel', '🔐': 'lock', '🔒': 'lock', '👁': 'eye', '🔄': 'sync', '🗓': 'sched', '📘': 'codex', '🦠': 'bug', '👤': 'user', '👥': 'users', '👑': 'crown', '🚀': 'rocket', '🌐': 'globe', '🏷': 'tag', '🔗': 'link', '🪸': 'coral', '🐟': 'fish', '🫧': 'bubble', '🐋': 'whale', '🧬': 'dna' };
-  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '🫁': 'lungs', '👆': 'tap', '👶': 'babie', '🐚': 'ariel', '🧭': 'trail', '📜': 'quest', '🚨': 'siren' };
+  const EMO_EXTRA = { '🌾': 'farm', '🏡': 'cottage', '🌸': 'flower', '🌱': 'sprout', '🍁': 'maple', '🍅': 'timer', '⏱': 'timer', '⏸': 'pause', '🌌': 'night', '🏰': 'castle', '🚩': 'flag', '📤': 'upload', '🧩': 'puzzle', '☕': 'coffee', '🏔': 'mountain', '🐄': 'cow', '🐑': 'sheep', '🐺': 'wolf', '🐔': 'chicken', '🐝': 'bee', '🐷': 'pig', '🦆': 'duck', '🥕': 'carrot', '🦋': 'butterfly', '🧜': 'mermaid', '🫀': 'heart', '🫁': 'lungs', '👆': 'tap', '👶': 'babie', '🐚': 'ariel', '🩻': 'raydie', '🧭': 'trail', '📜': 'quest', '🚨': 'siren' };
   const EMO = Object.assign({}, EMO_BASE, EMO_EXTRA);
   const EMO_BASE_RE = new RegExp(`(${Object.keys(EMO_BASE).join('|')})\\ufe0f?`, 'gu');
   const EMO_ALL_RE = new RegExp(`(${Object.keys(EMO).join('|')})\\ufe0f?`, 'gu');
@@ -3563,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v237</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v238</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5914,6 +5916,19 @@
         }
         return;
       }
+      if (parts[0] === 'raydie') {
+        if (!draftOn('raydie')) { location.hash = '#/'; return; }
+        renderSidebar();
+        document.title = 'Raydie — nannie compre website';
+        if (window.RAYDIE_VIEW && window.RAYDIE_VIEW.renderRaydiePage) {
+          window.RAYDIE_VIEW.renderRaydiePage(view, {
+            focus: params.get('l') || params.get('v') || params.get('sys') || ''
+          });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Raydie…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'kissnie') {
         if (!draftOn('kissnie')) { location.hash = '#/ch/b9'; return; }
         renderSidebar();
@@ -6104,6 +6119,13 @@
       area: 'เมนู 12 (#/trail · #/meq · #/meq/guide · #/meq/drill) บน Topbar และ Sidebar เปิดเต็มหน้าอิสระ (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: '4 แท็บในปุ่มเดียวสำหรับสอบ PLO 12.2: ① ตามรอยอาการ B3–B10 (บันได 6 ด่าน + ตัวละคร Bauhaus + ห่วงโซ่ Patho) ② Mock Test 3 ด่านแนวใหม่ (Search 3m / Lab 3m ตาราง Flag สี / Paper 9m Abstract+DOI) + แท็บ Approach 4 Parts 24 เคส + ปุ่ม "ให้ Gemini ตรวจ" ③ สรุปการสืบค้น (การ์ดพับได้ + ตารางสัญลักษณ์ PubMed + ปุ่มคัดลอก) ④ Drill สืบค้น (choice & write + Gemini ตรวจ)',
       added: 'v220 · v221 · v222'
+    },
+    {
+      key: 'raydie',
+      title: 'Raydie — Imaging Atlas ครบ 8 ระบบ (135 มุมมอง · 198 รอยโรค · Basics Lab)',
+      area: 'เมนู Raydie (#/raydie) ในกลุ่ม Atlas บน Topbar, Sidebar และแผงเปิดครึ่งหน้า Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แผนที่รังสีวิทยาครบ 8 ระบบ (Neuro · Spine · Head & Neck · Chest · CVS · Abd & GI · Uro & Pelvis · Limbs & Joints) สไตล์ Soft Kawaii-Ida + สลับโหมด TEN ⇄ Film เทาทุกมุมมอง (XR, CT, MRI, US, Fluoro/Barium, DSA) + กล่อง Scout Cut-Plane + ปุ่มสลับปกติ ⇄ มีรอยโรคครบ 198 รอยโรค + Blank Quiz + Basics & Lab (CT HU Window Simulator & MRI Sequence Matcher)',
+      added: 'v238'
     },
     {
       key: 'ariel',
@@ -6540,7 +6562,7 @@
   /* ---------- 🧭 navV2: จัดเมนูแถบบนใหม่ (Mock · Review · Doctor & Chart · Atlas · Compre) ----------
      ปุ่มเดิมยังอยู่ใน DOM ทั้งหมด แค่ซ่อน/เปลี่ยนชื่อ — ปิด flag แล้วกลับเป็นเมนูเดิม 100% */
   const NAV_GROUPS = {
-    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel']] },
+    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#raydieBtn', 'raydie']] },
     compre: { label: 'Compre', items: [['#survivalBtn', 'survivalMode'], ['#meqTrailBtn', 'meqTrail']] }
   };
   function navV2On() { return draftOn('navV2'); }
@@ -6655,6 +6677,8 @@
     if (bbBtn) bbBtn.hidden = !draftOn('babie');
     const arBtn = $('#arielBtn');
     if (arBtn) arBtn.hidden = !draftOn('ariel');
+    const rdBtn = $('#raydieBtn');
+    if (rdBtn) rdBtn.hidden = !draftOn('raydie');
     const knBtn = $('#kissnieBtn');
     if (knBtn) knBtn.hidden = !draftOn('kissnie');
     const dzBtn = $('#defizuzyBtn');
@@ -11616,6 +11640,7 @@
     ten: { label: 'TEN brain', flag: 'ten', full: '#/ten' },
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
+    raydie: { label: 'Raydie', flag: 'raydie', full: '#/raydie' },
     defizuzy: { label: 'Defizuzy', flag: 'defizuzy', full: '#/defizuzy' }
   };
   const spEl = document.createElement('aside');
@@ -11635,6 +11660,7 @@
         <button type="button" class="sp-tab" data-sp-kind="ten">TEN brain</button>
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
+        <button type="button" class="sp-tab" data-sp-kind="raydie">Raydie</button>
         <button type="button" class="sp-tab" data-sp-kind="defizuzy">Defizuzy</button>
       </div>
       <div class="study-panel-acts">
@@ -11659,6 +11685,7 @@
       : p === 'ten' || p === 'brain' ? 'ten'
       : p === 'babie' ? 'babie'
       : p === 'ariel' ? 'ariel'
+      : p === 'raydie' ? 'raydie'
       : p === 'defizuzy' ? 'defizuzy'
       : '';
   };
@@ -11793,6 +11820,9 @@
     } else if (kind === 'ariel') {
       if (!window.ARIEL_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Ariel…</p>'; return; }
       window.ARIEL_VIEW.renderArielPage(spBody, { persistKey: pk });
+    } else if (kind === 'raydie') {
+      if (!window.RAYDIE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Raydie…</p>'; return; }
+      window.RAYDIE_VIEW.renderRaydiePage(spBody, { persistKey: pk, focus: targetId || '' });
     } else if (kind === 'defizuzy') {
       if (!window.DEFIZUZY_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Defizuzy…</p>'; return; }
       window.DEFIZUZY_VIEW.renderDefizuzyPage(spBody, {
@@ -12157,7 +12187,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#raydieBtn', 'raydie'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
