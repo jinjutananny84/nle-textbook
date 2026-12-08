@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v238</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v239</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -3756,7 +3756,7 @@
           <div class="gf-card"><span class="gf-ic" data-ic='.tool[href="#/cards"]'></span><div><h4><a href="#/cards">Cards</a></h4><p>Flashcard จาก keyword ที่เก็บไว้ พลิกท่องเร็ว ๆ ก่อนนอนหรือระหว่างรอ</p></div></div>
           <div class="gf-card"><span class="gf-ic" data-ic='.tool[href="#/stats"]'></span><div><h4><a href="#/stats">Stats</a></h4><p>ดูจุดอ่อนรายบทและรายกล่อง จากผลประเมินตัวเองและคะแนนข้อสอบ</p></div></div>
           <div class="gf-card"><span class="gf-ic" data-ic='#pharmamonBtn'></span><div><h4><a href="#/pokedrug">Pokedrug</a></h4><p>สมุดยาสไตล์โปเกม่อน แยกกลุ่มยา กลไก ข้อบ่งใช้ ผลข้างเคียงที่ออกสอบบ่อย</p></div></div>
-          <div class="gf-card"><span class="gf-ic" data-ic='#doctorModeBtn'></span><div><h4><a href="#/doctor">Doctor &amp; Chart</a></h4><p>การ์ดคนไข้ cutpoint + diagnosis tree และแท็บ Flowchart วินิจฉัยแยกตามบท</p></div></div>
+          <div class="gf-card"><span class="gf-ic" data-ic='#doctorModeBtn'></span><div><h4><a href="#/doctor">Doctor</a></h4><p>การ์ดคนไข้ cutpoint + diagnosis tree และแท็บ Flowchart วินิจฉัยแยกตามบท</p></div></div>
           <div class="gf-card"><span class="gf-ic" data-ic='#atlasBtn'></span><div><h4><a href="#/kissnie">Atlas</a></h4><p>แผนที่ภาพจำรายระบบ กดแล้วเลือก Kissnie (ไต) · The Bone (กระดูก) · Single (หัวใจ) · Alveole (ปอด) · TEN brain (ประสาท) · Babie (สืบพันธุ์) · Ariel (ปรสิต)</p></div></div>
           <div class="gf-card"><span class="gf-ic" data-ic='#defizuzyBtn'></span><div><h4><a href="#/defizuzy">Defizuzy</a></h4><p>แผนที่ขาด/เกินวิตามินและแร่ธาตุ พร้อมคู่เทียบแยกโรคที่ชอบออก</p></div></div>
           <div class="gf-card"><span class="gf-ic" data-ic='#compreBtn'></span><div><h4><a href="#/survival">Compre</a></h4><p>กดแล้วเลือก Survival (keyword + กับดัก high-yield ก่อนเข้าห้องสอบ) หรือ 12 (PLO 12.2 ตามรอยอาการ สืบค้น Mock 3 ด่าน)</p></div></div>
@@ -6123,7 +6123,7 @@
     {
       key: 'raydie',
       title: 'Raydie — Imaging Atlas ครบ 8 ระบบ (135 มุมมอง · 198 รอยโรค · Basics Lab)',
-      area: 'เมนู Raydie (#/raydie) ในกลุ่ม Atlas บน Topbar, Sidebar และแผงเปิดครึ่งหน้า Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      area: 'เมนู Raydie (#/raydie) แยกเดี่ยวบน Topbar, Sidebar และแผงเปิดครึ่งหน้า Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'แผนที่รังสีวิทยาครบ 8 ระบบ (Neuro · Spine · Head & Neck · Chest · CVS · Abd & GI · Uro & Pelvis · Limbs & Joints) สไตล์ Soft Kawaii-Ida + สลับโหมด TEN ⇄ Film เทาทุกมุมมอง (XR, CT, MRI, US, Fluoro/Barium, DSA) + กล่อง Scout Cut-Plane + ปุ่มสลับปกติ ⇄ มีรอยโรคครบ 198 รอยโรค + Blank Quiz + Basics & Lab (CT HU Window Simulator & MRI Sequence Matcher)',
       added: 'v238'
     },
@@ -6562,7 +6562,7 @@
   /* ---------- 🧭 navV2: จัดเมนูแถบบนใหม่ (Mock · Review · Doctor & Chart · Atlas · Compre) ----------
      ปุ่มเดิมยังอยู่ใน DOM ทั้งหมด แค่ซ่อน/เปลี่ยนชื่อ — ปิด flag แล้วกลับเป็นเมนูเดิม 100% */
   const NAV_GROUPS = {
-    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#raydieBtn', 'raydie']] },
+    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel']] },
     compre: { label: 'Compre', items: [['#survivalBtn', 'survivalMode'], ['#meqTrailBtn', 'meqTrail']] }
   };
   function navV2On() { return draftOn('navV2'); }
@@ -6584,7 +6584,7 @@
     ['#dbBtn', '#drillBtn', '#notesBtn'].forEach(sel => { const el = $(sel); if (el) el.hidden = friend; });
     const dc = navDoctorChart();
     const fb = $('#flowsBtn'); if (fb) fb.hidden = dc;
-    setToolLabel($('#doctorModeBtn'), dc ? 'Doctor & Chart' : null, dc ? 'Doctor & Chart: การ์ดคนไข้ Cutpoint & Diagnosis Tree + Flowchart' : null);
+    setToolLabel($('#doctorModeBtn'), dc ? 'Doctor' : null, dc ? 'Doctor: การ์ดคนไข้ Cutpoint & Diagnosis Tree + Flowchart' : null);
     Object.entries(NAV_GROUPS).forEach(([k, g]) => {
       const on = g.items.filter(([, f]) => draftOn(f));
       g.items.forEach(([sel, f]) => { const el = $(sel); if (el && v2) el.hidden = true; });
