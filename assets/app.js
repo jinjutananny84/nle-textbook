@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v240</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v241</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5843,7 +5843,9 @@
             chapters: loadedCH(),
             focusCardId: params.get('card') || '',
             showTower: draftOn('doctorTower'),
-            showDiffRoom: draftOn('doctorDiffRoom')
+            showDiffRoom: draftOn('doctorDiffRoom'),
+            showTxPatho: draftOn('doctorTxPatho'),
+            onOpenDrug: (id, formId) => openPokedrugDrug(id, formId)
           });
         } else {
           view.innerHTML = '<p class="empty">กำลังโหลด Doctor Mode…</p>';
@@ -6336,6 +6338,13 @@
       area: 'เมนู Kissnie (#/kissnie) + เปิดแผงข้างปรับสัดส่วนได้ (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'ฟังก์ชันเรียนไตแบบเห็นภาพ: แผนที่ Nephron สีฟ้าแบ่งชั้น Cortex/Medulla, กราฟิกท่อเซลล์ตัดขวางแยกสี 5 ประเภท Channel, ไอออนกรอบวงกลม (Gen 3 Pokémon), ยา/ฮอร์โมนกรอบหัวใจแดง-เขียวกดจำลองผลเลือด-ปัสสาวะได้, การ์ดคนไข้ Doctor Mode และแท็บ RAAS + Acid-Base/Darrow-Yannet',
       added: 'v180'
+    },
+    {
+      key: 'doctorTxPatho',
+      title: 'Doctor Mode อัปเกรดใหญ่: Pathophysiology ทุกโรค + ยารักษา 1st → 2nd → 3rd Line พร้อมโปเกม่อน Pokedrug กดลิงก์ได้',
+      area: 'เมนู Doctor (#/doctor) และแท็บ Doctor ในแผงซ้าย (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เพิ่มสรุป Pathophysiology & Overview ครบทั้ง 82 โรค พร้อมบันไดยารักษาโรคไล่เรียง 1st Line → 2nd Line → 3rd Line แปะตัวโปเกม่อนจาก Pokedrug (365 ลิงก์) กดคลิกเปิดการ์ดยาใน Pokedrug ได้ทันที ทั้งในหน้ารายละเอียดและปุ่มย่อ 1st Line บนการ์ดรวม รองรับ Blind Mode และค้นหาด้วยชื่อยาได้',
+      added: 'v241'
     },
     {
       key: 'doctorMode',
@@ -11841,6 +11850,8 @@
         chapters: loadedCH(),
         showTower: draftOn('doctorTower'),
         showDiffRoom: draftOn('doctorDiffRoom'),
+        showTxPatho: draftOn('doctorTxPatho'),
+        onOpenDrug: (id, formId) => openPokedrugDrug(id, formId),
         scrollTop: () => $('#studyPanelBody', spEl).scrollTo({ top: 0, behavior: 'smooth' })
       });
     }

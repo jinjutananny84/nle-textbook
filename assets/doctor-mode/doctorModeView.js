@@ -199,6 +199,138 @@
       return first.displayValue || '';
     }
 
+    const ENRICH_MAP = window.DOCTOR_ENRICH_DATA || {};
+    const PM_DATA = window.PHARMAMON_DATA;
+    const PM_ART = window.PHARMAMON_ART;
+    const pmById = new Map();
+    if (PM_DATA && Array.isArray(PM_DATA.PHARMAMONS)) {
+      PM_DATA.PHARMAMONS.forEach(p => pmById.set(p.id, p));
+    }
+
+    function getEnrich(cardId) {
+      return ctx.showTxPatho ? (ENRICH_MAP[cardId] || null) : null;
+    }
+
+    function resolvePokedrug(drugId, displayName, explicitForm) {
+      if (!drugId) return null;
+      const p = pmById.get(drugId);
+      if (!p) return null;
+      let form = null;
+      if (Array.isArray(p.forms) && p.forms.length > 1) {
+        if (explicitForm) {
+          form = p.forms.find(f => f.id === explicitForm) || null;
+        }
+        if (!form && displayName) {
+          const low = String(displayName).toLowerCase();
+          form = p.forms.find(f => {
+            const keys = [f.id, f.short, f.name, ...(f.aliases || [])].filter(Boolean);
+            return keys.some(k => {
+              const kl = String(k).toLowerCase();
+              return kl.length >= 3 && (low.includes(kl) || kl.includes(low));
+            });
+          }) || null;
+        }
+      }
+      return { drug: p, form };
+    }
+
+    function renderPathoSection(card) {
+      const en = getEnrich(card.id);
+      if (!en || !en.patho) return '';
+      const rev = isRevealed(card.id, 'patho');
+      return `
+        <div class="dm-sec dm-patho-sec${rev ? '' : ' dm-blurred'}" data-reveal="${esc(card.id)}|patho">
+          <div class="dm-sec-h">
+            <span>PATHOPHYSIOLOGY &amp; OVERVIEW</span>
+            <small>${ui.blind ? 'แตะเพื่อเฉลยกลไกโรค' : 'กลไกและภาพรวมโรค'}</small>
+          </div>
+          <p class="dm-patho-txt">${rev ? esc(en.patho) : 'แตะเพื่อเฉลยรายละเอียดและ Pathophysiology ของโรคนี้…'}</p>
+        </div>
+      `;
+    }
+
+    function renderTreatmentSection(card, dark) {
+      const en = getEnrich(card.id);
+      if (!en || !Array.isArray(en.tx) || !en.tx.length) return '';
+
+      const linesHtml = en.tx.map(tier => {
+        const ln = tier.line || 1;
+        const rev = isRevealed(card.id, 'tx-' + ln);
+        const drugsHtml = (tier.drugs || []).map(d => {
+          const hit = d.id ? resolvePokedrug(d.id, d.name, d.form) : null;
+          if (hit && PM_ART) {
+            const p = hit.drug;
+            const f = hit.form;
+            const svg = PM_ART.renderPharmamonSVG(p, { isDark: dark, showEmblems: false, showHalo: false, form: f });
+            const pkmName = (f && f.short) ? `${p.pkmRef} · ${f.short}` : p.pkmRef;
+            const titleTip = `เปิดการ์ดยา ${p.name} (${p.pkmRef}) ใน Pokedrug`;
+            return `
+              <button type="button" class="dm-tx-poke" data-open-pokedrug="${esc(p.id)}"${f ? ` data-open-pokeform="${esc(f.id)}"` : ''} title="${esc(titleTip)}">
+                <span class="dm-tx-poke-art" aria-hidden="true">${svg}</span>
+                <span class="dm-tx-poke-info">
+                  <strong class="dm-tx-poke-name">${esc(d.name)} <span class="dm-tx-ext">↗</span></strong>
+                  <span class="dm-tx-poke-sub">${esc(d.role || pkmName)}</span>
+                </span>
+              </button>
+            `;
+          }
+          return `
+            <div class="dm-tx-pill">
+              <strong class="dm-tx-pill-name">${esc(d.name)}</strong>
+              ${d.role ? `<span class="dm-tx-pill-sub">${esc(d.role)}</span>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="dm-tx-row dm-tx-l${ln}${rev ? '' : ' dm-blurred'}" data-reveal="${esc(card.id)}|tx-${ln}">
+            <div class="dm-tx-row-head">
+              <span class="dm-tx-badge dm-tx-b${ln}">${esc(tier.title || (ln === 1 ? '1st Line' : ln === 2 ? '2nd Line' : '3rd Line'))}</span>
+              ${tier.note ? `<span class="dm-tx-note">${rev ? esc(tier.note) : 'แตะแถวนี้เพื่อเฉลยแนวทางการรักษา'}</span>` : ''}
+            </div>
+            <div class="dm-tx-drugs">
+              ${rev ? drugsHtml : '<span class="dm-tx-hidden-hint">แตะเพื่อเฉลยยารักษาโรค</span>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="dm-sec dm-tx-sec">
+          <div class="dm-sec-h">
+            <span>TREATMENT LADDER (1ST → 2ND → 3RD LINE)</span>
+            <small>${ui.blind ? 'แตะแต่ละขั้นเพื่อเฉลย' : 'กดโปเกม่อนเพื่อเปิดการ์ดยา Pokedrug ↗'}</small>
+          </div>
+          <div class="dm-tx-ladder">${linesHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderMiniFirstLinePokes(card, dark) {
+      if (ui.blind || !PM_ART) return '';
+      const en = getEnrich(card.id);
+      if (!en || !Array.isArray(en.tx) || !en.tx.length) return '';
+      const firstLine = en.tx[0];
+      const pokes = [];
+      const seen = new Set();
+      for (const d of (firstLine.drugs || [])) {
+        if (!d.id) continue;
+        const hit = resolvePokedrug(d.id, d.name, d.form);
+        if (!hit) continue;
+        const key = hit.form ? `${hit.drug.id}@${hit.form.id}` : hit.drug.id;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        pokes.push({ d, hit });
+        if (pokes.length >= 3) break;
+      }
+      if (!pokes.length) return '';
+      return `<div class="dm-mini-pokes" title="ยา 1st Line (กดเปิดใน Pokedrug)">${pokes.map(({ d, hit }) => `
+        <button type="button" class="dm-mini-poke-btn" data-open-pokedrug="${esc(hit.drug.id)}"${hit.form ? ` data-open-pokeform="${esc(hit.form.id)}"` : ''} title="1st Line: ${esc(d.name)} (${esc(hit.drug.pkmRef)}) — กดเปิด Pokedrug">
+          ${PM_ART.renderPharmamonSVG(hit.drug, { isDark: dark, showEmblems: false, showHalo: false, form: hit.form })}
+        </button>
+      `).join('')}</div>`;
+    }
+
     function renderGauge(card, cp) {
       const rev = isRevealed(card.id, 'cp-' + cp.id);
       const blurCls = rev ? '' : ' dm-blurred';
@@ -307,7 +439,7 @@
               <div class="dm-cues">${cuesHtml}</div>
               ${cutStr ? `<div class="dm-mini-cut${ui.blind ? ' dm-blurred' : ''}">${ui.blind ? 'Cutpoint ซ่อนอยู่' : esc(cutStr)}</div>` : ''}
               <div class="dm-mini-foot">
-                <div class="dm-barcode dm-barcode-sm"></div>
+                ${renderMiniFirstLinePokes(card, dark) || '<div class="dm-barcode dm-barcode-sm"></div>'}
                 <span class="dm-mini-more">ดูการ์ดเต็ม →</span>
               </div>
             </div>
@@ -394,6 +526,7 @@
 
             <section class="dm-zone dm-zone-clinical">
               <div class="dm-clinical-stack">
+                ${renderPathoSection(card)}
                 <div class="dm-sec">
                   <div class="dm-sec-h"><span>LABS TO ORDER</span><small>สีเข้ม = ส่งคัดกรองแรก</small></div>
                   <div class="dm-labs">${labsHtml}</div>
@@ -403,6 +536,7 @@
                   <div class="dm-gauges">${(card.cutpoints || []).map(cp => renderGauge(card, cp)).join('')}</div>
                 </div>
                 ${renderMiniTree(card)}
+                ${renderTreatmentSection(card, dark)}
               </div>
               <div class="dm-barcode-row">
                 <div class="dm-barcode"></div>
@@ -430,7 +564,9 @@
           if (ui.reviewFilter === '3' && lv !== 3) return false;
         }
         if (q) {
-          const hay = (c.title + ' ' + c.thTitle + ' ' + c.searchTerms + ' ' + c.systemLabel).toLowerCase();
+          const en = getEnrich(c.id);
+          const enTxt = en ? (en.patho + ' ' + (en.tx || []).map(t => (t.note || '') + ' ' + (t.drugs || []).map(d => d.name + ' ' + (d.role || '')).join(' ')).join(' ')) : '';
+          const hay = (c.title + ' ' + c.thTitle + ' ' + c.searchTerms + ' ' + c.systemLabel + ' ' + enTxt).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -604,11 +740,26 @@
 
       container.querySelectorAll('[data-open-card]').forEach(el => {
         el.onclick = e => {
-          if (e.target.closest('[data-rev-set]')) return;
+          if (e.target.closest('[data-rev-set]') || e.target.closest('[data-open-pokedrug]')) return;
           ui.openCardId = el.dataset.openCard;
           ui.revealed = {};
           draw();
           scrollTopFn();
+        };
+      });
+
+      container.querySelectorAll('[data-open-pokedrug]').forEach(btn => {
+        btn.onclick = e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const drugId = btn.dataset.openPokedrug;
+          const formId = btn.dataset.openPokeform || '';
+          if (!drugId) return;
+          if (typeof ctx.onOpenDrug === 'function') {
+            ctx.onOpenDrug(drugId, formId);
+          } else {
+            location.hash = '#/pharmamon?drug=' + encodeURIComponent(drugId) + (formId ? '&form=' + encodeURIComponent(formId) : '');
+          }
         };
       });
 
@@ -642,7 +793,7 @@
 
       container.querySelectorAll('[data-reveal]').forEach(el => {
         el.onclick = e => {
-          if (!ui.blind || e.target.closest('a')) return;
+          if (!ui.blind || e.target.closest('a') || e.target.closest('[data-open-pokedrug]')) return;
           const key = el.dataset.reveal;
           ui.revealed[key] = !ui.revealed[key];
           draw();
@@ -656,6 +807,10 @@
           if (!card) return;
           ui.revealed[cid + '|title'] = true;
           ui.revealed[cid + '|cues'] = true;
+          ui.revealed[cid + '|patho'] = true;
+          ui.revealed[cid + '|tx-1'] = true;
+          ui.revealed[cid + '|tx-2'] = true;
+          ui.revealed[cid + '|tx-3'] = true;
           (card.cutpoints || []).forEach(cp => { ui.revealed[cid + '|cp-' + cp.id] = true; });
           ((card.diagnosisTree && card.diagnosisTree.branches) || []).forEach((_, idx) => {
             ui.revealed[cid + '|dx-' + idx] = true;
