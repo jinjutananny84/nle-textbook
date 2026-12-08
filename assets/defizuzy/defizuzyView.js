@@ -42,7 +42,17 @@
     bunnelby: `<ellipse cx="34" cy="24" rx="11" ry="22" fill="#cbd5e1" transform="rotate(-14 34 24)"/><ellipse cx="32" cy="14" rx="9" ry="11" fill="#78350f" transform="rotate(-14 32 14)"/><ellipse cx="66" cy="24" rx="11" ry="22" fill="#cbd5e1" transform="rotate(14 66 24)"/><ellipse cx="68" cy="14" rx="9" ry="11" fill="#78350f" transform="rotate(14 68 14)"/><ellipse cx="50" cy="72" rx="20" ry="17" fill="#94a3b8"/><ellipse cx="50" cy="74" rx="12" ry="10" fill="#f8fafc"/><circle cx="50" cy="48" r="20" fill="#cbd5e1"/><ellipse cx="50" cy="54" rx="14" ry="9" fill="#f8fafc"/><circle cx="42" cy="46" r="3.4" fill="#0f172a"/><circle cx="58" cy="46" r="3.4" fill="#0f172a"/><rect x="46" y="57" width="8" height="5" rx="1.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>`,
     spewpa: `<polygon points="50,34 14,82 86,82" fill="#f8fafc"/><circle cx="50" cy="66" r="23" fill="#f1f5f9"/><circle cx="50" cy="36" r="19" fill="#475569"/><path d="M36,24 Q50,16 64,24" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="37" r="5" fill="#fef08a"/><circle cx="58" cy="37" r="5" fill="#fef08a"/><circle cx="42" cy="37" r="2.2" fill="#0f172a"/><circle cx="58" cy="37" r="2.2" fill="#0f172a"/><rect x="66" y="54" width="8" height="8" fill="#ef4444" transform="rotate(20 70 58)"/><rect x="30" y="64" width="8" height="8" fill="#1e293b" transform="rotate(45 34 68)"/><rect x="76" y="38" width="5" height="5" fill="#facc15" transform="rotate(15 78 40)"/>`,
     gogoat: `<path d="M36,24 Q16,6 14,32" fill="none" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/><path d="M56,22 Q76,4 82,28" fill="none" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/><rect x="34" y="72" width="7" height="16" rx="3" fill="#57534e"/><rect x="66" y="72" width="7" height="16" rx="3" fill="#57534e"/><ellipse cx="56" cy="66" rx="25" ry="16" fill="#d6b38c"/><circle cx="40" cy="54" r="17" fill="#15803d"/><circle cx="54" cy="52" r="15" fill="#16a34a"/><circle cx="64" cy="56" r="11" fill="#22c55e"/><circle cx="38" cy="38" r="17" fill="#92400e"/><ellipse cx="30" cy="44" rx="10" ry="7" fill="#e7c69e"/><circle cx="34" cy="37" r="3.2" fill="#ef4444"/>`,
-    chesnaught: `<ellipse cx="50" cy="58" rx="33" ry="27" fill="#15803d"/><ellipse cx="50" cy="60" rx="25" ry="22" fill="#fef3c7"/><polygon points="22,42 6,26 28,34" fill="#b45309"/><polygon points="78,42 94,26 72,34" fill="#b45309"/><polygon points="22,68 10,78 28,76" fill="#16a34a"/><polygon points="78,68 90,78 72,76" fill="#16a34a"/><circle cx="50" cy="34" r="16" fill="#f8fafc"/><path d="M34,34 Q50,20 66,34" fill="#b45309"/><circle cx="44" cy="35" r="3" fill="#0f172a"/><circle cx="56" cy="35" r="3" fill="#0f172a"/>`
+    chesnaught: `<ellipse cx="50" cy="58" rx="33" ry="27" fill="#15803d"/><ellipse cx="50" cy="60" rx="25" ry="22" fill="#fef3c7"/><polygon points="22,42 6,26 28,34" fill="#b45309"/><polygon points="78,42 94,26 72,34" fill="#b45309"/><polygon points="22,68 10,78 28,76" fill="#16a34a"/><polygon points="78,68 90,78 72,76" fill="#16a34a"/><circle cx="50" cy="34" r="16" fill="#f8fafc"/><path d="M34,34 Q50,20 66,34" fill="#b45309"/><circle cx="44" cy="35" r="3" fill="#0f172a"/><circle cx="56" cy="35" r="3" fill="#0f172a"/>`,
+    fletchling: `<polygon points="62,64 92,80 76,56" fill="#1e293b"/><polygon points="72,70 86,77 78,65" fill="#f8fafc"/><ellipse cx="50" cy="64" rx="24" ry="16" fill="#cbd5e1"/><ellipse cx="44" cy="68" rx="16" ry="11" fill="#f8fafc"/><ellipse cx="62" cy="58" rx="14" ry="9" fill="#475569" transform="rotate(-14 62 58)"/><circle cx="38" cy="40" r="18" fill="#ea580c"/><polygon points="28,24 22,12 38,24" fill="#f97316"/><polygon points="18,42 26,38 26,46" fill="#facc15"/><circle cx="32" cy="39" r="3.2" fill="#0f172a"/><circle cx="31" cy="37.8" r="1.1" fill="#ffffff"/>`,
+    furfrou: `<rect x="34" y="70" width="7" height="17" rx="3.5" fill="#1e293b"/><rect x="62" y="70" width="7" height="17" rx="3.5" fill="#1e293b"/><ellipse cx="52" cy="64" rx="22" ry="14" fill="#f8fafc"/><circle cx="76" cy="54" r="9" fill="#ffffff"/><circle cx="38" cy="44" r="15" fill="#ffffff"/><circle cx="48" cy="34" r="14" fill="#f1f5f9"/><circle cx="32" cy="32" r="12" fill="#ffffff"/><ellipse cx="26" cy="46" rx="10" ry="7" fill="#334155"/><circle cx="31" cy="44" r="2.8" fill="#ef4444"/><circle cx="17" cy="46" r="2.6" fill="#0f172a"/>`,
+    espurr: `<polygon points="32,32 18,12 44,24" fill="#cbd5e1"/><polygon points="68,32 82,12 56,24" fill="#cbd5e1"/><ellipse cx="50" cy="70" rx="17" ry="16" fill="#cbd5e1"/><ellipse cx="50" cy="72" rx="10" ry="10" fill="#f8fafc"/><circle cx="50" cy="44" r="21" fill="#e2e8f0"/><circle cx="41" cy="45" r="7" fill="#a855f7"/><circle cx="59" cy="45" r="7" fill="#a855f7"/><circle cx="41" cy="45" r="3.2" fill="#0f172a"/><circle cx="59" cy="45" r="3.2" fill="#0f172a"/><circle cx="40" cy="43" r="1.4" fill="#ffffff"/><circle cx="58" cy="43" r="1.4" fill="#ffffff"/>`,
+    meowstic: `<polygon points="34,30 16,8 44,22" fill="#1d4ed8"/><polygon points="66,30 84,8 56,22" fill="#1d4ed8"/><path d="M68,66 Q88,56 84,38" fill="none" stroke="#1e40af" stroke-width="6" stroke-linecap="round"/><path d="M66,72 Q90,74 88,58" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><polygon points="50,52 30,86 70,86" fill="#1d4ed8"/><polygon points="50,52 40,68 60,68" fill="#f8fafc"/><circle cx="50" cy="40" r="18" fill="#2563eb"/><circle cx="43" cy="41" r="4.2" fill="#2dd4bf"/><circle cx="57" cy="41" r="4.2" fill="#2dd4bf"/><circle cx="43" cy="41" r="2" fill="#0f172a"/><circle cx="57" cy="41" r="2" fill="#0f172a"/>`,
+    spritzee: `<ellipse cx="26" cy="56" rx="14" ry="9" fill="#f472b6" transform="rotate(-18 26 56)"/><ellipse cx="74" cy="56" rx="14" ry="9" fill="#f472b6" transform="rotate(18 74 56)"/><circle cx="50" cy="54" r="24" fill="#f9a8d4"/><circle cx="50" cy="42" r="19" fill="#f472b6"/><polygon points="50,48 41,54 50,62 59,54" fill="#ffffff"/><circle cx="41" cy="44" r="4.2" fill="#be123c"/><circle cx="59" cy="44" r="4.2" fill="#be123c"/><circle cx="40" cy="43" r="1.4" fill="#ffffff"/><circle cx="58" cy="43" r="1.4" fill="#ffffff"/>`,
+    swirlix: `<circle cx="32" cy="52" r="18" fill="#fbcfe8"/><circle cx="68" cy="52" r="18" fill="#fbcfe8"/><circle cx="50" cy="34" r="18" fill="#f9a8d4"/><circle cx="50" cy="64" r="20" fill="#fce7f3"/><circle cx="50" cy="50" r="18" fill="#ffffff"/><circle cx="42" cy="48" r="3.4" fill="#0f172a"/><circle cx="58" cy="48" r="3.4" fill="#0f172a"/><ellipse cx="50" cy="58" rx="6" ry="5" fill="#fb7185"/>`,
+    amaura: `<ellipse cx="54" cy="68" rx="22" ry="15" fill="#7dd3fc"/><rect x="38" y="76" width="7" height="12" rx="3" fill="#38bdf8"/><rect x="64" y="76" width="7" height="12" rx="3" fill="#38bdf8"/><rect x="34" y="36" width="12" height="34" rx="6" fill="#7dd3fc"/><path d="M24,26 Q14,16 26,18 M50,24 Q62,14 54,28" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="34" r="15" fill="#bae6fd"/><circle cx="33" cy="34" r="3.2" fill="#0284c7"/><polygon points="54,66 60,60 66,66 60,72" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>`,
+    dedenne: `<circle cx="24" cy="30" r="14" fill="#1e293b"/><circle cx="76" cy="30" r="14" fill="#1e293b"/><circle cx="24" cy="30" r="8" fill="#fb923c"/><circle cx="76" cy="30" r="8" fill="#fb923c"/><ellipse cx="50" cy="68" rx="20" ry="18" fill="#f97316"/><ellipse cx="50" cy="70" rx="12" ry="12" fill="#fef3c7"/><circle cx="50" cy="46" r="20" fill="#fb923c"/><circle cx="33" cy="52" r="6" fill="#ef4444"/><circle cx="67" cy="52" r="6" fill="#ef4444"/><circle cx="42" cy="44" r="3.2" fill="#0f172a"/><circle cx="58" cy="44" r="3.2" fill="#0f172a"/>`,
+    carbink: `<ellipse cx="50" cy="66" rx="26" ry="20" fill="#64748b"/><polygon points="34,76 42,60 50,78" fill="#38bdf8"/><polygon points="54,78 62,62 70,76" fill="#0ea5e9"/><ellipse cx="50" cy="48" rx="24" ry="12" fill="#f8fafc"/><polygon points="32,36 16,16 42,28" fill="#94a3b8"/><polygon points="68,36 84,16 58,28" fill="#94a3b8"/><circle cx="50" cy="40" r="15" fill="#475569"/><ellipse cx="43" cy="40" rx="3.4" ry="2.2" fill="#38bdf8"/><ellipse cx="57" cy="40" rx="3.4" ry="2.2" fill="#38bdf8"/>`,
+    goomy: `<path d="M40,28 Q34,12 42,10 M60,28 Q66,12 58,10" fill="none" stroke="#c084fc" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="62" rx="28" ry="22" fill="#d8b4fe"/><ellipse cx="50" cy="72" rx="24" ry="12" fill="#a855f7"/><circle cx="34" cy="62" r="6" fill="#4ade80"/><circle cx="66" cy="62" r="6" fill="#4ade80"/><circle cx="42" cy="52" r="3.2" fill="#0f172a"/><circle cx="58" cy="52" r="3.2" fill="#0f172a"/><path d="M45,58 Q50,62 55,58" fill="none" stroke="#581c87" stroke-width="2" stroke-linecap="round"/>`
   };
 
   let _auraUid = 0;
@@ -111,6 +121,9 @@
       else if (id === 'vitd') overlay = `<circle cx="76" cy="116" r="6" fill="#f59e0b" fill-opacity="0.8"/><circle cx="104" cy="116" r="6" fill="#f59e0b" fill-opacity="0.8"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">Hypercalcemia · นิ่วไต</text>`;
       else if (id === 'copper') overlay = `<circle cx="84.5" cy="46" r="5" fill="none" stroke="#b45309" stroke-width="1.8"/><circle cx="95.5" cy="46" r="5" fill="none" stroke="#b45309" stroke-width="1.8"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">Wilson: Kayser-Fleischer Ring</text>`;
       else if (id === 'b3') overlay = `<circle cx="90" cy="46" r="15" fill="#ef4444" fill-opacity="0.35"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">หน้าแดงร้อน (PG) · เก๊าท์</text>`;
+      else if (id === 'b6') overlay = `<path d="M54,112 L42,126 M126,112 L138,126" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">Sensory Neuropathy · Ataxia</text>`;
+      else if (id === 'vite') overlay = `<ellipse cx="70" cy="116" rx="10" ry="7" fill="#dc2626" fill-opacity="0.45"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">เสริมฤทธิ์ Warfarin · เลือดออกง่าย</text>`;
+      else if (id === 'fluoride') overlay = `<rect x="78" y="54" width="24" height="6" rx="2" fill="#ffffff" stroke="#b45309" stroke-width="1"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">ฟันตกกระ (Dental Fluorosis)</text>`;
       else if (id === 'vitc') overlay = `<polygon points="78,118 84,110 90,118 84,126" fill="#fbbf24" stroke="#b45309" stroke-width="1"/><text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">นิ่วไต Ca-Oxalate · ท้องเสีย</text>`;
       else overlay = `<text x="90" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--dz-fg)">ดูรายละเอียดภาวะเกินด้านล่าง</text>`;
     } else {
@@ -118,7 +131,16 @@
       else if (id === 'vitd') overlay = `<path d="M78,128 Q66,144 76,156" fill="none" stroke="#ca8a04" stroke-width="4.5" stroke-linecap="round"/><path d="M102,128 Q114,144 104,156" fill="none" stroke="#ca8a04" stroke-width="4.5" stroke-linecap="round"/><text x="90" y="165" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">ขาโก่ง (Genu varum) · Rachitic rosary</text>`;
       else if (id === 'b12') overlay = `<line x1="90" y1="68" x2="90" y2="142" stroke="#ec4899" stroke-width="3.2" stroke-dasharray="4 2"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">ลิ้นแดงเลี่ยน + ชาถุงมือถุงเท้า (SCD)</text>`;
       else if (id === 'b1') overlay = `<path d="M92,90 C89,82 78,84 80,94 C82,104 91,111 94,114 C99,109 107,101 105,92 C103,83 95,82 92,90 Z" fill="#ef4444" fill-opacity="0.72"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Wernicke (ตาเข/เซ) · Wet Beriberi</text>`;
+      else if (id === 'b2') overlay = `<circle cx="80" cy="54" r="3" fill="#e11d48"/><circle cx="100" cy="54" r="3" fill="#e11d48"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">2Cs: ปากนกกระจอก + เส้นเลือดกระจกตา</text>`;
       else if (id === 'b3') overlay = `<path d="M74,66 Q90,82 106,66 L110,78 Q90,94 70,78 Z" fill="#ea580c" fill-opacity="0.68"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Casal Necklace (ผื่นรอบคอ 3Ds)</text>`;
+      else if (id === 'b5') overlay = `<circle cx="76" cy="146" r="6" fill="#f97316" fill-opacity="0.6"/><circle cx="104" cy="146" r="6" fill="#f97316" fill-opacity="0.6"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Burning Feet · ผมร่วง · ลำไส้อักเสบ</text>`;
+      else if (id === 'b6') overlay = `<circle cx="90" cy="108" r="14" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="3 2"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Sideroblastic · ชาปลายมือ (INH) · ชัก</text>`;
+      else if (id === 'b7') overlay = `<path d="M74,34 Q90,26 106,34" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="3 2"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">ผมร่วง · ผื่นแดง (กินไข่ขาวดิบ Avidin)</text>`;
+      else if (id === 'vite') overlay = `<line x1="90" y1="68" x2="90" y2="142" stroke="#f43f5e" stroke-width="3" stroke-dasharray="4 2"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Hemolytic Anemia + Ataxia (MMA ปกติ)</text>`;
+      else if (id === 'calcium') overlay = `<path d="M52,110 L44,102 L48,96" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Tetany (Chvostek / Trousseau) · QT ยาว</text>`;
+      else if (id === 'selenium') overlay = `<path d="M92,90 C89,82 78,84 80,94 C82,104 91,111 94,114 C99,109 107,101 105,92 C103,83 95,82 92,90 Z" fill="#f97316" fill-opacity="0.72"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">Keshan Disease (หัวใจโต DCM)</text>`;
+      else if (id === 'fluoride') overlay = `<rect x="82" y="54" width="16" height="6" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">ฟันผุ (Dental Caries)</text>`;
+      else if (id === 'efa') overlay = `<circle cx="64" cy="118" r="7" fill="#c084fc" fill-opacity="0.4"/><circle cx="116" cy="118" r="7" fill="#c084fc" fill-opacity="0.4"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">ผิวแห้งตกสะเก็ด · ผมร่วง (TPN)</text>`;
       else if (id === 'vitc') overlay = `<circle cx="68" cy="116" r="2.2" fill="#dc2626"/><circle cx="74" cy="124" r="2.2" fill="#dc2626"/><circle cx="112" cy="116" r="2.2" fill="#dc2626"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">เหงือกเลือดออก · ขนคุด Corkscrew</text>`;
       else if (id === 'vita') overlay = `<g transform="translate(118, 22)"><circle cx="25" cy="25" r="21" fill="var(--dz-card)" stroke="#f97316" stroke-width="1.6"/><ellipse cx="25" cy="25" rx="14" ry="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/><circle cx="25" cy="25" r="4.5" fill="#0f172a"/><polygon points="33,22 38,25 33,28" fill="#cbd5e1"/></g><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">ตาบอดกลางคืน · ตาแห้ง Bitot spot</text>`;
       else if (id === 'vitk') overlay = `<ellipse cx="70" cy="116" rx="10" ry="7" fill="#7c3aed" fill-opacity="0.45"/><ellipse cx="112" cy="128" rx="9" ry="6" fill="#9333ea" fill-opacity="0.45"/><text x="90" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--dz-fg)">จ้ำเลือดง่าย · PT/INR ยืด</text>`;
@@ -403,6 +425,221 @@
       },
       doctorCard: null,
       exams: [{ source: 'b3-exams (NL1 จริง)', stem: 'ผู้ป่วยดื่มสุราเรื้อรัง มี ophthalmoplegia และความจำเสื่อม วินิจฉัย Wernicke ตำแหน่งใดได้รับผลกระทบเด่น?', choices: { A: 'Dorsomedial nucleus of thalamus & Mammillary body', B: 'Centromedial nucleus', C: 'Preoptic nucleus', D: 'Suprachiasmatic nucleus', E: 'Substantia nigra' }, ans: 'A', why: 'ขาด B1 เกิดรอยโรคเด่นที่ Mammillary body และ Dorsomedial nucleus ของ thalamus' }]
+    },
+    {
+      id: 'b2', side: 'left', cat: 'water', catLabel: 'ละลายน้ำ · ดาวฟ้า',
+      name: 'Vitamin B2', thName: 'ไรโบฟลาวิน (FAD/FMN)', poke: 'Fletchling', num: '#0661', art: 'fletchling', color: '#38bdf8',
+      organs: ['mouth', 'eye', 'skin'],
+      disease: 'Ariboflavinosis (2Cs: Cheilosis & Corneal Vascularization)',
+      activeNote: 'Cofactor ของปฏิกิริยา Oxidation-Reduction (FAD, FMN — Succinate DH, Glutathione reductase)',
+      evolutions: null,
+      symptoms: [
+        '2Cs: Cheilosis / Angular stomatitis (ปากนกกระจอก มุมปากแตก) + Corneal vascularization (เส้นเลือดงอกเข้ากระจกตา ตาแพ้แสง)',
+        'ลิ้นอักเสบสีม่วงแดง (Magenta glossitis) · Seborrheic dermatitis รอบจมูก/ถุงอัณฑะ'
+      ],
+      labs: 'RBC Glutathione reductase activity ↓ (EGRAC ↑)',
+      toxicity: {
+        highYield: false,
+        organs: ['kidney'],
+        disease: 'ไม่เป็นพิษ (ปัสสาวะสีเหลืองนีออนสดใส!)',
+        symptoms: ['ส่วนเกินขับออกทางปัสสาวะ ทำให้ปัสสาวะเป็นสีเหลืองสะท้อนแสง (Flavin) ซึ่งเป็นปกติและไม่อันตราย'],
+        labs: 'ไม่มีภาวะพิษทางคลินิก'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Biochem', stem: 'ผู้ป่วยมีมุมปากแตกอักเสบ (cheilosis) ลิ้นสีม่วงแดง และตรวจตาพบเส้นเลือดฝอยงอกเข้ากระจกตา (corneal vascularization) ขาดวิตามินใด?', choices: { A: 'Vitamin B1', B: 'Vitamin B2 (Riboflavin)', C: 'Vitamin B5', D: 'Vitamin B7', E: 'Vitamin E' }, ans: 'B', why: '2Cs (Cheilosis + Corneal vascularization) + Magenta tongue เป็นลักษณะจำเพาะของการขาด Vitamin B2 (Riboflavin)' }]
+    },
+    {
+      id: 'b5', side: 'left', cat: 'water', catLabel: 'ละลายน้ำ · ดาวฟ้า',
+      name: 'Vitamin B5', thName: 'กรดแพนโทเทนิก (CoA)', poke: 'Furfrou', num: '#0676', art: 'furfrou', color: '#38bdf8',
+      organs: ['nerve', 'skin', 'gut', 'kidney'],
+      disease: 'Burning Feet Syndrome & Adrenal Insufficiency',
+      activeNote: 'องค์ประกอบหลักของ Coenzyme A (CoA) และ Fatty acid synthase (พบในอาหารแทบทุกชนิดจึงขาดยาก)',
+      evolutions: null,
+      symptoms: [
+        'Burning feet syndrome (แสบร้อนฝ่าเท้า ปลายประสาทเสื่อม)',
+        'Dermatitis, Enteritis (ปวดท้อง คลื่นไส้), Alopecia (ผมร่วง), Adrenal insufficiency'
+      ],
+      labs: 'Whole blood / Urinary pantothenate ↓',
+      toxicity: {
+        highYield: false,
+        organs: ['gut'],
+        disease: 'แทบไม่เกิดพิษ (ขนาดสูงมากอาจท้องเสียเล็กน้อย)',
+        symptoms: ['ละลายน้ำและปลอดภัยสูง ขนาด > 10 g/วัน อาจทำให้ถ่ายเหลวเล็กน้อย'],
+        labs: 'ไม่มีภาวะพิษเด่นทางคลินิก'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Biochem', stem: 'วิตามินใดเป็นองค์ประกอบสำคัญของ Coenzyme A (CoA) และ Fatty acid synthase เมื่อขาดทำให้เกิดอาการแสบร้อนฝ่าเท้า (burning feet)?', choices: { A: 'Thiamine (B1)', B: 'Riboflavin (B2)', C: 'Pantothenic acid (B5)', D: 'Biotin (B7)', E: 'Folate (B9)' }, ans: 'C', why: 'Vitamin B5 (Pantothenic acid) เป็นส่วนประกอบหลักของ CoA และ Fatty acid synthase ขาดแล้วเกิด Burning feet, Dermatitis, Enteritis, Alopecia' }]
+    },
+    {
+      id: 'b6', side: 'left', cat: 'water', catLabel: 'ละลายน้ำ · ดาวฟ้า',
+      name: 'Vitamin B6 (PLP)', thName: 'ไพริดอกซีน (Pyridoxine)', poke: 'Meowstic', num: '#0678', art: 'meowstic', color: '#38bdf8',
+      organs: ['nerve', 'blood', 'brain', 'mouth'],
+      disease: 'Sideroblastic Anemia · Neuropathy · Convulsions',
+      activeNote: 'Active Form คือ PLP — Cofactor ของ ALA synthase (สร้าง Heme), Transamination (AST/ALT), สังเคราะห์ GABA/Serotonin/Dopamine และเปลี่ยน Tryptophan → Niacin!',
+      evolutions: [
+        { stage: 'ACTIVE', label: 'PLP (Pyridoxal-P)', poke: 'Meowstic', num: '#0678', art: 'meowstic', desc: 'รูปออกฤทธิ์! จำเป็นต่อ ALA synthase (สร้าง Heme), สร้าง GABA และ Transamination (AST/ALT)' },
+        { stage: 'DIET',   label: 'Pyridoxine (B6)',   poke: 'Espurr',   num: '#0677', art: 'espurr',   desc: 'รูปที่กินจากอาหาร/ยาเม็ด (ให้คู่กับ Isoniazid ป้องกันปลายประสาทอักเสบ!)' }
+      ],
+      symptoms: [
+        'Drug-induced เด่นสุด: Isoniazid (INH) และ Oral Contraceptives (OCP) → ชาปลายมือปลายเท้า (Peripheral neuropathy)',
+        'Sideroblastic anemia (Microcytic anemia + Ringed sideroblasts ในไขกระดูก + Ferritin สูง!)',
+        'ทารกขาด B6 → ชักดื้อยากันชัก (ขาด GABA) · Hyperirritability · Glossitis / Cheilosis'
+      ],
+      labs: 'MCV < 80 · Ferritin ↑ · Bone marrow: Ringed sideroblasts (Prussian blue)',
+      toxicity: {
+        highYield: true,
+        organs: ['nerve', 'skin'],
+        disease: 'Severe Sensory Neuropathy & Ataxia (วิตามินละลายน้ำที่เกิดพิษได้!)',
+        symptoms: [
+          'กิน B6 ขนาดสูงเรื้อรัง (> 500 mg/วัน) → ทำลาย Dorsal root ganglia เกิด ชาปลายมือเท้า เดินเซ (Sensory ataxia) เสีย Proprioception!',
+          'ผื่นไวแสง (Photosensitive dermatoses)'
+        ],
+        labs: 'Plasma PLP ↑↑ (อาการชาจะคล้ายตอนขาด B6 ต้องซักประวัติอาหารเสริม!)'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Pharm & Heme', stem: 'ผู้ป่วยวัณโรคกินยา Isoniazid (INH) มา 2 เดือน มีอาการชาปลายมือปลายเท้าและซีด (MCV 72, Ferritin สูง, พบ Ringed sideroblasts) ต้องให้วิตามินใดเสริม?', choices: { A: 'Vitamin B1', B: 'Vitamin B2', C: 'Vitamin B6 (Pyridoxine)', D: 'Vitamin B12', E: 'Folate' }, ans: 'C', why: 'INH จับกับ Vitamin B6 (PLP) ทำให้ขาด B6 ส่งผลให้เกิด Peripheral neuropathy และ Sideroblastic anemia (เพราะ ALA synthase ต้องใช้ PLP)' }]
+    },
+    {
+      id: 'b7', side: 'left', cat: 'water', catLabel: 'ละลายน้ำ · ดาวฟ้า',
+      name: 'Vitamin B7 (Biotin)', thName: 'ไบโอติน (Biotin)', poke: 'Spritzee', num: '#0682', art: 'spritzee', color: '#38bdf8',
+      organs: ['skin', 'gut', 'brain'],
+      disease: 'Dermatitis · Alopecia · Enteritis (Avidin!)',
+      activeNote: 'Cofactor ของ Carboxylases ทุกตัว (จำ ABC = ATP, Biotin, CO₂: Pyruvate / Acetyl-CoA / Propionyl-CoA carboxylase)',
+      evolutions: null,
+      symptoms: [
+        'Classic NLE Clue: กินไข่ขาวดิบปริมาณมาก (Raw egg whites มีโปรตีน Avidin จับ Biotin แน่น!) หรือกินยาปฏิชีวนะนาน',
+        'ผมร่วง (Alopecia), ผื่นแดงลอกรอบตา/จมูก/ปาก (Dermatitis), ลำไส้อักเสบ (Enteritis), กล้ามเนื้ออ่อนแรง'
+      ],
+      labs: 'Urinary 3-hydroxyisovaleric acid ↑ · Lactic acidosis · (ระวัง: กิน Biotin สูงรบกวนผลตรวจ TFT/Troponin ได้!)',
+      toxicity: {
+        highYield: true,
+        organs: ['thyroid', 'heart'],
+        disease: 'Lab Assay Interference! (หลอกผลแล็บไทรอยด์ & Troponin)',
+        symptoms: [
+          'ตัว Biotin ไม่เป็นพิษต่ออวัยวะ แต่ กินอาหารเสริม Biotin ขนาดสูงจะไปกวน Biotin-streptavidin assay!',
+          'ทำให้ผล TFT หลอกว่า ไทรอยด์เป็นพิษ (TSH ต่ำหลอก, FT4 สูงหลอก) และ Troponin ต่ำหลอกในคนไข้ MI!'
+        ],
+        labs: 'ควรหยุด Biotin 48–72 ชม. ก่อนเจาะ TFT / Troponin'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Biochem', stem: 'นักเพาะกายชอบกินไข่ขาวดิบวันละ 10 ฟอง ต่อมามีผมร่วง ผื่นแดงรอบปากและตา อ่อนเพลีย เอนไซม์กลุ่มใดที่ทำงานบกพร่อง?', choices: { A: 'Transaminases', B: 'Carboxylases (Biotin-dependent)', C: 'Hydroxylases', D: 'Dehydrogenases', E: 'Decarboxylases' }, ans: 'B', why: 'ไข่ขาวดิบมี Avidin ซึ่งจับกับ Biotin (B7) ไม่ให้ดูดซึม ทำให้เอนไซม์กลุ่ม Carboxylase (Pyruvate/Acetyl-CoA/Propionyl-CoA carboxylase) ทำงานไม่ได้' }]
+    },
+    {
+      id: 'vite', side: 'left', cat: 'fat', catLabel: 'ละลายไขมัน · หัวใจแดง',
+      name: 'Vitamin E', thName: 'โทโคฟีรอล (Tocopherol)', poke: 'Swirlix', num: '#0684', art: 'swirlix', color: '#ef4444',
+      organs: ['blood', 'nerve', 'eye'],
+      disease: 'Hemolytic Anemia + Spinocerebellar Ataxia',
+      activeNote: 'Antioxidant ป้องกัน Free radical lipid peroxidation ของเยื่อหุ้ม RBC และ Myelin (พบขาดใน Abetalipoproteinemia / Cystic fibrosis)',
+      evolutions: null,
+      symptoms: [
+        'Hemolytic anemia (RBC เปราะแตกง่าย พบ Acanthocytes ใน Abetalipoproteinemia)',
+        'Posterior column & Spinocerebellar demyelination: เดินเซ (Ataxia), เสีย Proprioception/Vibration, Areflexia — คล้าย B12 แต่ ไม่มี Megaloblastic anemia & MMA ปกติ!'
+      ],
+      labs: 'Serum α-tocopherol ↓ · Reticulocyte ↑ · MCV ปกติ · MMA ปกติ!',
+      toxicity: {
+        highYield: true,
+        organs: ['blood', 'liver', 'gut'],
+        disease: 'Bleeding Risk (เสริมฤทธิ์ Warfarin!) & NEC ในทารก',
+        symptoms: [
+          'Vit E ขนาดสูงไปขัดขวางการเมตาบอไลซ์ Vitamin K → เสริมฤทธิ์ Warfarin ทำให้เลือดออกง่าย (PT/INR ยืด)',
+          'ในทารกคลอดก่อนกำหนดเพิ่มความเสี่ยง Necrotizing enterocolitis (NEC)'
+        ],
+        labs: 'PT / INR ↑ (โดยเฉพาะเมื่อกินคู่ Warfarin)'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Heme & Neuro', stem: 'เด็กเป็น Cystic fibrosis มีอาการเดินเซ เสียความรู้สึกตำแหน่งข้อ (proprioception) และซีดจากเม็ดเลือดแดงแตก (hemolytic anemia) แต่ MCV และ MMA ปกติ ขาดวิตามินใด?', choices: { A: 'Vitamin B12', B: 'Vitamin E', C: 'Vitamin B1', D: 'Vitamin K', E: 'Folate' }, ans: 'B', why: 'อาการทางไขสันหลังคล้าย B12 แต่มี Hemolytic anemia และไม่มี Megaloblastic/MMA ปกติ ในคนไข้ Fat malabsorption = ขาด Vitamin E!' }]
+    },
+    {
+      id: 'calcium', side: 'right', cat: 'mineral', catLabel: 'แร่ธาตุ · หกเหลี่ยมทอง',
+      name: 'Calcium (Ca²⁺)', thName: 'แคลเซียม', poke: 'Amaura', num: '#0698', art: 'amaura', color: '#f59e0b',
+      organs: ['bone', 'nerve', 'heart'],
+      disease: 'Tetany (Hypocalcemia) & Osteoporosis',
+      activeNote: 'คุมโดย PTH + Calcitriol (Active Vit D) + Calcitonin — อย่าลืมแก้ค่า Ca ตาม Albumin (Corrected Ca) หรือเจาะ Ionized Ca²⁺!',
+      kissnieLink: true,
+      evolutions: null,
+      symptoms: [
+        'Hypocalcemia → Neuromuscular excitability: ชาปาก/นิ้ว, มือจีบเกร็ง (Carpopedal spasm), Chvostek sign (+), Trousseau sign (+), ชัก',
+        'EKG: Prolonged QT interval (เสี่ยง Torsades de pointes!) · ขาดเรื้อรัง → กระดูกพรุน (Osteoporosis)'
+      ],
+      labs: 'Ionized Ca²⁺ ↓ · Corrected Ca < 8.5 mg/dL · EKG: QT ยาว · เช็ค Mg²⁺ ด้วยเสมอ!',
+      toxicity: {
+        highYield: true,
+        organs: ['kidney', 'brain', 'heart', 'gut'],
+        disease: 'Hypercalcemia (Stones, Bones, Groans, Psychiatric Overtones)',
+        symptoms: [
+          'นิ่วไต (Nephrolithiasis), ปัสสาวะบ่อย (Nephrogenic DI), ปวดกระดูก, ท้องผูก/ตับอ่อนอักเสบ, ซึมสับสน',
+          'EKG: Shortened QT interval! · สาเหตุ 90%: Primary hyperparathyroidism & Malignancy'
+        ],
+        labs: 'Corrected Ca > 10.5 · เจาะ PTH แยก (PTH ↑ = HyperPTH · PTH ↓ = Malignancy / Vit D tox)'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Endo & Cardio', stem: 'ผู้ป่วยหลังผ่าตัดไทรอยด์มีอาการชาบริเวณรอบปาก มือจีบเกร็งเมื่อบีบ cuff วัดความดัน (Trousseau sign +) คลื่นไฟฟ้าหัวใจจะพบความผิดปกติใด?', choices: { A: 'Shortened QT interval', B: 'Prolonged QT interval', C: 'Peaked T wave', D: 'Delta wave', E: 'Sawtooth flutter wave' }, ans: 'B', why: 'Post-thyroidectomy hypoparathyroidism ทำให้เกิด Hypocalcemia ซึ่งมี Chvostek/Trousseau (+) และ EKG พบ Prolonged QT interval' }]
+    },
+    {
+      id: 'selenium', side: 'right', cat: 'mineral', catLabel: 'แร่ธาตุ · หกเหลี่ยมทอง',
+      name: 'Selenium (Se)', thName: 'ซีลีเนียม', poke: 'Dedenne', num: '#0702', art: 'dedenne', color: '#f59e0b',
+      organs: ['heart', 'thyroid', 'bone'],
+      disease: 'Keshan Disease (Dilated Cardiomyopathy)',
+      activeNote: 'Cofactor ของ Glutathione peroxidase (ต้านอนุมูลอิสระ) และ 5\'-Deiodinase (เปลี่ยน T₄ → T₃!)',
+      evolutions: null,
+      symptoms: [
+        'Keshan disease: Dilated cardiomyopathy (หัวใจโต บีบตัวอ่อน หัวใจล้มเหลว) พบในพื้นที่ดินขาด Se หรือคนไข้ TPN นาน',
+        'Kashin-Beck disease (ข้อเสื่อมผิดรูป) · ปวดกล้ามเนื้อ (Myositis)'
+      ],
+      labs: 'Plasma Selenium ↓ · RBC Glutathione peroxidase ↓',
+      toxicity: {
+        highYield: true,
+        organs: ['skin', 'mouth', 'nerve'],
+        disease: 'Selenosis (กลิ่นกระเทียม · ผมร่วง · เล็บเปราะ)',
+        symptoms: ['ลมหายใจมีกลิ่นกระเทียม (Garlic breath), ผมร่วง, เล็บเปราะหลุด, ผื่นผิวหนัง, ปลายประสาทอักเสบ'],
+        labs: 'Serum / Urinary Selenium ↑↑'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Cardio & Nutrition', stem: 'ผู้ป่วยได้รับสารอาหารทางหลอดเลือดดำ (TPN) นานหลายเดือน ต่อมาเกิดหัวใจโตและบีบตัวลดลง (dilated cardiomyopathy) เอนไซม์ Glutathione peroxidase ทำงานลดลง ขาดจุลธาตุใด?', choices: { A: 'Zinc', B: 'Copper', C: 'Selenium', D: 'Fluoride', E: 'Iodine' }, ans: 'C', why: 'Selenium เป็น cofactor ของ Glutathione peroxidase การขาดทำให้เกิด Keshan disease (Dilated cardiomyopathy)' }]
+    },
+    {
+      id: 'fluoride', side: 'right', cat: 'mineral', catLabel: 'แร่ธาตุ · หกเหลี่ยมทอง',
+      name: 'Fluoride (F⁻)', thName: 'ฟลูออไรด์', poke: 'Carbink', num: '#0703', art: 'carbink', color: '#f59e0b',
+      organs: ['mouth', 'bone'],
+      disease: 'Dental Caries (ฟันผุ)',
+      activeNote: 'เปลี่ยน Hydroxyapatite เป็น Fluoroapatite ที่เคลือบฟัน ทำให้ทนกรดและป้องกันฟันผุ',
+      evolutions: null,
+      symptoms: ['เคลือบฟันอ่อนแอ ฟันผุง่าย (Dental caries)'],
+      labs: 'Clinical dental exam',
+      toxicity: {
+        highYield: true,
+        organs: ['mouth', 'bone'],
+        disease: 'Dental Fluorosis (ฟันตกกระ) & Skeletal Fluorosis',
+        symptoms: [
+          'เด็กได้รับ Fluoride เกิน (กลืนยาสีฟัน/น้ำบาดาลที่มี F⁻ สูง) → ฟันตกกระเป็นจุดขาวขุ่นหรือน้ำตาล (Mottled enamel)',
+          'เรื้อรังปริมาณสูงมาก → กระดูกแข็งเปราะ ปวดข้อ (Skeletal fluorosis)'
+        ],
+        labs: 'Clinical enamel mottling · Urinary fluoride ↑'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Peds & Dental', stem: 'เด็ก 8 ขวบดื่มน้ำบาดาลเป็นประจำ ฟันแท้ที่ขึ้นใหม่มีรอยด่างสีขาวขุ่นและสีน้ำตาลทั่วผิวเคลือบฟัน (mottled enamel) เกิดจากการได้รับสารใดเกินขนาด?', choices: { A: 'Calcium', B: 'Fluoride', C: 'Vitamin D', D: 'Iron', E: 'Zinc' }, ans: 'B', why: 'การได้รับ Fluoride เกินขนาดในช่วงสร้างฟันแท้ทำให้เกิด Dental fluorosis (Mottled enamel)' }]
+    },
+    {
+      id: 'efa', side: 'right', cat: 'macro', catLabel: 'สารอาหารหลัก · เพชรม่วง',
+      name: 'Essential Fatty Acids', thName: 'กรดไขมันจำเป็น (ω-3 / ω-6)', poke: 'Goomy', num: '#0704', art: 'goomy', color: '#a855f7',
+      organs: ['skin', 'eye', 'brain'],
+      disease: 'Scaly Dermatitis · Alopecia (TPN ไร้ไขมัน)',
+      activeNote: 'Linoleic acid (ω-6 → Arachidonic acid) และ α-Linolenic acid (ω-3 → EPA/DHA) ร่างกายสร้างเองไม่ได้!',
+      evolutions: null,
+      symptoms: [
+        'พบในคนไข้ TPN ที่ไม่ได้เติม Lipid emulsion หรือ Fat malabsorption รุนแรง',
+        'ผิวแห้งลอกตกสะเก็ด (Scaly dermatitis), ผมร่วง (Alopecia), แผลหายช้า, เกล็ดเลือดต่ำ, พัฒนาการสมองและจอตาช้าในทารก'
+      ],
+      labs: 'Triene : Tetraene ratio (Mead acid : Arachidonic acid) > 0.4!',
+      toxicity: {
+        highYield: false,
+        organs: ['blood'],
+        disease: 'ω-3 ขนาดสูงมากอาจเพิ่มความเสี่ยงเลือดออกเล็กน้อย',
+        symptoms: ['Omega-3 ขนาดสูงมาก (> 3–4 g/วัน) มีฤทธิ์ต้านเกล็ดเลือดอ่อนๆ และอาจเพิ่มความเสี่ยง Atrial fibrillation ในบางราย'],
+        labs: 'ไม่มีเกณฑ์พิษเฉียบพลันชัดเจน'
+      },
+      doctorCard: null,
+      exams: [{ source: 'NL1 / Biochem & Surgery', stem: 'ผู้ป่วยได้รับ TPN แบบไม่มี Lipid นาน 4 สัปดาห์ เกิดผื่นผิวหนังแห้งลอกตกสะเก็ด ผมร่วง และแผลหายช้า ผลแล็บพบ Triene:Tetraene ratio > 0.4 ขาดสารอาหารใด?', choices: { A: 'Vitamin B12', B: 'Essential Fatty Acids (Linoleic / α-Linolenic)', C: 'Vitamin K', D: 'Selenium', E: 'Iodine' }, ans: 'B', why: 'Triene:Tetraene ratio > 0.4 + Scaly dermatitis ในคนไข้ TPN ที่ไม่ได้รับไขมัน = Essential Fatty Acid Deficiency' }]
     }
   ];
 
@@ -478,6 +715,41 @@
         { label: 'การตั้งครรภ์ & ยา', l: 'ให้ Vit A ลดอัตราตายในเด็กเป็นโรคหัด (Measles)!', r: 'Teratogen รุนแรง! (Isotretinoin ห้ามคนท้องเด็ดขาด)' }
       ],
       trap: 'เจอเด็กเป็นโรคหัด (Measles) ในข้อสอบ NLE → ให้เสริม Vitamin A ลดอัตราการเสียชีวิต!'
+    },
+    {
+      id: 'b12-vite', title: 'Vit B12 vs Vit E', badge: 'Posterior Column / Ataxia (เดินเซ-เสีย Proprioception)',
+      left: { name: 'Vitamin B12 Deficiency', poke: '#0666 Vivillon', art: 'vivillon', cat: 'water', accent: '#0284c7' },
+      right: { name: 'Vitamin E Deficiency', poke: '#0684 Swirlix', art: 'swirlix', cat: 'fat', accent: '#ef4444' },
+      rows: [
+        { label: 'อาการทางประสาท (เหมือนกัน!)', l: 'SCD: เดินเซ เสีย Vibration/Proprioception', r: 'Spinocerebellar/Posterior column: เดินเซ เสีย Vibration/Proprioception' },
+        { label: 'ลักษณะเลือดจาง (จุดตัด!)', l: 'Megaloblastic anemia (MCV > 100 + Hyperseg PMN)', r: 'Hemolytic anemia (MCV ปกติ + Acanthocytes)' },
+        { label: 'Methylmalonic Acid (MMA)', l: 'สูงมาก (↑↑)', r: 'ปกติ (Normal)' },
+        { label: 'สาเหตุพบบ่อย', l: 'Vegan, Pernicious anemia, ตัด Terminal ileum', r: 'Abetalipoproteinemia, Cystic fibrosis, Fat malabsorption' }
+      ],
+      trap: 'ข้อสอบชอบหลอกให้ตอบ B12 เมื่อเห็น Posterior column + Ataxia แต่ถ้ามี Hemolytic anemia และ MCV/MMA ปกติ → ตอบ Vitamin E ทันที!'
+    },
+    {
+      id: 'b6-iron', title: 'Vit B6 (Sideroblastic) vs Iron (IDA)', badge: 'Microcytic Anemia (MCV < 80)',
+      left: { name: 'Vitamin B6 Deficiency', poke: '#0678 Meowstic', art: 'meowstic', cat: 'water', accent: '#2563eb' },
+      right: { name: 'Iron Deficiency (IDA)', poke: '#0654 Braixen', art: 'braixen', cat: 'mineral', accent: '#d97706' },
+      rows: [
+        { label: 'กลไกการซีด', l: 'ขาด PLP → ALA synthase พัง (สร้าง Protoporphyrin ไม่ได้)', r: 'ขาดเหล็ก → ไม่มี Fe²⁺ ใส่ใน Heme' },
+        { label: 'Serum Ferritin / Iron', l: 'Ferritin สูง (↑) · Serum Iron สูง · TIBC ต่ำ', r: 'Ferritin ต่ำ (↓) · Serum Iron ต่ำ · TIBC สูง' },
+        { label: 'ไขกระดูก (Bone Marrow)', l: 'พบ Ringed sideroblasts (เหล็กคั่งรอบนิวเคลียส)', r: 'ไม่พบเหล็กสะสม (Absent marrow iron)' },
+        { label: 'ประวัติเด่นในโจทย์', l: 'กินยาต้านวัณโรค Isoniazid (INH) + ชาปลายมือเท้า', r: 'เสียเลือดเรื้อรัง (GI / ประจำเดือน) + เล็บช้อน Koilonychia' }
+      ],
+      trap: 'เจอ Microcytic anemia แต่ Ferritin สูง + กินยา INH → ห้ามให้เหล็กเพิ่ม! ต้องให้ Vitamin B6 (Pyridoxine)!'
+    },
+    {
+      id: 'b2-b3-b7', title: 'B2 vs B3 vs B7 (ผิว/ปาก/ผม)', badge: 'Water-Soluble Derm & Mouth Clues',
+      left: { name: 'B2 (2Cs) & B7 (Avidin)', poke: '#0661 Fletchling · #0682 Spritzee', art: 'fletchling', cat: 'water', accent: '#0284c7' },
+      right: { name: 'B3 Pellagra (3Ds)', poke: '#0667 Litleo', art: 'litleo', cat: 'water', accent: '#ea580c' },
+      rows: [
+        { label: 'คีย์เวิร์ดจำแม่น', l: 'B2 = 2Cs (Cheilosis + Corneal vasc) · B7 = ไข่ขาวดิบ (Avidin) + ผมร่วง', r: 'B3 = 3Ds (Dermatitis Casal necklace, Diarrhea, Dementia)' },
+        { label: 'Coenzyme สำคัญ', l: 'B2 = FAD/FMN · B7 = Carboxylases (ABC)', r: 'B3 = NAD⁺ / NADP⁺ (สร้างจาก Tryptophan โดยใช้ B6)' },
+        { label: 'ภาวะเกิน (Toxicity)', l: 'B2 ปัสสาวะเหลืองนีออน · B7 หลอกผลแล็บ TFT/Troponin!', r: 'B3 เกินทำ Facial flushing (PG) + เก๊าท์ + น้ำตาลสูง' }
+      ],
+      trap: 'ถ้าโจทย์บอกว่ากิน "ไข่ขาวดิบ" → ตอบ Biotin (B7) · ถ้าบอก "ผื่นรอบคอไหม้แดด + ท้องเสีย + สับสน" → ตอบ Niacin (B3)!'
     }
   ];
 
@@ -775,6 +1047,12 @@
 
       const curDiff = DIFF_PAIRS.find(p => p.id === state.selectedDiffId) || DIFF_PAIRS[0];
 
+      const totalN = NUTRIENTS.length;
+      const cntWater = NUTRIENTS.filter(n => n.cat === 'water').length;
+      const cntFat = NUTRIENTS.filter(n => n.cat === 'fat').length;
+      const cntMin = NUTRIENTS.filter(n => n.cat === 'mineral').length;
+      const cntMacro = NUTRIENTS.filter(n => n.cat === 'macro').length;
+
       container.innerHTML = `
         <div class="dz-wrap">
           <header class="dz-card dz-head">
@@ -785,9 +1063,9 @@
               <div>
                 <div class="dz-title-row">
                   <h1 class="dz-title">Defizuzy</h1>
-                  <span class="dz-pill">Owner Draft · 13 ตัว (Gen 6 Kalos)</span>
+                  <span class="dz-pill">Owner Draft · ครบ ${totalN} ตัว (วิตามินครบ 13/13 · Gen 6 Kalos)</span>
                 </div>
-                <p class="dz-subtxt">แผนที่การขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร — กดโปเกม่อนหรืออวัยวะบนตัว TAN เพื่อสำรวจ</p>
+                <p class="dz-subtxt">แผนที่การขาดและภาวะเกินของวิตามินครบทุกตัว แร่ธาตุ และสารอาหาร — กดโปเกม่อนหรืออวัยวะบนตัว TAN เพื่อสำรวจ</p>
               </div>
             </div>
             <div class="dz-tabs">
@@ -797,7 +1075,7 @@
               </button>
               <button type="button" class="dz-btn${state.view === 'diff' ? ' is-active' : ''}" data-view="diff">
                 <svg class="dz-ic" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5L5 7Z"/><path d="M19 7l-2.5 6h5L19 7Z"/></svg>
-                คู่เทียบแยกโรค (6 คู่)
+                คู่เทียบแยกโรค (${DIFF_PAIRS.length} คู่)
               </button>
               <button type="button" class="dz-btn${state.view === 'dex' ? ' is-active' : ''}" data-view="dex">
                 <svg class="dz-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -813,22 +1091,22 @@
                 <button type="button" class="dz-mode-btn is-tox${isTox ? ' is-active' : ''}" data-mode="tox">เกิน (Toxicity)</button>
               </div>
               <div class="dz-filters">
-                <button type="button" class="dz-chip${state.catFilter === 'all' ? ' is-active' : ''}" data-cat="all">ทั้งหมด (13)</button>
+                <button type="button" class="dz-chip${state.catFilter === 'all' ? ' is-active' : ''}" data-cat="all">ทั้งหมด (${totalN})</button>
                 <button type="button" class="dz-chip${state.catFilter === 'water' ? ' is-active' : ''}" data-cat="water">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.5 21.5 9.4 16.7 14 17.9 20.6 12 17.4 6.1 20.6 7.3 14 2.5 9.4 9.1 8.5 12 2.5"/></svg>
-                  ละลายน้ำ (5)
+                  ละลายน้ำ (${cntWater})
                 </button>
                 <button type="button" class="dz-chip${state.catFilter === 'fat' ? ' is-active' : ''}" data-cat="fat">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.3" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.8-9-9.5A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9 5c-1.5 4.7-9 9.5-9 9.5Z"/></svg>
-                  ละลายไขมัน (3)
+                  ละลายไขมัน (${cntFat})
                 </button>
                 <button type="button" class="dz-chip${state.catFilter === 'mineral' ? ' is-active' : ''}" data-cat="mineral">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.3 20.5 16.7 12 21.5 3.5 16.7 3.5 7.3"/></svg>
-                  แร่ธาตุ (4)
+                  แร่ธาตุ (${cntMin})
                 </button>
                 <button type="button" class="dz-chip${state.catFilter === 'macro' ? ' is-active' : ''}" data-cat="macro">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.3" stroke-linejoin="round"><polygon points="12 2.5 21.5 12 12 21.5 2.5 12"/></svg>
-                  PEM (1)
+                  สารอาหารหลัก (${cntMacro})
                 </button>
               </div>
               ${state.organFilter ? `<div class="dz-organ-badge"><span>กรองอวัยวะ:</span><strong>${esc(ORGANS[state.organFilter].name)}</strong><button type="button" data-clear-organ="1">✕</button></div>` : ''}
@@ -927,7 +1205,7 @@
           ${state.view === 'dex' ? `
             <section class="dz-card dz-diff-wrap">
               <div style="margin-bottom:12px">
-                <h2 style="margin:0 0 2px;font-size:15px;font-weight:800">Defizuzy National Dex (13 ตัว)</h2>
+                <h2 style="margin:0 0 2px;font-size:15px;font-weight:800">Defizuzy National Dex (${totalN} ตัว · วิตามินครบ 13/13)</h2>
                 <p class="dz-subtxt">กดการ์ดเพื่อกลับไปดูจุดโจมตีบนตัว TAN X-Ray</p>
               </div>
               <div class="dz-dex-grid">

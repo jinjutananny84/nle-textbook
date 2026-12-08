@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v239</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v240</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6178,9 +6178,9 @@
     },
     {
       key: 'defizuzy',
-      title: 'Defizuzy (แผนที่ขาด/เกินวิตามิน แร่ธาตุ & PEM · TAN X-Ray · Gen 6 Kalos · Evolution · คู่เทียบแยกโรค)',
+      title: 'Defizuzy (ครบ 22 ตัว · วิตามินครบ 13/13 + แร่ธาตุ 7 + สารอาหารหลัก 2 · TAN X-Ray · Evolution · คู่เทียบ 9 คู่)',
       area: 'เมนู Defizuzy (#/defizuzy) โลโก้ Florges กรอบหัวใจ (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'ฟังก์ชันสรุปการขาดและภาวะเกินของวิตามิน แร่ธาตุ และสารอาหาร 13 ตัวนำร่อง (Gen 6 Kalos): แผนที่ร่างกาย TAN X-Ray กดดูอวัยวะที่ถูกโจมตี, สลับโหมดขาด (Deficiency) ↔ เกิน (Toxicity), สายวิวัฒนาการฟอร์มสาร (Active Form ตัวแรกเสมอ), โซนคู่เทียบแยกโรค 6 คู่, ลิงก์การ์ด Doctor Mode / Kissnie และข้อสอบเก่า NLE',
+      desc: 'ฟังก์ชันสรุปการขาดและภาวะเกินของวิตามินครบ 13/13 ตัว (B1, B2, B3, B5, B6/PLP, B7 Biotin, B9 Folate, B12, C, A, D, E, K) + แร่ธาตุ 7 ตัว (Fe, Zn, I, Cu, Ca, Se, F) + สารอาหารหลัก 2 ตัว (PEM, Essential Fatty Acids) รวม 22 ตัว (Gen 6 Kalos): แผนที่ร่างกาย TAN X-Ray, สลับโหมดขาด↔เกิน, สายวิวัฒนาการ Active Form, คู่เทียบแยกโรค 9 คู่, ลิงก์ Doctor Mode / Kissnie และข้อสอบเก่า NLE',
       added: 'v192'
     },
     {
