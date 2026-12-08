@@ -1,5 +1,5 @@
 /* Service Worker สำหรับ PWA: เปิดใช้งาน Offline ได้ และอัปเดตอัตโนมัติเมื่อออนไลน์ */
-const CACHE = 'nle-tb-v241';
+const CACHE = 'nle-tb-v242';
 const SHELL = [
   './',
   './index.html',
@@ -49,6 +49,9 @@ const SHELL = [
   './assets/alveole/alveole.css?v=241',
   './assets/alveole/alveoleData.js?v=241',
   './assets/alveole/alveoleView.js?v=241',
+  './assets/binge/binge.css?v=241',
+  './assets/binge/bingeData.js?v=241',
+  './assets/binge/bingeView.js?v=241',
   './assets/ten/ten.css?v=241',
   './assets/ten/tenData.js?v=241',
   './assets/ten/tenView.js?v=241',

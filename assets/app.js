@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v241</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v242</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5885,6 +5885,17 @@
         }
         return;
       }
+      if (parts[0] === 'binge') {
+        if (!draftOn('binge')) { location.hash = '#/b8'; return; }
+        renderSidebar();
+        document.title = 'Binge — nannie compre website';
+        if (window.BINGE_VIEW && window.BINGE_VIEW.renderBingePage) {
+          window.BINGE_VIEW.renderBingePage(view);
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Binge…</p>';
+        }
+        return;
+      }
       if (parts[0] === 'ten' || parts[0] === 'brain') {
         if (!draftOn('ten')) { location.hash = '#/b3'; return; }
         renderSidebar();
@@ -6142,6 +6153,13 @@
       area: 'เมนู Babie (#/babie) บน Topbar, Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: '2 หน้าในปุ่มเดียว: ① แผนที่ระบบสืบพันธุ์ & คัพภวิทยา 34 โรคภาพจำ (kt-embryo + kt-repro) + 3 แผนภาพรวม ② หน้า "น้อง BABII ท้อง" รวมยาคนท้อง 24 การ์ด (ก่อนท้อง · คลอดก่อนกำหนด 24–34 wk · PIH/Eclampsia/HELLP/PPH · ยาตามอาการที่ให้ได้ · Teratogens ห้ามจ่าย) + ตัวช่วยจ่ายยาด่วน 8 อาการ + แผนภาพแยกโรคในครรภ์ & ตอนคลอด + Mini-Quiz 12 ข้อ',
       added: 'v209 · v214'
+    },
+    {
+      key: 'binge',
+      title: 'Binge — แผนที่ระบบทางเดินอาหารและตับ Ida (32 โรคภาพจำ + HBV/LFT · Diarrhea Timeline · IBD)',
+      area: 'เมนู Binge (#/binge) บน Topbar (Atlas), Sidebar และ Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แผนที่ระบบทางเดินอาหารและตับสไตล์ Ida มินิมอลเรืองแสง (ตับตาสีเหลือง + กระเพาะตากลม + หมวกกรวยมิ้นต์) สลับได้ 2 มุมมอง (มุมภายนอก & หลอดเลือด/น้ำดี / ผ่ากลาง GI & เยื่อบุ) + 4 ชั้นโครงสร้าง + 32 โรคภาพจำจาก B8 (36 กล่อง) พร้อม Hover Card ตรงกลางจอและโหมดซ่อนเฉลย + 3 แผนภาพรวม (HBV Serology & LFT/SAAG · GI Infection & Diarrhea Timeline · Foregut/Midgut/Hindgut & Crohn vs UC)',
+      added: 'v242'
     },
     {
       key: 'alveole',
@@ -6571,7 +6589,7 @@
   /* ---------- 🧭 navV2: จัดเมนูแถบบนใหม่ (Mock · Review · Doctor & Chart · Atlas · Compre) ----------
      ปุ่มเดิมยังอยู่ใน DOM ทั้งหมด แค่ซ่อน/เปลี่ยนชื่อ — ปิด flag แล้วกลับเป็นเมนูเดิม 100% */
   const NAV_GROUPS = {
-    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel']] },
+    atlas: { label: 'Atlas', items: [['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'theBone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#bingeBtn', 'binge'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel']] },
     compre: { label: 'Compre', items: [['#survivalBtn', 'survivalMode'], ['#meqTrailBtn', 'meqTrail']] }
   };
   function navV2On() { return draftOn('navV2'); }
@@ -6680,6 +6698,8 @@
     if (sgBtn) sgBtn.hidden = !draftOn('single');
     const avBtn = $('#alveoleBtn');
     if (avBtn) avBtn.hidden = !draftOn('alveole');
+    const bgBtn = $('#bingeBtn');
+    if (bgBtn) bgBtn.hidden = !draftOn('binge');
     const tnBtn = $('#tenBtn');
     if (tnBtn) tnBtn.hidden = !draftOn('ten');
     const bbBtn = $('#babieBtn');
@@ -11646,6 +11666,7 @@
     thebone: { label: 'The Bone', flag: 'theBone', full: '#/bone' },
     single: { label: 'Single', flag: 'single', full: '#/single' },
     alveole: { label: 'Alveole', flag: 'alveole', full: '#/alveole' },
+    binge: { label: 'Binge', flag: 'binge', full: '#/binge' },
     ten: { label: 'TEN brain', flag: 'ten', full: '#/ten' },
     babie: { label: 'Babie', flag: 'babie', full: '#/babie' },
     ariel: { label: 'Ariel', flag: 'ariel', full: '#/ariel' },
@@ -11666,6 +11687,7 @@
         <button type="button" class="sp-tab" data-sp-kind="thebone">The Bone</button>
         <button type="button" class="sp-tab" data-sp-kind="single">Single</button>
         <button type="button" class="sp-tab" data-sp-kind="alveole">Alveole</button>
+        <button type="button" class="sp-tab" data-sp-kind="binge">Binge</button>
         <button type="button" class="sp-tab" data-sp-kind="ten">TEN brain</button>
         <button type="button" class="sp-tab" data-sp-kind="babie">Babie</button>
         <button type="button" class="sp-tab" data-sp-kind="ariel">Ariel</button>
@@ -11691,6 +11713,7 @@
       : p === 'bone' || p === 'thebone' ? 'thebone'
       : p === 'single' ? 'single'
       : p === 'alveole' ? 'alveole'
+      : p === 'binge' ? 'binge'
       : p === 'ten' || p === 'brain' ? 'ten'
       : p === 'babie' ? 'babie'
       : p === 'ariel' ? 'ariel'
@@ -11820,6 +11843,9 @@
     } else if (kind === 'alveole') {
       if (!window.ALVEOLE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Alveole…</p>'; return; }
       window.ALVEOLE_VIEW.renderAlveolePage(spBody, { persistKey: pk });
+    } else if (kind === 'binge') {
+      if (!window.BINGE_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Binge…</p>'; return; }
+      window.BINGE_VIEW.renderBingePage(spBody, { persistKey: pk });
     } else if (kind === 'ten') {
       if (!window.TEN_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด TEN…</p>'; return; }
       window.TEN_VIEW.renderTenPage(spBody, { persistKey: pk });
@@ -12198,7 +12224,7 @@
       matched.forEach(c => wrap.insertBefore(makeDmCardBtn(c, isDark), firstChild));
     }
   }
-  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#raydieBtn', 'raydie'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
+  [['#pharmamonBtn', 'pokedrug'], ['#doctorModeBtn', 'doctor'], ['#kissnieBtn', 'kissnie'], ['#theBoneBtn', 'thebone'], ['#singleBtn', 'single'], ['#alveoleBtn', 'alveole'], ['#bingeBtn', 'binge'], ['#tenBtn', 'ten'], ['#babieBtn', 'babie'], ['#arielBtn', 'ariel'], ['#raydieBtn', 'raydie'], ['#defizuzyBtn', 'defizuzy']].forEach(([sel, kind]) => {
     const btn = $(sel);
     if (!btn) return;
     btn.addEventListener('click', e => {
