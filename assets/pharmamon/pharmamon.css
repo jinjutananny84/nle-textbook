@@ -2312,3 +2312,20 @@ body.draft-mac15-fix.focus .pm-side-ico svg { width: 36px; height: 36px; }
 :root:not([data-theme="light"]) .pm-ds-done { color: #34d399; }
 :root:not([data-theme="light"]) .pm-ds-star { color: #fbbf24; }
 }
+
+/* ===== Pokedrug Split Mode (258 Individual Drug Cards + Evolution Subgroups + National Dex Tag) ===== */
+.pm-evo-subblock { margin: 10px 0 14px; }
+.pm-evo-subhdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 10px; margin-bottom: 7px; border-radius: 9px;
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em;
+  background: rgba(148, 163, 184, 0.12);
+  border-left: 3px solid var(--sec-color, #2dd4bf);
+}
+.pm-evo-substat { font-family: monospace; font-size: 0.72rem; opacity: 0.78; color: #5eead4; }
+.pm-dex-tag {
+  font-family: monospace; font-size: 0.64rem; font-weight: 700;
+  padding: 0 4px; border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14); color: #38bdf8;
+}
+.pm-view-seg { display: inline-flex; gap: 4px; align-items: center; flex-shrink: 0; }

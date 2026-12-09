@@ -40,8 +40,16 @@
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
 
+  function getData() {
+    const base = window.PHARMAMON_DATA;
+    if (window._pokedrugSplitActive && window.POKEDRUG_SPLIT && base) {
+      return window.POKEDRUG_SPLIT.buildSplitData(base);
+    }
+    return base;
+  }
+
   function getStats(state) {
-    const D = window.PHARMAMON_DATA;
+    const D = getData();
     const pm = (state && state.pharmamon) || {};
     if (!D) return { done: 0, total: 0, pct: 0, knownSet: new Set() };
     const knownSet = new Set();
@@ -52,7 +60,7 @@
   }
 
   function getRecentMastered(state, limit) {
-    const D = window.PHARMAMON_DATA;
+    const D = getData();
     const pm = (state && state.pharmamon) || {};
     if (!D) return [];
     const list = D.PHARMAMONS
@@ -62,12 +70,13 @@
   }
 
   function getChamp(country, knownSet) {
-    const D = window.PHARMAMON_DATA;
+    const D = getData();
     if (!D) return null;
+    const champId = (D.resolveId && D.resolveId(country.champ)) || country.champ;
     const list = D.PHARMAMONS.filter(p => p.group === country.id);
     const done = list.filter(p => knownSet.has(p.id));
-    if (done.length) return done.find(p => p.id === country.champ) || done[0];
-    return list.find(p => p.id === country.champ) || list[0];
+    if (done.length) return done.find(p => p.id === champId) || done[0];
+    return list.find(p => p.id === champId) || list[0];
   }
 
   // Generate miniature pine/cypress forest clusters for rich fantasy cartography detail
@@ -500,7 +509,7 @@
   }
 
   function renderStageInner(state, opts) {
-    const D = window.PHARMAMON_DATA;
+    const D = getData();
     const ART = window.PHARMAMON_ART;
     if (!D || !ART) return '';
     const o = opts || {};
@@ -642,7 +651,7 @@
   function bindMapCard(rootEl, state, opts) {
     if (!rootEl) return;
     const o = opts || {};
-    const D = window.PHARMAMON_DATA;
+    const D = getData();
     const ART = window.PHARMAMON_ART;
     const st = getStats(state);
 

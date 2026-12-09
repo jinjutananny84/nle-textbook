@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v242</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v243</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5810,6 +5810,7 @@
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
       if (parts[0] === 'pharmamon' || parts[0] === 'pokedrug') {
         if (!draftOn('pharmamon')) { location.hash = '#/db'; return; }
+        window._pokedrugSplitActive = draftOn('pokedrug-split');
         renderSidebar();
         document.title = 'Pokedrug — nannie compre website';
         if (window.PHARMAMON_VIEW && window.PHARMAMON_VIEW.renderPharmamonPage) {
@@ -5823,6 +5824,7 @@
             cypLab: draftOn('pmCypLab'),
             drugSearch: draftOn('pmDrugSearch'),
             formsUpgrade: draftOn('pmFormsAndDoctorLink'),
+            splitMode: draftOn('pokedrug-split'),
             onOpenPatient: id => openDoctorCard(id),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
@@ -6105,6 +6107,13 @@
   var OWNER_EMAIL = 'jinjuta.nanny84@docchula.com';
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /feedback/{fbId} {\n      allow create: if request.resource.data.keys().hasOnly(['rating', 'liked', 'improve', 'ideas', 'src', 'ver', 'at', 'uid', 'name', 'email'])\n        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5\n        && request.resource.data.liked is string && request.resource.data.liked.size() <= 2000\n        && request.resource.data.improve is string && request.resource.data.improve.size() <= 2000\n        && request.resource.data.ideas is string && request.resource.data.ideas.size() <= 2000\n        && request.resource.data.src is string && request.resource.data.src.size() <= 40\n        && request.resource.data.ver is string && request.resource.data.ver.size() <= 40\n        && request.resource.data.at == request.time\n        && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));\n      allow read, delete: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
+    {
+      key: 'pokedrug-split',
+      title: 'Pokedrug แยกการ์ดยาเดี่ยว 258 ตัว (1 ยา = 1 โปเกม่อน National Pokédex + ภาพ Bauhaus SVG ใหม่)',
+      area: 'หน้า Pokedrug (#/pokedrug) และแผง Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'แตกยาทุกตัวที่เคยรวมในการ์ดเดียวออกเป็น 258 การ์ดยาเดี่ยว เคลียร์ยาซ้ำ (เช่น NSAIDs / Tigecycline) · จับคู่โปเกม่อน National Pokédex ไม่ซ้ำกันทุกตัวโดยคงตระกูลวิวัฒนาการตามสายยา · วาดภาพ Bauhaus SVG ใหม่เพิ่มครบ 133 ตัว · จัดกลุ่มแสดงผลตามสายวิวัฒนาการสลับกับเรียง Pokédex ได้ + ค้นหาไวด้วยชื่อยา/โปเกม่อน/Dex # + ย้ายสถานะจำได้แล้วเดิมมาให้อัตโนมัติ',
+      added: 'v243'
+    },
     {
       key: 'courseShelf',
       title: 'Home ชั้นหนังสือ แยกตามวิชา + หน้าวิชา (เตรียมเพิ่มเนื้อหาวิชาอื่น)',
@@ -11817,11 +11826,13 @@
     const pk = keep ? 'nle-tb-sp-' + kind : '';
     if (kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
+      window._pokedrugSplitActive = draftOn('pokedrug-split');
       const [focusDrug, focusForm] = String(targetId || '').split('@');
       window.PHARMAMON_VIEW.renderPharmamonPage(spBody, {
         state: S, save, remember: true, modalV2: draftOn('pmModalVScroll'), starMode: draftOn('pmStarBookmark'), cypLab: draftOn('pmCypLab'),
         drugSearch: draftOn('pmDrugSearch'),
         formsUpgrade: draftOn('pmFormsAndDoctorLink'),
+        splitMode: draftOn('pokedrug-split'),
         focusDrugId: focusDrug || '',
         focusFormId: focusForm || '',
         onOpenPatient: id => openDoctorCard(id),

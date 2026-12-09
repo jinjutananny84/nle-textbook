@@ -284,6 +284,11 @@
 
   // 23 Antibiotics Bauhaus Overlap Bodies (220x220 canvas, ida-wink on eyes)
   function drugBody(id) {
+    const SA = window.POKEDRUG_SPLIT_ART;
+    if (SA) {
+      if (SA.CUSTOM_BODIES && SA.CUSTOM_BODIES[id]) return SA.CUSTOM_BODIES[id];
+      if (SA.REUSE_ART && SA.REUSE_ART[id]) id = SA.REUSE_ART[id];
+    }
     switch (id) {
       case 'pen-gv':
         return `<ellipse cx="144" cy="144" rx="22" ry="12" fill="#d99b66" opacity="0.88" transform="rotate(-28 144 144)"/><circle cx="158" cy="132" r="10" fill="#fef3c7"/><polygon points="110,94 78,162 142,162" fill="#d99b66"/><circle cx="110" cy="116" r="24" fill="#fef3c7" opacity="0.9"/><polygon points="94,74 68,34 100,62" fill="#d99b66"/><polygon points="126,74 152,34 120,62" fill="#b87846"/><circle cx="110" cy="80" r="24" fill="#e6ae7a"/><rect x="93" y="160" width="10" height="20" rx="5" fill="#b87846"/><rect x="117" y="160" width="10" height="20" rx="5" fill="#d99b66"/><circle class="pm-wink" cx="101" cy="80" r="3" fill="#2b1e16"/>`;
@@ -680,9 +685,11 @@
     const showEmblems = o.showEmblems !== false;
     const interactive = !!o.interactive;
     const showHalo = o.showHalo !== false;
-    const coords = ON_BODY_COORDS[drug.id] || [];
+    const SA = window.POKEDRUG_SPLIT_ART;
+    const artKey = (SA && SA.REUSE_ART && SA.REUSE_ART[drug.id]) || drug.id;
+    const coords = ON_BODY_COORDS[drug.id] || ON_BODY_COORDS[artKey] || [];
     const accentColor = (form && form.haloColor) || drug.accent;
-    const haloColor = (form && form.haloColor) || CONTRAST_HALO[drug.id] || drug.accent;
+    const haloColor = (form && form.haloColor) || CONTRAST_HALO[drug.id] || CONTRAST_HALO[artKey] || drug.accent;
     const fillOp = form ? (interactive ? 0.24 : 0.26) : (CONTRAST_HALO[drug.id] ? (interactive ? 0.14 : 0.18) : (isDark ? 0.16 : 0.12));
     const ringOp = form ? 0.52 : (CONTRAST_HALO[drug.id] ? 0.28 : 0.24);
 

@@ -193,10 +193,10 @@
   }
 
   function renderPharmamonPage(container, ctx) {
-    const D = window.PHARMAMON_DATA;
+    const BASE_D = window.PHARMAMON_DATA;
     const ART = window.PHARMAMON_ART;
     const MAP = window.PHARMAMON_MAP;
-    if (!D || !ART) {
+    if (!BASE_D || !ART) {
       container.innerHTML = '<p class="empty">กำลังโหลดข้อมูล Pharmamon…</p>';
       return;
     }
@@ -205,12 +205,25 @@
     if (!S.pharmamon || typeof S.pharmamon !== 'object') S.pharmamon = {};
     if (!S.pokedrugEvoBg) S.pokedrugEvoBg = 'twilight';
     const saveState = ctx.save;
+
+    const isSplit = !!(ctx.splitMode && window.POKEDRUG_SPLIT);
+    const D = isSplit ? window.POKEDRUG_SPLIT.buildSplitData(BASE_D) : BASE_D;
+    if (isSplit && window.POKEDRUG_SPLIT.migrateProgress(S, D)) {
+      saveState();
+    }
+    const resolveId = id => {
+      if (!id) return null;
+      if (D.byId && D.byId[id]) return id;
+      return (D.resolveId && D.resolveId(id)) || id;
+    };
+
     const SECTORS = (MAP && MAP.COUNTRIES) || [];
     const SECTOR_BY_ID = (MAP && MAP.COUNTRY_BY_ID) || {};
 
     const ui = {
       tab: 'map',           // map | dex | evo | bosses | drill
       compact6: true,
+      groupByEvo: true,
       specFilter: 'all',
       subTable: 'cre_gn',
       zoomCountry: null,
@@ -270,6 +283,9 @@
     ];
     const CYP_BY_DRUG = {};
     CYP_AGENTS.forEach(a => { if (a.drugId) CYP_BY_DRUG[a.drugId] = a; });
+    if (isSplit && D.SPLIT_CYP_OVERRIDES) {
+      Object.assign(CYP_BY_DRUG, D.SPLIT_CYP_OVERRIDES);
+    }
 
     const CYP_VICTIMS = [
       {
@@ -363,7 +379,7 @@
     }
 
     /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
-    const REMEMBER_KEYS = ['tab', 'compact6', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId', 'dsQ', 'dsScope'];
+    const REMEMBER_KEYS = ['tab', 'compact6', 'groupByEvo', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId', 'dsQ', 'dsScope'];
     const LP_KEY = 'nle-tb-lastpos';
     const readLP = () => { try { return JSON.parse(localStorage.getItem(LP_KEY) || '{}') || {}; } catch (_) { return {}; } };
     const remember = ctx.remember !== false;
@@ -372,8 +388,10 @@
     if (remember) {
       const saved = readLP().pokedrug || S.pokedrugLast;
       if (saved && typeof saved === 'object') REMEMBER_KEYS.forEach(k => { if (k in saved) ui[k] = saved[k]; });
+      if (ui.lastDrugId) ui.lastDrugId = resolveId(ui.lastDrugId);
       if (ui.lastDrugId && !D.byId[ui.lastDrugId]) ui.lastDrugId = null;
       if (ui.lastBossId && !(D.bossById && D.bossById[ui.lastBossId])) ui.lastBossId = null;
+      if (ui.modalId) ui.modalId = resolveId(ui.modalId);
       if (ui.modalId && !D.byId[ui.modalId]) ui.modalId = null;
       if (ui.bossModalId && !(D.bossById && D.bossById[ui.bossModalId])) ui.bossModalId = null;
       // เปิดกลับไปที่ยา/บอสตัวล่าสุดเสมอ แม้ตอนออกจะกดปิดการ์ดไปแล้ว
@@ -383,13 +401,16 @@
       }
       if (ui.tab === 'drill') buildDrillQuestion();
     }
-    if (ctx.focusDrugId && D.byId[ctx.focusDrugId]) {
-      ui.modalId = ctx.focusDrugId;
-      ui.bossModalId = null;
-      const fp = D.byId[ctx.focusDrugId];
-      if (ctx.formsUpgrade && ctx.focusFormId && fp && Array.isArray(fp.forms)) {
-        const fIdx = fp.forms.findIndex(f => f.id === ctx.focusFormId);
-        if (fIdx >= 0) { ui.activeFormIdx = fIdx; ui.cardForms[fp.id] = fIdx; }
+    if (ctx.focusDrugId) {
+      const targetId = (ctx.focusFormId && D.byId[ctx.focusFormId]) ? ctx.focusFormId : resolveId(ctx.focusDrugId);
+      if (D.byId[targetId]) {
+        ui.modalId = targetId;
+        ui.bossModalId = null;
+        const fp = D.byId[targetId];
+        if (ctx.formsUpgrade && ctx.focusFormId && fp && Array.isArray(fp.forms)) {
+          const fIdx = fp.forms.findIndex(f => f.id === ctx.focusFormId);
+          if (fIdx >= 0) { ui.activeFormIdx = fIdx; ui.cardForms[fp.id] = fIdx; }
+        }
       }
     }
     let _lastSnap = '';
@@ -431,7 +452,7 @@
       return { done, starred, total, pct: total ? Math.round((done / total) * 100) : 0 };
     }
     function headAvatarHTML(drugId, col) {
-      const p = D.byId[drugId];
+      const p = D.byId[resolveId(drugId)];
       if (!p) return '';
       return `<span class="pm-head-av" data-open-id="${p.id}" style="--head-col:${col || '#2dd4bf'}" title="${esc(p.name)} (${esc(p.pkmRef)})">${ART.renderPharmamonSVG(p, { isDark: true, showEmblems: false, showHalo: false })}</span>`;
     }
@@ -528,7 +549,7 @@
           <div class="pm-card-ft">
             <div style="min-width:0">
               <div class="pm-card-name">${esc(p.name)}</div>
-              <div class="pm-card-sub">${activeForm ? `<span style="color:${esc(activeForm.haloColor || '#5eead4')};font-weight:700">${esc(activeForm.short)}</span> · ` : ''}${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
+              <div class="pm-card-sub">${activeForm ? `<span style="color:${esc(activeForm.haloColor || '#5eead4')};font-weight:700">${esc(activeForm.short)}</span> · ` : ''}${p.pkmDex ? `<span class="pm-dex-tag">Dex #${String(p.pkmDex).padStart(3, '0')}</span> ` : ''}${esc(p.pkmRef)} · ${esc(p.pkmJa)}</div>
             </div>
             <div style="display:flex;gap:2px;flex-shrink:0">${se}</div>
           </div>
@@ -564,7 +585,7 @@
               </thead>
               <tbody>
                 ${rows.map(r => {
-                  const p = D.byId[r.id];
+                  const p = D.byId[resolveId(r.id)];
                   if (!p) return '';
                   return `
                     <tr>
@@ -607,7 +628,7 @@
             </thead>
             <tbody>
               ${st.rows.map(r => {
-                const p = D.byId[r.id];
+                const p = D.byId[resolveId(r.id)];
                 if (!p) return '';
                 return `
                   <tr>
@@ -670,9 +691,38 @@
           if (!ci || ci.role !== ui.cypFilter) return false;
         }
         if (ui.organ !== 'all' && !(p.emblems || []).some(e => D.SE_EMBLEMS[e.type]?.organ === ui.organ)) return false;
-        if (q && ![p.name, p.nickname, p.pkmRef, p.pkmJa, p.mech, p.mechBrief, p.pearls, ...(p.kills || []), ...(p.traps || []), ...((p.forms || []).flatMap(f => [f.name, f.short, f.use, f.pearls, f.mechBrief]))].join(' ').toLowerCase().includes(q)) return false;
+        if (q && ![p.name, p.shortName, p.nickname, p.pkmRef, p.pkmJa, p.pkmDex ? ('#' + String(p.pkmDex).padStart(3, '0') + ' ' + p.pkmDex) : '', p.mech, p.mechBrief, p.familyGroup, p.pearls, ...(p.aliases || []), ...(p.kills || []), ...(p.traps || []), ...((p.forms || []).flatMap(f => [f.name, f.short, f.use, f.pearls, f.mechBrief]))].join(' ').toLowerCase().includes(q)) return false;
         return true;
       });
+
+      const evoTitleById = Object.fromEntries((D.EVO_CHAINS || []).map(ch => [ch.id, ch.title]));
+      const renderSectorItems = items => {
+        if (!isSplit || !ui.groupByEvo) {
+          return `<div class="pm-grid-6 ${ui.compact6 ? '' : 'is-relaxed'}">${items.map(cardHTML).join('')}</div>`;
+        }
+        const byChain = [];
+        const bucket = new Map();
+        items.forEach(p => {
+          const k = p.evoChain || ('_other_' + p.group);
+          if (!bucket.has(k)) {
+            const arr = [];
+            bucket.set(k, arr);
+            byChain.push({ key: k, title: evoTitleById[k] || p.mech || 'อื่น ๆ', items: arr });
+          }
+          bucket.get(k).push(p);
+        });
+        return byChain.map(g => {
+          const gDone = g.items.filter(p => isMastered(p.id)).length;
+          return `
+            <div class="pm-evo-subblock">
+              <div class="pm-evo-subhdr">
+                <span>${esc(g.title)} <small style="opacity:.7">(${g.items.length} ยา)</small></span>
+                <span class="pm-evo-substat">${gDone}/${g.items.length}</span>
+              </div>
+              <div class="pm-grid-6 ${ui.compact6 ? '' : 'is-relaxed'}">${g.items.map(cardHTML).join('')}</div>
+            </div>`;
+        }).join('');
+      };
 
       const grouped = SECTORS.map(sec => {
         const items = list.filter(p => p.group === sec.id);
@@ -685,7 +735,7 @@
               <strong>${esc(sec.name)} <span style="font-weight:400;opacity:.72">(${items.length} ตัว)</span></strong>
               <span style="font-family:monospace;font-size:0.78rem;color:#5eead4">${done}/${items.length} ${isCol ? '▸' : '▾'}</span>
             </button>
-            ${isCol ? '' : `<div class="pm-grid-6 ${ui.compact6 ? '' : 'is-relaxed'}">${items.map(cardHTML).join('')}</div>`}
+            ${isCol ? '' : renderSectorItems(items)}
           </div>`;
       }).join('');
 
@@ -694,7 +744,12 @@
           ${SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
         </div>
         <div class="pm-filters">
-          <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, เชื้อ/โรค (MRSA, Asthma, VTE), SE…" value="${esc(ui.q)}">
+          <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, Dex #006, เชื้อ/โรค (MRSA, Asthma, VTE), SE…" value="${esc(ui.q)}">
+          ${isSplit ? `
+            <div class="pm-view-seg" role="group" aria-label="รูปแบบการเรียงการ์ด">
+              <button type="button" class="pm-chip ${ui.groupByEvo ? 'active' : ''}" data-evo-view="1" title="จัดกลุ่มตามสายวิวัฒนาการ/กลุ่มยา">ตามสายวิวัฒนาการ</button>
+              <button type="button" class="pm-chip ${!ui.groupByEvo ? 'active' : ''}" data-evo-view="0" title="เรียงเป็นตาราง Pokédex รวม">เรียง Pokédex</button>
+            </div>` : ''}
           <select class="pm-select" id="pmOrgan">
             <option value="all">อวัยวะ/SE: ทั้งหมด</option>
             ${organs.map(o => `<option value="${esc(o)}" ${ui.organ === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
@@ -942,7 +997,7 @@
               <div>
                 <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
                 <div class="pm-mech-line">${esc(p.mech)} · ${esc(p.evoLabel)}${mechBrief ? ` <span class="pm-mech-brief">— ${esc(mechBrief)}</span>` : ''}</div>
-                <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+                <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${p.pkmDex ? `National Dex #${String(p.pkmDex).padStart(3, '0')} · ` : ''}${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
                 ${renderFormDetailHTML(p, activeForm, fIdx)}
                 <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
                 <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
@@ -1004,7 +1059,7 @@
           <div class="pm-v2-head">
             <div style="font-size:1.05rem;font-weight:800;line-height:1.25">${esc(p.name)}</div>
             <div class="pm-mech-line">${esc(p.mech)} · ${esc(p.evoLabel)}${mechBrief ? ` <span class="pm-mech-brief">— ${esc(mechBrief)}</span>` : ''}</div>
-            <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
+            <div style="margin:0 0 10px;font-size:.76rem;opacity:.8">${esc(p.nickname)} (${p.pkmDex ? `National Dex #${String(p.pkmDex).padStart(3, '0')} · ` : ''}${esc(p.pkmRef)} · ${esc(p.pkmJa)})</div>
             ${renderFormTabsHTML(p, fIdx)}
           </div>
           <div class="pm-v2-art">
@@ -1577,6 +1632,7 @@
       container.querySelectorAll('[data-subtbl]').forEach(b => b.onclick = () => { ui.subTable = b.dataset.subtbl; paint(); });
       container.querySelectorAll('[data-sys]').forEach(b => b.onclick = () => { ui.system = b.dataset.sys; ui.subGroup = 'all'; paint(); });
       container.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { ui.subGroup = b.dataset.sub; paint(); });
+      container.querySelectorAll('[data-evo-view]').forEach(b => b.onclick = () => { ui.groupByEvo = b.dataset.evoView === '1'; paint(); });
       container.querySelectorAll('[data-tog-sec]').forEach(b => b.onclick = () => { ui.collapsed[b.dataset.togSec] = !ui.collapsed[b.dataset.togSec]; paint(); });
       container.querySelectorAll('[data-evobg]').forEach(b => b.onclick = () => {
         S.pokedrugEvoBg = b.dataset.evobg;
