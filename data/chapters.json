@@ -153,7 +153,7 @@
   {
    "id": "y41-med",
    "title": "อายุรศาสตร์ (Med)",
-   "desc": "Theory in Medicine 2569 (หลัก) + 2568 (เสริม) · 1 คาบ = 1 กล่อง · ตอนนี้: Shock · ข้อสอบ AC Med + โจทย์เคส",
+   "desc": "Theory in Medicine 2569 (หลัก) + 2568 (เสริม) · 1 คาบ = 1 กล่อง · 16 กล่อง: Shock, หัวใจ, Endocrine, Neuro, GI/ตับ, เลือด ไต CXR · ข้อสอบ AC Med + โจทย์เคส",
    "ready": true,
    "course": "y41"
   }
