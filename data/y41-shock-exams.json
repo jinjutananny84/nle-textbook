@@ -1,0 +1,146 @@
+{
+ "exams": {
+  "AC77C/1": {
+   "box": 10,
+   "stem": "กินอาหารเย็นได้ 30 นาที ผื่นบวมขึ้นทั้งตัว เสียงหายใจมี secretion มาก (ไม่ได้ให้ BP มา) ควรทำอะไรต่อ",
+   "options": {
+    "A": "Epinephrine 1:1000 0.5 mg IM ต้นขาด้านนอก",
+    "B": "Chlorpheniramine IV",
+    "C": "Hydrocortisone IV",
+    "D": "Epinephrine 1 mg IV push",
+    "E": "Salbutamol nebulizer"
+   },
+   "answer": "A",
+   "source": "AC Med 77C (จด)",
+   "why": "บวมทั้งตัว + ทางเดินหายใจเกี่ยวข้อง หลังกินอาหาร = anaphylaxis ยาตัวแรกต้องเป็น epinephrine IM ทันที\n✓ A: Epinephrine IM แก้ทั้ง vasodilation (α1) airway edema และ bronchospasm (β2) ออกฤทธิ์เร็วและปลอดภัยกว่า IV\n✗ B: Antihistamine ช่วยผื่นคัน แต่ไม่แก้ airway edema หรือ hypotension เป็นยาเสริม\n✗ C: Steroid ออกฤทธิ์ช้าหลายชั่วโมง ไม่ช่วยในนาทีแรก\n✗ D: Epinephrine 1 mg IV push เป็นขนาดสำหรับ cardiac arrest ให้คนที่มีชีพจรเสี่ยง arrhythmia รุนแรง\n✗ E: Salbutamol ช่วย bronchospasm อย่างเดียว ไม่แก้ shock และ angioedema",
+   "doubt": "รุ่นพี่จดตัวเลือกมาไม่ครบ ตัวเลือกนี้เรียบเรียงใหม่จากเรื่องที่ถาม คำตอบตามที่รุ่นพี่จด"
+  },
+  "AC77D/1": {
+   "box": 10,
+   "stem": "ผู้ป่วยหลังได้ยาเคมีบำบัด มาด้วยไข้ 40 °C BP 80/40 mmHg (OSCE ให้เจาะเลือดและบอกวิธีให้สารน้ำ) ข้อใดเป็นการดูแลที่เหมาะสมที่สุดในชั่วโมงแรก",
+   "options": {
+    "A": "รอผล CBC ยืนยัน neutropenia ก่อนให้ยาฆ่าเชื้อ",
+    "B": "เจาะ H/C แล้วให้ antipseudomonal β-lactam IV ภายใน 1 ชม ร่วมกับ balanced crystalloid bolus",
+    "C": "ให้ NSS 30 mL/kg แล้วรอดูอาการ 3 ชม",
+    "D": "ให้ dopamine เป็น vasopressor ตัวแรก",
+    "E": "ให้ G-CSF ทันทีแทนยาฆ่าเชื้อ"
+   },
+   "answer": "B",
+   "source": "AC Med 77D OSCE (จด)",
+   "why": "Febrile neutropenia + shock = septic shock ในคนภูมิต่ำ ต้องให้ยาฆ่าเชื้อครอบคลุม Pseudomonas ภายใน 1 ชม\n✗ A: การรอผลทำให้ยาช้า septic shock ต้องได้ยาภายใน 1 ชม ไม่ต้องรอยืนยัน ANC\n✓ B: เจาะ culture ก่อนแล้วให้ antipseudomonal β-lactam (เช่น meropenem, piperacillin/tazobactam) ร่วมกับ balanced crystalloid\n✗ C: ให้น้ำอย่างเดียวโดยไม่ให้ยาฆ่าเชื้อผิดหลัก และ NSS ปริมาณมากเสี่ยง hyperchloremic acidosis\n✗ D: Vasopressor ตัวแรกใน septic shock คือ norepinephrine ไม่ใช่ dopamine\n✗ E: G-CSF ไม่ใช่การรักษาหลัก และไม่แทนยาฆ่าเชื้อ",
+   "doubt": "รุ่นพี่จดเป็นโจทย์ OSCE ไม่มีตัวเลือก ข้อนี้แปลงเป็น MCQ"
+  },
+  "เคส/1": {
+   "box": 1,
+   "stem": "ชาย 68 ปี เป็น HT ความดันปกติประมาณ 170/100 วันนี้ซึมลง BP 118/70 HR 112 ปัสสาวะออก 10 mL ใน 2 ชม (น้ำหนัก 60 kg) ปลายมือเย็น CRT 5 วินาที ข้อใดถูกต้อง",
+   "options": {
+    "A": "ไม่ใช่ shock เพราะ SBP > 90",
+    "B": "เป็น shock เพราะ BP ลดลง > 40 mmHg จาก baseline ร่วมกับมี hypoperfusion",
+    "C": "ต้องรอผล lactate ก่อนจึงบอกได้ว่าเป็น shock",
+    "D": "เป็น shock เพราะ HR > 100 อย่างเดียว",
+    "E": "ไม่ใช่ shock เพราะ MAP ยังเกิน 70"
+   },
+   "answer": "B",
+   "source": "โจทย์เคส",
+   "why": "Shock ดูทั้งความดันเทียบ baseline และ hypoperfusion ไม่ใช่ตัวเลข BP อย่างเดียว\n✗ A: คนเป็น HT ใช้เกณฑ์ลดลง > 40 mmHg จาก baseline ได้ SBP > 90 จึงไม่ตัด shock\n✓ B: SBP ลด 52 mmHg + ซึม (สมอง) + urine 0.08 mL/kg/hr (ไต) + CRT ยาว (ผิว) = shock\n✗ C: Lactate ช่วยยืนยัน แต่ clinical hypoperfusion ชัดแล้ว ห้ามรอผลก่อนรักษา\n✗ D: HR เร็วเป็นแค่การชดเชย ไม่ได้เป็นเกณฑ์วินิจฉัย\n✗ E: MAP ประมาณ 86 แต่ในคน HT เรื้อรัง autoregulation เลื่อนขึ้น ระดับนี้ไม่พอแล้ว"
+  },
+  "เคส/2": {
+   "box": 3,
+   "stem": "ชาย 25 ปี รถจักรยานยนต์ล้ม ปวดคอ แขนขาอ่อนแรงทั้งสองข้าง BP 78/40 HR 48 ผิวอุ่นแห้ง FAST ไม่พบ free fluid เป็น shock ชนิดใด",
+   "options": {
+    "A": "Hypovolemic shock",
+    "B": "Cardiogenic shock",
+    "C": "Neurogenic shock",
+    "D": "Obstructive shock",
+    "E": "Septic shock"
+   },
+   "answer": "C",
+   "source": "โจทย์เคส",
+   "why": "Cervical cord injury + hypotension + bradycardia + ผิวอุ่น = neurogenic shock\n✗ A: Hypovolemic ต้องมี tachycardia ผิวเย็น และควรเจอแหล่งเลือดออก\n✗ B: Cardiogenic มี JVP สูง pulmonary edema ไม่มีประวัติหัวใจ\n✓ C: Neurogenic shock เสีย sympathetic tone → vasodilation (ผิวอุ่น) + bradycardia ชนิดเดียวที่ HR ช้า\n✗ D: Obstructive (tension PTX, tamponade) มี JVP สูงและ tachycardia\n✗ E: ไม่มีไข้หรือ source ของการติดเชื้อ"
+  },
+  "เคส/3": {
+   "box": 3,
+   "stem": "หญิง 30 ปี ถูกแทงที่หน้าอกซ้าย BP 70/50 HR 130 คอโป่ง เสียงหัวใจเบา ปอดฟังเสียงเท่ากันสองข้าง ควรทำอะไรทันที",
+   "options": {
+    "A": "NSS 2 L push แล้วประเมินใหม่",
+    "B": "Needle decompression ที่ช่องซี่โครงที่ 2",
+    "C": "Pericardiocentesis",
+    "D": "Norepinephrine drip",
+    "E": "Thrombolysis"
+   },
+   "answer": "C",
+   "source": "โจทย์เคส",
+   "why": "Beck triad (hypotension, JVP สูง, เสียงหัวใจเบา) หลังบาดแผลทะลุหน้าอก = cardiac tamponade ต้องระบายเลือดออก\n✗ A: Fluid ช่วยซื้อเวลาได้นิดหน่อย แต่ obstructive shock ไม่หายถ้าไม่เอาสิ่งที่ขวางออก\n✗ B: Needle decompression ใช้กับ tension pneumothorax ซึ่งเสียงปอดข้างนั้นต้องลดลง\n✓ C: Pericardiocentesis (หรือ thoracotomy ใน trauma) ปลดการกดหัวใจ\n✗ D: Vasopressor ไม่แก้ปัญหาหัวใจเติมเลือดไม่ได้\n✗ E: Thrombolysis ใช้ใน massive PE และห้ามในคนเลือดออก"
+  },
+  "เคส/4": {
+   "box": 5,
+   "stem": "ผู้ป่วย septic shock ได้ balanced crystalloid ไปแล้ว 2,500 mL MAP 62 ยกขาสูง (passive leg raising) แล้ว VTI เพิ่มเพียง 3% ควรทำอะไรต่อ",
+   "options": {
+    "A": "ให้ fluid bolus อีก 1,000 mL",
+    "B": "เริ่มหรือเพิ่ม norepinephrine",
+    "C": "ให้ albumin 20% แทน",
+    "D": "ให้ furosemide IV",
+    "E": "รอดูอาการอีก 1 ชม"
+   },
+   "answer": "B",
+   "source": "โจทย์เคส",
+   "why": "PLR แล้ว SV/VTI เพิ่ม < 10% = ไม่ fluid responsive ให้น้ำเพิ่มไม่ช่วย ต้องใช้ vasopressor\n✗ A: ไม่ fluid responsive น้ำที่ให้จะรั่วออกเป็น edema\n✓ B: MAP ยังต่ำกว่า 65 และไม่ตอบสนองต่อน้ำ ใช้ norepinephrine ดัน MAP\n✗ C: Albumin ก็เป็นการให้ volume เช่นกัน ไม่แก้ปัญหา\n✗ D: Furosemide เป็นขั้น de-escalation ไม่ใช่ตอน MAP ยังต่ำ\n✗ E: Septic shock ที่ MAP ต่ำต้องแก้ทันที"
+  },
+  "เคส/5": {
+   "box": 6,
+   "stem": "ผู้ป่วย septic shock หลัง resuscitation MAP 70 แต่ lactate 4.2 ScvO2 80% CO2 gap 3 mmHg CRT 2 วินาที ควรทำอย่างไร",
+   "options": {
+    "A": "ให้ fluid bolus อีกจน lactate < 2",
+    "B": "เพิ่ม dobutamine",
+    "C": "ให้เลือด",
+    "D": "ไม่ให้น้ำเพิ่ม หาสาเหตุ lactate อื่น เช่น liver failure, metformin",
+    "E": "เพิ่ม norepinephrine ให้ MAP 85"
+   },
+   "answer": "D",
+   "source": "โจทย์เคส",
+   "why": "ScvO2 สูง + CO2 gap แคบ + CRT ปกติ = flow และ perfusion พอแล้ว lactate ที่สูงอาจเป็น Type B หรือ clearance เสีย\n✗ A: ไล่ให้น้ำตาม lactate = over-resuscitation\n✗ B: CO2 gap แคบแปลว่า flow พอ ไม่ต้องเพิ่ม inotrope\n✗ C: ไม่มีข้อมูลว่า Hb ต่ำ และ ScvO2 สูงแล้ว\n✓ D: หยุดให้น้ำ แล้วหาสาเหตุ Type B (liver failure, seizure, ยา) หรือ cytopathic dysoxia\n✗ E: MAP 65 พอแล้ว ดันสูงกว่านี้ไม่ช่วยและเพิ่มผลข้างเคียง"
+  },
+  "เคส/6": {
+   "box": 8,
+   "stem": "หญิง 72 ปี ไข้ ปัสสาวะแสบขัด BP 84/40 HR 120 ข้อใดไม่ถูกต้องในการดูแลชั่วโมงแรก",
+   "options": {
+    "A": "เจาะ H/C 2 ขวดก่อนให้ยาฆ่าเชื้อ ถ้าไม่ทำให้ยาช้า",
+    "B": "ให้ broad-spectrum ATB IV ภายใน 1 ชม",
+    "C": "ใช้ Lactated Ringer's เป็นสารน้ำตัวแรก",
+    "D": "เริ่ม norepinephrine เร็วเพราะ DBP < 45",
+    "E": "ต้องให้สารน้ำครบ 30 mL/kg ก่อนจึงเริ่ม vasopressor ได้"
+   },
+   "answer": "E",
+   "source": "โจทย์เคส",
+   "why": "แนวทางใหม่ให้ปรับปริมาณน้ำตามคนไข้ และเริ่ม NE เร็วเมื่อ DBP ต่ำมาก ไม่ต้องรอน้ำครบ\n✗ A: ถูก culture ก่อนยาเพื่อรู้เชื้อ แต่ห้ามทำให้ยาช้า\n✗ B: ถูก septic shock ต้องได้ ATB ภายใน 1 ชม\n✗ C: ถูก balanced crystalloid ดีกว่า NSS ปริมาณมาก\n✗ D: ถูก DBP < 45 บ่งชี้ vasodilation หนัก ควรเริ่ม NE เร็ว\n✓ E: ผิด 30 mL/kg ไม่ต้องครบทุกคน และไม่ต้องรอน้ำครบก่อนเริ่ม vasopressor"
+  },
+  "เคส/7": {
+   "box": 8,
+   "stem": "ผู้ป่วย septic shock ได้ norepinephrine 0.5 mcg/kg/min ร่วมกับ vasopressin 0.03 U/min แล้ว MAP ยัง 58 ยาตัวใดควรให้เพิ่มตามแนวทาง",
+   "options": {
+    "A": "Dopamine",
+    "B": "Hydrocortisone 200 mg/day IV",
+    "C": "Methylprednisolone 1 g IV",
+    "D": "Phenylephrine bolus",
+    "E": "Furosemide"
+   },
+   "answer": "B",
+   "source": "โจทย์เคส",
+   "why": "Refractory septic shock ที่ต้องใช้ vasopressor ขนาดสูง ให้ hydrocortisone IV 200 mg/day\n✗ A: Dopamine เพิ่ม arrhythmia ไม่แนะนำใน septic shock\n✓ B: Hydrocortisone 200 mg/day ช่วยให้ตอบสนองต่อ vasopressor ดีขึ้น\n✗ C: Steroid ขนาด pulse ไม่ใช่ขนาดที่ใช้ใน septic shock\n✗ D: Phenylephrine ไม่ใช่ทางเลือกหลัก และอาจลด CO\n✗ E: Diuretic ใช้ช่วง de-escalation"
+  },
+  "เคส/8": {
+   "box": 9,
+   "stem": "ผู้ป่วย refractory vasodilatory shock แพทย์พิจารณาให้ methylene blue ข้อใดต้องตรวจหรือถามก่อนให้ยามากที่สุด",
+   "options": {
+    "A": "ระดับ TSH",
+    "B": "ประวัติ G6PD deficiency และยาต้านซึมเศร้ากลุ่ม SSRI",
+    "C": "ระดับ troponin",
+    "D": "ระดับ albumin",
+    "E": "ประวัติแพ้ penicillin"
+   },
+   "answer": "B",
+   "source": "โจทย์เคส",
+   "why": "Methylene blue ห้ามใน G6PD deficiency (hemolysis, methemoglobinemia) และทำให้เกิด serotonin syndrome กับยา serotonergic\n✗ A: TSH ไม่เกี่ยวกับความปลอดภัยของยานี้\n✓ B: G6PD deficiency พบบ่อยในไทย และ methylene blue เป็น MAO inhibitor อ่อน ๆ เสี่ยง serotonin syndrome กับ SSRI\n✗ C: Troponin ใช้ประเมิน myocardial injury ไม่ใช่ข้อห้ามของยา\n✗ D: Albumin ไม่เกี่ยว\n✗ E: Methylene blue ไม่ใช่ β-lactam"
+  }
+ }
+}

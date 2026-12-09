@@ -36,6 +36,14 @@
    "share": false,
    "art": "y32",
    "tools": []
+  },
+  {
+   "id": "y41",
+   "title": "ปี 4/01 · Med · Surg · Ped",
+   "short": "Y4/01",
+   "desc": "Theory in Medicine 2569 (หลัก) + 2568 (เสริม) · Surgery A/C · Pediatrics · เน้นดูแลคนไข้: วินิจฉัย → ส่งตรวจ → รักษา → ระวัง complication · ข้อสอบ AC ปี 4",
+   "share": false,
+   "tools": []
   }
  ],
  "chapters": [
@@ -141,6 +149,14 @@
    "desc": "ปัจจัยที่มีผลต่อโรค · ป้องกัน · รักษาที่ไม่ใช่ยา · B2–B11 · จิตสังคม · จริยธรรม · 17 กล่อง · ข้อสอบ PLO8 QBank 351 ข้อ",
    "ready": true,
    "course": "nle1"
+  },
+  {
+   "id": "y41-shock",
+   "title": "Shock & Sepsis",
+   "desc": "Med 2569 · อ.นันทนัช · นิยาม · 4 ชนิด · POCUS · SOSD · ScvO2/CO2 gap · septic shock · refractory · 10 กล่อง · ข้อสอบ AC Med 77 + โจทย์เคส",
+   "ready": true,
+   "group": "อายุรศาสตร์ (Med)",
+   "course": "y41"
   }
  ]
 }

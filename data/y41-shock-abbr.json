@@ -1,0 +1,11 @@
+{
+ "CO": "cardiac output",
+ "UA": "urinalysis",
+ "AC": "ข้อสอบ academic (รุ่นพี่จด)",
+ "RV": "right ventricle",
+ "CaO2": "arterial oxygen content",
+ "H/C": "hemoculture",
+ "CVC": "central venous catheter",
+ "FAST": "focused assessment with sonography for trauma",
+ "G-CSF": "granulocyte colony-stimulating factor"
+}
