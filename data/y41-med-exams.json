@@ -2,13 +2,13 @@
  "exams": {
   "AC77C/1": {
    "box": 1,
-   "stem": "กินอาหารเย็นได้ 30 นาที ผื่นบวมขึ้นทั้งตัว เสียงหายใจมี secretion มาก (ไม่ได้ให้ BP มา) ควรทำอะไรต่อ",
+   "stem": "A patient develops generalized swelling of the whole body about 30 minutes after eating dinner. Breath sounds reveal copious secretions. What is the most appropriate next step in management?",
    "options": {
-    "A": "Epinephrine 1:1000 0.5 mg IM ต้นขาด้านนอก",
+    "A": "Epinephrine 1:1,000, 0.5 mg IM into the anterolateral thigh",
     "B": "Chlorpheniramine IV",
     "C": "Hydrocortisone IV",
     "D": "Epinephrine 1 mg IV push",
-    "E": "Salbutamol nebulizer"
+    "E": "Salbutamol nebulization"
    },
    "answer": "A",
    "source": "AC Med 77C (จด)",
@@ -17,13 +17,13 @@
   },
   "AC77D/1": {
    "box": 1,
-   "stem": "ผู้ป่วยหลังได้ยาเคมีบำบัด มาด้วยไข้ 40 °C BP 80/40 mmHg (OSCE ให้เจาะเลือดและบอกวิธีให้สารน้ำ) ข้อใดเป็นการดูแลที่เหมาะสมที่สุดในชั่วโมงแรก",
+   "stem": "A patient who recently received chemotherapy presents with a temperature of 40 °C and blood pressure of 80/40 mmHg. (OSCE: obtain consent and perform venipuncture from the cubital fossa, then describe fluid management.) Which is the most appropriate management in the first hour?",
    "options": {
-    "A": "รอผล CBC ยืนยัน neutropenia ก่อนให้ยาฆ่าเชื้อ",
-    "B": "เจาะ H/C แล้วให้ antipseudomonal β-lactam IV ภายใน 1 ชม ร่วมกับ balanced crystalloid bolus",
-    "C": "ให้ NSS 30 mL/kg แล้วรอดูอาการ 3 ชม",
-    "D": "ให้ dopamine เป็น vasopressor ตัวแรก",
-    "E": "ให้ G-CSF ทันทีแทนยาฆ่าเชื้อ"
+    "A": "Wait for the CBC to confirm neutropenia before starting antibiotics",
+    "B": "Draw hemoculture, then give an IV antipseudomonal β-lactam within 1 hour together with a balanced crystalloid bolus",
+    "C": "Give NSS 30 mL/kg and reassess after 3 hours",
+    "D": "Start dopamine as the first-line vasopressor",
+    "E": "Give G-CSF immediately instead of antibiotics"
    },
    "answer": "B",
    "source": "AC Med 77D OSCE (จด)",
@@ -32,13 +32,13 @@
   },
   "เคส/1": {
    "box": 1,
-   "stem": "ชาย 68 ปี เป็น HT ความดันปกติประมาณ 170/100 วันนี้ซึมลง BP 118/70 HR 112 ปัสสาวะออก 10 mL ใน 2 ชม (น้ำหนัก 60 kg) ปลายมือเย็น CRT 5 วินาที ข้อใดถูกต้อง",
+   "stem": "A 68-year-old man with long-standing hypertension (usual BP about 170/100 mmHg) becomes drowsy. BP is 118/70 mmHg, HR 112/min. Urine output is 10 mL over the past 2 hours (body weight 60 kg). His fingers are cold with a capillary refill time of 5 seconds. Which statement is correct?",
    "options": {
-    "A": "ไม่ใช่ shock เพราะ SBP > 90",
-    "B": "เป็น shock เพราะ BP ลดลง > 40 mmHg จาก baseline ร่วมกับมี hypoperfusion",
-    "C": "ต้องรอผล lactate ก่อนจึงบอกได้ว่าเป็น shock",
-    "D": "เป็น shock เพราะ HR > 100 อย่างเดียว",
-    "E": "ไม่ใช่ shock เพราะ MAP ยังเกิน 70"
+    "A": "This is not shock because SBP is above 90 mmHg",
+    "B": "This is shock because BP has fallen more than 40 mmHg from baseline with signs of tissue hypoperfusion",
+    "C": "Shock cannot be diagnosed until serum lactate is available",
+    "D": "This is shock because HR is above 100/min",
+    "E": "This is not shock because MAP is still above 70 mmHg"
    },
    "answer": "B",
    "source": "โจทย์เคส",
@@ -46,7 +46,7 @@
   },
   "เคส/2": {
    "box": 1,
-   "stem": "ชาย 25 ปี รถจักรยานยนต์ล้ม ปวดคอ แขนขาอ่อนแรงทั้งสองข้าง BP 78/40 HR 48 ผิวอุ่นแห้ง FAST ไม่พบ free fluid เป็น shock ชนิดใด",
+   "stem": "A 25-year-old man falls from a motorcycle. He has neck pain and weakness of all four limbs. BP is 78/40 mmHg, HR 48/min, and his skin is warm and dry. FAST shows no free fluid. What type of shock is most likely?",
    "options": {
     "A": "Hypovolemic shock",
     "B": "Cardiogenic shock",
@@ -60,12 +60,12 @@
   },
   "เคส/3": {
    "box": 1,
-   "stem": "หญิง 30 ปี ถูกแทงที่หน้าอกซ้าย BP 70/50 HR 130 คอโป่ง เสียงหัวใจเบา ปอดฟังเสียงเท่ากันสองข้าง ควรทำอะไรทันที",
+   "stem": "A 30-year-old woman is stabbed in the left chest. BP is 70/50 mmHg, HR 130/min. Her neck veins are distended and heart sounds are muffled. Breath sounds are equal bilaterally. What should be done immediately?",
    "options": {
-    "A": "NSS 2 L push แล้วประเมินใหม่",
-    "B": "Needle decompression ที่ช่องซี่โครงที่ 2",
+    "A": "Push 2 L of NSS and reassess",
+    "B": "Needle decompression at the 2nd intercostal space",
     "C": "Pericardiocentesis",
-    "D": "Norepinephrine drip",
+    "D": "Start a norepinephrine infusion",
     "E": "Thrombolysis"
    },
    "answer": "C",
@@ -74,13 +74,13 @@
   },
   "เคส/4": {
    "box": 1,
-   "stem": "ผู้ป่วย septic shock ได้ balanced crystalloid ไปแล้ว 2,500 mL MAP 62 ยกขาสูง (passive leg raising) แล้ว VTI เพิ่มเพียง 3% ควรทำอะไรต่อ",
+   "stem": "A patient with septic shock has received 2,500 mL of balanced crystalloid. MAP is 62 mmHg. After a passive leg raising test, the velocity time integral (VTI) increases by only 3%. What is the most appropriate next step?",
    "options": {
-    "A": "ให้ fluid bolus อีก 1,000 mL",
-    "B": "เริ่มหรือเพิ่ม norepinephrine",
-    "C": "ให้ albumin 20% แทน",
-    "D": "ให้ furosemide IV",
-    "E": "รอดูอาการอีก 1 ชม"
+    "A": "Give another 1,000 mL fluid bolus",
+    "B": "Start or increase norepinephrine",
+    "C": "Switch to 20% albumin",
+    "D": "Give IV furosemide",
+    "E": "Observe for another hour"
    },
    "answer": "B",
    "source": "โจทย์เคส",
@@ -88,13 +88,13 @@
   },
   "เคส/5": {
    "box": 1,
-   "stem": "ผู้ป่วย septic shock หลัง resuscitation MAP 70 แต่ lactate 4.2 ScvO2 80% CO2 gap 3 mmHg CRT 2 วินาที ควรทำอย่างไร",
+   "stem": "After resuscitation for septic shock, a patient has MAP 70 mmHg, lactate 4.2 mmol/L, ScvO2 80%, venous-to-arterial CO2 gap 3 mmHg, and capillary refill time 2 seconds. What is the most appropriate management?",
    "options": {
-    "A": "ให้ fluid bolus อีกจน lactate < 2",
-    "B": "เพิ่ม dobutamine",
-    "C": "ให้เลือด",
-    "D": "ไม่ให้น้ำเพิ่ม หาสาเหตุ lactate อื่น เช่น liver failure, metformin",
-    "E": "เพิ่ม norepinephrine ให้ MAP 85"
+    "A": "Give more fluid boluses until lactate falls below 2 mmol/L",
+    "B": "Add dobutamine",
+    "C": "Transfuse packed red cells",
+    "D": "Stop further fluid and look for other causes of hyperlactatemia such as liver failure or metformin",
+    "E": "Increase norepinephrine to target MAP 85 mmHg"
    },
    "answer": "D",
    "source": "โจทย์เคส",
@@ -102,13 +102,13 @@
   },
   "เคส/6": {
    "box": 1,
-   "stem": "หญิง 72 ปี ไข้ ปัสสาวะแสบขัด BP 84/40 HR 120 ข้อใดไม่ถูกต้องในการดูแลชั่วโมงแรก",
+   "stem": "A 72-year-old woman presents with fever and dysuria. BP is 84/40 mmHg, HR 120/min. Which of the following is NOT appropriate in the first hour of management?",
    "options": {
-    "A": "เจาะ H/C 2 ขวดก่อนให้ยาฆ่าเชื้อ ถ้าไม่ทำให้ยาช้า",
-    "B": "ให้ broad-spectrum ATB IV ภายใน 1 ชม",
-    "C": "ใช้ Lactated Ringer's เป็นสารน้ำตัวแรก",
-    "D": "เริ่ม norepinephrine เร็วเพราะ DBP < 45",
-    "E": "ต้องให้สารน้ำครบ 30 mL/kg ก่อนจึงเริ่ม vasopressor ได้"
+    "A": "Draw two sets of hemoculture before antibiotics, as long as this does not delay treatment",
+    "B": "Give broad-spectrum IV antibiotics within 1 hour",
+    "C": "Use Lactated Ringer's solution as the initial fluid",
+    "D": "Start norepinephrine early because DBP is below 45 mmHg",
+    "E": "Complete 30 mL/kg of fluid before any vasopressor may be started"
    },
    "answer": "E",
    "source": "โจทย์เคส",
@@ -116,7 +116,7 @@
   },
   "เคส/7": {
    "box": 1,
-   "stem": "ผู้ป่วย septic shock ได้ norepinephrine 0.5 mcg/kg/min ร่วมกับ vasopressin 0.03 U/min แล้ว MAP ยัง 58 ยาตัวใดควรให้เพิ่มตามแนวทาง",
+   "stem": "A patient with septic shock is receiving norepinephrine 0.5 mcg/kg/min and vasopressin 0.03 U/min, yet MAP remains 58 mmHg. According to current guidelines, which drug should be added?",
    "options": {
     "A": "Dopamine",
     "B": "Hydrocortisone 200 mg/day IV",
@@ -130,13 +130,13 @@
   },
   "เคส/8": {
    "box": 1,
-   "stem": "ผู้ป่วย refractory vasodilatory shock แพทย์พิจารณาให้ methylene blue ข้อใดต้องตรวจหรือถามก่อนให้ยามากที่สุด",
+   "stem": "Methylene blue is being considered for a patient with refractory vasodilatory shock. Which of the following is most important to check or ask about before giving it?",
    "options": {
-    "A": "ระดับ TSH",
-    "B": "ประวัติ G6PD deficiency และยาต้านซึมเศร้ากลุ่ม SSRI",
-    "C": "ระดับ troponin",
-    "D": "ระดับ albumin",
-    "E": "ประวัติแพ้ penicillin"
+    "A": "TSH level",
+    "B": "History of G6PD deficiency and current SSRI use",
+    "C": "Troponin level",
+    "D": "Serum albumin",
+    "E": "History of penicillin allergy"
    },
    "answer": "B",
    "source": "โจทย์เคส",
