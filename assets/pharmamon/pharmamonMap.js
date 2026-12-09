@@ -19,7 +19,9 @@
     { id: 'msk_immuno',  sys: 'msk_immuno',     name: 'ป้อมกระดูก ภูมิฯ & โลหิต', short: 'MSK · Immuno · Heme', color: '#fb923c', x: 88.5, y: 69.5, champ: 'msk-colchicine' },
     { id: 'gi_hepato',   sys: 'gi_hepato',      name: 'อ่าวทางเดินอาหาร & ตับ', short: 'GI & Hepato',  color: '#38bdf8', x: 84.5, y: 87.5, champ: 'gi-ppi' },
     { id: 'derm_eye',    sys: 'derm_eye',       name: 'สวนกระจกผิวหนัง & ดวงตา', short: 'Derm & Eye',   color: '#a3e635', x: 42.0, y: 89.5, champ: 'eye-glaucoma' },
-    { id: 'er_anes',     sys: 'er_anes',        name: 'ป้อมกู้ชีพ ER & วิสัญญี', short: 'ER & Anesthesia', color: '#f97316', x: 66.5, y: 90.0, champ: 'er-op-antidote' }
+    { id: 'er_anes',     sys: 'er_anes',        name: 'ป้อมกู้ชีพ ER & วิสัญญี', short: 'ER & Anesthesia', color: '#f97316', x: 66.5, y: 90.0, champ: 'er-op-antidote' },
+    { id: 'cvs',         sys: 'cvs',            name: 'ป้อมหัวใจ & หลอดเลือด',  short: 'CVS (หัวใจ/ความดัน)', color: '#fb7185', x: 29.0, y: 89.0, champ: 'cvs-enalapril', splitOnly: true },
+    { id: 'renal',       sys: 'renal',          name: 'หอคอยไต & ขับปัสสาวะ',   short: 'Renal (ไต/ขับปัสสาวะ)', color: '#38bdf8', x: 54.0, y: 89.0, champ: 'renal-furosemide', splitOnly: true }
   ];
   const COUNTRY_BY_ID = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
 
@@ -547,7 +549,9 @@
         </div>`;
     }
 
-    const nodes = COUNTRIES.map((sec, idx) => {
+    const activeCountries = COUNTRIES.filter(c => !c.splitOnly || !!window._pokedrugSplitActive);
+    const activeFuture = window._pokedrugSplitActive ? [] : FUTURE_CHAPTERS;
+    const nodes = activeCountries.map((sec, idx) => {
       const drugs = D.PHARMAMONS.filter(p => p.group === sec.id);
       const done = drugs.filter(p => st.knownSet.has(p.id)).length;
       const champ = getChamp(sec, st.knownSet);
@@ -566,7 +570,7 @@
         </button>`;
     }).join('');
 
-    const futureTags = compact ? '' : FUTURE_CHAPTERS.map(f =>
+    const futureTags = compact ? '' : activeFuture.map(f =>
       `<span class="pm-future-tag" style="left:${f.x}%;top:${f.y}%">+ ${esc(f.code)}</span>`
     ).join('');
 
@@ -590,7 +594,7 @@
       <section class="pm-map-card pm-map-${mode} ${dark ? 'is-dark' : 'is-light'}" data-pm-map-card>
         <div class="pm-map-hd">
           <div class="pm-map-hd-l">
-            <span class="pm-map-pill">Pokedrug Fantasy Archipelago · ${COUNTRIES.length} ประเทศ + ${FUTURE_CHAPTERS.length} บทในอนาคต</span>
+            <span class="pm-map-pill">Pokedrug Fantasy Archipelago · ${activeCountries.length} ประเทศ${activeFuture.length ? ' + ' + activeFuture.length + ' บทในอนาคต' : ' (ครบทุกบท 100%!)'}</span>
             <h3>จำได้แล้ว <b>${st.done}</b> / ${st.total} ตัว (${st.pct}%) <small>· โชว์ตัวแทนสายละ 1 ตัว · ลากเมาส์ชี้เพื่อส่องทุกตัว · คลิกเพื่อซูมเข้าปราสาท</small></h3>
           </div>
           <div class="pm-map-hd-r">

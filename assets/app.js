@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v243</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v244</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -5808,11 +5808,21 @@
       if (parts[0] === 'course') { if (!draftOn('courseShelf')) { location.hash = '#/'; return; } return vCourse(parts[1] || ''); }
       if (parts[0] === 'drill') return vDrill(params);
       if (parts[0] === 'db') { const v = params.get('view') || S.dbView || 'cards'; S.dbView = v; save(); return v === 'table' ? vDrugs(params.get('ch'), params) : vDB(params); }
+      async function ensureMod(name, el, label) {
+        if (window.NLE_IS_LOADED && window.NLE_IS_LOADED(name)) return true;
+        if (el && label) el.innerHTML = `<p class="loading">กำลังโหลด ${label}…</p>`;
+        if (window.NLE_LOAD) {
+          try { await window.NLE_LOAD(name); return true; }
+          catch (e) { console.warn('Lazy load failed:', name, e); return false; }
+        }
+        return true;
+      }
       if (parts[0] === 'pharmamon' || parts[0] === 'pokedrug') {
         if (!draftOn('pharmamon')) { location.hash = '#/db'; return; }
         window._pokedrugSplitActive = draftOn('pokedrug-split');
         renderSidebar();
         document.title = 'Pokedrug — nannie compre website';
+        await ensureMod('pokedrug', view, 'Pokedrug');
         if (window.PHARMAMON_VIEW && window.PHARMAMON_VIEW.renderPharmamonPage) {
           window.PHARMAMON_VIEW.renderPharmamonPage(view, {
             state: S,
@@ -5835,9 +5845,9 @@
       }
       if (parts[0] === 'doctor' || parts[0] === 'doctormode') {
         if (!draftOn('doctorMode')) { location.hash = '#/numbers'; return; }
-        await loadAll();
         renderSidebar();
         document.title = 'Doctor Mode — nannie compre website';
+        await Promise.all([ensureMod('doctor', view, 'Doctor Mode'), loadAll()]);
         if (window.DOCTOR_MODE_VIEW && window.DOCTOR_MODE_VIEW.renderDoctorModePage) {
           window.DOCTOR_MODE_VIEW.renderDoctorModePage(view, {
             state: S,
@@ -5858,6 +5868,7 @@
         if (!draftOn('theBone')) { location.hash = '#/b5'; return; }
         renderSidebar();
         document.title = 'The Bone — nannie compre website';
+        await ensureMod('theBone', view, 'The Bone');
         if (window.THE_BONE_VIEW && window.THE_BONE_VIEW.renderTheBonePage) {
           window.THE_BONE_VIEW.renderTheBonePage(view);
         } else {
@@ -5869,6 +5880,7 @@
         if (!draftOn('single')) { location.hash = '#/b7'; return; }
         renderSidebar();
         document.title = 'Single — nannie compre website';
+        await ensureMod('single', view, 'Single');
         if (window.SINGLE_VIEW && window.SINGLE_VIEW.renderSinglePage) {
           window.SINGLE_VIEW.renderSinglePage(view);
         } else {
@@ -5880,6 +5892,7 @@
         if (!draftOn('alveole')) { location.hash = '#/b6'; return; }
         renderSidebar();
         document.title = 'Alveole — nannie compre website';
+        await ensureMod('alveole', view, 'Alveole');
         if (window.ALVEOLE_VIEW && window.ALVEOLE_VIEW.renderAlveolePage) {
           window.ALVEOLE_VIEW.renderAlveolePage(view);
         } else {
@@ -5891,6 +5904,7 @@
         if (!draftOn('binge')) { location.hash = '#/b8'; return; }
         renderSidebar();
         document.title = 'Binge — nannie compre website';
+        await ensureMod('binge', view, 'Binge');
         if (window.BINGE_VIEW && window.BINGE_VIEW.renderBingePage) {
           window.BINGE_VIEW.renderBingePage(view);
         } else {
@@ -5902,6 +5916,7 @@
         if (!draftOn('ten')) { location.hash = '#/b3'; return; }
         renderSidebar();
         document.title = 'TEN — nannie compre website';
+        await ensureMod('ten', view, 'TEN');
         if (window.TEN_VIEW && window.TEN_VIEW.renderTenPage) {
           window.TEN_VIEW.renderTenPage(view);
         } else {
@@ -5913,6 +5928,7 @@
         if (!draftOn('babie')) { location.hash = '#/kt-repro'; return; }
         renderSidebar();
         document.title = 'Babie — nannie compre website';
+        await ensureMod('babie', view, 'Babie');
         if (window.BABIE_VIEW && window.BABIE_VIEW.renderBabiePage) {
           window.BABIE_VIEW.renderBabiePage(view);
         } else {
@@ -5924,6 +5940,7 @@
         if (!draftOn('ariel')) { location.hash = '#/kt-parasit'; return; }
         renderSidebar();
         document.title = 'Ariel — nannie compre website';
+        await ensureMod('ariel', view, 'Ariel');
         if (window.ARIEL_VIEW && window.ARIEL_VIEW.renderArielPage) {
           window.ARIEL_VIEW.renderArielPage(view);
         } else {
@@ -5935,6 +5952,7 @@
         if (!draftOn('raydie')) { location.hash = '#/'; return; }
         renderSidebar();
         document.title = 'Raydie — nannie compre website';
+        await ensureMod('raydie', view, 'Raydie');
         if (window.RAYDIE_VIEW && window.RAYDIE_VIEW.renderRaydiePage) {
           window.RAYDIE_VIEW.renderRaydiePage(view, {
             focus: params.get('l') || params.get('v') || params.get('sys') || ''
@@ -5948,6 +5966,7 @@
         if (!draftOn('kissnie')) { location.hash = '#/ch/b9'; return; }
         renderSidebar();
         document.title = 'Kissnie — nannie compre website';
+        await ensureMod('kissnie', view, 'Kissnie');
         if (window.KISSNIE_VIEW && window.KISSNIE_VIEW.renderKissniePage) {
           window.KISSNIE_VIEW.renderKissniePage(view, {
             focusSeg: params.get('seg') || '',
@@ -5964,6 +5983,7 @@
         if (!draftOn('defizuzy')) { location.hash = '#/'; return; }
         renderSidebar();
         document.title = 'Defizuzy — nannie compre website';
+        await ensureMod('defizuzy', view, 'Defizuzy');
         if (window.DEFIZUZY_VIEW && window.DEFIZUZY_VIEW.renderDefizuzyPage) {
           window.DEFIZUZY_VIEW.renderDefizuzyPage(view, {
             focusId: params.get('id') || '',
@@ -5979,6 +5999,7 @@
         if (!draftOn('meqTrail')) { location.hash = '#/'; return; }
         renderSidebar();
         document.title = '12 — nannie compre website';
+        await ensureMod('meq', view, '12 — Search × Approach');
         if (window.MEQ_TRAIL_VIEW && window.MEQ_TRAIL_VIEW.renderMeqHubPage) {
           const sub = (parts[1] || '').toLowerCase();
           const initialTab = parts[0] === 'meq'
@@ -6109,10 +6130,10 @@
   var DRAFT_REGISTRY = [
     {
       key: 'pokedrug-split',
-      title: 'Pokedrug แยกการ์ดยาเดี่ยว 258 ตัว (1 ยา = 1 โปเกม่อน National Pokédex + ภาพ Bauhaus SVG ใหม่)',
+      title: 'Pokedrug แยกการ์ดยาเดี่ยว 304 ตัว + ปลดล็อกเกาะ CVS & Renal (1 ยา = 1 โปเกม่อน National Dex)',
       area: 'หน้า Pokedrug (#/pokedrug) และแผง Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แตกยาทุกตัวที่เคยรวมในการ์ดเดียวออกเป็น 258 การ์ดยาเดี่ยว เคลียร์ยาซ้ำ (เช่น NSAIDs / Tigecycline) · จับคู่โปเกม่อน National Pokédex ไม่ซ้ำกันทุกตัวโดยคงตระกูลวิวัฒนาการตามสายยา · วาดภาพ Bauhaus SVG ใหม่เพิ่มครบ 133 ตัว · จัดกลุ่มแสดงผลตามสายวิวัฒนาการสลับกับเรียง Pokédex ได้ + ค้นหาไวด้วยชื่อยา/โปเกม่อน/Dex # + ย้ายสถานะจำได้แล้วเดิมมาให้อัตโนมัติ',
-      added: 'v243'
+      desc: 'แตกยาทุกตัวเป็น 304 การ์ดยาเดี่ยว + เติมยาครบ 2 เกาะสุดท้าย (CVS 34 ตัว + Renal 12 ตัว) ปลดล็อกครบ 17 ประเทศ 100% · โปเกม่อน National Pokédex ไม่ซ้ำกันทุกตัว · วาด Bauhaus SVG ใหม่เพิ่มครบ 179 ตัว · จัดกลุ่มตามสายวิวัฒนาการสลับเรียง Pokédex ได้ + ย้ายสถานะจำได้แล้วอัตโนมัติ + Lazy Loading ลดโหลดหน้าแรก ~75%',
+      added: 'v243 · v244'
     },
     {
       key: 'courseShelf',
@@ -11824,6 +11845,17 @@
     const spBody = spTarget;
     const keep = spKeep();
     const pk = keep ? 'nle-tb-sp-' + kind : '';
+    const spModMap = {
+      pokedrug: 'pokedrug', kissnie: 'kissnie', thebone: 'theBone', single: 'single',
+      alveole: 'alveole', binge: 'binge', ten: 'ten', babie: 'babie',
+      ariel: 'ariel', raydie: 'raydie', defizuzy: 'defizuzy', doctor: 'doctor'
+    };
+    const modName = spModMap[kind] || 'doctor';
+    if (window.NLE_LOAD && !(window.NLE_IS_LOADED && window.NLE_IS_LOADED(modName))) {
+      spBody.innerHTML = `<p class="loading">กำลังโหลด ${esc(kind)}…</p>`;
+      try { await window.NLE_LOAD(modName); } catch (e) { console.warn('SP lazy load failed:', modName, e); }
+      if (keep ? !spBody.isConnected : spRendered !== kind) return;
+    }
     if (kind === 'pokedrug') {
       if (!window.PHARMAMON_VIEW) { spBody.innerHTML = '<p class="empty">กำลังโหลด Pokedrug…</p>'; return; }
       window._pokedrugSplitActive = draftOn('pokedrug-split');

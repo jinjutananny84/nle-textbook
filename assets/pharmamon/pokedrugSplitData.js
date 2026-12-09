@@ -2185,6 +2185,2154 @@
     'diazepam':       { role: 'sub', iso: 'CYP2C19/3A4', note: 'เมตาบอลิซึมผ่าน CYP เป็น active metabolite สะสมในตับเสื่อม/ผู้สูงอายุ', safeAlt: 'Lorazepam (LOT — ผ่าน Glucuronidation)' }
   };
 
+  const EXTRA_CVS_RENAL_CARDS = [
+  {
+    "id": "cvs-enalapril",
+    "name": "Enalapril / Lisinopril (ACEi)",
+    "shortName": "Enalapril",
+    "aliases": [
+      "acei",
+      "enalapril",
+      "lisinopril",
+      "ramipril",
+      "captopril"
+    ],
+    "nickname": "บล็อก ACE ลด Afterload (ไอแห้ง · K⁺ สูง · ห้ามคนท้อง!)",
+    "pkmRef": "Snivy",
+    "pkmDex": 495,
+    "pkmJa": "ツタージャ",
+    "group": "cvs",
+    "mech": "ACE Inhibitor (RAAS Blocker)",
+    "mechBrief": "ยับยั้ง ACE → ลด Angiotensin II (ขยาย Efferent arteriole) และเพิ่ม Bradykinin",
+    "evoChain": "cvs_raas",
+    "evoStage": 1,
+    "evoLabel": "ACEi",
+    "accent": "#22c55e",
+    "secondary": "#fde047",
+    "partner": "ติดตาม Cr & K⁺ หลังเริ่มยา 1–2 สัปดาห์ (Cr ขึ้นได้ ≤30%)",
+    "emblems": [
+      {
+        "type": "lungs",
+        "title": "Dry Cough / Angioedema (Bradykinin)",
+        "desc": "ไอแห้งจาก Bradykinin คั่ง (เปลี่ยนเป็น ARB) · หากปาก/ลิ้นบวม Angioedema หยุดทันทีและห้ามใช้ซ้ำ!"
+      },
+      {
+        "type": "potassium",
+        "title": "Hyperkalemia & AKI (Bilateral RAS)",
+        "desc": "ลด Aldosterone ทำให้ K⁺ สูง และห้ามใช้ใน Bilateral renal artery stenosis!"
+      },
+      {
+        "type": "preg",
+        "title": "Teratogenic (ห้ามหญิงตั้งครรภ์!)",
+        "desc": "ทำให้ไตทารกไม่พัฒนา (Potter sequence / Oligohydramnios)"
+      }
+    ],
+    "kills": [
+      "Hypertension (1st-line โดยเฉพาะ DM + Albuminuria)",
+      "HFrEF (ลดอัตราตาย!)",
+      "Post-MI & Diabetic Nephropathy"
+    ],
+    "traps": [
+      "ห้ามใช้ในหญิงตั้งครรภ์และ Bilateral RAS",
+      "ห้ามใช้ร่วมกับ ARB หรือ Aliskiren (เสี่ยง AKI + HyperK⁺)"
+    ],
+    "pk": "Lisinopril ออกฤทธิ์ตรงไม่ต้องผ่านตับ · ขับทางไต",
+    "pearls": "จำ CAPTOPRIL: Cough, Angioedema, Potassium↑, Teratogen, Creatinine↑ (Bilateral RAS)!"
+  },
+  {
+    "id": "cvs-losartan",
+    "name": "Losartan (ARB)",
+    "shortName": "Losartan",
+    "aliases": [
+      "arb",
+      "losartan"
+    ],
+    "nickname": "บล็อก AT1 ไม่ไอแห้ง + ช่วยขับกรดยูริกในเกาต์!",
+    "pkmRef": "Servine",
+    "pkmDex": 496,
+    "pkmJa": "ジャノビー",
+    "group": "cvs",
+    "mech": "ARB (AT1 Receptor Blocker)",
+    "mechBrief": "บล็อกตัวรับ AT1 โดยตรง → ไม่ยุ่งกับ Bradykinin จึงไม่ไอแห้ง",
+    "evoChain": "cvs_raas",
+    "evoStage": 2,
+    "evoLabel": "ARB · Uricosuric",
+    "accent": "#16a34a",
+    "secondary": "#fef08a",
+    "partner": "ตัวเลือกเด่นในคนไข้ HTN ที่มีโรคเกาต์ร่วม (Uricosuric effect)",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "Hyperkalemia & Bilateral RAS",
+        "desc": "เหมือน ACEi: ระวัง K⁺ สูงและห้ามใช้ใน Bilateral RAS"
+      },
+      {
+        "type": "preg",
+        "title": "Teratogenic (ห้ามคนท้อง)",
+        "desc": "ห้ามใช้ในหญิงตั้งครรภ์ทุกไตรมาสเหมือน ACEi"
+      }
+    ],
+    "kills": [
+      "Hypertension (แทน ACEi เมื่อไอแห้ง)",
+      "HTN + Gout (ลดกรดยูริกได้!)",
+      "Diabetic Nephropathy"
+    ],
+    "traps": [
+      "ห้ามใช้ในคนท้องและ Bilateral RAS เหมือน ACEi",
+      "ห้ามจับคู่ ACEi + ARB"
+    ],
+    "pk": "PO OD · เปลี่ยนเป็น Active metabolite ที่ตับ",
+    "pearls": "Losartan = ARB ตัวเดียวที่ขับกรดยูริก (Uricosuric) → ออกสอบบ่อยในเคส HTN + Gout!"
+  },
+  {
+    "id": "cvs-valsartan",
+    "name": "Valsartan (ARB)",
+    "shortName": "Valsartan",
+    "aliases": [
+      "valsartan",
+      "candesartan",
+      "telmisartan"
+    ],
+    "nickname": "ARB สาย HFrEF & Post-MI (คู่หูตั้งต้นของ ARNI)",
+    "pkmRef": "Serperior",
+    "pkmDex": 497,
+    "pkmJa": "ジャローダ",
+    "group": "cvs",
+    "mech": "ARB (AT1 Receptor Blocker)",
+    "mechBrief": "บล็อก AT1 ลด Remodeling ของหัวใจและลดความดันโลหิต",
+    "evoChain": "cvs_raas",
+    "evoStage": 3,
+    "evoLabel": "ARB · HFrEF",
+    "accent": "#15803d",
+    "secondary": "#facc15",
+    "partner": "จับคู่ Sacubitril กลายเป็น ARNI ใน HFrEF",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "Hyperkalemia / Hypotension",
+        "desc": "ระวังความดันตกและ K⁺ สูงเมื่อใช้ร่วมกับ MRA"
+      },
+      {
+        "type": "preg",
+        "title": "ห้ามหญิงตั้งครรภ์",
+        "desc": "พิษต่อไตทารกในครรภ์"
+      }
+    ],
+    "kills": [
+      "HFrEF (ลดอัตราตายเมื่อทน ACEi ไม่ได้)",
+      "Post-MI LV dysfunction",
+      "Hypertension"
+    ],
+    "traps": [
+      "อย่าใช้คู่กับ ACEi ซ้ำซ้อน"
+    ],
+    "pk": "PO OD/BID · ขับทางน้ำดีเป็นหลัก",
+    "pearls": "Valsartan & Candesartan มีหลักฐานลดอัตราตายใน HFrEF ชัดเจน"
+  },
+  {
+    "id": "cvs-arni",
+    "name": "Sacubitril-Valsartan (ARNI)",
+    "shortName": "ARNI",
+    "aliases": [
+      "arni",
+      "sacubitril",
+      "entresto"
+    ],
+    "nickname": "เกราะคู่ Neprilysin + ARB (เว้น 36 ชม. หลัง ACEi!)",
+    "pkmRef": "Chesnaught",
+    "pkmDex": 652,
+    "pkmJa": "ブリガロン",
+    "group": "cvs",
+    "mech": "ARNI (Neprilysin Inh + ARB)",
+    "mechBrief": "Sacubitril กันไม่ให้ ANP/BNP ถูกทำลาย (ขับเกลือ/ขยายหลอดเลือด) + Valsartan บล็อก AT1",
+    "evoChain": "cvs_raas",
+    "evoStage": 4,
+    "evoLabel": "HFrEF Pillar #1",
+    "accent": "#0d9488",
+    "secondary": "#f8fafc",
+    "partner": "1 ใน 4 เสาหลัก HFrEF GDMT (ARNI + BB + MRA + SGLT2i)",
+    "emblems": [
+      {
+        "type": "allergy",
+        "title": "Angioedema (ต้อง Washout 36 ชม.!)",
+        "desc": "ห้ามเริ่มภายใน 36 ชม. หลังหยุด ACEi เพราะ Bradykinin จะพุ่งจน Angioedema ถึงตาย!"
+      },
+      {
+        "type": "gauge",
+        "title": "Hypotension & BNP ปลอมสูง",
+        "desc": "ความดันตกง่ายกว่า ACEi · และค่า BNP จะสูงขึ้นเองจากยา ต้องติดตามด้วย NT-proBNP แทน!"
+      }
+    ],
+    "kills": [
+      "HFrEF (NYHA II–IV — ลดอัตราตายเหนือกว่า Enalapril!)"
+    ],
+    "traps": [
+      "กับดักข้อสอบ: ต้องเว้น 36 ชม. หลังหยุด ACEi ก่อนเริ่ม ARNI",
+      "ห้ามดู BNP ติดตามอาการ (ให้ดู NT-proBNP แทน!)"
+    ],
+    "pk": "PO BID · ระวังความดันตกและ K⁺ สูง",
+    "pearls": "จำ 2 จุดออกสอบ ARNI: Washout 36 ชม. หลัง ACEi + ติดตามด้วย NT-proBNP (ไม่ใช่ BNP)!"
+  },
+  {
+    "id": "cvs-amlodipine",
+    "name": "Amlodipine (DHP CCB)",
+    "shortName": "Amlodipine",
+    "aliases": [
+      "amlodipine",
+      "dhp",
+      "ccb"
+    ],
+    "nickname": "โล่ขยายหลอดเลือดแดง (ข้อเท้าบวม · ปลอดภัยในหืด/คนท้อง)",
+    "pkmRef": "Shieldon",
+    "pkmDex": 410,
+    "pkmJa": "タテトプス",
+    "group": "cvs",
+    "mech": "Dihydropyridine CCB (L-type Ca²⁺)",
+    "mechBrief": "บล็อกช่อง Ca²⁺ ที่หลอดเลือดแดงส่วนปลายเป็นหลัก → หลอดเลือดคลายตัว ลด BP",
+    "evoChain": "cvs_ccb",
+    "evoStage": 1,
+    "evoLabel": "DHP CCB (Long)",
+    "accent": "#f59e0b",
+    "secondary": "#475569",
+    "partner": "จับคู่ ACEi/ARB ช่วยลดอาการข้อเท้าบวมได้ดีมาก!",
+    "emblems": [
+      {
+        "type": "gauge",
+        "title": "Peripheral Ankle Edema & Flushing",
+        "desc": "ขยายหลอดเลือดขาเข้ามากกว่าขาออก → ข้อเท้าบวม (ไม่ตอบสนองต่อยาขับปัสสาวะ แต่ลดได้เมื่อเสริม ACEi/ARB)"
+      },
+      {
+        "type": "tooth",
+        "title": "Gingival Hyperplasia",
+        "desc": "เหงือกบวมหนาได้เหมือน Phenytoin และ Cyclosporine"
+      }
+    ],
+    "kills": [
+      "Hypertension (1st-line เด่นในผู้สูงอายุ)",
+      "Stable Angina / Vasospastic Angina"
+    ],
+    "traps": [
+      "ข้อเท้าบวมจาก Amlodipine ไม่ใช่ภาวะน้ำเกิน (อย่าเพิ่งอัด Furosemide!)"
+    ],
+    "pk": "t½ ยาวมาก (30–50 ชม.) กิน OD ไม่ค่อยเกิด Reflex tachycardia",
+    "pearls": "Amlodipine ข้อเท้าบวม → แก้ด้วยการลดโดสหรือเสริม ACEi/ARB (ช่วยขยาย Venule ระบายน้ำ)!"
+  },
+  {
+    "id": "cvs-nifedipine",
+    "name": "Nifedipine (DHP CCB)",
+    "shortName": "Nifedipine",
+    "aliases": [
+      "nifedipine"
+    ],
+    "nickname": "โล่เหล็กขยายหลอดเลือดแรง (HTN คนท้อง & Raynaud)",
+    "pkmRef": "Bastiodon",
+    "pkmDex": 411,
+    "pkmJa": "トリデプス",
+    "group": "cvs",
+    "mech": "Dihydropyridine CCB",
+    "mechBrief": "ขยายหลอดเลือดแดงแรงมาก ลดความต้านทานหลอดเลือด (SVR)",
+    "evoChain": "cvs_ccb",
+    "evoStage": 2,
+    "evoLabel": "DHP · Preg/Raynaud",
+    "accent": "#d97706",
+    "secondary": "#334155",
+    "partner": "ใช้แบบ Extended-Release (ER) เพื่อลด Reflex tachycardia",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "Reflex Tachycardia",
+        "desc": "ความดันตกเร็วกระตุ้น Sympathetic → หัวใจเต้นเร็ว (ห้ามใช้แบบอมใต้ลิ้นใน HTN crisis!)"
+      },
+      {
+        "type": "gauge",
+        "title": "Flushing / Headache / Ankle Edema",
+        "desc": "หน้าแดง ปวดหัว และข้อเท้าบวม"
+      }
+    ],
+    "kills": [
+      "Hypertension in Pregnancy (1st-line ร่วมกับ Labetalol/Methyldopa)",
+      "Raynaud Phenomenon (DOC!)",
+      "Tocolysis"
+    ],
+    "traps": [
+      "ห้ามอม Nifedipine immediate-release ใต้ลิ้น (ความดันตกวูบจน Stroke/MI!)"
+    ],
+    "pk": "PO Extended-Release · Metabolize ผ่าน CYP3A4",
+    "pearls": "Nifedipine ER = 1 ใน 3 ยาหลักความดันสูงในคนท้อง + DOC ของ Raynaud phenomenon!"
+  },
+  {
+    "id": "cvs-diltiazem",
+    "name": "Diltiazem (Non-DHP CCB)",
+    "shortName": "Diltiazem",
+    "aliases": [
+      "diltiazem"
+    ],
+    "nickname": "เบรก AV Node คุมชีพจร AF (ห้ามใช้ใน HFrEF!)",
+    "pkmRef": "Cranidos",
+    "pkmDex": 408,
+    "pkmJa": "ズガイドス",
+    "group": "cvs",
+    "mech": "Non-DHP CCB (Benzothiazepine)",
+    "mechBrief": "บล็อกช่อง Ca²⁺ ทั้งที่หัวใจ (SA/AV node) และหลอดเลือด → ลด HR และ BP",
+    "evoChain": "cvs_ccb",
+    "evoStage": 3,
+    "evoLabel": "Non-DHP · Rate",
+    "accent": "#38bdf8",
+    "secondary": "#64748b",
+    "partner": "เหมาะคุม Rate AF ในคนไข้ที่มีโรคหอบหืด (ใช้ β-blocker ไม่ได้)",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "AV Block / Bradycardia / แย่ลงใน HFrEF",
+        "desc": "กดแรงบีบหัวใจ (Negative inotrope) → ห้ามใช้ใน HFrEF และห้ามคู่ β-blocker เสี่ยง AV block!"
+      },
+      {
+        "type": "cyp",
+        "title": "CYP3A4 Inhibitor",
+        "desc": "ยับยั้ง CYP3A4 เพิ่มระดับ Statins/CNI/DOACs"
+      }
+    ],
+    "kills": [
+      "Rate Control ใน Atrial Fibrillation / Flutter (EF ปกติ)",
+      "Stable / Vasospastic Angina",
+      "HTN"
+    ],
+    "traps": [
+      "ห้ามใช้ใน HFrEF (EF ≤40%) และ WPW with AF!",
+      "ระวังใช้คู่ β-blocker เกิด Complete Heart Block"
+    ],
+    "pk": "IV (คุม Rate AF ฉุกเฉิน) / PO · CYP3A4 Inhibitor",
+    "pearls": "Diltiazem/Verapamil ห้ามใช้ใน HFrEF (กดแรงบีบหัวใจ) แต่ดีมากในคนไข้ AF + Asthma!"
+  },
+  {
+    "id": "cvs-verapamil",
+    "name": "Verapamil (Non-DHP CCB)",
+    "shortName": "Verapamil",
+    "aliases": [
+      "verapamil"
+    ],
+    "nickname": "จอมเบรกหัวใจสุดแกร่ง (ท้องผูกเด่น + ป้องกัน Cluster Headache)",
+    "pkmRef": "Rampardos",
+    "pkmDex": 409,
+    "pkmJa": "ラムパルド",
+    "group": "cvs",
+    "mech": "Non-DHP CCB (Phenylalkylamine)",
+    "mechBrief": "ออกฤทธิ์กด SA/AV node และกล้ามเนื้อหัวใจแรงที่สุดในกลุ่ม CCB",
+    "evoChain": "cvs_ccb",
+    "evoStage": 4,
+    "evoLabel": "Non-DHP · Cardiac",
+    "accent": "#1d4ed8",
+    "secondary": "#475569",
+    "partner": "ห้ามใช้คู่ Digoxin โดยไม่ลดโดส (Verapamil บล็อก P-gp ทำ Digoxin พุ่งเป็นพิษ!)",
+    "emblems": [
+      {
+        "type": "gut",
+        "title": "Constipation (เด่นมาก!)",
+        "desc": "บล็อกช่อง Ca²⁺ ที่กล้ามเนื้อเรียบลำไส้ → ท้องผูกเป็นผลข้างเคียงคลาสสิก"
+      },
+      {
+        "type": "heart",
+        "title": "AV Block / HFrEF Contraindication",
+        "desc": "กดแรงบีบหัวใจและ AV conduction แรงมาก ห้ามใช้ใน HFrEF"
+      },
+      {
+        "type": "cyp",
+        "title": "CYP3A4 & P-gp Inhibitor",
+        "desc": "ดันระดับ Digoxin พุ่ง + ทำให้ Prolactin สูงได้"
+      }
+    ],
+    "kills": [
+      "Cluster Headache Prophylaxis (DOC!)",
+      "SVT / AF Rate Control",
+      "Hypertrophic Cardiomyopathy (HCM)"
+    ],
+    "traps": [
+      "ท้องผูก (Constipation) + Hyperprolactinemia + ดัน Digoxin เป็นพิษ!"
+    ],
+    "pk": "PO/IV · High first-pass hepatic metabolism",
+    "pearls": "จำ Verapamil 3 คำ: ท้องผูก (Constipation) + Cluster headache prophylaxis + ดัน Digoxin พุ่ง!"
+  },
+  {
+    "id": "cvs-propranolol",
+    "name": "Propranolol (Non-Sel β-Blocker)",
+    "shortName": "Propranolol",
+    "aliases": [
+      "propranolol",
+      "beta blocker"
+    ],
+    "nickname": "จิ้งจอกดำบล็อก β1+β2 (ไทรอยด์ · มือสั่น · Varices · ห้ามหืด!)",
+    "pkmRef": "Zorua",
+    "pkmDex": 570,
+    "pkmJa": "ゾロア",
+    "group": "cvs",
+    "mech": "Non-Selective β1/β2 Blocker (Lipophilic)",
+    "mechBrief": "บล็อกทั้ง β1 (ลด HR/BP) และ β2 (หดหลอดลม/ลดสั่น) + ยับยั้งเปลี่ยน T4→T3",
+    "evoChain": "cvs_bb",
+    "evoStage": 1,
+    "evoLabel": "Non-Selective",
+    "accent": "#475569",
+    "secondary": "#f43f5e",
+    "partner": "ยาหลักใน Thyroid Storm (คุมใจสั่น + ลด T4→T3)",
+    "emblems": [
+      {
+        "type": "lungs",
+        "title": "Bronchospasm (ห้ามใน Asthma!)",
+        "desc": "บล็อก β2 ที่หลอดลม → หอบหืดกำเริบรุนแรง ห้ามใช้ใน Asthma/COPD!"
+      },
+      {
+        "type": "heart",
+        "title": "Bradycardia & Mask Hypoglycemia",
+        "desc": "ซ่อนอาการใจสั่นจากน้ำตาลต่ำในคนไข้ DM (เหลือแต่เหงื่อออก!)"
+      }
+    ],
+    "kills": [
+      "Thyroid Storm (ลด HR + ยับยั้ง T4→T3)",
+      "Essential Tremor (DOC!)",
+      "Portal HTN / Variceal Bleeding Prophylaxis",
+      "Migraine & Performance Anxiety"
+    ],
+    "traps": [
+      "ห้ามใช้ใน Asthma (บล็อก β2)",
+      "ซ่อนอาการ Hypoglycemia ใน DM (แต่ไม่ซ่อนเหงื่อออกเพราะเหงื่อเป็น Cholinergic M3!)"
+    ],
+    "pk": "ละลายในไขมันสูง (เข้า CNS ดี → ฝันร้าย/ซึมเศร้าได้)",
+    "pearls": "Propranolol ออกสอบ 4 เรื่อง: Thyroid storm + Essential tremor + Varices + ห้ามใน Asthma!"
+  },
+  {
+    "id": "cvs-metoprolol",
+    "name": "Metoprolol (β1-Selective)",
+    "shortName": "Metoprolol",
+    "aliases": [
+      "metoprolol",
+      "atenolol"
+    ],
+    "nickname": "จิ้งจอกเงาบล็อก β1 (HFrEF · Post-MI · คุม Rate AF)",
+    "pkmRef": "Zoroark",
+    "pkmDex": 571,
+    "pkmJa": "ゾロアーク",
+    "group": "cvs",
+    "mech": "Cardioselective β1-Blocker",
+    "mechBrief": "เลือกบล็อก β1 ที่หัวใจและไต (ลด HR, ลดแรงบีบ, ลด Renin) กวน β2 ปอดน้อยกว่า",
+    "evoChain": "cvs_bb",
+    "evoStage": 2,
+    "evoLabel": "β1-Selective",
+    "accent": "#dc2626",
+    "secondary": "#1e293b",
+    "partner": "Metoprolol Succinate (ER) เป็น 1 ใน 3 β-blocker ที่ลดอัตราตายใน HFrEF!",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "Bradycardia / AV Block / Acute Decomp HF",
+        "desc": "ห้ามเริ่มตอนน้ำท่วมปอดเฉียบพลัน (รอให้แห้งก่อนค่อยเริ่มโดสต่ำ!)"
+      },
+      {
+        "type": "neuropsych",
+        "title": "Fatigue / Erectile Dysfunction",
+        "desc": "อ่อนเพลีย และห้ามหยุดยากะทันหัน (Rebound tachycardia/angina)"
+      }
+    ],
+    "kills": [
+      "HFrEF (Metoprolol succinate)",
+      "Post-MI / ACS (ลดอัตราตาย)",
+      "AF Rate Control & Stable Angina"
+    ],
+    "traps": [
+      "ห้ามเริ่ม β-blocker ตอน Acute Decompensated HF ที่ยังมีน้ำท่วมปอด/ช็อก!"
+    ],
+    "pk": "Metabolize ผ่าน CYP2D6 · ห้ามหยุดกะทันหัน",
+    "pearls": "จำ 3 β-blocker ลดตายใน HFrEF: Metoprolol succinate · Bisoprolol · Carvedilol (MBC)!"
+  },
+  {
+    "id": "cvs-bisoprolol",
+    "name": "Bisoprolol (High β1-Selective)",
+    "shortName": "Bisoprolol",
+    "aliases": [
+      "bisoprolol"
+    ],
+    "nickname": "หมาป่าหิน β1 แม่นยำสุด (เสาหลัก HFrEF · ปลอดภัยใน COPD)",
+    "pkmRef": "Rockruff",
+    "pkmDex": 744,
+    "pkmJa": "イワンコ",
+    "group": "cvs",
+    "mech": "Highly Selective β1-Blocker",
+    "mechBrief": "จับตัวรับ β1 จำเพาะสูงมาก กวนหลอดลม β2 น้อยที่สุด",
+    "evoChain": "cvs_bb",
+    "evoStage": 3,
+    "evoLabel": "High β1 · HFrEF",
+    "accent": "#d97706",
+    "secondary": "#fef3c7",
+    "partner": "1 ใน 3 β-blocker ลดอัตราตายใน HFrEF (MBC)",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "Bradycardia / Hypotension",
+        "desc": "ค่อย ๆ ไต่โดสช้า ๆ ในคนไข้ HFrEF"
+      },
+      {
+        "type": "kidney",
+        "title": "ขับ 50% ไต / 50% ตับ",
+        "desc": "สมดุล 2 ทาง ปรับโดสเมื่อไตหรือตับเสื่อมรุนแรง"
+      }
+    ],
+    "kills": [
+      "HFrEF (GDMT ลดอัตราตาย)",
+      "Stable Angina",
+      "AF Rate Control (ปลอดภัยใน COPD)"
+    ],
+    "traps": [
+      "แม้จะเลือก β1 สูง แต่ถ้าโดสสูงมากก็ยังจับ β2 ได้ (ระวังใน Asthma รุนแรง)"
+    ],
+    "pk": "PO OD · Half-life ยาว 10–12 ชม.",
+    "pearls": "Bisoprolol = β1-selective สูงสุด ใช้ในคนไข้ HFrEF/AF ที่มี COPD ร่วมได้ดีมาก"
+  },
+  {
+    "id": "cvs-carvedilol",
+    "name": "Carvedilol (α1 + β1/β2 Blocker)",
+    "shortName": "Carvedilol",
+    "aliases": [
+      "carvedilol"
+    ],
+    "nickname": "หมาป่าสองคม α1+β (HFrEF + ลดความดันพอร์ทัลตับแข็ง!)",
+    "pkmRef": "Lycanroc",
+    "pkmDex": 745,
+    "pkmJa": "ルガルガン",
+    "group": "cvs",
+    "mech": "Non-Selective β + α1-Blocker",
+    "mechBrief": "บล็อก β1/β2 ลด HR และบล็อก α1 ช่วยขยายหลอดเลือดลด Afterload + ลดความดันพอร์ทัล",
+    "evoChain": "cvs_bb",
+    "evoStage": 4,
+    "evoLabel": "α1 + β · HFrEF",
+    "accent": "#ea580c",
+    "secondary": "#fef3c7",
+    "partner": "ตัวเลือกอันดับ 1 ใน Portal HTN (ลด HVPG ดีกว่า Propranolol) และ HFrEF!",
+    "emblems": [
+      {
+        "type": "gauge",
+        "title": "Orthostatic Hypotension",
+        "desc": "ฤทธิ์บล็อก α1 ทำให้หน้ามืดเวลาลุกยืน (ควรกินพร้อมอาหาร)"
+      },
+      {
+        "type": "lungs",
+        "title": "Bronchospasm (บล็อก β2)",
+        "desc": "เลี่ยงใน Asthma"
+      }
+    ],
+    "kills": [
+      "HFrEF (ลดอัตราตายในกลุ่ม MBC)",
+      "Portal Hypertension / Variceal Prophylaxis (เหนือกว่า Propranolol!)"
+    ],
+    "traps": [
+      "กินพร้อมอาหารเพื่อชะลอการดูดซึมและลดหน้ามืดจาก α1 block"
+    ],
+    "pk": "PO BID พร้อมอาหาร · ขับทางตับ",
+    "pearls": "Carvedilol = α1 + β blocker เด่น 2 งานใหญ่: HFrEF และ Portal HTN ในคนไข้ตับแข็ง!"
+  },
+  {
+    "id": "cvs-labetalol",
+    "name": "Labetalol (α1 + β Blocker IV/PO)",
+    "shortName": "Labetalol",
+    "aliases": [
+      "labetalol"
+    ],
+    "nickname": "ผู้พิทักษ์ความดันสูงในคนท้อง & Aortic Dissection!",
+    "pkmRef": "Poochyena",
+    "pkmDex": 261,
+    "pkmJa": "ポチエナ",
+    "group": "cvs",
+    "mech": "Combined α1 + β1/β2 Blocker",
+    "mechBrief": "ลดทั้งความดันโลหิต (α1) และอัตราการเต้นหัวใจ (β1) โดยไม่ลดเลือดไปเลี้ยงรก",
+    "evoChain": "cvs_bb",
+    "evoStage": 5,
+    "evoLabel": "Preg HTN / Dissection",
+    "accent": "#64748b",
+    "secondary": "#1e293b",
+    "partner": "1st-line ใน Preeclampsia ความดันวิกฤต (คู่ Hydralazine/Nifedipine)",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "Bradycardia / Hypotension",
+        "desc": "ระวัง HR ต่ำและห้ามใช้ใน Asthma / Decompensated HF"
+      },
+      {
+        "type": "liver",
+        "title": "Hepatotoxicity (พบน้อย)",
+        "desc": "ระวังตับอักเสบในคนไข้ที่ใช้ระยะยาว"
+      }
+    ],
+    "kills": [
+      "Severe HTN in Pregnancy / Preeclampsia (IV/PO DOC!)",
+      "Acute Aortic Dissection (ลด Shear stress & HR!)"
+    ],
+    "traps": [
+      "ห้ามใช้ในคนไข้ Asthma (มีฤทธิ์บล็อก β2 → เปลี่ยนเป็น Nicardipine/Hydralazine)"
+    ],
+    "pk": "IV Bolus/Infusion หรือ PO · ออกฤทธิ์เร็ว",
+    "pearls": "จำ Labetalol 2 เคสฉุกเฉิน: Preeclampsia BP ≥160/110 + Acute Aortic Dissection!"
+  },
+  {
+    "id": "cvs-hydralazine",
+    "name": "Hydralazine (Arteriolar Vasodilator)",
+    "shortName": "Hydralazine",
+    "aliases": [
+      "hydralazine"
+    ],
+    "nickname": "ขยายหลอดเลือดแดง (คนท้องปลอดภัย · ระวัง Drug-Induced Lupus!)",
+    "pkmRef": "Mightyena",
+    "pkmDex": 262,
+    "pkmJa": "グラエナ",
+    "group": "cvs",
+    "mech": "Direct Arteriolar Vasodilator",
+    "mechBrief": "เพิ่ม cGMP ในกล้ามเนื้อเรียบหลอดเลือดแดง → ขยายหลอดเลือดแดงลด Afterload",
+    "evoChain": "cvs_vaso",
+    "evoStage": 1,
+    "evoLabel": "Direct Arteriolar",
+    "accent": "#334155",
+    "secondary": "#ef4444",
+    "partner": "จับคู่ Isosorbide dinitrate (ISDN) ลดอัตราตายใน HFrEF เมื่อใช้ ACEi/ARB ไม่ได้",
+    "emblems": [
+      {
+        "type": "allergy",
+        "title": "Drug-Induced Lupus (Anti-histone Ab!)",
+        "desc": "ปวดข้อ ผื่น ไข้ เยื่อหุ้มปอดอักเสบ ตรวจเจอ Anti-histone antibody (พบใน Slow acetylator)"
+      },
+      {
+        "type": "heart",
+        "title": "Reflex Tachycardia / Angina",
+        "desc": "ความดันตกกระตุ้นหัวใจเต้นเร็ว (มักให้คู่ β-blocker)"
+      }
+    ],
+    "kills": [
+      "Severe HTN in Pregnancy / Preeclampsia (IV)",
+      "HFrEF (คู่กับ ISDN กรณีทน ACEi/ARB ไม่ได้หรือไตวาย)"
+    ],
+    "traps": [
+      "ข้อสอบชอบออก: ยาที่ทำให้เกิด Drug-induced Lupus (HIP: Hydralazine, INH, Procainamide)"
+    ],
+    "pk": "Acetylation ที่ตับ (Slow acetylator เสี่ยง Lupus สูง)",
+    "pearls": "Hydralazine = ขยาย Arterioles เด่น → ปลอดภัยในคนท้อง แต่จำ Anti-histone Ab (Drug-induced Lupus)!"
+  },
+  {
+    "id": "cvs-methyldopa",
+    "name": "Methyldopa (Central α2 Agonist)",
+    "shortName": "Methyldopa",
+    "aliases": [
+      "methyldopa",
+      "clonidine"
+    ],
+    "nickname": "ผู้คุมสมองลด Sympathetic (ปลอดภัยสุดในคนท้อง · ระวัง Coombs+)",
+    "pkmRef": "Absol",
+    "pkmDex": 359,
+    "pkmJa": "アブソル",
+    "group": "cvs",
+    "mech": "Central α2-Adrenergic Agonist",
+    "mechBrief": "เปลี่ยนเป็น α-methylnorepinephrine กระตุ้น α2 ในก้านสมอง → ลด Sympathetic outflow",
+    "evoChain": "cvs_vaso",
+    "evoStage": 2,
+    "evoLabel": "Central α2",
+    "accent": "#f8fafc",
+    "secondary": "#1e293b",
+    "partner": "ยาคลาสสิกสำหรับ Chronic Hypertension in Pregnancy",
+    "emblems": [
+      {
+        "type": "blood",
+        "title": "Direct Coombs+ Hemolytic Anemia",
+        "desc": "กระตุ้นสร้างแอนติบอดีต่อเม็ดเลือดแดง (Warm AIHA · Coombs test positive!)"
+      },
+      {
+        "type": "sedation",
+        "title": "Sedation & Hepatotoxicity",
+        "desc": "ง่วงซึม ปากแห้ง และอาจทำให้ตับอักเสบ"
+      }
+    ],
+    "kills": [
+      "Hypertension in Pregnancy (ปลอดภัยต่อทารกสูงมาก)"
+    ],
+    "traps": [
+      "Direct Coombs+ Hemolytic anemia เป็นกับดักคลาสสิกของ Methyldopa!"
+    ],
+    "pk": "PO BID-TID · Prodrug ที่ต้องเข้าสมองไปเปลี่ยนรูป",
+    "pearls": "จำคนท้องความดันสูง: \"Hypertensive Moms Love Nifedipine\" (Hydralazine, Methyldopa, Labetalol, Nifedipine)!"
+  },
+  {
+    "id": "cvs-prazosin",
+    "name": "Prazosin / Doxazosin (α1 Blocker)",
+    "shortName": "Prazosin",
+    "aliases": [
+      "prazosin",
+      "doxazosin",
+      "terazosin",
+      "tamsulosin"
+    ],
+    "nickname": "คลายหลอดเลือด & ต่อมลูกหมาก (กินก่อนนอนกันหน้ามืดโดสแรก!)",
+    "pkmRef": "Nidorino",
+    "pkmDex": 33,
+    "pkmJa": "ニドリーノ",
+    "group": "cvs",
+    "mech": "Selective α1-Adrenergic Blocker",
+    "mechBrief": "บล็อก α1 ที่หลอดเลือด (ลด BP) และกล้ามเนื้อเรียบต่อมลูกหมาก/คอปัสสาวะ (ฉี่คล่องขึ้น)",
+    "evoChain": "cvs_vaso",
+    "evoStage": 3,
+    "evoLabel": "α1 Blocker",
+    "accent": "#a855f7",
+    "secondary": "#e9d5ff",
+    "partner": "Tamsulosin เลือก α1A ที่ต่อมลูกหมากโดยเฉพาะ → ความดันไม่ตก!",
+    "emblems": [
+      {
+        "type": "gauge",
+        "title": "First-Dose Orthostatic Hypotension",
+        "desc": "หน้ามืดเป็นลมตอนลุกยืนหลังกินเม็ดแรก → ต้องให้กินก่อนนอน (HS) เสมอ!"
+      },
+      {
+        "type": "sedation",
+        "title": "Dizziness / Headache",
+        "desc": "เวียนศีรษะ อ่อนเพลีย"
+      }
+    ],
+    "kills": [
+      "BPH + Hypertension (ยิงปืนนัดเดียวได้นกสองตัว)",
+      "PTSD Nightmares (Prazosin!)"
+    ],
+    "traps": [
+      "ห้ามให้กินตอนเช้าเม็ดแรก (เสี่ยงเป็นลมล้มฟาด!) · ถ้าเป็น BPH อย่างเดียวเลือก Tamsulosin"
+    ],
+    "pk": "PO ก่อนนอน (Bedtime) · ขับทางตับ",
+    "pearls": "Prazosin = First-dose syncope (กินก่อนนอน!) + ออกสอบจิตเวชเรื่องรักษาฝันร้าย PTSD!"
+  },
+  {
+    "id": "cvs-ntg",
+    "name": "Nitroglycerin / ISDN (Nitrates)",
+    "shortName": "Nitroglycerin",
+    "aliases": [
+      "ntg",
+      "nitroglycerin",
+      "isdn",
+      "isosorbide"
+    ],
+    "nickname": "หมูเพลิงขยายหลอดเลือดดำ (ห้ามคู่ Sildenafil! · ต้องมีช่วงพักยา)",
+    "pkmRef": "Tepig",
+    "pkmDex": 498,
+    "pkmJa": "ポカブ",
+    "group": "cvs",
+    "mech": "Organic Nitrate (NO Donor → ↑cGMP)",
+    "mechBrief": "ปล่อย Nitric Oxide → เพิ่ม cGMP → ขยายหลอดเลือดดำ (Venodilation เด่น ลด Preload/O₂ demand)",
+    "evoChain": "cvs_vaso",
+    "evoStage": 4,
+    "evoLabel": "Venodilator",
+    "accent": "#f97316",
+    "secondary": "#fde047",
+    "partner": "ต้องเว้น Nitrate-free interval 8–12 ชม./วัน เพื่อป้องกันยาด้าน (Tolerance)",
+    "emblems": [
+      {
+        "type": "gauge",
+        "title": "Severe Hypotension (ห้ามคู่ Sildenafil!)",
+        "desc": "ใช้คู่ PDE-5 inhibitor (Sildenafil/Tadalafil) → cGMP พุ่งจนช็อกถึงตาย! และห้ามใน RV Infarction!"
+      },
+      {
+        "type": "lightning",
+        "title": "Throbbing Headache & Reflex Tachycardia",
+        "desc": "ปวดหัวตุบ ๆ หน้าแดง และหัวใจเต้นเร็ว (มักใช้คู่ β-blocker)"
+      }
+    ],
+    "kills": [
+      "Acute Angina (NTG อมใต้ลิ้น)",
+      "ACS / Acute Pulmonary Edema (NTG IV)",
+      "HFrEF (ISDN + Hydralazine)"
+    ],
+    "traps": [
+      "ห้ามเด็ดขาดใน 2 กรณี: ① กิน Sildenafil/PDE-5i ภายใน 24–48 ชม. ② Inferior MI ที่ลามเข้า RV Infarction!"
+    ],
+    "pk": "SL ออกฤทธิ์ใน 1–3 นาที · High first-pass (จึงต้องอมใต้ลิ้น/แปะ/IV)",
+    "pearls": "NTG ลด Preload เด่นสุด — จำข้อห้ามตายตัว: PDE-5i (Sildenafil) และ RV Infarction!"
+  },
+  {
+    "id": "cvs-nitroprusside",
+    "name": "Sodium Nitroprusside (IV Crisis)",
+    "shortName": "Nitroprusside",
+    "aliases": [
+      "nitroprusside"
+    ],
+    "nickname": "หมูป่าเพลิงลดความดันวิกฤต (ระวังพิษ Cyanide!)",
+    "pkmRef": "Emboar",
+    "pkmDex": 500,
+    "pkmJa": "エンブオー",
+    "group": "cvs",
+    "mech": "Direct NO Donor (Arterial + Venous)",
+    "mechBrief": "ขยายทั้งหลอดเลือดแดงและดำทันทีผ่าน NO → ลดทั้ง Preload & Afterload ภายในวินาที",
+    "evoChain": "cvs_vaso",
+    "evoStage": 5,
+    "evoLabel": "HTN Emergency",
+    "accent": "#dc2626",
+    "secondary": "#fbbf24",
+    "partner": "ป้องกัน/แก้พิษ Cyanide ด้วย Hydroxocobalamin หรือ Sodium thiosulfate",
+    "emblems": [
+      {
+        "type": "blood",
+        "title": "Cyanide Toxicity (Lactic Acidosis!)",
+        "desc": "ใช้โดสสูง/นานเกิน 24–48 ชม. หรือไตวาย → ปล่อย Cyanide ทำลาย ETC เกิด Lactic acidosis & สับสน!"
+      },
+      {
+        "type": "gauge",
+        "title": "Severe Hypotension (ต้องห่อฟอยล์กันแสง)",
+        "desc": "ไวต่อแสง (สลายตัว) และต้องวัด Arterial line ใกล้ชิด"
+      }
+    ],
+    "kills": [
+      "Hypertensive Emergency (ลด BP ทันทีทุกวินาที)",
+      "Acute Aortic Dissection (ต้องให้ β-blocker ก่อน!)"
+    ],
+    "traps": [
+      "พิษ Cyanide เมื่อให้ต่อเนื่องนาน/โดสสูง · ห้ามให้ก่อน β-blocker ใน Aortic dissection (Reflex tachy ทำให้ผนังฉีกเพิ่ม!)"
+    ],
+    "pk": "IV infusion ออกฤทธิ์ทันที หมดฤทธิ์ใน 1–2 นาทีหลังหยุด",
+    "pearls": "Nitroprusside = ปล่อย NO + Cyanide! เจอ Lactic acidosis ระหว่างหยดยา → พิษ Cyanide!"
+  },
+  {
+    "id": "cvs-amiodarone",
+    "name": "Amiodarone (Class III Antiarrhythmic)",
+    "shortName": "Amiodarone",
+    "aliases": [
+      "amiodarone",
+      "class 3"
+    ],
+    "nickname": "ผีเสื้อเพลิงคุมหัวใจเต้นผิดจังหวะ (พิษรอบตัว: ปอด-ไทรอยด์-ตับ-ตา!)",
+    "pkmRef": "Volcarona",
+    "pkmDex": 637,
+    "pkmJa": "ウルガモス",
+    "group": "cvs",
+    "mech": "Class III (K⁺ Channel Blocker · มีฤทธิ์ครบ I–IV)",
+    "mechBrief": "ยืด Action Potential & QT interval (แต่เสี่ยง Torsades ต่ำกว่า Class III ตัวอื่น!)",
+    "evoChain": "cvs_arr",
+    "evoStage": 1,
+    "evoLabel": "Class III Master",
+    "accent": "#f97316",
+    "secondary": "#38bdf8",
+    "partner": "ตรวจ PFT + TFT + LFT ก่อนเริ่มยาและติดตามสม่ำเสมอ",
+    "emblems": [
+      {
+        "type": "lungs",
+        "title": "Pulmonary Fibrosis (อันตรายถึงตายสุด!)",
+        "desc": "พังผืดในปอด (Restrictive lung) เป็นพิษที่รุนแรงที่สุดของ Amiodarone"
+      },
+      {
+        "type": "thermo",
+        "title": "Hypo / Hyperthyroidism (40% Iodine!)",
+        "desc": "มีไอโอดีนสูงมาก ทำให้เกิดได้ทั้ง Hypothyroid (Wolff-Chaikoff) และ Hyperthyroid (Jod-Basedow)"
+      },
+      {
+        "type": "eye",
+        "title": "Corneal Microdeposits & Blue-Gray Skin",
+        "desc": "ตะกอนกระจกตา ผิวสีเทา-น้ำเงินเมื่อโดนแดด และตับอักเสบ + ยับยั้ง CYP/P-gp (ลดโดส Warfarin/Digoxin!)"
+      }
+    ],
+    "kills": [
+      "VT / VF (ACLS Cardiac Arrest)",
+      "Atrial Fibrillation Rhythm Control (ใช้ได้แม้ใน HFrEF!)"
+    ],
+    "traps": [
+      "กับดักข้อสอบ: ยืด QT แต่เกิด Torsades น้อยมาก! และห้ามลืมลดโดส Warfarin/Digoxin 30–50%"
+    ],
+    "pk": "ละลายไขมันสูงมาก · t½ ยาว 40–60 วัน! · CYP & P-gp Inhibitor",
+    "pearls": "Amiodarone = \"Check PFT, LFT, TFT!\" · ปอดพังอันตรายสุด + มีไอโอดีนทำไทรอยด์พังได้ทั้งต่ำและสูง!"
+  },
+  {
+    "id": "cvs-adenosine",
+    "name": "Adenosine (AV Node Reset)",
+    "shortName": "Adenosine",
+    "aliases": [
+      "adenosine",
+      "svt",
+      "psvt"
+    ],
+    "nickname": "นินจาความเร็วแสงหยุด PSVT ใน 10 วินาที!",
+    "pkmRef": "Ninjask",
+    "pkmDex": 291,
+    "pkmJa": "テッカニン",
+    "group": "cvs",
+    "mech": "Purinergic A1 Agonist (↑K⁺ efflux → Hyperpolarize AV node)",
+    "mechBrief": "เปิดช่อง K⁺ และปิดช่อง Ca²⁺ ที่ AV node → หยุดการนำไฟฟ้าชั่วคราว (รีเซ็ตวงจร Reentry)",
+    "evoChain": "cvs_arr",
+    "evoStage": 2,
+    "evoLabel": "SVT 1st-Line",
+    "accent": "#facc15",
+    "secondary": "#1e293b",
+    "partner": "ฉีด IV Push เร็วที่สุด + ตามด้วย NSS Flush ทันที (t½ < 10 วินาที!)",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "Transient Asystole & Sense of Impending Doom",
+        "desc": "หัวใจหยุดเต้น 2–5 วินาที หน้าแดง แน่นหน้าอก รู้สึกเหมือนจะตาย (แต่หายในไม่กี่วินาที)"
+      },
+      {
+        "type": "lungs",
+        "title": "Bronchospasm (ระวังใน Asthma)",
+        "desc": "กระตุ้นหลอดลมหดเกร็งได้ · และ Theophylline/Caffeine บล็อกฤทธิ์ Adenosine!"
+      }
+    ],
+    "kills": [
+      "PSVT / AVNRT / AVRT (1st-line หลัง Vagal maneuver ไม่ได้ผล!)"
+    ],
+    "traps": [
+      "Caffeine และ Theophylline ต้านฤทธิ์ Adenosine! · ห้ามใช้ใน Irregular wide-complex (WPW + AF)"
+    ],
+    "pk": "t½ < 10 วินาที (ถูกเม็ดเลือดแดงเก็บกลับทันที) → ต้องฉีด Rapid IV push + Flush!",
+    "pearls": "Adenosine 6 mg → 12 mg Rapid IV push: รีเซ็ต PSVT ใน 10 วิ · โดน Theophylline/Caffeine บล็อกได้!"
+  },
+  {
+    "id": "cvs-digoxin",
+    "name": "Digoxin (Cardiac Glycoside)",
+    "shortName": "Digoxin",
+    "aliases": [
+      "digoxin",
+      "digitalis"
+    ],
+    "nickname": "มังกรสมุทรบีบหัวใจ (ตาเห็นวงเหลือง · พิษพุ่งเมื่อ K⁺ ต่ำ!)",
+    "pkmRef": "Gyarados",
+    "pkmDex": 130,
+    "pkmJa": "ギャラドス",
+    "group": "cvs",
+    "mech": "Na⁺/K⁺-ATPase Inhibitor (+ ↑Vagal Tone)",
+    "mechBrief": "ยับยั้ง Na⁺/K⁺ pump → Na⁺ ในเซลล์สูง → NCX ขับ Ca²⁺ ออกน้อยลง → หัวใจบีบแรงขึ้น + กด AV node",
+    "evoChain": "cvs_arr",
+    "evoStage": 3,
+    "evoLabel": "Inotrope / Rate",
+    "accent": "#0284c7",
+    "secondary": "#fef08a",
+    "partner": "แก้พิษ Digoxin รุนแรงด้วย Digoxin Immune Fab (แอนติบอดีจับยา) + แก้ K⁺/Mg²⁺",
+    "emblems": [
+      {
+        "type": "eye",
+        "title": "Xanthopsia (เห็นภาพสีเหลือง-เขียว)",
+        "desc": "อาการคลาสสิกของ Digoxin toxicity ร่วมกับคลื่นไส้ อาเจียน เบื่ออาหาร สับสน"
+      },
+      {
+        "type": "potassium",
+        "title": "Hypokalemia ทำให้พิษพุ่ง! (แย่งจับที่เดียวกัน)",
+        "desc": "Digoxin แย่งจับตำแหน่ง K⁺ บน Na⁺/K⁺ pump → ถ้า K⁺ ต่ำ (เช่น กิน Furosemide) ยาจะจับแน่นจนเป็นพิษ!"
+      },
+      {
+        "type": "heart",
+        "title": "Arrhythmias (Atrial Tachy w/ Block · Bidirectional VT)",
+        "desc": "Scooped ST = แค่กินยาอยู่ (ไม่ใช่พิษ) แต่หัวใจเต้นผิดจังหวะ + HyperK⁺ = พิษรุนแรง!"
+      }
+    ],
+    "kills": [
+      "AF Rate Control (โดยเฉพาะใน HFrEF)",
+      "Symptomatic HFrEF (ลดนอน รพ. แต่ไม่ลดอัตราตาย)"
+    ],
+    "traps": [
+      "Hypokalemia, ไตเสื่อม, Verapamil, Amiodarone ทำให้ Digoxin เป็นพิษ! · ห้ามลืม Antidote = Digoxin Fab"
+    ],
+    "pk": "ขับทางไตเป็นหลัก · Narrow Therapeutic Index · จับ P-gp",
+    "pearls": "Digoxin = เห็นภาพเหลือง (Xanthopsia) + แย่งที่ K⁺ (HypoK⁺ = พิษพุ่ง!) + แก้ด้วย Digoxin Fab!"
+  },
+  {
+    "id": "cvs-flecainide",
+    "name": "Flecainide (Class IC Antiarrhythmic)",
+    "shortName": "Flecainide",
+    "aliases": [
+      "flecainide",
+      "propafenone",
+      "class 1c"
+    ],
+    "nickname": "แมลงปอความเร็วสูงคุม AF (ห้ามเด็ดขาดในหัวใจขาดเลือด/มีแผลเป็น!)",
+    "pkmRef": "Yanmega",
+    "pkmDex": 469,
+    "pkmJa": "メガヤンマ",
+    "group": "cvs",
+    "mech": "Class IC (Strong Na⁺ Channel Blocker)",
+    "mechBrief": "บล็อกช่อง Na⁺ ช้าสุด (Slow dissociation) → ชะลอ Phase 0 & ขยาย QRS เด่น (Use-dependence)",
+    "evoChain": "cvs_arr",
+    "evoStage": 4,
+    "evoLabel": "Class IC · No CAD",
+    "accent": "#15803d",
+    "secondary": "#ef4444",
+    "partner": "Pill-in-the-pocket สำหรับ AF ในคนไข้ที่โครงสร้างหัวใจปกติ 100%",
+    "emblems": [
+      {
+        "type": "heart",
+        "title": "Proarrhythmia (ห้ามใน Post-MI / Structural HD!)",
+        "desc": "CAST trial พิสูจน์ว่าเพิ่มอัตราตายเฉียบพลันในคนไข้หลังกล้ามเนื้อหัวใจตาย/หัวใจโต!"
+      },
+      {
+        "type": "lightning",
+        "title": "Use-Dependence (หัวใจยิ่งเต้นเร็ว ยิ่งบล็อกแรง)",
+        "desc": "QRS กว้างขึ้นมากตอน HR เร็ว"
+      }
+    ],
+    "kills": [
+      "Paroxysmal AF Rhythm Control (\"Pill-in-the-pocket\" เฉพาะหัวใจปกติเท่านั้น!)"
+    ],
+    "traps": [
+      "ข้อสอบชอบหลอก: ห้ามใช้ Class IC (Flecainide/Propafenone) ในคนไข้มีประวัติ MI หรือ Structural heart disease!"
+    ],
+    "pk": "PO · ขับทางตับและไต",
+    "pearls": "Flecainide (Class IC) = \"Last resort / Normal heart ONLY\" — ห้ามใช้ใน Post-MI เด็ดขาด!"
+  },
+  {
+    "id": "cvs-ivabradine",
+    "name": "Ivabradine (If Funny Channel Blocker)",
+    "shortName": "Ivabradine",
+    "aliases": [
+      "ivabradine"
+    ],
+    "nickname": "เกราะวิญญาณลดชีพจร SA Node (ไม่ลดความดัน · เห็นแสงแวบ)",
+    "pkmRef": "Shedinja",
+    "pkmDex": 292,
+    "pkmJa": "ヌケニン",
+    "group": "cvs",
+    "mech": "If (Funny) Current Blocker at SA Node",
+    "mechBrief": "บล็อกช่อง Na⁺/K⁺ (If) ที่ SA node เท่านั้น → ลด HR โดยไม่ลดแรงบีบและไม่ลด BP",
+    "evoChain": "cvs_arr",
+    "evoStage": 5,
+    "evoLabel": "SA Node Only",
+    "accent": "#d97706",
+    "secondary": "#fef08a",
+    "partner": "ใช้เสริมใน HFrEF ที่ยัง Sinus rhythm และ HR ≥70 แม้ได้ β-blocker เต็มโดสแล้ว",
+    "emblems": [
+      {
+        "type": "eye",
+        "title": "Luminous Phenomena (Phosphenes)",
+        "desc": "เห็นแสงสว่างวาบชั่วคราว (เพราะบล็อกช่อง Ih ที่จอประสาทตาด้วย!)"
+      },
+      {
+        "type": "heart",
+        "title": "Bradycardia / AF (ใช้ได้เฉพาะ Sinus Rhythm!)",
+        "desc": "ไม่ลด HR ในคนไข้ AF เพราะออกฤทธิ์เฉพาะที่ SA node"
+      }
+    ],
+    "kills": [
+      "HFrEF ที่ยังเป็น Sinus rhythm และ HR ≥70 bpm ทั้งที่ได้ β-blocker สูงสุดแล้ว",
+      "Chronic Stable Angina"
+    ],
+    "traps": [
+      "ใช้ไม่ได้ผลใน Atrial Fibrillation (ต้องเป็น Sinus rhythm เท่านั้น!)"
+    ],
+    "pk": "PO BID พร้อมอาหาร · Metabolize ผ่าน CYP3A4",
+    "pearls": "Ivabradine = บล็อก If channel → ลด HR อย่างเดียวไม่ลด BP + จุดจำคือเห็นแสงวาบ (Phosphenes)!"
+  },
+  {
+    "id": "cvs-warfarin",
+    "name": "Warfarin (Vitamin K Antagonist)",
+    "shortName": "Warfarin",
+    "aliases": [
+      "warfarin",
+      "coumadin",
+      "vka"
+    ],
+    "nickname": "จอมดาบเหล็กคุม INR (II·VII·IX·X·C·S · ห้ามคนท้อง · ยาตีกันเพียบ!)",
+    "pkmRef": "Bisharp",
+    "pkmDex": 625,
+    "pkmJa": "キリキザン",
+    "group": "cvs",
+    "mech": "VKORC1 Inhibitor (ลด Factor II, VII, IX, X, Protein C, S)",
+    "mechBrief": "ยับยั้งการรีไซเคิล Vitamin K → สร้าง Clotting factors 2, 7, 9, 10 และ Protein C/S ไม่ได้",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 1,
+    "evoLabel": "VKA · INR 2–3",
+    "accent": "#ef4444",
+    "secondary": "#1e293b",
+    "partner": "แก้พิษเลือดออก: Vitamin K (ช้า) + 4-Factor PCC / FFP (เร็วทันที!)",
+    "emblems": [
+      {
+        "type": "blood",
+        "title": "Bleeding & Skin Necrosis (Protein C หมดก่อน!)",
+        "desc": "ช่วง 1–2 วันแรก Protein C ลดเร็วกว่า Factor II/X → เกิดลิ่มเลือดอุดผิวหนัง (ต้อง Bridge ด้วย Heparin!)"
+      },
+      {
+        "type": "preg",
+        "title": "Teratogen (ผ่านรก → ห้ามคนท้อง!)",
+        "desc": "ทำให้ทารกจมูกแฟบ กระดูกผิดรูป (Fetal warfarin syndrome) → คนท้องใช้ Heparin/LMWH!"
+      },
+      {
+        "type": "cyp",
+        "title": "CYP2C9 Drug & Food Interactions",
+        "desc": "ผักใบเขียว (Vit K) ลดฤทธิ์ · CYP Inh (Metro, TMP-SMX, Fluconazole) ดัน INR พุ่ง!"
+      }
+    ],
+    "kills": [
+      "Mechanical Heart Valve (DOC! ห้ามใช้ DOACs)",
+      "Moderate–Severe Mitral Stenosis with AF",
+      "DVT / PE / Antiphospholipid Syndrome"
+    ],
+    "traps": [
+      "ห้ามใช้ในคนท้อง (ใช้ LMWH/UFH แทน) · จำ Bridge Heparin กัน Warfarin-induced skin necrosis!"
+    ],
+    "pk": "ติดตาม PT/INR (เป้า 2–3 · ลิ้นหัวใจเทียม Mitral 2.5–3.5) · ขับผ่าน CYP2C9",
+    "pearls": "Warfarin = 1972 (10, 9, 7, 2) + Protein C/S · Mechanical valve ต้อง Warfarin เท่านั้น · แก้ฉุกเฉินด้วย PCC + Vit K!"
+  },
+  {
+    "id": "cvs-ufh",
+    "name": "Unfractionated Heparin (UFH)",
+    "shortName": "Heparin (UFH)",
+    "aliases": [
+      "heparin",
+      "ufh"
+    ],
+    "nickname": "ใบมีดเงินปลุก Antithrombin (ปลอดภัยในไตวาย/คนท้อง · ระวัง HIT!)",
+    "pkmRef": "Pawniard",
+    "pkmDex": 624,
+    "pkmJa": "コマタナ",
+    "group": "cvs",
+    "mech": "Activates Antithrombin III (ยับยั้ง IIa & Xa)",
+    "mechBrief": "จับ Antithrombin III เร่งการทำลาย Thrombin (IIa) และ Factor Xa เร็วขึ้น 1,000 เท่า",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 2,
+    "evoLabel": "IV · aPTT",
+    "accent": "#64748b",
+    "secondary": "#ef4444",
+    "partner": "Antidote: Protamine Sulfate (ประจุบวกจับ Heparin ประจุลบ 100%)",
+    "emblems": [
+      {
+        "type": "blood",
+        "title": "HIT (Heparin-Induced Thrombocytopenia)",
+        "desc": "แอนติบอดีต่อ PF4-Heparin กระตุ้นเกล็ดเลือด → เกล็ดเลือดตก >50% + เกิดลิ่มเลือดอุดตัน! หยุด Heparin ทันทีแล้วเปลี่ยนเป็น Argatroban/Fondaparinux!"
+      },
+      {
+        "type": "shield",
+        "title": "Antidote: Protamine Sulfate · ปลอดภัยใน CKD & คนท้อง",
+        "desc": "โมเลกุลใหญ่ไม่ผ่านรก และไม่ขับทางไต (ใช้ได้ใน eGFR <30!)"
+      }
+    ],
+    "kills": [
+      "Acute DVT / PE / ACS (ออกฤทธิ์ทันที)",
+      "Anticoagulation ในผู้ป่วยไตวาย (CKD stage 4–5) และหญิงตั้งครรภ์"
+    ],
+    "traps": [
+      "เจอ HIT ห้ามเปลี่ยนเป็น LMWH และห้ามให้ Warfarin ทันที (ให้ Direct Thrombin Inh เช่น Argatroban ก่อน!)"
+    ],
+    "pk": "IV/SC · ติดตาม aPTT · ไม่ผ่านรก · แก้ด้วย Protamine sulfate",
+    "pearls": "UFH = ติดตาม aPTT + ปลอดภัยในไตวาย/คนท้อง + แก้ด้วย Protamine + ระวัง HIT (PF4 Ab)!"
+  },
+  {
+    "id": "cvs-enoxaparin",
+    "name": "Enoxaparin (LMWH)",
+    "shortName": "Enoxaparin",
+    "aliases": [
+      "enoxaparin",
+      "lmwh",
+      "clexane"
+    ],
+    "nickname": "ขุนพลดาบ Anti-Xa (ฉีด SC ง่าย · HIT น้อยกว่า · ห้ามไตวายหนัก!)",
+    "pkmRef": "Kingambit",
+    "pkmDex": 983,
+    "pkmJa": "ドドゲザン",
+    "group": "cvs",
+    "mech": "Low-Molecular-Weight Heparin (Anti-Xa เด่น)",
+    "mechBrief": "จับ Antithrombin III ยับยั้ง Factor Xa เป็นหลัก ออกฤทธิ์สม่ำเสมอไม่ต้องเจาะ aPTT",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 3,
+    "evoLabel": "LMWH · Anti-Xa",
+    "accent": "#1e293b",
+    "secondary": "#facc15",
+    "partner": "ปลอดภัยในคนท้อง (DOC สำหรับ DVT/PE ในหญิงตั้งครรภ์!)",
+    "emblems": [
+      {
+        "type": "kidney",
+        "title": "Renal Cleared (ห้ามใช้ถ้า CrCl <30!)",
+        "desc": "ขับออกทางไตเป็นหลัก ถ้าไตวายรุนแรงยาจะสะสมจนเลือดออก → เปลี่ยนเป็น UFH!"
+      },
+      {
+        "type": "blood",
+        "title": "Bleeding (Protamine แก้ได้แค่บางส่วน)",
+        "desc": "Protamine sulfate แก้ LMWH ได้เพียง ~60% · เสี่ยง HIT น้อยกว่า UFH แต่ยังมีได้"
+      }
+    ],
+    "kills": [
+      "DVT / PE Treatment & Prophylaxis (โดยเฉพาะในคนท้องและผู้ป่วยมะเร็ง)",
+      "ACS (NSTEMI / STEMI)"
+    ],
+    "traps": [
+      "ไตวาย CrCl <30 mL/min → เลี่ยง Enoxaparin ไปใช้ UFH แทน!"
+    ],
+    "pk": "SC q12h/q24h · ไม่ต้องติดตาม aPTT (วัด Anti-Xa ในคนอ้วน/ท้อง/ไตเสื่อม)",
+    "pearls": "LMWH = ฉีด SC ไม่ต้องเจาะ aPTT + DOC ในคนท้อง · แต่ขับทางไต (CrCl <30 เปลี่ยนเป็น UFH)!"
+  },
+  {
+    "id": "cvs-doacs",
+    "name": "Apixaban / Rivaroxaban (DOACs)",
+    "shortName": "Apixaban / Riva",
+    "aliases": [
+      "doac",
+      "noac",
+      "apixaban",
+      "rivaroxaban",
+      "edoxaban"
+    ],
+    "nickname": "ดาบคู่ต้าน Factor Xa โดยตรง (ไม่ต้องเจาะ INR · ห้ามลิ้นหัวใจเทียม!)",
+    "pkmRef": "Honedge",
+    "pkmDex": 679,
+    "pkmJa": "ヒトツキ",
+    "group": "cvs",
+    "mech": "Direct Factor Xa Inhibitor",
+    "mechBrief": "จับและยับยั้ง Factor Xa โดยตรงไม่ต้องพึ่ง Antithrombin",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 4,
+    "evoLabel": "Direct Xa Inh",
+    "accent": "#3b82f6",
+    "secondary": "#eab308",
+    "partner": "Antidote: Andexanet alfa (หรือ 4-Factor PCC)",
+    "emblems": [
+      {
+        "type": "blood",
+        "title": "Bleeding (เลือดออกในสมองน้อยกว่า Warfarin)",
+        "desc": "ปลอดภัยกว่า Warfarin เรื่อง ICH แต่ยังเสี่ยง GI bleeding · แก้ด้วย Andexanet alfa"
+      },
+      {
+        "type": "heart",
+        "title": "ห้ามใช้ใน Mechanical Valve & Severe MS!",
+        "desc": "ลิ้นหัวใจเทียมโลหะ / Mitral stenosis รุนแรง / APS ต้องใช้ Warfarin เท่านั้น!"
+      }
+    ],
+    "kills": [
+      "Non-valvular Atrial Fibrillation (1st-line แทน Warfarin!)",
+      "DVT / PE Treatment & Prophylaxis"
+    ],
+    "traps": [
+      "ห้ามใช้ใน Mechanical heart valve, Severe MS, และหญิงตั้งครรภ์!"
+    ],
+    "pk": "PO ไม่ต้องเจาะ INR · Apixaban ขับทางไตน้องสุดในกลุ่ม DOACs (ใช้ได้ดีใน CKD)",
+    "pearls": "จำชื่อลงท้าย \"-Xa-ban\" (ApiXaban, RivaroXaban) = บล็อก Factor Xa · ห้ามใน Mechanical valve!"
+  },
+  {
+    "id": "cvs-dabigatran",
+    "name": "Dabigatran (Direct Thrombin Inh)",
+    "shortName": "Dabigatran",
+    "aliases": [
+      "dabigatran",
+      "pradaxa"
+    ],
+    "nickname": "หมาป่าดาบต้าน Thrombin IIa (แก้พิษด้วย Idarucizumab!)",
+    "pkmRef": "Zacian",
+    "pkmDex": 888,
+    "pkmJa": "ザシアン",
+    "group": "cvs",
+    "mech": "Direct Thrombin (Factor IIa) Inhibitor",
+    "mechBrief": "จับและยับยั้ง Thrombin (Factor IIa) โดยตรงทั้งตัวอิสระและที่เกาะลิ่มเลือด",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 5,
+    "evoLabel": "Direct IIa Inh",
+    "accent": "#0ea5e9",
+    "secondary": "#f43f5e",
+    "partner": "Antidote จำเพาะ: Idarucizumab (Praxbind — จับ Dabigatran ทันที!)",
+    "emblems": [
+      {
+        "type": "shield",
+        "title": "Antidote: Idarucizumab (Monoclonal Ab)",
+        "desc": "แอนติบอดีจำเพาะสำหรับล้างพิษ Dabigatran ภายในไม่กี่นาที!"
+      },
+      {
+        "type": "kidney",
+        "title": "ขับทางไต 80% & Dyspepsia",
+        "desc": "ต้องระวังมากในคนไตเสื่อม (CrCl <30 ห้ามใช้) และทำให้ปวดแสบท้อง/GI bleed ได้"
+      }
+    ],
+    "kills": [
+      "Non-valvular AF",
+      "DVT / PE"
+    ],
+    "traps": [
+      "ห้ามแกะแคปซูลออกมากินเดี่ยว ๆ (ดูดซึมพุ่งจนเลือดออก!) · ห้ามใน Mechanical valve"
+    ],
+    "pk": "PO BID · ขับทางไต 80% · ระวัง P-gp inhibitor",
+    "pearls": "Dabigatran = Direct IIa (Thrombin) inhibitor ตัวเดียวใน DOACs · Antidote = Idarucizumab!"
+  },
+  {
+    "id": "cvs-aspirin",
+    "name": "Aspirin (ASA — Antiplatelet)",
+    "shortName": "Aspirin",
+    "aliases": [
+      "aspirin",
+      "asa"
+    ],
+    "nickname": "โล่เหล็กต้านเกล็ดเลือดถาวร (ระวัง Reye ในเด็ก · หูอื้อ/กรด-ด่างผสม!)",
+    "pkmRef": "Zamazenta",
+    "pkmDex": 889,
+    "pkmJa": "ザマゼンタ",
+    "group": "cvs",
+    "mech": "Irreversible COX-1 / COX-2 Inhibitor (↓TXA2)",
+    "mechBrief": "เติมหมู่ Acetyl ยับยั้ง COX-1 ในเกล็ดเลือดถาวรตลอดอายุขัย 7–10 วัน → ลด TXA2 เกล็ดเลือดไม่เกาะกลุ่ม",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 6,
+    "evoLabel": "COX-1 Antiplatelet",
+    "accent": "#ef4444",
+    "secondary": "#facc15",
+    "partner": "จับคู่ P2Y12 Inhibitor (DAPT) หลังทำบอลลูนใส่ขดลวดหัวใจ (PCI)",
+    "emblems": [
+      {
+        "type": "gut",
+        "title": "GI Bleeding / Peptic Ulcer & AERD",
+        "desc": "กัดกระเพาะ + กระตุ้นหอบหืดในคนไข้ Aspirin-Exacerbated Respiratory Disease (Samter triad)"
+      },
+      {
+        "type": "liver",
+        "title": "Reye Syndrome (ห้ามเด็กเป็นไข้หวัด/อีสุกอีใส!)",
+        "desc": "ตับวายไขมันพอก + สมองบวมในเด็กที่ติดเชื้อไวรัส (ยกเว้น Kawasaki disease!)"
+      },
+      {
+        "type": "ear",
+        "title": "Salicylate Overdose: หูอื้อ + Mixed Resp Alk / Met Acid",
+        "desc": "เกินขนาด → Tinnitus + หายใจเร็ว (Resp alkalosis) ตามด้วย High Anion Gap Metabolic Acidosis!"
+      }
+    ],
+    "kills": [
+      "ACS / Post-MI / Ischemic Stroke (Secondary prevention DOC!)",
+      "Kawasaki Disease (ข้อยกเว้นเดียวที่ใช้ในเด็ก!)"
+    ],
+    "traps": [
+      "ห้ามให้ลดไข้เด็ก (Reye syndrome) ยกเว้น Kawasaki · Overdose = Mixed Resp Alkalosis + HAGMA!"
+    ],
+    "pk": "Low dose 81 mg ต้านเกล็ดเลือด · High dose ต้านอักเสบ · แก้ Overdose ด้วย NaHCO₃ (Alkalinize urine!)",
+    "pearls": "Aspirin = Irreversible COX-1 (หยุดก่อนผ่าตัด 7 วัน) · Overdose หูอื้อ + Mixed acid-base → แก้ด้วย NaHCO₃!"
+  },
+  {
+    "id": "cvs-clopidogrel",
+    "name": "Clopidogrel (P2Y12 Prodrug)",
+    "shortName": "Clopidogrel",
+    "aliases": [
+      "clopidogrel",
+      "plavix"
+    ],
+    "nickname": "แมลงเกราะ Prodrug ปลุกด้วย CYP2C19 (ห้ามคู่ Omeprazole!)",
+    "pkmRef": "Karrablast",
+    "pkmDex": 588,
+    "pkmJa": "カブルモ",
+    "group": "cvs",
+    "mech": "Irreversible P2Y12 (ADP) Receptor Blocker",
+    "mechBrief": "Prodrug ถูกปลุกด้วย CYP2C19 → บล็อกตัวรับ ADP (P2Y12) บนเกล็ดเลือดถาวร",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 7,
+    "evoLabel": "P2Y12 Prodrug",
+    "accent": "#2563eb",
+    "secondary": "#fde047",
+    "partner": "จับคู่ Aspirin = DAPT หลังใส่ Stent · ถ้าต้องกินยาลดกรดให้เลือก Pantoprazole!",
+    "emblems": [
+      {
+        "type": "cyp",
+        "title": "ต้องปลุกด้วย CYP2C19 (ห้ามคู่ Omeprazole!)",
+        "desc": "Omeprazole/Esomeprazole เบรก CYP2C19 → Clopidogrel ไม่ออกฤทธิ์ → ลิ่มเลือดอุด Stent! (เปลี่ยนเป็น Pantoprazole!)"
+      },
+      {
+        "type": "blood",
+        "title": "Bleeding & TTP (พบน้อย)",
+        "desc": "เสี่ยงเลือดออกเมื่อใช้คู่ Aspirin"
+      }
+    ],
+    "kills": [
+      "ACS / Post-PCI Stent (DAPT คู่ Aspirin)",
+      "Secondary Prevention Stroke / PAD (แทน Aspirin เมื่อแพ้)"
+    ],
+    "traps": [
+      "กับดักข้อสอบสุดฮิต: Clopidogrel + Omeprazole → Stent thrombosis! ต้องเปลี่ยนเป็น Pantoprazole"
+    ],
+    "pk": "PO OD (Loading 300–600 mg) · Prodrug ผ่าน CYP2C19",
+    "pearls": "Clopidogrel = Prodrug ผ่าน CYP2C19 → ห้ามคู่ Omeprazole ให้ใช้ Pantoprazole แทนเสมอ!"
+  },
+  {
+    "id": "cvs-ticagrelor",
+    "name": "Ticagrelor (Reversible P2Y12)",
+    "shortName": "Ticagrelor",
+    "aliases": [
+      "ticagrelor",
+      "brilinta"
+    ],
+    "nickname": "อัศวินหอกคู่ P2Y12 ออกฤทธิ์ตรง (ไม่ต้องง้อ CYP2C19 · ระวังเหนื่อยหอบ!)",
+    "pkmRef": "Escavalier",
+    "pkmDex": 589,
+    "pkmJa": "シュバルゴ",
+    "group": "cvs",
+    "mech": "Reversible Direct P2Y12 Blocker",
+    "mechBrief": "บล็อกตัวรับ P2Y12 โดยตรงแบบผันกลับได้ ออกฤทธิ์เร็วและแรงกว่า Clopidogrel โดยไม่พึ่ง CYP2C19",
+    "evoChain": "cvs_anticoag",
+    "evoStage": 8,
+    "evoLabel": "Direct P2Y12",
+    "accent": "#94a3b8",
+    "secondary": "#ef4444",
+    "partner": "ใช้คู่ Low-dose Aspirin ≤100 mg/day เท่านั้น (Aspirin โดสสูงลดฤทธิ์ Ticagrelor!)",
+    "emblems": [
+      {
+        "type": "lungs",
+        "title": "Dyspnea (หอบเหนื่อยจาก Adenosine คั่ง!)",
+        "desc": "Ticagrelor ยับยั้งการเก็บกลับ Adenosine → ผู้ป่วยรู้สึกหายใจไม่อิ่มและอาจมีหัวใจเต้นช้า"
+      },
+      {
+        "type": "blood",
+        "title": "Bleeding Risk สูงกว่า Clopidogrel",
+        "desc": "ฤทธิ์ต้านเกล็ดเลือดแรงกว่า ต้องระวังเลือดออก"
+      }
+    ],
+    "kills": [
+      "ACS (STEMI / NSTEMI — 1st-line คู่ Aspirin เหนือกว่า Clopidogrel!)"
+    ],
+    "traps": [
+      "SE เฉพาะตัวของ Ticagrelor: Dyspnea + Bradycardia (จากการคั่งของ Adenosine)!"
+    ],
+    "pk": "PO BID · ไม่ใช่ Prodrug (ไม่ต้องพึ่ง CYP2C19)",
+    "pearls": "Ticagrelor = Direct Reversible P2Y12 แรงกว่า Clopidogrel · จำ SE คลาสสิก: Dyspnea + ต้องใช้คู่ ASA ≤100 mg!"
+  },
+  {
+    "id": "cvs-statins",
+    "name": "Atorvastatin / Rosuvastatin (Statins)",
+    "shortName": "Statins",
+    "aliases": [
+      "statin",
+      "atorvastatin",
+      "rosuvastatin",
+      "simvastatin"
+    ],
+    "nickname": "ฉลามบกพิฆาต LDL อันดับ 1 (ระวังกล้ามเนื้อสลาย CK↑ · ตับ↑ · ห้ามคนท้อง!)",
+    "pkmRef": "Garchomp",
+    "pkmDex": 445,
+    "pkmJa": "ガブリアス",
+    "group": "cvs",
+    "mech": "HMG-CoA Reductase Inhibitor",
+    "mechBrief": "ยับยั้งการสร้างคอเลสเตอรอลในตับ → ตับเร่งสร้าง LDL receptor มาเก็บ LDL จากเลือดลงฮวบ!",
+    "evoChain": "cvs_lipid",
+    "evoStage": 3,
+    "evoLabel": "High-Intensity LDL↓",
+    "accent": "#1d4ed8",
+    "secondary": "#ef4444",
+    "partner": "Atorvastatin & Rosuvastatin กินเวลาไหนก็ได้ · Simvastatin ต้องกินก่อนนอนและชน CYP3A4 แรง!",
+    "emblems": [
+      {
+        "type": "muscle",
+        "title": "Myopathy / Rhabdomyolysis (ตรวจ CK!)",
+        "desc": "ปวดกล้ามเนื้อ อ่อนแรง ปัสสาวะสีโค้ก! เสี่ยงพุ่งเมื่อ Simva/Atorva เจอ CYP3A4 inh (Clarithro, Azoles, Gemfibrozil)"
+      },
+      {
+        "type": "liver",
+        "title": "Hepatotoxicity (↑AST/ALT)",
+        "desc": "ตรวจ LFT ตั้งต้น · หากเอนไซม์ตับพุ่ง >3 เท่าพิจารณาปรับ/หยุดยา"
+      },
+      {
+        "type": "preg",
+        "title": "ห้ามหญิงตั้งครรภ์",
+        "desc": "คอเลสเตอรอลจำเป็นต่อการสร้างเยื่อหุ้มเซลล์และฮอร์โมนทารก"
+      }
+    ],
+    "kills": [
+      "ลด LDL แรงที่สุด (40–60%)",
+      "ASCVD Secondary & Primary Prevention (ลด MI / Stroke / Mortality!)"
+    ],
+    "traps": [
+      "ห้าม Simvastatin + Clarithromycin / Gemfibrozil (Rhabdomyolysis!) · Rosuvastatin/Pravastatin ชน CYP3A4 น้อยสุด"
+    ],
+    "pk": "Rosuvastatin & Atorvastatin t½ ยาว (High-intensity) · Simvastatin t½ สั้นต้องกินกลางคืน",
+    "pearls": "Statins = ยาลด LDL อันดับ 1 (เพิ่ม LDL receptor ในตับ) · จำ SE: ปวดกล้ามเนื้อ/Rhabdo + ตับ↑ + ห้ามคนท้อง!"
+  },
+  {
+    "id": "cvs-ezetimibe",
+    "name": "Ezetimibe (Cholesterol Absorption Inh)",
+    "shortName": "Ezetimibe",
+    "aliases": [
+      "ezetimibe"
+    ],
+    "nickname": "ด่านกั้นดูดซึมคอเลสเตอรอลที่ลำไส้ (ตัวเสริม Statin สุดเนียน)",
+    "pkmRef": "Gabite",
+    "pkmDex": 444,
+    "pkmJa": "ガバイト",
+    "group": "cvs",
+    "mech": "NPC1L1 Transporter Blocker (Brush Border)",
+    "mechBrief": "บล็อกตัวขนส่ง NPC1L1 ที่เยื่อบุลำไส้เล็ก → กั้นไม่ให้ดูดซึมคอเลสเตอรอลเข้าเลือด",
+    "evoChain": "cvs_lipid",
+    "evoStage": 2,
+    "evoLabel": "Add-on LDL↓",
+    "accent": "#2563eb",
+    "secondary": "#ef4444",
+    "partner": "ใช้เสริม Statin เมื่อ LDL ยังไม่ถึงเป้า (ลด LDL เพิ่มได้อีก ~18–20%)",
+    "emblems": [
+      {
+        "type": "gut",
+        "title": "Diarrhea / GI Mild",
+        "desc": "ผลข้างเคียงน้อยมาก ส่วนใหญ่มีแค่ท้องเสียเล็กน้อยหรือ ↑LFT เล็กน้อยเมื่อคู่ Statin"
+      }
+    ],
+    "kills": [
+      "Add-on to Statin เมื่อ LDL ยังเกินเป้าใน ASCVD ความเสี่ยงสูงมาก",
+      "Statin Intolerance"
+    ],
+    "traps": [
+      "ไม่ได้ออกฤทธิ์ที่ตับโดยตรง แต่ออกฤทธิ์ที่ Brush border ของลำไส้เล็ก (NPC1L1)!"
+    ],
+    "pk": "PO OD · Enterohepatic recirculation",
+    "pearls": "Ezetimibe = บล็อก NPC1L1 ที่ลำไส้เล็ก → ตัวเสริมอันดับแรกหลัง Statin โดสเต็ม!"
+  },
+  {
+    "id": "cvs-fenofibrate",
+    "name": "Fenofibrate (Fibrate — PPAR-α)",
+    "shortName": "Fenofibrate",
+    "aliases": [
+      "fenofibrate",
+      "gemfibrozil",
+      "fibrate"
+    ],
+    "nickname": "ฉลามน้อยพิฆาต Triglyceride (กันตับอ่อนอักเสบ · ระวังนิ่วถุงน้ำดี!)",
+    "pkmRef": "Gible",
+    "pkmDex": 443,
+    "pkmJa": "フカマル",
+    "group": "cvs",
+    "mech": "PPAR-α Agonist (↑LPL → สลาย VLDL/TG)",
+    "mechBrief": "กระตุ้น PPAR-α เพิ่มเอนไซม์ Lipoprotein Lipase (LPL) → สลาย Triglyceride ลดฮวบ + เพิ่ม HDL",
+    "evoChain": "cvs_lipid",
+    "evoStage": 1,
+    "evoLabel": "TG↓ Master",
+    "accent": "#3b82f6",
+    "secondary": "#f43f5e",
+    "partner": "ปลอดภัยกว่า Gemfibrozil เมื่อจำเป็นต้องใช้คู่ Statin!",
+    "emblems": [
+      {
+        "type": "liver",
+        "title": "Cholesterol Gallstones (นิ่วถุงน้ำดี!)",
+        "desc": "เร่งขับคอเลสเตอรอลออกทางน้ำดี → เสี่ยงนิ่วถุงน้ำดี"
+      },
+      {
+        "type": "muscle",
+        "title": "Myopathy (ห้าม Gemfibrozil + Statin!)",
+        "desc": "Gemfibrozil ยับยั้งการกำจัด Statin → กล้ามเนื้อสลาย (ถ้าต้องใช้คู่ Statin ให้เลือก Fenofibrate!)"
+      }
+    ],
+    "kills": [
+      "Severe Hypertriglyceridemia (TG ≥500 mg/dL → ป้องกัน Acute Pancreatitis!)"
+    ],
+    "traps": [
+      "Gemfibrozil + Statin = Rhabdomyolysis! · Fibrates เพิ่มความเสี่ยงนิ่วถุงน้ำดี (Cholesterol gallstones)"
+    ],
+    "pk": "PO OD · ปรับโดสตามไต (ทำ Cr สูงขึ้นเล็กน้อยแบบผันกลับได้)",
+    "pearls": "Fibrates (PPAR-α → ↑LPL) = ลด TG แรงสุดกันตับอ่อนอักเสบ · จำ SE: นิ่วถุงน้ำดี + ห้าม Gemfibrozil คู่ Statin!"
+  },
+  {
+    "id": "renal-furosemide",
+    "name": "Furosemide (Loop Diuretic)",
+    "shortName": "Furosemide",
+    "aliases": [
+      "furosemide",
+      "lasix",
+      "loop diuretic"
+    ],
+    "nickname": "ขุนพลขับน้ำแรงสุด (TAL NKCC2 · \"Loops Lose Ca²⁺\" · พิษหู!)",
+    "pkmRef": "Swampert",
+    "pkmDex": 260,
+    "pkmJa": "ラグラージ",
+    "group": "renal",
+    "mech": "Loop Diuretic (NKCC2 Blocker at Thick Ascending Limb)",
+    "mechBrief": "บล็อก NKCC2 ที่ TAL → ล้างความเข้มข้น Medulla ขับน้ำ+Na⁺+K⁺+Mg²⁺+Ca²⁺ ออกมหาศาล",
+    "evoChain": "renal_diuretic",
+    "evoStage": 1,
+    "evoLabel": "Loop · TAL (NKCC2)",
+    "accent": "#0284c7",
+    "secondary": "#f97316",
+    "partner": "คู่หู K⁺ supplement หรือ MRA (Spironolactone) เพื่อป้องกัน HypoK⁺",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "HypoK⁺ · HypoMg²⁺ · HypoCa²⁺ · Metabolic Alkalosis",
+        "desc": "\"Loops Lose Calcium!\" (ต่างจาก Thiazide ที่เก็บ Ca²⁺) + Contraction alkalosis + ยูริกสูง (Gout)"
+      },
+      {
+        "type": "ear",
+        "title": "Ototoxicity (หูหนวก/หูอื้อ!)",
+        "desc": "พิษต่อหูเมื่อฉีด IV เร็ว/โดสสูง หรือใช้คู่ Aminoglycosides!"
+      },
+      {
+        "type": "allergy",
+        "title": "Sulfa Allergy (ยกเว้น Ethacrynic acid)",
+        "desc": "มีโครงสร้าง Sulfa → ถ้าแพ้ Sulfa รุนแรงเปลี่ยนเป็น Ethacrynic acid (แต่พิษหูแรงกว่า)"
+      }
+    ],
+    "kills": [
+      "Acute Pulmonary Edema / Decompensated HF (1st-line ขับน้ำ!)",
+      "Edema จาก Cirrhosis / Nephrotic / CKD",
+      "Severe Hypercalcemia"
+    ],
+    "traps": [
+      "Loops Lose Ca²⁺ vs Thiazide เก็บ Ca²⁺! · ระวัง Ototoxicity เมื่อใช้คู่ Aminoglycoside!"
+    ],
+    "pk": "IV ออกฤทธิ์ใน 5 นาที / PO ดูดซึมแปรปรวน (50%) · ต้องหลั่งผ่าน OAT ที่ PCT",
+    "pearls": "จำ OH DANG! ของ Loop: Ototoxicity, Hypokalemia, Dehydration, Allergy (Sulfa), Nephritis (AIN), Gout!"
+  },
+  {
+    "id": "renal-torsemide",
+    "name": "Torsemide / Bumetanide (Potent Loop)",
+    "shortName": "Torsemide",
+    "aliases": [
+      "torsemide",
+      "bumetanide"
+    ],
+    "nickname": "ขุนพลขับน้ำดูดซึม PO เสถียร (ใช้เมื่อลำไส้บวมดื้อ Furosemide!)",
+    "pkmRef": "Marshtomp",
+    "pkmDex": 259,
+    "pkmJa": "ヌマクロー",
+    "group": "renal",
+    "mech": "Loop Diuretic (NKCC2 Blocker — High Oral Bioavailability)",
+    "mechBrief": "กลไกเดียวกับ Furosemide แต่ดูดซึมทางปาก >80% สม่ำเสมอแม้อยู่ในภาวะลำไส้บวมจากหัวใจวาย",
+    "evoChain": "renal_diuretic",
+    "evoStage": 2,
+    "evoLabel": "Loop · High PO",
+    "accent": "#38bdf8",
+    "secondary": "#fb923c",
+    "partner": "Bumetanide 1 mg ≈ Furosemide 40 mg (แรงกว่า 40 เท่า!)",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "HypoK⁺ / HypoMg²⁺ / Gout",
+        "desc": "เกลือแร่ต่ำและกรดยูริกสูงเหมือน Furosemide"
+      },
+      {
+        "type": "ear",
+        "title": "Ototoxicity (น้อยกว่า Furosemide เล็กน้อย)",
+        "desc": "ยังต้องระวังเมื่อให้โดสสูง"
+      }
+    ],
+    "kills": [
+      "Refractory HF Edema ที่ดื้อต่อ Furosemide PO (ลำไส้บวมดูดซึมไม่ดี)"
+    ],
+    "traps": [
+      "ยังคงมีโครงสร้าง Sulfa เหมือน Furosemide"
+    ],
+    "pk": "Oral bioavailability >80% · Torsemide ออกฤทธิ์ยาวกว่า Furosemide",
+    "pearls": "คนไข้ HF ลำไส้บวมกิน Furosemide แล้วไม่ฉี่ → เปลี่ยนเป็น Torsemide หรือ Bumetanide PO!"
+  },
+  {
+    "id": "renal-hctz",
+    "name": "Hydrochlorothiazide (HCTZ — DCT)",
+    "shortName": "HCTZ",
+    "aliases": [
+      "hctz",
+      "hydrochlorothiazide",
+      "thiazide"
+    ],
+    "nickname": "ซามูไรเก็บแคลเซียม (DCT NCC · จำ HyperGLUC · กันนิ่วแคลเซียม!)",
+    "pkmRef": "Samurott",
+    "pkmDex": 503,
+    "pkmJa": "ダイケンキ",
+    "group": "renal",
+    "mech": "Thiazide Diuretic (NCC Blocker at Early DCT)",
+    "mechBrief": "บล็อก Na⁺/Cl⁻ cotransporter ที่ DCT → ขับ Na⁺/น้ำ แต่กระตุ้นดูดกลับ Ca²⁺ มากขึ้น!",
+    "evoChain": "renal_diuretic",
+    "evoStage": 3,
+    "evoLabel": "Thiazide · DCT",
+    "accent": "#1d4ed8",
+    "secondary": "#fef08a",
+    "partner": "ใช้ป้องกัน Calcium Kidney Stones และช่วยลดกระดูกพรุน (เก็บ Ca²⁺!)",
+    "emblems": [
+      {
+        "type": "sodium",
+        "title": "Hyponatremia & Hypokalemia (Metabolic Alkalosis)",
+        "desc": "ทำให้ Na⁺ ต่ำได้บ่อยกว่า Loop (เพราะไม่ทำลาย Medullary gradient จึงยังหลั่ง ADH ได้เต็มที่!)"
+      },
+      {
+        "type": "blood",
+        "title": "HyperGLUC (Glycemia · Lipids · Uric acid · Calcium)",
+        "desc": "น้ำตาล↑ · ไขมัน↑ · ยูริก↑ (เกาต์กำเริบ!) · แคลเซียม↑ (ดีต่อกระดูก/นิ่ว!)"
+      },
+      {
+        "type": "allergy",
+        "title": "Sulfa Allergy & ไม่ค่อยได้ผลเมื่อ eGFR <30",
+        "desc": "มีโครงสร้าง Sulfa และประสิทธิภาพลดลงเมื่อไตเสื่อมมาก"
+      }
+    ],
+    "kills": [
+      "Hypertension (1st-line!)",
+      "Idiopathic Hypercalciuria / Calcium Kidney Stones (DOC!)",
+      "Nephrogenic Diabetes Insipidus (Paradoxical effect!)"
+    ],
+    "traps": [
+      "ข้อสอบสุดคลาสสิก: HyperGLUC + กันนิ่ว Ca²⁺ + รักษา Nephrogenic DI!"
+    ],
+    "pk": "PO OD · ไม่ค่อยได้ผลเมื่อ eGFR <30 (ยกเว้น Metolazone/Chlorthalidone)",
+    "pearls": "HCTZ = บล็อก NCC ที่ DCT · จำ \"HyperGLUC\" (น้ำตาล-ไขมัน-ยูริก-แคลเซียมพุ่ง) + กันนิ่ว Ca²⁺!"
+  },
+  {
+    "id": "renal-indapamide",
+    "name": "Indapamide / Chlorthalidone (Thiazide-like)",
+    "shortName": "Chlorthalidone",
+    "aliases": [
+      "indapamide",
+      "chlorthalidone",
+      "metolazone"
+    ],
+    "nickname": "นากน้อยออกฤทธิ์ยาวคุมความดันนิ่ง 24 ชม.",
+    "pkmRef": "Oshawott",
+    "pkmDex": 501,
+    "pkmJa": "ミジュマル",
+    "group": "renal",
+    "mech": "Thiazide-like Diuretic (Long-Acting NCC Blocker)",
+    "mechBrief": "บล็อก NCC ที่ DCT เหมือน HCTZ แต่ t½ ยาวกว่ามาก คุมความดันตลอด 24 ชม. ดีกว่า",
+    "evoChain": "renal_diuretic",
+    "evoStage": 4,
+    "evoLabel": "Thiazide-like",
+    "accent": "#7dd3fc",
+    "secondary": "#fef08a",
+    "partner": "Metolazone ใช้จับคู่ Loop (Sequential nephron blockade) ในภาวะบวมดื้อยา!",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "HypoK⁺ / HypoNa⁺ (แรงกว่า HCTZ!)",
+        "desc": "ออกฤทธิ์ยาวจึงเสี่ยง K⁺ และ Na⁺ ต่ำมากกว่า HCTZ ต้องติดตามเกลือแร่"
+      }
+    ],
+    "kills": [
+      "Hypertension (มีหลักฐานลด CV event เหนือกว่า HCTZ)",
+      "Metolazone + Loop สำหรับ Refractory Edema"
+    ],
+    "traps": [
+      "Chlorthalidone ทำ HypoK⁺/HypoNa⁺ บ่อยกว่า HCTZ"
+    ],
+    "pk": "t½ ยาวมาก (Chlorthalidone 40–60 ชม.) · ใช้ได้แม้ eGFR <30 (Chlorthalidone/Metolazone)",
+    "pearls": "Chlorthalidone/Indapamide = Thiazide-like ออกฤทธิ์ยาวกว่า HCTZ · Metolazone คู่ Loop ทะลวงบวมดื้อยา!"
+  },
+  {
+    "id": "renal-spironolactone",
+    "name": "Spironolactone (Aldosterone Antagonist)",
+    "shortName": "Spironolactone",
+    "aliases": [
+      "spironolactone",
+      "mra",
+      "aldactone"
+    ],
+    "nickname": "มังกรทะเลเก็บ K⁺ (HFrEF · ท้องมานตับแข็ง · ระวังเต้านมโต!)",
+    "pkmRef": "Kingdra",
+    "pkmDex": 230,
+    "pkmJa": "キングドラ",
+    "group": "renal",
+    "mech": "K⁺-Sparing Diuretic (Aldosterone Receptor Antagonist — CD)",
+    "mechBrief": "บล็อกตัวรับ Aldosterone ใน Collecting duct → ลด ENaC & Na⁺/K⁺ pump → ขับ Na⁺ แต่เก็บ K⁺ & H⁺",
+    "evoChain": "renal_diuretic",
+    "evoStage": 5,
+    "evoLabel": "MRA · K⁺-Sparing",
+    "accent": "#0ea5e9",
+    "secondary": "#fef08a",
+    "partner": "1 ใน 4 เสาหลัก HFrEF GDMT + ยาหลักอันดับ 1 ของ Cirrhotic Ascites!",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "Hyperkalemia & Metabolic Acidosis!",
+        "desc": "เก็บ K⁺ และ H⁺ (ตรงข้าม Loop/Thiazide!) ระวังมากเมื่อใช้คู่ ACEi/ARB หรือ CKD"
+      },
+      {
+        "type": "preg",
+        "title": "Anti-Androgen: Gynecomastia (เต้านมโตในชาย!)",
+        "desc": "บล็อกตัวรับ Androgen → ชายเต้านมโต (เปลี่ยนเป็น Eplerenone) แต่ใช้รักษาสิว/ขนดกใน PCOS ได้!"
+      }
+    ],
+    "kills": [
+      "HFrEF (ลดอัตราตาย!)",
+      "Cirrhotic Ascites (DOC!)",
+      "Primary Hyperaldosteronism (Conn syndrome)",
+      "PCOS (ลดขนดก/สิว)"
+    ],
+    "traps": [
+      "ข้อสอบชอบออก: Gynecomastia → เปลี่ยนเป็น Eplerenone! · ทำ HyperK⁺ + Non-AG Metabolic Acidosis"
+    ],
+    "pk": "PO OD · ออกฤทธิ์ช้า 2–3 วัน",
+    "pearls": "Spironolactone = เก็บ K⁺ + HFrEF/Ascites/Conn/PCOS · เจอ Gynecomastia เปลี่ยนเป็น Eplerenone!"
+  },
+  {
+    "id": "renal-eplerenone",
+    "name": "Eplerenone (Selective MRA)",
+    "shortName": "Eplerenone",
+    "aliases": [
+      "eplerenone"
+    ],
+    "nickname": "ม้าน้ำจำเพาะ Aldosterone (เก็บ K⁺ แต่ไม่ทำให้เต้านมโต!)",
+    "pkmRef": "Seadra",
+    "pkmDex": 117,
+    "pkmJa": "シードラ",
+    "group": "renal",
+    "mech": "Selective Mineralocorticoid Receptor Antagonist",
+    "mechBrief": "จับเฉพาะตัวรับ Aldosterone ไม่ยุ่งกับตัวรับ Androgen/Progesterone จึงไม่เกิด Gynecomastia",
+    "evoChain": "renal_diuretic",
+    "evoStage": 6,
+    "evoLabel": "Selective MRA",
+    "accent": "#38bdf8",
+    "secondary": "#fde047",
+    "partner": "ทางเลือกแทน Spironolactone เมื่อผู้ชายเกิด Gynecomastia",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "Hyperkalemia (เหมือน Spironolactone)",
+        "desc": "ยังต้องเฝ้าระวัง K⁺ สูงและห้ามใช้เมื่อ K⁺ >5.5 หรือ CrCl <30"
+      }
+    ],
+    "kills": [
+      "HFrEF / Post-MI LV Dysfunction (กรณีทน Gynecomastia จาก Spironolactone ไม่ได้)",
+      "Primary Hyperaldosteronism"
+    ],
+    "traps": [
+      "ไม่เกิด Gynecomastia แต่ยังคงทำให้ Hyperkalemia ได้เท่ากัน!"
+    ],
+    "pk": "PO · Metabolize ผ่าน CYP3A4",
+    "pearls": "Eplerenone = Spironolactone เวอร์ชันไม่มี Gynecomastia (เลือกเฉพาะ MR ไม่กวน Androgen)!"
+  },
+  {
+    "id": "renal-amiloride",
+    "name": "Amiloride (ENaC Blocker)",
+    "shortName": "Amiloride",
+    "aliases": [
+      "amiloride",
+      "triamterene"
+    ],
+    "nickname": "ม้าน้ำจิ๋วอุดช่อง ENaC (ยาหลักแก้ไตไม่ตอบสนอง ADH จาก Lithium!)",
+    "pkmRef": "Horsea",
+    "pkmDex": 116,
+    "pkmJa": "タッツー",
+    "group": "renal",
+    "mech": "Direct ENaC Channel Blocker (Collecting Duct)",
+    "mechBrief": "อุดช่อง Na⁺ (ENaC) โดยตรงที่ Collecting duct → ลดการขับ K⁺ และกันไม่ให้ Lithium เข้าเซลล์ท่อไต!",
+    "evoChain": "renal_diuretic",
+    "evoStage": 7,
+    "evoLabel": "ENaC · Li⁺ NDI",
+    "accent": "#7dd3fc",
+    "secondary": "#e0f2fe",
+    "partner": "DOC สำหรับ Lithium-induced Nephrogenic Diabetes Insipidus & Liddle Syndrome!",
+    "emblems": [
+      {
+        "type": "potassium",
+        "title": "Hyperkalemia (ไม่มี Gynecomastia)",
+        "desc": "เก็บ K⁺ โดยไม่อาศัย Aldosterone และไม่มีฤทธิ์ต้านฮอร์โมนเพศ"
+      }
+    ],
+    "kills": [
+      "Lithium-induced Nephrogenic DI (DOC! บล็อก ENaC กัน Lithium เข้าเซลล์)",
+      "Liddle Syndrome (Gain-of-function ENaC!)"
+    ],
+    "traps": [
+      "Liddle syndrome ต้องใช้ Amiloride/Triamterene (Spironolactone ไม่ได้ผลเพราะ ENaC เปิดเองไม่พึ่ง Aldosterone!)"
+    ],
+    "pk": "PO OD · ขับทางไต",
+    "pearls": "Amiloride ออกสอบ 2 โรคเป๊ะ ๆ: ① Lithium-induced NDI ② Liddle syndrome (Spironolactone ใช้ไม่ได้ใน Liddle)!"
+  },
+  {
+    "id": "renal-mannitol",
+    "name": "Mannitol (Osmotic Diuretic)",
+    "shortName": "Mannitol",
+    "aliases": [
+      "mannitol"
+    ],
+    "nickname": "วาฬดึงน้ำออกจากสมอง-ตา (ลด ICP/IOP · ห้ามเด็ดขาดในน้ำท่วมปอด CHF!)",
+    "pkmRef": "Wailmer",
+    "pkmDex": 320,
+    "pkmJa": "ホエルコ",
+    "group": "renal",
+    "mech": "Osmotic Diuretic (Proximal Tubule & Thin Descending Limb)",
+    "mechBrief": "เพิ่ม Osmolality ในเลือดและท่อไต → ดูดน้ำออกจากเนื้อสมอง/ลูกตา และดึงน้ำทิ้งทางปัสสาวะ",
+    "evoChain": "renal_diuretic",
+    "evoStage": 8,
+    "evoLabel": "Osmotic · ICP",
+    "accent": "#2563eb",
+    "secondary": "#fef3c7",
+    "partner": "ติดตาม Serum Osmolality (ห้ามเกิน 320 mOsm/kg) และ Na⁺",
+    "emblems": [
+      {
+        "type": "lungs",
+        "title": "Pulmonary Edema (ห้ามใน CHF / Anuria!)",
+        "desc": "ดึงน้ำจากเซลล์เข้าหลอดเลือดก่อนขับออก → ปริมาตรเลือดพุ่งจนน้ำท่วมปอดเฉียบพลันในคนไข้ CHF!"
+      },
+      {
+        "type": "sodium",
+        "title": "Hyponatremia → Hypernatremia / Dehydration",
+        "desc": "ช่วงแรกดึงน้ำเข้าเลือด (Dilutional hypoNa⁺) ต่อมาขับน้ำฟรีออกจนขาดน้ำ/HyperNa⁺"
+      }
+    ],
+    "kills": [
+      "Increased Intracranial Pressure (ICP สูง / สมองบวม)",
+      "Acute Angle-Closure Glaucoma (ลดความดันตาฉุกเฉิน)"
+    ],
+    "traps": [
+      "ห้ามใช้เด็ดขาดใน Pulmonary edema / CHF และ Anuria (ไตไม่ขับน้ำออก น้ำจะคั่งท่วมปอด!)"
+    ],
+    "pk": "IV เท่านั้น (กินไม่ดูดซึม) · ไม่ถูกดูดกลับที่ท่อไต",
+    "pearls": "Mannitol = ลด ICP/IOP ทันที แต่จำข้อห้ามตายตัว: ห้ามใช้ใน CHF/น้ำท่วมปอด และ Anuria!"
+  },
+  {
+    "id": "renal-tolvaptan",
+    "name": "Tolvaptan (V2 Receptor Antagonist)",
+    "shortName": "Tolvaptan",
+    "aliases": [
+      "tolvaptan",
+      "vaptan",
+      "conivaptan"
+    ],
+    "nickname": "วาฬยักษ์บล็อก ADH (ขับน้ำเปล่าล้วนใน SIADH & ADPKD · ระวัง ODS!)",
+    "pkmRef": "Wailord",
+    "pkmDex": 321,
+    "pkmJa": "ホエルオー",
+    "group": "renal",
+    "mech": "Selective Vasopressin V2 Receptor Antagonist (CD)",
+    "mechBrief": "บล็อกตัวรับ ADH (V2) ที่ Collecting duct → ไม่ใส่ Aquaporin-2 → ขับน้ำเปล่าออก (Aquaresis) โดยไม่เสีย Na⁺!",
+    "evoChain": "renal_diuretic",
+    "evoStage": 9,
+    "evoLabel": "V2 Antag · SIADH",
+    "accent": "#1d4ed8",
+    "secondary": "#e0f2fe",
+    "partner": "ห้ามแก้ Na⁺ ขึ้นเร็วเกิน 8–10 mEq/L ใน 24 ชม. (เสี่ยง Osmotic Demyelination Syndrome!)",
+    "emblems": [
+      {
+        "type": "sodium",
+        "title": "Overcorrection → Osmotic Demyelination (ODS)!",
+        "desc": "ถ้า Na⁺ พุ่งเร็วเกินไป เซลล์ก้านสมอง (Pons) จะลอกปลอกไมอีลินจนอัมพาต Locked-in syndrome!"
+      },
+      {
+        "type": "liver",
+        "title": "Hepatotoxicity & Hypernatremia",
+        "desc": "เสี่ยงตับอักเสบเมื่อใช้ระยะยาวใน ADPKD"
+      }
+    ],
+    "kills": [
+      "Refractory SIADH (Euvolemic Hyponatremia)",
+      "ADPKD (ชะลอการโตของถุงน้ำในไต!)"
+    ],
+    "traps": [
+      "ห้ามใช้ใน Hypovolemic hyponatremia · ระวังแก้ Na⁺ เร็วเกินจนเกิด ODS!"
+    ],
+    "pk": "PO · Metabolize ผ่าน CYP3A4",
+    "pearls": "Tolvaptan (V2 blocker) = ขับแต่น้ำเปล่า (Aquaresis) ใช้ใน SIADH & ADPKD · ระวังแก้ Na⁺ เร็วเกิน → ODS!"
+  },
+  {
+    "id": "renal-kayexalate",
+    "name": "Patiromer / SZC / SPS (K⁺ Binders)",
+    "shortName": "K⁺ Binders",
+    "aliases": [
+      "kayexalate",
+      "sps",
+      "patiromer",
+      "szc",
+      "lokelma"
+    ],
+    "nickname": "จระเข้น้อยจับ K⁺ ทิ้งทางอุจจาระ (SPS ระวังลำไส้เน่า!)",
+    "pkmRef": "Totodile",
+    "pkmDex": 158,
+    "pkmJa": "ワニノコ",
+    "group": "renal",
+    "mech": "GI Potassium-Exchange Resin / Binder",
+    "mechBrief": "จับ K⁺ ในลำไส้แลกกับ Na⁺ หรือ Ca²⁺ เพื่อขับ K⁺ ออกจากร่างกายจริงทางอุจจาระ",
+    "evoChain": "renal_ckd",
+    "evoStage": 1,
+    "evoLabel": "HyperK⁺ Removal",
+    "accent": "#38bdf8",
+    "secondary": "#ef4444",
+    "partner": "ใช้หลังให้ Ca Gluconate (กันหัวใจ) + Insulin/D50W (ดัน K⁺ เข้าเซลล์) ใน HyperK⁺",
+    "emblems": [
+      {
+        "type": "gut",
+        "title": "Colonic Necrosis (เด่นใน SPS/Kayexalate!)",
+        "desc": "SPS + Sorbitol เสี่ยงลำไส้ใหญ่ขาดเลือดเน่า (ปัจจุบันนิยม Patiromer หรือ SZC มากกว่า)"
+      },
+      {
+        "type": "potassium",
+        "title": "ออกฤทธิ์ช้า (ใช้ขับทิ้งจริง ไม่ใช่กู้ชีพนาทีแรก)",
+        "desc": "นาทีแรกของ HyperK⁺ + ECG change ต้องให้ Calcium gluconate ก่อนเสมอ!"
+      }
+    ],
+    "kills": [
+      "Hyperkalemia (ขับ K⁺ ออกจากร่างกายจริงทาง GI)",
+      "Chronic HyperK⁺ ใน CKD ที่ต้องกิน ACEi/ARB"
+    ],
+    "traps": [
+      "กับดัก: SPS/Patiromer ไม่ออกฤทธิ์ทันที (ต้อง stabilize หัวใจด้วย Ca Gluconate ก่อนถ้าคลื่นหัวใจเปลี่ยน!)"
+    ],
+    "pk": "PO/Rectal · ไม่ถูกดูดซึมเข้าเลือด",
+    "pearls": "จำลำดับ HyperK⁺: ① Ca Gluconate (กันหัวใจ) ② Insulin+D50W / Salbutamol (ซ่อน K⁺) ③ Loop / K⁺ Binder / Dialysis (ขับทิ้งจริง)!"
+  },
+  {
+    "id": "renal-sevelamer",
+    "name": "Sevelamer (Phosphate Binder)",
+    "shortName": "Sevelamer",
+    "aliases": [
+      "sevelamer",
+      "phosphate binder"
+    ],
+    "nickname": "จระเข้ดักฟอสเฟตใน CKD (ไร้แคลเซียม · กันหลอดเลือดแข็ง!)",
+    "pkmRef": "Croconaw",
+    "pkmDex": 159,
+    "pkmJa": "アリゲイツ",
+    "group": "renal",
+    "mech": "Non-Calcium Phosphate Binder (Anion-Exchange Polymer)",
+    "mechBrief": "จับฟอสเฟต (PO₄³⁻) จากอาหารในลำไส้ให้ขับออกทางอุจจาระโดยไม่เพิ่มภาระแคลเซียม",
+    "evoChain": "renal_ckd",
+    "evoStage": 2,
+    "evoLabel": "CKD PO₄³⁻ Binder",
+    "accent": "#0284c7",
+    "secondary": "#fef08a",
+    "partner": "ต้องกินพร้อมอาหารทุกมื้อ (เพื่อให้จับฟอสเฟตในมื้ออาหารได้ทันที!)",
+    "emblems": [
+      {
+        "type": "gut",
+        "title": "GI Upset / Constipation & ห้ามกินตอนท้องว่าง",
+        "desc": "ถ้าไม่กินพร้อมอาหารจะจับฟอสเฟตไม่ได้ผล · และอาจลดการดูดซึมวิตามินละลายในไขมัน/ยาอื่น"
+      }
+    ],
+    "kills": [
+      "Hyperphosphatemia ใน CKD / Dialysis (ลด Secondary Hyperparathyroidism & Vascular calcification)"
+    ],
+    "traps": [
+      "ต้องกินพร้อมมื้ออาหารเสมอ! · ข้อดีเหนือ Calcium carbonate คือไม่ทำให้ Hypercalcemia/หลอดเลือดแข็ง"
+    ],
+    "pk": "PO พร้อมอาหาร · ไม่ถูกดูดซึมเข้ากระแสเลือด",
+    "pearls": "Sevelamer = ตัวจับฟอสเฟตไร้แคลเซียมใน CKD-MBD (กินพร้อมอาหารทุกมื้อ)!"
+  },
+  {
+    "id": "renal-calcitriol",
+    "name": "Calcitriol (Active Vitamin D)",
+    "shortName": "Calcitriol",
+    "aliases": [
+      "calcitriol",
+      "vitamin d",
+      "1,25-oh2-d3"
+    ],
+    "nickname": "ปะการังวิตามินดีพร้อมใช้ (ข้ามไตที่พัง · กด PTH ใน CKD!)",
+    "pkmRef": "Corsola",
+    "pkmDex": 222,
+    "pkmJa": "サニーゴ",
+    "group": "renal",
+    "mech": "Active 1,25-(OH)₂ Vitamin D₃ (ไม่ต้องพึ่ง 1α-Hydroxylase ที่ไต)",
+    "mechBrief": "ออกฤทธิ์ทันทีที่ลำไส้ (ดูดซึม Ca²⁺/PO₄³⁻) และกดต่อมพาราไทรอยด์ลด PTH ใน CKD",
+    "evoChain": "renal_ckd",
+    "evoStage": 3,
+    "evoLabel": "Active Vit D · CKD",
+    "accent": "#f472b6",
+    "secondary": "#ffffff",
+    "partner": "ใช้ใน CKD เพราะไตสร้าง 1α-hydroxylase ไม่ได้ (กิน Vit D ธรรมดาจึงเปลี่ยนเป็น Active form ไม่ได้!)",
+    "emblems": [
+      {
+        "type": "blood",
+        "title": "Hypercalcemia & Hyperphosphatemia",
+        "desc": "เพิ่มการดูดซึมทั้ง Ca²⁺ และ PO₄³⁻ → ต้องติดตามระดับ Ca/PO₄ เพื่อกันนิ่วและหลอดเลือดแข็ง"
+      }
+    ],
+    "kills": [
+      "Secondary Hyperparathyroidism ใน CKD (ไตขาด 1α-hydroxylase!)",
+      "Hypoparathyroidism (PTH ต่ำจึงปลุก Vit D เองไม่ได้!)"
+    ],
+    "traps": [
+      "คนไข้ CKD/Hypoparathyroidism ให้ Ergocalciferol/Cholecalciferol ธรรมดาไม่พอ ต้องให้ Calcitriol!"
+    ],
+    "pk": "PO/IV · ออกฤทธิ์ทันทีไม่ต้องผ่านไต",
+    "pearls": "Calcitriol = 1,25-(OH)₂D₃ สำเร็จรูป ข้ามขั้นตอน 1α-hydroxylase ที่ไต → ใช้ใน CKD & Hypoparathyroidism!"
+  }
+];
+  const EXTRA_CVS_RENAL_CHAINS = [
+  {
+    "id": "cvs_raas",
+    "title": "สาย RAAS Blockers (ACEi → ARB → ARNI)",
+    "members": [
+      "cvs-enalapril",
+      "cvs-losartan",
+      "cvs-valsartan",
+      "cvs-arni"
+    ]
+  },
+  {
+    "id": "cvs_ccb",
+    "title": "สาย Calcium Channel Blockers (DHP → Non-DHP)",
+    "members": [
+      "cvs-amlodipine",
+      "cvs-nifedipine",
+      "cvs-diltiazem",
+      "cvs-verapamil"
+    ]
+  },
+  {
+    "id": "cvs_bb",
+    "title": "สาย Beta-Blockers (Non-Sel → β1 → α1+β)",
+    "members": [
+      "cvs-propranolol",
+      "cvs-metoprolol",
+      "cvs-bisoprolol",
+      "cvs-carvedilol",
+      "cvs-labetalol"
+    ]
+  },
+  {
+    "id": "cvs_vaso",
+    "title": "สาย Vasodilators & ยาลดความดันพิเศษ",
+    "members": [
+      "cvs-hydralazine",
+      "cvs-methyldopa",
+      "cvs-prazosin",
+      "cvs-ntg",
+      "cvs-nitroprusside"
+    ]
+  },
+  {
+    "id": "cvs_arr",
+    "title": "สาย Antiarrhythmics & Heart Failure",
+    "members": [
+      "cvs-amiodarone",
+      "cvs-adenosine",
+      "cvs-digoxin",
+      "cvs-flecainide",
+      "cvs-ivabradine"
+    ]
+  },
+  {
+    "id": "cvs_anticoag",
+    "title": "สาย Anticoagulants & Antiplatelets (Warfarin/Heparin/DOAC/DAPT)",
+    "members": [
+      "cvs-warfarin",
+      "cvs-ufh",
+      "cvs-enoxaparin",
+      "cvs-doacs",
+      "cvs-dabigatran",
+      "cvs-aspirin",
+      "cvs-clopidogrel",
+      "cvs-ticagrelor"
+    ]
+  },
+  {
+    "id": "cvs_lipid",
+    "title": "สายยาลดไขมัน (Statins · Ezetimibe · Fibrates)",
+    "members": [
+      "cvs-statins",
+      "cvs-ezetimibe",
+      "cvs-fenofibrate"
+    ]
+  },
+  {
+    "id": "renal_diuretic",
+    "title": "สายยาขับปัสสาวะตามท่อไต (Loop → Thiazide → K⁺-Sparing → Osmotic/V2)",
+    "members": [
+      "renal-furosemide",
+      "renal-torsemide",
+      "renal-hctz",
+      "renal-indapamide",
+      "renal-spironolactone",
+      "renal-eplerenone",
+      "renal-amiloride",
+      "renal-mannitol",
+      "renal-tolvaptan"
+    ]
+  },
+  {
+    "id": "renal_ckd",
+    "title": "สายผู้พิทักษ์ CKD & เกลือแร่ (K⁺ Binder · PO₄³⁻ · Active Vit D)",
+    "members": [
+      "renal-kayexalate",
+      "renal-sevelamer",
+      "renal-calcitriol"
+    ]
+  }
+];
+  Object.assign(SPLIT_CYP_OVERRIDES, {
+  "cvs-diltiazem": {
+    "role": "inh",
+    "iso": "CYP3A4",
+    "note": "ยับยั้ง CYP3A4 → เพิ่มระดับ Statins, CNI, DOACs",
+    "safeAlt": "Amlodipine (ไม่กวน CYP3A4 เด่น)"
+  },
+  "cvs-verapamil": {
+    "role": "inh",
+    "iso": "CYP3A4 · P-gp",
+    "note": "ยับยั้ง CYP3A4 & P-gp → ดันระดับ Digoxin และ Statins พุ่งเป็นพิษ!",
+    "safeAlt": "ลดโดส Digoxin 50% หรือเลี่ยงคู่กัน"
+  },
+  "cvs-amiodarone": {
+    "role": "inh",
+    "iso": "CYP2C9 · 2D6 · 3A4 · P-gp",
+    "note": "ยับยั้ง CYP หลายตัว + P-gp → ดัน Warfarin (INR พุ่ง) และ Digoxin พิษ!",
+    "safeAlt": "ลดโดส Warfarin & Digoxin 30–50% ทันทีเมื่อเริ่ม Amiodarone"
+  }
+});
+
   let _cachedSplitData = null;
 
   function buildSplitData(baseD) {
@@ -2280,6 +4428,21 @@
       }
     });
 
+    // Append S8 CVS & S9 Renal individual drug cards
+    EXTRA_CVS_RENAL_CARDS.forEach(ec => {
+      const card = Object.assign({}, ec, {
+        num: String(seq++).padStart(3, '0'),
+        legacyId: ec.id,
+        tagTeams: ec.tagTeams || [],
+        rivals: ec.rivals || [],
+        doctorCards: ec.doctorCards || [],
+        forms: null
+      });
+      newList.push(card);
+      legacyToSplit[ec.id] = [ec.id];
+      splitToLegacy[ec.id] = ec.id;
+    });
+
     const byId = Object.fromEntries(newList.map(p => [p.id, p]));
 
     // Expand EVO_CHAINS so every member legacyId expands to all its split individual drug cards!
@@ -2297,6 +4460,7 @@
       });
       return Object.assign({}, ch, { members: expanded });
     }).filter(ch => ch.members.length > 0);
+    EXTRA_CVS_RENAL_CHAINS.forEach(ch => newEvoChains.push(ch));
 
     // Expand TAG_TEAMS & RIVALS drug IDs to primary split card IDs
     const mapId = id => {
@@ -2318,6 +4482,8 @@
     const newGroups = (baseD.DRUG_GROUPS || []).map(g =>
       g.id === 'all' ? Object.assign({}, g, { label: 'ทั้งหมด (' + newList.length + ')' }) : g
     );
+    if (!newGroups.some(g => g.id === 'cvs')) newGroups.push({ id: 'cvs', label: 'CVS (หัวใจ/หลอดเลือด)', color: '#fb7185' });
+    if (!newGroups.some(g => g.id === 'renal')) newGroups.push({ id: 'renal', label: 'Renal (ไต/ขับปัสสาวะ)', color: '#38bdf8' });
 
     _cachedSplitData = Object.assign({}, baseD, {
       PHARMAMONS: newList,
