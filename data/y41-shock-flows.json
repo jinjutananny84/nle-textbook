@@ -1,0 +1,152 @@
+{
+ "flows": [
+  {
+   "id": "shock-type",
+   "box": 3,
+   "cat": "Shock",
+   "title": "Shock: แยกชนิดข้างเตียง",
+   "root": {
+    "t": "BP ต่ำ + hypoperfusion",
+    "k": "start",
+    "s": "ดูผิว pulse pressure และ JVP/IVC",
+    "c": [
+     {
+      "e": "ผิวอุ่น · PP กว้าง",
+      "t": "SVR ต่ำ",
+      "c": [
+       {
+        "e": "HR เร็ว + ไข้",
+        "t": "**Septic shock**",
+        "k": "dx",
+        "s": "ATB ใน 1 ชม · NE"
+       },
+       {
+        "e": "หลังสัมผัสสิ่งกระตุ้น",
+        "t": "**Anaphylaxis**",
+        "k": "dx",
+        "s": "Epi IM"
+       },
+       {
+        "e": "HR ช้า + cord injury",
+        "t": "**Neurogenic**",
+        "k": "dx"
+       }
+      ]
+     },
+     {
+      "e": "ผิวเย็น · PP แคบ",
+      "t": "ดู JVP / IVC",
+      "c": [
+       {
+        "e": "JVP แบน IVC แฟบ",
+        "t": "**Hypovolemic**",
+        "k": "dx",
+        "s": "หยุดเลือด + fluid/เลือด"
+       },
+       {
+        "e": "JVP สูง",
+        "t": "Echo / lung US",
+        "c": [
+         {
+          "e": "LV บีบอ่อน",
+          "t": "**Cardiogenic**",
+          "k": "dx",
+          "s": "reperfusion · inotrope"
+         },
+         {
+          "e": "RV โป่ง",
+          "t": "**Massive PE**",
+          "k": "dx",
+          "s": "thrombolysis"
+         },
+         {
+          "e": "pericardial effusion",
+          "t": "**Tamponade**",
+          "k": "dx",
+          "s": "pericardiocentesis"
+         },
+         {
+          "e": "ไม่มี lung sliding",
+          "t": "**Tension PTX**",
+          "k": "dx",
+          "s": "needle decompression"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "scvo2-gap",
+   "box": 6,
+   "cat": "Shock",
+   "title": "Lactate สูง/CRT ยาว: ใช้ ScvO2 + CO2 gap",
+   "root": {
+    "t": "Delayed CRT หรือ lactic acidosis",
+    "k": "start",
+    "s": "หลัง MAP ได้เป้าแล้ว",
+    "c": [
+     {
+      "e": "ScvO2 < 70%",
+      "t": "ดู CO2 gap",
+      "c": [
+       {
+        "e": "> 6",
+        "t": "**Flow ต่ำ**",
+        "k": "dx",
+        "c": [
+         {
+          "t": "Fluid (ถ้ายัง responsive) หรือ inotrope",
+          "k": "tx"
+         }
+        ]
+       },
+       {
+        "e": "≤ 6",
+        "t": "**O2 content ต่ำ**",
+        "k": "dx",
+        "c": [
+         {
+          "t": "แก้ anemia (ให้เลือด) / hypoxemia",
+          "k": "tx"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "e": "ScvO2 ≥ 70%",
+      "t": "ดู CO2 gap",
+      "c": [
+       {
+        "e": "> 6",
+        "t": "**Microcirculation flow ยังไม่ดี**",
+        "k": "dx",
+        "c": [
+         {
+          "t": "Optimize flow ต่อ",
+          "k": "tx"
+         }
+        ]
+       },
+       {
+        "e": "≤ 6",
+        "t": "**Flow พอแล้ว**",
+        "k": "dx",
+        "s": "cytopathic dysoxia / Type B lactate",
+        "c": [
+         {
+          "t": "หยุดให้น้ำ หาสาเหตุอื่น",
+          "k": "out"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

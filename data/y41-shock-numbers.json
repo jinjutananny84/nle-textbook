@@ -1,0 +1,146 @@
+{
+ "items": [
+  {
+   "t": "cut",
+   "cat": "วินิจฉัย shock",
+   "name": "Hypotension",
+   "v": "SBP < **90** หรือ MAP < **70** หรือลดลง > **40** จาก baseline",
+   "box": 1
+  },
+  {
+   "t": "cut",
+   "cat": "วินิจฉัย shock",
+   "name": "Oliguria",
+   "v": "< **0.5** mL/kg/hr",
+   "box": 1
+  },
+  {
+   "t": "cut",
+   "cat": "วินิจฉัย shock",
+   "name": "Lactate สูง",
+   "v": "> **2** mmol/L",
+   "note": "อาจารย์ในคาบใช้ค่าอื่น",
+   "box": 1
+  },
+  {
+   "t": "cut",
+   "cat": "Microcirculation",
+   "name": "CRT ปกติ",
+   "v": "≤ **3** วินาที (กด 10 วินาที)",
+   "box": 6
+  },
+  {
+   "t": "cut",
+   "cat": "Microcirculation",
+   "name": "ScvO2 ปกติ",
+   "v": "**65–75**%",
+   "box": 6
+  },
+  {
+   "t": "cut",
+   "cat": "Microcirculation",
+   "name": "SvO2 ปกติ",
+   "v": "**70–75**%",
+   "box": 6
+  },
+  {
+   "t": "cut",
+   "cat": "Microcirculation",
+   "name": "CO2 gap ปกติ",
+   "v": "≤ **6** mmHg",
+   "box": 6
+  },
+  {
+   "t": "f",
+   "cat": "Oxygen delivery",
+   "name": "DO2",
+   "v": "DO2 = CO × CaO2",
+   "box": 2
+  },
+  {
+   "t": "f",
+   "cat": "Oxygen delivery",
+   "name": "Perfusion pressure",
+   "v": "MAP − CVP (สมอง MAP − ICP · ท้อง MAP − IAP)",
+   "box": 2
+  },
+  {
+   "t": "f",
+   "cat": "Septic shock",
+   "name": "Diastolic shock index",
+   "v": "HR / DBP",
+   "note": "สูง = vasodilation หนัก เริ่ม NE เร็ว",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Septic shock",
+   "name": "เริ่ม NE เร็วเมื่อ DBP",
+   "v": "< **45** mmHg",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Septic shock",
+   "name": "Target MAP",
+   "v": "**65** mmHg (ผู้สูงอายุ 60–65)",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Septic shock",
+   "name": "ATB ใน septic shock",
+   "v": "ภายใน **1** ชม (possible sepsis ไม่ shock **3** ชม)",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Septic shock",
+   "name": "Initial fluid",
+   "v": "**30** mL/kg ใน 3 ชม (ปรับตามคนไข้)",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Septic shock",
+   "name": "Vasopressin",
+   "v": "**0.03** U/min",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Septic shock",
+   "name": "Hydrocortisone",
+   "v": "**200** mg/day IV",
+   "box": 8
+  },
+  {
+   "t": "cut",
+   "cat": "Sepsis screening",
+   "name": "NEWS2",
+   "v": "≥ **5**",
+   "box": 7
+  },
+  {
+   "t": "cut",
+   "cat": "Sepsis screening",
+   "name": "MEWS",
+   "v": "≥ **4**",
+   "box": 7
+  },
+  {
+   "t": "cut",
+   "cat": "Refractory shock",
+   "name": "Ionized Ca",
+   "v": "**1.1–1.2** mmol/L",
+   "box": 9
+  },
+  {
+   "t": "cut",
+   "cat": "Anaphylaxis",
+   "name": "Epinephrine IM ผู้ใหญ่",
+   "v": "**0.5** mg (1:1000) ต้นขาด้านนอก",
+   "box": 10
+  }
+ ]
+}
