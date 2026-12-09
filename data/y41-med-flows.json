@@ -2,7 +2,7 @@
  "flows": [
   {
    "id": "shock-type",
-   "box": 3,
+   "box": 1,
    "cat": "Shock",
    "title": "Shock: แยกชนิดข้างเตียง",
    "root": {
@@ -80,7 +80,7 @@
   },
   {
    "id": "scvo2-gap",
-   "box": 6,
+   "box": 1,
    "cat": "Shock",
    "title": "Lactate สูง/CRT ยาว: ใช้ ScvO2 + CO2 gap",
    "root": {

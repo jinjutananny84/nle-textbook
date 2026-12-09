@@ -151,11 +151,10 @@
    "course": "nle1"
   },
   {
-   "id": "y41-shock",
-   "title": "Shock & Sepsis",
-   "desc": "Med 2569 · อ.นันทนัช · นิยาม · 4 ชนิด · POCUS · SOSD · ScvO2/CO2 gap · septic shock · refractory · 10 กล่อง · ข้อสอบ AC Med 77 + โจทย์เคส",
+   "id": "y41-med",
+   "title": "อายุรศาสตร์ (Med)",
+   "desc": "Theory in Medicine 2569 (หลัก) + 2568 (เสริม) · 1 คาบ = 1 กล่อง · ตอนนี้: Shock · ข้อสอบ AC Med + โจทย์เคส",
    "ready": true,
-   "group": "อายุรศาสตร์ (Med)",
    "course": "y41"
   }
  ]
