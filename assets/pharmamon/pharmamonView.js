@@ -13,7 +13,9 @@
     { id: 'msk_immuno', label: 'S5 · MSK · Immuno · Heme', short: 'S5 · MSK/Immuno/Heme', color: '#fb923c', groups: ['msk_immuno'] },
     { id: 'gi_hepato', label: 'S6 · GI & Hepato', short: 'S6 · GI & Hepato', color: '#38bdf8', groups: ['gi_hepato'] },
     { id: 'derm_eye', label: 'S7A · Derm & Eye', short: 'S7A · Derm & Eye', color: '#a3e635', groups: ['derm_eye'] },
-    { id: 'er_anes', label: 'S7B · ER & Anesthesia', short: 'S7B · ER & Anes', color: '#f97316', groups: ['er_anes'] }
+    { id: 'er_anes', label: 'S7B · ER & Anesthesia', short: 'S7B · ER & Anes', color: '#f97316', groups: ['er_anes'] },
+    { id: 'cvs', label: 'S8 · CVS (หัวใจ/ความดัน)', short: 'S8 · CVS', color: '#fb7185', groups: ['cvs'], splitOnly: true },
+    { id: 'renal', label: 'S9 · Renal (ไต/ขับปัสสาวะ)', short: 'S9 · Renal', color: '#38bdf8', groups: ['renal'], splitOnly: true }
   ];
 
   // Master Antibiotic Spectrum Table (23 Core Drugs × 14 Pathogen Columns)
@@ -217,7 +219,8 @@
       return (D.resolveId && D.resolveId(id)) || id;
     };
 
-    const SECTORS = (MAP && MAP.COUNTRIES) || [];
+    const ACTIVE_SYSTEMS = SYSTEMS.filter(s => !s.splitOnly || isSplit);
+    const SECTORS = ((MAP && MAP.COUNTRIES) || []).filter(c => !c.splitOnly || isSplit);
     const SECTOR_BY_ID = (MAP && MAP.COUNTRY_BY_ID) || {};
 
     const ui = {
@@ -741,7 +744,7 @@
 
       return `
         <div class="pm-session-bar">
-          ${SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
+          ${ACTIVE_SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
         </div>
         <div class="pm-filters">
           <input class="pm-search" id="pmSearch" type="search" placeholder="ค้นหาชื่อยา, โปเกม่อน, Dex #006, เชื้อ/โรค (MRSA, Asthma, VTE), SE…" value="${esc(ui.q)}">
@@ -781,7 +784,7 @@
       return `
         <div class="pm-session-bar" style="justify-content:space-between">
           <div style="display:flex;gap:5px;flex-wrap:wrap">
-            ${SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
+            ${ACTIVE_SYSTEMS.map(s => `<button type="button" class="pm-sys-btn ${ui.system === s.id ? 'active' : ''}" data-sys="${s.id}">${esc(s.short)}</button>`).join('')}
           </div>
           <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
             <span style="font-size:0.72rem;opacity:.75">ฉากหลัง:</span>
