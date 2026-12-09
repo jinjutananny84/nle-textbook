@@ -156,6 +156,13 @@
    "desc": "Theory in Medicine 2569 (หลัก) + 2568 (เสริม) · 1 คาบ = 1 กล่อง · 16 กล่อง: Shock, หัวใจ, Endocrine, Neuro, GI/ตับ, เลือด ไต CXR · ข้อสอบ AC Med + โจทย์เคส",
    "ready": true,
    "course": "y41"
+  },
+  {
+   "id": "y41-surg",
+   "title": "ศัลยศาสตร์ (Surg)",
+   "desc": "Theory in Surgery 2568 · Surgery A + Surgery C รวมเป็นวิชาเดียว · 1 คาบ = 1 กล่อง · 5 กล่อง (คาบที่มี transcript): Fluid, Acute abdomen, ฟิล์ม, SBO/ileus/mesenteric ischemia, Dysphagia · โจทย์เคส",
+   "ready": true,
+   "course": "y41"
   }
  ]
 }
