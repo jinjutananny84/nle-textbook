@@ -589,6 +589,8 @@
     const st = getStats(state);
     const dark = isMapDark(state);
     const zoomCountry = o.zoomCountry || null;
+    const activeCountries = COUNTRIES.filter(c => !c.splitOnly || !!window._pokedrugSplitActive);
+    const activeFuture = window._pokedrugSplitActive ? [] : FUTURE_CHAPTERS;
     const openLink = mode === 'home' ? `<a class="pm-map-act" href="#/pokedrug">เปิด Pokedrug ↗</a>` : '';
     return `
       <section class="pm-map-card pm-map-${mode} ${dark ? 'is-dark' : 'is-light'}" data-pm-map-card>
