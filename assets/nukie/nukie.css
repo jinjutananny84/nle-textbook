@@ -985,3 +985,12 @@
   background: rgba(251, 113, 133, 0.22);
   color: #ffe4e6;
 }
+
+/* Study Side Panel compact overrides */
+.study-panel .nk-wrap { padding: 8px 8px 28px; }
+.study-panel .nk-shell { padding: 11px; border-radius: 16px; }
+.study-panel .nk-home-grid,
+.study-panel .nk-viewer-grid,
+.study-panel .nk-hl-grid { grid-template-columns: 1fr; }
+.study-panel .nk-search-box { margin-left: 0; flex: 1 1 100%; }
+.study-panel .nk-ten-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
