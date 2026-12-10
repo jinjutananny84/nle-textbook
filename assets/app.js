@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v246</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v247</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6473,24 +6473,26 @@
       .sort((a, b) => (newestFirst ? b.v - a.v : a.v - b.v) || (a.i - b.i))
       .map(o => o.f);
   }
-  var PROMOTED_FLAGS = new Set([
-    'pomoMiniCastle', 'aiPopViewportFit', 'fastSidebarNav', 'kwPopViewportArt', 'notePopViewportArt',
-    'round2Rating', 'noteNeonMascot', 'anatomySidebarInfographic', 'centerBottomRating', 'themedLineIconsExtra',
-    'underwaterReefTimer', 'reefTankExpand', 'homeTwinCastleHub'
-  ]);
-  var RETIRED_FLAGS = new Set([
-    'featAnnounce', 'readingOnlyFocus', 'homeFloatingIslands',
-    'haydayDrugFarm', 'chapterTreeOrb', 'pmFormsAndDoctorLink'
-  ]);
+  function isPromotedFlag(flag) {
+    return flag === 'pomoMiniCastle' || flag === 'aiPopViewportFit' || flag === 'fastSidebarNav'
+      || flag === 'kwPopViewportArt' || flag === 'notePopViewportArt' || flag === 'round2Rating'
+      || flag === 'noteNeonMascot' || flag === 'anatomySidebarInfographic' || flag === 'centerBottomRating'
+      || flag === 'themedLineIconsExtra' || flag === 'underwaterReefTimer' || flag === 'reefTankExpand'
+      || flag === 'homeTwinCastleHub';
+  }
+  function isRetiredFlag(flag) {
+    return flag === 'featAnnounce' || flag === 'readingOnlyFocus' || flag === 'homeFloatingIslands'
+      || flag === 'haydayDrugFarm' || flag === 'chapterTreeOrb' || flag === 'pmFormsAndDoctorLink';
+  }
   function isPublished(flag) {
-    if (RETIRED_FLAGS.has(flag)) return false;
-    if (PROMOTED_FLAGS.has(flag)) return true;
+    if (isRetiredFlag(flag)) return false;
+    if (isPromotedFlag(flag)) return true;
     const pub = window.NLE_SYNC && window.NLE_SYNC.getPublishedFlags ? window.NLE_SYNC.getPublishedFlags() : {};
     return !!pub[flag];
   }
   function draftOn(flag) {
-    if (RETIRED_FLAGS.has(flag)) return false;
-    if (PROMOTED_FLAGS.has(flag)) return true;
+    if (isRetiredFlag(flag)) return false;
+    if (isPromotedFlag(flag)) return true;
     if (isPublished(flag)) return true;
     if (!DRAFT_REGISTRY || !DRAFT_REGISTRY.some(f => f.key === flag)) return false;
     return isOwner() && !_friendPreview;

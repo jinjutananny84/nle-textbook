@@ -1,6 +1,6 @@
 /* NLE Textbook — On-Demand Lazy Module Loader (loads heavy feature bundles only when opened) */
 (function () {
-  var VER = window.NLE_ASSET_VER || '246';
+  var VER = window.NLE_ASSET_VER || '247';
   var BUNDLES = {
     pokedrug: {
       css: ['assets/pharmamon/pharmamon.css'],
