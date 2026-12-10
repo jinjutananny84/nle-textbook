@@ -1,0 +1,228 @@
+{
+ "exams": {
+  "เคส/1": {
+   "box": 1,
+   "stem": "A 50-kg man is on postoperative day 1 after appendectomy. He has mild ileus and is kept nil by mouth. He is hemodynamically stable with no abnormal fluid losses. Serum electrolytes are normal. Which intravenous fluid order is most appropriate for maintenance?",
+   "options": {
+    "A": "0.9% NaCl 1,000 mL at 200 mL/hr",
+    "B": "5% dextrose in 0.45% NaCl 1,000 mL at 80 mL/hr",
+    "C": "5% dextrose in water 1,000 mL at 80 mL/hr with KCl 40 mEq/L",
+    "D": "Lactated Ringer solution 1,000 mL at 40 mL/hr",
+    "E": "Total parenteral nutrition via a central line"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: เร็วเกินและเป็น resuscitation fluid ไม่มีน้ำตาล\n✓ B: Holliday-Segar ~2,100 mL/วัน · 5%D/N/2 2 L ให้ Na ~150 mEq และ dextrose 100 g ลด protein breakdown\n✗ C: D5W ไม่มี Na และวันแรกหลังผ่าตัดยังไม่ต้องเติม K\n✗ D: 40 mL/hr ได้แค่ ~1 L/วัน ไม่พอ และไม่มีน้ำตาล\n✗ E: TPN ใช้เมื่องดอาหาร > 1 สัปดาห์หรือ malnutrition"
+  },
+  "เคส/2": {
+   "box": 1,
+   "stem": "A 30-year-old man with gastric cancer has gastric outlet obstruction and persistent vomiting. Labs: Na 132, K 2.9, Cl 86, HCO3 34 mEq/L, BUN 32, Cr 1.3 mg/dL. Urine pH is 5.5. Which is the best explanation for the urine pH and the most appropriate fluid?",
+   "options": {
+    "A": "Renal tubular acidosis; give sodium bicarbonate",
+    "B": "Paradoxical aciduria from volume depletion and hypokalemia; give 0.9% NaCl with potassium chloride",
+    "C": "Respiratory compensation; give 5% dextrose in water",
+    "D": "Laboratory error; repeat the test",
+    "E": "Primary hyperaldosteronism; give spironolactone"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: เลือดเป็นด่าง ไม่ใช่ RTA และให้ bicarbonate ซ้ำเติม alkalosis\n✓ B: ขาดน้ำ ไตดูด Na กลับแต่ K ต่ำจึงขับ H แทน ปัสสาวะเป็นกรดทั้งที่เลือดเป็นด่าง · ให้ NSS (Cl) + KCl\n✗ C: D5W ไม่แก้ Cl และ volume\n✗ D: เป็นกลไกจริงที่อธิบายได้\n✗ E: สาเหตุคืออาเจียน ไม่ใช่ aldosterone ปฐมภูมิ"
+  },
+  "เคส/3": {
+   "box": 1,
+   "stem": "A 65-year-old man with chronic kidney disease presents 2 days after a laparotomy with weakness. ECG shows absent P waves and tall peaked T waves. Serum K is 7.4 mEq/L. What is the first drug to give?",
+   "options": {
+    "A": "Intravenous calcium gluconate",
+    "B": "Sodium polystyrene sulfonate orally",
+    "C": "Intravenous furosemide",
+    "D": "Regular insulin with glucose",
+    "E": "Nebulized salbutamol"
+   },
+   "answer": "A",
+   "source": "เคส",
+   "why": "✓ A: hyperkalemia ที่มี EKG change ต้องให้ calcium ก่อนเพื่อ stabilize กล้ามเนื้อหัวใจ\n✗ B: resin ออกฤทธิ์ช้า ใช้ขับ K ภายหลัง\n✗ C: ขับ K ช้าและไตเสีย\n✗ D: ให้ต่อจาก calcium เพื่อ shift K เข้าเซลล์\n✗ E: ให้ต่อจาก calcium เพื่อ shift K"
+  },
+  "เคส/4": {
+   "box": 1,
+   "stem": "A 45-year-old woman develops perioral numbness and tingling of the fingers 24 hours after total thyroidectomy. Tapping anterior to the tragus causes twitching of the corner of the mouth. What is the most likely cause and appropriate treatment?",
+   "options": {
+    "A": "Hypokalemia; give potassium chloride",
+    "B": "Hypocalcemia from hypoparathyroidism; give calcium (and vitamin D)",
+    "C": "Recurrent laryngeal nerve injury; observe",
+    "D": "Hypomagnesemia from refeeding; give phosphate",
+    "E": "Anxiety-related hyperventilation; reassure only"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: K ต่ำไม่ทำให้ชารอบปากและ Chvostek\n✓ B: ต่อม parathyroid บาดเจ็บหลังผ่าตัด thyroid → Ca ต่ำ Chvostek บวก ให้ Ca ทดแทน รุนแรงอาจ laryngospasm\n✗ C: RLN injury ทำให้เสียงแหบ\n✗ D: ไม่มีประวัติ refeeding\n✗ E: หลังผ่าตัด thyroid ต้องคิดถึง Ca ต่ำก่อน"
+  },
+  "เคส/5": {
+   "box": 2,
+   "stem": "A 20-year-old man presents with intermittent cramping periumbilical pain that builds over 1 to 2 minutes and then subsides, recurring repeatedly. He also has vomiting, abdominal distension and has not passed stool or flatus for 2 days. He had an appendectomy 3 years ago. Which diagnosis is most likely?",
+   "options": {
+    "A": "Acute gastroenteritis",
+    "B": "Small bowel obstruction",
+    "C": "Acute pancreatitis",
+    "D": "Perforated peptic ulcer",
+    "E": "Biliary colic"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: gastroenteritis ปวดบิดได้ แต่มีท้องเสีย ไม่ใช่ไม่ถ่ายไม่ผายลม\n✓ B: intestinal colic รอบสะดือ + อาเจียน + ท้องอืด + ไม่ถ่ายไม่ผายลม = 4 cardinal signs of obstruction · เคยผ่าตัดเสี่ยง adhesion\n✗ C: pancreatitis ปวดลิ้นปี่ต่อเนื่องร้าวหลัง\n✗ D: perforation ปวดเฉียบพลันต่อเนื่อง มี peritoneal sign\n✗ E: biliary colic ปวดลิ้นปี่/RUQ คงที่ ร้าวสะบักขวา"
+  },
+  "เคส/6": {
+   "box": 2,
+   "stem": "A 50-year-old man presents with sudden severe epigastric pain for 1 hour. The abdomen is rigid with marked tenderness and guarding, and percussion over the liver is tympanic. BP 110/70 mmHg, HR 110/min. Besides analgesia, which set of initial orders is most appropriate while arranging investigations and surgical consultation?",
+   "options": {
+    "A": "Allow oral fluids and observe for 24 hours",
+    "B": "NPO, intravenous fluid resuscitation, urinary catheter, nasogastric tube and intravenous antibiotics",
+    "C": "Oral antacid and discharge with follow-up",
+    "D": "Laxative and enema",
+    "E": "Start oral PPI and schedule elective endoscopy"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: peritonitis ห้ามกิน และต้องเตรียมผ่าตัด\n✓ B: parietal pain + loss of liver dullness = สงสัย hollow viscus perforation · NPO, IV fluid, Foley, NG, ATB แล้ว acute abdomen series และ consult ศัลย์\n✗ C: อันตรายถึงชีวิต ห้ามให้กลับ\n✗ D: ห้ามในภาวะนี้\n✗ E: ทะลุต้องผ่าตัด ไม่ใช่ elective"
+  },
+  "เคส/7": {
+   "box": 3,
+   "stem": "A 55-year-old man with sudden severe epigastric pain has generalized guarding. The upright chest radiograph is unremarkable with no air under the diaphragm. Clinical suspicion of a perforated peptic ulcer remains high. What is the most appropriate next imaging step?",
+   "options": {
+    "A": "Repeat the same upright chest film in 24 hours",
+    "B": "Left lateral decubitus abdominal film or CT abdomen",
+    "C": "Abdominal ultrasound for gallstones",
+    "D": "Barium meal",
+    "E": "No further imaging; the normal film excludes perforation"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: ทำให้ล่าช้า\n✓ B: plain film เห็น free air แค่ 70–80% ถ้ายังสงสัยให้ทำ left lateral decubitus หรือ CT\n✗ C: ไม่ตอบคำถามเรื่อง perforation\n✗ D: ห้ามใช้ barium เมื่อสงสัยทะลุ\n✗ E: ฟิล์มปกติตัด perforation ไม่ได้"
+  },
+  "เคส/8": {
+   "box": 3,
+   "stem": "A 78-year-old woman with no previous biliary surgery presents with colicky abdominal pain, vomiting and distension for 3 days. The plain abdominal film shows dilated central loops with valvulae conniventes in a step-ladder pattern, linear air in the right upper quadrant near the liver hilum, and a 3-cm ring-shaped calcified density in the right lower quadrant. What is the most likely diagnosis?",
+   "options": {
+    "A": "Sigmoid volvulus",
+    "B": "Gallstone ileus",
+    "C": "Acute pancreatitis",
+    "D": "Perforated duodenal ulcer",
+    "E": "Mesenteric venous thrombosis"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: sigmoid volvulus เป็น colon โป่งรอบนอก ไม่มี pneumobilia\n✓ B: Rigler triad: small bowel obstruction + pneumobilia + นิ่วผิดที่ = gallstone ileus\n✗ C: pancreatitis ให้ colon cut-off sign\n✗ D: จะเห็น free air ใต้กะบังลม\n✗ E: ไม่อธิบาย pneumobilia และนิ่ว"
+  },
+  "เคส/9": {
+   "box": 3,
+   "stem": "A 45-year-old man with severe epigastric pain radiating to the back has an abdominal film that shows an isolated dilated transverse colon with abrupt termination of gas at the splenic flexure. No free air is seen. Which diagnosis does this sign suggest?",
+   "options": {
+    "A": "Acute appendicitis",
+    "B": "Acute pancreatitis",
+    "C": "Sigmoid volvulus",
+    "D": "Small bowel obstruction from adhesions",
+    "E": "Perforated gastric ulcer"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: appendicitis ให้ localized ileus ที่ RLQ\n✓ B: colon cut-off sign = localized ileus ของ transverse colon จากการอักเสบของ pancreas ที่อยู่ด้านหลัง\n✗ C: sigmoid volvulus เป็นรูปตัว U กลับหัวจาก pelvis\n✗ D: จะเห็น small bowel โป่งตรงกลาง step ladder\n✗ E: จะเห็น free air"
+  },
+  "เคส/10": {
+   "box": 4,
+   "stem": "A 62-year-old man with a history of open appendectomy 20 years ago presents with 18 hours of colicky periumbilical pain, bilious vomiting and abdominal distension. He passed a small amount of flatus 2 hours ago. Vital signs: T 37.2 °C, PR 92/min, BP 128/78 mmHg. The abdomen is distended with high-pitched bowel sounds and mild diffuse tenderness without guarding. WBC 9,800/µL, lactate 1.4 mmol/L. Abdominal X-ray shows dilated small bowel loops with multiple air-fluid levels and some gas in the colon. What is the most appropriate initial management?",
+   "options": {
+    "A": "Emergency exploratory laparotomy",
+    "B": "IV fluid, nasogastric decompression, NPO and serial abdominal examination",
+    "C": "Colonoscopic decompression",
+    "D": "Oral laxatives and early feeding",
+    "E": "Start metoclopramide and discharge"
+   },
+   "answer": "B",
+   "source": "เคส (Surgery A 2568: Small bowel obstruction)",
+   "why": "✗ A: ไม่มี grave sign (ชีพจร ไข้ WBC lactate ปกติ ไม่มี peritonitis) ยังไม่ต้องผ่าตัดทันที\n✓ B: adhesive partial SBO (เคยผ่าตัด ยังผายลม มีลมใน colon) ให้ conservative: IV fluid, NG, NPO และตรวจท้องซ้ำ 48–72 ชม.\n✗ C: ใช้ใน colonic pseudo-obstruction/sigmoid volvulus ไม่ใช่ SBO\n✗ D: ห้ามให้ยาระบายหรือกินในลำไส้อุดตัน\n✗ E: prokinetic ห้ามใน mechanical obstruction และต้องนอนรพ."
+  },
+  "เคส/11": {
+   "box": 4,
+   "stem": "A 70-year-old woman who has never had abdominal surgery presents with 2 days of crampy abdominal pain, vomiting and no passage of flatus. On examination, PR 118/min, T 38.4 °C, there is a tender, irreducible lump below and lateral to the pubic tubercle on the right, and localized abdominal tenderness. WBC 21,000/µL, pH 7.29. Abdominal X-ray shows dilated small bowel with air-fluid levels and no colonic gas. What is the most appropriate next step?",
+   "options": {
+    "A": "Conservative treatment with NG tube for 72 hours",
+    "B": "CT colonography",
+    "C": "Urgent surgery after rapid resuscitation",
+    "D": "Gastrografin challenge",
+    "E": "Manual reduction of the hernia and observation"
+   },
+   "answer": "C",
+   "source": "เคส (Surgery A 2568: Small bowel obstruction)",
+   "why": "✗ A: มี grave signs ครบ (ชีพจรเร็ว ไข้ WBC >20,000 acidosis กดเจ็บเฉพาะที่) ห้ามรอ\n✗ B: ไม่ใช่การตรวจที่ใช้ในภาวะนี้และเสียเวลา\n✓ C: strangulated femoral hernia ทำให้ complete SBO ร่วมกับ grave signs → resuscitate แล้วผ่าตัดด่วน\n✗ D: ใช้ใน adhesive SBO ที่ไม่มี strangulation\n✗ E: hernia ที่ strangulated ห้ามดันกลับ อาจดันลำไส้เน่าเข้าท้อง"
+  },
+  "เคส/12": {
+   "box": 4,
+   "stem": "A 78-year-old man with atrial fibrillation who stopped warfarin 1 month ago presents with sudden severe periumbilical pain for 3 hours. He vomited once and had one loose stool. PR 110/min irregular, BP 150/90 mmHg. The abdomen is soft and only mildly tender without guarding despite the patient writhing in pain. Lactate 3.8 mmol/L. What is the most appropriate investigation?",
+   "options": {
+    "A": "Upright chest X-ray",
+    "B": "Abdominal ultrasound",
+    "C": "CT angiography of the abdomen",
+    "D": "Upper GI endoscopy",
+    "E": "Serum lipase and observe"
+   },
+   "answer": "C",
+   "source": "เคส (Surgery A 2568: Acute mesenteric ischemia)",
+   "why": "✗ A: หา free air ไม่ช่วยวินิจฉัย ischemia ระยะแรก\n✗ B: ultrasound ดู SMA ไม่ชัดในคนท้องอืด ไม่ใช่ตรวจหลัก\n✓ C: AF + pain out of proportion + lactate สูง = embolic AMI ส่ง CT angiography แล้วให้ heparin เตรียม embolectomy\n✗ D: ไม่เกี่ยวกับปัญหา\n✗ E: ลำไส้ตายใน 3–6 ชม. รอไม่ได้"
+  },
+  "เคส/13": {
+   "box": 4,
+   "stem": "A 55-year-old woman develops abdominal distension and absent flatus on postoperative day 3 after open cholecystectomy. She is receiving morphine PCA. The abdomen is uniformly distended, non-tender, with hypoactive bowel sounds. Serum K 2.9 mEq/L. Abdominal X-ray shows diffuse dilatation of both small bowel and colon with gas in the rectum. What is the most appropriate management?",
+   "options": {
+    "A": "Re-laparotomy for adhesiolysis",
+    "B": "Correct hypokalemia, minimize opioids and supportive care",
+    "C": "Neostigmine bolus immediately",
+    "D": "Colonoscopy",
+    "E": "Start a high-fiber diet"
+   },
+   "answer": "B",
+   "source": "เคส (Surgery A 2568: Ileus)",
+   "why": "✗ A: ไม่ใช่ mechanical obstruction (ลมทั้ง small bowel และ colon ถึง rectum)\n✓ B: postoperative ileus จาก opioid + hypokalemia รักษาที่สาเหตุ แก้ K ลด opioid NPO/NG ถ้าอาเจียน\n✗ C: neostigmine ใช้ใน colonic pseudo-obstruction (Ogilvie) ที่ไม่ตอบสนอง ไม่ใช่ขั้นแรก\n✗ D: ไม่จำเป็น\n✗ E: ยังไม่ควรให้อาหารมากเมื่อท้องอืด"
+  },
+  "เคส/14": {
+   "box": 5,
+   "stem": "A 60-year-old man who smokes and drinks alcohol daily presents with difficulty swallowing for 3 months. Initially, he had trouble with steamed rice; now he can take only rice porridge and milk. He reports food 'coming back up' after meals and has lost 7 kg (11% of body weight). He was given omeprazole by a clinic 1 month ago without improvement. What is the most appropriate next step?",
+   "options": {
+    "A": "Double the dose of omeprazole and follow up in 4 weeks",
+    "B": "Esophagogastroduodenoscopy with biopsy",
+    "C": "24-hour esophageal pH monitoring",
+    "D": "Esophageal manometry",
+    "E": "Prescribe prokinetic agent"
+   },
+   "answer": "B",
+   "source": "เคส (Surgery A 2568: Approach to dysphagia)",
+   "why": "✗ A: ห้ามรักษาแบบ GERD ต่อเมื่อมี alarm symptom จะ delay จน stage 4\n✓ B: progressive mechanical dysphagia (ข้าวสวย → โจ๊ก → นม) + 3 เดือน + น้ำหนักลดมาก = CA esophagus ส่ง EGD + biopsy\n✗ C: ใช้ยืนยัน GERD ไม่ใช่ขั้นแรกเมื่อสงสัยมะเร็ง\n✗ D: ใช้ใน functional dysphagia (achalasia) หลัง EGD แยก mechanical ก่อน\n✗ E: ไม่แก้ปัญหาและ delay การวินิจฉัย"
+  },
+  "เคส/15": {
+   "box": 5,
+   "stem": "A 35-year-old woman presents with 3 years of intermittent difficulty swallowing both solids and liquids. Some days water gets stuck while on other days she can eat rice without problems. She often stands up and jumps or taps her chest to help food go down, and occasionally regurgitates undigested food at night. Her weight has been stable. What is the most likely underlying pathophysiology?",
+   "options": {
+    "A": "Fibrotic narrowing of the distal esophageal lumen from chronic acid exposure",
+    "B": "Loss of inhibitory ganglion cells in the myenteric plexus causing aperistalsis and failure of LES relaxation",
+    "C": "Squamous cell carcinoma obstructing the mid esophagus",
+    "D": "Incoordination between pharyngeal constrictors and the upper esophageal sphincter",
+    "E": "Lower esophageal sphincter incompetence"
+   },
+   "answer": "B",
+   "source": "เคส (Surgery A 2568: Approach to dysphagia)",
+   "why": "✗ A: peptic stricture เป็น mechanical: ติดของแข็งเด่น ไม่เป็นๆ หายๆ\n✓ B: achalasia: ติดทั้งแข็งและเหลว เป็นๆ หายๆ ใช้ gravity ช่วย เป็นปี น้ำหนักคงที่ เกิดจากเสีย inhibitory neuron\n✗ C: มะเร็งเป็น progressive เป็นเดือน น้ำหนักลด\n✗ D: เป็น oropharyngeal dysphagia: เริ่มกลืนไม่ได้ สำลักทันที\n✗ E: ทำให้ GERD ไม่ใช่ dysphagia แบบนี้"
+  },
+  "เคส/16": {
+   "box": 5,
+   "stem": "A 72-year-old man with a left middle cerebral artery stroke 6 weeks ago has been fed via a nasogastric tube since admission because he coughs and chokes immediately whenever he tries to swallow. He has now developed his third episode of aspiration pneumonia despite NG feeding with head elevation. What is the most appropriate long-term nutritional plan?",
+   "options": {
+    "A": "Continue NG feeding with a larger-bore tube",
+    "B": "Start oral pureed diet",
+    "C": "Refer for gastrostomy",
+    "D": "Total parenteral nutrition indefinitely",
+    "E": "Start a proton pump inhibitor and continue NG feeding"
+   },
+   "answer": "C",
+   "source": "เคส (Surgery A 2568: Approach to dysphagia)",
+   "why": "✗ A: NG ทำให้ UES และ LES เปิดตลอด ท่อใหญ่ขึ้นยิ่ง reflux\n✗ B: oropharyngeal functional dysphagia ยังกลืนไม่ได้ จะ aspirate\n✓ C: ต้องให้อาหารระยะยาว NG ยังทำให้ aspiration → ปรึกษาศัลย์ทำ gastrostomy\n✗ D: ทางเดินอาหารยังใช้ได้ ใช้ enteral ดีกว่า\n✗ E: ไม่แก้กลไกที่ sphincter เปิดจากท่อ"
+  }
+ }
+}

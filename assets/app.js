@@ -4007,9 +4007,10 @@
     if (shelfOn && window.Y32_HUB_VIEW) {
       const nleSt = courseStats(INDEX.filter(c => courseOf(c) === 'nle1'));
       const y32St = courseStats(INDEX.filter(c => courseOf(c) === 'y32'));
+      const y41St = courseStats(INDEX.filter(c => courseOf(c) === 'y41'));
       let tot4 = 0;
       INDEX.filter(c => courseOf(c) === 'nle1' && c.ready && CH[c.id]).forEach(c => { tot4 += chProgress(CH[c.id]).c[4]; });
-      heroHtml = `<section class="home-art-slot is-tree" id="homeArtSlot">${window.Y32_HUB_VIEW.renderHomeTreeHeroHTML({ totD: nleSt.d, totN: nleSt.n, tot4, comprePct: nleSt.pct, y32Pct: y32St.pct, bkWarn })}</section>`;
+      heroHtml = `<section class="home-art-slot is-tree" id="homeArtSlot">${window.Y32_HUB_VIEW.renderHomeTreeHeroHTML({ totD: nleSt.d, totN: nleSt.n, tot4, comprePct: nleSt.pct, y32Pct: y32St.pct, y41Pct: y41St.pct, y41Show: courseVisible('y41'), bkWarn })}</section>`;
     } else if (shelfOn) {
       heroHtml = `<section class="home-art-slot" id="homeArtSlot"><div class="has-in"><h1>nannie compre website</h1><small>🎨 พื้นที่กราฟิกหน้าหลัก (รอออกแบบใหม่)</small></div>${bkWarn}</section>`;
     } else {

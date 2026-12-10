@@ -72,6 +72,7 @@
     const d = isDarkTheme();
     const comprePct = Math.max(0, Math.min(100, Number(opts && opts.comprePct) || 0));
     const y32Pct = Math.max(0, Math.min(100, Number(opts && opts.y32Pct) || 0));
+    const y41Pct = Math.max(0, Math.min(100, Number(opts && opts.y41Pct) || 0));
 
     const sky1 = d ? '#061a19' : '#fbfbe2';
     const sky2 = d ? '#103b33' : '#dff5c8';
@@ -463,13 +464,27 @@
         </g>
       </a>
 
-      <g class="y32-tree-node" transform="translate(470,178)" opacity="0.88">
+      ${opts && opts.y41Show ? `<a href="#/course/y41" aria-label="เปิดหน้า ปี 4/01">
+        <g class="y32-tree-node" transform="translate(470,300)">
+          <circle cx="0" cy="0" r="30" fill="#f43f5e" opacity="0.2" class="y32-anim-pulse"/>
+          <circle cx="0" cy="0" r="25" fill="${d ? '#2a1420' : '#ffffff'}" stroke="#f43f5e" stroke-width="2.4"/>
+          <circle cx="0" cy="0" r="20" fill="none" stroke="${d ? '#4c1d2b' : '#fecdd3'}" stroke-width="3.6"/>
+          <circle cx="0" cy="0" r="20" fill="none" stroke="#f43f5e" stroke-width="3.6"
+                  stroke-dasharray="${(126 * y41Pct / 100).toFixed(1)} 126" transform="rotate(-90)"/>
+          <path d="M-7,-6 V-1 A7,7 0 0 0 7,-1 V-6 M0,6 V9 A4,4 0 0 0 8,9" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="8" cy="7" r="2" fill="#f43f5e"/>
+          <text x="0" y="-9" text-anchor="middle" font-size="7.5" font-weight="700" fill="${textMain}">${y41Pct}%</text>
+          <rect x="-62" y="30" width="124" height="32" rx="9" fill="${pillBg}" stroke="#f43f5e" stroke-width="1.3"/>
+          <text x="0" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="${textMain}">ปี 4/01</text>
+          <text x="0" y="56" text-anchor="middle" font-size="8.8" fill="#f43f5e">Med · Surg · Ped ›</text>
+        </g>
+      </a>` : `<g class="y32-tree-node" transform="translate(470,178)" opacity="0.88">
         <circle cx="0" cy="0" r="23" fill="${d ? 'rgba(15, 42, 36, 0.72)' : 'rgba(255, 255, 255, 0.72)'}"
                 stroke="${d ? '#6ee7b7' : '#34d399'}" stroke-width="1.6" stroke-dasharray="4 3"/>
         <path d="M-6,0 L6,0 M0,-6 L0,6" stroke="${textSub}" stroke-width="2" stroke-linecap="round"/>
         <rect x="-56" y="28" width="112" height="24" rx="8" fill="${pillBg}" stroke="${pillStr}" stroke-width="1"/>
         <text x="0" y="43.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="${textSub}">หมวดสอบในอนาคต</text>
-      </g>
+      </g>`}
     </svg>`;
   }
 
@@ -490,7 +505,7 @@
       </div>
       ${renderHomeTreeSVG(o)}
       <div class="mv-citadel-leg">
-        <span>แตะกิ่งบนต้นไม้ใหญ่เพื่อเข้าสู่หมวด <b>Compre · NLE 1</b> หรือ <b>Final Year 3/2</b></span>
+        <span>แตะกิ่งบนต้นไม้ใหญ่เพื่อเข้าสู่หมวด <b>Compre · NLE 1</b> หรือ <b>Final Year 3/2</b>${o.y41Show ? ' หรือ <b>ปี 4/01</b>' : ''}</span>
       </div>
     </div>`;
   }

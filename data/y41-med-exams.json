@@ -2,13 +2,13 @@
  "exams": {
   "AC77C/1": {
    "box": 1,
-   "stem": "กินอาหารเย็นได้ 30 นาที ผื่นบวมขึ้นทั้งตัว เสียงหายใจมี secretion มาก (ไม่ได้ให้ BP มา) ควรทำอะไรต่อ",
+   "stem": "A patient develops generalized swelling of the whole body about 30 minutes after eating dinner. Breath sounds reveal copious secretions. What is the most appropriate next step in management?",
    "options": {
-    "A": "Epinephrine 1:1000 0.5 mg IM ต้นขาด้านนอก",
+    "A": "Epinephrine 1:1,000, 0.5 mg IM into the anterolateral thigh",
     "B": "Chlorpheniramine IV",
     "C": "Hydrocortisone IV",
     "D": "Epinephrine 1 mg IV push",
-    "E": "Salbutamol nebulizer"
+    "E": "Salbutamol nebulization"
    },
    "answer": "A",
    "source": "AC Med 77C (จด)",
@@ -17,13 +17,13 @@
   },
   "AC77D/1": {
    "box": 1,
-   "stem": "ผู้ป่วยหลังได้ยาเคมีบำบัด มาด้วยไข้ 40 °C BP 80/40 mmHg (OSCE ให้เจาะเลือดและบอกวิธีให้สารน้ำ) ข้อใดเป็นการดูแลที่เหมาะสมที่สุดในชั่วโมงแรก",
+   "stem": "A patient who recently received chemotherapy presents with a temperature of 40 °C and blood pressure of 80/40 mmHg. (OSCE: obtain consent and perform venipuncture from the cubital fossa, then describe fluid management.) Which is the most appropriate management in the first hour?",
    "options": {
-    "A": "รอผล CBC ยืนยัน neutropenia ก่อนให้ยาฆ่าเชื้อ",
-    "B": "เจาะ H/C แล้วให้ antipseudomonal β-lactam IV ภายใน 1 ชม ร่วมกับ balanced crystalloid bolus",
-    "C": "ให้ NSS 30 mL/kg แล้วรอดูอาการ 3 ชม",
-    "D": "ให้ dopamine เป็น vasopressor ตัวแรก",
-    "E": "ให้ G-CSF ทันทีแทนยาฆ่าเชื้อ"
+    "A": "Wait for the CBC to confirm neutropenia before starting antibiotics",
+    "B": "Draw hemoculture, then give an IV antipseudomonal β-lactam within 1 hour together with a balanced crystalloid bolus",
+    "C": "Give NSS 30 mL/kg and reassess after 3 hours",
+    "D": "Start dopamine as the first-line vasopressor",
+    "E": "Give G-CSF immediately instead of antibiotics"
    },
    "answer": "B",
    "source": "AC Med 77D OSCE (จด)",
@@ -32,13 +32,13 @@
   },
   "เคส/1": {
    "box": 1,
-   "stem": "ชาย 68 ปี เป็น HT ความดันปกติประมาณ 170/100 วันนี้ซึมลง BP 118/70 HR 112 ปัสสาวะออก 10 mL ใน 2 ชม (น้ำหนัก 60 kg) ปลายมือเย็น CRT 5 วินาที ข้อใดถูกต้อง",
+   "stem": "A 68-year-old man with long-standing hypertension (usual BP about 170/100 mmHg) becomes drowsy. BP is 118/70 mmHg, HR 112/min. Urine output is 10 mL over the past 2 hours (body weight 60 kg). His fingers are cold with a capillary refill time of 5 seconds. Which statement is correct?",
    "options": {
-    "A": "ไม่ใช่ shock เพราะ SBP > 90",
-    "B": "เป็น shock เพราะ BP ลดลง > 40 mmHg จาก baseline ร่วมกับมี hypoperfusion",
-    "C": "ต้องรอผล lactate ก่อนจึงบอกได้ว่าเป็น shock",
-    "D": "เป็น shock เพราะ HR > 100 อย่างเดียว",
-    "E": "ไม่ใช่ shock เพราะ MAP ยังเกิน 70"
+    "A": "This is not shock because SBP is above 90 mmHg",
+    "B": "This is shock because BP has fallen more than 40 mmHg from baseline with signs of tissue hypoperfusion",
+    "C": "Shock cannot be diagnosed until serum lactate is available",
+    "D": "This is shock because HR is above 100/min",
+    "E": "This is not shock because MAP is still above 70 mmHg"
    },
    "answer": "B",
    "source": "โจทย์เคส",
@@ -46,7 +46,7 @@
   },
   "เคส/2": {
    "box": 1,
-   "stem": "ชาย 25 ปี รถจักรยานยนต์ล้ม ปวดคอ แขนขาอ่อนแรงทั้งสองข้าง BP 78/40 HR 48 ผิวอุ่นแห้ง FAST ไม่พบ free fluid เป็น shock ชนิดใด",
+   "stem": "A 25-year-old man falls from a motorcycle. He has neck pain and weakness of all four limbs. BP is 78/40 mmHg, HR 48/min, and his skin is warm and dry. FAST shows no free fluid. What type of shock is most likely?",
    "options": {
     "A": "Hypovolemic shock",
     "B": "Cardiogenic shock",
@@ -60,12 +60,12 @@
   },
   "เคส/3": {
    "box": 1,
-   "stem": "หญิง 30 ปี ถูกแทงที่หน้าอกซ้าย BP 70/50 HR 130 คอโป่ง เสียงหัวใจเบา ปอดฟังเสียงเท่ากันสองข้าง ควรทำอะไรทันที",
+   "stem": "A 30-year-old woman is stabbed in the left chest. BP is 70/50 mmHg, HR 130/min. Her neck veins are distended and heart sounds are muffled. Breath sounds are equal bilaterally. What should be done immediately?",
    "options": {
-    "A": "NSS 2 L push แล้วประเมินใหม่",
-    "B": "Needle decompression ที่ช่องซี่โครงที่ 2",
+    "A": "Push 2 L of NSS and reassess",
+    "B": "Needle decompression at the 2nd intercostal space",
     "C": "Pericardiocentesis",
-    "D": "Norepinephrine drip",
+    "D": "Start a norepinephrine infusion",
     "E": "Thrombolysis"
    },
    "answer": "C",
@@ -74,13 +74,13 @@
   },
   "เคส/4": {
    "box": 1,
-   "stem": "ผู้ป่วย septic shock ได้ balanced crystalloid ไปแล้ว 2,500 mL MAP 62 ยกขาสูง (passive leg raising) แล้ว VTI เพิ่มเพียง 3% ควรทำอะไรต่อ",
+   "stem": "A patient with septic shock has received 2,500 mL of balanced crystalloid. MAP is 62 mmHg. After a passive leg raising test, the velocity time integral (VTI) increases by only 3%. What is the most appropriate next step?",
    "options": {
-    "A": "ให้ fluid bolus อีก 1,000 mL",
-    "B": "เริ่มหรือเพิ่ม norepinephrine",
-    "C": "ให้ albumin 20% แทน",
-    "D": "ให้ furosemide IV",
-    "E": "รอดูอาการอีก 1 ชม"
+    "A": "Give another 1,000 mL fluid bolus",
+    "B": "Start or increase norepinephrine",
+    "C": "Switch to 20% albumin",
+    "D": "Give IV furosemide",
+    "E": "Observe for another hour"
    },
    "answer": "B",
    "source": "โจทย์เคส",
@@ -88,13 +88,13 @@
   },
   "เคส/5": {
    "box": 1,
-   "stem": "ผู้ป่วย septic shock หลัง resuscitation MAP 70 แต่ lactate 4.2 ScvO2 80% CO2 gap 3 mmHg CRT 2 วินาที ควรทำอย่างไร",
+   "stem": "After resuscitation for septic shock, a patient has MAP 70 mmHg, lactate 4.2 mmol/L, ScvO2 80%, venous-to-arterial CO2 gap 3 mmHg, and capillary refill time 2 seconds. What is the most appropriate management?",
    "options": {
-    "A": "ให้ fluid bolus อีกจน lactate < 2",
-    "B": "เพิ่ม dobutamine",
-    "C": "ให้เลือด",
-    "D": "ไม่ให้น้ำเพิ่ม หาสาเหตุ lactate อื่น เช่น liver failure, metformin",
-    "E": "เพิ่ม norepinephrine ให้ MAP 85"
+    "A": "Give more fluid boluses until lactate falls below 2 mmol/L",
+    "B": "Add dobutamine",
+    "C": "Transfuse packed red cells",
+    "D": "Stop further fluid and look for other causes of hyperlactatemia such as liver failure or metformin",
+    "E": "Increase norepinephrine to target MAP 85 mmHg"
    },
    "answer": "D",
    "source": "โจทย์เคส",
@@ -102,13 +102,13 @@
   },
   "เคส/6": {
    "box": 1,
-   "stem": "หญิง 72 ปี ไข้ ปัสสาวะแสบขัด BP 84/40 HR 120 ข้อใดไม่ถูกต้องในการดูแลชั่วโมงแรก",
+   "stem": "A 72-year-old woman presents with fever and dysuria. BP is 84/40 mmHg, HR 120/min. Which of the following is NOT appropriate in the first hour of management?",
    "options": {
-    "A": "เจาะ H/C 2 ขวดก่อนให้ยาฆ่าเชื้อ ถ้าไม่ทำให้ยาช้า",
-    "B": "ให้ broad-spectrum ATB IV ภายใน 1 ชม",
-    "C": "ใช้ Lactated Ringer's เป็นสารน้ำตัวแรก",
-    "D": "เริ่ม norepinephrine เร็วเพราะ DBP < 45",
-    "E": "ต้องให้สารน้ำครบ 30 mL/kg ก่อนจึงเริ่ม vasopressor ได้"
+    "A": "Draw two sets of hemoculture before antibiotics, as long as this does not delay treatment",
+    "B": "Give broad-spectrum IV antibiotics within 1 hour",
+    "C": "Use Lactated Ringer's solution as the initial fluid",
+    "D": "Start norepinephrine early because DBP is below 45 mmHg",
+    "E": "Complete 30 mL/kg of fluid before any vasopressor may be started"
    },
    "answer": "E",
    "source": "โจทย์เคส",
@@ -116,7 +116,7 @@
   },
   "เคส/7": {
    "box": 1,
-   "stem": "ผู้ป่วย septic shock ได้ norepinephrine 0.5 mcg/kg/min ร่วมกับ vasopressin 0.03 U/min แล้ว MAP ยัง 58 ยาตัวใดควรให้เพิ่มตามแนวทาง",
+   "stem": "A patient with septic shock is receiving norepinephrine 0.5 mcg/kg/min and vasopressin 0.03 U/min, yet MAP remains 58 mmHg. According to current guidelines, which drug should be added?",
    "options": {
     "A": "Dopamine",
     "B": "Hydrocortisone 200 mg/day IV",
@@ -130,17 +130,640 @@
   },
   "เคส/8": {
    "box": 1,
-   "stem": "ผู้ป่วย refractory vasodilatory shock แพทย์พิจารณาให้ methylene blue ข้อใดต้องตรวจหรือถามก่อนให้ยามากที่สุด",
+   "stem": "Methylene blue is being considered for a patient with refractory vasodilatory shock. Which of the following is most important to check or ask about before giving it?",
    "options": {
-    "A": "ระดับ TSH",
-    "B": "ประวัติ G6PD deficiency และยาต้านซึมเศร้ากลุ่ม SSRI",
-    "C": "ระดับ troponin",
-    "D": "ระดับ albumin",
-    "E": "ประวัติแพ้ penicillin"
+    "A": "TSH level",
+    "B": "History of G6PD deficiency and current SSRI use",
+    "C": "Troponin level",
+    "D": "Serum albumin",
+    "E": "History of penicillin allergy"
    },
    "answer": "B",
    "source": "โจทย์เคส",
    "why": "Methylene blue ห้ามใน G6PD deficiency (hemolysis, methemoglobinemia) และทำให้เกิด serotonin syndrome กับยา serotonergic\n✗ A: TSH ไม่เกี่ยวกับความปลอดภัยของยานี้\n✓ B: G6PD deficiency พบบ่อยในไทย และ methylene blue เป็น MAO inhibitor อ่อน ๆ เสี่ยง serotonin syndrome กับ SSRI\n✗ C: Troponin ใช้ประเมิน myocardial injury ไม่ใช่ข้อห้ามของยา\n✗ D: Albumin ไม่เกี่ยว\n✗ E: Methylene blue ไม่ใช่ β-lactam"
+  },
+  "AC78A/5": {
+   "box": 6,
+   "stem": "A patient with obesity has a BMI of 27.5 kg/m² and no obesity-related comorbidities. What is the most appropriate management?",
+   "options": {
+    "A": "Lifestyle modification",
+    "B": "Lifestyle modification plus anti-obesity medication",
+    "C": "Lifestyle modification plus bariatric surgery",
+    "D": "Lifestyle modification plus bariatric surgery plus medication",
+    "E": "Medication alone"
+   },
+   "answer": "A",
+   "source": "AC Med 78A (recalled)",
+   "why": "เกณฑ์เอเชีย: ยาเริ่มเมื่อ BMI ≥ 30 หรือ ≥ 27 ที่มีโรคร่วม ผ่าตัดเมื่อ ≥ 37.5 หรือ ≥ 32.5 ที่มีโรคร่วม\n✓ A: BMI 27.5 ไม่มีโรคร่วม จึงยังไม่ถึงเกณฑ์ยา ใช้ lifestyle อย่างเดียว\n✗ B: ต้องมีโรคร่วมก่อนจึงเริ่มยาที่ BMI 27\n✗ C: ผ่าตัดต้อง BMI ≥ 37.5 หรือ ≥ 32.5 + โรคร่วม\n✗ D: เกินข้อบ่งชี้ทั้งยาและผ่าตัด\n✗ E: ยาไม่ใช้เดี่ยว ต้องมี lifestyle เสมอ",
+   "doubt": "ตัวเลือก E เติมเพิ่ม ข้อจริงมี 4 ตัวเลือก"
+  },
+  "AC77C/2": {
+   "box": 6,
+   "stem": "A man comes for follow-up of a weight-loss program. His body weight and BMI are given, and he has fatty liver. Which measurement is most useful for diagnosing that he has obesity?",
+   "options": {
+    "A": "Body weight",
+    "B": "BMI",
+    "C": "Bioelectrical impedance analysis",
+    "D": "Skinfold thickness",
+    "E": "Waist circumference"
+   },
+   "answer": "B",
+   "source": "AC Med 77C (recalled)",
+   "why": "แนวทางเริ่มคัดกรองและวินิจฉัย obesity ด้วย BMI แล้วค่อยยืนยันไขมันเกินด้วย anthropometric\n✗ A: น้ำหนักอย่างเดียวไม่ปรับตามส่วนสูง\n✓ B: BMI เป็นเกณฑ์หลักในการวินิจฉัยตามที่รุ่นพี่จด\n✗ C: BIA ใช้ดูองค์ประกอบร่างกาย เป็นตัวช่วยยืนยัน ไม่ใช่เกณฑ์หลัก\n✗ D: Skinfold แปรปรวนสูง ไม่ใช้วินิจฉัย\n✗ E: รอบเอวใช้ยืนยันร่วมกับ BMI หรือใช้เมื่อผิด ≥ 2 ค่า",
+   "doubt": "รุ่นพี่ไม่ได้จดเฉลย ตัวเลือก E เติมเพิ่ม · ตามแนวทางใหม่ waist circumference ก็ใช้ยืนยันได้ ถ้าโจทย์มีตัวเลือกนี้อาจเลือกยาก"
+  },
+  "เคส/9": {
+   "box": 6,
+   "stem": "A 35-year-old woman has BMI 33 kg/m², type 2 diabetes, and hypertension. She has tried diet and exercise for 6 months with 2% weight loss. She plans to become pregnant next year. Her father had medullary thyroid carcinoma. Which drug is the most appropriate choice now?",
+   "options": {
+    "A": "Semaglutide",
+    "B": "Tirzepatide",
+    "C": "Liraglutide",
+    "D": "Orlistat",
+    "E": "No anti-obesity drug should be given"
+   },
+   "answer": "D",
+   "source": "โจทย์เคส",
+   "why": "ถึงเกณฑ์ยา (BMI ≥ 30) แต่ครอบครัวมี MTC จึงห้าม GLP-1 RA ทุกตัว\n✗ A: GLP-1 RA ห้ามเมื่อมีประวัติครอบครัว MTC/MEN2\n✗ B: Tirzepatide มี GLP-1 RA จึงห้ามเหมือนกัน\n✗ C: Liraglutide เป็น GLP-1 RA ห้ามเช่นกัน\n✓ D: Orlistat ออกฤทธิ์ในลำไส้ ใช้ได้ตอนนี้ (ต้องหยุดเมื่อตั้งครรภ์)\n✗ E: ยังไม่ได้ตั้งครรภ์ ถึงเกณฑ์ยา จึงให้ยาได้"
+  },
+  "เคส/10": {
+   "box": 2,
+   "stem": "A 45-year-old man has had intermittent chest tightness on exertion for 4 months. Today he had chest pain at rest lasting 15 minutes that resolved on the way to the hospital. He is now pain-free. EKG shows deep symmetric T-wave inversion in V2–V3. What is the most appropriate management?",
+   "options": {
+    "A": "Schedule an exercise stress test in 2 weeks and discharge on aspirin",
+    "B": "Discharge with sublingual nitroglycerin as needed",
+    "C": "Admit and manage as acute coronary syndrome with early coronary angiography",
+    "D": "Order coronary CT angiography as an outpatient",
+    "E": "Exercise stress test today in the emergency room"
+   },
+   "answer": "C",
+   "source": "โจทย์เคส",
+   "why": "เจ็บขณะพัก = unstable angina และ T inverted V2–V3 = Wellens (proximal LAD ตีบวิกฤต)\n✗ A: ผิดพลาดแบบเคสในคาบ ผู้ป่วยกลับมาด้วย ACS คืนนั้น\n✗ B: ไม่ปลอดภัย เป็นภาวะเร่งด่วน\n✓ C: Approach แบบ ACS และทำ CAG เร็ว\n✗ D: CCTA ใช้ใน CCS likelihood ต่ำ–ปานกลาง ไม่ใช่ Wellens\n✗ E: ห้าม stress test ใน Wellens เสี่ยง MI ขนาดใหญ่"
+  },
+  "เคส/11": {
+   "box": 2,
+   "stem": "A 62-year-old man with stable angina on aspirin, atorvastatin 80 mg, and bisoprolol still has angina twice a week. HR 58/min, BP 150/90 mmHg. LDL-C is 48 mg/dL. Which drug is the best addition to control symptoms?",
+   "options": {
+    "A": "Verapamil",
+    "B": "Diltiazem",
+    "C": "Amlodipine",
+    "D": "Ivabradine",
+    "E": "Ezetimibe"
+   },
+   "answer": "C",
+   "source": "โจทย์เคส",
+   "why": "คุมอาการเพิ่มจาก β-blocker ด้วย DHP CCB ซึ่งยังช่วยลด BP\n✗ A: Verapamil + β-blocker เสี่ยง bradycardia และ heart block\n✗ B: Diltiazem เป็น non-DHP เสี่ยงเหมือน verapamil\n✓ C: Amlodipine (DHP CCB) คู่กับ β-blocker เสริมฤทธิ์ดี และลด BP ที่สูง\n✗ D: Ivabradine ลด HR ซึ่งตอนนี้ 58 อยู่แล้ว\n✗ E: LDL ถึงเป้า < 55 แล้ว และ ezetimibe ไม่ช่วยอาการ"
+  },
+  "เคส/12": {
+   "box": 3,
+   "stem": "A 58-year-old man presents to a community hospital without PCI capability 2 hours after onset of crushing chest pain. EKG shows ST elevation in V1–V4. Transfer to the nearest PCI center would take about 3 hours. He has no contraindication to fibrinolysis. What is the best reperfusion strategy?",
+   "options": {
+    "A": "Wait for high-sensitivity troponin before deciding",
+    "B": "Transfer for primary PCI",
+    "C": "Give tenecteplase within 10 minutes, then transfer for coronary angiography",
+    "D": "Start heparin and observe in the ward",
+    "E": "Give streptokinase only and keep him at the community hospital"
+   },
+   "answer": "C",
+   "source": "โจทย์เคส",
+   "why": "STEMI + คาดถึง balloon > 120 นาที + ไม่มีข้อห้าม → thrombolysis ภายใน 10 นาที แล้วส่งต่อ\n✗ A: ห้ามรอ troponin ใน STEMI\n✗ B: ส่งต่อ 3 ชม เกิน 120 นาที เสีย myocardium\n✓ C: Fibrin-specific agent เร็วที่สุด แล้วส่งทำ CAG (pharmaco-invasive)\n✗ D: ไม่มี reperfusion\n✗ E: Streptokinase ด้อยกว่า fibrin-specific และยังต้องส่งต่อทำ CAG"
+  },
+  "เคส/13": {
+   "box": 3,
+   "stem": "A 70-year-old woman with NSTEMI (rising hs-troponin) develops recurrent chest pain despite nitrates and becomes hypotensive (BP 82/50 mmHg) with crackles in both lungs. When should coronary angiography be performed?",
+   "options": {
+    "A": "Within 2 hours",
+    "B": "Within 24 hours",
+    "C": "Within 72 hours",
+    "D": "After a stress test is positive",
+    "E": "Only if symptoms recur after discharge"
+   },
+   "answer": "A",
+   "source": "โจทย์เคส",
+   "why": "Shock + เจ็บไม่หยุด + acute HF = very high risk → immediate invasive < 2 ชม\n✓ A: Very high risk ทำ CAG ภายใน 2 ชม\n✗ B: < 24 ชม สำหรับ high risk ที่ hemodynamics ยังคงที่\n✗ C: ช้าเกินไป\n✗ D: Stress test ใช้กับ low risk และห้ามใน unstable\n✗ E: ผิดหลัก"
+  },
+  "เคส/14": {
+   "box": 5,
+   "stem": "A 52-year-old man with type 2 diabetes and a previous myocardial infarction 1 year ago is taking atorvastatin 80 mg daily. Fasting lipid profile: total cholesterol 180 mg/dL, HDL 40 mg/dL, triglyceride 150 mg/dL. He has no muscle symptoms and adherence is good. What is the most appropriate next step in management?",
+   "options": {
+    "A": "Continue the current regimen because LDL is below 130 mg/dL",
+    "B": "Add ezetimibe",
+    "C": "Switch to rosuvastatin 5 mg",
+    "D": "Add fenofibrate",
+    "E": "Add niacin"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: LDL (Friedewald) = 180 − 40 − 150/5 = 110 ยังเกินเป้า very high risk (< 55 และลด ≥ 50%)\n✓ B: high-intensity statin เต็มที่แล้วแต่ LDL ยังไม่ถึงเป้า → เพิ่ม ezetimibe ก่อน แล้วค่อย PCSK9 inhibitor\n✗ C: rosuvastatin 5 mg เป็น moderate/low intensity แรงน้อยกว่าเดิม\n✗ D: fibrate ใช้ลด TG เมื่อ TG สูง ไม่ใช่ลด LDL\n✗ E: niacin ไม่ลด CV events เพิ่มเมื่อให้ร่วม statin และมี flushing, hyperglycemia"
+  },
+  "AC77C/3": {
+   "box": 7,
+   "stem": "A 32-year-old woman presents with palpitations for 3 weeks. She has no proptosis and no neck pain. Thyroid function tests show elevated free T4 and suppressed TSH. Radioactive iodine uptake at 24 hours is less than 1%. What is the most appropriate treatment?",
+   "options": {
+    "A": "Methimazole",
+    "B": "Propranolol",
+    "C": "NSAIDs",
+    "D": "Radioactive iodine (I-131)",
+    "E": "Total thyroidectomy"
+   },
+   "answer": "B",
+   "source": "AC77C",
+   "why": "✗ A: uptake < 1% = ต่อมไม่ได้สร้างเกิน (thyroiditis) ยาต้านไทรอยด์ไม่ช่วย\n✓ B: painless thyroiditis รักษาตามอาการด้วย β-blocker จนผ่าน thyrotoxic phase\n✗ C: NSAIDs ใช้เมื่อต่อมเจ็บ (subacute thyroiditis) เคสนี้ไม่มีปวดคอ\n✗ D: ต่อมไม่จับแร่ I-131 จึงไม่ได้ผล\n✗ E: ภาวะนี้หายเองได้ ไม่ต้องผ่าตัด",
+   "doubt": "โจทย์จริงมีตัวเลือก anti-thyroid, propranolol, NSAIDs จากความจำ ถ้าโจทย์จริงมีต่อมเจ็บ คำตอบจะเป็น NSAIDs"
+  },
+  "AC77C/4": {
+   "box": 7,
+   "stem": "A 70-year-old woman with long-standing fatigue, cold intolerance, dry skin and weight gain is brought in because of progressive drowsiness. Thyroid function tests show free T4 just below the lower limit of normal and elevated TSH. Plasma glucose is about 700 mg/dL. Which condition best explains her decreased level of consciousness?",
+   "options": {
+    "A": "Hyperosmolar hyperglycemic state",
+    "B": "Myxedema coma",
+    "C": "Diabetic ketoacidosis",
+    "D": "Hypoglycemic coma",
+    "E": "Sheehan syndrome"
+   },
+   "answer": "A",
+   "source": "AC77C",
+   "why": "✓ A: glucose ~700 ทำให้ osmolality สูงจนซึม ส่วน FT4 ต่ำเพียงเล็กน้อยไม่พอจะอธิบาย coma\n✗ B: myxedema coma มักมี FT4 ต่ำมาก hypothermia และน้ำตาลต่ำ ไม่ใช่น้ำตาล 700\n✗ C: โจทย์ไม่ให้ ketone หรือ acidosis\n✗ D: น้ำตาลสูง ไม่ใช่ต่ำ\n✗ E: Sheehan เป็น central hypothyroid TSH จะไม่สูง",
+   "doubt": "จำโจทย์ได้ไม่ครบ คำตอบยังไม่ยืนยัน ถ้าโจทย์ให้ hypothermia หรือ FT4 ต่ำมาก ให้คิดถึง myxedema coma"
+  },
+  "เคส/15": {
+   "box": 7,
+   "stem": "A 28-year-old woman with Graves disease stopped methimazole 2 months ago. She now presents with fever 39.8 C, agitation and confusion, vomiting and diarrhea, and an irregular pulse of 160/min. Blood pressure is 100/60 mmHg. A bedside echocardiogram shows normal left ventricular function. Free T4 is elevated and TSH is suppressed. Which sequence of initial treatment is most appropriate?",
+   "options": {
+    "A": "Lugol solution first, then propylthiouracil 1 hour later",
+    "B": "Propylthiouracil first, then Lugol solution at least 1 hour later, plus hydrocortisone and a beta-blocker",
+    "C": "Radioactive iodine ablation immediately",
+    "D": "Levothyroxine and hydrocortisone",
+    "E": "Wait for the Burch-Wartofsky score to be confirmed by repeat thyroid tests before treatment"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: ให้ iodine ก่อน ATD = ให้วัตถุดิบสร้างฮอร์โมนเพิ่ม\n✓ B: ATD ก่อน แล้ว iodine หลัง ≥ 1 ชม. ร่วมกับ steroid (กัน T4→T3 และ adrenal insufficiency) และ β-blocker เพราะ echo ปกติ\n✗ C: I-131 ไม่ใช่การรักษาฉุกเฉิน และทำหลังคุมได้แล้ว\n✗ D: levothyroxine ใช้ใน hypothyroid\n✗ E: thyroid storm เป็น clinical diagnosis ต้องรักษาทันที ระดับฮอร์โมนแยกไม่ได้"
+  },
+  "เคส/16": {
+   "box": 7,
+   "stem": "A 29-year-old woman with hypothyroidism after radioactive iodine therapy for Graves disease takes levothyroxine 100 mcg daily. Her TSH was 1.8 mIU/L last month. A home pregnancy test is positive today at about 5 weeks of gestation. What is the most appropriate advice?",
+   "options": {
+    "A": "Continue the same dose and recheck TSH after delivery",
+    "B": "Stop levothyroxine because it crosses the placenta",
+    "C": "Increase levothyroxine by about 20 to 30 percent now and check thyroid function every 4 weeks",
+    "D": "Switch to propylthiouracil",
+    "E": "Take levothyroxine together with the prenatal iron and calcium tablets to improve adherence"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: ความต้องการฮอร์โมนเพิ่มตั้งแต่ไตรมาสแรก และทารกพึ่งฮอร์โมนแม่ก่อน 16–20 สัปดาห์\n✗ B: หยุดยาทำให้แม่และทารก hypothyroid กระทบพัฒนาการสมอง\n✓ C: เพิ่มยา 20–30% ทันที (เพิ่ม 2 เม็ด/สัปดาห์) แล้วตรวจ TFT ทุก 4 สัปดาห์\n✗ D: PTU ใช้รักษา hyperthyroid\n✗ E: iron และ calcium ลดการดูดซึม ต้องกินห่าง 2–4 ชม."
+  },
+  "AC77C/5": {
+   "box": 8,
+   "stem": "A 24-year-old man presents with fever, headache and photophobia for 2 days. He is alert and oriented, with stable vital signs and no focal neurological deficit. Lumbar puncture: opening pressure 18 cmH2O, clear CSF, WBC 120 cells/mm3 with 90% lymphocytes, protein 60 mg/dL, CSF glucose 65 mg/dL (serum glucose 100 mg/dL). Gram stain is negative. What is the most appropriate management?",
+   "options": {
+    "A": "Ceftriaxone plus vancomycin for 14 days",
+    "B": "Intravenous acyclovir for 21 days",
+    "C": "Symptomatic treatment and observation",
+    "D": "Start four-drug antituberculous therapy",
+    "E": "Amphotericin B plus flucytosine"
+   },
+   "answer": "C",
+   "source": "AC77C",
+   "why": "✗ A: CSF ไม่เข้ากับ bacterial (cell ไม่สูงมาก lymphocyte เด่น น้ำตาลปกติ) และไทยไม่ต้อง vancomycin routine\n✗ B: acyclovir 14–21 วันใช้ใน HSV encephalitis ซึ่งต้องมีซึมหรือพฤติกรรมเปลี่ยน\n✓ C: viral meningitis (มัก enterovirus) หายเอง 7–10 วัน รักษาตามอาการ\n✗ D: TB meningitis เป็น subacute โปรตีนสูงมาก น้ำตาลต่ำ\n✗ E: cryptococcal meningitis พบในภูมิต่ำ OP สูงมาก",
+   "doubt": "โจทย์จริงจำได้แค่ว่าให้อาการกับ LP profile ของ viral meningitis แล้วตอบ observe"
+  },
+  "เคส/17": {
+   "box": 8,
+   "stem": "A 68-year-old man with diabetes is brought to the emergency department with fever, severe headache and confusion for 1 day. Temperature 39.5 C, BP 110/70 mmHg, GCS 13 (E3V4M6), neck stiffness present, no focal neurological deficit and no papilledema. Blood cultures have been drawn. What is the most appropriate next step?",
+   "options": {
+    "A": "CT brain first, then antibiotics after the CSF result is available",
+    "B": "Ceftriaxone and vancomycin, then dexamethasone 6 hours later",
+    "C": "Dexamethasone with ceftriaxone plus ampicillin immediately, then lumbar puncture",
+    "D": "Intravenous acyclovir alone",
+    "E": "Ceftriaxone alone, no corticosteroid"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: ห้ามรอ ATB ช้า > 6 ชม. ตายเพิ่มจาก 6% เป็น > 40% และเคสนี้ไม่มีข้อบ่งชี้ CT ก่อน LP (GCS ≥ 10 ไม่มี focal deficit)\n✗ B: dexamethasone ต้องให้ก่อนหรือพร้อม ATB ช้าเกิน 4 ชม.ไม่ได้ประโยชน์ และไทยไม่ต้อง vancomycin routine\n✓ C: อายุ > 50 ต้องเพิ่ม ampicillin คลุม Listeria ร่วมกับ dexamethasone ก่อนหรือพร้อม ATB มื้อแรก\n✗ D: คอแข็งไข้สูงซึมแบบนี้ต้องคลุม bacterial ก่อน\n✗ E: ไม่คลุม Listeria ซึ่งดื้อ cephalosporin ทุกตัว"
+  },
+  "เคส/18": {
+   "box": 8,
+   "stem": "A 35-year-old man with HIV infection (CD4 count 40 cells/mm3) who is not on antiretroviral therapy presents with headache for 3 weeks and blurred vision. He has low-grade fever and no neck stiffness. Lumbar puncture shows opening pressure 38 cmH2O, WBC 20 cells/mm3 with lymphocytes, protein 70 mg/dL and glucose 40 mg/dL (serum 95). India ink shows encapsulated budding yeast. Besides antifungal therapy, what is the most important additional management?",
+   "options": {
+    "A": "Dexamethasone to reduce intracranial pressure",
+    "B": "Mannitol infusion",
+    "C": "Daily therapeutic lumbar puncture to bring opening pressure below 20 cmH2O",
+    "D": "Acetazolamide",
+    "E": "Ventriculoperitoneal shunt immediately"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: steroid ใน cryptococcal meningitis เพิ่มการตาย ห้ามให้\n✗ B: mannitol ไม่ได้ผลใน ICP สูงจาก crypto\n✓ C: therapeutic LP ระบายจนต่ำกว่า 20 หรือลดครึ่ง ทำซ้ำจนความดันลง ลดการตายได้มาก\n✗ D: acetazolamide ไม่ได้ผลและมีผลเสีย\n✗ E: shunt พิจารณาเมื่อ LP ซ้ำแล้วยังคุมไม่ได้"
+  },
+  "เคส/19": {
+   "box": 8,
+   "stem": "A 30-year-old man from northeastern Thailand presents with severe headache for 5 days. Two weeks earlier he ate raw golden apple snails at a party. He is afebrile with mild neck stiffness and no focal deficit. CSF: opening pressure 30 cmH2O, cloudy, WBC 600 cells/mm3 with 40% eosinophils, protein 90 mg/dL, glucose normal. What is the most appropriate treatment?",
+   "options": {
+    "A": "Albendazole alone",
+    "B": "Albendazole plus high-dose corticosteroid",
+    "C": "Prednisolone 40 to 60 mg/day for 2 weeks with repeated lumbar puncture for headache",
+    "D": "Ceftriaxone",
+    "E": "Praziquantel"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: ยาถ่ายพยาธิเดี่ยว ๆ ทำให้พยาธิตายพร้อมกัน อักเสบมากขึ้น\n✗ B: albendazole + steroid เป็นการรักษา Gnathostoma (ปลา กบ)\n✓ C: Angiostrongylus (หอย) หายเองใน 2–4 สัปดาห์ ให้ prednisolone และ LP ระบายลดปวดหัว\n✗ D: ไม่ใช่ bacterial meningitis\n✗ E: praziquantel ใช้กับ cestode/trematode ไม่ใช่ Angiostrongylus"
+  },
+  "เคส/20": {
+   "box": 9,
+   "stem": "A 62-year-old man with known prostate cancer presents with thoracic back pain for 6 weeks, worse when lying down. Over the last 2 days he has developed bilateral leg weakness and difficulty voiding. Examination shows power grade 3/5 in both legs, brisk knee jerks, bilateral Babinski sign, a sensory level at T10, and tenderness over the T8 spinous process. What is the most appropriate immediate management?",
+   "options": {
+    "A": "Arrange an outpatient MRI of the thoracic spine within 2 weeks",
+    "B": "Intravenous dexamethasone and urgent MRI of the whole spine, then emergency decompression or radiotherapy",
+    "C": "Lumbar puncture for CSF cytology",
+    "D": "Start physiotherapy and NSAIDs",
+    "E": "Intravenous methylprednisolone 1 g/day for 5 days for transverse myelitis"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: cord compression เป็นภาวะฉุกเฉิน รอนานจะอ่อนแรงถาวร\n✓ B: metastatic epidural cord compression: ให้ dexamethasone ลด vasogenic edema ทันที แล้ว MRI ทั้ง spine และ decompress หรือฉายแสงด่วน\n✗ C: LP ไม่ช่วยวินิจฉัยและอาจทำให้แย่ลงในภาวะ block\n✗ D: ไม่รักษาสาเหตุ\n✗ E: ประวัติปวดหลังนำ กดเจ็บกระดูก มะเร็งเดิม = extrinsic compression ไม่ใช่ myelitis"
+  },
+  "เคส/21": {
+   "box": 9,
+   "stem": "A 45-year-old woman who underwent Roux-en-Y gastric bypass 4 years ago presents with progressive unsteady gait for 3 months. She falls when washing her face with her eyes closed. Examination: power 4/5 in both legs with spasticity, absent ankle jerks, bilateral extensor plantar responses, loss of vibration and joint position sense in both feet, pinprick sensation normal, and Romberg sign positive. Which test is most likely to identify the cause?",
+   "options": {
+    "A": "Serum anti-aquaporin-4 antibody",
+    "B": "Serum vitamin B12 and methylmalonic acid",
+    "C": "HTLV-1 serology",
+    "D": "MRI brain looking for periventricular lesions",
+    "E": "Nerve conduction study only"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: NMOSD เป็นเฉียบพลันถึง subacute อ่อนแรงรุนแรง ไม่ใช่ค่อยเป็น 3 เดือนแบบนี้\n✓ B: subacute combined degeneration (dorsal column + CST) จาก B12 ขาดหลัง bariatric surgery · Babinski บวกแต่ ankle jerk หายเพราะมี neuropathy ร่วม\n✗ C: HAM/TSP เป็น spastic paraparesis ค่อยเป็น แต่ประวัติ bypass ชี้ไป B12 มากกว่า\n✗ D: MS ไม่อธิบายประวัติและรูปแบบนี้\n✗ E: ช่วยยืนยัน neuropathy แต่ไม่บอกสาเหตุ"
+  },
+  "เคส/22": {
+   "box": 9,
+   "stem": "A 70-year-old man undergoes open repair of a thoracoabdominal aortic aneurysm. On waking, he cannot move both legs. Examination shows flaccid paraplegia, loss of pinprick and temperature sensation below T10, and urinary retention. Vibration and joint position sense in both feet are preserved. Which spinal cord syndrome is this?",
+   "options": {
+    "A": "Central cord syndrome",
+    "B": "Brown-Sequard syndrome",
+    "C": "Anterior cord syndrome",
+    "D": "Posterior cord syndrome",
+    "E": "Cauda equina syndrome"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: central cord แขนอ่อนแรงมากกว่าขา และชาแบบ cape\n✗ B: Brown-Séquard อาการแยกข้าง motor กับ pain/temp คนละข้าง\n✓ C: ASA infarct (Adamkiewicz ถูกกระทบระหว่างผ่าตัด aorta) เสีย 2/3 หน้า แต่ dorsal column ยังดี · flaccid ตอนแรกเพราะ spinal shock\n✗ D: posterior cord เสีย vibration/proprioception แต่ motor ปกติ\n✗ E: cauda equina ไม่มี sensory level ที่ T10 และไม่สมมาตร"
+  },
+  "เคส/23": {
+   "box": 9,
+   "stem": "A 33-year-old woman presents with weakness of both legs and urinary retention for 11 days. One month earlier she had intractable hiccups and vomiting for a week. Examination shows spastic quadriparesis with sensory loss of all modalities below C4. MRI shows a central cord T2 lesion extending from C2 to C7. Which test is most likely to confirm the diagnosis?",
+   "options": {
+    "A": "CSF oligoclonal bands",
+    "B": "Serum anti-aquaporin-4 IgG",
+    "C": "Serum anti-MOG IgG",
+    "D": "CSF HSV PCR",
+    "E": "Serum vitamin B12"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: OCB ใช้สนับสนุน MS ซึ่งรอยโรคมักสั้น < 3 segment อยู่ขอบ\n✓ B: LETM อยู่กลาง cord + area postrema syndrome (สะอึก อาเจียน) = NMOSD ยืนยันด้วย anti-AQP4\n✗ C: MOGAD มักเป็นที่ conus และ optic disc บวม ไม่มี area postrema เด่น\n✗ D: ไม่มีลักษณะ encephalitis\n✗ E: B12 ขาดเป็นค่อยเป็นค่อยไป และไม่มี LETM ที่ enhance แบบนี้"
+  },
+  "เคส/24": {
+   "box": 14,
+   "stem": "A Thai couple attends preconception counselling. Husband: Hb 13.5 g/dL, MCV 68 fL, MCH 21 pg; hemoglobin typing EA with Hb E 23%. Wife: Hb 11.2 g/dL, MCV 65 fL, MCH 20 pg; hemoglobin typing A2A with Hb A2 5.2%. What is the most appropriate next investigation?",
+   "options": {
+    "A": "No further testing because the couple is not at risk",
+    "B": "DNA analysis for beta-thalassemia mutation in the husband only",
+    "C": "DNA analysis for alpha-thalassemia 1 (alpha-zero) deletion in both husband and wife",
+    "D": "Serum ferritin in both partners",
+    "E": "Repeat hemoglobin typing by HPLC in 3 months"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: ภรรยาเป็น β-thal trait สามีเป็น Hb E trait = เสี่ยงลูกเป็น β-thal/Hb E และอาจเสี่ยง Bart's ด้วย\n✗ B: สามีเป็น Hb E trait แล้ว ไม่ต้องหา β mutation\n✓ C: สามี E < 25% สงสัย α0 ร่วม และภรรยาเป็น β-thal trait ซึ่งใช้ MCV ตัด α0 แฝงไม่ได้ จึงต้องตรวจ α0 ทั้งคู่\n✗ D: ferritin ใช้ดูขาดเหล็ก ไม่ตอบเรื่องคู่เสี่ยง\n✗ E: ตรวจซ้ำไม่ได้ข้อมูลเพิ่ม"
+  },
+  "เคส/25": {
+   "box": 14,
+   "stem": "A 24-year-old man with beta-thalassemia/Hb E disease has received packed red cell transfusions every 4 weeks for 3 years. Serum ferritin is 2,400 mcg/L and cardiac MRI T2* is 18 ms. He is started on deferiprone 75 mg/kg/day. Which monitoring is most important during the first months of this drug?",
+   "options": {
+    "A": "Monthly serum creatinine and urinalysis",
+    "B": "Complete blood count every 1 to 2 weeks",
+    "C": "Annual audiometry and eye examination",
+    "D": "Monthly serum calcium",
+    "E": "Weekly blood cultures for Yersinia"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: เป็นการติดตาม deferasirox (พิษต่อไต)\n✓ B: deferiprone ทำให้ agranulocytosis ต้องตรวจ CBC ทุก 1–2 สัปดาห์ช่วงแรก และหยุดยาถ้ามีไข้\n✗ C: ตาและหูเป็นพิษของ deferoxamine\n✗ D: ไม่เกี่ยวกับยา\n✗ E: Yersinia สัมพันธ์กับ deferoxamine และไม่ต้องเพาะเชื้อ routine"
+  },
+  "เคส/26": {
+   "box": 14,
+   "stem": "A 30-year-old woman with Hb H disease has a baseline Hb of 9.5 g/dL and has never needed regular transfusion. She presents with high fever from pyelonephritis, and her Hb is now 6.0 g/dL with jaundice. Which statement about her management is most appropriate?",
+   "options": {
+    "A": "Start regular transfusion every 4 weeks for life",
+    "B": "Give an occasional red cell transfusion and treat the infection; she is non-transfusion-dependent",
+    "C": "Prescribe oral ferrous sulfate for the anemia",
+    "D": "Perform emergency splenectomy",
+    "E": "Start deferasirox immediately"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: Hb H disease เป็น NTDT ไม่ต้องรับเลือดประจำ\n✓ B: acute hemolytic crisis จากการติดเชื้อ ให้เลือดเป็นครั้งคราวและรักษาสาเหตุ\n✗ C: thalassemia มีเหล็กเกินอยู่แล้ว ห้ามให้ธาตุเหล็ก\n✗ D: ตัดม้ามไม่ใช่การรักษาฉุกเฉินของ hemolytic crisis\n✗ E: ยาขับเหล็กใน NTDT เริ่มเมื่อ ferritin > 800 ไม่ใช่การแก้ซีดเฉียบพลัน"
+  },
+  "AC78A/8": {
+   "box": 15,
+   "stem": "A 65-year-old man with congestive heart failure has received intravenous furosemide 80 mg twice daily for 4 days. His oral intake has been poor. Blood pressure is 95/60 mmHg, JVP is not visible, and urine output is 400 mL/day. BUN has risen from 20 to 68 mg/dL and creatinine from 1.0 to 2.2 mg/dL. Urinalysis: specific gravity 1.025, no protein, no cells, no casts. Plasma Na 136 mEq/L; urine Na 40 mEq/L; urine creatinine 88 mg/dL; urine urea nitrogen 300 mg/dL. Calculated FENa is 1.8% and FEurea is 22%. What is the most likely cause of this acute kidney injury?",
+   "options": {
+    "A": "Pre-renal acute kidney injury",
+    "B": "Acute tubular necrosis",
+    "C": "Acute glomerulonephritis",
+    "D": "Acute interstitial nephritis",
+    "E": "Post-renal obstruction"
+   },
+   "answer": "A",
+   "source": "AC78A",
+   "why": "✓ A: ได้ diuretic ทำให้ FENa สูงหลอก ต้องใช้ FEurea < 35% = pre-renal · UA bland SG สูง BUN:Cr สูง\n✗ B: ATN FEurea > 50% และมี muddy brown cast\n✗ C: AGN ต้องมี dysmorphic RBC, RBC cast, proteinuria\n✗ D: AIN มี WBC/WBC cast และประวัติยา\n✗ E: ปัสสาวะยังออก ไม่มีข้อมูลอุดกั้น",
+   "doubt": "ตัวเลขในโจทย์จริงจำไม่ได้ โจทย์จริงให้ BUN Cr FENa FEurea แล้วถามสาเหตุ ตัวเลือก pre-renal, ATN, AGN ข้อนี้เติมตัวเลขให้ครบ"
+  },
+  "เคส/27": {
+   "box": 15,
+   "stem": "A 72-year-old man presents with decreased urine output and lower abdominal discomfort for 2 days. He has a history of nocturia and a weak urinary stream for 2 years. BUN is 60 mg/dL and creatinine 3.4 mg/dL (1.1 mg/dL six months ago). What is the most appropriate first step in evaluating his acute kidney injury?",
+   "options": {
+    "A": "Calculate the fractional excretion of sodium",
+    "B": "Insert a urinary (Foley) catheter and perform renal ultrasonography",
+    "C": "Renal biopsy",
+    "D": "Intravenous furosemide challenge",
+    "E": "Measure serum complement levels"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: ต้องตัด post-renal ก่อน และ obstruction ระยะแรก FENa แปลผลเพี้ยนได้\n✓ B: ชายสูงอายุอาการ BPH ต้องตัด post-renal ก่อนเสมอด้วย Foley และ US หา hydronephrosis\n✗ C: biopsy ทำเมื่อสงสัย glomerular disease ที่ไม่ทราบสาเหตุ\n✗ D: ให้ยาขับปัสสาวะในภาวะอุดกั้นไม่ช่วย\n✗ E: complement ใช้เมื่อ UA บ่งชี้ AGN"
+  },
+  "เคส/28": {
+   "box": 15,
+   "stem": "A 28-year-old woman is found to have blood pressure of 176/104 mmHg on three occasions. She has no family history of hypertension and takes no medications. Examination reveals an epigastric bruit. Serum K 3.1 mEq/L, total CO2 30 mEq/L, creatinine 0.9 mg/dL, and urinalysis is normal. Which pattern of hormone results is most consistent with the most likely diagnosis?",
+   "options": {
+    "A": "High plasma renin and high plasma aldosterone",
+    "B": "Low plasma renin and high plasma aldosterone",
+    "C": "Low plasma renin and low plasma aldosterone",
+    "D": "High plasma renin and low plasma aldosterone",
+    "E": "Normal renin and aldosterone with high plasma metanephrines"
+   },
+   "answer": "A",
+   "source": "เคส",
+   "why": "✓ A: หญิงสาว + abdominal bruit + hypoK alkalosis = renovascular (FMD) ไตขาดเลือดหลั่ง renin จึงเกิด secondary hyperaldosteronism\n✗ B: เป็นแบบ primary aldosteronism ซึ่งไม่มี bruit\n✗ C: พบใน Liddle syndrome หรือ mineralocorticoid อื่น\n✗ D: พบใน adrenal insufficiency ซึ่งความดันต่ำ\n✗ E: pheochromocytoma มีอาการเป็นพัก ไม่อธิบาย bruit และ hypoK"
+  },
+  "เคส/29": {
+   "box": 16,
+   "stem": "A 58-year-old smoker presents with cough and mild dyspnea for 1 month. A PA chest radiograph shows a triangular opacity behind the left side of the heart, obscuring the medial left hemidiaphragm and the descending aorta, with the trachea shifted slightly to the left. On the lateral view, the lower thoracic vertebrae appear whiter than the upper vertebrae. What is the most likely finding?",
+   "options": {
+    "A": "Left upper lobe collapse",
+    "B": "Left lower lobe collapse",
+    "C": "Large left pleural effusion",
+    "D": "Right middle lobe pneumonia",
+    "E": "Left tension pneumothorax"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: LUL collapse เป็นฝ้า veil ที่ซีกซ้ายบน และมี Luftsichel sign\n✓ B: สามเหลี่ยมหลังหัวใจ (sail sign) + positive spine sign + trachea ถูกดึงเข้าหา = LLL collapse\n✗ C: effusion ใหญ่ดัน trachea ออกไปฝั่งตรงข้าม และมี meniscus\n✗ D: RML ทำให้ขอบหัวใจขวาเบลอ\n✗ E: pneumothorax เป็นเงาดำไม่มี lung marking และดัน mediastinum ออก"
+  },
+  "เคส/30": {
+   "box": 16,
+   "stem": "A 70-year-old bedridden patient in the ICU has a portable AP supine chest radiograph. The cardiothoracic ratio is measured at 0.54. Which interpretation is most appropriate?",
+   "options": {
+    "A": "Cardiomegaly is confirmed",
+    "B": "The heart size cannot be reliably called enlarged because the AP projection magnifies the heart",
+    "C": "Pericardial effusion is present",
+    "D": "A supine film reliably shows air-fluid levels in the pleural space",
+    "E": "A lateral decubitus film should be done with the left side up to look for effusion"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: ท่า AP หัวใจอยู่ห่าง detector จึงขยายหลอก ค่า borderline สรุปไม่ได้\n✓ B: AP ทำให้หัวใจดูใหญ่กว่าจริง ถ้าไม่โตใน AP จึงสรุปว่าไม่โตได้ แต่โตเล็กน้อยสรุปไม่ได้\n✗ C: ภาพเดียวแยก effusion กับหัวใจโตไม่ได้ ต้องใช้ echo\n✗ D: ท่า supine น้ำกระจายตาม pleura ไม่เห็น air-fluid level\n✗ E: สงสัยน้ำต้องเอาข้างนั้นลง"
+  },
+  "AC77C/6": {
+   "box": 4,
+   "stem": "A 30-year-old woman presents with sudden-onset palpitations for 1 hour. BP 118/76 mmHg, alert, no chest pain. The ECG shows a regular narrow-complex tachycardia at 190/min without visible P waves. Carotid sinus massage is unsuccessful. What is the most appropriate next drug?",
+   "options": {
+    "A": "Intravenous adenosine 6 mg rapid push",
+    "B": "Intravenous amiodarone",
+    "C": "Intravenous lidocaine",
+    "D": "Atropine 1 mg intravenously",
+    "E": "Oral digoxin"
+   },
+   "answer": "A",
+   "source": "AC77C",
+   "why": "✓ A: SVT ที่ stable หลัง vagal maneuver ไม่ได้ผล ให้ adenosine 6 mg IV push เร็ว ถ้าไม่หายให้ 12 mg\n✗ B: amiodarone ใช้ใน VT หรือ wide complex ที่ stable\n✗ C: lidocaine ได้ผลใน ventricular arrhythmia แทบไม่มีผลที่ atrium\n✗ D: atropine ใช้ใน bradycardia\n✗ E: ออกฤทธิ์ช้า ไม่ใช่ยายุติ SVT",
+   "doubt": "โจทย์จริงจำได้แค่ว่าให้ EKG SVT มาแล้วตอบ adenosine"
+  },
+  "เคส/31": {
+   "box": 4,
+   "stem": "A 74-year-old man presents after a syncopal episode at home. He is now alert, BP 128/70 mmHg. ECG shows regular P waves at 80/min and regular wide QRS complexes at 34/min with no relationship between P waves and QRS complexes. He takes amlodipine for hypertension. Serum K is 4.2 mEq/L. What is the most appropriate management?",
+   "options": {
+    "A": "Discharge with a 24-hour Holter monitor arranged next week",
+    "B": "Admit with cardiac monitoring and arrange permanent pacemaker implantation",
+    "C": "Start oral theophylline and follow up in clinic",
+    "D": "Give atropine and discharge if the heart rate rises above 50/min",
+    "E": "Stop amlodipine and repeat ECG in 1 month"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: complete heart block + syncope ห้ามให้กลับบ้าน\n✓ B: third-degree AV block escape จาก ventricle (QRS กว้าง) ไม่เสถียร ต้อง monitor และใส่ pacemaker\n✗ C: ไม่ใช่การรักษามาตรฐาน\n✗ D: atropine มักไม่ได้ผลใน block ระดับต่ำ และไม่ใช่การรักษาถาวร\n✗ E: amlodipine (DHP) ไม่ทำให้เกิด AV block"
+  },
+  "เคส/32": {
+   "box": 4,
+   "stem": "A 45-year-old man is brought to the emergency department with hematemesis. BP 86/50 mmHg, HR 132/min. ECG shows sinus tachycardia. What is the most appropriate management of his heart rate?",
+   "options": {
+    "A": "Intravenous metoprolol to slow the heart rate",
+    "B": "Intravenous diltiazem",
+    "C": "Synchronized cardioversion",
+    "D": "Treat the cause with fluid and blood resuscitation; do not slow the sinus rate",
+    "E": "Intravenous adenosine"
+   },
+   "answer": "D",
+   "source": "เคส",
+   "why": "✗ A: sinus tachycardia เป็นกลไกชดเชย EDV ที่ลด กด rate จะทำให้ช็อกแย่ลง\n✗ B: เหตุผลเดียวกับ A\n✗ C: cardioversion ใช้กับ tachyarrhythmia ที่ไม่ใช่ sinus\n✓ D: ปัญหาอยู่ที่ EDV (เสียเลือด) แก้ที่สาเหตุ\n✗ E: adenosine ใช้ยุติ SVT"
+  },
+  "เคส/33": {
+   "box": 10,
+   "stem": "A 60-year-old woman presents with blurred vision in the right eye for 1 week. When a light is shone into the left eye, both pupils constrict. When the light is swung to the right eye, both pupils dilate. When the light is swung back to the left eye, both pupils constrict again. Where is the lesion most likely located?",
+   "options": {
+    "A": "Right oculomotor nerve",
+    "B": "Left optic nerve",
+    "C": "Right optic nerve",
+    "D": "Optic chiasm",
+    "E": "Left Edinger-Westphal nucleus"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: CN III เสียทำให้รูม่านตาข้างนั้นขยายและไม่หดทั้งเวลาส่องตาไหน (efferent defect)\n✗ B: ข้างที่เสียคือข้างที่ส่องแล้วรูม่านตาสองข้างขยาย ซึ่งคือตาขวา\n✓ C: relative afferent pupillary defect ของตาขวา = optic nerve ขวาเสีย\n✗ D: chiasm ทำให้ bitemporal hemianopia มักไม่มี RAPD ชัดข้างเดียว\n✗ E: เป็น efferent pathway"
+  },
+  "เคส/34": {
+   "box": 10,
+   "stem": "A 68-year-old man reports dizziness. On examination he has nystagmus that changes direction with the direction of gaze, a purely vertical component on upgaze, and the nystagmus is not suppressed by visual fixation. He has only mild vertigo. Which is the most likely origin?",
+   "options": {
+    "A": "Benign paroxysmal positional vertigo",
+    "B": "Vestibular neuritis",
+    "C": "Central (brainstem or cerebellar) lesion",
+    "D": "Meniere disease",
+    "E": "Otitis media"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: BPPV เป็น peripheral มี latency และ fatigue\n✗ B: vestibular neuritis เป็น peripheral ทิศคงที่ ถูกกดด้วย fixation อาการเวียนมาก\n✓ C: เปลี่ยนทิศตามการมอง vertical ไม่ถูกกด อาการไม่ได้สัดส่วน = central\n✗ D: Meniere เป็น peripheral\n✗ E: ไม่ทำให้ central nystagmus"
+  },
+  "เคส/35": {
+   "box": 10,
+   "stem": "A 72-year-old man has slowness of movement. When the examiner passively flexes and extends his elbow, there is uniform resistance throughout the range of motion in both directions, regardless of the speed of movement. Which finding is this, and which system is involved?",
+   "options": {
+    "A": "Spasticity, pyramidal system",
+    "B": "Rigidity, extrapyramidal system",
+    "C": "Paratonia, frontal lobe",
+    "D": "Hypotonia, cerebellum",
+    "E": "Clasp-knife phenomenon, spinal cord"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: spasticity เฉพาะทิศ velocity-dependent มากช่วงแรก\n✓ B: lead-pipe rigidity เท่ากันทุกทิศตลอด range ไม่ขึ้นกับความเร็ว = extrapyramidal (parkinsonism)\n✗ C: paratonia แรงต้านเปลี่ยนตามแรงที่ผู้ตรวจใช้\n✗ D: cerebellum ทำให้ tone ลด\n✗ E: clasp knife เป็นลักษณะของ spasticity"
+  },
+  "เคส/36": {
+   "box": 8,
+   "stem": "A 40-year-old man with no known immunodeficiency presents with headache and low-grade fever for 4 weeks, and diplopia for 3 days. Examination shows right sixth nerve palsy. Chest radiograph is normal. CSF: opening pressure 28 cmH2O, yellowish and slightly turbid, WBC 350 cells/mm3 with 70% lymphocytes, protein 480 mg/dL, glucose 25 mg/dL (blood glucose 140 mg/dL). Gram stain and India ink are negative. What is the most likely diagnosis?",
+   "options": {
+    "A": "Viral meningitis",
+    "B": "Acute bacterial meningitis",
+    "C": "Tuberculous meningitis",
+    "D": "Cryptococcal meningitis",
+    "E": "Eosinophilic meningitis"
+   },
+   "answer": "C",
+   "source": "เคส",
+   "why": "✗ A: virus น้ำตาลปกติ และเป็นเฉียบพลัน\n✗ B: bacteria เฉียบพลัน PMN เด่น cell หลักพัน\n✓ C: subacute + CN VI palsy (basal exudate) + lymphocyte > 200 + ratio < 0.2 + protein สูงมาก CSF เหลืองขุ่น = TB · CXR ปกติไม่ตัด TBM\n✗ D: crypto cell มักน้อย protein ไม่สูงขนาดนี้ OP สูงกว่านี้มาก\n✗ E: ไม่มี eosinophil"
+  },
+  "เคส/37": {
+   "box": 11,
+   "stem": "A 72-year-old man with diabetes, hypertension and hypercholesterolemia presents with sudden epigastric pain and nausea that began while he was climbing stairs 1 hour ago. He is diaphoretic. BP 110/70 mmHg, HR 98/min. The abdomen is soft with mild epigastric tenderness and no guarding. What is the most appropriate first investigation?",
+   "options": {
+    "A": "Serum lipase",
+    "B": "12-lead electrocardiogram",
+    "C": "Abdominal ultrasonography",
+    "D": "Upright abdominal radiograph",
+    "E": "Upper endoscopy"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: ควรส่ง แต่ต้องตัดภาวะหัวใจขาดเลือดก่อน\n✓ B: ผู้สูงอายุมี risk factor ปวด epigastric ตอนออกแรง เหงื่อแตก ต้องทำ EKG ทุกรายเพื่อตัด MI ซึ่งเลียนแบบปวดท้องได้\n✗ C: ใช้หาโรคทางเดินน้ำดี\n✗ D: ใช้หา free air ซึ่งท้องไม่มี guarding\n✗ E: ไม่ใช่การตรวจฉุกเฉินแรก"
+  },
+  "เคส/38": {
+   "box": 11,
+   "stem": "A 26-year-old woman presents with lower abdominal pain on the right side for 6 hours and one episode of dizziness. Her last menstrual period was 7 weeks ago. BP 92/58 mmHg, HR 118/min. There is right lower quadrant tenderness with guarding. What is the most important initial test?",
+   "options": {
+    "A": "Urine or serum beta-hCG",
+    "B": "Serum lipase",
+    "C": "Urinalysis for nitrite",
+    "D": "Plain abdominal radiograph",
+    "E": "Stool examination"
+   },
+   "answer": "A",
+   "source": "เคส",
+   "why": "✓ A: ผู้หญิงวัยเจริญพันธุ์ ขาดประจำเดือน ปวดท้องน้อยข้างเดียว ความดันต่ำ = ruptured ectopic pregnancy ต้องตรวจ hCG ทันทีพร้อมกู้ชีพ\n✗ B: ไม่เข้ากับ pancreatitis\n✗ C: UTI ไม่อธิบายช็อก\n✗ D: ไม่ช่วยวินิจฉัย ectopic\n✗ E: ไม่เกี่ยว"
+  },
+  "เคส/39": {
+   "box": 11,
+   "stem": "A 58-year-old man had 8 episodes of forceful vomiting after heavy alcohol intake. During the last episode he felt something tear in his chest and developed severe lower chest pain that worsens with breathing. Examination reveals crepitus over the neck. Which diagnosis is most likely?",
+   "options": {
+    "A": "Mallory-Weiss tear",
+    "B": "Boerhaave syndrome",
+    "C": "Acute pancreatitis",
+    "D": "Perforated duodenal ulcer",
+    "E": "Acute myocardial infarction"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: Mallory-Weiss ฉีกแค่ mucosa ทำให้อาเจียนเป็นเลือด ไม่มี emphysema\n✓ B: Mackler triad: อาเจียนมาก + เจ็บอกล่าง + subcutaneous emphysema = หลอดอาหารแตกทะลุ ต้องรักษาด่วน\n✗ C: pancreatitis ปวดร้าวไปหลัง ไม่มีลมใต้ผิวหนัง\n✗ D: ลมจะอยู่ใต้กะบังลม ไม่ใช่ที่คอ\n✗ E: ไม่อธิบาย crepitus ที่คอ"
+  },
+  "เคส/40": {
+   "box": 12,
+   "stem": "A 60-year-old woman with diabetes and hypertension takes aspirin 81 mg daily. She presents with black tarry stool for 1 day. BP 100/60 mmHg, HR 112/min. Hb 6.8 g/dL, BUN 48 mg/dL. Upper endoscopy 10 hours later shows a 1.5 cm duodenal ulcer with a non-bleeding visible vessel. Which management at endoscopy is most appropriate?",
+   "options": {
+    "A": "PPI therapy only, as the ulcer is not actively bleeding",
+    "B": "Endoscopic hemostasis followed by intravenous PPI",
+    "C": "Immediate surgical vagotomy",
+    "D": "Discharge the next day with oral PPI",
+    "E": "Repeat endoscopy in 1 week before any treatment"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: visible vessel (Forrest IIa) เป็น high risk rebleed ~50% PPI อย่างเดียวไม่พอ\n✓ B: Forrest IIa ต้องทำ endoscopic therapy แล้วตามด้วย PPI และตรวจ H. pylori\n✗ C: ผ่าตัดเมื่อหยุดเลือดทางกล้องไม่ได้\n✗ D: high risk และ Hb ต่ำ ต้อง admit\n✗ E: ปล่อยไว้เสี่ยง rebleed"
+  },
+  "เคส/41": {
+   "box": 12,
+   "stem": "A 48-year-old man underwent endoscopic hemostasis for a bleeding gastric ulcer. Rapid urease test of the antral biopsy is positive. He has no drug allergy. What is the most appropriate first-line eradication regimen in Thailand, and how should cure be confirmed?",
+   "options": {
+    "A": "Amoxicillin plus PPI for 7 days; confirm with serology",
+    "B": "Clarithromycin plus amoxicillin plus PPI for 14 days; confirm with urea breath test at least 4 weeks after antibiotics and 2 weeks after stopping PPI",
+    "C": "Levofloxacin plus amoxicillin plus PPI for 14 days; no need to confirm cure",
+    "D": "Metronidazole alone for 14 days; confirm with stool antigen while still on PPI",
+    "E": "Bismuth quadruple therapy for 3 days; confirm with serology"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: สองตัวไม่พอ และ serology บอก active infection ไม่ได้\n✓ B: first-line ในไทยคือ clarithromycin triple 10–14 วัน แล้วตรวจหายด้วย UBT หลังหยุด ATB ≥ 4 สัปดาห์ และหยุด PPI ≥ 2 สัปดาห์\n✗ C: levofloxacin เป็น second-line และต้องตรวจว่าหายเสมอ\n✗ D: ยาตัวเดียวไม่พอ และตรวจขณะกิน PPI ทำให้ลบลวง\n✗ E: ระยะเวลาสั้นเกินไป"
+  },
+  "เคส/42": {
+   "box": 12,
+   "stem": "A 68-year-old man with a previous bleeding peptic ulcer has severe knee osteoarthritis and needs an anti-inflammatory drug. He has no cardiovascular disease and low cardiovascular risk. Which option is most appropriate if an anti-inflammatory drug cannot be avoided?",
+   "options": {
+    "A": "Ibuprofen 800 mg three times daily alone",
+    "B": "Celecoxib plus a proton pump inhibitor",
+    "C": "Naproxen alone",
+    "D": "Diclofenac plus an H2 blocker",
+    "E": "Ibuprofen plus aspirin"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: เคยมีแผลเลือดออก = high GI risk ห้ามใช้ NSAID ขนาดสูงเดี่ยว ๆ\n✓ B: high GI risk + low CV risk: หยุดถ้าทำได้ ถ้าไม่ได้ให้ coxib + PPI\n✗ C: naproxen + PPI ใช้เมื่อ GI risk ต่ำแต่ CV risk สูง\n✗ D: H2 blocker ป้องกันได้น้อยกว่า PPI\n✗ E: ใช้ร่วม aspirin เพิ่ม GI risk"
+  },
+  "เคส/43": {
+   "box": 13,
+   "stem": "A 30-year-old woman presents with jaundice for 3 weeks and fatigue. She has mild hepatomegaly and pallor. Labs: total bilirubin 6.2 mg/dL, AST 280 U/L, ALT 160 U/L, ALP 30 U/L (normal 40-120), Hb 8.0 g/dL, direct and indirect Coombs tests negative. Viral hepatitis markers are negative and ultrasound shows no bile duct dilatation. What is the most appropriate next investigation?",
+   "options": {
+    "A": "Antinuclear antibody and anti-smooth muscle antibody only",
+    "B": "Serum ceruloplasmin, 24-hour urine copper and slit-lamp examination",
+    "C": "Endoscopic retrograde cholangiopancreatography",
+    "D": "Hepatitis E IgM",
+    "E": "Bone marrow aspiration"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: ควรส่งด้วย แต่ Coombs-negative hemolysis + ALP ต่ำ ชี้ไปที่ Wilson มากกว่า AIH\n✓ B: Coombs-negative hemolysis + ALP ต่ำ + hepatitis ในคนอายุน้อย = สงสัย Wilson disease ตรวจ ceruloplasmin, urine copper, KF ring\n✗ C: ท่อน้ำดีไม่ขยาย ไม่มีข้อบ่งชี้\n✗ D: ไม่อธิบาย hemolysis และ ALP ต่ำ\n✗ E: ไม่ช่วยวินิจฉัย"
+  },
+  "เคส/44": {
+   "box": 13,
+   "stem": "A 40-year-old woman presents with severe right upper quadrant pain for 1 day. She has no fever and is not jaundiced. Labs: AST 850 U/L, ALT 720 U/L, ALP 110 U/L, total bilirubin 1.8 mg/dL. Over the next 2 days, AST and ALT fall while ALP and bilirubin rise. Which investigation is most appropriate?",
+   "options": {
+    "A": "Hepatitis serology only and wait",
+    "B": "Right upper quadrant ultrasonography to look for common bile duct stone and duct dilatation",
+    "C": "Liver biopsy",
+    "D": "Serum ceruloplasmin",
+    "E": "Stop all medications and repeat LFT in 1 month"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: hepatitis มักไม่ปวดรุนแรงแบบ biliary\n✓ B: early duct obstruction ช่วงแรก LFT เป็น hepatocellular แล้วเปลี่ยนเป็น cholestatic ต้อง US หานิ่วใน CBD\n✗ C: ไม่ใช่ขั้นแรก\n✗ D: ไม่เข้ากับ Wilson\n✗ E: รอไม่ได้ถ้ามีท่ออุดตัน"
+  },
+  "เคส/45": {
+   "box": 13,
+   "stem": "A 52-year-old man drinks about 10 bottles of beer per day. He presents with jaundice and fever for 1 week. Labs: AST 1,450 U/L, ALT 980 U/L, ALP 160 U/L, total bilirubin 8 mg/dL. Which interpretation is most appropriate?",
+   "options": {
+    "A": "Typical alcoholic hepatitis; no further work-up is needed",
+    "B": "Aminotransferases are too high for alcohol alone; look for another cause such as viral hepatitis, drug/paracetamol toxicity or ischemia",
+    "C": "The pattern is cholestatic; obtain MRCP",
+    "D": "AST greater than ALT excludes viral hepatitis",
+    "E": "This is typical of primary biliary cholangitis"
+   },
+   "answer": "B",
+   "source": "เคส",
+   "why": "✗ A: alcoholic hepatitis AST มักไม่เกิน 300–400\n✓ B: ค่าหลักพันต้องหา viral, ยา (รวม paracetamol ในคนดื่มเหล้า) หรือ ischemic\n✗ C: R ratio > 5 เป็น hepatocellular\n✗ D: AST เด่นไม่ได้ตัด viral\n✗ E: PBC เป็น cholestatic ในผู้หญิงวัยกลางคน"
   }
  }
 }
