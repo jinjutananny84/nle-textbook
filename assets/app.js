@@ -3565,7 +3565,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v244</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v246</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -4143,6 +4143,22 @@
       });
     }
     if (!useIslands && !shelfOn) bindPlan();
+    // Auto-hydrate Pokedrug Map & Doctor Tower on Home without blocking first paint
+    if (window.NLE_LOAD) {
+      const needPm = draftOn('pharmamon') && !window.PHARMAMON_MAP;
+      const needDm = draftOn('doctorMode') && draftOn('doctorTower') && !window.DOCTOR_MODE_MAP;
+      if (needPm || needDm) {
+        const jobs = [];
+        if (needPm) jobs.push(window.NLE_LOAD('pokedrug'));
+        if (needDm) jobs.push(window.NLE_LOAD('doctor'));
+        Promise.all(jobs).then(() => {
+          window._pokedrugSplitActive = draftOn('pokedrug-split');
+          if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI();
+          const h = location.hash.replace(/^#\/?/, '').split('?')[0];
+          if (!h) vHome();
+        }).catch(() => {});
+      }
+    }
   }
   let _routeSeq = 0;
   let _navRoute = false;   // true = route ที่เกิดจากผู้ใช้กดเปลี่ยนหน้าเอง (hashchange) · false = รีเฟรช/เปิดแอป/ซิงก์/เปลี่ยนธีม
@@ -5836,6 +5852,7 @@
             drugSearch: draftOn('pmDrugSearch'),
             formsUpgrade: draftOn('pmFormsAndDoctorLink'),
             splitMode: draftOn('pokedrug-split'),
+            knowledgeGraph: draftOn('knowledgeGraph'),
             onOpenPatient: id => openDoctorCard(id),
             onMasteryChange: () => { if (typeof syncPokedrugDockUI === 'function') syncPokedrugDockUI(); }
           });
@@ -6130,6 +6147,13 @@
   var FIRESTORE_RULES = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /appConfig/{docId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}';\n    }\n    match /presence/{userId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if request.auth != null && request.auth.uid == userId\n        && request.resource.data.keys().hasOnly(['email', 'lastSeen', 'signedIn'])\n        && request.resource.data.email == request.auth.token.email.lower()\n        && request.resource.data.lastSeen == request.time\n        && request.resource.data.signedIn is bool;\n    }\n    match /feedback/{fbId} {\n      allow create: if request.resource.data.keys().hasOnly(['rating', 'liked', 'improve', 'ideas', 'src', 'ver', 'at', 'uid', 'name', 'email'])\n        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5\n        && request.resource.data.liked is string && request.resource.data.liked.size() <= 2000\n        && request.resource.data.improve is string && request.resource.data.improve.size() <= 2000\n        && request.resource.data.ideas is string && request.resource.data.ideas.size() <= 2000\n        && request.resource.data.src is string && request.resource.data.src.size() <= 40\n        && request.resource.data.ver is string && request.resource.data.ver.size() <= 40\n        && request.resource.data.at == request.time\n        && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));\n      allow read, delete: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n    }\n    match /visitors/{visitorId} {\n      allow read: if request.auth != null && request.auth.token.email == '${OWNER_EMAIL}' && request.auth.token.email_verified == true;\n      allow create, update: if visitorId.matches('^[a-z0-9]{12,40}$')\n        && request.resource.data.keys().hasOnly(['lastSeen'])\n        && request.resource.data.lastSeen == request.time;\n    }\n  }\n}`;
   var DRAFT_REGISTRY = [
     {
+      key: 'knowledgeGraph',
+      title: 'Unified Medical Knowledge Graph + Deep-Dive Link Bar + Global Omnisearch (⌘K)',
+      area: 'Topbar (⌘K) · หน้า Pokedrug · Doctor Mode · หัวข้อตำรา (เฉพาะเจ้าของ ยังไม่ Publish)',
+      desc: 'เชื่อมทุกโลกในแอปเข้าด้วยกันด้วยดัชนีโรค/ยากลาง (~90 โรค/กลุ่มอาการหลัก): ① กด ⌘K หรือปุ่มค้นหาจักรวาลบนแถบบนเพื่อค้นหาพร้อมกันทั้งตำรา · Pokedrug 304 ยา · Doctor Mode · Raydie · 10 Atlas · Survival ② แถบ Deep-Dive 1 คลิกใต้การ์ด Pokedrug / Doctor Mode / หัวข้อตำรา กระโดดข้ามโลกเข้า Study Side Panel ได้ทันที',
+      added: 'v245'
+    },
+    {
       key: 'pokedrug-split',
       title: 'Pokedrug แยกการ์ดยาเดี่ยว 304 ตัว + ปลดล็อกเกาะ CVS & Renal (1 ยา = 1 โปเกม่อน National Dex)',
       area: 'หน้า Pokedrug (#/pokedrug) และแผง Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -6235,13 +6259,6 @@
       added: 'v192'
     },
     {
-      key: 'pmFormsAndDoctorLink',
-      title: 'Pokedrug หลายร่างตามจำนวนยา + อธิบายกลไกย่อทุกตัว + การ์ดคนไข้เชื่อม Doctor Mode',
-      area: 'หน้า Pokedrug (#/pharmamon), แผง Pokedrug ด้านข้าง และหัวข้อหน้าเนื้อหาตำรา (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'ยาที่รวมหลายตัวในการ์ดเดียว (86 การ์ด · 223 ร่าง) สลับร่างได้ในการ์ดเดิม พร้อมสีแสงออร่าด้านหลัง Accessory เล็กน้อย กราฟิก SE เฉพาะยา และโรคที่ใช้ · เพิ่มคำอธิบายกลไกสั้น ๆ ต่อท้ายแถบสีฟ้าครบทุกตัว (126/126) · แปะการ์ดคนไข้คลิกเปิด Doctor Mode ได้ทันที · หน้าเนื้อหาตำราจะโชว์น้องตรงร่างตามชื่อยาที่กล่าวถึง',
-      added: 'v191'
-    },
-    {
       key: 'doctorDiffRoom',
       title: 'ห้องแยกโรคด่วน (Rapid Differential Room · 6 Family 32 โรค) ใน Doctor Mode',
       area: 'แท็บ "ห้องแยกโรคด่วน" ในหน้า Doctor Mode (#/doctor) (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -6284,13 +6301,6 @@
       added: 'v225'
     },
     {
-      key: 'featAnnounce',
-      title: 'ป๊อปอัป "ฟีเจอร์ใหม่" ตอนเพื่อนเปิดเว็บ/แอป (เปิดตัว Pokedrug + วิธีเล่น 4–5 ขั้น + ปุ่มลองเล่นเลย)',
-      area: 'กล่องลอยกลางจอตอนเปิดเว็บ/แอป (ขึ้นครั้งเดียวต่อคน · ขึ้นเมื่อ Publish ทั้งข้อนี้และ Pokedrug แล้ว)',
-      desc: 'กล่อง Monument Valley ไร้ขอบ มีน้อง Pokedrug ลอยตัว 3 ตัว แนะนำฟีเจอร์และวิธีเล่นคร่าว ๆ 4 ขั้น (+ขั้นกดตัวน้องจากหน้าเนื้อหา ขึ้นเมื่อ Publish pmHeadingSprites ด้วย) ปุ่ม "ลองเล่นเลย" พาไปหน้า Pokedrug และ "ไว้ทีหลัง" · กดแล้วไม่ขึ้นอีก (จำข้ามเครื่องเมื่อล็อกอิน) · ใช้ซ้ำกับฟีเจอร์ถัดไปได้โดยเพิ่มรายการใน FEATURE_ANNOUNCE',
-      added: 'v170'
-    },
-    {
       key: 'rainbowIdaTreeMini',
       title: 'ตัวย่อ % รายบทเป็นคู่ตัวละครเดินเข้าหากันในวงแหวนหัวใจสีรุ้ง + แสงรุ้งขยับช้า ๆ',
       area: 'ปุ่มย่อต้นไม้ประจำบท (.chtree-mini) (เฉพาะเจ้าของ ยังไม่ Publish)',
@@ -6303,13 +6313,6 @@
       area: 'แถบความคืบหน้าการอ่านด้านบน (.readbar-wrap) (เฉพาะเจ้าของ ยังไม่ Publish)',
       desc: 'เปลี่ยนตัววิ่งบนแถบอ่านด้านบนเป็นน้อง TAN หมวกกรวยขาวสไตล์ Monument Valley พร้อมริบบิ้นสายรุ้งพาสเทล 6 เฉด ผ้าคลุมรุ้ง และประกายดาว วิ่งตามจังหวะที่เลื่อนอ่านบนพื้นหลังแถบเดิม (เฉพาะเจ้าของ ส่วนเพื่อนเห็นตัวเดิม)',
       added: 'v166'
-    },
-    {
-      key: 'homeTwinCastleHub',
-      title: 'หน้าหลักโฉมใหม่: Sanctuary Tabs + แถบเลือกบทด่วน + ปราสาทคู่ (Twin Staircase)',
-      area: 'หน้าหลัก (#/) (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'ยุบฟาร์ม/สวนต้นไม้/แผนที่ Pokedrug เป็นแท็บสลับในกล่องเดียว + แถบ Quick-Jump กดเข้าอ่านบทได้ใน 1 คลิก + ปราสาท Monument Valley วางบทคู่ซ้าย–ขวา (2 บท/ชั้น) กระชับสวยไม่ต้องเลื่อนไกล',
-      added: 'v153'
     },
     {
       key: 'mac15LayoutDockFix',
@@ -6410,81 +6413,11 @@
       added: 'v157'
     },
     {
-      key: 'pomoMiniCastle',
-      title: 'ปุ่มจับเวลาย่อขนาดแบบเขาวงกตสี่เหลี่ยม',
-      area: 'Widget จับเวลา (มุมขวาล่าง)',
-      desc: 'เปลี่ยนปุ่มจับเวลาตอนย่อจากวงกลม เป็นเขาวงกตสี่เหลี่ยม Monument Valley ที่มีตัวน้อง TAN เดินตามเวลาเหมือนหน้าจับเวลาเต็ม',
-      added: 'v81'
-    },
-    {
-      key: 'aiPopViewportFit',
-      title: 'หน้าต่างถาม Gemini + ปุ่ม Sticky พอดีจอไม่ต้องเลื่อน',
-      area: 'ป๊อปอัปถาม Gemini (เมื่อลากคลุมคำ)',
-      desc: 'จัดหน้าต่างถาม Gemini ให้ลอยกลางจอพอดีความสูง MacBook และตรึงปุ่มลัด Sticky Note ไว้ด้านล่างเสมอ ไม่ว่าจะคลุมคำอยู่ล่างสุดของหน้าก็ไม่ต้องเลื่อนจอลง',
-      added: 'v84'
-    },
-    {
-      key: 'underwaterReefTimer',
-      title: 'จับเวลาแบบกำหนดเอง + Infographic ปราสาทใต้น้ำ',
-      area: 'Widget จับเวลา + กรอบแนวตั้งด้านขวา',
-      desc: 'พิมพ์กำหนดเวลาอ่านเองได้ (นาที) บันทึกเวลาอ่านสะสมรายวัน และแสดงกรอบปราสาทใต้น้ำแนวตั้งด้านขวาที่มีปะการัง/สัตว์ทะเลค่อย ๆ เพิ่มขึ้นทีละชนิดทุก 30 นาที (กดหุบเก็บได้)',
-      added: 'v84'
-    },
-    {
-      key: 'fastSidebarNav',
-      title: 'กดเปลี่ยนบทจากแถบข้างติดทันที + โหลดไวขึ้น',
-      area: 'แถบสารบัญด้านข้าง (Sidebar)',
-      desc: 'กดได้ทั้งการ์ดบท (รวมถึงตรงแถบความคืบหน้า) พรีโหลดบทล่วงหน้าตอนชี้เมาส์ ตัดการโหลดซ้ำ และแสดงสถานะกำลังโหลดทันที',
-      added: 'v86'
-    },
-    {
-      key: 'kwPopViewportArt',
-      title: 'หน้าต่างเพิ่ม Keyword พอดีจอ + กราฟิก Monument Valley',
-      area: 'ป๊อปอัปเพิ่ม Keyword (เมื่อลากคลุมคำ)',
-      desc: 'จัดกล่องเพิ่ม Keyword ให้ลอยกลางจอไม่ต้องเลื่อนลงแม้คลุมคำอยู่ล่างสุด พร้อมกราฟิกน้ำตกและวิญญาณเรืองแสงน่ารักด้านล่าง',
-      added: 'v88'
-    },
-    {
-      key: 'notePopViewportArt',
-      title: 'หน้าต่าง Star & Sticky Note พอดีจอ + กราฟิก Monument Valley',
-      area: 'ป๊อปอัป ★ Star note & 🗒️ Sticky note',
-      desc: 'จัดกล่องโน้ตขนาดเท่ากล่อง Keyword ลอยกลางจอไม่ต้องเลื่อน พร้อมกราฟิกปราสาท TAN/Crow (★) และ Ro & ลูก (Sticky) เบลนด์กลืนพื้นหลังด้านล่าง',
-      added: 'v90'
-    },
-    {
-      key: 'round2Rating',
-      title: 'ประเมินความเข้าใจรอบ 2 + แถบซ้าย 2 สี (ซ้ายรอบ 1 / ขวารอบ 2)',
-      area: 'หน้าอ่านบท + แถบสารบัญซ้าย + วงแหวนหน้าหลัก',
-      desc: 'เพิ่มปุ่มประเมินรอบสองเพื่อให้เห็นพัฒนาการ (เช่น ★ → ★★★★) การ์ดแถบซ้ายแบ่ง 2 สีซ้าย-ขวา และวงแหวนความคืบหน้าหน้าหลักใช้ผลรอบล่าสุด',
-      added: 'v91'
-    },
-    {
-      key: 'reefTankExpand',
-      title: 'ขยายปราสาทใต้น้ำกลางจอ + นางเงือก วาฬ กลุ่มปะการัง & เกมส์ให้อาหารปลา',
-      area: 'Tank น้ำจับเวลา (กรอบขวา → หน้าต่างกลางจอ)',
-      desc: 'กดขยายแทงก์น้ำมาดูกลางจอแก้เบื่อได้ ปราสาทใต้น้ำอลังการกว่าเดิม มีนางเงือกและวาฬว่ายช้า ๆ เป็นฉากหลัง ปะการังขยายเป็นกลุ่มตามชนิดที่สะสมวันนี้ พร้อมปุ่มให้อาหารปลาเรืองแสง โหมดเรืองแสงกลางคืน และแตะฟองอากาศ/ไข่มุก',
-      added: 'v91'
-    },
-    {
       key: 'mermaidPalaceReef',
       title: 'ปราสาทใต้น้ำโฉมใหม่ + สะสมนางเงือก & เปลี่ยนสีน้ำ/ออโรร่า',
       area: 'Tank ปราสาทใต้น้ำ (ทั้งกรอบขวาและโหมดขยายเต็ม)',
       desc: 'ต้นดอกคริสตัลเรืองแสงตรงกลาง + สระบัวบนยอด + ปราสาทแผ่ด้านข้าง + เฟรมถ้ำปะการัง + ปะการังเดิมยึดติดปราสาทเป็น Default เปลี่ยนของสะสมเป็นนางเงือกและปลาที่ลอยช้า ๆ ไปมาทั้งตัวย่อและตัวเต็ม พร้อมเปลี่ยนสีน้ำและแสงออโรร่าใต้น้ำได้',
       added: 'v131'
-    },
-    {
-      key: 'noteNeonMascot',
-      title: 'Sticky Note สีเขียวนีออนอ่อน + ตัวการ์ตูนมุมขวาทั้ง 2 สี',
-      area: 'Sticky Note ในบทอ่าน & หน้า Notes',
-      desc: 'เพิ่มสีเขียวนีออนอ่อนสไตล์หัวข้อย่อย (เข้มสวยในโหมดมืด) ให้เลือกคู่กับสีเหลือง พร้อมตัวการ์ตูน Monument Valley น่ารักมุมขวาล่างทั้งสองสี',
-      added: 'v91'
-    },
-    {
-      key: 'anatomySidebarInfographic',
-      title: 'Infographic หุ่น Anatomy ลอยด้านซ้าย + อวัยวะเรืองแสงตามบท',
-      area: 'พื้นที่ด้านซ้ายหน้าอ่านเนื้อหา (Desktop)',
-      desc: 'เพิ่มหุ่นคนยืนผิวใสลอยพร้อมเงาบนพื้นและ Anatomy จำลองด้านซ้ายของเนื้อหา พร้อมทำให้อวัยวะที่ตรงกับบทและหัวข้อที่กำลังอ่านเรืองแสงอัตโนมัติ',
-      added: 'v91'
     },
     {
       key: 'drugBloomTree',
@@ -6501,53 +6434,11 @@
       added: 'v95'
     },
     {
-      key: 'homeFloatingIslands',
-      title: 'เกาะปราสาทลอยน้ำ 3 สีพาสเทล (3 พอร์ทัลหลักหน้า Home)',
-      area: 'หน้าแรก (#/)',
-      desc: 'เพิ่มเกาะปราสาทลอยน้ำ 3 สีพาสเทล (ทอง=อ่านบทเรียน, ชมพู=โจทย์/ข้อผิด/Mock, มิ้นต์=ยา/เชื้อ/Drill) ลอยขึ้นลงพร้อมธงพลิ้วบนหน้าแรก',
-      added: 'v95'
-    },
-    {
-      key: 'centerBottomRating',
-      title: 'จัดกล่องประเมิน + ปุ่มก่อนหน้า/ถัดไปตรงกลางเท่าเนื้อหา',
-      area: 'ท้ายหน้าอ่านบท (แบบประเมิน & ปุ่มเปลี่ยนกล่อง)',
-      desc: 'จัดกล่องประเมินความเข้าใจ (รอบ 1/รอบ 2) และปุ่มก่อนหน้า/ถัดไปให้อยู่ตรงกลางและกว้างเท่าเนื้อหา เพื่อไม่ให้ทับกับฟังก์ชันเสริมด้านซ้าย',
-      added: 'v109'
-    },
-    {
-      key: 'chapterTreeOrb',
-      title: 'ต้นไม้ประจำบทในวงแหวนเรืองแสง (มุมซ้ายล่างหน้าอ่าน)',
-      area: 'มุมซ้ายล่างหน้าอ่านเนื้อหา',
-      desc: 'ต้นไม้ประจำตัว 13 แบบต่างกันในแต่ละบทบนแท่นเกาะลอยในวงแหวนเรืองแสง ค่อย ๆ โตทุก 20% ตามความคืบหน้าการอ่านของบทนั้น (0–19% หน่ออ่อน, 20–39% ต้นเด็ก, 40–59% ต้นวัยรุ่น, ≥60% ต้นเต็มวัย)',
-      added: 'v110'
-    },
-    {
-      key: 'haydayDrugFarm',
-      title: 'ฟาร์ม Hay Day จำยา & เชื้อ 12 โซน (หน้า Home + Drug&Bug + หน้าต่างย่อขยายมุมซ้ายบน)',
-      area: 'หน้าแรก (#/) + Drug & Bug (#/db) + มุมซ้ายบนขณะอ่านบท',
-      desc: 'ฟาร์มสวนรวมสไตล์ Hay Day (รองรับทั้งโหมดกลางวัน & Dark Mode) แบ่งโซนจำยา/เชื้อตาม 12 บท มีน้ำตก ลำธาร บ่อเป็ด 4 ตัว สระปลา 4 ตัว ทุ่งแกะ+หมาป่า คอกหมู 3 ตัว ฯลฯ แสดงใต้เกาะหน้า Home, ซูมเฉพาะบทใน Drug & Bug และมีหน้าต่างย่อขยายมุมซ้ายบนระหว่างอ่านบท',
-      added: 'v115'
-    },
-    {
-      key: 'themedLineIconsExtra',
-      title: 'แปลงอีโมจิดิบทุกจุดในเว็บเป็นไอคอนลายเส้นเข้าธีม (ฟาร์มยา, นาฬิกา, ธง, สัตว์ ฯลฯ)',
-      area: 'UI ทั้งแอป (ฟาร์มยา + หน้าแรก + Drug&Bug + จับเวลา)',
-      desc: 'เพิ่มลายเส้น SVG สีเดียวกับตัวอักษรทั้งสไตล์ Monument Valley และ Pixel สำหรับอีโมจิที่ยังไม่ได้แปลงทั้งหมด (🌾 🏡 🌸 🌱 ⏱️ 🍅 🚩 🏰 🌌 📤 🧩 และสัตว์ประจำโซนฟาร์มทุกตัว)',
-      added: 'v118'
-    },
-    {
       key: 'skyGardenDrugFarm',
       title: 'สวนลอยฟ้า Monument Valley ไร้กรอบ (Light & Dark + สัตว์ 3–4 ตัว + น้อง TAN ขยิบตา + T2/T3)',
       area: 'หน้าแรก (#/) + Drug & Bug (#/db) + Drill (#/drill) + หน้าต่างย่อขยายมุมซ้ายบน',
       desc: 'สวนลอยฟ้า Monument Valley เรขาคณิตมินิมอลไร้กรอบ (ขอบสี่เหลี่ยมฟุ้งกลืนเมฆ) รองรับทั้ง Light (Cloud Citadel) และ Dark (Obsidian Midnight) มีสัตว์รายละเอียด 3–4 ตัวตั้งแต่ 0% น้อง TAN ขยิบตาบนสะพานกลาง อัปเกรด T2 (สายไฟ/ลูกสัตว์/เถาดอกไม้) และ T3 (ออโรร่า/ลูกบาศก์ลอย/มงกุฎ+Totem) พร้อมโหมดเต็มจอและปุ่มพรีวิว',
       added: 'v125'
-    },
-    {
-      key: 'readingOnlyFocus',
-      title: 'แถบด้านซ้ายแสดงเสมอในหน้าหลัก (ย่อ/ขยายเฉพาะตอนอ่านเนื้อหา)',
-      area: 'แถบสารบัญด้านซ้าย (หน้าแรก + หน้าอ่านเนื้อหา)',
-      desc: 'เมื่อย่อแถบด้านซ้ายตอนอ่านเนื้อหาแล้วกลับหน้าหลัก แถบด้านซ้ายจะแสดงกลับมาอัตโนมัติเสมอ และยังคงจำสถานะย่อไว้เฉพาะตอนเปิดอ่านบท',
-      added: 'v126'
     },
     {
       key: 'chapterTreeGarden',
@@ -6582,11 +6473,24 @@
       .sort((a, b) => (newestFirst ? b.v - a.v : a.v - b.v) || (a.i - b.i))
       .map(o => o.f);
   }
+  var PROMOTED_FLAGS = new Set([
+    'pomoMiniCastle', 'aiPopViewportFit', 'fastSidebarNav', 'kwPopViewportArt', 'notePopViewportArt',
+    'round2Rating', 'noteNeonMascot', 'anatomySidebarInfographic', 'centerBottomRating', 'themedLineIconsExtra',
+    'underwaterReefTimer', 'reefTankExpand', 'homeTwinCastleHub'
+  ]);
+  var RETIRED_FLAGS = new Set([
+    'featAnnounce', 'readingOnlyFocus', 'homeFloatingIslands',
+    'haydayDrugFarm', 'chapterTreeOrb', 'pmFormsAndDoctorLink'
+  ]);
   function isPublished(flag) {
+    if (RETIRED_FLAGS.has(flag)) return false;
+    if (PROMOTED_FLAGS.has(flag)) return true;
     const pub = window.NLE_SYNC && window.NLE_SYNC.getPublishedFlags ? window.NLE_SYNC.getPublishedFlags() : {};
     return !!pub[flag];
   }
   function draftOn(flag) {
+    if (RETIRED_FLAGS.has(flag)) return false;
+    if (PROMOTED_FLAGS.has(flag)) return true;
     if (isPublished(flag)) return true;
     if (!DRAFT_REGISTRY || !DRAFT_REGISTRY.some(f => f.key === flag)) return false;
     return isOwner() && !_friendPreview;
@@ -11866,6 +11770,7 @@
         drugSearch: draftOn('pmDrugSearch'),
         formsUpgrade: draftOn('pmFormsAndDoctorLink'),
         splitMode: draftOn('pokedrug-split'),
+        knowledgeGraph: draftOn('knowledgeGraph'),
         focusDrugId: focusDrug || '',
         focusFormId: focusForm || '',
         onOpenPatient: id => openDoctorCard(id),
@@ -12330,7 +12235,154 @@
     }
   });
 
+  /* ===== Unified Medical Knowledge Graph (Layer 2 Deep-Dive + Layer 3 Global Omnisearch ⌘K) ===== */
+  function openKGTarget(spec) {
+    if (!spec) return;
+    const idx = spec.indexOf(':');
+    const kind = idx >= 0 ? spec.slice(0, idx) : spec;
+    const target = idx >= 0 ? spec.slice(idx + 1) : '';
+    if (kind === 'pokedrug') {
+      if (typeof openPokedrugDrug === 'function' && target) { openPokedrugDrug(target); return; }
+      location.hash = target ? '#/pokedrug?drug=' + encodeURIComponent(target) : '#/pokedrug';
+      return;
+    }
+    if (kind === 'doctor') {
+      if (typeof openDoctorCard === 'function' && target) { openDoctorCard(target); return; }
+      location.hash = target ? '#/doctor?card=' + encodeURIComponent(target) : '#/doctor';
+      return;
+    }
+    if (kind === 'raydie') { location.hash = target ? '#/raydie?sys=' + encodeURIComponent(target) : '#/raydie'; return; }
+    if (kind === 'ch') { location.hash = target ? '#/' + encodeURIComponent(target) : '#/'; return; }
+    if (kind === 'survival') { location.hash = target ? '#/survival?ch=' + encodeURIComponent(target) : '#/survival'; return; }
+    const routeMap = {
+      single: '#/single', alveole: '#/alveole', ten: '#/ten', kissnie: '#/kissnie',
+      binge: '#/binge', babie: '#/babie', thebone: '#/bone', ariel: '#/ariel',
+      defizuzy: '#/defizuzy', meq: '#/12'
+    };
+    if (routeMap[kind]) location.hash = routeMap[kind];
+  }
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-kg-open]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openKGTarget(btn.dataset.kgOpen);
+  });
+
+  // Inject Deep-Dive Link Bar automatically on Textbook Chapter pages & Doctor Mode detail cards
+  function injectKGBarIfNeeded() {
+    if (!draftOn('knowledgeGraph') || !window.NLE_KG) return;
+    const m = location.hash.match(/^#\/([a-z0-9-]+)(?:\/(\d+))?/i);
+    if (m && CH[m[1]] && !view.querySelector('.kg-bar-ch')) {
+      const links = window.NLE_KG.forChapter(m[1]);
+      const html = window.NLE_KG.renderDeepDiveBar(links, { hideChapter: true });
+      const h1 = view.querySelector('h1, .ch-head, .sec-head');
+      if (html && h1 && h1.parentNode) {
+        const wrap = document.createElement('div');
+        wrap.className = 'kg-bar-ch';
+        wrap.innerHTML = html;
+        h1.insertAdjacentElement('afterend', wrap);
+      }
+    }
+  }
+  addEventListener('hashchange', () => setTimeout(injectKGBarIfNeeded, 180));
+
+  // Global Omnisearch (⌘K / Ctrl+K)
+  let _omniEl = null;
+  function closeOmnisearch() { if (_omniEl) { _omniEl.remove(); _omniEl = null; } }
+  function openOmnisearch() {
+    if (!draftOn('knowledgeGraph') || !window.NLE_KG) return;
+    if (_omniEl) { closeOmnisearch(); return; }
+    // Quietly prefetch Pokedrug in background so drug search works across all 304 drugs
+    if (window.NLE_LOAD && !window.PHARMAMON_DATA) {
+      window.NLE_LOAD('pokedrug').then(() => {
+        window._pokedrugSplitActive = draftOn('pokedrug-split');
+        if (_omniEl) renderOmniResults(_omniEl.querySelector('#omniInput').value);
+      }).catch(() => {});
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'omni-backdrop';
+    wrap.innerHTML = `
+      <div class="omni-modal" role="dialog" aria-modal="true" aria-label="ค้นหาข้ามทุกโลก">
+        <div class="omni-head">
+          <span class="omni-ic">⌘K</span>
+          <input id="omniInput" type="search" placeholder="ค้นหาโรค, ยา (304 ตัว), ฟิล์ม Raydie, Atlas, บทตำรา… เช่น Asthma, Warfarin, ไตวาย" autocomplete="off">
+          <button type="button" class="omni-close" id="omniClose" aria-label="ปิด">✕</button>
+        </div>
+        <div class="omni-body" id="omniBody"></div>
+        <div class="omni-foot">พิมพ์ค้นหาได้ทั้งไทย-อังกฤษ · กด <code>Esc</code> เพื่อปิด · <code>⌘K</code> เปิดได้ทุกหน้า</div>
+      </div>`;
+    document.body.appendChild(wrap);
+    _omniEl = wrap;
+    const inp = wrap.querySelector('#omniInput');
+    const body = wrap.querySelector('#omniBody');
+    wrap.querySelector('#omniClose').onclick = closeOmnisearch;
+    wrap.onclick = e => { if (e.target === wrap) closeOmnisearch(); };
+
+    function renderOmniResults(q) {
+      const res = window.NLE_KG.search(q);
+      const parts = [];
+      if (res.concepts.length) {
+        parts.push(`<div class="omni-sec"><h4>🔗 โรค &amp; กลุ่มอาการเชื่อมข้ามโลก (${res.concepts.length})</h4>` +
+          res.concepts.map(c => {
+            const links = window.NLE_KG.renderDeepDiveBar({
+              doctors: c.doctor || [], drugs: c.drugs || [],
+              raydies: c.raydie ? [c.raydie] : [], atlases: c.atlas ? [c.atlas] : [],
+              chapters: c.ch ? [c.ch] : [], survivals: c.survival ? [c.survival] : []
+            });
+            return `<div class="omni-concept"><div class="omni-ctitle"><strong>${esc(c.title)}</strong> <span>${esc(c.th || '')}</span></div>${links}</div>`;
+          }).join('') + `</div>`);
+      }
+      if (res.drugs.length) {
+        parts.push(`<div class="omni-sec"><h4>💊 ยา Pokedrug (${res.drugs.length})</h4><div class="omni-grid">` +
+          res.drugs.map(p => `<button type="button" class="omni-item" data-kg-open="pokedrug:${esc(p.id)}"><strong>${esc(p.name)}</strong><small>${p.pkmDex ? 'Dex #' + String(p.pkmDex).padStart(3,'0') + ' ' : ''}${esc(p.pkmRef || '')} · ${esc(p.mech || '')}</small></button>`).join('') + `</div></div>`);
+      }
+      if (res.worlds.length) {
+        parts.push(`<div class="omni-sec"><h4>🗺️ โลก &amp; แผนที่อวัยวะ</h4><div class="omni-worlds">` +
+          res.worlds.map(w => `<button type="button" class="omni-world-btn" data-kg-open="${esc(w.kind)}:">${w.badge} ${esc(w.label)}</button>`).join('') + `</div></div>`);
+      }
+      body.innerHTML = parts.join('') || '<p class="empty">ไม่พบหัวข้อที่ตรงกับคำค้นหา ลองพิมพ์ชื่อโรคหรือชื่อยาดูครับ</p>';
+      body.querySelectorAll('[data-kg-open]').forEach(b => b.addEventListener('click', () => closeOmnisearch()));
+    }
+    inp.oninput = () => renderOmniResults(inp.value);
+    renderOmniResults('');
+    setTimeout(() => inp.focus(), 10);
+  }
+
+  // Add sleek ⌘K button next to Topbar search (Owner-only via knowledgeGraph draft)
+  function syncOmniBtn() {
+    const sf = $('#searchForm');
+    if (!sf) return;
+    let btn = $('#omniTopBtn');
+    const on = draftOn('knowledgeGraph') && !!window.NLE_KG;
+    if (on && !btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'omniTopBtn';
+      btn.className = 'omni-top-btn';
+      btn.title = 'ค้นหาข้ามทุกโลก (⌘K / Ctrl+K)';
+      btn.textContent = '⌘K';
+      btn.onclick = openOmnisearch;
+      sf.appendChild(btn);
+    } else if (btn) {
+      btn.hidden = !on;
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (draftOn('knowledgeGraph') && window.NLE_KG) {
+        e.preventDefault();
+        openOmnisearch();
+      }
+    } else if (e.key === 'Escape' && _omniEl) {
+      closeOmnisearch();
+    }
+  });
+  _onOwnerChange.push(syncOmniBtn);
+
   route();
   syncPokedrugDockUI();
   syncStudyPanel();
+  syncOmniBtn();
+  setTimeout(injectKGBarIfNeeded, 250);
 })();

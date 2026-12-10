@@ -1083,6 +1083,7 @@
             <div class="pm-stat-panel"><strong style="color:#fbbf24">จุดจำออกสอบ</strong><div>${esc(p.pearls)}</div></div>
             <div class="pm-stat-panel"><strong>PK / ปรับโดส:</strong> ${esc(p.pk)}${p.partner ? `<div style="margin-top:5px"><strong>คู่หู:</strong> ${esc(p.partner)}</div>` : ''}</div>
             ${renderDoctorLinksHTML(p, activeForm)}
+            ${ctx.knowledgeGraph && window.NLE_KG ? window.NLE_KG.renderDeepDiveBar(window.NLE_KG.forDrug(p.id), { hideDrugs: true }) : ''}
             <div class="pm-modal-acts">
               <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
               ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
