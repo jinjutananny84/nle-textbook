@@ -1,5 +1,5 @@
 /* Nukie (นูคกี้) — Interactive Nuclear Medicine Atlas Dataset
- * 8 Systems · 23 Nuclear Medicine Views · 44 Pathology Patterns · Radiopharmaceuticals · Basics Lab · Radionuclide Therapy
+ * 9 Systems · 28 Nuclear Medicine Views · 67 Pathology Patterns · Radiopharmaceuticals · Basics Lab · Radionuclide Therapy
  * 100% original Thai–English medical exam synthesis for NLE / clinical rotations.
  */
 (function () {
@@ -114,7 +114,8 @@
       ],
       regions: [
         { id: 'dat', label: 'DaTscan (Parkinson/DLB)', views: ['brain.datscan'] },
-        { id: 'neuro_pet', label: 'SPECT/PET (Dementia & Epilepsy)', views: ['brain.fdg.spect'] }
+        { id: 'neuro_pet', label: 'SPECT/PET (Dementia & Epilepsy)', views: ['brain.fdg.spect'] },
+        { id: 'cbf', label: 'Cerebral Blood Flow (CVA & Brain Death)', views: ['brain.cbf'] }
       ]
     },
     {
@@ -151,6 +152,26 @@
       regions: [
         { id: 'lymph', label: 'Sentinel Node & Lymphatics', views: ['onco.slnb'] },
         { id: 'pet_onco', label: 'Lymphoma & FDG Pitfalls', views: ['onco.lymphoma', 'onco.pitfalls'] }
+      ]
+    },
+    {
+      id: 'hn',
+      label: 'Head & Neck · Vascular',
+      th: 'ศีรษะและคอ ท่อน้ำตา & หลอดเลือด (Graft infection)',
+      tracerShort: '18F-FDG PET/CT · 99mTcO4⁻ หยอดตา · HMPAO WBC',
+      shape: 'star',
+      color: '#22d3ee',
+      approach: [
+        'Head & Neck NM ส่วนใหญ่คือมะเร็ง ใช้ 18F-FDG PET/CT (350 MBq ถ่ายที่ 60 นาที งดอาหาร 6 ชม.) และส่งข้อมูลต่อให้ RT simulator วางแผนฉายรังสีได้แม่นยำ',
+        'ก้อนที่คอ (SCC) หา primary ไม่เจอ → PET/CT ก่อน panendoscopy · ต่อมน้ำเหลืองโตที่พบบ่อยคือ Lymphoma → PET + US-guided biopsy',
+        'เสียงแหบ + vocal cord ผิดปกติข้างเดียว → PET/CT เห็น FDG จำกัดที่สายเสียงข้างนั้น (ระวัง pitfall: พูดคุยระหว่างรอ = สายเสียงร้อนสองข้าง)',
+        'Epiphora: หยอด 99mTcO4⁻ 4 MBq ตาละ 1 หยด ถ่ายด้วย pinhole collimator (16 เฟรม × 10 วิ แล้ว 5–20 นาที) · physiological กว่า dacryocystography ที่อัดสารด้วยแรงดัน',
+        'Vascular graft infection: Arteriography → CT/US (แยก fibrosis จาก infection ไม่ได้) → 99mTc-HMPAO WBC (200 MBq, 1 & 3 ชม.) หรือ FDG PET/CT ในรายที่สงสัย'
+      ],
+      regions: [
+        { id: 'hn_pet', label: 'Head & Neck PET/CT', views: ['hn.pet'] },
+        { id: 'lacrimal', label: 'Lacrimal Drainage', views: ['hn.dacryo'] },
+        { id: 'vascular', label: 'Vascular Graft', views: ['hn.vascular'] }
       ]
     }
   ];
@@ -648,6 +669,34 @@
       L: ['alzheimer', 'epilepsy_focus', 'tumor_vs_rad', 'hiv_cns']
     },
 
+    'brain.cbf': {
+      id: 'brain.cbf', sys: 'brain', region: 'cbf', mod: 'SPECT', modRaw: '99mTc-HMPAO Cerebral Perfusion',
+      plane: 'Anterior Planar + Axial SPECT', level: 'Cerebral Blood Flow',
+      orient: { L: 'R', R: 'L', T: 'ANT', B: 'AXIAL' },
+      rp: {
+        agent: '99mTc-HMPAO (Exametazime) · 500 MBq',
+        mech: 'Lipophilic ผ่าน blood–brain barrier แล้วถูกขังในเซลล์สมองตามสัดส่วนการไหลเวียนเลือด (ภาพ "ล็อก" ไว้ตอนฉีด)',
+        timing: 'ฉีดในห้องเงียบ แสงสลัว หลับตา · ถ่ายได้ตั้งแต่ 15 นาทีถึงหลายชั่วโมง (ไม่เปลี่ยนแปลง)',
+        dose: '500 MBq IV',
+        prep: 'ไม่ต้องงดอาหาร · Brain death: ฉีดที่ ICU แล้วนำไปถ่าย ไม่ถูกรบกวนจากยากล่อมประสาท/hypothermia'
+      },
+      compare: {
+        anatMod: 'CT / MRI Brain',
+        anatTitle: 'CT ช่วงแรกของ stroke อาจยังปกติ และบอกไม่ได้ว่ายังมีเลือดไปเลี้ยงสมองหรือไม่',
+        physioTitle: 'HMPAO SPECT — เห็นการไหลเวียนเลือดสมองจริง ทั้ง CVA และการไม่มีเลือดเลี้ยงสมองเลย',
+        whyNuk: 'CBF study บอก "การทำงาน" ไม่ใช่ "รูปร่าง" ใช้ประเมินขอบเขต CVA ก่อน/หลังผ่าตัดสมอง และใช้เป็น ancillary test ยืนยัน brain death เมื่อ clinical exam เชื่อถือไม่ได้'
+      },
+      note: 'ซ้าย = Normal perfusion (เปลือกสมองและ basal ganglia จับสมมาตร) · ขวา = Axial SPECT เทียบซีก',
+      S: [
+        { n: 1, name: 'Cerebral Cortex (Normal Perfusion)', x: 28, y: 30 },
+        { n: 2, name: 'Basal Ganglia / Thalamus', x: 28, y: 44 },
+        { n: 3, name: 'Cerebellum', x: 28, y: 62 },
+        { n: 4, name: 'Scalp & Nasal Region (External Carotid)', x: 28, y: 76 },
+        { n: 5, name: 'MCA Territory (Axial)', x: 64, y: 44 }
+      ],
+      L: ['cva_perfusion', 'brain_death']
+    },
+
     /* 7. GI & HEPATOBILIARY */
     'gi.hida': {
       id: 'gi.hida', sys: 'gi', region: 'hida', mod: 'Dynamic', modRaw: '99mTc-HIDA Cholescintigraphy',
@@ -754,7 +803,7 @@
         { n: 4, name: 'Normal Inguinal Nodes (Lower Limb)', x: 74, y: 36 },
         { n: 5, name: 'Interdigital Toe Injection (1st–2nd)', x: 74, y: 84 }
       ],
-      L: ['slnb_breast', 'lymphedema']
+      L: ['slnb_breast', 'lymphedema', 'scintimammo']
     },
     'onco.lymphoma': {
       id: 'onco.lymphoma', sys: 'onco', region: 'pet_onco', mod: 'PET/CT', modRaw: '18F-FDG PET/CT Lymphoma',
@@ -808,6 +857,89 @@
         { n: 5, name: 'Antecubital Injection Site', x: 24, y: 50 }
       ],
       L: ['pitfall_vocal', 'pitfall_dm', 'pitfall_bat', 'pitfall_extrav', 'pitfall_physio']
+    },
+
+    /* 9. HEAD & NECK · VASCULAR (Frank p82–87, p139–141) */
+    'hn.pet': {
+      id: 'hn.pet', sys: 'hn', region: 'hn_pet', mod: 'PET/CT', modRaw: '18F-FDG Head & Neck PET/CT',
+      plane: 'Coronal MIP Head–Neck–Chest', level: 'Tumour Staging',
+      orient: { L: 'R', R: 'L', T: 'ANT', B: 'MIP' },
+      rp: {
+        agent: '18F-FDG 350 MBq',
+        mech: 'Glucose analogue → GLUT → hexokinase phosphorylation ติดค้างในเซลล์ที่ใช้กลูโคสสูง (มะเร็ง, อักเสบ, กล้ามเนื้อที่ทำงาน)',
+        timing: 'ฉีดแล้วนอนพักเงียบ ๆ ในห้องมืด 60 นาที แล้วสแกน',
+        dose: '350 MBq IV',
+        prep: 'งดอาหาร 6 ชม. · คุมน้ำตาล · ห้ามพูด/เคี้ยวหมากฝรั่งระหว่างรอ (กัน vocal cord & กล้ามเนื้อเคี้ยวร้อนหลอก) · ห้ามในหญิงตั้งครรภ์'
+      },
+      compare: {
+        anatMod: 'CT Neck / Laryngoscopy',
+        anatTitle: 'CT เห็นต่อมน้ำเหลืองโตและสายเสียงบวม แต่ยังไม่รู้ว่าต้นตอมะเร็งซ่อนอยู่ตรงไหน',
+        physioTitle: 'FDG PET/CT — เจอทั้งก้อนที่คอ primary ที่ซ่อนอยู่ และมะเร็งที่ไม่คาดคิด',
+        whyNuk: 'ในหนังสือ ผู้ป่วยมาด้วยก้อนที่คอ PET พบทั้งก้อน primary ที่ลิ้น และมะเร็งเต้านมที่ไม่มีใครคาดคิด แสดงพลังของ PET ในการหามะเร็งทั้งตัว'
+      },
+      note: 'ปกติ FDG จับสมอง ต่อมทอนซิล/lymphoid tissue และกล้ามเนื้อเคี้ยวได้บ้าง · ต้องเทียบ CT fusion ทุกครั้ง',
+      S: [
+        { n: 1, name: 'Brain (Physiological FDG)', x: 50, y: 12 },
+        { n: 2, name: 'Base of Tongue / Oropharynx', x: 50, y: 30 },
+        { n: 3, name: 'Larynx / Vocal Cords', x: 50, y: 42 },
+        { n: 4, name: 'Level II Cervical Nodes', x: 38, y: 36 },
+        { n: 5, name: 'Mediastinum & Heart', x: 50, y: 70 }
+      ],
+      L: ['neck_unknown_primary', 'vocal_cord_ca', 'neck_lymphoma']
+    },
+    'hn.dacryo': {
+      id: 'hn.dacryo', sys: 'hn', region: 'lacrimal', mod: 'Dynamic', modRaw: '99mTcO4⁻ Lacrimal Drainage Scintigraphy',
+      plane: 'Anterior Pinhole (Both Eyes)', level: '0–20 min Clearance',
+      orient: { L: 'R', R: 'L', T: 'ANT', B: 'PINHOLE' },
+      rp: {
+        agent: '99mTc-pertechnetate 4 MBq ต่อหยด',
+        mech: 'หยอดเข้าตาข้างละ 1 หยด เช็ดส่วนเกินออก แล้วติดตามการไหลตามธรรมชาติผ่าน puncta → canaliculi → lacrimal sac → nasolacrimal duct → โพรงจมูก',
+        timing: '16 เฟรม × 10 วินาที แล้วถ่ายที่ 5, 10, 15, 20 นาที ด้วย pinhole collimator',
+        dose: '4 MBq ต่อตา (หยอดตา)',
+        prep: 'ไม่ต้องเตรียมตัว · ข้อห้าม: ตั้งครรภ์'
+      },
+      compare: {
+        anatMod: 'Dacryocystography (Contrast X-ray)',
+        anatTitle: 'อัดสารทึบรังสีด้วยแรงดันจนท่อดูเหมือนเปิด (false patency)',
+        physioTitle: 'Dacryoscintigraphy — ดูการไหลของน้ำตาตามธรรมชาติจริง',
+        whyNuk: 'ไม่ต้องใส่สายหรืออัดแรงดัน ผู้ป่วยยอมรับได้ดีกว่า และบอกได้ว่าท่อทำงานจริงหรือไม่'
+      },
+      note: 'ปกติ tracer ไหลลงถึงโพรงจมูกทั้งสองข้างภายใน ~10–20 นาที',
+      S: [
+        { n: 1, name: 'Right Eye / Medial Canthus', x: 32, y: 26 },
+        { n: 2, name: 'Left Eye / Medial Canthus', x: 68, y: 26 },
+        { n: 3, name: 'Right Lacrimal Sac', x: 40, y: 42 },
+        { n: 4, name: 'Left Nasolacrimal Duct', x: 60, y: 56 },
+        { n: 5, name: 'Nasal Cavity (Drainage End-point)', x: 50, y: 76 }
+      ],
+      L: ['epiphora_block']
+    },
+    'hn.vascular': {
+      id: 'hn.vascular', sys: 'hn', region: 'vascular', mod: 'WBC/PET', modRaw: '99mTc-HMPAO WBC / 18F-FDG Graft',
+      plane: 'Anterior Abdomen + Coronal PET', level: 'Aortic Graft Infection',
+      orient: { L: 'R', R: 'L', T: 'WBC', B: 'PET' },
+      rp: {
+        agent: '99mTc-HMPAO labelled WBC 200 MBq หรือ 18F-FDG 350 MBq',
+        mech: 'WBC ที่ติดฉลากเดินทางไปสะสมที่จุดอักเสบติดเชื้อ · FDG จับในเซลล์อักเสบที่ใช้กลูโคสสูง',
+        timing: 'WBC ถ่ายที่ 1 และ 3 ชม. · PET ถ่ายที่ 60 นาที',
+        dose: 'WBC 200 MBq · FDG 350 MBq',
+        prep: 'PET/CT งดอาหาร 6 ชม. · WBC ต้องเจาะเลือดผู้ป่วยไปติดฉลากก่อน'
+      },
+      compare: {
+        anatMod: 'CT / Ultrasound',
+        anatTitle: 'CT เห็น collection รอบ graft ชัด แต่แยก fibrosis จาก active inflammation ไม่ได้',
+        physioTitle: 'WBC/FDG — เห็นการอักเสบติดเชื้อที่ graft จริง',
+        whyNuk: 'ในหนังสือ WBC เห็นแค่จุดจาง ๆ กลางท้อง แต่ FDG PET จับเข้มชัดตรงตำแหน่งอักเสบ จึงช่วยตัดสินใจรักษาได้'
+      },
+      note: 'ซ้าย = WBC scan (ตับ ม้าม ไขกระดูกจับเป็นปกติ) · ขวา = FDG PET coronal',
+      S: [
+        { n: 1, name: 'Liver (Normal WBC)', x: 20, y: 34 },
+        { n: 2, name: 'Spleen (Normal WBC — Hottest)', x: 36, y: 34 },
+        { n: 3, name: 'Aortic Graft Course', x: 28, y: 58 },
+        { n: 4, name: 'Iliac Limbs of Graft', x: 28, y: 76 },
+        { n: 5, name: 'Peri-graft Region (PET)', x: 72, y: 58 }
+      ],
+      L: ['graft_infection']
     }
   };
 
@@ -1300,6 +1432,75 @@
       why: 'FDG ขับออกทางไต (ต่างจากกลูโคสปกติที่ไม่ถูกขับในปัสสาวะ) จึงเห็นกระเพาะปัสสาวะสว่างจัดเสมอ',
       pearl: 'อย่าลืมให้ผู้ป่วยปัสสาวะก่อนเข้าเครื่องสแกนเพื่อไม่ให้รังสีในกระเพาะปัสสาวะบังรอยโรคในอุ้งเชิงกราน!',
       next: 'ใช้ตับ (Liver) เป็นจุดอ้างอิงพื้นฐาน (Reference background)'
+    },
+    /* 6b. BRAIN — CEREBRAL BLOOD FLOW */
+    cva_perfusion: {
+      id: 'cva_perfusion', sys: 'brain', name: 'CVA — MCA Territory Perfusion Defect', iconWord: 'CVA',
+      views: ['brain.cbf'], pin: { 'brain.cbf': [70, 42] }, rq: 'stroke HMPAO SPECT',
+      look: 'บริเวณ MCA territory ข้างหนึ่งไม่จับ HMPAO (cold) เป็นรูปลิ่มตามเขตหลอดเลือด เทียบกับซีกตรงข้ามที่ปกติ',
+      why: 'เนื้อสมองที่ขาดเลือดไม่มีเลือดนำ tracer เข้าไป · CBF ใช้ประเมินขอบเขต CVA และความเสียหายก่อน/หลังผ่าตัดสมอง',
+      pearl: 'หนังสือ Frank: CVA ใหม่ ๆ อาจเห็นได้แม้ใน bone scan ธรรมดา เพราะสมองที่เสียหายทำให้ bone agent ผ่าน blood–brain barrier ได้ · Multi-infarct dementia วินิจฉัยด้วย CT/MRI',
+      next: 'CT/MRI brain + stroke work-up (หลอดเลือด, หัวใจ, ปัจจัยเสี่ยง)'
+    },
+    brain_death: {
+      id: 'brain_death', sys: 'brain', name: 'Brain Death — No Intracranial Perfusion', iconWord: 'NO CBF',
+      views: ['brain.cbf'], pin: { 'brain.cbf': [38, 22] }, rq: 'brain death scintigraphy',
+      look: 'ไม่มี tracer ในเนื้อสมองเลย ("empty skull" / light-bulb sign) แต่ scalp และจมูกเข้ม ("hot nose sign")',
+      why: 'ICP สูงเกินความดันเลือดแดง เลือดไม่เข้าหลอดเลือดในกะโหลก จึงถูกเบี่ยงไป external carotid → ใบหน้าและจมูก',
+      pearl: '(เนื้อหาเสริม นอกหนังสือ Frank) ใช้เป็น ancillary test เมื่อ clinical exam/apnoea test ทำไม่ได้ เช่น ได้ barbiturate ขนาดสูง hypothermia หรือบาดเจ็บใบหน้ารุนแรง · EEG ถูกรบกวนจากยาได้แต่ CBF ไม่ถูกรบกวน',
+      next: 'ประกาศ brain death ตามเกณฑ์ของประเทศ แจ้งญาติ และพิจารณาการบริจาคอวัยวะ'
+    },
+
+    /* 8b. BREAST */
+    scintimammo: {
+      id: 'scintimammo', sys: 'onco', name: 'Scintimammography (SestaMIBI)', iconWord: 'MIBI',
+      views: ['onco.slnb'], pin: { 'onco.slnb': [30, 46] }, rq: 'sestamibi breast',
+      look: 'จุดจับ 99mTc-sestaMIBI เข้มเฉพาะที่ในเต้านม (± ต่อมน้ำเหลืองรักแร้) — แปลผลแบบ "all or nothing": ถ้าจับ = tumour',
+      why: 'SestaMIBI เป็น tumour-seeking agent สะสมในไมโทคอนเดรียของเซลล์มะเร็งที่เมแทบอลิซึมสูง',
+      pearl: 'ฉีดที่หลังเท้าเสมอ! ถ้าฉีดที่แขนแล้วรั่ว (extravasation) ต่อมน้ำเหลืองรักแร้จะจับจนดูเหมือนมะเร็งกระจาย · ใช้เป็น second-line เมื่อ mammogram แปลผลยาก (หลังผ่าตัด/ฉายแสง เต้านมแน่นในคนอายุน้อย)',
+      next: 'Mammogram + US + biopsy ยังเป็น first-line เสมอ'
+    },
+
+    /* 9. HEAD & NECK · VASCULAR */
+    neck_unknown_primary: {
+      id: 'neck_unknown_primary', sys: 'hn', name: 'Neck Node with Occult Primary (Base of Tongue)', iconWord: 'PRIMARY',
+      views: ['hn.pet'], pin: { 'hn.pet': [54, 30] }, rq: 'unknown primary head neck PET',
+      look: 'ต่อมน้ำเหลืองคอ level II จับ FDG เข้ม และพบจุดร้อนที่โคนลิ้น/oropharynx ข้างเดียวกัน (primary ที่ส่องกล้องไม่เห็น)',
+      why: 'เซลล์มะเร็ง SCC ใช้กลูโคสสูง PET สแกนทั้งตัวจึงเจอ primary ที่เล็กหรือซ่อนอยู่ใต้เยื่อบุ',
+      pearl: 'ทำ PET ก่อน panendoscopy/biopsy เพื่อไม่ให้การอักเสบจาก biopsy หลอกตา · หนังสือ: PET เจอทั้ง primary ที่ลิ้นและมะเร็งเต้านมที่ไม่คาดคิด',
+      next: 'Targeted biopsy → MDT (chemoradiation/ผ่าตัด) · ส่ง PET/CT ให้ RT planning'
+    },
+    vocal_cord_ca: {
+      id: 'vocal_cord_ca', sys: 'hn', name: 'Unilateral Vocal Cord Carcinoma', iconWord: 'VOCAL',
+      views: ['hn.pet'], pin: { 'hn.pet': [46, 42] }, rq: 'laryngeal carcinoma PET',
+      look: 'FDG จับเข้มที่สายเสียง "ข้างเดียว" ตรงกับสายเสียงที่บวมผิดรูปบน CT (fusion ยืนยันว่าจำกัดอยู่ที่สายเสียงข้างนั้น)',
+      why: 'มะเร็งกล่องเสียงใช้กลูโคสสูง ต่างจากกล้ามเนื้อสายเสียงปกติที่พักอยู่',
+      pearl: 'แยกจาก pitfall: ผู้ป่วยพูดคุยระหว่างรอ → สายเสียงร้อน "สองข้างสมมาตร" · ถ้าเส้นประสาท recurrent laryngeal เป็นอัมพาตข้างหนึ่ง ข้างที่ปกติจะร้อนเพราะทำงานชดเชย!',
+      next: 'Laryngoscopy + biopsy ยืนยัน แล้ววางแผน RT/ผ่าตัด'
+    },
+    neck_lymphoma: {
+      id: 'neck_lymphoma', sys: 'hn', name: 'Cervical Lymphoma (HD/NHL)', iconWord: 'LYMPH',
+      views: ['hn.pet'], pin: { 'hn.pet': [34, 38] }, rq: 'lymphoma neck PET',
+      look: 'ต่อมน้ำเหลืองคอหลายต่อมโตและจับ FDG เข้ม อาจต่อเนื่องลง supraclavicular/mediastinum',
+      why: 'Lymphoma เป็นสาเหตุต่อมน้ำเหลืองคอโตที่พบบ่อยกว่ามะเร็ง head & neck ในหลายกลุ่มอายุ เซลล์แบ่งตัวเร็วจับ FDG สูง',
+      pearl: 'หนังสือ: ตรวจด้วย PET + Ultrasound (US เห็นต่อม low-echo ชัดและนำ biopsy ได้) · PET ใช้ staging ทั้งตัว (เช่น stage IVB)',
+      next: 'US-guided core/excisional biopsy → staging PET/CT → ส่ง haematology'
+    },
+    epiphora_block: {
+      id: 'epiphora_block', sys: 'hn', name: 'Nasolacrimal Duct Obstruction (Epiphora)', iconWord: 'BLOCK',
+      views: ['hn.dacryo'], pin: { 'hn.dacryo': [40, 44] }, rq: 'dacryoscintigraphy',
+      look: 'ข้างที่ตัน tracer ค้างที่ตา/lacrimal sac ไม่ไหลลงโพรงจมูกภายใน 20 นาที ขณะที่ข้างปกติไหลลงถึงจมูก',
+      why: 'ท่อน้ำตาตีบหรือตัน (มักเป็น primary acquired NLDO ในผู้สูงอายุหญิง) น้ำตาจึงล้นออกนอกตา',
+      pearl: 'Dacryocystography อัดสารด้วยแรงดันอาจทำให้ท่อดูเปิดทั้งที่ทำงานไม่ได้ · scintigraphy เป็น physiological test ที่ผู้ป่วยรับได้ดีกว่า',
+      next: 'ส่ง oculoplastic พิจารณา dacryocystorhinostomy (DCR)'
+    },
+    graft_infection: {
+      id: 'graft_infection', sys: 'hn', name: 'Aortic Graft Infection', iconWord: 'GRAFT',
+      views: ['hn.vascular'], pin: { 'hn.vascular': [72, 58] }, rq: 'aortic graft infection PET',
+      look: 'FDG จับเข้มเฉพาะที่รอบ graft ตรงกับ collection บน CT · WBC scan อาจเห็นเพียงจุดจาง ๆ กลางท้อง',
+      why: 'เซลล์อักเสบที่ graft ติดเชื้อใช้กลูโคสสูงและดึงดูด WBC ต่างจาก fibrosis หลังผ่าตัดที่ไม่มีการอักเสบ active',
+      pearl: 'Diagnostic algorithm (Frank): Arteriography → CT/US → HMPAO หรือ PET/CT ในรายสงสัย · หลังผ่าตัดใหม่ ๆ FDG จับรอบ graft แบบจาง ๆ สม่ำเสมอได้ ระวังแปลผลเกิน',
+      next: 'Prolonged IV antibiotics + vascular surgery (มักต้องเอา graft ออกและ revascularise)'
     }
   };
 

@@ -1,6 +1,6 @@
 /* Nukie Art — 100% Original Soft Kawaii-Ida Nuclear Medicine SVG Renderer
  * Supports 3 Color Modes: 'ten' (Soft Kawaii-Ida), 'gamma' (Invert Grayscale Film), 'heat' (SPECT/PET Fire-Rainbow)
- * Includes: Emblem, 8 System Heroes, Scout Insets, 23 Nuclear Views, Paired Anatomy Views, Lesion Overlays & STRUCT_NOTES
+ * Includes: Emblem, 9 System Heroes, Scout Insets, 28 Nuclear Views, Paired Anatomy Views, Lesion Overlays & STRUCT_NOTES
  */
 (function () {
   'use strict';
@@ -140,7 +140,7 @@
     const id = 'nh_' + sysId + '_';
     const colors = {
       bone: '#38bdf8', endo: '#f472b6', cardiac: '#fb7185', lung: '#5eead4',
-      renal: '#34d399', brain: '#a78bfa', gi: '#fb923c', onco: '#fbbf24'
+      renal: '#34d399', brain: '#a78bfa', gi: '#fb923c', onco: '#fbbf24', hn: '#22d3ee'
     };
     const accent = colors[sysId] || '#a78bfa';
     let art = '';
@@ -203,6 +203,15 @@
         <path d="M196,196 L196,262 Q196,288 228,292 L268,292" fill="none" stroke="#fde047" stroke-width="10" stroke-linecap="round"/>
         <circle cx="162" cy="166" r="4.2" fill="#0f172a"/><circle cx="182" cy="166" r="4.2" fill="#0f172a"/>
       </g>`;
+    } else if (sysId === 'hn') {
+      art = `<g filter="url(#${id}Glow)">
+        <path d="M150,130 Q200,96 250,130 Q264,186 240,230 L230,262 L170,262 L160,230 Q136,186 150,130 Z" fill="url(#${id}Sky)" stroke="#fff" stroke-width="2.4"/>
+        <rect x="184" y="262" width="32" height="70" rx="12" fill="url(#${id}Mint)" stroke="#fff" stroke-width="2"/>
+        <path d="M176,176 L182,214 L196,240 M224,176 L218,214 L204,240" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="182" cy="214" r="9" fill="#fde047"/>
+        <path d="M140,350 Q200,330 260,350" fill="none" stroke="#fb7185" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="186" cy="168" r="4.2" fill="#0f172a"/><circle cx="214" cy="168" r="4.2" fill="#0f172a"/>
+      </g>`;
     } else {
       art = `<g filter="url(#${id}Glow)">
         <ellipse cx="200" cy="228" rx="84" ry="112" fill="#17214a" stroke="#fbbf24" stroke-width="2.2"/>
@@ -226,11 +235,11 @@
   function renderScoutInset(v) {
     const tagMap = {
       bone: '99mTc-MDP', endo: 'ENDOCRINE', cardiac: 'MPI / MUGA', lung: 'V/Q · PET',
-      renal: 'DMSA/MAG3', brain: 'DaT · PET', gi: 'HIDA · GI', onco: 'SLNB · PET'
+      renal: 'DMSA/MAG3', brain: 'DaT · PET', gi: 'HIDA · GI', onco: 'SLNB · PET', hn: 'H&N · GRAFT'
     };
     const colMap = {
       bone: '#38bdf8', endo: '#f472b6', cardiac: '#fb7185', lung: '#5eead4',
-      renal: '#34d399', brain: '#a78bfa', gi: '#fb923c', onco: '#fbbf24'
+      renal: '#34d399', brain: '#a78bfa', gi: '#fb923c', onco: '#fbbf24', hn: '#22d3ee'
     };
     const col = colMap[v.sys] || '#a78bfa';
     const tag = tagMap[v.sys] || 'NUC MED';
@@ -610,6 +619,26 @@
         <line x1="50" y1="12" x2="50" y2="88" stroke="${P.cold}" stroke-width="1"/>
         ${idaEyes(50, 24, 2.4, 1.05, P.eyeCol)}
         <text x="50" y="95.5" text-anchor="middle" fill="${P.text}" font-size="2.9" font-weight="800">BRAIN 18F-FDG PET / 99mTc-HMPAO SPECT</text>`;
+    } else if (id === 'brain.cbf') {
+      body = `
+        <!-- Left: Anterior planar head (normal perfusion) -->
+        <ellipse cx="28" cy="40" rx="17" ry="22" fill="${P.body}" stroke="${P.bodyStroke}" stroke-width="0.5" opacity="0.6"/>
+        <ellipse cx="28" cy="36" rx="14" ry="17" fill="${P.organHi}" stroke="${P.stroke}" stroke-width="0.55" opacity="0.88"/>
+        <ellipse cx="28" cy="38" rx="9" ry="11" fill="${P.body}" opacity="0.7"/>
+        <ellipse cx="24" cy="44" rx="2.6" ry="3.6" fill="${P.organMed}" opacity="0.9"/>
+        <ellipse cx="32" cy="44" rx="2.6" ry="3.6" fill="${P.organMed}" opacity="0.9"/>
+        <ellipse cx="28" cy="62" rx="8" ry="3.6" fill="${P.organMed}" opacity="0.75"/>
+        <path d="M24,72 Q28,80 32,72" fill="none" stroke="${P.organDim}" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+        ${idaEyes(28, 28, 2.2, 1.0, P.eyeCol)}
+        <!-- Right: Axial SPECT slice (symmetric MCA territories) -->
+        <ellipse cx="68" cy="46" rx="20" ry="25" fill="${P.organHi}" stroke="${P.stroke}" stroke-width="0.6" opacity="0.88"/>
+        <ellipse cx="68" cy="46" rx="13" ry="17" fill="${P.body}" opacity="0.85"/>
+        <ellipse cx="63" cy="46" rx="3" ry="5" fill="${P.organMed}" opacity="0.9"/>
+        <ellipse cx="73" cy="46" rx="3" ry="5" fill="${P.organMed}" opacity="0.9"/>
+        <line x1="68" y1="22" x2="68" y2="70" stroke="${P.cold}" stroke-width="0.8"/>
+        <text x="28" y="90" text-anchor="middle" fill="${P.text}" font-size="2.7" font-weight="800">ANTERIOR PLANAR</text>
+        <text x="68" y="90" text-anchor="middle" fill="${P.text}" font-size="2.7" font-weight="800">AXIAL SPECT</text>
+`;
     }
 
     /* 7. GI & HEPATOBILIARY */
@@ -679,6 +708,53 @@
         ${drawSkeletonFigure(72, P, { post: false, eyes: false })}
         <text x="28" y="96.5" text-anchor="middle" fill="#fda4af" font-size="2.9" font-weight="800">PRE-CHEMO (ACTIVE)</text>
         <text x="72" y="96.5" text-anchor="middle" fill="#6ee7b7" font-size="2.9" font-weight="800">POST-6 CYCLES (CMR!)</text>`;
+    }
+
+    /* 9. HEAD & NECK · VASCULAR */
+    else if (id === 'hn.pet') {
+      body = `
+        <!-- Coronal MIP head-neck-chest -->
+        <path d="M38,6 Q50,2 62,6 Q66,16 62,24 L58,30 L60,48 Q76,52 82,64 L84,92 L16,92 L18,64 Q24,52 40,48 L42,30 L38,24 Q34,16 38,6 Z" fill="${P.body}" stroke="${P.bodyStroke}" stroke-width="0.5" opacity="0.6"/>
+        <ellipse cx="50" cy="13" rx="9.5" ry="8" fill="${P.organHi}" opacity="0.9"/>
+        ${idaEyes(50, 12, 2.2, 1.0, P.eyeCol)}
+        <!-- Tonsils / oropharynx faint -->
+        <circle cx="46" cy="28" r="1.8" fill="${P.organMed}" opacity="0.7"/><circle cx="54" cy="28" r="1.8" fill="${P.organMed}" opacity="0.7"/>
+        <!-- Larynx -->
+        <rect x="47.5" y="38" width="5" height="7" rx="2" fill="${P.organDim}" stroke="${P.stroke}" stroke-width="0.35" opacity="0.85"/>
+        <!-- Heart & mediastinum -->
+        <ellipse cx="53" cy="72" rx="9" ry="8" fill="${P.organMed}" opacity="0.65"/>
+        <text x="50" y="91.5" text-anchor="middle" fill="${P.text}" font-size="2.8" font-weight="800">18F-FDG PET/CT · HEAD &amp; NECK MIP</text>`;
+    } else if (id === 'hn.dacryo') {
+      body = `
+        <!-- Face outline -->
+        <path d="M18,14 Q50,4 82,14 Q88,50 72,82 Q50,94 28,82 Q12,50 18,14 Z" fill="${P.body}" stroke="${P.bodyStroke}" stroke-width="0.5" opacity="0.55"/>
+        <!-- Eyes with tracer drop -->
+        <ellipse cx="32" cy="26" rx="8" ry="4" fill="${P.organMed}" opacity="0.8"/>
+        <ellipse cx="68" cy="26" rx="8" ry="4" fill="${P.organMed}" opacity="0.8"/>
+        <circle cx="36" cy="27" r="2.2" fill="${P.hot}"/><circle cx="64" cy="27" r="2.2" fill="${P.hot}"/>
+        <!-- Normal bilateral drainage: sac → NLD → nose -->
+        <path d="M38,30 L41,42 L44,62 Q46,72 50,76" fill="none" stroke="${P.hot}" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+        <path d="M62,30 L59,42 L56,62 Q54,72 50,76" fill="none" stroke="${P.hot}" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+        <circle cx="41" cy="42" r="2.6" fill="${P.hot}" stroke="${P.hotCore}" stroke-width="0.4"/>
+        <circle cx="59" cy="42" r="2.6" fill="${P.hot}" stroke="${P.hotCore}" stroke-width="0.4"/>
+        <ellipse cx="50" cy="77" rx="6" ry="3" fill="${P.hot}" opacity="0.85"/>
+        ${idaEyes(50, 52, 2.2, 1.0, P.eyeCol)}
+        <text x="50" y="91.5" text-anchor="middle" fill="${P.text}" font-size="2.8" font-weight="800">NORMAL: BOTH DUCTS DRAIN TO NOSE ≤20 MIN</text>`;
+    } else if (id === 'hn.vascular') {
+      body = `
+        <!-- Left: WBC anterior abdomen -->
+        <path d="M10,16 Q28,12 46,16 L46,88 Q28,92 10,88 Z" fill="${P.body}" stroke="${P.bodyStroke}" stroke-width="0.45" opacity="0.5"/>
+        <path d="M12,26 C14,20 28,20 30,28 C27,38 20,42 12,40 Z" fill="${P.organMed}" opacity="0.8"/>
+        <ellipse cx="38" cy="32" rx="5" ry="7" fill="${P.hot}" opacity="0.9"/>
+        <path d="M28,44 L28,66 M28,66 L22,84 M28,66 L34,84" fill="none" stroke="${P.organDim}" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+        <rect x="18" y="56" width="4" height="22" rx="2" fill="${P.organDim}" opacity="0.6"/><rect x="34" y="56" width="4" height="22" rx="2" fill="${P.organDim}" opacity="0.6"/>
+        ${idaEyes(21, 30, 2.0, 0.9, P.eyeCol)}
+        <!-- Right: FDG coronal -->
+        <path d="M54,16 Q72,12 90,16 L90,88 Q72,92 54,88 Z" fill="${P.body}" stroke="${P.bodyStroke}" stroke-width="0.45" opacity="0.5"/>
+        <path d="M72,40 L72,66 M72,66 L66,84 M72,66 L78,84" fill="none" stroke="${P.organDim}" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+        <ellipse cx="64" cy="34" rx="4.5" ry="5" fill="${P.organMed}" opacity="0.55"/><ellipse cx="80" cy="34" rx="4.5" ry="5" fill="${P.organMed}" opacity="0.55"/>
+        <text x="28" y="96" text-anchor="middle" fill="${P.text}" font-size="2.6" font-weight="800">99mTc-HMPAO WBC</text>
+        <text x="72" y="96" text-anchor="middle" fill="${P.text}" font-size="2.6" font-weight="800">18F-FDG PET</text>`;
     } else {
       /* onco.pitfalls */
       body = `
@@ -708,6 +784,29 @@
     const id = lesion.id;
 
     let art = `<circle cx="${x}" cy="${y}" r="6.5" fill="${hotC}" stroke="${hotRim}" stroke-width="1.3" opacity="0.92"/>`;
+
+    if (id === 'brain_death') {
+      const coldFill = isGamma ? '#f8fafc' : '#050814';
+      art = `<ellipse cx="28" cy="36" rx="14.5" ry="17.5" fill="${coldFill}" stroke="${hotRim}" stroke-width="0.8" stroke-dasharray="2 1.2"/>
+        <ellipse cx="68" cy="46" rx="20.5" ry="25.5" fill="${coldFill}" stroke="${hotRim}" stroke-width="0.8" stroke-dasharray="2 1.2"/>
+        <path d="M24,72 Q28,82 32,72" fill="none" stroke="${hotC}" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="28" cy="74" rx="4" ry="3" fill="${hotC}" stroke="${hotRim}" stroke-width="0.6"/>
+        <text x="28" y="38" text-anchor="middle" fill="${hotRim}" font-size="2.6" font-weight="900">EMPTY SKULL</text>
+        <text x="28" y="82" text-anchor="middle" fill="${hotRim}" font-size="2.4" font-weight="900">HOT NOSE</text>
+        <text x="68" y="48" text-anchor="middle" fill="${hotRim}" font-size="2.6" font-weight="900">NO CBF</text>`;
+    }
+    if (id === 'cva_perfusion') {
+      const coldFill = isGamma ? '#f8fafc' : '#050814';
+      art = `<path d="M68,24 A20,25 0 0 1 88,46 L72,46 Z" fill="${coldFill}" stroke="${hotRim}" stroke-width="0.8" stroke-dasharray="2 1.2"/>
+        <text x="80" y="40" text-anchor="middle" fill="${hotRim}" font-size="2.4" font-weight="900">MCA</text>`;
+    }
+    if (id === 'epiphora_block') {
+      const coldFill = isGamma ? '#f8fafc' : '#050814';
+      art = `<path d="M38,30 L41,42 L44,62 Q46,72 50,76" fill="none" stroke="${coldFill}" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="41" cy="42" r="4.2" fill="${hotC}" stroke="${hotRim}" stroke-width="1"/>
+        <circle cx="36" cy="27" r="3.2" fill="${hotC}" stroke="${hotRim}" stroke-width="0.8"/>
+        <text x="30" y="52" text-anchor="middle" fill="${hotRim}" font-size="2.5" font-weight="900">STUCK AT SAC</text>`;
+    }
 
     if (id === 'bone_mets') {
       const pts = [[72,26],[72,34],[72,41],[67,30],[77,38],[68,49],[76,51],[28,32],[25,49]];
@@ -841,6 +940,12 @@
         <ellipse cx="36" cy="52" rx="6" ry="4" fill="#090c12" stroke="#cbd5e1" stroke-width="0.7"/>
         <circle cx="36" cy="52" r="2" fill="#f8fafc"/>
         <text x="50" y="91" text-anchor="middle" fill="#94a3b8" font-size="3" font-weight="700">US/CT: STONE / FLUID (ACTIVE LEAK?)</text>`;
+    } else if (sys === 'hn') {
+      art = `<ellipse cx="50" cy="46" rx="36" ry="34" fill="#1e2430" stroke="#64748b" stroke-width="0.6"/>
+        <rect x="44" y="30" width="12" height="30" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>
+        <ellipse cx="32" cy="44" rx="6" ry="5" fill="#64748b" stroke="#cbd5e1" stroke-width="0.6"/>
+        <path d="M47,40 Q50,46 53,40" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="50" y="91" text-anchor="middle" fill="#94a3b8" font-size="3" font-weight="700">CT/US: SIZE ONLY (ACTIVE? WHERE IS PRIMARY?)</text>`;
     } else {
       art = `<ellipse cx="50" cy="48" rx="40" ry="34" fill="#1e2430" stroke="#64748b" stroke-width="0.6"/>
         <ellipse cx="50" cy="46" rx="14" ry="12" fill="#64748b" stroke="#cbd5e1" stroke-width="0.7"/>

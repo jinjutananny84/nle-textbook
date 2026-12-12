@@ -30,6 +30,11 @@
     renal: '<path d="M8.5 6c-2.5 0-4 2.5-3.5 5.5.4 2.5 1.8 4 3.5 4 1.3 0 2-1.2 1-2.5-.6-.8-.6-1.5 0-2.3 1-1.2.3-4.7-1-4.7ZM15.5 6c2.5 0 4 2.5 3.5 5.5-.4 2.5-1.8 4-3.5 4-1.3 0-2-1.2-1-2.5.6-.8.6-1.5 0-2.3-1-1.2-.3-4.7 1-4.7Z"/>',
     brain: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M8 8.5c1.5 1 1.5 3 0 4M16 8.5c-1.5 1-1.5 3 0 4"/>',
     gi: '<path d="M7 6c0-1.5 2-2.5 5-2.5s5 1 5 2.5-2 2.5-5 2.5-5 1.2-5 3 2 3 5 3 5 1.2 5 3-2 2.5-5 2.5-5-1-5-2.5"/>',
+    hn: '<path d="M8 4.5c-2.5 1-3.5 4-3 7 .4 2.6 2 4 3.5 4.5V20h7v-4c1.5-.5 3.1-1.9 3.5-4.5.5-3-.5-6-3-7"/><path d="M9.5 10h.01M14.5 10h.01M10 13.5h4"/>',
+    cases: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 14.5h4.5"/><path d="m14.5 17 1.3 1.3 2.7-2.8"/>',
+    guide: '<path d="M4 6.5h9M4 12h6M4 17.5h9"/><circle cx="16.5" cy="12" r="3.5"/><path d="m19 14.5 2 2"/>',
+    ext: '<path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     onco: '<circle cx="12" cy="12" r="3"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="19" r="2"/><path d="M7.5 8.5 10 10.5M16.5 8.5 14 10.5M12 15v2"/>'
   };
   function ic(name, size) {
@@ -84,6 +89,7 @@
     const pins = isBack
       ? [
           { sys: 'brain', x: 230, y: 120, lx: 356, ly: 108 },
+          { sys: 'hn', x: 230, y: 158, lx: 96, ly: 160 },
           { sys: 'lung', x: 204, y: 242, lx: 96, ly: 236 },
           { sys: 'bone', x: 230, y: 274, lx: 360, ly: 256 },
           { sys: 'renal', x: 252, y: 330, lx: 360, ly: 338 },
@@ -92,6 +98,7 @@
       : [
           { sys: 'brain', x: 230, y: 118, lx: 356, ly: 108 },
           { sys: 'endo', x: 230, y: 170, lx: 98, ly: 164 },
+          { sys: 'hn', x: 222, y: 148, lx: 98, ly: 124 },
           { sys: 'lung', x: 196, y: 240, lx: 94, ly: 232 },
           { sys: 'cardiac', x: 246, y: 254, lx: 362, ly: 242 },
           { sys: 'gi', x: 214, y: 312, lx: 94, ly: 312 },
@@ -248,8 +255,28 @@
     D.SYSTEMS.forEach(s => { sysById[s.id] = s; });
 
     const persistKey = (ctx && ctx.persistKey) || 'nukie-preview-v1';
+    const C = window.NUKIE_CASES || { CASES: [], ORDER_GUIDE: [], PATIENT_TALK: [], REAL: {} };
+    const caseById = {};
+    C.CASES.forEach(c => { caseById[c.id] = c; });
+    const casesByLesion = {};
+    C.CASES.forEach(c => { (casesByLesion[c.lesion] = casesByLesion[c.lesion] || []).push(c); });
+    /* caseAns[caseId] = [chosenOptIdx per step] — first pick is locked & scored */
+    const caseKey = persistKey + '-cases';
+    let caseAns = {};
+    try { caseAns = JSON.parse(localStorage.getItem(caseKey) || '{}') || {}; } catch (_) { caseAns = {}; }
+    function saveCases() { try { localStorage.setItem(caseKey, JSON.stringify(caseAns)); } catch (_) {} }
+    function caseScore(c) {
+      const a = caseAns[c.id] || [];
+      let ok = 0, done = 0;
+      c.steps.forEach((st, i) => { if (a[i] != null) { done++; if (st.opts[a[i]] && st.opts[a[i]].ok) ok++; } });
+      return { ok, done, total: c.steps.length, complete: done === c.steps.length };
+    }
     const state = {
-      tab: 'home',            // home | viewer | basics | therapy
+      tab: 'home',            // home | viewer | cases | guide | basics | therapy
+      caseId: null,
+      caseSys: 'all',
+      guideSys: 'all',
+      guideQ: '',
       homeMode: 'gallery',    // gallery | bodymap
       scanMode: 'ten',        // ten | gamma | heat
       compareMode: false,     // Anatomy vs Physiology side-by-side
@@ -275,7 +302,7 @@
     try {
       const sv = JSON.parse(localStorage.getItem(persistKey) || 'null');
       if (sv && typeof sv === 'object') {
-        ['tab', 'scanMode', 'sys', 'region', 'viewId'].forEach(k => {
+        ['tab', 'scanMode', 'sys', 'region', 'viewId', 'caseId'].forEach(k => {
           if (typeof sv[k] === 'string') state[k] = sv[k];
         });
       }
@@ -285,7 +312,7 @@
       try {
         localStorage.setItem(persistKey, JSON.stringify({
           tab: state.tab, scanMode: state.scanMode, sys: state.sys,
-          region: state.region, viewId: state.viewId
+          region: state.region, viewId: state.viewId, caseId: state.caseId
         }));
       } catch (_) {}
     }
@@ -308,6 +335,8 @@
 
     function applyFocus(focus) {
       if (!focus) return;
+      if (focus === 'cases' || focus === 'guide') { state.tab = focus; return; }
+      if (caseById[focus]) { state.tab = 'cases'; state.caseId = focus; return; }
       if (D.LESIONS[focus]) {
         const l = D.LESIONS[focus];
         const vid = l.views[0];
@@ -377,7 +406,7 @@
       const modeBar = `
         <div class="nk-stage-bar" style="padding-top:12px;margin-bottom:4px">
           <div class="nk-seg">
-            <button type="button" class="nk-btn ${state.homeMode === 'gallery' ? 'is-violet' : ''}" data-home-mode="gallery">8 ระบบสไตล์ TEN (Illustrated Atlas)</button>
+            <button type="button" class="nk-btn ${state.homeMode === 'gallery' ? 'is-violet' : ''}" data-home-mode="gallery">${D.SYSTEMS.length} ระบบสไตล์ TEN (Illustrated Atlas)</button>
             <button type="button" class="nk-btn ${state.homeMode === 'bodymap' ? 'is-violet' : ''}" data-home-mode="bodymap">Nukie Tracer Body Map (แผนที่ทั้งตัว)</button>
           </div>
           <span style="font-size:11.5px;color:#94a3b8">คลิกภาพระบบใดก็ได้เพื่อเปิด Scan Viewer · สลับ 3 โหมดสี &amp; เทียบ Anatomy vs Physiology</span>
@@ -418,7 +447,7 @@
             ${renderHomeBodySvg(state, D)}
           </div>
           <div>
-            <div style="font-size:12.5px;font-weight:700;color:#ede9fe;margin-bottom:10px">เลือกระบบเพื่อเปิด Nuclear Med Viewer (8 ระบบ · ${totalViews} Studies · ${totalLesions} Patterns)</div>
+            <div style="font-size:12.5px;font-weight:700;color:#ede9fe;margin-bottom:10px">เลือกระบบเพื่อเปิด Nuclear Med Viewer (${D.SYSTEMS.length} ระบบ · ${totalViews} Studies · ${totalLesions} Patterns)</div>
             <div class="nk-sys-cards">
               ${D.SYSTEMS.map(s => {
                 const vCnt = s.regions.reduce((a, r) => a + r.views.length, 0);
@@ -622,6 +651,8 @@
               <div class="nk-les-kv-row" style="--kv-c:#fbbf24"><div class="nk-les-kv-k">EXAM PEARL / DDX</div><div>${esc(activeLesion.pearl)}</div></div>
               <div class="nk-les-kv-row" style="--kv-c:#34d399"><div class="nk-les-kv-k">NEXT MANAGEMENT / IMAGING</div><div>${esc(activeLesion.next)}</div></div>
             </div>
+            ${casesByLesion[activeLesion.id] ? `<div class="nk-case-actions" style="margin-top:8px">${casesByLesion[activeLesion.id].map(c => `<button type="button" class="nk-btn is-emerald" data-case-id="${esc(c.id)}">${ic('cases', 13)} ฝึกเคส: ${esc(c.title)}</button>`).join('')}</div>` : ''}
+            ${realFilmHtml(activeLesion, true)}
           </div>`;
       }
 
@@ -700,6 +731,227 @@
     }
 
     /* BASICS LAB & PHYSICS TAB */
+
+    /* ---------- REAL FILM: links to real cases + owner-uploaded images ---------- */
+    function realQuery(l) {
+      return l.rq || String(l.name || '').replace(/\(.*?\)/g, '').replace(/[—·].*$/, '').trim();
+    }
+    function realFilmHtml(l, compact) {
+      if (!l) return '';
+      const q = encodeURIComponent(realQuery(l));
+      const imgs = (C.REAL && C.REAL[l.id]) || [];
+      const figs = imgs.map(im => `<figure class="nk-real-fig">
+          <img src="${esc(im.src)}" alt="${esc(l.name)}" loading="lazy"/>
+          <figcaption>${esc(im.note || '')}${im.note ? ' · ' : ''}${esc(im.credit || '')}</figcaption>
+        </figure>`).join('');
+      return `<div class="nk-real ${compact ? 'is-compact' : ''}">
+        <div class="nk-real-hd">${ic('scan', 13)} ภาพสแกนจริง <span>${imgs.length ? imgs.length + ' ภาพในเครื่อง' : 'ยังไม่มีภาพอัป · ดูจากแหล่งเปิด'}</span></div>
+        ${figs ? `<div class="nk-real-grid">${figs}</div>` : ''}
+        <div class="nk-real-links">
+          <a class="nk-btn is-sky" href="https://radiopaedia.org/search?lang=us&scope=cases&q=${q}" target="_blank" rel="noopener">${ic('ext', 12)} Radiopaedia cases</a>
+          <a class="nk-btn" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=${q}" target="_blank" rel="noopener">${ic('ext', 12)} Wikimedia Commons</a>
+        </div>
+      </div>`;
+    }
+
+    /* ---------- CASE LAB ---------- */
+    /* Stable per-case shuffle so the correct answer is not always option A */
+    function optOrder(caseId, stepIdx, n) {
+      const seed = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+      return Array.from({ length: n }, (_, i) => i).sort((a, b) => seed(caseId + ':' + stepIdx + ':' + a) - seed(caseId + ':' + stepIdx + ':' + b));
+    }
+    const STEP_LBL = { order: 'เลือกส่งตรวจ', read: 'อ่านภาพ', manage: 'Management' };
+    function caseScanSvg(c, withLesion) {
+      const v = D.VIEWS[c.view];
+      const l = D.LESIONS[c.lesion];
+      if (!v) return '';
+      const modeCls = state.scanMode === 'gamma' ? 'mode-gamma' : (state.scanMode === 'heat' ? 'mode-heat' : '');
+      return `<div class="nk-film-canvas-wrap nk-case-film ${modeCls}">
+        <div class="nk-corner-badge">${esc(v.modRaw)} · ${esc(v.plane)}</div>
+        <svg class="nk-film-svg" viewBox="0 0 100 100">
+          ${A.renderViewScan(v, state.scanMode)}
+          ${withLesion && l ? A.renderLesionOverlay(l, v, state.scanMode) : ''}
+        </svg>
+      </div>`;
+    }
+    function renderCasesHtml() {
+      const list = C.CASES.filter(c => state.caseSys === 'all' || c.sys === state.caseSys);
+      let cur = caseById[state.caseId];
+      if (!cur) { cur = list[0] || C.CASES[0]; state.caseId = cur ? cur.id : null; }
+      const totals = C.CASES.reduce((a, c) => { const sc = caseScore(c); a.done += sc.complete ? 1 : 0; a.ok += sc.ok; a.all += sc.total; return a; }, { done: 0, ok: 0, all: 0 });
+      const sysIds = [...new Set(C.CASES.map(c => c.sys))];
+
+      const listHtml = list.map(c => {
+        const sc = caseScore(c);
+        const sm = sysById[c.sys] || {};
+        return `<button type="button" class="nk-case-tile ${cur && cur.id === c.id ? 'is-sel' : ''}" style="--sys-c:${sm.color || '#a78bfa'}" data-case-id="${esc(c.id)}">
+          <span class="nk-case-tile-ic">${ic(c.sys, 15)}</span>
+          <span class="nk-case-tile-txt">
+            <span class="nk-case-tile-name">${esc(c.title)}</span>
+            <span class="nk-case-tile-sub">${esc(sm.label || c.sys)} · ${'●'.repeat(c.level)}${'○'.repeat(3 - c.level)}</span>
+          </span>
+          <span class="nk-case-tile-sc ${sc.complete ? (sc.ok === sc.total ? 'is-perfect' : 'is-done') : ''}">${sc.complete ? sc.ok + '/' + sc.total : (sc.done ? '…' : '')}</span>
+        </button>`;
+      }).join('');
+
+      let playerHtml = '<p style="padding:16px;color:#94a3b8">ยังไม่มีเคส</p>';
+      if (cur) {
+        const sm = sysById[cur.sys] || {};
+        const ans = caseAns[cur.id] || [];
+        let stepIdx = cur.steps.findIndex((_, i) => ans[i] == null);
+        const finished = stepIdx === -1;
+        const sc = caseScore(cur);
+        const showScan = finished || cur.steps.slice(0, stepIdx + 1).some(st => st.kind !== 'order');
+        const lesionShown = finished || cur.steps.slice(0, stepIdx).some(st => st.kind === 'read');
+
+        const progress = cur.steps.map((st, i) => {
+          const a = ans[i];
+          const cls = a == null ? (i === stepIdx ? 'is-now' : '') : (st.opts[a].ok ? 'is-ok' : 'is-bad');
+          return `<span class="nk-case-step ${cls}">${i + 1}. ${STEP_LBL[st.kind] || st.kind}</span>`;
+        }).join('') + `<span class="nk-case-step ${finished ? 'is-now' : ''}">${cur.steps.length + 1}. สรุป &amp; บอกคนไข้</span>`;
+
+        const answered = cur.steps.map((st, i) => {
+          if (ans[i] == null) return '';
+          const pick = st.opts[ans[i]];
+          const right = st.opts.find(o => o.ok);
+          return `<div class="nk-case-done ${pick.ok ? 'is-ok' : 'is-bad'}">
+            <div class="nk-case-done-q">${i + 1}. ${esc(st.q)}</div>
+            <div class="nk-case-done-a">${pick.ok ? ic('check', 13) : '✕'} ${esc(pick.t)}</div>
+            <div class="nk-case-done-fb">${esc(pick.fb)}</div>
+            ${pick.ok ? '' : `<div class="nk-case-done-right">เฉลย: <strong>${esc(right.t)}</strong> — ${esc(right.fb)}</div>`}
+          </div>`;
+        }).join('');
+
+        let nowHtml = '';
+        if (!finished) {
+          const st = cur.steps[stepIdx];
+          nowHtml = `<div class="nk-case-q">
+            <div class="nk-case-q-k">ขั้นที่ ${stepIdx + 1} · ${STEP_LBL[st.kind] || ''}</div>
+            <div class="nk-case-q-t">${esc(st.q)}</div>
+            <div class="nk-case-opts">
+              ${optOrder(cur.id, stepIdx, st.opts.length).map((oi, pos) => `<button type="button" class="nk-case-opt" data-case-pick="${stepIdx},${oi}"><span class="nk-case-opt-k">${'ABCDEF'[pos]}</span><span>${esc(st.opts[oi].t)}</span></button>`).join('')}
+            </div>
+          </div>`;
+        } else {
+          const l = D.LESIONS[cur.lesion];
+          const nextCase = list[(list.findIndex(c => c.id === cur.id) + 1) % list.length];
+          nowHtml = `<div class="nk-case-sum">
+            <div class="nk-case-sum-score">${sc.ok}/${sc.total} <span>${sc.ok === sc.total ? 'ตัดสินใจถูกทุกขั้น' : 'ทบทวนข้อที่พลาดด้านบน'}</span></div>
+            <div class="nk-les-kv">
+              <div class="nk-les-kv-row" style="--kv-c:#fbbf24"><div class="nk-les-kv-k">TAKE-HOME</div><div>${esc(cur.takeaway)}</div></div>
+              <div class="nk-les-kv-row" style="--kv-c:#34d399"><div class="nk-les-kv-k">อธิบายคนไข้ / การเตรียมตัว</div><div>${esc(cur.tell)}</div></div>
+              ${l ? `<div class="nk-les-kv-row" style="--kv-c:#fb7185"><div class="nk-les-kv-k">SCAN PATTERN · ${esc(l.name)}</div><div>${esc(l.look)}</div></div>` : ''}
+            </div>
+            ${realFilmHtml(l, true)}
+            <div class="nk-case-actions">
+              <button type="button" class="nk-btn is-violet" data-case-viewer="${esc(cur.lesion)}">${ic('scan', 13)} เปิดใน Scan Viewer</button>
+              <button type="button" class="nk-btn" data-case-reset="${esc(cur.id)}">ทำเคสนี้ใหม่</button>
+              ${nextCase && nextCase.id !== cur.id ? `<button type="button" class="nk-btn is-emerald" data-case-id="${esc(nextCase.id)}">เคสถัดไป →</button>` : ''}
+            </div>
+          </div>`;
+        }
+
+        playerHtml = `
+          <div class="nk-case-hd" style="--sys-c:${sm.color || '#a78bfa'}">
+            <div class="nk-case-hd-ic">${ic(cur.sys, 18)}</div>
+            <div style="flex:1;min-width:0">
+              <div class="nk-case-title">${esc(cur.title)}</div>
+              <div class="nk-case-meta">${esc(sm.label || '')} · อ้างอิง Frank ${esc(cur.ref)}${cur.supplement ? ' · <span class="nk-supp">เนื้อหาเสริม</span>' : ''}</div>
+            </div>
+          </div>
+          <div class="nk-case-steps">${progress}</div>
+          <div class="nk-case-vig">${esc(cur.vignette)}</div>
+          <div class="nk-case-facts">${(cur.facts || []).map(f => `<span>${esc(f)}</span>`).join('')}</div>
+          <div class="nk-case-body ${showScan ? 'has-scan' : ''}">
+            <div class="nk-case-flow">${answered}${nowHtml}</div>
+            ${showScan ? `<div class="nk-case-scan">
+                ${caseScanSvg(cur, lesionShown)}
+                <div class="nk-seg" role="group" aria-label="Scan Color Mode" style="margin-top:6px">
+                  <button type="button" class="nk-btn ${state.scanMode === 'ten' ? 'is-violet' : ''}" data-scan-mode="ten">TEN</button>
+                  <button type="button" class="nk-btn ${state.scanMode === 'gamma' ? 'is-sky' : ''}" data-scan-mode="gamma">Gamma Film</button>
+                  <button type="button" class="nk-btn ${state.scanMode === 'heat' ? 'is-fire' : ''}" data-scan-mode="heat">Heatmap</button>
+                </div>
+                ${!lesionShown ? '<div class="nk-case-hint">อ่านภาพเองก่อน แล้วค่อยเลือกคำตอบ</div>' : ''}
+              </div>` : ''}
+          </div>`;
+      }
+
+      return `
+        <div class="nk-case-top">
+          <div class="nk-case-top-txt"><strong>Case Lab</strong> · เคสคนไข้จริงตามหนังสือ: อาการ → ส่งตรวจ → อ่านภาพ → ตัดสินใจรักษา → อธิบายคนไข้</div>
+          <div class="nk-case-top-sc">ทำครบ <strong>${totals.done}/${C.CASES.length}</strong> เคส · ถูก <strong>${totals.ok}/${totals.all}</strong> ขั้น
+            ${totals.done ? '<button type="button" class="nk-btn" id="nkCaseResetAll" style="margin-left:6px">ล้างคะแนน</button>' : ''}</div>
+        </div>
+        <div class="nk-picker-row" style="margin-bottom:10px">
+          <button type="button" class="nk-chip ${state.caseSys === 'all' ? 'active' : ''}" data-case-sys="all">ทุกระบบ (${C.CASES.length})</button>
+          ${sysIds.map(id => `<button type="button" class="nk-chip ${state.caseSys === id ? 'active' : ''}" data-case-sys="${esc(id)}">${esc((sysById[id] || {}).label || id)} (${C.CASES.filter(c => c.sys === id).length})</button>`).join('')}
+        </div>
+        <div class="nk-case-grid">
+          <div class="nk-case-list">${listHtml}</div>
+          <div class="nk-panel-card nk-case-player">${playerHtml}</div>
+        </div>`;
+    }
+
+    /* ---------- ORDER GUIDE: ส่งตรวจอะไรดี? ---------- */
+    function guideRowsHtml() {
+      const q = state.guideQ.trim().toLowerCase();
+      const short = q && q.length <= 3 && /^[a-z0-9]+$/.test(q) ? new RegExp('(^|[^a-z0-9])' + q + '($|[^a-z0-9])') : null;
+      const rows = C.ORDER_GUIDE.filter(g => {
+        if (state.guideSys !== 'all' && g.sys !== state.guideSys) return false;
+        if (!q) return true;
+        const hay = (g.q + ' ' + g.test + ' ' + g.tracer + ' ' + g.first).toLowerCase();
+        return short ? short.test(hay) : hay.includes(q);
+      });
+      if (!rows.length) return '<div style="padding:12px;color:#94a3b8;font-size:12px">ไม่พบคำถามที่ตรงกัน ลองพิมพ์อาการหรือชื่อโรค</div>';
+      return rows.map(g => {
+        const sm = sysById[g.sys] || {};
+        const noNm = g.tracer === '—';
+        const cs = g.go && casesByLesion[g.go] ? casesByLesion[g.go][0] : null;
+        return `<div class="nk-guide-row ${noNm ? 'is-nonm' : ''}" style="--sys-c:${sm.color || '#a78bfa'}">
+          <div class="nk-guide-q">${ic(g.sys, 13)} ${esc(g.q)}</div>
+          <div class="nk-guide-test">${noNm ? '✕ ' : '→ '}${esc(g.test)}</div>
+          <div class="nk-guide-kv"><span>Tracer</span>${esc(g.tracer)}</div>
+          <div class="nk-guide-kv"><span>ทำอะไรก่อน/ร่วม</span>${esc(g.first)}</div>
+          <div class="nk-guide-kv"><span>เตรียมผู้ป่วย</span>${esc(g.prep)}</div>
+          ${g.go || cs ? `<div class="nk-guide-actions">
+            ${g.go ? `<button type="button" class="nk-btn is-violet" data-guide-go="${esc(g.go)}">${ic('scan', 12)} ดูภาพ pattern</button>` : ''}
+            ${cs ? `<button type="button" class="nk-btn is-emerald" data-case-id="${esc(cs.id)}">${ic('cases', 12)} ฝึกเคส</button>` : ''}
+          </div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    function renderGuideHtml() {
+      const sysIds = [...new Set(C.ORDER_GUIDE.map(g => g.sys))];
+      return `
+        <div class="nk-case-top">
+          <div class="nk-case-top-txt"><strong>ส่งตรวจอะไรดี?</strong> · เริ่มจากคำถามทางคลินิก ได้ชื่อการตรวจ tracer สิ่งที่ควรทำก่อน และการเตรียมผู้ป่วย (✕ = หนังสือบอกว่า NM ไม่มีบทบาท)</div>
+        </div>
+        <div class="nk-guide-tools">
+          <div class="nk-search-box" style="flex:1;min-width:220px;max-width:none">
+            <span class="nk-search-ic">${ic('search', 13)}</span>
+            <input type="text" class="nk-search-input" id="nkGuideInput" placeholder="พิมพ์อาการ/โรค เช่น PE, ไทรอยด์, ถ่ายเป็นเลือด…" value="${esc(state.guideQ)}" autocomplete="off"/>
+          </div>
+        </div>
+        <div class="nk-picker-row" style="margin:8px 0 10px">
+          <button type="button" class="nk-chip ${state.guideSys === 'all' ? 'active' : ''}" data-guide-sys="all">ทั้งหมด (${C.ORDER_GUIDE.length})</button>
+          ${sysIds.map(id => `<button type="button" class="nk-chip ${state.guideSys === id ? 'active' : ''}" data-guide-sys="${esc(id)}">${esc((sysById[id] || {}).label || id)}</button>`).join('')}
+        </div>
+        <div class="nk-guide-grid">
+          <div class="nk-guide-list" id="nkGuideList">${guideRowsHtml()}</div>
+          <div class="nk-panel-card nk-guide-side">
+            <div class="nk-panel-hd"><span style="color:#6ee7b7">อธิบายคนไข้ก่อนตรวจ (Frank p154–155)</span></div>
+            <ul class="nk-guide-talk">${C.PATIENT_TALK.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            <div class="nk-panel-hd" style="margin-top:10px"><span style="color:#fda4af">ก่อนฉีดทุกครั้ง</span></div>
+            <ul class="nk-guide-talk">
+              <li>ตรวจชื่อผู้ป่วย ชนิดสาร และวัด activity ใน dose calibrator แล้วบันทึก</li>
+              <li>หญิงวัยเจริญพันธุ์: ถามโอกาสตั้งครรภ์ทุกราย (ยกเว้น V/Q ใน PE ที่ทำได้)</li>
+              <li>ให้นมบุตร: บางสาร (เช่น 99mTcO4⁻, 131I) ต้องงดให้นมชั่วคราวหรือถาวร</li>
+              <li>CT iodine contrast ล่าสุด? บล็อกการจับ iodine ของไทรอยด์ได้นาน</li>
+            </ul>
+          </div>
+        </div>`;
+    }
+
     function renderBasicsHtml() {
       const B = D.BASICS;
       const tp = Math.max(0.5, Number(state.hlPhys) || 6);
@@ -897,6 +1149,8 @@
       if (state.tab === 'home') mainHtml = renderHomeHtml();
       else if (state.tab === 'basics') mainHtml = renderBasicsHtml();
       else if (state.tab === 'therapy') mainHtml = renderTherapyHtml();
+      else if (state.tab === 'cases') mainHtml = renderCasesHtml();
+      else if (state.tab === 'guide') mainHtml = renderGuideHtml();
       else mainHtml = renderViewerHtml(curSys);
 
       container.innerHTML = `
@@ -910,12 +1164,14 @@
                     <h1 class="nk-title">NUKIE <span style="font-weight:600;color:#c4b5fd;font-size:0.9rem">(นูคกี้)</span></h1>
                     <span class="nk-badge">Nuclear Medicine Atlas · ${D.SYSTEMS.length} ระบบ · ${totalViews} studies · ${totalLesions} patterns</span>
                   </div>
-                  <p class="nk-sub">คู่แฝดของ Raydie ด้านเวชศาสตร์นิวเคลียร์ · สลับ 3 โหมดสีสแกน (TEN ⇄ Gamma Film ⇄ Heatmap) และเทียบ Anatomy vs Physiology</p>
+                  <p class="nk-sub">คู่แฝดของ Raydie ด้านเวชศาสตร์นิวเคลียร์ · เห็นภาพ → เข้าใจ → ตัดสินใจรักษาได้จริง · ${C.CASES.length} เคสคนไข้ · ${C.ORDER_GUIDE.length} คำถามส่งตรวจ</p>
                 </div>
               </div>
               <div class="nk-nav-tabs">
                 <button type="button" class="nk-tab-btn ${state.tab === 'home' ? 'active' : ''}" data-tab="home">${ic('home')} Body Map</button>
                 <button type="button" class="nk-tab-btn ${state.tab === 'viewer' ? 'active' : ''}" data-tab="viewer">${ic('scan')} Scan Viewer</button>
+                <button type="button" class="nk-tab-btn ${state.tab === 'cases' ? 'active' : ''}" data-tab="cases">${ic('cases')} Case Lab</button>
+                <button type="button" class="nk-tab-btn ${state.tab === 'guide' ? 'active' : ''}" data-tab="guide">${ic('guide')} ส่งตรวจอะไรดี?</button>
                 <button type="button" class="nk-tab-btn ${state.tab === 'basics' ? 'active' : ''}" data-tab="basics">${ic('basics')} Basics Lab</button>
                 <button type="button" class="nk-tab-btn ${state.tab === 'therapy' ? 'active' : ''}" data-tab="therapy">${ic('therapy')} Therapy</button>
               </div>
@@ -941,6 +1197,15 @@
         </div>`;
 
       bindEvents();
+    }
+
+    function bindGuideRows(root) {
+      root.querySelectorAll('[data-case-id]').forEach(b => {
+        b.addEventListener('click', () => { state.tab = 'cases'; state.caseId = b.dataset.caseId; saveState(); render(); });
+      });
+      root.querySelectorAll('[data-guide-go]').forEach(b => {
+        b.addEventListener('click', () => { applyFocus(b.dataset.guideGo); saveState(); render(); });
+      });
     }
 
     function bindEvents() {
@@ -1112,6 +1377,50 @@
           render();
         });
       });
+
+      // Case Lab
+      container.querySelectorAll('[data-case-id]').forEach(b => {
+        b.addEventListener('click', () => { state.tab = 'cases'; state.caseId = b.dataset.caseId; saveState(); render(); container.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      });
+      container.querySelectorAll('[data-case-sys]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.caseSys = b.dataset.caseSys;
+          const first = C.CASES.find(c => state.caseSys === 'all' || c.sys === state.caseSys);
+          if (first && !(caseById[state.caseId] && (state.caseSys === 'all' || caseById[state.caseId].sys === state.caseSys))) state.caseId = first.id;
+          render();
+        });
+      });
+      container.querySelectorAll('[data-case-pick]').forEach(b => {
+        b.addEventListener('click', () => {
+          const [si, oi] = b.dataset.casePick.split(',').map(Number);
+          const a = caseAns[state.caseId] || (caseAns[state.caseId] = []);
+          if (a[si] != null) return;
+          a[si] = oi;
+          saveCases();
+          render();
+        });
+      });
+      container.querySelectorAll('[data-case-reset]').forEach(b => {
+        b.addEventListener('click', () => { delete caseAns[b.dataset.caseReset]; saveCases(); render(); });
+      });
+      const resetAll = container.querySelector('#nkCaseResetAll');
+      if (resetAll) resetAll.addEventListener('click', () => { caseAns = {}; saveCases(); render(); });
+      container.querySelectorAll('[data-case-viewer],[data-guide-go]').forEach(b => {
+        b.addEventListener('click', () => { applyFocus(b.dataset.caseViewer || b.dataset.guideGo); saveState(); render(); container.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      });
+
+      // Order Guide
+      container.querySelectorAll('[data-guide-sys]').forEach(b => {
+        b.addEventListener('click', () => { state.guideSys = b.dataset.guideSys; render(); });
+      });
+      const gInp = container.querySelector('#nkGuideInput');
+      if (gInp) {
+        gInp.addEventListener('input', () => {
+          state.guideQ = gInp.value;
+          const listEl = container.querySelector('#nkGuideList');
+          if (listEl) { listEl.innerHTML = guideRowsHtml(); bindGuideRows(listEl); }
+        });
+      }
 
       // Basics Lab Half-Life Calculator Events
       container.querySelectorAll('[data-hl-preset]').forEach(b => {
