@@ -3567,7 +3567,7 @@
     const gKey = (S.geminiKey || '').trim();
     const gMask = gKey ? `${gKey.slice(0, 6)}••••${gKey.slice(-4)}` : '';
     const curUi = uiStyle();
-    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v249</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
+    view.innerHTML = `<div class="hero"><h1>☁️ Sync &amp; App <small style="font-size:.5em;opacity:.65">v250</small></h1><p>ซิงค์ข้อมูลข้ามเครื่องด้วย Google และติดตั้งเป็นแอปไว้อ่านแบบออฟไลน์</p></div>
       <div class="panel"><h3>🎨 ธีมหน้าตาเว็บ (สลับได้ทันทีตลอดเวลา)</h3>
         <p class="muted">ลองสลับได้ระหว่าง <b>Monument Valley</b> (สถาปัตยกรรมไอโซเมตริก + หอคอยโปรเกรสแถบซ้าย) กับ <b>Pixel Classic</b> (น้องหมอพิกเซล+ภูเขาเมฆ v60) โดยข้อมูลการอ่านไม่หาย</p>
         <div class="style-pick">
@@ -6213,9 +6213,9 @@
     },
     {
       key: 'nukie',
-      title: 'Nukie (นูคกี้) — Interactive Nuclear Medicine Atlas ครบ 8 ระบบ (คู่แฝดของ Raydie)',
+      title: 'Nukie (นูคกี้) — Nuclear Medicine Atlas 9 ระบบ + Case Lab 24 เคส + ส่งตรวจอะไรดี? (คู่แฝดของ Raydie)',
       area: 'เมนู Nukie (#/nukie) บน Topbar, Sidebar และแผงเปิดครึ่งหน้า Study Side Panel (เฉพาะเจ้าของ ยังไม่ Publish)',
-      desc: 'แผนที่เวชศาสตร์นิวเคลียร์ครบ 8 ระบบ (Bone & Infection · Endocrine · Cardiac MPI/MUGA · Lung V/Q & PET · Renal DMSA/MAG3 · Brain DaTscan/FDG · GI HIDA/Meckel’s · Breast SLNB/Lymphoma/FDG Pitfalls) สไตล์ Soft Kawaii-Ida + สลับ 3 โหมดสี (TEN ⇄ Gamma Film ⇄ SPECT/PET Heatmap) + เทียบข้างกัน Anatomy vs Physiology + Interactive Effective Half-Life Calculator + แท็บ Radionuclide Therapy & Theranostics',
+      desc: 'แผนที่เวชศาสตร์นิวเคลียร์ครบ 8 ระบบ (Bone & Infection · Endocrine · Cardiac MPI/MUGA · Lung V/Q & PET · Renal DMSA/MAG3 · Brain DaTscan/FDG · GI HIDA/Meckel’s · Breast SLNB/Lymphoma/FDG Pitfalls) สไตล์ Soft Kawaii-Ida + สลับ 3 โหมดสี (TEN ⇄ Gamma Film ⇄ SPECT/PET Heatmap) + เทียบข้างกัน Anatomy vs Physiology + Interactive Effective Half-Life Calculator + แท็บ Radionuclide Therapy & Theranostics · v250: เพิ่มระบบ Head & Neck · Vascular (PET/CT ก้อนที่คอ, vocal cord, epiphora, graft infection) + Brain perfusion (CVA, brain death) + Scintimammography · แท็บ Case Lab 24 เคส (อาการ → ส่งตรวจ → อ่านภาพ → management → อธิบายคนไข้ เก็บคะแนนในเครื่อง) · แท็บ ส่งตรวจอะไรดี? 40 คำถามคลินิก · ปุ่มดูภาพจริง (Radiopaedia/Wikimedia) ทุก pattern + ช่องใส่ภาพที่เจ้าของอัปเอง',
       added: 'v249'
     },
     {
