@@ -1,6 +1,6 @@
 /* NLE Textbook — On-Demand Lazy Module Loader (loads heavy feature bundles only when opened) */
 (function () {
-  var VER = window.NLE_ASSET_VER || '251';
+  var VER = window.NLE_ASSET_VER || '252';
   var BUNDLES = {
     pokedrug: {
       css: ['assets/pharmamon/pharmamon.css'],
@@ -77,6 +77,17 @@
     nukie: {
       css: ['assets/nukie/nukie.css'],
       js: ['assets/nukie/nukieData.js', 'assets/nukie/nukieCases.js', 'assets/nukie/nukieArt.js', 'assets/nukie/nukieView.js']
+    },
+    antibiotie: {
+      css: ['assets/antibiotie/antibiotie.css'],
+      js: [
+        'assets/antibiotie/antibiotieData.js',
+        'assets/antibiotie/antibiotieCases.js',
+        'assets/antibiotie/antibiotieArt.js',
+        'assets/antibiotie/antibiotieWard.js',
+        'assets/antibiotie/antibiotieBattle.js',
+        'assets/antibiotie/antibiotieView.js'
+      ]
     },
     defizuzy: {
       css: ['assets/defizuzy/defizuzy.css'],

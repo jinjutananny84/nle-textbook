@@ -381,6 +381,50 @@
         : `<span class="pm-cyp-badge is-inh" title="CYP Inhibitor (${esc(info.iso)}): ${esc(info.note)}">${CYP_ICE_SVG} CYP↓</span>`;
     }
 
+    // Antibiotie Ward Sim RPG — Pokedrug Mastery Star Sync
+    const AB_TO_PM_FALLBACK = {
+      pen_g: 'pen-gv', pen_v: 'pen-gv', cloxacillin: 'cloxa', dicloxacillin: 'cloxa',
+      ampicillin: 'amoxi', amoxicillin: 'amoxi', amox_clav: 'amoxi', amp_sul: 'amoxi', pip_tazo: 'amoxi',
+      cefazolin: 'ceph1', cephalexin: 'ceph1', cefuroxime: 'ceph2', cefoxitin: 'ceph2',
+      ceftriaxone: 'ceph3', cefotaxime: 'ceph3', cefixime: 'ceph3', cefdinir: 'ceph3', ceftazidime: 'ceph3',
+      cefepime: 'ceph45', ceftaroline: 'ceph45', meropenem: 'mero-imi', ertapenem: 'erta',
+      vancomycin: 'vanco', azithromycin: 'macro', clarithromycin: 'macro', clindamycin: 'clinda',
+      gentamicin: 'ag', amikacin: 'ag', doxycycline: 'tetra', tigecycline: 'tige',
+      ciprofloxacin: 'fq', levofloxacin: 'fq', tmp_smx: 'tmpsmx', linezolid: 'linezolid',
+      colistin: 'colistin', metronidazole: 'metro', nitrofurantoin: 'fosfo', fosfomycin: 'fosfo',
+      chloramphenicol: 'chloram', amphotericin_b: 'ampho-b', fluconazole: 'azole',
+      voriconazole: 'azole', echinocandin: 'echino', acyclovir: 'acyl', ganciclovir: 'ganci',
+      albendazole: 'helminth', praziquantel: 'helminth', ivermectin: 'helminth'
+    };
+    function getWardMasteryStars(p) {
+      try {
+        const raw = localStorage.getItem('antibiotie_state_v1');
+        if (!raw) return 0;
+        const abState = JSON.parse(raw);
+        const dm = abState && abState.drugMastery;
+        if (!dm) return 0;
+        const map = (window.ANTIBIOTIE_DATA && window.ANTIBIOTIE_DATA.POKEDRUG_MAP) || AB_TO_PM_FALLBACK;
+        const pmId = typeof p === 'string' ? p : p.id;
+        const parentId = (typeof p === 'object' && p && (p.parent || p.parentId || p.origId)) || '';
+        let total = 0;
+        Object.keys(dm).forEach(abId => {
+          const normAb = abId.replace(/_/g, '-');
+          const mappedPm = map[abId];
+          if (normAb === pmId || abId === pmId || mappedPm === pmId || (parentId && mappedPm === parentId && !isSplit)) {
+            total += (dm[abId] || 0);
+          }
+        });
+        return total;
+      } catch (_) {
+        return 0;
+      }
+    }
+    function wardMasteryBadgeHTML(p) {
+      const stars = getWardMasteryStars(p);
+      if (!stars) return '';
+      return `<span class="pm-ward-badge" title="Antibiotie Ward Mastery: ผ่านเคสวอร์ดด้วยยานี้ ${stars} ดาว">🏥 ★${stars}</span>`;
+    }
+
     /* จำตำแหน่งล่าสุด — เปิดใหม่กลับไปที่ยา/แท็บ/ตัวกรองเดิมเสมอ (เก็บในเครื่อง + ซิงก์ใน S) */
     const REMEMBER_KEYS = ['tab', 'compact6', 'groupByEvo', 'specFilter', 'subTable', 'zoomCountry', 'system', 'subGroup', 'organ', 'mastery', 'q', 'modalId', 'bossModalId', 'lastDrugId', 'lastBossId', 'dsQ', 'dsScope'];
     const LP_KEY = 'nle-tb-lastpos';
@@ -539,6 +583,7 @@
         <div class="pm-card ${m ? 'mastered' : ''} ${st ? 'starred' : ''}" data-open-id="${p.id}" style="--sec-color:${activeForm ? activeForm.haloColor : sec.color};--card-accent:${cardAccent}">
           <div class="pm-card-top">
             <span class="pm-card-num">#${esc(p.num)}</span>
+            ${wardMasteryBadgeHTML(p)}
             ${cypBadgeHTML(p.id)}
             ${m ? '<span class="pm-card-check" title="จำได้แล้ว">✓</span>' : ''}
             ${ctx.starMode ? `<button type="button" class="pm-card-star ${st ? 'is-on' : ''}" data-star-id="${p.id}" title="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}" aria-label="${st ? 'เอาดาวออก' : 'ติดดาวไว้จำทีหลัง'}">${st ? '★' : '☆'}</button>` : ''}
@@ -1008,6 +1053,7 @@
                 <div class="pm-modal-acts">
               <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
               ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
+              ${['cellwall','protein','dna_folate','abx_extra','tb','fungal','viral','parasite'].includes(p.group) ? `<a class="pm-tab" href="#/antibiotie?drug=${encodeURIComponent(p.id)}" style="text-decoration:none;text-align:center;flex:1;border-color:#f97316;color:#fdba74;">🗺️ Antibiotie</a>` : ''}
             </div>
               </div>
               <div style="text-align:center">
@@ -1087,6 +1133,7 @@
             <div class="pm-modal-acts">
               <button class="pm-tab ${m ? 'active' : ''}" id="pmToggleMastery" style="flex:1">${m ? '✓ จำได้แล้ว' : '✓ ติ๊กจำได้แล้ว'}</button>
               ${ctx.starMode ? `<button class="pm-tab pm-star-btn ${st ? 'active' : ''}" id="pmToggleStar" style="flex:1">${st ? '★ ติดดาวแล้ว' : '☆ ติดดาวไว้ทวน'}</button>` : ''}
+              ${['cellwall','protein','dna_folate','abx_extra','tb','fungal','viral','parasite'].includes(p.group) ? `<a class="pm-tab" href="#/antibiotie?drug=${encodeURIComponent(p.id)}" style="text-decoration:none;text-align:center;flex:1;border-color:#f97316;color:#fdba74;">🗺️ Antibiotie</a>` : ''}
             </div>
           </div>
           <div class="pm-v2-side">

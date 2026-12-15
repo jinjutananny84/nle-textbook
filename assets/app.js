@@ -2134,7 +2134,7 @@
       return out + '</div>';
     };
     const nv2 = draftOn('navV2'), nvHide = nv2 && !(isOwner() && !_friendPreview);
-    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN brain</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('raydie') ? '<a href="#/raydie">🩻 Raydie</a>' : ''}${draftOn('nukie') ? '<a href="#/nukie">☢️ Nukie</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
+    const linksHtml = `<div class="side-links"><a href="#/">🏠 Home</a><a href="#/quiz">📝 ${nv2 ? 'Mock' : 'Quiz'}</a><a href="#/wrong">📕 Mistakes</a><a href="#/cards">🃏 Flashcard</a><a href="#/stats">📊 Weak spots</a><a href="#/review">📅 Today's review</a>${nvHide ? '' : '<a href="#/db">💊 Drug & Bug</a>'}<a href="#/antibiotie">🧬 Antibiotie</a>${draftOn('doctorMode') ? '<a href="#/doctor">🩺 Doctor Mode</a>' : ''}${draftOn('theBone') ? '<a href="#/bone">🦴 The Bone</a>' : ''}${draftOn('single') ? '<a href="#/single">🫀 Single</a>' : ''}${draftOn('alveole') ? '<a href="#/alveole">🫁 Alveole</a>' : ''}${draftOn('ten') ? '<a href="#/ten">🧠 TEN brain</a>' : ''}${draftOn('babie') ? '<a href="#/babie">👶 Babie</a>' : ''}${draftOn('ariel') ? '<a href="#/ariel">🐚 Ariel</a>' : ''}${draftOn('raydie') ? '<a href="#/raydie">🩻 Raydie</a>' : ''}${draftOn('nukie') ? '<a href="#/nukie">☢️ Nukie</a>' : ''}${draftOn('meqTrail') ? '<a href="#/12">🧭 12</a>' : ''}<a href="#/numbers">🔢 Numbers</a><a href="#/flows${curCh ? '?ch=' + curCh : ''}">🩺 Diagnosis flowchart</a>${nvHide ? '' : '<a href="#/drill">🧠 Name drill</a>'}${curCh ? `<a href="#/map/${curCh}">🗺️ Chapter map</a><a href="#/db?view=table&ch=${curCh}">💊 Drug table</a>` : ''}${nvHide ? '' : '<a href="#/notes">🗒️ My notes</a>'}<a href="#/keywords">🔑 My keywords</a>${draftOn('plo12Launch') ? '<a href="#" id="fbOpen">💬 ส่ง Feedback</a>' : ''}<a href="#/sync">☁️ Sync & App</a><a href="#/backup">💾 Backup</a><a href="#" id="hlToggle">🖍 Auto highlight: ${S.hlOff ? 'OFF' : 'ON'}</a><a href="#" id="uiToggle">🎨 ธีม: ${uiStyle() === 'pixel' ? 'Pixel Classic' : 'Monument Valley'}</a></div>`;
     if (draftOn('courseShelf')) {
       // 📚 แถบซ้ายแบบต้นไม้: วิชา ▸ กลุ่มบท ▸ บท · พับ/กางได้ทุกชั้น (จำสถานะใน S.sideOpen) · บทที่กำลังอ่านกางเองเสมอ
       const so = S.sideOpen || {};
@@ -5979,6 +5979,26 @@
           });
         } else {
           view.innerHTML = '<p class="empty">กำลังโหลด Raydie…</p>';
+        }
+        return;
+      }
+      if (parts[0] === 'antibiotie') {
+        renderSidebar();
+        document.title = 'Antibiotie — nannie compre website';
+        await ensureMod('antibiotie', view, 'Antibiotie');
+        if (window.NLE_LOAD && !window.PHARMAMON_DATA) {
+          window.NLE_LOAD('pokedrug').catch(() => {});
+        }
+        if (window.ANTIBIOTIE_VIEW && window.ANTIBIOTIE_VIEW.renderAntibiotiePage) {
+          window.ANTIBIOTIE_VIEW.renderAntibiotiePage(view, {
+            mode: params.get('mode') || 'map',
+            subtab: params.get('subtab') || 'matrix',
+            drug: params.get('drug') || '',
+            bug: params.get('bug') || '',
+            onOpenDrug: id => openPokedrugDrug(id)
+          });
+        } else {
+          view.innerHTML = '<p class="empty">กำลังโหลด Antibiotie…</p>';
         }
         return;
       }
