@@ -10,69 +10,100 @@
     const sp = spread || 2.1;
     const rad = r || 1.1;
     const fill = col || '#0f172a';
-    return `<g pointer-events="none"><circle cx="${(cx - sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="${fill}"/><circle cx="${(cx + sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="${fill}"/></g>`;
+    const isLight = /^#(?:f|e|d|c)/i.test(fill);
+    const halo = isLight ? 'rgba(2,6,23,0.45)' : 'rgba(248,250,252,0.42)';
+    return `<g pointer-events="none">
+      <circle cx="${(cx - sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${(rad + 0.35).toFixed(2)}" fill="${halo}"/>
+      <circle cx="${(cx + sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${(rad + 0.35).toFixed(2)}" fill="${halo}"/>
+      <circle cx="${(cx - sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="${fill}"/>
+      <circle cx="${(cx + sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="${fill}"/>
+    </g>`;
   }
 
-  /* Color Palette Helper for all 3 Scan Display Modes */
-  function scanPal(mode) {
+  /* Helper: Which Nuclear Medicine studies are clinically displayed on a BLACK PACS background (SPECT/PET/Gated/Dynamic)? */
+  function isDarkRealFilm(view) {
+    if (!view || !view.id) return false;
+    return /^(cardiac\.mpi|cardiac\.muga|cardiac\.pet|lung\.pet\.ct|brain\.fdg\.spect|renal\.mag3|renal\.irc|hn\.pet)/.test(view.id);
+  }
+
+  /* Color Palette Helper for all 3 Scan Display Modes (Modality-true in 'gamma' Real Film mode!) */
+  function scanPal(mode, view) {
     if (mode === 'gamma') {
+      const vid = (view && view.id) || '';
+      if (vid.startsWith('cardiac.mpi')) {
+        return {
+          mode: 'gamma', realStyle: 'pacs-thermal', isTen: false, isDarkFilm: true,
+          bg: '#04050a', body: '#12102b', bodyStroke: '#312e81',
+          organDim: '#1e1b4b', organMed: '#6366f1', organHi: '#ec4899',
+          hot: 'url(#nkRealMpi)', hotCore: '#fef08a',
+          cold: '#05060d', coldStroke: '#3b82f6',
+          accent: '#f97316', accent2: '#a855f7', stroke: '#4338ca',
+          eyeCol: '#0f172a', text: '#e2e8f0'
+        };
+      }
+      if (vid.startsWith('cardiac.muga') || vid.startsWith('cardiac.pet')) {
+        return {
+          mode: 'gamma', realStyle: 'pacs-muga', isTen: false, isDarkFilm: true,
+          bg: '#05060c', body: '#13162b', bodyStroke: '#334155',
+          organDim: '#1e293b', organMed: '#4f46e5', organHi: '#f97316',
+          hot: 'url(#nkRealWarm)', hotCore: '#fef08a',
+          cold: '#070912', coldStroke: '#475569',
+          accent: '#fb923c', accent2: '#38bdf8', stroke: '#64748b',
+          eyeCol: '#0f172a', text: '#e2e8f0'
+        };
+      }
+      if (vid.startsWith('lung.pet.ct') || vid.startsWith('brain.fdg.spect') || vid.startsWith('hn.pet')) {
+        return {
+          mode: 'gamma', realStyle: 'pacs-petct', isTen: false, isDarkFilm: true,
+          bg: '#05070c', body: 'url(#nkRealCtBody)', bodyStroke: '#64748b',
+          organDim: '#1f2937', organMed: '#6b7280', organHi: '#e2e8f0',
+          hot: 'url(#nkRealWarm)', hotCore: '#fef08a',
+          cold: '#06080f', coldStroke: '#475569',
+          accent: '#38bdf8', accent2: '#f59e0b', stroke: '#94a3b8',
+          eyeCol: '#0f172a', text: '#f1f5f9'
+        };
+      }
+      if (vid.startsWith('renal.mag3') || vid.startsWith('renal.irc')) {
+        return {
+          mode: 'gamma', realStyle: 'pacs-dyn', isTen: false, isDarkFilm: true,
+          bg: '#05070b', body: '#111622', bodyStroke: '#334155',
+          organDim: '#334155', organMed: '#94a3b8', organHi: '#e2e8f0',
+          hot: 'url(#nkRealWhiteHot)', hotCore: '#ffffff',
+          cold: '#070a10', coldStroke: '#475569',
+          accent: '#38bdf8', accent2: '#f472b6', stroke: '#94a3b8',
+          eyeCol: '#0f172a', text: '#e2e8f0'
+        };
+      }
       return {
-        mode: 'gamma', isTen: false,
-        bg: '#eef2f6',
-        body: '#e2e8f0',
-        bodyStroke: '#cbd5e1',
-        organDim: '#cbd5e1',
-        organMed: '#94a3b8',
-        organHi: '#475569',
-        hot: '#0f172a',
-        hotCore: '#020617',
-        cold: '#f8fafc',
-        coldStroke: '#94a3b8',
-        accent: '#334155',
-        accent2: '#64748b',
-        stroke: '#64748b',
-        eyeCol: '#f8fafc',
-        text: '#0f172a'
+        mode: 'gamma', realStyle: 'scinti-inv', isTen: false, isDarkFilm: false,
+        bg: 'url(#nkRealScintiBg)', body: 'url(#nkRealScintiBody)', bodyStroke: '#cbd5e1',
+        organDim: '#cbd5e1', organMed: 'url(#nkRealScintiMed)', organHi: '#475569',
+        hot: 'url(#nkRealScintiHot)', hotCore: '#0b1120',
+        cold: '#f8fafc', coldStroke: '#94a3b8',
+        accent: '#334155', accent2: '#64748b', stroke: '#64748b',
+        eyeCol: '#f8fafc', text: '#0f172a'
       };
     }
     if (mode === 'heat') {
       return {
-        mode: 'heat', isTen: false,
-        bg: '#020206',
-        body: '#111033',
-        bodyStroke: '#312e81',
-        organDim: '#1e1b4b',
-        organMed: '#6d28d9',
-        organHi: '#dc2626',
-        hot: '#f97316',
-        hotCore: '#fef08a',
-        cold: '#09091a',
-        coldStroke: '#4c1d95',
-        accent: '#f59e0b',
-        accent2: '#ec4899',
-        stroke: '#7c3aed',
-        eyeCol: '#0f172a',
-        text: '#fef3c7'
+        mode: 'heat', isTen: false, isDarkFilm: true,
+        bg: '#020206', body: '#111033', bodyStroke: '#312e81',
+        organDim: '#1e1b4b', organMed: '#6d28d9', organHi: '#dc2626',
+        hot: 'url(#nkFireGrad)', hotCore: '#fef08a',
+        cold: '#09091a', coldStroke: '#4c1d95',
+        accent: '#f59e0b', accent2: '#ec4899', stroke: '#7c3aed',
+        eyeCol: '#0f172a', text: '#fef3c7'
       };
     }
     /* Default: Style A — Soft Kawaii-Ida (TEN Luminous Pastel) */
     return {
-      mode: 'ten', isTen: true,
-      bg: 'transparent',
-      body: '#162447',
-      bodyStroke: '#7dd3fc',
-      organDim: '#1e3a5f',
-      organMed: '#5eead4',
-      organHi: '#c4b5fd',
-      hot: '#fde047',
-      hotCore: '#ffffff',
-      cold: '#0b1328',
-      coldStroke: '#64748b',
-      accent: '#f472b6',
-      accent2: '#38bdf8',
-      stroke: '#e2e8f0',
-      eyeCol: '#0f172a',
-      text: '#f8fafc'
+      mode: 'ten', isTen: true, isDarkFilm: true,
+      bg: 'transparent', body: '#162447', bodyStroke: '#7dd3fc',
+      organDim: '#1e3a5f', organMed: '#5eead4', organHi: '#c4b5fd',
+      hot: '#fde047', hotCore: '#ffffff',
+      cold: '#0b1328', coldStroke: '#64748b',
+      accent: '#f472b6', accent2: '#38bdf8', stroke: '#e2e8f0',
+      eyeCol: '#0f172a', text: '#f8fafc'
     };
   }
 
@@ -254,11 +285,44 @@
     </div>`;
   }
 
-  /* Stage Background for Viewer (3 modes: ten | gamma | heat) */
-  function renderStageBg(mode, W, H) {
+  /* Stage Background for Viewer (3 modes: ten | gamma | heat) — with Modality-True Dimensional Gradients */
+  function renderStageBg(mode, W, H, P) {
     const cx = W / 2, cy = H / 2;
     if (mode === 'gamma') {
-      return `<rect x="0" y="0" width="${W}" height="${H}" rx="4" fill="#eef2f6"/>`;
+      const dark = !!(P && P.isDarkFilm);
+      return `<defs>
+        <radialGradient id="nkRealScintiBg" cx="50%" cy="46%" r="68%">
+          <stop offset="0%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#eef2f6"/><stop offset="100%" stop-color="#dde4ee"/>
+        </radialGradient>
+        <linearGradient id="nkRealScintiBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e5ebf2"/><stop offset="55%" stop-color="#d5dee9"/><stop offset="100%" stop-color="#c3cfde"/>
+        </linearGradient>
+        <radialGradient id="nkRealScintiMed" cx="46%" cy="42%" r="60%">
+          <stop offset="0%" stop-color="#475569"/><stop offset="65%" stop-color="#7c8b9e"/><stop offset="100%" stop-color="#a8b5c5"/>
+        </radialGradient>
+        <radialGradient id="nkRealScintiHot" cx="48%" cy="46%" r="55%">
+          <stop offset="0%" stop-color="#020617"/><stop offset="48%" stop-color="#1e293b"/><stop offset="82%" stop-color="#475569"/><stop offset="100%" stop-color="#94a3b8" stop-opacity="0.72"/>
+        </radialGradient>
+        <radialGradient id="nkRealMpi" cx="48%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#fef08a"/><stop offset="35%" stop-color="#f97316"/><stop offset="68%" stop-color="#d946ef"/><stop offset="100%" stop-color="#3b82f6"/>
+        </radialGradient>
+        <radialGradient id="nkRealWarm" cx="48%" cy="46%" r="56%">
+          <stop offset="0%" stop-color="#fef9c3"/><stop offset="32%" stop-color="#fbbf24"/><stop offset="68%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/>
+        </radialGradient>
+        <radialGradient id="nkRealCtBody" cx="50%" cy="48%" r="56%">
+          <stop offset="0%" stop-color="#374151"/><stop offset="65%" stop-color="#1f2937"/><stop offset="100%" stop-color="#111827"/>
+        </radialGradient>
+        <radialGradient id="nkRealWhiteHot" cx="46%" cy="44%" r="56%">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>
+        </radialGradient>
+        <filter id="nkRealSoft" x="-18%" y="-18%" width="136%" height="136%">
+          <feGaussianBlur stdDeviation="0.45" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect x="0" y="0" width="${W}" height="${H}" rx="4" fill="${dark ? (P.bg || '#05070c') : 'url(#nkRealScintiBg)'}"/>
+      ${dark
+        ? `<ellipse cx="${cx}" cy="${cy}" rx="${W * 0.44}" ry="${H * 0.44}" fill="#1e293b" opacity="0.18"/>`
+        : `<rect x="1.2" y="1.2" width="${W - 2.4}" height="${H - 2.4}" rx="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.5" opacity="0.7"/>`}`;
     }
     if (mode === 'heat') {
       return `<defs>
@@ -337,8 +401,8 @@
    * MAIN NUCLEAR MEDICINE VIEW RENDERER (All 23 Views across 8 Systems)
    * ============================================================================ */
   function renderViewScan(v, mode) {
-    const P = scanPal(mode || 'ten');
-    const bg = renderStageBg(P.mode, 100, 100);
+    const P = scanPal(mode || 'ten', v);
+    const bg = renderStageBg(P.mode, 100, 100, P);
     const id = v.id;
     let body = '';
 
@@ -765,22 +829,23 @@
         <text x="50" y="96.5" text-anchor="middle" fill="${P.text}" font-size="2.9" font-weight="800">18F-FDG PET WHOLE-BODY MIP (CLICK PITFALLS)</text>`;
     }
 
-    return `${bg}${body}`;
+    return P.mode === 'gamma' ? `${bg}<g filter="url(#nkRealSoft)">${body}</g>` : `${bg}${body}`;
   }
 
   /* ============================================================================
-   * LESION / PATHOLOGY OVERLAY (Mode-aware: TEN / Gamma Film / Heatmap)
+   * LESION / PATHOLOGY OVERLAY (Mode-aware: TEN / Real Clinical Film / Heatmap)
    * ============================================================================ */
   function renderLesionOverlay(lesion, view, mode) {
     if (!lesion || !view) return '';
     const pt = lesion.pin[view.id];
     if (!pt) return '';
     const [x, y] = pt;
-    const isGamma = mode === 'gamma';
+    const isDarkGamma = mode === 'gamma' && isDarkRealFilm(view);
+    const isLightGamma = mode === 'gamma' && !isDarkGamma;
     const isHeat = mode === 'heat';
-    const hotC = isGamma ? '#020617' : (isHeat ? '#fef08a' : '#fde047');
-    const hotRim = isGamma ? '#ef4444' : (isHeat ? '#ef4444' : '#fb7185');
-    const coldC = isGamma ? '#ffffff' : '#050814';
+    const hotC = isLightGamma ? '#090d16' : (isHeat || isDarkGamma ? '#fef08a' : '#fde047');
+    const hotRim = isLightGamma ? '#dc2626' : (isHeat || isDarkGamma ? '#f97316' : '#fb7185');
+    const coldC = isLightGamma ? '#ffffff' : '#050814';
     const id = lesion.id;
 
     let art = `<circle cx="${x}" cy="${y}" r="6.5" fill="${hotC}" stroke="${hotRim}" stroke-width="1.3" opacity="0.92"/>`;
@@ -988,6 +1053,7 @@
 
   window.NUKIE_ART = {
     idaEyes,
+    isDarkRealFilm,
     renderNukieEmblem,
     renderSystemHero,
     renderScoutInset,

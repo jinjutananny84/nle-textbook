@@ -360,6 +360,14 @@
       }
     }
 
+    const hashQ = (location.hash.split('?')[1] || '');
+    const params = new URLSearchParams(hashQ);
+    if (ctx && ctx.focus) applyFocus(ctx.focus);
+    else if (params.get('l')) applyFocus(params.get('l'));
+    else if (params.get('v')) applyFocus(params.get('v'));
+    else if (params.get('sys')) applyFocus(params.get('sys'));
+    else if (params.get('tab')) applyFocus(params.get('tab'));
+
     if (!D.VIEWS[state.viewId]) selectSystem('bone');
 
     // Hover Tooltip Card
@@ -560,7 +568,9 @@
       };
 
       const ori = curView.orient || { L: 'R', R: 'L', T: 'ANT', B: 'POST' };
-      const oriCol = state.scanMode === 'gamma' ? '#334155' : '#94a3b8';
+      const isDarkReal = state.scanMode === 'gamma' && A.isDarkRealFilm && A.isDarkRealFilm(curView);
+      const isLightGamma = state.scanMode === 'gamma' && !isDarkReal;
+      const oriCol = isLightGamma ? '#334155' : '#94a3b8';
 
       const scanSvg = `
         <svg class="nk-film-svg" viewBox="${-padX} 0 ${W + padX * 2} ${H}" id="nkFilmSvg">
@@ -606,18 +616,53 @@
           <div class="nk-rp-cell" style="--rp-c:#fb7185"><div class="nk-rp-k">PATIENT PREP &amp; CONTRAINDICATIONS</div><div class="nk-rp-v">${esc(rp.prep)}</div></div>
         </div>`;
 
-      const modeCls = state.scanMode === 'gamma' ? 'mode-gamma' : (state.scanMode === 'heat' ? 'mode-heat' : '');
+      const modeCls = isLightGamma ? 'mode-gamma' : (state.scanMode === 'heat' || isDarkReal ? 'mode-heat' : '');
+      const raydieMap = {
+        'bone.wb.antpost': { v: 'spine.xr.l_lat', lbl: 'X-Ray Spine (Raydie)' },
+        'bone.peds': { v: 'limb.wr.scaph', lbl: 'Wrist XR (Raydie)' },
+        'bone.3phase': { v: 'limb.ft.ap', lbl: 'Foot XR (Raydie)' },
+        'bone.spine.spect': { v: 'spine.mri.l_sag', lbl: 'MRI L-Spine (Raydie)' },
+        'bone.wbc.marrow': { v: 'limb.kn.ap', lbl: 'Knee/Hip XR (Raydie)' },
+        'endo.thyroid.tc': { v: 'hn.ct.larynx', lbl: 'Neck Anatomy (Raydie)' },
+        'endo.parathyroid.mibi': { v: 'hn.ct.larynx', lbl: 'Neck CT (Raydie)' },
+        'endo.adrenal.mibg': { v: 'uro.ct.kidney', lbl: 'CT Adrenal (Raydie)' },
+        'cardiac.mpi.slices': { v: 'cvs.mri.sax', lbl: 'Cardiac MRI (Raydie)' },
+        'cardiac.pet.viability': { v: 'cvs.mri.sax', lbl: 'Cardiac MRI (Raydie)' },
+        'cardiac.muga': { v: 'cvs.cxr.pa', lbl: 'Cardiac CXR (Raydie)' },
+        'lung.vq': { v: 'chest.ct.pa', lbl: 'CTPA (Raydie)' },
+        'lung.pet.ct': { v: 'chest.cxr.pa', lbl: 'CXR / CT (Raydie)' },
+        'renal.dmsa': { v: 'uro.us.kidney', lbl: 'Renal US (Raydie)' },
+        'renal.mag3': { v: 'uro.us.kidney', lbl: 'Renal US (Raydie)' },
+        'renal.irc': { v: 'uro.ct.nckub', lbl: 'KUB / Bladder (Raydie)' },
+        'brain.datscan': { v: 'neuro.ct.bg', lbl: 'Basal Ganglia (Raydie)' },
+        'brain.fdg.spect': { v: 'neuro.mri.t2ax', lbl: 'Brain MRI (Raydie)' },
+        'brain.cbf': { v: 'neuro.ct.bg', lbl: 'Brain CT (Raydie)' },
+        'gi.hida': { v: 'gi.us.ruq', lbl: 'RUQ / GB US (Raydie)' },
+        'gi.meckel': { v: 'gi.ba.sbft', lbl: 'GI Barium (Raydie)' },
+        'gi.bleed.empty': { v: 'gi.us.spleen', lbl: 'Abd/Spleen US (Raydie)' },
+        'onco.slnb': { v: 'chest.ct.apw', lbl: 'CT Thorax (Raydie)' },
+        'onco.lymphoma': { v: 'chest.ct.apw', lbl: 'CT Nodes (Raydie)' },
+        'onco.pitfalls': { v: 'chest.ct.lung', lbl: 'CT Chest (Raydie)' },
+        'hn.pet': { v: 'hn.ct.larynx', lbl: 'Neck CT (Raydie)' },
+        'hn.lacrimal': { v: 'hn.ct.orbit_ax', lbl: 'Orbit CT (Raydie)' },
+        'hn.graft': { v: 'gi.ct.dome', lbl: 'Abd CT (Raydie)' }
+      };
+      const rLink = raydieMap[curView.id] || null;
+      const raydieLinkBtn = rLink
+        ? `<a class="nk-btn is-sky" href="#/raydie?v=${encodeURIComponent(rLink.v)}" style="text-decoration:none" title="เปิดเทียบภาพกายวิภาคใน Raydie">🩻 ${esc(rLink.lbl)} →</a>`
+        : '';
       const stageBodyHtml = state.compareMode && curView.compare
         ? `<div class="nk-compare-grid">
             <div class="nk-compare-pane">
               <div class="nk-compare-hd anat"><span>ANATOMY · ${esc(curView.compare.anatMod)}</span><span>โครงสร้าง</span></div>
               ${A.renderAnatomyCompare(curView)}
               <div style="font-size:11px;color:#cbd5e1;text-align:center;margin-top:4px">${esc(curView.compare.anatTitle)}</div>
+              ${rLink ? `<div style="margin-top:8px;text-align:center">${raydieLinkBtn}</div>` : ''}
             </div>
             <div class="nk-compare-pane is-physio ${modeCls}">
               <div class="nk-compare-hd physio"><span>PHYSIOLOGY · ${esc(curView.modRaw)}</span><span>ระดับโมเลกุล</span></div>
               ${scanSvg}
-              <div style="font-size:11px;color:${state.scanMode === 'gamma' ? '#0f172a' : '#a7f3d0'};text-align:center;margin-top:4px">${esc(curView.compare.physioTitle)}</div>
+              <div style="font-size:11px;color:${isLightGamma ? '#0f172a' : '#a7f3d0'};text-align:center;margin-top:4px">${esc(curView.compare.physioTitle)}</div>
             </div>
           </div>
           <div class="nk-why-nuk-box">
@@ -684,12 +729,13 @@
               <!-- 3 Color Modes Toggle -->
               <div class="nk-seg" role="group" aria-label="Scan Color Mode">
                 <button type="button" class="nk-btn ${state.scanMode === 'ten' ? 'is-violet' : ''}" data-scan-mode="ten">สไตล์ TEN</button>
-                <button type="button" class="nk-btn ${state.scanMode === 'gamma' ? 'is-sky' : ''}" data-scan-mode="gamma">Gamma Film (ขาว-ดำ)</button>
+                <button type="button" class="nk-btn ${state.scanMode === 'gamma' ? 'is-sky' : ''}" data-scan-mode="gamma">Real Film (สีจริง)</button>
                 <button type="button" class="nk-btn ${state.scanMode === 'heat' ? 'is-fire' : ''}" data-scan-mode="heat">SPECT/PET Heatmap</button>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:5px">
                 <button type="button" class="nk-btn ${state.compareMode ? 'is-emerald' : ''}" id="nkCompareBtn">${ic('compare', 13)} Anatomy vs Physiology</button>
                 <button type="button" class="nk-btn ${state.showLesionOverlay ? 'is-rose' : 'is-amber'}" id="nkSwapBtn">${ic('swap', 13)} ${state.showLesionOverlay ? 'Pattern (ON)' : 'ปกติ ⇄ รอยโรค'}</button>
+                ${raydieLinkBtn}
               </div>
             </div>
             <div class="nk-film-bar" style="padding:6px 12px;background:rgba(11,15,32,0.9)">

@@ -959,6 +959,19 @@
       // All lesions in this system (for quick browsing if current view has few)
       const sysLesions = Object.values(D.LESIONS).filter(l => l.sys === curSys.id);
 
+      // Paired Nuclear Medicine Twin Link (Raydie Anatomy -> Nukie Physiology)
+      const nukieTwinMap = {
+        neuro: curView.id.includes('.bg') ? { v: 'brain.datscan', lbl: 'DaTscan (Nukie)' } : { v: 'brain.fdg.spect', lbl: 'Brain PET/SPECT (Nukie)' },
+        spine: { v: 'bone.spine.spect', lbl: 'Spine SPECT (Nukie)' },
+        hn: { v: 'endo.thyroid.tc', lbl: 'Thyroid/PT Scan (Nukie)' },
+        chest: curView.id.includes('.pa') ? { v: 'lung.vq', lbl: 'V/Q Scan (Nukie)' } : { v: 'lung.pet.ct', lbl: 'Chest PET/CT (Nukie)' },
+        cvs: { v: 'cardiac.mpi.slices', lbl: 'Cardiac MPI/MUGA (Nukie)' },
+        gi: curView.id.includes('ruq') || curView.id.includes('liver') ? { v: 'gi.hida', lbl: 'HIDA Scan (Nukie)' } : { v: 'gi.bleed.empty', lbl: 'GI/Meckel Scan (Nukie)' },
+        uro: curView.id.includes('kidney') ? { v: 'renal.mag3', lbl: 'MAG3 / DMSA (Nukie)' } : { v: 'renal.dmsa', lbl: 'Renal DMSA (Nukie)' },
+        limb: curView.id.includes('ft') ? { v: 'bone.3phase', lbl: '3-Phase Bone (Nukie)' } : (curView.id.includes('kn') || curView.id.includes('hip') ? { v: 'bone.wbc.marrow', lbl: 'WBC/Marrow PJI (Nukie)' } : { v: 'bone.wb.antpost', lbl: 'Bone Scan (Nukie)' })
+      };
+      const nkTwin = nukieTwinMap[curView.sys] || null;
+
       return `
         <div class="rd-pickers">
           <div class="rd-picker-row">
@@ -999,11 +1012,12 @@
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:5px">
                 <button type="button" class="rd-btn ${state.filmStyle === 'ten' ? 'is-violet' : ''}" id="rdStyleBtn">
-                  ${state.filmStyle === 'ten' ? 'สไตล์ TEN ⇄ Film เทา' : 'Film เทา ⇄ สไตล์ TEN'}
+                  ${state.filmStyle === 'ten' ? 'สไตล์ TEN ⇄ Film จริง' : 'Film จริง ⇄ สไตล์ TEN'}
                 </button>
                 <button type="button" class="rd-btn ${state.showLesionOverlay ? 'is-rose' : 'is-sky'}" id="rdSwapBtn">
                   ${ic('swap', 13)} ${state.showLesionOverlay ? 'มีรอยโรค (ON)' : 'ปกติ ⇄ มีรอยโรค'}
                 </button>
+                ${nkTwin ? `<a class="rd-btn is-violet" href="#/nukie?v=${encodeURIComponent(nkTwin.v)}" style="text-decoration:none" title="เทียบภาพสรีรวิทยาเวชศาสตร์นิวเคลียร์ใน Nukie">☢ ${esc(nkTwin.lbl)} →</a>` : ''}
               </div>
             </div>
             <div class="rd-film-canvas-wrap">

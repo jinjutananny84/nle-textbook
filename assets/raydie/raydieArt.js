@@ -482,23 +482,28 @@
       cavity: '#071020', lung: '#0b1e36',
       organ1: '#5eead4', organ2: '#fda4af', organ3: '#fcd34d', organ4: '#a78bfa', vessel: '#fb7185'
     } : {
-      bg: '#05070c', soft: '#1e2530', softStroke: '#475569',
-      bone: '#e2e8f0', boneMid: '#94a3b8', boneDeep: '#64748b', cortex: '#f8fafc',
-      cavity: '#090d14', lung: '#070a10',
-      organ1: '#64748b', organ2: '#717b8a', organ3: '#94a3b8', organ4: '#525c6b', vessel: '#cbd5e1'
+      bg: '#05070c', soft: 'url(#rdGraySoft)', softStroke: '#4b5563',
+      bone: 'url(#rdGrayBone)', boneMid: 'url(#rdGrayBoneAlt)', boneDeep: '#64748b', cortex: '#f8fafc',
+      cavity: '#070a10', lung: '#06090f',
+      organ1: 'url(#rdGrayOrgan)', organ2: 'url(#rdGrayOrganDeep)', organ3: '#9ca6b5', organ4: '#525c6b', vessel: '#e2e8f0'
     };
   }
 
   /* ============================================================================
    * ULTRA-DETAILED NEURO ANATOMY RENDERER (Matches ALL 6 Neuro Reference Images!)
    * Glowing Blue-Cyan Neural Aesthetics (Ref 2) + True T1/T2/FLAIR/CT Contrast (Ref 1,3,5,6)
-   * + Cute TEN Ida Eyes on key structures!
+   * + Cute TEN Ida Eyes on key structures (visible in both TEN & Real Film modes)!
    * ============================================================================ */
   /* Helper: Pure Ida 2-dot dark eyes (NO mouth, NO highlight, NO blush — exact Ida signature!) */
   function idaEyes(cx, cy, spread, r) {
     const sp = spread || 2.1;
     const rad = r || 1.15;
-    return `<g pointer-events="none"><circle cx="${(cx - sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="#0f172a"/><circle cx="${(cx + sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="#0f172a"/></g>`;
+    return `<g pointer-events="none">
+      <circle cx="${(cx - sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${(rad + 0.38).toFixed(2)}" fill="rgba(248,250,252,0.5)"/>
+      <circle cx="${(cx + sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${(rad + 0.38).toFixed(2)}" fill="rgba(248,250,252,0.5)"/>
+      <circle cx="${(cx - sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="#0f172a"/>
+      <circle cx="${(cx + sp).toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad}" fill="#0f172a"/>
+    </g>`;
   }
 
   /* Style A: Soft Kawaii-Ida Puffy Cloud Rounded Hemispheres (Ultra-thin delicate strokes!) */
@@ -563,7 +568,7 @@
         ${isTen ? `<g opacity="0.5">${buildScallopedBrain(N, { rx: 31, ry: 37, cy: 50, lobes: 7 })}</g>` : ''}
         <!-- Cute Soft Midbrain at Center -->
         <path d="M43,58 C41,53 46,52 50,55.5 C54,52 59,53 57,58 C58.5,63.5 54,66.5 50,65.5 C46,66.5 41.5,63.5 43,58 Z" fill="${isTen ? '#99f6e4' : '#94a3b8'}" opacity="0.72"/>
-        ${isTen ? idaEyes(50, 59.5, 1.8, 1.0) : ''}
+        ${idaEyes(50, 59.5, 1.8, 1.0)}
         <g${glow} fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="M43,92 Q45,83 50,78 Q55,83 57,92" stroke="${v1}" stroke-width="2.1"/>
           <path d="M44,86 Q37,86 33,82 M56,86 Q63,86 67,82" stroke="${v1}" stroke-width="1.0" opacity="0.85"/>
@@ -733,7 +738,7 @@
         <path d="M48,76 L48,95 M57,76 L57,95" stroke="${N.csf}" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
         <!-- Midbrain (10) + Pons (11 with pure Ida 2-dot eyes!) + Medulla (12) + Spinal Cord -->
         <path d="M49,53 C53,51 59,53 58.5,60 C63.5,64 63,74 56,77 L56,95 L49,95 L49,77 C45,73 45.5,62 49,53 Z" fill="${N.stem}" stroke="#ffffff" stroke-width="0.45"/>
-        ${isTen ? idaEyes(53.5, 68, 1.9, 1.05) : ''}
+        ${idaEyes(53.5, 68, 1.9, 1.05)}
         <!-- Soft Rounded 4th Ventricle (13) -->
         <path d="M58,65.5 Q63.5,70 58,74.5 Z" fill="${N.csf}" stroke="${N.csfStroke}" stroke-width="0.4" stroke-linejoin="round"/>
         <!-- Cerebellar Vermis (14) with Arbor Vitae + Tonsil (15) + Cisterna Magna (16) -->
@@ -761,7 +766,7 @@
         <rect x="39" y="59" width="6" height="6" rx="2.5" fill="#38bdf8" fill-opacity="0.32" stroke="#7dd3fc" stroke-width="0.45"/>
         <rect x="55" y="59" width="6" height="6" rx="2.5" fill="#38bdf8" fill-opacity="0.32" stroke="#7dd3fc" stroke-width="0.45"/>
         <path d="M44,70 L56,70 L55,90 Q50,93 45,90 Z" fill="${N.stem}" opacity="0.92"/>
-        ${isTen ? idaEyes(50, 78.5, 2.2, 1.15) : ''}`;
+        ${idaEyes(50, 78.5, 2.2, 1.15)}`;
     }
 
     // AXIAL POSTERIOR FOSSA (Style A rounded + pure Ida eyes inside Pons!)
@@ -773,7 +778,7 @@
         <ellipse cx="50" cy="42" rx="7.5" ry="3" fill="${N.csf}" opacity="0.88"/>
         <circle cx="50" cy="42" r="1.7" fill="#fb7185"/>
         <ellipse cx="50" cy="51" rx="11.5" ry="8.8" fill="${N.stem}" stroke="#ffffff" stroke-width="0.5"/>
-        ${isTen ? idaEyes(50, 50.5, 3.2, 1.45) : ''}
+        ${idaEyes(50, 50.5, 3.2, 1.45)}
         <path d="M45.5,61 Q50,65.5 54.5,61 Q50,60 45.5,61 Z" fill="${N.csf}" stroke="${N.csfStroke}" stroke-width="0.45"/>
         <ellipse cx="34" cy="72" rx="14" ry="11" fill="${N.cereb}" opacity="0.86"/>
         <ellipse cx="66" cy="72" rx="14" ry="11" fill="${N.cereb}" opacity="0.86"/>
@@ -789,7 +794,7 @@
         <path d="M50,35 C53,41 59,41 63,44 C58,47 57,52 59,56 C54,53 46,53 41,56 C43,52 42,47 37,44 C41,41 47,41 50,35 Z" fill="${N.csf}" stroke="${N.csfStroke}" stroke-width="0.45"/>
         <path d="M41.5,54 C39.5,47.5 45.5,46.5 50,51 C54.5,46.5 60.5,47.5 58.5,54 C60.5,60.5 55,64.5 50,63.5 C45,64.5 39.5,60.5 41.5,54 Z" fill="${N.stem}" stroke="#ffffff" stroke-width="0.5"/>
         <circle cx="50" cy="60.2" r="1.1" fill="${N.csf}"/>
-        ${isTen ? idaEyes(50, 55.2, 2.8, 1.25) : ''}`;
+        ${idaEyes(50, 55.2, 2.8, 1.25)}`;
     }
 
     // AXIAL BODY OF LV / FLAIR (Style A rounded)
@@ -825,7 +830,7 @@
       <!-- Plump Jellybean Thalami — Each bean gets its OWN complete pair of pure Ida 2-dot eyes (like Alveole twin lungs, NO mouth, NO highlight!) -->
       <ellipse cx="44.2" cy="56.5" rx="4.7" ry="6.8" fill="${N.thalamus}"/>
       <ellipse cx="55.8" cy="56.5" rx="4.7" ry="6.8" fill="${N.thalamus}"/>
-      ${isTen ? idaEyes(44.2, 56.2, 1.45, 0.85) + idaEyes(55.8, 56.2, 1.45, 0.85) : ''}
+      ${idaEyes(44.2, 56.2, 1.45, 0.85) + idaEyes(55.8, 56.2, 1.45, 0.85)}
       <!-- Soft Rounded Butterfly Frontal Horns + 3rd V + Rounded Droplet Occipital Horns -->
       <path d="M49.2,33.5 C45.5,29.5 40.5,28.5 39,31.2 C38,33.5 42.5,38 48.8,42 C49.4,42.3 49.5,38 49.2,33.5 Z" fill="${N.csf}" stroke="${N.csfStroke}" stroke-width="0.45"/>
       <path d="M50.8,33.5 C54.5,29.5 59.5,28.5 61,31.2 C62,33.5 57.5,38 51.2,42 C50.6,42.3 50.5,38 50.8,33.5 Z" fill="${N.csf}" stroke="${N.csfStroke}" stroke-width="0.45"/>
@@ -835,7 +840,7 @@
       <circle cx="40.5" cy="70.5" r="1.4" fill="#fde047"/><circle cx="59.5" cy="70.5" r="1.4" fill="#fde047"/>
       <!-- Cute Pineal Buddy with pure Ida 2-dot eyes (NO mouth, NO highlight!) -->
       <circle cx="50" cy="67" r="3.1" fill="#fde047" stroke="#ffffff" stroke-width="0.4"/>
-      ${isTen ? idaEyes(50, 67, 1.05, 0.58) : ''}
+      ${idaEyes(50, 67, 1.05, 0.58)}
       ${isDwi ? '<text x="50" y="96" text-anchor="middle" fill="#fde047" font-size="3.2" font-weight="800">DWI · Restricted Diffusion = Bright White</text>' : ''}`;
   }
 
@@ -1031,9 +1036,9 @@
       air: '#081226'
     } : {
       isTen: false,
-      soft: '#1a2230', softStroke: '#475569',
-      bone: isMri ? '#64748b' : '#dce3ec',
-      boneAlt: isMri ? '#566173' : '#cbd5e1',
+      soft: 'url(#rdGraySoft)', softStroke: '#475569',
+      bone: isMri ? 'url(#rdGrayOrganDeep)' : 'url(#rdGrayBone)',
+      boneAlt: isMri ? '#566173' : 'url(#rdGrayBoneAlt)',
       bonePost: isMri ? '#475569' : '#b8c4d4',
       boneRim: isMri ? '#94a3b8' : '#f8fafc',
       endplate: '#334155',
@@ -1100,7 +1105,7 @@
         </g>
 
         <!-- Pure Ida 2-dot eyes on C4 Vertebral Body -->
-        ${isTen ? idaEyes(37.5, 46.2, 2.0, 0.95) : ''}
+        ${idaEyes(37.5, 46.2, 2.0, 0.95)}
 
         <!-- The 4 Smooth C-Spine Alignment Lines (S#5, S#6, S#7, S#8) -->
         <g fill="none" stroke-linecap="round" stroke-dasharray="2.4 1.8" opacity="${isTen ? 0.85 : 0.65}">
@@ -1136,7 +1141,7 @@
         </g>
         <!-- Translucent Trachea Air Column Overlying Midline (S#4 at 50,30) -->
         <rect x="45.2" y="8" width="9.6" height="40" rx="4.5" fill="${S.air}" fill-opacity="0.58" stroke="${isTen ? '#5eead4' : '#94a3b8'}" stroke-width="0.5" stroke-dasharray="2 1.6"/>
-        ${isTen ? idaEyes(50, 68.5, 2.3, 1.0) : ''}`;
+        ${idaEyes(50, 68.5, 2.3, 1.0)}`;
     }
 
     // 3. OPEN-MOUTH ODONTOID AP (C1-C2 Dens + Symmetric Lateral Masses + Atlantoaxial Joint)
@@ -1168,7 +1173,7 @@
           <ellipse cx="50" cy="68" rx="4.2" ry="3.2" fill="${S.bonePost}" opacity="0.55"/>
         </g>
         <!-- Pure Ida 2-dot eyes right on the Dens! -->
-        ${isTen ? idaEyes(50, 38.5, 1.9, 0.95) : ''}`;
+        ${idaEyes(50, 38.5, 1.9, 0.95)}`;
     }
 
     // 4. C-SPINE OBLIQUE XR (Stacked Oval Neural Foramina + End-on Pedicles)
@@ -1191,7 +1196,7 @@
             <circle cx="50.5" cy="${y + 5.2}" r="1.45" fill="${S.nerve}" opacity="0.9"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(33.5, 49.2, 2.2, 1.0) : ''}`;
+        ${idaEyes(33.5, 49.2, 2.2, 1.0)}`;
     }
 
     // 5. T-SPINE AP XR (Owl-Eye Pedicles + Ribs + Paraspinal Line)
@@ -1218,7 +1223,7 @@
             <path d="M50,${y + 5.5} C51.8,${y + 7} 51.8,${y + 11.2} 50,${y + 12.2} C48.2,${y + 11.2} 48.2,${y + 7} 50,${y + 5.5} Z" fill="${S.boneAlt}" stroke="${S.boneRim}" stroke-width="0.4"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(50, 32.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 32.5, 2.2, 0.95)}`;
     }
 
     // 6. L-SPINE LATERAL XR (L1-L5 + Sacrum + Discs + Foramina + Pars + Facets)
@@ -1253,7 +1258,7 @@
             <rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="3.0" fill="${S.bone}" stroke="${S.boneRim}" stroke-width="0.6"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(40.2, 31.2, 2.2, 1.0) : ''}`;
+        ${idaEyes(40.2, 31.2, 2.2, 1.0)}`;
     }
 
     // 7. L-SPINE OBLIQUE — "SCOTTIE DOG" (All 8 landmarks 1:1!)
@@ -1297,7 +1302,7 @@
           <!-- Subtle Neck / Pars Interarticularis Highlight Line (S#4 at 50,45) -->
           <path d="M47,42 Q50,45.5 53,48.5" fill="none" stroke="${isTen ? '#c4b5fd' : '#64748b'}" stroke-width="0.8" stroke-dasharray="1.5 1.2" opacity="0.75"/>
           <!-- Cute Ida 2-dot eyes on the plump Body (Lamina) -->
-          ${isTen ? idaEyes(62.5, 45.5, 2.2, 1.0) : ''}
+          ${idaEyes(62.5, 45.5, 2.2, 1.0)}
         </g>`;
     }
 
@@ -1327,7 +1332,7 @@
         </g>
         <!-- Spinal Cord Cross-section in Posterior Canal -->
         <ellipse cx="50" cy="58" rx="7.2" ry="5.2" fill="${S.cord}" opacity="0.45"/>
-        ${isTen ? idaEyes(50, 38, 1.85, 0.9) : ''}`;
+        ${idaEyes(50, 38, 1.85, 0.9)}`;
     }
 
     // 9. CT AXIAL C-SPINE MID (Vertebral body + Uncovertebral + Transverse Foramina + Triangular Canal + Bifid Spinous!)
@@ -1349,7 +1354,7 @@
           <path d="M33,29 C33,21 41,19 50,19 C59,19 67,21 67,29 C67,37 61,42 50,42 C39,42 33,37 33,29 Z" fill="${S.bone}" stroke="${S.boneRim}" stroke-width="0.65"/>
           <path d="M33.5,29 C34.5,25 37,25 38,29 M66.5,29 C65.5,25 63,25 62,29" fill="none" stroke="${S.endplate}" stroke-width="0.9" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(50, 30.2, 2.5, 1.05) : ''}`;
+        ${idaEyes(50, 30.2, 2.5, 1.05)}`;
     }
 
     // 10. CT AXIAL T-SPINE (Heart-shaped Body + Round Canal + Costovertebral & Costotransverse Ribs!)
@@ -1371,7 +1376,7 @@
           <circle cx="35" cy="35" r="1.4" fill="${S.canalRim}" opacity="0.8"/>
           <circle cx="28" cy="50" r="1.4" fill="${S.canalRim}" opacity="0.8"/>
         </g>
-        ${isTen ? idaEyes(50, 31.5, 2.3, 1.05) : ''}`;
+        ${idaEyes(50, 31.5, 2.3, 1.05)}`;
     }
 
     // 11. CT AXIAL L-SPINE (Large Kidney Body + Pedicles + Broad Transverse + Facets + Lamina + Spinous)
@@ -1389,7 +1394,7 @@
           <!-- Large Kidney-Shaped Lumbar Vertebral Body / Disc (S#1 & S#9 at 50,30) -->
           <path d="M29,30 C29,20 39,17 50,17 C61,17 71,20 71,30 C71,40 62,43 50,42.5 C38,43 29,40 29,30 Z" fill="${S.bone}" stroke="${S.boneRim}" stroke-width="0.65"/>
         </g>
-        ${isTen ? idaEyes(50, 29.5, 2.7, 1.1) : ''}`;
+        ${idaEyes(50, 29.5, 2.7, 1.1)}`;
     }
 
     // 12. MRI T2 SAGITTAL C-SPINE (Cerebellar Tonsil + Bright CSF + Cord + Ligamentum Flavum + Bodies/Discs)
@@ -1417,7 +1422,7 @@
             <rect x="65" y="${y + 1.5}" width="12" height="5" rx="2.2" fill="${S.bonePost}" opacity="0.7"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(30.8, 35, 2.0, 0.95) : ''}`;
+        ${idaEyes(30.8, 35, 2.0, 0.95)}`;
     }
 
     // 13. MRI T2 AXIAL C-SPINE (H-shaped GM Cord + Bright CSF + VA Flow Void + Exiting Nerve Roots!)
@@ -1442,7 +1447,7 @@
           <ellipse cx="50" cy="55" rx="9.2" ry="6.0" fill="${S.cord}" stroke="${S.boneRim}" stroke-width="0.5"/>
           <path d="M45.5,52.2 C46.8,54.2 46.8,55.8 45.5,57.8 M54.5,52.2 C53.2,54.2 53.2,55.8 54.5,57.8 M46.5,55 L53.5,55" fill="none" stroke="${S.cordGm}" stroke-width="1.5" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(50, 28.5, 2.4, 1.0) : ''}`;
+        ${idaEyes(50, 28.5, 2.4, 1.0)}`;
     }
 
     // 14. MRI T2 SAGITTAL L-SPINE (Conus at L1 + Cauda Equina + Bright Hydrated Discs + Epidural Fat!)
@@ -1483,7 +1488,7 @@
             <rect x="66" y="${l.y + 2}" width="15" height="6.8" rx="3.2" fill="${S.bonePost}" opacity="0.72"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(30.8, 29, 2.0, 0.95) : ''}`;
+        ${idaEyes(30.8, 29, 2.0, 0.95)}`;
     }
 
     // 15. MRI T2 PARASAGITTAL FORAMEN (Keyhole Neural Foramen + Bright Fat + Exiting Nerve Root + Pedicles + Facet!)
@@ -1507,7 +1512,7 @@
             <line x1="60" y1="${y + 6}" x2="71" y2="${y + 1}" stroke="${S.canal}" stroke-width="0.9"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(31.5, 43, 2.0, 0.95) : ''}`;
+        ${idaEyes(31.5, 43, 2.0, 0.95)}`;
     }
 
     // 16. MRI T2 AXIAL L4-5 DISC (Hydrated Nucleus + Annulus + Psoas + U-shaped Cauda + Traversing & Exiting Roots + Lig. Flavum!)
@@ -1545,7 +1550,7 @@
           <circle cx="38.5" cy="50.5" r="2.2" fill="${S.nerve}" stroke="#0f172a" stroke-width="0.45"/>
           <circle cx="61.5" cy="50.5" r="2.2" fill="${S.nerve}" stroke="#0f172a" stroke-width="0.45"/>
         </g>
-        ${isTen ? idaEyes(50, 29.8, 2.5, 1.0) : ''}`;
+        ${idaEyes(50, 29.8, 2.5, 1.0)}`;
     }
 
     // 17. MYELOGRAPHY (Fluoro Contrast Column + Paired Nerve Root Sleeves + Central Cord Shadow!)
@@ -1570,7 +1575,7 @@
         <!-- Fine Cauda Equina Striations Below Cord -->
         <path d="M48,54 L47.5,83 M50,55 L50,86 M52,54 L52.5,83" stroke="${isTen ? '#38bdf8' : '#64748b'}" stroke-width="0.65" opacity="0.7"/>
       </g>
-      ${isTen ? idaEyes(50, 28, 1.75, 0.85) : ''}`;
+      ${idaEyes(50, 28, 1.75, 0.85)}`;
   }
 
   /* ============================================================================
@@ -1608,7 +1613,7 @@
       isTen: false,
       soft: '#1c2432', softStroke: '#475569',
       bone: isMri ? '#64748b' : '#e2e8f0',
-      boneAlt: isMri ? '#566173' : '#cbd5e1',
+      boneAlt: isMri ? '#566173' : 'url(#rdGrayBoneAlt)',
       bonePost: isMri ? '#475569' : '#94a3b8',
       boneRim: isMri ? '#94a3b8' : '#f8fafc',
       cavity: '#0f1623',
@@ -1695,7 +1700,7 @@
           <line x1="50" y1="47.5" x2="50" y2="60" stroke="${H.boneRim}" stroke-width="0.7" stroke-linecap="round"/>
         </g>
         <!-- Pure Ida 2-dot eyes on the Cute Upper Cranial Dome -->
-        ${isTen ? idaEyes(50, 13.8, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 13.8, 2.2, 0.95)}`;
     }
 
     // 2. WATERS VIEW (OCCIPITOMENTAL) — Tilted Cute Chibi Face with Crystal-Clear Maxillary Sinuses!
@@ -1738,7 +1743,7 @@
           <ellipse cx="46.2" cy="59.5" rx="2.1" ry="3.2" fill="${H.muscle}" opacity="${isTen ? 0.72 : 0.55}"/>
           <ellipse cx="53.8" cy="59.5" rx="2.1" ry="3.2" fill="${H.muscle}" opacity="${isTen ? 0.72 : 0.55}"/>
         </g>
-        ${isTen ? idaEyes(50, 13.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 13.5, 2.2, 0.95)}`;
     }
 
     // 3. SKULL LATERAL / SELLA — Cute Chibi Side Profile Facing LEFT!
@@ -1780,7 +1785,7 @@
           <ellipse cx="62" cy="72" rx="3.4" ry="2.6" fill="${H.boneAlt}" stroke="${H.boneRim}" stroke-width="0.55"/>
           <path d="M58,72 L56,78 Q46,81 32,77" fill="none" stroke="${H.boneRim}" stroke-width="0.65" opacity="0.72"/>
         </g>
-        ${isTen ? idaEyes(52, 30, 2.3, 1.0) : ''}`;
+        ${idaEyes(52, 30, 2.3, 1.0)}`;
     }
 
     // 4. CT CORONAL SINUS (Bone Window + OMU Funnel + Turbinates + Ethmoid/Maxillary!)
@@ -1832,7 +1837,7 @@
           <!-- Hard Palate Floor & Alveolar Ridge -->
           <path d="M28,76 Q50,74 72,76 L70,81 Q50,79 30,81 Z" fill="${H.bone}" stroke="${H.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 12.2, 2.0, 0.88) : ''}`;
+        ${idaEyes(50, 12.2, 2.0, 0.88)}`;
     }
 
     // 5. CT SAGITTAL SINUS (Facing LEFT: Frontal -> Ethmoid -> Sphenoid -> Sella + Hard Palate!)
@@ -1874,7 +1879,7 @@
           <!-- Soft Tongue Below Hard Palate -->
           <path d="M24,70 C32,68 44,70 48,77 L46,88 L26,86 Z" fill="${H.muscle}" opacity="0.62"/>
         </g>
-        ${isTen ? idaEyes(56, 22, 2.1, 0.92) : ''}`;
+        ${idaEyes(56, 22, 2.1, 0.92)}`;
     }
 
     // 6. CT AXIAL ORBIT (Two Globes + Lenses + Optic Nerves + Rectus Cones + Lamina Papyracea + Ethmoid!)
@@ -1922,7 +1927,7 @@
           <!-- Posterior Sphenoid Body / Brainstem Cushion -->
           <path d="M22,64 C32,60 68,60 78,64 C78,78 66,86 50,86 C34,86 22,78 22,64 Z" fill="${H.boneAlt}" opacity="0.65" stroke="${H.boneRim}" stroke-width="0.5"/>
         </g>
-        ${isTen ? idaEyes(50, 73.5, 2.4, 1.0) : ''}`;
+        ${idaEyes(50, 73.5, 2.4, 1.0)}`;
     }
 
     // 7. MRI-T2 CORONAL ORBIT (4 Rectus + Superior Oblique + Optic Nerve + Thin Floor + Maxillary Sinus!)
@@ -1975,7 +1980,7 @@
           <circle cx="45" cy="65" r="2.1" fill="${H.cavity}" stroke="${H.cavityRim}" stroke-width="0.55"/>
           <circle cx="55" cy="65" r="2.1" fill="${H.cavity}" stroke="${H.cavityRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 15.2, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 15.2, 2.2, 0.95)}`;
     }
 
     // 8. CT AXIAL TEMPORAL BONE (Cochlea Snail + Semicircular Canal + Ice-Cream Ossicles + IAC + Mastoid Honeycomb!)
@@ -2026,7 +2031,7 @@
           <path d="M39,67 C37,74 35,79 31,84" fill="none" stroke="${H.vein}" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
           <path d="M37.5,67 C35.5,74 33.5,79 29.5,84" fill="none" stroke="${H.boneRim}" stroke-width="0.85" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(65, 73, 2.2, 0.95) : ''}`;
+        ${idaEyes(65, 73, 2.2, 0.95)}`;
     }
 
     // 9. SOFT TISSUE NECK LATERAL XR (Facing LEFT: Epiglottis Leaf + Vallecula + Trachea + Prevertebral Stripe!)
@@ -2077,7 +2082,7 @@
             <rect x="70" y="${y + 1.5}" width="9" height="5.2" rx="2.2" fill="${H.bonePost}" opacity="0.72"/>
           `).join('')}
         </g>
-        ${isTen ? idaEyes(61.8, 48, 1.9, 0.9) : ''}`;
+        ${idaEyes(61.8, 48, 1.9, 0.9)}`;
     }
 
     // 10. CT AXIAL NASOPHARYNX (Trapezoid Airway + Torus Tubarius + Fossa of Rosenmuller + Parapharyngeal Fat!)
@@ -2118,7 +2123,7 @@
           <!-- Clivus / C1 Vertebral Body Posteriorly -->
           <rect x="37" y="70" width="26" height="15" rx="5.5" fill="${H.bone}" stroke="${H.boneRim}" stroke-width="0.6"/>
         </g>
-        ${isTen ? idaEyes(50, 77.5, 2.3, 0.95) : ''}`;
+        ${idaEyes(50, 77.5, 2.3, 0.95)}`;
     }
 
     // 11. CT AXIAL OROPHARYNX / HYOID (Base of Tongue + Vallecula + Palatine Tonsils + Submandibular + CCA/IJV!)
@@ -2162,7 +2167,7 @@
           <rect x="37" y="61" width="26" height="17" rx="5.5" fill="${H.bone}" stroke="${H.boneRim}" stroke-width="0.6"/>
           <ellipse cx="50" cy="84" rx="9" ry="5.5" fill="${H.cavity}" stroke="${H.cavityRim}" stroke-width="0.45"/>
         </g>
-        ${isTen ? idaEyes(50, 69.5, 2.3, 0.95) : ''}`;
+        ${idaEyes(50, 69.5, 2.3, 0.95)}`;
     }
 
     // 12. CT AXIAL LARYNX / GLOTTIS (Thyroid Cartilage V + True Vocal Folds + Arytenoids + Pyriform + Thyroid Gland!)
@@ -2202,7 +2207,7 @@
           <!-- Cervical Vertebral Body Posteriorly -->
           <rect x="38" y="70" width="24" height="16" rx="5.5" fill="${H.bone}" stroke="${H.boneRim}" stroke-width="0.6"/>
         </g>
-        ${isTen ? idaEyes(50, 78, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 78, 2.2, 0.95)}`;
     }
 
     // 13. CT SAGITTAL NECK WITH CONTRAST (Facing LEFT: Nasopharynx -> Oropharynx -> Epiglottis -> False/True Cords -> Trachea!)
@@ -2245,7 +2250,7 @@
           <rect x="72" y="20" width="3.2" height="72" rx="1.6" fill="${isTen ? '#6ee7b7' : '#64748b'}" opacity="0.8"/>
           ${cYs.map(y => `<rect x="56" y="${y}" width="12.5" height="7.6" rx="2.4" fill="${H.bone}" stroke="${H.boneRim}" stroke-width="0.5"/>`).join('')}
         </g>
-        ${isTen ? idaEyes(62.2, 47.8, 1.9, 0.9) : ''}`;
+        ${idaEyes(62.2, 47.8, 1.9, 0.9)}`;
     }
 
     // 14. CT CORONAL LARYNX (Hourglass Double-Shelf: Epiglottis -> Pyriform -> False Cords -> Ventricle -> True Cords -> Subglottic Arches!)
@@ -2285,7 +2290,7 @@
           <!-- Tracheal Airway Rings Below Subglottis -->
           ${[74,80,86].map(ty => `<line x1="40" y1="${ty}" x2="60" y2="${ty}" stroke="${H.cavityRim}" stroke-width="0.5" opacity="0.45"/>`).join('')}
         </g>
-        ${isTen ? idaEyes(50, 15.8, 2.1, 0.9) : ''}`;
+        ${idaEyes(50, 15.8, 2.1, 0.9)}`;
     }
 
     // 15. TRANSVERSE THYROID ULTRASOUND (Butterfly Lobes + Isthmus + Trachea Air Shadow + CCA/IJV + Strap Muscles + Esophagus!)
@@ -2321,7 +2326,7 @@
         <ellipse cx="87.5" cy="39.5" rx="6.2" ry="3.8" transform="rotate(15 87.5 39.5)" fill="${H.air}" stroke="${H.vein}" stroke-width="1.05"/>
       </g>
       <!-- Pure Ida 2-dot eyes right on the Thyroid Isthmus! -->
-      ${isTen ? idaEyes(50, 34, 2.2, 0.95) : ''}`;
+      ${idaEyes(50, 34, 2.2, 0.95)}`;
   }
 
   /* ============================================================================
@@ -2351,8 +2356,8 @@
       tube: '#fde047'
     } : {
       isTen: false,
-      soft: '#1c2432', softStroke: '#475569',
-      bone: '#e2e8f0',
+      soft: 'url(#rdGraySoft)', softStroke: '#475569',
+      bone: 'url(#rdGrayBone)',
       boneAlt: '#cbd5e1',
       bonePost: '#94a3b8',
       boneRim: '#f8fafc',
@@ -2471,7 +2476,7 @@
           `}
         </g>
         <!-- Pure Ida 2-dot eyes right on the Cute Heart! -->
-        ${isTen ? idaEyes(52, 56, 2.5, 1.05) : ''}`;
+        ${idaEyes(52, 56, 2.5, 1.05)}`;
     }
 
     // 2. CXR LEFT LATERAL (Posterior=LEFT, Anterior=RIGHT! Sternum right, T-Spine left, Fissures + Domes!)
@@ -2509,7 +2514,7 @@
           <path d="M18,86 Q45,73 78,80" fill="none" stroke="${C.boneRim}" stroke-width="0.95" stroke-linecap="round"/>
           <path d="M21,88 Q42,78 60,80" fill="none" stroke="${isTen ? '#7dd3fc' : '#cbd5e1'}" stroke-width="0.8" stroke-dasharray="2.2 1.4" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(56, 58, 2.3, 1.0) : ''}`;
+        ${idaEyes(56, 58, 2.3, 1.0)}`;
     }
 
     // 4. CT AXIAL THORACIC INLET (Manubrium + Trachea + Esophagus + 5 Great Vessels + Lung Apices!)
@@ -2539,7 +2544,7 @@
           <circle cx="55" cy="39.5" r="2.7" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.5"/>
           <circle cx="60" cy="44" r="2.9" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.5"/>
         </g>
-        ${isTen ? idaEyes(50, 73.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 73.5, 2.2, 0.95)}`;
     }
 
     // 5. CT AXIAL AORTIC ARCH (Sausage-Shaped Arch + SVC + Trachea + Esophagus + Ant Mediastinum 4T Fat!)
@@ -2568,7 +2573,7 @@
           <circle cx="47" cy="54.5" r="4.8" fill="${C.air}" stroke="${C.airRim}" stroke-width="0.6"/>
           <ellipse cx="52" cy="62" rx="3.8" ry="2.4" fill="${C.heart}" opacity="0.72" stroke="${C.boneRim}" stroke-width="0.4"/>
         </g>
-        ${isTen ? idaEyes(50, 75.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 75.5, 2.2, 0.95)}`;
     }
 
     // 6. CT AXIAL AORTOPULMONARY WINDOW (Asc Aorta + Desc Aorta + AP Window Fat + SVC + Azygos Arch!)
@@ -2595,7 +2600,7 @@
           <!-- S#6 Trachea / Carina (48,55) -->
           <ellipse cx="48.5" cy="55" rx="6.2" ry="4.4" fill="${C.air}" stroke="${C.airRim}" stroke-width="0.6"/>
         </g>
-        ${isTen ? idaEyes(50, 76.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 76.5, 2.2, 0.95)}`;
     }
 
     // 7. CT AXIAL MAIN PA / CARINA (Slingshot PA Bifurcation Passing Behind Asc Aorta + Main Bronchi!)
@@ -2624,7 +2629,7 @@
           <ellipse cx="52" cy="65.5" rx="3.8" ry="2.2" fill="${C.heart}" opacity="0.72" stroke="${C.boneRim}" stroke-width="0.4"/>
           <circle cx="62" cy="67.5" r="4.8" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 78, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 78, 2.2, 0.95)}`;
     }
 
     // 8. CT AXIAL 4-CHAMBER HEART (RV Front + LV Left + RA Right + LA Back + Pulmonary Veins + Desc Aorta!)
@@ -2653,7 +2658,7 @@
           <!-- S#5 Descending Aorta Posterior to LA (60,68) -->
           <circle cx="60" cy="68" r="4.6" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 79, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 79, 2.2, 0.95)}`;
     }
 
     // 9. CT AXIAL LUNG WINDOW (Major Fissures + Tapering Pulmonary Vessels + Clear Subpleural Periphery!)
@@ -2682,7 +2687,7 @@
           <circle cx="58" cy="52" r="3.6" fill="${C.air}" stroke="${C.airRim}" stroke-width="0.65"/>
           <rect x="40" y="69" width="20" height="14" rx="5" fill="${C.bone}" stroke="${C.boneRim}" stroke-width="0.6"/>
         </g>
-        ${isTen ? idaEyes(50, 76, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 76, 2.2, 0.95)}`;
     }
 
     // 10. CT CORONAL LUNG WINDOW (Full Tracheobronchial Tree + Minor Fissure + Bilateral Diaphragm Domes!)
@@ -2710,7 +2715,7 @@
           <!-- S#8 Rt Hemidiaphragm (30,78) & S#9 Lt Hemidiaphragm (70,80) -->
           <path d="M10,82 Q30,72 50,78 Q70,74 90,84 L90,94 L10,94 Z" fill="${C.diaph}" stroke="${C.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(52, 60, 2.3, 1.0) : ''}`;
+        ${idaEyes(52, 60, 2.3, 1.0)}`;
     }
 
     // 11. CT SAGITTAL MEDIASTINUM (Posterior=LEFT, Anterior=RIGHT! Plane of Ludwig + 3 Mediastinal Compartments!)
@@ -2740,7 +2745,7 @@
         <path d="M52,38 C52,24 34,24 34,38 L34,84" fill="none" stroke="${C.artery}" stroke-width="4.2" stroke-linecap="round" opacity="0.82"/>
         <path d="M40,48 C44,38 59,39 63,52 C65,64 59,74 49,74 C40,74 37,60 40,48 Z" fill="${C.heart}" stroke="${C.boneRim}" stroke-width="0.6"/>
       </g>
-      ${isTen ? idaEyes(51, 56, 2.2, 1.0) : ''}`;
+      ${idaEyes(51, 56, 2.2, 1.0)}`;
   }
 
   /* ============================================================================
@@ -2802,7 +2807,7 @@
           <line x1="34.5" y1="58" x2="70.5" y2="58" stroke="${isTen ? '#fde047' : '#ffffff'}" stroke-width="0.95" stroke-dasharray="2.4 1.4"/>
           <line x1="11.5" y1="74" x2="88.5" y2="74" stroke="${isTen ? '#5eead4' : '#cbd5e1'}" stroke-width="0.9" stroke-dasharray="2.4 1.4"/>
         </g>
-        ${isTen ? idaEyes(52, 52.5, 2.5, 1.05) : ''}`;
+        ${idaEyes(52, 52.5, 2.5, 1.05)}`;
     }
 
     // 2. HEART CXR LATERAL (Posterior=LEFT, Anterior=RIGHT! RV 1/3 Sternum + LA Back + Aortic Arch + IVC!)
@@ -2834,7 +2839,7 @@
           <path d="M18,86 Q45,74 78,80 L78,94 L18,94 Z" fill="${C.diaph}" opacity="0.75"/>
           <path d="M18,86 Q45,74 78,80" fill="none" stroke="${C.boneRim}" stroke-width="0.9"/>
         </g>
-        ${isTen ? idaEyes(58, 59, 2.3, 1.0) : ''}`;
+        ${idaEyes(58, 59, 2.3, 1.0)}`;
     }
 
     // 3. CT THORACIC INLET ARTERIAL (2 Artery Pairs + 2 IJVs + Trachea + Esophagus + Clavicles!)
@@ -2863,7 +2868,7 @@
           <circle cx="36" cy="50" r="3.3" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.5"/>
           <circle cx="64" cy="50" r="3.3" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.5"/>
         </g>
-        ${isTen ? idaEyes(50, 75.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 75.5, 2.2, 0.95)}`;
     }
 
     // 4. CT 5-VESSEL LEVEL T3 (Manubrium + Crossing Lt BCV + Rt BCV + 3 Arch Branches!)
@@ -2890,7 +2895,7 @@
           <circle cx="50" cy="52" r="5.0" fill="${C.air}" stroke="${C.airRim}" stroke-width="0.6"/>
           <ellipse cx="54" cy="60" rx="3.8" ry="2.4" fill="${C.heart}" opacity="0.72" stroke="${C.boneRim}" stroke-width="0.4"/>
         </g>
-        ${isTen ? idaEyes(50, 76.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 76.5, 2.2, 0.95)}`;
     }
 
     // 5, 6, 7. CT ARCH / APW / MPA (Reuse Exact Chest Axial Levels with Matching CVS Landmarks!)
@@ -2923,7 +2928,7 @@
           <!-- S#6 Descending Aorta (62,70) -->
           <circle cx="62" cy="70" r="4.6" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 79.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 79.5, 2.2, 0.95)}`;
     }
 
     // 9. CT LOW CARDIAC 4-CHAMBER (RV + LV + IVS + RA + LA + TV + MV + Pericardial Rim!)
@@ -2953,7 +2958,7 @@
           <!-- S#8 Thoracic Desc Aorta (62,70) -->
           <circle cx="62" cy="70" r="4.6" fill="${C.artery}" stroke="${C.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 79.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(50, 79.5, 2.2, 0.95)}`;
     }
 
     // 10. CARDIAC MRI 4-CHAMBER (Horizontal Long-Axis: Apex Down! LV/RV + LA/RA + MV/TV!)
@@ -2972,7 +2977,7 @@
           <!-- S#6 Tricuspid Valve (38,40) & S#5 Mitral Valve (60,40) -->
           <path d="M31,40 L45,42 M54,40 L68,40" stroke="${isTen ? '#fde047' : '#ffffff'}" stroke-width="1.5" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(61, 30, 2.2, 0.95) : ''}`;
+        ${idaEyes(61, 30, 2.2, 0.95)}`;
     }
 
     // 11. CARDIAC MRI 2-CHAMBER (Vertical Long-Axis: LA Left -> LV Ant Wall Top / Inf Wall Bottom -> Apex Right!)
@@ -2988,7 +2993,7 @@
           <!-- Mitral Valve Plane -->
           <path d="M36,34 L34,53" stroke="${isTen ? '#fde047' : '#ffffff'}" stroke-width="1.6" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(26, 40, 2.3, 1.0) : ''}`;
+        ${idaEyes(26, 40, 2.3, 1.0)}`;
     }
 
     // 12. CARDIAC MRI SHORT-AXIS (Iconic Donut LV + Papillary Muscles + Crescent RV + Septum!)
@@ -3006,7 +3011,7 @@
           <circle cx="63.5" cy="56.5" r="3.2" fill="${myo}" stroke="${C.boneRim}" stroke-width="0.4"/>
           <circle cx="63.5" cy="43.5" r="2.8" fill="${myo}" stroke="${C.boneRim}" stroke-width="0.4"/>
         </g>
-        ${isTen ? idaEyes(57, 50, 2.2, 0.95) : ''}`;
+        ${idaEyes(57, 50, 2.2, 0.95)}`;
     }
 
     // 13. CARDIAC MRI 3-CHAMBER LVOT (LA -> MV -> LV -> Aortic Valve / LVOT Rising Up!)
@@ -3025,7 +3030,7 @@
           <path d="M34,42 L43,48" stroke="${isTen ? '#fde047' : '#ffffff'}" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M52,36 L63,34" stroke="${isTen ? '#fde047' : '#ffffff'}" stroke-width="1.6" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(26, 36, 2.2, 0.95) : ''}`;
+        ${idaEyes(26, 36, 2.2, 0.95)}`;
     }
 
     // 14. CORONARY ANGIOGRAPHY LCA (RAO Caudal: Catheter -> LM -> LAD + Diagonal + LCx + OM!)
@@ -3122,7 +3127,7 @@
         <!-- S#8 Bright Posterior Pericardium Line (45,78) -->
         <path d="M14,76 Q46,79 84,74" fill="none" stroke="${C.boneRim}" stroke-width="1.8" stroke-linecap="round"/>
       </g>
-      ${isTen ? idaEyes(40, 52, 2.2, 0.95) : ''}`;
+      ${idaEyes(40, 52, 2.2, 0.95)}`;
   }
 
   /* ============================================================================
@@ -3148,11 +3153,11 @@
     } : {
       soft: '#1b222c', softStroke: '#475569',
       cavity: '#070a10', gas: '#030508', gasRim: '#64748b',
-      liver: '#7d8796', liverDeep: '#64748b', liverRim: '#cbd5e1',
+      liver: 'url(#rdGrayOrgan)', liverDeep: 'url(#rdGrayOrganDeep)', liverRim: '#cbd5e1',
       gb: '#334155', gbLumen: '#080c14', gbRim: '#94a3b8',
       stomach: '#475569', stomachLumen: '#090e16', stomachRim: '#94a3b8',
       pancreas: '#8893a3', pancRim: '#cbd5e1',
-      spleen: '#717c8c', spleenRim: '#cbd5e1',
+      spleen: 'url(#rdGrayOrgan)', spleenRim: '#cbd5e1',
       bowel: '#4f5a68', bowelRim: '#94a3b8',
       colon: '#3e4856', colonRim: '#94a3b8',
       barium: '#f8fafc', bariumMid: '#e2e8f0', bariumRim: '#ffffff',
@@ -3237,7 +3242,7 @@
           <path d="M35,51 C44,48 56,50 64,53 C56,58 44,58 36,61 C45,65 56,64 63,67"
                 fill="none" stroke="${G.bowelRim}" stroke-width="0.55" stroke-dasharray="1.2 1.6" opacity="0.9"/>
         </g>
-        ${isTen ? idaEyes(25, 22, 2.2, 0.95) : ''}`;
+        ${idaEyes(25, 22, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3280,7 +3285,7 @@
           <path d="M22,78 C18,72 30,70 42,78 L58,78 C70,70 82,72 78,78 C76,90 64,95 50,94 C36,95 24,90 22,78 Z"
                 fill="${G.bone}" opacity="0.26" stroke="${G.boneRim}" stroke-width="0.45"/>
         </g>
-        ${isTen ? idaEyes(28, 25, 2.2, 0.95) : ''}`;
+        ${idaEyes(28, 25, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3318,7 +3323,7 @@
           <path d="M51,81 C57,79 73,80 76,88 C77,94 64,96 54,94 C48,93 46,85 51,81 Z"
                 fill="${G.stomach}" stroke="${G.stomachRim}" stroke-width="0.65"/>
         </g>
-        ${isTen ? idaEyes(63, 88.5, 2.2, 0.95) : ''}`;
+        ${idaEyes(63, 88.5, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3349,7 +3354,7 @@
           <!-- Pyloric Canal Narrowing (42,62) -->
           <rect x="39" y="59.5" width="5.5" height="4.2" rx="2" fill="${G.bariumMid}" stroke="${G.bariumRim}" stroke-width="0.5"/>
         </g>
-        ${isTen ? idaEyes(63, 40, 2.4, 1.0) : ''}`;
+        ${idaEyes(63, 40, 2.4, 1.0)}`;
     }
 
     // =========================================================================
@@ -3379,7 +3384,7 @@
           <path d="M18,62 C18,56 29,56 29,63 L29,82 C29,88 18,88 18,82 Z"
                 fill="${G.colon}" stroke="${G.colonRim}" stroke-width="0.65"/>
         </g>
-        ${isTen ? idaEyes(23.5, 75, 2.0, 0.9) : ''}`;
+        ${idaEyes(23.5, 75, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3413,7 +3418,7 @@
           <!-- S#8 Rectal Ampulla (50,90) -->
           <ellipse cx="50" cy="90" rx="6.5" ry="5.5" fill="${G.colon}" stroke="${G.barium}" stroke-width="1.0"/>
         </g>
-        ${isTen ? idaEyes(22, 72.5, 2.0, 0.9) : ''}`;
+        ${idaEyes(22, 72.5, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3452,7 +3457,7 @@
           <!-- Cannulation Wire Into CBD -->
           <path d="M51,75 Q49,70 48,62" fill="none" stroke="${G.barium}" stroke-width="0.85" stroke-dasharray="1.4 1"/>
         </g>
-        ${isTen ? idaEyes(29.5, 55, 2.0, 0.9) : ''}`;
+        ${idaEyes(29.5, 55, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3480,7 +3485,7 @@
           </g>
           <ellipse cx="48" cy="70" rx="6.8" ry="5.4" fill="${G.gas}" stroke="${G.vein}" stroke-width="1.15"/>
         </g>
-        ${isTen ? idaEyes(24, 38, 2.2, 0.95) : ''}`;
+        ${idaEyes(24, 38, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3513,7 +3518,7 @@
           <ellipse cx="35" cy="75" rx="6.2" ry="4.5" fill="${G.gas}" stroke="${G.vein}" stroke-width="1.15"/>
           <path d="M41,85 Q50,82 59,85" fill="none" stroke="${G.boneRim}" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
         </g>
-        ${isTen ? idaEyes(61, 48.5, 2.0, 0.9) : ''}`;
+        ${idaEyes(61, 48.5, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3544,7 +3549,7 @@
           <!-- Posterior Acoustic Enhancement Glow Behind Fluid-Filled GB -->
           <path d="M46,66 L68,66 L74,82 L42,82 Z" fill="${G.gb}" opacity="0.16"/>
         </g>
-        ${isTen ? idaEyes(55, 57, 2.2, 0.95) : ''}`;
+        ${idaEyes(55, 57, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3572,7 +3577,7 @@
             <circle cx="46" cy="72" r="2.2"/><circle cx="58" cy="73" r="2.2"/>
           </g>
         </g>
-        ${isTen ? idaEyes(38, 35, 2.2, 0.95) : ''}`;
+        ${idaEyes(38, 35, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3594,7 +3599,7 @@
                 fill="${G.kidney}" opacity="0.82" stroke="${G.boneRim}" stroke-width="0.65"/>
           <ellipse cx="56" cy="71" rx="10.5" ry="4.8" fill="${G.boneRim}" opacity="${isTen ? 0.76 : 0.85}"/>
         </g>
-        ${isTen ? idaEyes(48, 41, 2.2, 0.95) : ''}`;
+        ${idaEyes(48, 41, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3626,7 +3631,7 @@
           <ellipse cx="55" cy="55" rx="3.4" ry="2.4" fill="${G.bowel}" stroke="${G.bowelRim}" stroke-width="0.45"/>
           <circle cx="58" cy="62" r="4.2" fill="${G.artery}" stroke="${G.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(27, 50, 2.2, 0.95) : ''}`;
+        ${idaEyes(27, 50, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3661,7 +3666,7 @@
           <ellipse cx="46" cy="58" rx="3.8" ry="3.0" fill="${G.vein}" stroke="${G.boneRim}" stroke-width="0.45"/>
           <circle cx="55" cy="63" r="4.0" fill="${G.artery}" stroke="${G.boneRim}" stroke-width="0.5"/>
         </g>
-        ${isTen ? idaEyes(81, 56, 2.0, 0.9) : ''}`;
+        ${idaEyes(81, 56, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3698,7 +3703,7 @@
           <circle cx="55" cy="62" r="4.2" fill="${G.artery}" stroke="${G.boneRim}" stroke-width="0.55"/>
           <path d="M55,58 L55,52 M46,50 Q50,51 55,52 Q60,51 64,50" fill="none" stroke="${G.artery}" stroke-width="2.2" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(21, 47, 2.0, 0.9) : ''}`;
+        ${idaEyes(21, 47, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3733,7 +3738,7 @@
           <path d="M67,65 C62,60 56,58 45,60" fill="none" stroke="${G.vein}" stroke-width="2.4" stroke-linecap="round"/>
           <circle cx="52" cy="55" r="2.6" fill="${G.artery}" stroke="${G.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(41, 47, 1.9, 0.85) : ''}`;
+        ${idaEyes(41, 47, 1.9, 0.85)}`;
     }
 
     // =========================================================================
@@ -3769,7 +3774,7 @@
           <circle cx="46" cy="48" r="3.4" fill="${G.vein}" stroke="${G.boneRim}" stroke-width="0.55"/>
           <circle cx="52" cy="48" r="2.7" fill="${G.artery}" stroke="${G.boneRim}" stroke-width="0.55"/>
         </g>
-        ${isTen ? idaEyes(50, 73.5, 2.0, 0.85) : ''}`;
+        ${idaEyes(50, 73.5, 2.0, 0.85)}`;
     }
 
     // =========================================================================
@@ -3803,7 +3808,7 @@
           <circle cx="59" cy="61" r="2.7" fill="${G.vein}" opacity="0.85"/>
           <circle cx="56" cy="48" r="2.1" fill="${G.artery}" stroke="${G.boneRim}" stroke-width="0.5"/>
         </g>
-        ${isTen ? idaEyes(24.5, 49.5, 2.0, 0.9) : ''}`;
+        ${idaEyes(24.5, 49.5, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -3840,7 +3845,7 @@
           <!-- S#10 Urinary Bladder Pelvis Floor (50,92) -->
           <ellipse cx="50" cy="91.5" rx="11.5" ry="5.5" fill="${G.stomach}" opacity="0.82" stroke="${G.stomachRim}" stroke-width="0.6"/>
         </g>
-        ${isTen ? idaEyes(27, 22, 2.2, 0.95) : ''}`;
+        ${idaEyes(27, 22, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3882,7 +3887,7 @@
             `).join('')}
           </g>
         </g>
-        ${isTen ? idaEyes(26, 48, 2.2, 0.95) : ''}`;
+        ${idaEyes(26, 48, 2.2, 0.95)}`;
     }
 
     // =========================================================================
@@ -3921,7 +3926,7 @@
             <text x="25" y="45.2" text-anchor="middle" fill="${isTen ? '#5eead4' : '#e2e8f0'}" font-size="2.65" font-weight="800">MRCP (HEAVY T2)</text>
           </g>
         </g>
-        ${isTen ? idaEyes(17, 23, 1.8, 0.85) : ''}`;
+        ${idaEyes(17, 23, 1.8, 0.85)}`;
     }
 
     // =========================================================================
@@ -3957,7 +3962,7 @@
         <!-- S#7 SMA Origin Below Celiac (50,75) -->
         <path d="M50,72 L50,88 M50,76 L42,84 M50,78 L58,86 M50,82 L44,90" stroke="${v1}" stroke-width="2.2" opacity="0.78"/>
       </g>
-      ${isTen ? idaEyes(23, 30, 2.0, 0.85) : ''}`;
+      ${idaEyes(23, 30, 2.0, 0.85)}`;
   }
 
   /* ============================================================================
@@ -3987,7 +3992,7 @@
     } : {
       soft: '#1b222c', softStroke: '#475569',
       cavity: '#070a10', dark: '#030508',
-      kidney: '#8a95a5', kidneyMed: '#5b6677', kidneyRim: '#cbd5e1',
+      kidney: 'url(#rdGrayOrgan)', kidneyMed: 'url(#rdGrayOrganDeep)', kidneyRim: '#cbd5e1',
       sinus: '#e2e8f0', sinusRim: '#ffffff',
       pelvis: '#475569', ureter: '#94a3b8', ureterRim: '#cbd5e1',
       contrast: '#ffffff', contrastGlow: '#e2e8f0',
@@ -4082,7 +4087,7 @@
           <circle cx="34.5" cy="80.5" r="1.6" fill="${U.cavity}" stroke="${U.boneRim}" stroke-width="0.7" opacity="0.85"/>
           <circle cx="31.5" cy="82.5" r="1.2" fill="${U.cavity}" stroke="${U.boneRim}" stroke-width="0.6" opacity="0.7"/>
         </g>
-        ${isTen ? idaEyes(69.5, 24.5, 2.0, 0.9) : ''}`;
+        ${idaEyes(69.5, 24.5, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -4134,7 +4139,7 @@
           <rect x="61" y="4.5" width="35" height="6.2" rx="3.1" fill="#071022" fill-opacity="0.85" stroke="${U.pelvis}" stroke-width="0.45"/>
           <text x="78.5" y="8.6" text-anchor="middle" fill="${isTen ? '#ccfbf1' : '#e2e8f0'}" font-size="2.65" font-weight="800" letter-spacing="0.02em">1m → 5m → 15m → PV</text>
         </g>
-        ${isTen ? idaEyes(50, 84.5, 2.6, 0.95) : ''}`;
+        ${idaEyes(50, 84.5, 2.6, 0.95)}`;
     }
 
     // =========================================================================
@@ -4176,7 +4181,7 @@
             <line x1="62" y1="51" x2="62" y2="64"/>
           </g>
         </g>
-        ${isTen ? idaEyes(40, 16, 2.8, 1.0) : ''}`;
+        ${idaEyes(40, 16, 2.8, 1.0)}`;
     }
 
     // =========================================================================
@@ -4218,7 +4223,7 @@
           </g>
           <text x="50" y="84.5" text-anchor="middle" fill="${isTen ? '#ccfbf1' : '#cbd5e1'}" font-size="2.9" font-weight="800">9–12 cm</text>
         </g>
-        ${isTen ? idaEyes(49, 51, 2.4, 0.95) : ''}`;
+        ${idaEyes(49, 51, 2.4, 0.95)}`;
     }
 
     // =========================================================================
@@ -4252,7 +4257,7 @@
           <ellipse cx="70" cy="80" rx="8.5" ry="5.2" fill="${U.rectumLumen}" stroke="${U.rectum}" stroke-width="1.15"/>
           <path d="M64,79 Q70,77 76,79" fill="none" stroke="${U.boneRim}" stroke-width="0.8" opacity="0.75"/>
         </g>
-        ${isTen ? idaEyes(50, 32, 3.0, 1.05) : ''}`;
+        ${idaEyes(50, 32, 3.0, 1.05)}`;
     }
 
     // =========================================================================
@@ -4281,7 +4286,7 @@
           <path d="M44,76 Q60,85 75,75 Q61,80 44,76 Z"
                 fill="${U.cavity}" stroke="${U.ureter}" stroke-width="0.8" stroke-dasharray="2.2 1.4" opacity="0.88"/>
         </g>
-        ${isTen ? idaEyes(44, 46, 2.3, 0.95) : ''}`;
+        ${idaEyes(44, 46, 2.3, 0.95)}`;
     }
 
     // =========================================================================
@@ -4336,7 +4341,7 @@
                 fill="${U.kidneyMed}" opacity="0.88"/>
           <ellipse cx="66.5" cy="55" rx="3.4" ry="2.8" fill="${U.pelvis}" stroke="${U.ureterRim}" stroke-width="0.45"/>
         </g>
-        ${isTen ? idaEyes(75.5, 55, 1.8, 0.85) : ''}`;
+        ${idaEyes(75.5, 55, 1.8, 0.85)}`;
     }
 
     // =========================================================================
@@ -4379,7 +4384,7 @@
           <!-- S#5 Contrast-Filled Bladder (50,88) -->
           <ellipse cx="50" cy="88" rx="13.5" ry="7.2" fill="${U.contrast}" opacity="${isTen ? 0.92 : 0.88}" stroke="${U.bladderRim}" stroke-width="0.7"/>
         </g>
-        ${isTen ? idaEyes(50, 87.5, 2.5, 0.95) : ''}`;
+        ${idaEyes(50, 87.5, 2.5, 0.95)}`;
     }
 
     // =========================================================================
@@ -4412,7 +4417,7 @@
           <ellipse cx="36" cy="30" rx="8" ry="4.5" fill="${U.dark}" stroke="${U.softStroke}" stroke-width="0.45"/>
           <ellipse cx="62" cy="29" rx="9" ry="5" fill="${U.dark}" stroke="${U.softStroke}" stroke-width="0.45"/>
         </g>
-        ${isTen ? idaEyes(73, 44, 2.0, 0.9) : ''}`;
+        ${idaEyes(73, 44, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -4450,7 +4455,7 @@
                 fill="${isTen ? '#7dd3fc' : '#cbd5e1'}" opacity="0.88"/>
           <ellipse cx="67" cy="55" rx="3.0" ry="2.4" fill="${U.endo}" opacity="0.9"/>
         </g>
-        ${isTen ? idaEyes(75.5, 55, 1.8, 0.85) : ''}`;
+        ${idaEyes(75.5, 55, 1.8, 0.85)}`;
     }
 
     // =========================================================================
@@ -4491,7 +4496,7 @@
           <!-- S#4 Rectum Directly Posterior (50,90) -->
           <ellipse cx="50" cy="89" rx="13" ry="6.2" fill="${U.rectumLumen}" stroke="${U.rectum}" stroke-width="1.45"/>
         </g>
-        ${isTen ? idaEyes(50, 68, 3.0, 1.0) : ''}`;
+        ${idaEyes(50, 68, 3.0, 1.0)}`;
     }
 
     // =========================================================================
@@ -4539,7 +4544,7 @@
           <path d="M49,62 L60,63 L56,77 L46,75 Z" fill="${U.jz}" opacity="0.85" stroke="${U.uterusRim}" stroke-width="0.45"/>
           <path d="M53,63 L50,76 L44,88" fill="none" stroke="${U.endo}" stroke-width="2.0" stroke-linecap="round" opacity="0.9"/>
         </g>
-        ${isTen ? idaEyes(28, 70, 2.2, 0.95) : ''}`;
+        ${idaEyes(28, 70, 2.2, 0.95)}`;
     }
 
     return '';
@@ -4622,7 +4627,7 @@
           <path d="M26,44 Q33,47 42,44" fill="none" stroke="${L.lineA}" stroke-width="0.55" stroke-dasharray="1.8 1.4" opacity="0.7"/>
           <path d="M21,55 L41,55" fill="none" stroke="${L.lineB}" stroke-width="0.55" stroke-dasharray="1.8 1.4" opacity="0.7"/>
         </g>
-        ${isTen ? idaEyes(31.5, 74, 2.4, 1.05) + idaEyes(70, 42, 2.5, 1.05) : ''}`;
+        ${idaEyes(31.5, 74, 2.4, 1.05) + idaEyes(70, 42, 2.5, 1.05)}`;
     }
 
     // =========================================================================
@@ -4638,7 +4643,7 @@
           <circle cx="50" cy="40" r="11.5" fill="${L.bone}" fill-opacity="0.9" ${bStroke}/>
           <circle cx="50" cy="40" r="7.5" fill="${L.boneMed}" opacity="0.32"/>
         </g>
-        ${isTen ? idaEyes(50, 34, 2.4, 1.0) : ''}`;
+        ${idaEyes(50, 34, 2.4, 1.0)}`;
     }
 
     // =========================================================================
@@ -4659,7 +4664,7 @@
           <path d="M27,54 L39,54 L39,93 L27,93 Z" fill="${L.boneMed}" opacity="0.65"/>
           <path d="M40,33.5 C48,35 50.5,44 48,52" fill="none" stroke="${L.cartilage}" stroke-width="1.5" stroke-linecap="round"/>
         </g>
-        ${isTen ? idaEyes(33, 72, 2.5, 1.05) + idaEyes(74, 21, 2.4, 1.0) : ''}`;
+        ${idaEyes(33, 72, 2.5, 1.05) + idaEyes(74, 21, 2.4, 1.0)}`;
     }
 
     // =========================================================================
@@ -4678,7 +4683,7 @@
           <path d="M46,52 C52,49 62,50 66,54 L64,94 L50,94 L49,64 C47,60 45,56 46,52 Z" fill="${L.bone}" ${bStroke}/>
           <rect x="53.5" y="62" width="7" height="31" rx="2.5" fill="${L.boneMed}" opacity="0.52"/>
         </g>
-        ${isTen ? idaEyes(48, 15, 2.6, 1.1) + idaEyes(57, 76, 2.3, 1.0) : ''}`;
+        ${idaEyes(48, 15, 2.6, 1.1) + idaEyes(57, 76, 2.3, 1.0)}`;
     }
 
     // =========================================================================
@@ -4699,7 +4704,7 @@
         </g>
         <line x1="43.5" y1="8" x2="43.5" y2="57" stroke="${L.lineA}" stroke-width="0.8" stroke-dasharray="2.4 1.5"/>
         <line x1="20" y1="80" x2="46" y2="44.5" stroke="${L.lineB}" stroke-width="0.8" stroke-dasharray="2.4 1.5"/>
-        ${isTen ? idaEyes(51.5, 18, 2.3, 1.05) + idaEyes(67, 54, 2.2, 1.0) : ''}`;
+        ${idaEyes(51.5, 18, 2.3, 1.05) + idaEyes(67, 54, 2.2, 1.0)}`;
     }
 
     // =========================================================================
@@ -4734,7 +4739,7 @@
           <path d="M33,40 Q48,42 63,40" stroke="${L.lineB}"/>
           <path d="M42,37 Q53,39 65,36" stroke="${L.lineC}"/>
         </g>
-        ${isTen ? idaEyes(41, 77, 2.8, 1.15) + idaEyes(64.5, 78, 1.9, 0.9) : ''}`;
+        ${idaEyes(41, 77, 2.8, 1.15) + idaEyes(64.5, 78, 1.9, 0.9)}`;
     }
 
     // =========================================================================
@@ -4754,7 +4759,7 @@
           <rect x="45" y="69" width="10" height="25" rx="3" fill="${L.boneMed}" opacity="0.52"/>
         </g>
         <line x1="50" y1="6" x2="50" y2="92" stroke="${L.lineA}" stroke-width="0.6" stroke-dasharray="2.2 1.6" opacity="0.72"/>
-        ${isTen ? idaEyes(50, 36, 1.9, 0.85) + idaEyes(50, 84, 2.5, 1.05) : ''}`;
+        ${idaEyes(50, 36, 1.9, 0.85) + idaEyes(50, 84, 2.5, 1.05)}`;
     }
 
     // =========================================================================
@@ -4774,7 +4779,7 @@
           <rect x="32" y="65" width="18" height="29" rx="3" fill="${L.boneMed}" opacity="0.5"/>
           <path d="M60,61 L72,62 L71,95 L60,95 Z" fill="${L.bone}" ${bStroke}/>
         </g>
-        ${isTen ? idaEyes(41, 78, 2.8, 1.15) + idaEyes(35.5, 39, 1.6, 0.78) : ''}`;
+        ${idaEyes(41, 78, 2.8, 1.15) + idaEyes(35.5, 39, 1.6, 0.78)}`;
     }
 
     // =========================================================================
@@ -4807,7 +4812,7 @@
           <path d="M32,84 L54,84 L54,96 L33,96 Z" fill="${L.bone}" ${bStroke}/>
           <path d="M57,85 L68,85 L67,96 L57,96 Z" fill="${L.bone}" ${bStroke}/>
         </g>
-        ${isTen ? idaEyes(48, 76, 2.5, 1.0) + idaEyes(43, 90, 2.5, 1.0) : ''}`;
+        ${idaEyes(48, 76, 2.5, 1.0) + idaEyes(43, 90, 2.5, 1.0)}`;
     }
 
     // =========================================================================
@@ -4832,7 +4837,7 @@
         <path d="M38,38 Q32,50 48,67" fill="none" stroke="${L.lineB}" stroke-width="0.65" stroke-dasharray="2 1.4" opacity="0.82"/>
         <path d="M37,42 Q33,58 34,76" fill="none" stroke="${L.lineC}" stroke-width="0.65" stroke-dasharray="2 1.4" opacity="0.82"/>
         <path d="M44,67 C34,64 25,65 21,74" fill="none" stroke="${L.lineA}" stroke-width="0.95" stroke-dasharray="2.4 1.4"/>
-        ${isTen ? idaEyes(50, 28, 2.3, 1.0) + idaEyes(75, 55, 2.0, 0.9) : ''}`;
+        ${idaEyes(50, 28, 2.3, 1.0) + idaEyes(75, 55, 2.0, 0.9)}`;
     }
 
     // =========================================================================
@@ -4850,7 +4855,7 @@
         </g>
         <path d="M12,62 C25,58 36,61 44,71" fill="none" stroke="${L.lineA}" stroke-width="1.05" stroke-dasharray="2.6 1.5"/>
         <line x1="62" y1="56" x2="29" y2="33" stroke="${L.lineB}" stroke-width="1.0" stroke-dasharray="2.6 1.5"/>
-        ${isTen ? idaEyes(33, 44, 2.5, 1.05) + idaEyes(61, 81, 2.6, 1.1) : ''}`;
+        ${idaEyes(33, 44, 2.5, 1.05) + idaEyes(61, 81, 2.6, 1.1)}`;
     }
 
     // =========================================================================
@@ -4869,7 +4874,7 @@
           <path d="M33,56 L47,55 L49,52.5 L51,55 L53,52.5 L55,55 L68,56 C71,61 67,68 63,72 L62,96 L38,96 L37,72 C33,67 31,61 33,56 Z" fill="${L.bone}" ${bStroke}/>
           <rect x="43" y="66" width="14" height="29" rx="4" fill="${L.boneMed}" opacity="0.5"/>
         </g>
-        ${isTen ? idaEyes(50, 16, 2.8, 1.15) + idaEyes(50, 78, 2.8, 1.15) : ''}`;
+        ${idaEyes(50, 16, 2.8, 1.15) + idaEyes(50, 78, 2.8, 1.15)}`;
     }
 
     // =========================================================================
@@ -4892,7 +4897,7 @@
           <path d="M36,59 L62,59 L58,96 L38,96 L37,72 C33,71 31,68 33,64 Z" fill="${L.bone}" ${bStroke}/>
           <rect x="43" y="66" width="11" height="29" rx="3" fill="${L.boneMed}" opacity="0.5"/>
         </g>
-        ${isTen ? idaEyes(30.5, 36.5, 1.8, 0.85) + idaEyes(48, 78, 2.5, 1.1) : ''}`;
+        ${idaEyes(30.5, 36.5, 1.8, 0.85) + idaEyes(48, 78, 2.5, 1.1)}`;
     }
 
     // =========================================================================
@@ -4909,7 +4914,7 @@
           <ellipse cx="34" cy="64" rx="10" ry="11" fill="${L.boneMed}" opacity="0.42"/>
           <ellipse cx="66" cy="64" rx="10" ry="11" fill="${L.boneMed}" opacity="0.42"/>
         </g>
-        ${isTen ? idaEyes(50, 26, 2.7, 1.05) : ''}`;
+        ${idaEyes(50, 26, 2.7, 1.05)}`;
     }
 
     // =========================================================================
@@ -4935,7 +4940,7 @@
         <path d="M56,36 L44,58" fill="none" stroke="${L.tendon}" stroke-width="2.9" stroke-linecap="round"/>
         <path d="M56,36 L44,58" fill="none" stroke="${L.lineA}" stroke-width="0.7" stroke-dasharray="2 1.2"/>
         <line x1="60" y1="30" x2="45" y2="47" stroke="${L.lineB}" stroke-width="0.8" stroke-dasharray="2.2 1.5"/>
-        ${isTen ? idaEyes(52, 20, 2.6, 1.1) + idaEyes(50, 80, 2.6, 1.1) : ''}`;
+        ${idaEyes(52, 20, 2.6, 1.1) + idaEyes(50, 80, 2.6, 1.1)}`;
     }
 
     // =========================================================================
@@ -4954,7 +4959,7 @@
         </g>
         <path d="M36.5,70 L36.5,59.5 Q49,58 61.5,59.5 L61.5,67" fill="none" stroke="${L.cartilage}" stroke-width="1.35" stroke-linecap="round"/>
         <path d="M38,44 L38,54" stroke="${L.lineB}" stroke-width="0.85" stroke-dasharray="1.8 1.2"/>
-        ${isTen ? idaEyes(53, 24, 2.8, 1.15) + idaEyes(49.5, 70, 2.5, 1.05) : ''}`;
+        ${idaEyes(53, 24, 2.8, 1.15) + idaEyes(49.5, 70, 2.5, 1.05)}`;
     }
 
     // =========================================================================
@@ -4978,7 +4983,7 @@
           <path d="M8,64 L25,58 L27,66 L10,72 Z" fill="${L.bone}" ${bStroke}/>
           <path d="M12,73 L32,71 C35,71 35,76 31,77 L12,78 Z" fill="${L.bone}" ${bStroke}/>
         </g>
-        ${isTen ? idaEyes(43, 13, 2.2, 0.95) + idaEyes(68, 69, 2.6, 1.1) : ''}`;
+        ${idaEyes(43, 13, 2.2, 0.95) + idaEyes(68, 69, 2.6, 1.1)}`;
     }
 
     // =========================================================================
@@ -5009,7 +5014,7 @@
         </g>
         <path d="M30,54 Q48,47 65,48" fill="none" stroke="${L.lineA}" stroke-width="0.9" stroke-dasharray="2.4 1.4"/>
         <path d="M30,71 Q46,62 64,63" fill="none" stroke="${L.lineB}" stroke-width="0.85" stroke-dasharray="2.4 1.4"/>
-        ${isTen ? idaEyes(61.5, 35, 1.8, 0.82) + idaEyes(54, 78, 2.3, 1.0) : ''}`;
+        ${idaEyes(61.5, 35, 1.8, 0.82) + idaEyes(54, 78, 2.3, 1.0)}`;
     }
 
     // =========================================================================
@@ -5032,7 +5037,7 @@
         <line x1="44" y1="58" x2="62" y2="53" stroke="${L.lineB}" stroke-width="1.05" stroke-dasharray="2.4 1.3"/>
         <line x1="58" y1="54" x2="82" y2="62" stroke="${L.lineB}" stroke-width="1.05" stroke-dasharray="2.4 1.3"/>
         <path d="M68,51.5 Q71,54 70,57.5" fill="none" stroke="${L.lineA}" stroke-width="0.95"/>
-        ${isTen ? idaEyes(50, 46, 2.2, 0.95) + idaEyes(66, 69, 2.6, 1.1) : ''}`;
+        ${idaEyes(50, 46, 2.2, 0.95) + idaEyes(66, 69, 2.6, 1.1)}`;
     }
 
     // =========================================================================
@@ -5061,7 +5066,7 @@
           <path d="M41,84 Q50,89 60,83" stroke="${L.ves1}" stroke-width="2.1"/>
           <path d="M41,85 L37,96 M46,87 L44,97 M50,88 L50,97 M55,87 L56,97 M59,85 L63,96" stroke="${L.ves2}" stroke-width="1.2"/>
         </g>
-        ${isTen ? idaEyes(50, 76, 2.4, 1.0) : ''}`;
+        ${idaEyes(50, 76, 2.4, 1.0)}`;
     }
 
     // =========================================================================
@@ -5085,7 +5090,7 @@
         <path d="M52,69 C57,73 59,79 60,96" stroke="${L.ves1}" stroke-width="2.2"/>
         <path d="M54,74 C55,79 55,86 54,96" stroke="${L.ves2}" stroke-width="1.75"/>
       </g>
-      ${isTen ? idaEyes(52, 56, 2.3, 0.95) : ''}`;
+      ${idaEyes(52, 56, 2.3, 0.95)}`;
   }
 
   /* ============================================================================
@@ -5306,7 +5311,32 @@
            <path class="rd-star" d="M10,${H - 16} l0.5,1.4 1.4,0.5 -1.4,0.5 -0.5,1.4 -0.5,-1.4 -1.4,-0.5 1.4,-0.5 Z" fill="#f472b6" style="animation-delay:1.9s"/>
            <path class="rd-star" d="M${W - 11},${H - 14} l0.5,1.4 1.4,0.5 -1.4,0.5 -0.5,1.4 -0.5,-1.4 -1.4,-0.5 1.4,-0.5 Z" fill="#a78bfa" style="animation-delay:0.8s"/>
          </g>`
-      : `<rect x="0" y="0" width="${W}" height="${H}" fill="${P.bg}"/>`;
+      : `<defs>
+           <radialGradient id="rdGrayBg" cx="50%" cy="46%" r="68%">
+             <stop offset="0%" stop-color="${mod === 'Angio' ? '#dde3eb' : '#121722'}"/>
+             <stop offset="70%" stop-color="${mod === 'Angio' ? '#c8d0dc' : '#080b12'}"/>
+             <stop offset="100%" stop-color="${mod === 'Angio' ? '#aeb8c6' : '#030508'}"/>
+           </radialGradient>
+           <linearGradient id="rdGrayBone" x1="0" y1="0" x2="1" y2="1">
+             <stop offset="0%" stop-color="#f8fafc"/><stop offset="52%" stop-color="#d5dde8"/><stop offset="100%" stop-color="#94a3b8"/>
+           </linearGradient>
+           <linearGradient id="rdGrayBoneAlt" x1="0" y1="0" x2="1" y2="1">
+             <stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#a8b4c4"/><stop offset="100%" stop-color="#6b7788"/>
+           </linearGradient>
+           <radialGradient id="rdGraySoft" cx="48%" cy="45%" r="62%">
+             <stop offset="0%" stop-color="#333e50"/><stop offset="65%" stop-color="#1e2532"/><stop offset="100%" stop-color="#10151e"/>
+           </radialGradient>
+           <radialGradient id="rdGrayOrgan" cx="44%" cy="40%" r="64%">
+             <stop offset="0%" stop-color="#a6b0bf"/><stop offset="58%" stop-color="#768192"/><stop offset="100%" stop-color="#4e5868"/>
+           </radialGradient>
+           <radialGradient id="rdGrayOrganDeep" cx="46%" cy="42%" r="64%">
+             <stop offset="0%" stop-color="#737e8f"/><stop offset="60%" stop-color="#4f5969"/><stop offset="100%" stop-color="#313a48"/>
+           </radialGradient>
+           <linearGradient id="rdGrayUsSector" x1="0" y1="0" x2="0" y2="1">
+             <stop offset="0%" stop-color="#2c3544"/><stop offset="48%" stop-color="#181e28"/><stop offset="100%" stop-color="#0a0d13"/>
+           </linearGradient>
+         </defs>
+         <rect x="0" y="0" width="${W}" height="${H}" fill="url(#rdGrayBg)"/>`;
 
     // 0. HEAD & NECK (All 15 Ultra-Detailed Style A Soft Kawaii-Ida Head & Neck Views, incl. Thyroid US!)
     if (v.sys === 'hn') {
