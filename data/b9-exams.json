@@ -2,9 +2,9 @@
  "exams": {
   "74.1/1": {
    "box": 7,
-   "stem": "ยากลุ่ม ARB มีผลต่อไตอย่างไร",
+   "stem": "Mechanism ของ ARB",
    "options": {
-    "A": "GFR ลดลง",
+    "A": "Decreased GFR",
     "B": "Aldosterone เพิ่มขึ้น",
     "C": "ยับยั้งการเปลี่ยน angiotensin I เป็น II",
     "D": "Bradykinin เพิ่มขึ้น",
@@ -18,9 +18,9 @@
   },
   "74.1/2": {
    "box": 24,
-   "stem": "ให้รูปผลึกในปัสสาวะเป็น calcium oxalate พร้อมประวัติผู้ป่วย ถามว่าได้รับสารใด",
+   "stem": "ให้รูป calcium oxalate + ประวัติผู้ป่วย",
    "options": {
-    "A": "Ethylene glycol",
+    "A": "Expose(?) Ethelene glycol",
     "B": "Methanol",
     "C": "Isopropyl alcohol",
     "D": "Salicylate",
@@ -34,7 +34,7 @@
   },
   "74.1/6": {
    "box": 7,
-   "stem": "ข้อใดไม่เกี่ยวข้องกับระบบ RAAS",
+   "stem": "ข้อใดไม่เกี่ยวกับ RAAS",
    "options": {
     "A": "Liver",
     "B": "Zona fasciculata",
@@ -50,7 +50,7 @@
   },
   "74.1/10": {
    "box": 7,
-   "stem": "หญิง 40 ปีเป็นความดันสูง ตั้งครรภ์ 10 สัปดาห์ ยาลดความดันใดห้ามใช้",
+   "stem": "คนไข้หญิง 40 ปีเป็น hypertension ตอนนี้ตั้งครรภ์ 10wk ห้ามใช้ยาอะไรลดความดัน",
    "options": {
     "A": "Irbesartan",
     "B": "Nifedipine",
@@ -63,10 +63,10 @@
   },
   "74.1/15": {
    "box": 7,
-   "stem": "หญิงตั้งครรภ์เป็นความดันสูง ยาใดเป็นข้อห้าม",
+   "stem": "ความดันสูง+ตั้งครรภ์อะไรเป็น contraindication",
    "options": {
     "A": "Losartan",
-    "B": "Methyldopa",
+    "B": "Methydopa",
     "C": "Labetalol",
     "D": "Nifedipine",
     "E": "Hydralazine"
@@ -79,11 +79,11 @@
   },
   "74.1/18": {
    "box": 6,
-   "stem": "หูอื้อ 2 ข้าง + มีเสียงในหูหลังได้ furosemide ถามตำแหน่งที่เสีย",
+   "stem": "Bilateral hearing loss + tinnitus หลังได้รับยา furosemide ถามว่า lesion ที่ไหน",
    "options": {
-    "A": "Middle ear",
-    "B": "Inner ear",
-    "C": "Inferior colliculus"
+    "A": "middle ear",
+    "B": "inner ear",
+    "C": "inferior colliculus"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -91,13 +91,13 @@
   },
   "74.1/25": {
    "box": 26,
-   "stem": "เด็ก 3 ปี ท้องโตขึ้นเรื่อย ๆ CT พบก้อนที่ไตขนาด 10 cm วินิจฉัยเบื้องต้น",
+   "stem": "3-year-old presents with progressive abdominal distension ,CT scan show 10-cm renal mass. What is the most likely provisional diag",
    "options": {
-    "A": "Wilms tumor",
-    "B": "Neuroblastoma",
-    "C": "Pheochromocytoma",
-    "D": "Mature cystic teratoma",
-    "E": "RCC, clear cell type"
+    "A": "wilms tumor",
+    "B": "neuroblastoma",
+    "C": "pheochromocytoma",
+    "D": "mature cystic teratoma",
+    "E": "rcc , clear cell type"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -105,11 +105,11 @@
   },
   "74.1/29": {
    "box": 3,
-   "stem": "Macula densa อยู่ที่ส่วนใดของ nephron",
+   "stem": "Macula densa พบที่ไหน (ไม่ได้ถาทตรงๆหรือไม่ก็เราแปลโจทย์ผิด)",
    "options": {
     "A": "PCT",
-    "B": "Descending limb",
-    "C": "Collecting duct",
+    "B": "descending",
+    "C": "collecting duct",
     "D": "DCT"
    },
    "answer": "D",
@@ -119,12 +119,12 @@
   },
   "74.1/30": {
    "box": 5,
-   "stem": "H⁺ ที่ tubular cell หลั่งออกสู่ lumen มีแหล่งมาจากอะไร",
+   "stem": "Source of proton for ... มาจากไหน",
    "options": {
-    "A": "น้ำ (H2O)",
-    "B": "Carbonic acid",
-    "C": "Bicarbonate",
-    "D": "Phosphoric acid"
+    "A": "น้ำ",
+    "B": "carbonic acid",
+    "C": "bicarbonate",
+    "D": "phosphoric acid?"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -133,7 +133,7 @@
   },
   "74.1/31": {
    "box": 8,
-   "stem": "ผู้ป่วยกินยาชนิดใดแล้วเกิด UTI ซ้ำ ๆ",
+   "stem": "กินยาอะไรแล้วพบ recurrent UTI",
    "options": {
     "A": "SGLT2 inhibitor",
     "B": "Metformin",
@@ -149,9 +149,9 @@
   },
   "74.1/58": {
    "box": 23,
-   "stem": "เชื้อจากปัสสาวะขึ้นบน CLED agar เป็นโคโลนีสีเหลือง ถามโครงสร้างที่ช่วยก่อโรคทางเดินปัสสาวะ",
+   "stem": "เชื้อโตใน CLED agar colony สีเหลือง มีอะไรเป็น antigenic structure?",
    "options": {
-    "A": "Pili (P fimbriae)",
+    "A": "pili",
     "B": "Polysaccharide capsule",
     "C": "Teichoic acid",
     "D": "Protein A",
@@ -165,10 +165,10 @@
   },
   "74.1/70": {
    "box": 18,
-   "stem": "ลักษณะ glomerulus ในผู้ป่วยเบาหวาน",
+   "stem": "finding ของ glomerulus ในผู้ป่วย DM เป็นอย่างไร",
    "options": {
-    "A": "Amyloidosis",
-    "B": "Sclerosing (nodular) glomerulosclerosis"
+    "A": "amyloidosis",
+    "B": "sclerosing glomerulonephritis"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -177,7 +177,7 @@
   },
   "74.1/75": {
    "box": 26,
-   "stem": "เด็กหญิงเป็นมะเร็ง (โจทย์ไม่ครบ คาดว่าเป็นก้อนในไตเด็ก)",
+   "stem": "เด็กผู้หญิง เป็นมะเร็ง",
    "options": {
     "A": "Wilms tumor",
     "B": "Neuroblastoma",
@@ -192,7 +192,7 @@
   },
   "74.1/79": {
    "box": 4,
-   "stem": "สารที่สร้างจากไตแล้วกระตุ้นการสร้าง platelet",
+   "stem": "สารอะไรที่สร้างจากไตแล้วเป็นตัวทำให้เกิด platelet",
    "options": {
     "A": "EPO",
     "B": "TPO"
@@ -204,11 +204,11 @@
   },
   "74.2/5": {
    "box": 7,
-   "stem": "หญิงตั้งครรภ์ห้ามใช้ยาลดความดันตัวใด",
+   "stem": "คนท้องห้ามใช้ยาอะไร",
    "options": {
-    "A": "Nifedipine",
-    "B": "Methyldopa",
-    "C": "Hydralazine",
+    "A": "nifedipine",
+    "B": "methyldopa",
+    "C": "hydralazine",
     "D": "Enalapril"
    },
    "answer": "D",
@@ -219,11 +219,11 @@
   },
   "74.2/28": {
    "box": 16,
-   "stem": "ผู้ป่วย minimal change disease จะพบอะไร",
+   "stem": "คนไข้ minimal change disease จะพบอะไร",
    "options": {
-    "A": "Oliguria",
-    "B": "Hematuria",
-    "C": "Severe hypertension"
+    "A": "oliguria",
+    "B": "hematuria",
+    "C": "severe hypertension"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -232,13 +232,13 @@
   },
   "74.2/29": {
    "box": 2,
-   "stem": "พบ calcification ระดับ transverse process ของ L3 ด้านซ้าย ตำแหน่งรอยโรคคือ",
+   "stem": "พบ calcification บริเวณ transverse process of L3 ด้านซ้าย lesion อยู่ที่ไหน",
    "options": {
-    "A": "Minor calyx",
-    "B": "Major calyx",
-    "C": "Renal pelvis",
-    "D": "Ureter",
-    "E": "Bladder"
+    "A": "minor calyx",
+    "B": "major calyx",
+    "C": "pelvis",
+    "D": "ureter",
+    "E": "bladder"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -246,12 +246,12 @@
   },
   "74.2/69": {
    "box": 8,
-   "stem": "ผู้ป่วยติดเชื้อรุนแรงดื้อยา ได้ amikacin โดยเชื้อมี MIC 2 mg/L ควร monitor อะไรเพื่อให้ได้ผลรักษาสูงสุด",
+   "stem": "คนไข้ป่วยซัมติง ดื้อยา ___ เลยให้ amikacin ซึ่ง MIC = 2 mg/L ถามว่าจะ monitor อะไรเพื่อให้ได้ maximal therapeutic effect ปะ",
    "options": {
-    "A": "Peak concentration > 10 mg/L",
-    "B": "Peak/trough > 10 เท่า",
-    "C": "MIC ของ aminoglycoside < 1 mg/L",
-    "D": "Trough level > 2 mg/L"
+    "A": "peak conc >10 mg/L",
+    "B": "peak conc/trough >10 times",
+    "C": "MIC of aminoglycoside < 1 mg/L",
+    "D": "trough level > 2 mg/L"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -260,7 +260,7 @@
   },
   "74.2/84": {
    "box": 4,
-   "stem": "สารใดเมื่ออยู่ใน extracellular fluid ไม่ทำให้เซลล์เหี่ยว",
+   "stem": "สารใดไม่ส่งผลให้ cell เหี่ยว เมื่ออยู่ใน extracellular สักอย่าง",
    "options": {
     "A": "Urea",
     "B": "Glucose",
@@ -274,12 +274,12 @@
   },
   "74.2/86": {
    "box": 10,
-   "stem": "ยาใดใช้แก้ arrhythmia จาก hyperkalemia",
+   "stem": "ยาอะไรแก้ arrythmia จาก hyper K",
    "options": {
     "A": "10% calcium gluconate",
     "B": "5% (ไม่ทราบ)",
-    "C": "Resin จับ K⁺",
-    "D": "Sodium bicarbonate"
+    "C": "resin ที่ดูด K+",
+    "D": "HCO3- ปะนะ มนจข้อนี้เลย"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -288,9 +288,9 @@
   },
   "74.2/90": {
    "box": 6,
-   "stem": "Furosemide มีผลต่อโครงสร้างใด (ototoxicity)",
+   "stem": "Furosemide มีผลกับโครงสร้างใด (ปะวะ)",
    "options": {
-    "A": "Inner ear",
+    "A": "inner ear",
     "B": "Middle ear",
     "C": "Cochlear nerve",
     "D": "Inferior colliculus"
@@ -303,9 +303,9 @@
   },
   "74.2/97": {
    "box": 27,
-   "stem": "α1-antagonist ช่วยอาการ BPH ผ่านกลไกใด",
+   "stem": "alpha antagonist ช่วยใน BPH ผ่านกลไกใด",
    "options": {
-    "A": "ลด smooth muscle tone ที่ bladder neck/prostate",
+    "A": "cedrease bladder tone",
     "B": "ลดขนาดต่อมลูกหมาก",
     "C": "เพิ่มการหดตัวของ detrusor",
     "D": "ลดการสร้าง DHT",
@@ -319,13 +319,13 @@
   },
   "74.2/101": {
    "box": 24,
-   "stem": "ปวดบิดร้าวลงขาหนีบ มี hematuria ปัสสาวะพบ uric acid crystal การตรวจที่เหมาะที่สุด",
+   "stem": "year-old colicky pain radiating to right groin?, hematuria, urine sediment: RBC 50-100/HPF WBC 3-5/HPF uric acid crystal 1-3/HPF. What is the most appropriate investigation?",
    "options": {
     "A": "MRI whole body",
-    "B": "Plain film KUB",
-    "C": "CT urinary system",
-    "D": "Renal pyelogram",
-    "E": "Ultrasound urinary system"
+    "B": "Plain film KUB x-ray",
+    "C": "CT of a urinary system",
+    "D": "renal pyelogram",
+    "E": "Ultrasound of urinary system"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -333,13 +333,13 @@
   },
   "75.1/3": {
    "box": 19,
-   "stem": "PAP smear ต้อง fix บนสไลด์ด้วยอะไร",
+   "stem": "PAP smear fix ยังไงบนสไลด์",
    "options": {
     "A": "95% ethanol",
     "B": "10% formalin",
     "C": "3% glutaraldehyde",
     "D": "0.9% sodium chloride",
-    "E": "ไม่ต้อง fix"
+    "E": "No fixation needed"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -347,13 +347,13 @@
   },
   "75.1/18": {
    "box": 20,
-   "stem": "ผู้ป่วย severe leptospirosis มีไข้ ตัวเหลืองเล็กน้อย UA protein 1+ WBC/RBC น้อย สาเหตุ AKI คือ",
+   "stem": "Fever and mild jaundice, severe leptospirosis U/A: 1+ protein , 0-1 /HPF WBC , 2-3/HPF RBC What is the cause of acute kidney injury?",
    "options": {
     "A": "Prerenal",
     "B": "Bile cast nephropathy",
     "C": "ATN",
-    "D": "AIN (tubulointerstitial nephritis)",
-    "E": "Post-infectious glomerulonephritis"
+    "D": "AIN",
+    "E": "Post-infectious glomerulosclerosis"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -362,9 +362,9 @@
   },
   "75.1/21": {
    "box": 19,
-   "stem": "สารที่ใช้ fix ชิ้นเนื้อไตสำหรับ LM, IF, EM ตามลำดับ",
+   "stem": "ถามสารที่ใช้ fix renal tissue for light microscopic, IF, EM respectively",
    "options": {
-    "A": "10% formalin, Michel solution, 3% glutaraldehyde",
+    "A": "10% formalin, Michels solution, 3% glutaraldehyde",
     "B": "10% formalin, 3% glutaraldehyde, Michel solution",
     "C": "3% glutaraldehyde, Michel solution, 10% formalin",
     "D": "95% ethanol, Michel solution, 3% glutaraldehyde",
@@ -377,12 +377,12 @@
   },
   "75.1/26": {
    "box": 23,
-   "stem": "หญิง 60 ปี DM type 2, CKD stage 3 เป็น acute pyelonephritis ได้ ceftriaxone 3 วันยังไข้ เพาะเชื้อพบ ESBL-producing E. coli ยาที่เหมาะสม",
+   "stem": "60yo woman type2 DM, stage 3 CKD with acute pyelonephritis was prescribed ceftriazone 3 days ago. Today still febrile, urine culture show >10^5 CFU/mL ESBL-producing Escherichia Coli. What is the most appropriate target antibiotic?",
    "options": {
     "A": "Colistin",
     "B": "Gentamicin",
     "C": "Ceftazidime",
-    "D": "Meropenem",
+    "D": "Meropinem",
     "E": "Ampicillin/sulbactam"
    },
    "answer": "D",
@@ -391,9 +391,9 @@
   },
   "75.1/32": {
    "box": 10,
-   "stem": "EKG แสดง hyperkalemia การรักษาใดได้ประโยชน์น้อยที่สุด",
+   "stem": "ให้ekg hyperk ถามleast benefit management",
    "options": {
-    "A": "Beta-2 agonist",
+    "A": "Beta agonist",
     "B": "IV sodium bicarbonate",
     "C": "IV glucose + insulin",
     "D": "IV calcium",
@@ -408,7 +408,7 @@
   },
   "75.1/37": {
    "box": 4,
-   "stem": "Cr 5 mg/dL ลดเหลือ 2.5 mg/dL หลัง 3 เดือน เก็บปัสสาวะ 8 ชม. ได้ 600 mL, UCr 125 mg/dL ถามระยะโรคไต",
+   "stem": "คนไข้มี serum creatinine 5(?) 3 เดือนต่อมาออกจากรพ.แล้ว serum creatinine เหลือ 2.5 (?) ถามว่าเป็น stage ไหน; ครั้งล่าสุดเก็บ 8hr urine มี urine Cr? 125mg/dL vol 600mL",
    "options": {
     "A": "Acute stage 2",
     "B": "Acute stage 3",
@@ -423,9 +423,9 @@
   },
   "75.1/49": {
    "box": 2,
-   "stem": "ผ่าตัด myoma uteri มีโอกาสบาดเจ็บโครงสร้างใด",
+   "stem": "ผ่าตัด myoma uteri มีโอกาสโดนโครงสร้างไหน",
    "options": {
-    "A": "Ureter",
+    "A": "ureter",
     "B": "Obturator nerve",
     "C": "Internal iliac vein",
     "D": "Pudendal nerve",
@@ -439,7 +439,7 @@
   },
   "75.1/54": {
    "box": 20,
-   "stem": "ชาย 60 ปี หลัง MI ความดันต่ำ/perfusion ไม่พอ 3 วัน BUN 44 Cr 3.3 UA พบ granular cast และ muddy brown cast ส่วนใดเสียหาย",
+   "stem": "A 60-year-old man with history of myocardial infarction having problem in controlling his blood pressure and maintain adequate tissue perfusion for 3 days. His BUN is 44 mg/dL and serum creatinine 3.3 mg/dL. Urine microscopic examination shows granular casts and brown casts. Which part of the urinary tract is responsible for the findings?",
    "options": {
     "A": "Glomerulus",
     "B": "Proximal convoluted tubule",
@@ -453,7 +453,7 @@
   },
   "75.1/55": {
    "box": 1,
-   "stem": "ทารกอายุ 2 วัน มี meconium ในปัสสาวะ โครงสร้างใดพัฒนาผิดปกติ",
+   "stem": "เด็กอายุ 2 วัน มี meconium in urine ถามว่าพัฒนาโครงสร้างใดผิดปกติ",
    "options": {
     "A": "Ureteric bud",
     "B": "Urogenital diaphragm",
@@ -465,7 +465,7 @@
   },
   "75.1/63": {
    "box": 19,
-   "stem": "ชิ้นเนื้อไตต้องใส่ solution อะไรสำหรับ LM, IF, EM ตามลำดับ",
+   "stem": "Kidney biopsy ถาม solution ที่ต้องใส่ LM, immunofluorescent, EM ตามลำดับ",
    "options": {
     "A": "10% formalin, Michel solution, 3% glutaraldehyde",
     "B": "10% formalin, 3% glutaraldehyde, Michel solution",
@@ -481,10 +481,10 @@
   },
   "75.1/74": {
    "box": 19,
-   "stem": "ผู้ป่วยโรคไตต้องทำ LM, IF, EM ใช้ fixative อะไรตามลำดับ",
+   "stem": "เป็นโรคไต ต้องย้อม light microscope, IF, EM ใช้อะไร",
    "options": {
-    "A": "10% formalin, Michel solution, 3% glutaraldehyde",
-    "B": "10% formalin, 3% glutaraldehyde, Michel solution"
+    "A": "10%formalin, Michels, 3%glutaraldehyde",
+    "B": "10%formalin, 3%glutaraldehyde, Michels"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -492,13 +492,13 @@
   },
   "75.1/91": {
    "box": 8,
-   "stem": "หญิง 50 ปี DM type 2 กินยาลดน้ำตาลประจำ FBG 110, HbA1c 5.8% แต่ urine glucose 4+ ยาที่กินคือ",
+   "stem": "50-year-old woman with type 2 DM, regulary takes glucose lowering agent, FBG 110, HbA1c 5.8%, urine glucose 4+, otherwise normal ยาที่กินน่าจะเป็นยาอะไร?",
    "options": {
     "A": "Biguanide",
     "B": "Sulfonylurea",
-    "C": "DPP-4 inhibitor",
-    "D": "Alpha-glucosidase inhibitor",
-    "E": "Sodium–glucose transporter 2 inhibitor"
+    "C": "DPP 4 inhibitor",
+    "D": "alpha-glucosidase inhibitor",
+    "E": "Glucose transporter 2 inhibitor"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -506,13 +506,13 @@
   },
   "75.2/1": {
    "box": 18,
-   "stem": "Diabetic nephropathy มีการเพิ่มจำนวนของเซลล์ใดในไต",
+   "stem": "Diabetic nephropathy renal cell ไหน proliferate",
    "options": {
     "A": "JG cell",
-    "B": "Intraglomerular mesangial cell",
-    "C": "Visceral epithelial cell ของ Bowman capsule",
-    "D": "Glomerular endothelial cell",
-    "E": "Podocyte"
+    "B": "intraglomerular mesangial",
+    "C": "visceral cell of bowman capsule",
+    "D": "glomerular endothelial cell",
+    "E": "podocyte"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -520,9 +520,9 @@
   },
   "75.2/3": {
    "box": 3,
-   "stem": "ยีน NPHS1 มีผลต่อโครงสร้างใด",
+   "stem": "NSPH1 gene effect อะไร?",
    "options": {
-    "A": "Glomerular basement membrane",
+    "A": "Glomerular Basement membrane",
     "B": "Nephrin ที่ slit diaphragm (กัน albumin รั่ว)",
     "C": "Mesangial matrix",
     "D": "Type IV collagen α5"
@@ -535,11 +535,11 @@
   },
   "75.2/7": {
    "box": 1,
-   "stem": "ทารก 2 วัน มี meconium ปนในปัสสาวะ ความผิดปกติที่โครงสร้างใด",
+   "stem": "2-day old baby passes meconium in urine. Defect in which structure?",
    "options": {
     "A": "Urogenital diaphragm",
     "B": "Urorectal septum",
-    "C": "Cloacal membrane"
+    "C": "cloacal membrane"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -547,10 +547,10 @@
   },
   "75.2/8": {
    "box": 9,
-   "stem": "ผู้ป่วย lung cancer euvolemia Na 110 urine osmolality และ urine Na ไม่ต่ำ คือภาวะใด",
+   "stem": "เป็นlung cancer มี normovolemia serum Na = 110 แต่ normal urine osmolality, normal urine Na เป็นอะไร",
    "options": {
     "A": "SIADH",
-    "B": "Diabetes insipidus"
+    "B": "DI"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -558,7 +558,7 @@
   },
   "75.2/13": {
    "box": 18,
-   "stem": "Diabetic nephropathy มีผลต่อส่วนใด",
+   "stem": "DM nephropathy effect ที่ไหน",
    "options": {
     "A": "Glomerular endothelial membrane",
     "B": "Podocyte"
@@ -570,11 +570,11 @@
   },
   "75.2/15": {
    "box": 19,
-   "stem": "PAP smear ต้อง fix ด้วยอะไร",
+   "stem": "Pap smear ต้องใช้อะไร fix",
    "options": {
     "A": "95% ethanol",
-    "B": "100% formalin",
-    "C": "ไม่ต้อง fix"
+    "B": "100% Formalin",
+    "C": "ไม่ต้อง fix อะไรเลย"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -582,7 +582,7 @@
   },
   "75.2/16": {
    "box": 23,
-   "stem": "ผู้ป่วยมี costovertebral angle tenderness (pyelonephritis) เชื้อที่พบบ่อยที่สุด",
+   "stem": "Costovertebral angle tenderness - most common pathogen?",
    "options": {
     "A": "E. coli",
     "B": "Proteus mirabilis",
@@ -596,9 +596,9 @@
   },
   "75.2/17": {
    "box": 19,
-   "stem": "เตรียมชิ้นเนื้อ (ไต) สำหรับ LM, IF, EM ต้องใช้ fixative อะไรตามลำดับ",
+   "stem": "เตรียม specimen Light microscope, immunofluorescence, EM ใช้อะไรfix",
    "options": {
-    "A": "3% glutaraldehyde, Michel solution, 10% ethylene glycol",
+    "A": "3%glutaraldehyde, Michaelis solution, 10% ethylene glycol?",
     "B": "10% formalin, Michel solution, 3% glutaraldehyde",
     "C": "10% formalin, 3% glutaraldehyde, Michel solution",
     "D": "Michel solution, 10% formalin, 3% glutaraldehyde"
@@ -617,7 +617,7 @@
     "B": "95% ethanol",
     "C": "3% glutaraldehyde",
     "D": "0.9% sodium chloride",
-    "E": "ไม่ต้อง fix"
+    "E": "No fixative needed"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -625,7 +625,7 @@
   },
   "75.2/65": {
    "box": 8,
-   "stem": "ยารักษา diffuse large B-cell lymphoma ที่ทำให้เกิด hemorrhagic cystitis",
+   "stem": "Medication treat diffuse large B cell lymphoma then cause hemorrhagic cysitis?",
    "options": {
     "A": "Cyclophosphamide",
     "B": "Rituximab",
@@ -641,13 +641,13 @@
   },
   "75.2/108": {
    "box": 8,
-   "stem": "ผู้ป่วย advanced cirrhosis มี hypoalbuminemia กระบวนการใดได้รับผลมากที่สุด",
+   "stem": "60 ปี advanced cirrhosis lab test พบ hypoalbuminemia อะไรจะได้รับผลกระทบมากสุด",
    "options": {
-    "A": "Tubular secretion ของยาเบส",
-    "B": "Tubular secretion ของยากรด",
-    "C": "Glomerular filtration ของยาเบส",
-    "D": "Glomerular filtration ของยากรด",
-    "E": "Tubular reabsorption ของยาเบส"
+    "A": "Tubular secretion of basic drug",
+    "B": "Tubular secretion of acidic drug",
+    "C": "Glomerular filtration of basic drug",
+    "D": "Glomerular filtration of acidic drug",
+    "E": "Tubular reabsorption of basic drug"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -655,7 +655,7 @@
   },
   "75.2/121": {
    "box": 6,
-   "stem": "กลไกการออกฤทธิ์ของ spironolactone",
+   "stem": "mechanism ของ spironolactone",
    "options": {
     "A": "Mineralocorticoid (aldosterone) receptor antagonist ที่ collecting duct",
     "B": "ยับยั้ง ENaC โดยตรง",
@@ -671,13 +671,13 @@
   },
   "75.2/138": {
    "box": 4,
-   "stem": "ให้ 0.9% NaCl 2000 mL ผ่านไป 7 ชั่วโมง การเปลี่ยนแปลงของ fluid compartment ข้อใดถูก",
+   "stem": "โจทย์ให้มาว่าคนไข้เป็นไรสักอย่างเลยต้องให้น้ำเกลือ (0.9%isotonic) ปริมาณ 2000 ml แล้วถามว่าเมื่อเวลาผ่านไป7ชม. choiceไหนบอกถึงการเปลี่ยนแปลงfluid volume ได้ถูกต้อง",
    "options": {
-    "A": "ECF เพิ่ม 500 mL",
-    "B": "ICF เพิ่ม 1500 mL",
-    "C": "ECF เพิ่ม 1500 mL",
-    "D": "ICF เพิ่ม 667 mL",
-    "E": "ICF เพิ่ม 1333 mL"
+    "A": "ECF เพิ่ม500 ml",
+    "B": "ICF เพิ่ม1500 ml",
+    "C": "ECF เพิ่ม1500 ml",
+    "D": "ICF เพิ่ม 667 ml",
+    "E": "ICF เพิ่ม 1333 ml"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -686,7 +686,7 @@
   },
   "76/6": {
    "box": 23,
-   "stem": "ชายมีหนองเมือก (mucopurulent) ออกจากท่อปัสสาวะ ย้อม Gram ไม่พบเชื้อ เชื้อก่อโรคน่าจะเป็นอะไร",
+   "stem": "A patient has mucopurulent discharge from penis. Gram stain reveals no organism. What is the pathogen?",
    "options": {
     "A": "Chlamydophila psittaci",
     "B": "Ureaplasma urealyticum",
@@ -701,13 +701,13 @@
   },
   "76/17": {
    "box": 4,
-   "stem": "ชายถูกบังคับดื่มน้ำ 20 ลิตรในเวลาสั้น ๆ ค่าใดจะลดลง",
+   "stem": "A man attends a freshy camp and is forced to drink 20 liters of water in quick succession. He comes to the hospital. Which parameter will decrease?",
    "options": {
     "A": "Urine flow rate",
     "B": "Urine osmolality",
-    "C": "GFR",
-    "D": "ECF volume",
-    "E": "ICF volume"
+    "C": "Glomerular filtration rate",
+    "D": "Extracellular fluid volume",
+    "E": "Intracellular fluid volume"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -715,13 +715,13 @@
   },
   "76/22": {
    "box": 21,
-   "stem": "ตัวอย่างปัสสาวะที่ส่งแลบมีกลิ่นแอมโมเนีย สาเหตุคืออะไร",
+   "stem": "A urine sample is sent to the lab. It has an ammonia smell. What causes this condition?",
    "options": {
     "A": "Nephrotic syndrome",
-    "B": "เก็บ/ขนส่งตัวอย่างไม่ถูกต้อง (ตั้งทิ้งไว้นาน)",
+    "B": "Improper handling and storage",
     "C": "Maple syrup urine disease",
     "D": "Diabetes mellitus",
-    "E": "อาหารที่กิน"
+    "E": "Food intake"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -729,7 +729,7 @@
   },
   "76/28": {
    "box": 7,
-   "stem": "ยาลดความดันใดห้ามให้ในหญิงตั้งครรภ์",
+   "stem": "Which drug should not be given to pregnant women?",
    "options": {
     "A": "Labetalol",
     "B": "Nicardipine",
@@ -743,7 +743,7 @@
   },
   "76/30": {
    "box": 7,
-   "stem": "ACE inhibitor ออกฤทธิ์เด่นต่อหลอดเลือด/ส่วนใดของ nephron",
+   "stem": "Where is the target of ACE inhibitors?",
    "options": {
     "A": "Afferent arteriole",
     "B": "Efferent arteriole",
@@ -757,7 +757,7 @@
   },
   "76/70": {
    "box": 7,
-   "stem": "ผู้ป่วยโรคหัวใจ EKG มี tented T wave ยาใดน่าจะเป็นสาเหตุ",
+   "stem": "A patient suffers from a heart condition. EKG shows tented t wave. Which drug might cause this condition?",
    "options": {
     "A": "Losartan",
     "B": "Acetazolamide",
@@ -771,7 +771,7 @@
   },
   "76/76": {
    "box": 11,
-   "stem": "ฮอร์โมนที่ทำให้ Na ในพลาสมาสูงขึ้นและ K ลดลง สร้างที่ใด",
+   "stem": "A hormone causes increased plasma Na+ concentration and decreased plasma K+ concentration. Where is it synthesized?",
    "options": {
     "A": "Adrenal capsule",
     "B": "Zona glomerulosa",
@@ -785,7 +785,7 @@
   },
   "76/77": {
    "box": 3,
-   "stem": "ส่วนประกอบใดอยู่ใน glomerular basement membrane",
+   "stem": "Which of the following is a component of the glomerular basement membrane?",
    "options": {
     "A": "Heparan sulfate",
     "B": "Dermatan sulfate",
@@ -799,7 +799,7 @@
   },
   "76/103": {
    "box": 24,
-   "stem": "นิ่วท่อไตมองไม่เห็นใน plain KUB แต่เห็นใน CT นิ่วน่าจะเป็นชนิดใด",
+   "stem": "A ureteric stone is not seen in plain KUB film but seen in CT. What is the component of the stone?",
    "options": {
     "A": "Magnesium ammonium phosphate",
     "B": "Calcium oxalate monohydrate",
@@ -813,13 +813,13 @@
   },
   "76/135": {
    "box": 2,
-   "stem": "เด็กชายอุบัติเหตุจักรยานกระแทก perineum มีปัสสาวะรั่วเข้า penis และ scrotum fascia ใดกั้นไม่ให้ปัสสาวะไหลไปบริเวณทวารหนัก",
+   "stem": "A boy has a bicycle accident causing an injury at the perineum. He has urine leakage in the penis and scrotum. Which fascia prevents urine flow into the anorectal area?",
    "options": {
-    "A": "Buck's fascia",
+    "A": "Buck’s fascia",
     "B": "Dartos fascia",
     "C": "Colles fascia",
-    "D": "Scarpa's fascia",
-    "E": "Camper's fascia"
+    "D": "Scarpa’s fascia",
+    "E": "Camper’s fascia"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -827,7 +827,7 @@
   },
   "76/139": {
    "box": 27,
-   "stem": "ชายได้ยารักษา overactive bladder ร่วมกับ ketoconazole แล้วปากแห้ง ควรเปลี่ยนเป็นยาใดเพื่อเลี่ยงอาการนี้",
+   "stem": "A drug has been administered to relieve overactive bladder for a man. That man has ketoconazole on his medication list as well. Later, the man complains about dry lips, which drug should be used instead to avoid this side effect?",
    "options": {
     "A": "Oxybutynin",
     "B": "Trospium",
@@ -841,7 +841,7 @@
   },
   "76/163": {
    "box": 8,
-   "stem": "ข้อใดเป็นผลข้างเคียงของ tenofovir",
+   "stem": "Which of the following is a side effect of tenofovir?",
    "options": {
     "A": "Hypophosphatemia",
     "B": "Hyperkalemia",
@@ -854,7 +854,7 @@
   },
   "76/174": {
    "box": 1,
-   "stem": "ผู้ป่วยมีเยื่อบุลำไส้ (intestinal mucosa) ที่สะดือ มีต้นกำเนิดจากโครงสร้างใด",
+   "stem": "A patient has intestinal mucosa at the umbilicus. What is its embryonic origin?",
    "options": {
     "A": "Urachus",
     "B": "Umbilical cord",
@@ -866,10 +866,10 @@
   },
   "76/175": {
    "box": 5,
-   "stem": "ผลแลบมี phosphate ต่ำเพียงอย่างเดียว ส่วน electrolyte อื่นรวมทั้ง Ca ปกติ สาเหตุที่เป็นไปได้คือ",
+   "stem": "A lab result of a patient shows low phosphate levels, but other electrolytes and ions levels are normal, including calcium levels. Which could be the cause of this lab result?",
    "options": {
     "A": "Hyperparathyroidism",
-    "B": "Sodium–phosphate cotransporter บกพร่อง",
+    "B": "Impaired sodium phosphate cotransporter",
     "C": "Lab error"
    },
    "answer": "B",
@@ -879,9 +879,9 @@
   },
   "76/214": {
    "box": 17,
-   "stem": "ชิ้นเนื้อไตย้อม immunofluorescence เห็น IgG เป็นเส้นตรงตาม GBM (linear) ไม่เป็นจุด เกิดจากอะไร",
+   "stem": "ชิ้นเนื้อ ไต ย้อมติด IgG linear? GBM เป็นเส้น ไม่เป็นจุด เกิดจากอะไร",
    "options": {
-    "A": "Anti-dsDNA",
+    "A": "Anti-DsDNA",
     "B": "Anti-GBM",
     "C": "ANCA"
    },
@@ -891,12 +891,12 @@
   },
   "76/222": {
    "box": 12,
-   "stem": "ผู้ป่วยมาห้องฉุกเฉินด้วย morphine เกินขนาด ผล blood gas ควรเป็นแบบใด",
+   "stem": "A patient comes to the ER with morphine overdose. What should be the result of his blood gas?",
    "options": {
-    "A": "pH 7.27, pCO2 60, HCO3 26, AG 12",
-    "B": "pH 7.04, pCO2 60, HCO3 19",
-    "C": "pCO2 20",
-    "D": "pCO2 14"
+    "A": "pH 7.27, CO2 60, HCO3- 26, anion gap 12",
+    "B": "pH 7.04, CO2 60, HCO3- 19",
+    "C": "CO2 20",
+    "D": "CO2 14"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -906,13 +906,13 @@
   },
   "76/223": {
    "box": 12,
-   "stem": "ผู้ป่วยอาเจียนรุนแรง Na 144, Cl 95, HCO3 (total CO2) 14 แปลผลอย่างไร",
+   "stem": "A patient is presented to the ED (emergency department) with severe nausea and vomiting. Her electrolytes are as follows: Na+ 144, Cl- 95, CO2 14. Please interpret the result.",
    "options": {
     "A": "Pure respiratory acidosis",
-    "B": "Pure HAGMA",
-    "C": "Pure NAGMA",
-    "D": "HAGMA ร่วมกับ NAGMA",
-    "E": "HAGMA ร่วมกับ metabolic alkalosis"
+    "B": "Pure metabolic acidosis wide anion gap",
+    "C": "Pure metabolic acidosis non anion gap",
+    "D": "Metabolic acidosis wide anion gap with non anion gap",
+    "E": "Metabolic acidosis wide anion gap with metabolic alkalosis"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -921,13 +921,13 @@
   },
   "76/237": {
    "box": 22,
-   "stem": "ภาพ blood smear ของผู้ป่วย CKD stage 3 สาเหตุของภาวะซีดคืออะไร",
+   "stem": "ให้รูป blood smear ของคนเป็น CKD stage 3 ถาม cause of anemia",
    "options": {
     "A": "Iron deficiency",
     "B": "EPO deficiency",
     "C": "G-CSF",
-    "D": "Folate deficiency",
-    "E": "Cobalamin deficiency"
+    "D": "Folate",
+    "E": "Cobalamin"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -937,7 +937,7 @@
   },
   "76/238": {
    "box": 18,
-   "stem": "ภาพชิ้นเนื้อไตแสดง segmental sclerosis ผู้ป่วยน่าจะมีอาการใด",
+   "stem": "ให้รูป kidney, segmental sclerosis",
    "options": {
     "A": "Proteinuria",
     "B": "Hematuria"
@@ -950,11 +950,11 @@
   },
   "76/251": {
    "box": 10,
-   "stem": "ผู้ป่วย hyperkalemia ต้องการ stabilize กล้ามเนื้อหัวใจ ให้อะไร",
+   "stem": "Hyperkalemia and want to stabilize the heart",
    "options": {
     "A": "10% calcium gluconate",
     "B": "IV beta blocker",
-    "C": "7.5% sodium bicarbonate"
+    "C": "7.5%"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -963,7 +963,7 @@
   },
   "76/253": {
    "box": 10,
-   "stem": "EKG มี tall peaked T (hyperkalemia) ให้การรักษาอะไรก่อน",
+   "stem": "Tall peak T รักษาด้วยอะไร",
    "options": {
     "A": "Potassium binding resin",
     "B": "Calcium"
@@ -974,10 +974,10 @@
   },
   "76/257": {
    "box": 17,
-   "stem": "หลังเป็น streptococcal pharyngitis ไตจะเกิดพยาธิสภาพอะไร",
+   "stem": "Streptococcal pharyngitis then what happen to kidney",
    "options": {
     "A": "Immune complex deposit",
-    "B": "Anti-glomerular basement membrane"
+    "B": "Glomerular BM"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -986,10 +986,10 @@
   },
   "76/266": {
    "box": 17,
-   "stem": "ลักษณะ double contour (tram-track) ในชิ้นเนื้อไตเกิดที่โครงสร้างใด",
+   "stem": "Double contour",
    "options": {
     "A": "Endothelium",
-    "B": "Mesangial cell",
+    "B": "Mesangial",
     "C": "GBM"
    },
    "answer": "C",
@@ -998,11 +998,11 @@
   },
   "76/268": {
    "box": 18,
-   "stem": "ใน membranous nephropathy IgG สะสมที่ตำแหน่งใด",
+   "stem": "IgG deposit",
    "options": {
     "A": "Mesangial",
     "B": "Endocapillary",
-    "C": "Slit diaphragm (subepithelial)"
+    "C": "Slit diaphragm"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -1011,7 +1011,7 @@
   },
   "77/17": {
    "box": 1,
-   "stem": "ทารกแรกเกิดหายใจล้มเหลวรุนแรง มี renal agenesis ไม่มี minor/major calyx, pelvis และ collecting tubule เกิดจากความผิดปกติของการเจริญส่วนใด",
+   "stem": "Newborn suffered from severe respiratory failure. Renal agenesis with no minor calyx, major calyx, pelvis, and collecting tubule เกิดจาก developmental defect อะไร",
    "options": {
     "A": "Pronephros",
     "B": "Mesonephros",
@@ -1024,11 +1024,11 @@
   },
   "77/18": {
    "box": 1,
-   "stem": "หญิงแท้งบ่อย ตรวจพบ bicornuate uterus เกิดจากความล้มเหลวของอะไร",
+   "stem": "Women complained of miscarriage many times. Bicornuate uterus เกิดจาก failure อะไร",
    "options": {
-    "A": "Fusion ของ paramesonephric ducts",
-    "B": "Fusion ของ mesonephric ducts",
-    "C": "Degeneration ของ paramesonephric ducts"
+    "A": "Fusion of paramesonephric ducts",
+    "B": "Fusion of mesonephric ducts",
+    "C": "Degeneration of paramesonephric ducts"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1036,7 +1036,7 @@
   },
   "77/43": {
    "box": 10,
-   "stem": "แพทย์เช็ดแอลกอฮอล์แล้วไม่รอให้แห้ง ใช้เข็ม 24G และดูดเลือดแรง ค่าใดจะสูงขึ้นจากการกระทำนี้",
+   "stem": "A doctor wiped an alcohol pad and did not wait long enough to let the skin dry. Moreover, he used a 24G needle and drew the blood with powerful force. What electrolyte would be increased due to his action?",
    "options": {
     "A": "Potassium",
     "B": "Sodium",
@@ -1050,13 +1050,13 @@
   },
   "77/47": {
    "box": 8,
-   "stem": "ผู้ป่วย UTI รักษา 3 วันไม่ดีขึ้น เปลี่ยนเป็น gentamicin ขนาด 240 mg/วัน ควรบริหารอย่างไร",
+   "stem": "infect UTI รักษาแล้ว 3 วันไม่หาย ทำยังไงต่อgentamicin ต้องให้ยังไง (note: dose 240 mg/day)",
    "options": {
-    "A": "IV bolus 60 mg ทุก 6 ชม.",
-    "B": "IV bolus 80 mg ทุก 8 ชม.",
-    "C": "IV bolus 120 mg ทุก 12 ชม.",
-    "D": "หยด 240 mg ใน 60 นาที วันละครั้ง",
-    "E": "หยด 120 mg ทุก 12 ชม."
+    "A": "IV bolus 60 every 6 hrs",
+    "B": "IV bolus 80 every 8 hrs",
+    "C": "IV bolus 120 every 12 hrs",
+    "D": "drip 240 in 60 minute once daily",
+    "E": "drip 120 every 12 hrs"
    },
    "answer": "D",
    "source": "เฉลย77",
@@ -1064,10 +1064,10 @@
   },
   "77/48": {
    "box": 12,
-   "stem": "ผู้ป่วยซึมเศร้ากิน aspirin เกินขนาด ระดับ salicylate สูง ข้อใดเกิดน้อยที่สุด",
+   "stem": "คนไข้คนหนึ่งมีภาวะซึมเศร้า ใช้ aspirin เกินขนาด มา ER เจาะพบ salicylate level สูง ถามว่าคนนี้น่าจะเกิดอะไรน้อยที่สุด",
    "options": {
     "A": "Respiratory alkalosis",
-    "B": "เสี่ยง peptic ulcer มากขึ้น",
+    "B": "Higher risk of peptic ulcer",
     "C": "Metabolic acidosis",
     "D": "Platelet dysfunction",
     "E": "Hyperprothrombinemia"
@@ -1078,11 +1078,11 @@
   },
   "77/49": {
    "box": 8,
-   "stem": "ผู้ป่วยได้ยาเคมีบำบัดแล้วเกิด AKI ยาใดน่าจะเป็นสาเหตุ",
+   "stem": "Anticancer drug ได้แล้วเป็น AKI น่าจะเป็นยาตัวไหน",
    "options": {
     "A": "Cisplatin",
     "B": "Paclitaxel",
-    "C": "Methotrexate"
+    "C": "Methotrexatex1"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1091,7 +1091,7 @@
   },
   "77/53": {
    "box": 6,
-   "stem": "ผู้ป่วยความดันสูงได้ยาแล้วเกิด hypokalemia, metabolic alkalosis และ hypercalcemia ยาใดเป็นสาเหตุ",
+   "stem": "A patient with hypertension received a drug that caused hypokalemia, metabolic alkalosis, hypercalcemia. Which is the culprit drug?",
    "options": {
     "A": "Hydrochlorothiazide",
     "B": "Furosemide",
@@ -1103,12 +1103,12 @@
   },
   "77/61": {
    "box": 22,
-   "stem": "ผู้ป่วย CKD stage 4 ได้ erythropoiesis-stimulating agent แต่ Hb ยังต่ำ ควรให้อะไรร่วม",
+   "stem": "คนไข้เป็นโรค CKD stage 4 ต้องให้ยา Erythropoietin stimulating agents แต่ Hb ยังต่ำถามว่าต้องให้ยาอะไรควบคู่ไปด้วย?",
    "options": {
-    "A": "Oral ferrous sulfate + folate",
-    "B": "IV iron",
+    "A": "Oral ferrous sulfate and folate",
+    "B": "IV Iron",
     "C": "Vitamin A",
-    "D": "Leukocyte-poor packed red cell"
+    "D": "Leukocytes-poor pack red cell"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1117,11 +1117,11 @@
   },
   "77/105": {
    "box": 17,
-   "stem": "เด็ก 10 ปี มีผื่นแดงคลำได้ ปัสสาวะเป็นเลือด อุจจาระมีเลือด ปวดข้อ กลไกการเกิดโรคคืออะไร",
+   "stem": "Red palpable rash, 10 yrs old, ฉี่เป็นเลือด ขี้เลือด ปวดข้อ ถาม pathogenesis",
    "options": {
     "A": "Eosinophil activation",
     "B": "IgA immune complex deposition",
-    "C": "Fibrinoid necrosis จาก ANCA"
+    "C": "Necrosis something"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -1130,12 +1130,12 @@
   },
   "77/128": {
    "box": 12,
-   "stem": "Na 138, Cl 108, K 3.56, pH 7.43, HCO3 9, pCO2 20 แปลผลอย่างไร",
+   "stem": "Na 138, Cl 108, K 3.56, pH 7.43 Bicarbonate 9, pCO2 20 ให้แปลผล",
    "options": {
-    "A": "Respiratory alkalosis + pure WAGMA",
-    "B": "Respiratory acidosis + metabolic alkalosis",
-    "C": "Respiratory alkalosis + WAGMA + metabolic alkalosis",
-    "D": "Respiratory alkalosis + WAGMA + NAGMA"
+    "A": "Respiratory alkalosis with pure WAGMA",
+    "B": "Respiratory acidosis with metabolic alkalosis",
+    "C": "Respiratory alkalosis with WAGMA concurrent with metabolic alkalosis",
+    "D": "Respiratory alkalosis with WAGMA and NAGMA"
    },
    "answer": "D",
    "source": "เฉลย77",
@@ -1144,13 +1144,13 @@
   },
   "77/157": {
    "box": 7,
-   "stem": "ผู้ป่วยความดันสูง GFR ราว 60 กว่า น้ำตาลขณะอดอาหารสูง ได้ losartan 1 สัปดาห์ จะเกิดอะไรขึ้น",
+   "stem": "คนไข้มี Hypertension GFR 60 กว่า Fasting blood sugar สูง ให้ Losartan ไป 1 อาทิตย์จะเกิดอะไรขึ้น",
    "options": {
-    "A": "ปริมาณปัสสาวะลดลง",
-    "B": "eGFR ลดลง",
-    "C": "BUN สูงขึ้น",
-    "D": "FBS สูงขึ้น",
-    "E": "โปรตีนในปัสสาวะเพิ่มขึ้น"
+    "A": "Decrease urine volume",
+    "B": "Decrease eGFR",
+    "C": "Higher BUN",
+    "D": "Higher FBS",
+    "E": "Increased protein in urine"
    },
    "answer": "B",
    "source": "เฉลย77",
@@ -1159,13 +1159,13 @@
   },
   "77/187": {
    "box": 25,
-   "stem": "ฝากครรภ์พบว่าทารกมีไตผิดปกติ มี oligohydramnios และ Potter sequence ต้องยุติการตั้งครรภ์ โรคนี้ถ่ายทอดแบบใด",
+   "stem": "Prenatal care showed that the fetus had kidney anomaly. The mother had to terminate the pregnancy. เกิด oligohydramnios, Potter sequence ถาม Mode of inheritance",
    "options": {
-    "A": "Autosomal dominant",
-    "B": "Autosomal recessive",
-    "C": "X-linked dominant",
-    "D": "X-linked recessive",
-    "E": "Mitochondrial"
+    "A": "Autosomal Dominant",
+    "B": "Autosomal Recessive",
+    "C": "X-linked Dominant",
+    "D": "X-linked Recessive",
+    "E": "Mitochondrial inheritance"
    },
    "answer": "B",
    "source": "เฉลย77",
@@ -1173,13 +1173,13 @@
   },
   "77/188": {
    "box": 14,
-   "stem": "หญิงใช้ tenofovir ซึ่งโจทย์บอกว่ายับยั้งการหลั่ง proton ในเซลล์ท่อไต เป็น RTA ชนิดใด",
+   "stem": "A woman currently takes Tenofovir, which inhibits proton secretion in tubular cells. Which of the following is the type of renal tubular acidosis she has?",
    "options": {
-    "A": "RTA type 1",
-    "B": "RTA type 2",
-    "C": "RTA type 3",
-    "D": "RTA type 4",
-    "E": "RTA mixed type 1 + 2"
+    "A": "Renal tubular acidosis type 1",
+    "B": "Renal tubular acidosis type 2",
+    "C": "Renal tubular acidosis type 3",
+    "D": "Renal tubular acidosis type 4",
+    "E": "Renal tubular acidosis mixed type 1 and type 2"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1188,7 +1188,7 @@
   },
   "77/189": {
    "box": 7,
-   "stem": "ผู้ป่วย BP 200/100 ฟังได้ abdominal bruit การวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A patient with BP 200/100 with abdominal bruit heard. What is the most likely diagnosis?",
    "options": {
     "A": "Renal artery stenosis",
     "B": "Essential hypertension",
@@ -1202,7 +1202,7 @@
   },
   "77/190": {
    "box": 23,
-   "stem": "หญิงตั้งครรภ์ 25 ปี เป็น UTI เพาะเชื้อพบ staphylococcus ที่ดื้อ novobiocin เชื้อคือ",
+   "stem": "25-year-old pregnant woman, UTI culture : Novobiocin resistance",
    "options": {
     "A": "S. saprophyticus",
     "B": "S. epidermidis",
@@ -1215,12 +1215,12 @@
   },
   "77/191": {
    "box": 2,
-   "stem": "ผู้ป่วยปัสสาวะเป็นเลือดและเจ็บขณะปัสสาวะ ภาพ plain abdomen เห็นเงานิ่วระดับ L3–L4 รอยโรคอยู่ที่ใด",
+   "stem": "Gross hematuria with painful urination, plain abdomen film reveals as follow (แถวระหว่าง L3 - L4). Where is the lesion",
    "options": {
     "A": "Minor calyx",
     "B": "Major calyx",
     "C": "Ureter",
-    "D": "Ureterovesical junction",
+    "D": "UVJ junction",
     "E": "Bladder"
    },
    "answer": "C",
@@ -1230,13 +1230,13 @@
   },
   "77/192": {
    "box": 24,
-   "stem": "สงสัยนิ่วทางเดินปัสสาวะ แต่ plain film มองไม่เห็นเพราะอุจจาระบัง ควรส่งตรวจอะไรต่อ",
+   "stem": "ให้อาการเป็นนิ่วร้าว ตรวจ plan film ไม่เจอเพราะมี fecal content บัง ส่งไรต่อ",
    "options": {
-    "A": "CT KUB (non-contrast)",
+    "A": "CT KUB",
     "B": "Renal scintigraphy",
     "C": "MRI",
     "D": "Urinalysis",
-    "E": "ถ่าย plain film ซ้ำหลังให้ยาระบาย"
+    "E": "Repeat plain film after laxative"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1244,7 +1244,7 @@
   },
   "77/193": {
    "box": 23,
-   "stem": "Cystitis ไม่ดีขึ้นหลังได้ ceftazidime ผลความไวพบ E. coli ดื้อ 3rd-generation cephalosporin ยาที่เลือกคือ",
+   "stem": "Cystitis has not improved after treatment with ceftazidime. AST shows 3rd gen cephalosporin-resistant E.coli. Which is the drug of choice?",
    "options": {
     "A": "Sulbactam",
     "B": "Gentamicin",
@@ -1258,12 +1258,12 @@
   },
   "77/194": {
    "box": 23,
-   "stem": "หญิงตั้งครรภ์เป็น cystitis UA nitrite บวก เพาะบน CLED agar ได้โคโลนีสีเหลือง เชื้อที่น่าจะเป็นคือ",
+   "stem": "Pregnant women had cystitis. UA shows nitrite positive. CLED agar incubation shows yellow colonies. Which is the most likely pathogen?",
    "options": {
     "A": "Escherichia coli",
     "B": "Proteus mirabilis",
     "C": "Klebsiella pneumoniae",
-    "D": "Enterobacter cloacae"
+    "D": "Enterobac cloacae"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1271,7 +1271,7 @@
   },
   "77/195": {
    "box": 26,
-   "stem": "สาเหตุที่น่าจะเป็นที่สุดของ squamous cell carcinoma ของกระเพาะปัสสาวะ",
+   "stem": "The most likely cause of bladder squamous cell carcinoma?",
    "options": {
     "A": "Schistosoma haematobium",
     "B": "Smoking"
@@ -1282,7 +1282,7 @@
   },
   "77/196": {
    "box": 26,
-   "stem": "ชายปัสสาวะเป็นเลือดแบบไม่เจ็บ ทำงานโรงงานสีย้อมและสูบบุหรี่เรื้อรัง สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "A male patient complains with painless hematuria. He has been working at a dye factory and is a chronic smoker. Which is the most likely cause?",
    "options": {
     "A": "Urothelial cancer",
     "B": "Ureteric stone",
@@ -1295,11 +1295,11 @@
   },
   "77/198": {
    "box": 9,
-   "stem": "ผู้ป่วย SIADH Na 120 urine osmolality 800 ข้อใดถูก",
+   "stem": "A patient with SIADH has serum Na 120, urine osmol 800. Which is correct?",
    "options": {
-    "A": "Thirst center ถูกกระตุ้นมากขึ้น",
-    "B": "ดูดกลับ urea ที่ medullary collecting duct เพิ่มขึ้น",
-    "C": "Aquaporin ที่ loop of Henle เพิ่มขึ้น"
+    "A": "Increase thirst center activation",
+    "B": "Increased reabsorption of urea at medullary collecting tubule",
+    "C": "Increased aquaporin expression at loop of Henle"
    },
    "answer": "B",
    "source": "เฉลย77",
@@ -1307,7 +1307,7 @@
   },
   "77/199": {
    "box": 27,
-   "stem": "Prostate cancer เกิดใน zone ใดมากที่สุด",
+   "stem": "Zone ที่เป็น prostate cancer มากสุด",
    "options": {
     "A": "Periurethral",
     "B": "Peripheral",
@@ -1320,9 +1320,9 @@
   },
   "77/200": {
    "box": 3,
-   "stem": "หน้าที่ของ mesangial cell คือข้อใด",
+   "stem": "Mesangial cell function คืออะไร",
    "options": {
-    "A": "ค้ำจุนผนัง capillary ใน glomerulus",
+    "A": "Support arteriole vessel wall",
     "B": "เป็น filtration barrier หลัก",
     "C": "แยก Bowman's space ออกจาก capillary",
     "D": "หลั่ง renin"
@@ -1335,7 +1335,7 @@
   },
   "77/201": {
    "box": 17,
-   "stem": "ให้ภาพชิ้นเนื้อไต (PMN แทรกและ endocapillary hypercellularity แบบ PSGN) ข้อใดถูก",
+   "stem": "ให้รูป histo มา ถามว่าข้อใดถูก",
    "options": {
     "A": "Microalbuminuria",
     "B": "WBC cast",
@@ -1349,7 +1349,7 @@
   },
   "77/202": {
    "box": 16,
-   "stem": "ผู้ป่วยตรวจปัสสาวะพบ protein 3+ น่าจะพบอะไรร่วม",
+   "stem": "คนไข้ ตรวจ urine เจอ protein 3+ ถามว่ามีโอกาสเจออะไรอีก",
    "options": {
     "A": "Oval fat body",
     "B": "Broad cast"
@@ -1360,13 +1360,13 @@
   },
   "77/207": {
    "box": 2,
-   "stem": "'Bag of worms' (varicocele) เกิดจากความผิดปกติที่รอยต่อของหลอดเลือดใด",
+   "stem": "“bag of worms” เกิดจาก lesion at vessel junction อะไร",
    "options": {
-    "A": "Left testicular vein – left renal vein",
-    "B": "Left testicular artery – IVC",
-    "C": "Left testicular vein – common iliac vein",
-    "D": "Left testicular vein – internal iliac vein",
-    "E": "Left testicular vein – IVC"
+    "A": "left testicular vein - left renal vein",
+    "B": "left testicular artery - inferior vena cava",
+    "C": "left testicular vein - common iliac vein",
+    "D": "left testicular vein - internal iliac vein",
+    "E": "left testicular vein - inferior vena cava"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1374,7 +1374,7 @@
   },
   "77/212": {
    "box": 23,
-   "stem": "ชายปัสสาวะแสบและมีหนองจากท่อปัสสาวะ ได้ ceftriaxone แล้วยังมี mucopurulent discharge ควรให้ยาใดเพิ่มเพื่อครอบคลุมเชื้อ",
+   "stem": "A male patient complained of having dysuria and purulent discharge. He was treated with ceftriaxone but still having mucopurulent discharge. What should be given เพื่อให้ครอบคลุมเชื้อ ?",
    "options": {
     "A": "Doxycycline",
     "B": "Ceftriaxone ซ้ำขนาดสูงขึ้น",
@@ -1388,9 +1388,9 @@
   },
   "77/223": {
    "box": 15,
-   "stem": "ผลของ PTH ต่อการดูดกลับที่ไตคือข้อใด",
+   "stem": "ข้อใดเป็นผลของ parathyroid hormone ที่ regulate reabsorption at kidney",
    "options": {
-    "A": "Ca ↑, phosphate ↓, Na ↓",
+    "A": "calcium (higher) phosphate (lower) sodium (lower)",
     "B": "Ca ↓, phosphate ↑, Na ↑",
     "C": "Ca ↑, phosphate ↑, Na ↑",
     "D": "Ca ↓, phosphate ↓, Na ↓"
@@ -1402,7 +1402,7 @@
   },
   "77/224": {
    "box": 11,
-   "stem": "ผู้ป่วยความดันสูงดื้อยา renin ต่ำ aldosterone สูง Na 142, K 3, Cl 105 การวินิจฉัยคือ",
+   "stem": "มีความดันสูง resistance, renin ต่ำ aldosterone สูง เจาะ lab มี Na 142 K3 Cl 105",
    "options": {
     "A": "Conn syndrome",
     "B": "Pheochromocytoma",
@@ -1415,7 +1415,7 @@
   },
   "77/225": {
    "box": 15,
-   "stem": "ผู้ป่วย CKD stage 4 ปวดเวลาเคี้ยว ภาพรังสีมี lytic lesion ที่ mandible Ca ปกติ PTH 1180 สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "CKD stage 4 present with chewing pain. CXR shows a lytic lesion at mandible. Normal Ca2+ PTH level 1180. Which is the most likely cause?",
    "options": {
     "A": "Primary hyperparathyroidism",
     "B": "Secondary hyperparathyroidism",
@@ -1428,13 +1428,13 @@
   },
   "78/5": {
    "box": 5,
-   "stem": "ผู้ป่วยขาด NKCC (ที่ TAL) จะเกิดผลใด",
+   "stem": "What is the complication in patients with NKCC deficiency?",
    "options": {
     "A": "Hypertension",
     "B": "Hyperkalemia",
     "C": "Metabolic acidosis",
-    "D": "Na ใน medullary interstitium เพิ่ม",
-    "E": "Maximal urine osmolality ลดลง"
+    "D": "Increase sodium concentration at medullary interstitium",
+    "E": "Decrease maximal urine osmolality"
    },
    "answer": "E",
    "source": "เฉลย78",
@@ -1442,13 +1442,13 @@
   },
   "78/6": {
    "box": 27,
-   "stem": "ชายมีประวัติ BPH มาด้วยปัสสาวะออกน้อย/ไม่ออกเฉียบพลัน (acute urinary retention) ควรจัดการอย่างไรก่อน",
+   "stem": "Patient with a history of BPH, which has already been cured for 3 years, came to the ER with a sudden onset of oliguria. What is management?",
    "options": {
     "A": "Foley catheterization",
-    "B": "α1 antagonist ทางหลอดเลือด",
-    "C": "Ultrasound KUB",
+    "B": "Alpha 1 antagonist IV",
+    "C": "KUB ultrasound",
     "D": "Suprapubic cystostomy",
-    "E": "สังเกตอาการ"
+    "E": "Observe"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1456,13 +1456,13 @@
   },
   "78/9": {
    "box": 4,
-   "stem": "ผู้ป่วย CKD กระดูกหักง่าย เกิดจากไตขาด enzyme ใด",
+   "stem": "เป็น CKD กระดูกหักง่าย ขาด enzyme อะไร",
    "options": {
-    "A": "1α-hydroxylase",
-    "B": "20α-hydroxylase",
-    "C": "23α-hydroxylase",
-    "D": "24α-hydroxylase",
-    "E": "25α-hydroxylase"
+    "A": "1-alpha hydroxylase",
+    "B": "20- alpha hydroxylase",
+    "C": "23-alpha hydroxylase",
+    "D": "24-alpha hydroxylase",
+    "E": "25-alpha hydroxylase"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1470,13 +1470,13 @@
   },
   "78/11": {
    "box": 9,
-   "stem": "ผู้ป่วยขาดน้ำได้ crystalloid ข้อใดเป็นคุณสมบัติของ crystalloid",
+   "stem": "คนไข้มี dehydration ให้ crystalloid ไป ข้อใดคือสมบัติของ crystalloid",
    "options": {
-    "A": "น้ำหนักโมเลกุลสูง",
-    "B": "มีแต่ inorganic ion ไม่มีสารอินทรีย์",
-    "C": "ผ่าน semipermeable membrane (ผนัง capillary) ได้",
-    "D": "เป็น semi-synthetic",
-    "E": "เป็นอนุพันธ์จาก plasma ธรรมชาติ"
+    "A": "High molecular weight",
+    "B": "Inorganic ion without organic molecules",
+    "C": "Cross semi-permeable membrane",
+    "D": "Semi-synthetic",
+    "E": "Natural-occurring plasma อะไรซักอย่าง derivative"
    },
    "answer": "C",
    "source": "เฉลย78",
@@ -1485,7 +1485,7 @@
   },
   "78/14": {
    "box": 26,
-   "stem": "ผู้ป่วย urothelial carcinoma ของ bladder ปัจจัยเสี่ยงที่พบบ่อยที่สุดคือ",
+   "stem": "คนไข้เป็น urothelial cancer at bladder ถาม most common risk factor",
    "options": {
     "A": "Alcohol",
     "B": "Smoking",
@@ -1497,7 +1497,7 @@
   },
   "78/18": {
    "box": 17,
-   "stem": "Kidney biopsy (มีภาพ) immunofluorescence ไม่ติดสี (pauci-immune) ตรวจเลือดน่าจะพบอะไร",
+   "stem": "Kidney biopsy เจอตามรูป immunofluorescent ย้อมไม่ติดสี ถามสิ่งที่จะตรวจเจอในเลือด",
    "options": {
     "A": "ANCA",
     "B": "Anti-GBM"
@@ -1510,7 +1510,7 @@
   },
   "78/21": {
    "box": 1,
-   "stem": "เด็กมีของเหลวใสไหลจากสะดือ ตรวจพบช่องต่อกับ bladder เกิดจาก remnant ของโครงสร้างใด",
+   "stem": "เด็ก presented with clear fluid from umbilicus. ตรวจไปพบว่ามีการเชื่อมกับ urinary bladder. โครงสร้างนี้เกิดจาก remnant ของ structure ใด",
    "options": {
     "A": "Persistent urachus",
     "B": "Cloacal membrane",
@@ -1522,7 +1522,7 @@
   },
   "78/22": {
    "box": 6,
-   "stem": "ให้ carbonic anhydrase inhibitor แก่หนู 2 สัปดาห์ จะเกิดภาวะใด",
+   "stem": "ฉีด carbonic anhydrase type IV inhibitor ให้หนู 2 อาทิตย์ หนูจะเป็นอะไร",
    "options": {
     "A": "Metabolic acidosis",
     "B": "Hypokalemia",
@@ -1536,11 +1536,11 @@
   },
   "78/23": {
    "box": 25,
-   "stem": "ชาย 45 ปี hematuria CT ช่องท้อง (มีภาพ) ถาม mode of inheritance",
+   "stem": "A 45-year-old man came with hematuria. CT abdomen as shown ถาม mode of inheritance",
    "options": {
     "A": "X-linked recessive",
     "B": "X-linked dominant",
-    "C": "Mitochondrial",
+    "C": "Mitochondrial inheritance",
     "D": "Autosomal dominant",
     "E": "Autosomal recessive"
    },
@@ -1551,12 +1551,12 @@
   },
   "78/26": {
    "box": 17,
-   "stem": "เด็กเป็น nephritis หลังเจ็บคอราว 2 สัปดาห์ outcome ที่น่าเป็นที่สุด",
+   "stem": "Kid with nephritis หลังจากเป็น sore throat ประมาณ 2 weeks. What is the most possible outcome?",
    "options": {
-    "A": "หายสนิท",
-    "B": "RPGN",
+    "A": "Completely resolve",
+    "B": "Rapidly progressive glomerulonephritis",
     "C": "Tubulointerstitial nephritis",
-    "D": "CKD"
+    "D": "Chronic kidney disease"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1564,12 +1564,12 @@
   },
   "78/31": {
    "box": 4,
-   "stem": "ให้ 5% dextrose ใน half-NSS (D5/N/2) ปริมาณมากแบบ bolus ร่างกายตอบสนองอย่างไร",
+   "stem": "ให้ 5% dextrose ผสม half-NSS (D/N/2) ด้วย high volume bolus จะมีการตอบสนองยังไง",
    "options": {
-    "A": "ADH ลด, ANP ถูกกด",
-    "B": "ADH ลด, RAAS ลด",
-    "C": "ADH เพิ่ม, RAAS ลด",
-    "D": "ADH เพิ่ม, ANP เพิ่ม"
+    "A": "Decreased ADH, suppressed ANP",
+    "B": "Decreased ADH, decreased RAAS",
+    "C": "Increased ADH, decreased RAAS",
+    "D": "Increased ADH, increased ANP"
    },
    "answer": "B",
    "source": "เฉลย78",
@@ -1578,7 +1578,7 @@
   },
   "78/38": {
    "box": 2,
-   "stem": "ผ่าตัดบริเวณ uterine artery เสี่ยงบาดเจ็บอวัยวะใด",
+   "stem": "ผ่าตัดที่ uterine a. เสี่ยงโดนอวัยวะใด",
    "options": {
     "A": "Ureter",
     "B": "Bladder",
@@ -1591,7 +1591,7 @@
   },
   "78/42": {
    "box": 1,
-   "stem": "รูเปิด urethra อยู่ด้าน ventral ของ penis เรียกว่าอะไร",
+   "stem": "Ventral urethral orifice เรียกว่าอะไร",
    "options": {
     "A": "Epispadias",
     "B": "Hypospadias",
@@ -1604,12 +1604,12 @@
   },
   "78/46": {
    "box": 6,
-   "stem": "ผู้ป่วยกินยาแล้วหัวใจเต้นผิดจังหวะ EKG มี tented T wave ยานี้น่าจะออกฤทธิ์อย่างไร",
+   "stem": "กินยาแล้วหัวใจเต้นไม่ปกติ มี tented T wave ถาม mechanism ของยาตัวนี้",
    "options": {
-    "A": "ยับยั้ง carbonic anhydrase",
-    "B": "ยับยั้ง NKCC",
-    "C": "ยับยั้ง Na-Cl cotransporter",
-    "D": "จับ mineralocorticoid receptor (antagonist)"
+    "A": "Inhibit carbonic anhydrase",
+    "B": "Inhibit NKCC",
+    "C": "Inhibit Na-Cl channel",
+    "D": "Binding at mineralocorticoid receptor"
    },
    "answer": "D",
    "source": "เฉลย78",
@@ -1617,7 +1617,7 @@
   },
   "78/49": {
    "box": 27,
-   "stem": "ยารักษา urge urinary incontinence มี side effect ใด",
+   "stem": "กินยาแก้ urge, urinary incontinence อะไรเป็น side effect ของยานี้",
    "options": {
     "A": "Diarrhea",
     "B": "Dementia",
@@ -1629,7 +1629,7 @@
   },
   "78/51": {
    "box": 1,
-   "stem": "เด็กชายมี posterior urethral valve สิ่งที่น่าจะพบคือ",
+   "stem": "บอกอาการเด็กเป็น posterior urethral valve อะไรเป็นสิ่งที่น่าจะเจอ",
    "options": {
     "A": "Urinary tract infection",
     "B": "Oliguria",
@@ -1642,9 +1642,9 @@
   },
   "78/53": {
    "box": 27,
-   "stem": "ยารักษา BPH ออกฤทธิ์ยับยั้งที่เป้าหมายใด",
+   "stem": "BPH ให้ยารักษาที่ใด",
    "options": {
-    "A": "5α-reductase",
+    "A": "5-alpha reductase",
     "B": "PDE5"
    },
    "answer": "A",
@@ -1653,7 +1653,7 @@
   },
   "78/54": {
    "box": 23,
-   "stem": "หญิงมีไข้ ปวด costovertebral angle ซ้าย วินิจฉัยใด",
+   "stem": "ผู้หญิงเป็นไข้ปวด left costovertebral. What is the diagnosis?",
    "options": {
     "A": "Acute cystitis",
     "B": "Acute pyelonephritis"
@@ -1664,12 +1664,12 @@
   },
   "78/55": {
    "box": 9,
-   "stem": "ดื่มน้ำ 4 ลิตร/วัน Sosm 300 Uosm 100 อดน้ำแล้ว Uosm ไม่เปลี่ยน แต่ให้ desmopressin แล้ว Uosm เพิ่ม วินิจฉัยใด",
+   "stem": "ดื่มน้ำ 4 ลิตรทุกวัน serum osmolarity = 300, urine osmolarity = 100 ให้ water restrict แล้ว urine osmolarity ไม่เปลี่ยนแปลง แต่พอให้ desmopressin พบว่า urine osmolarity มากขึ้น ถามว่าเป็นอะไร",
    "options": {
     "A": "Nephrogenic DI",
     "B": "Central DI",
     "C": "Psychogenic polydipsia",
-    "D": "Primary polydipsia",
+    "D": "Primary Polydipsia",
     "E": "SIADH"
    },
    "answer": "B",
@@ -1678,10 +1678,10 @@
   },
   "78/62": {
    "box": 5,
-   "stem": "ส่วนใดของ tubule มีสารน้ำเจือจางที่สุด",
+   "stem": "ส่วนใดของ tubule ไต ที่ dilute ที่สุด",
    "options": {
     "A": "Early DCT",
-    "B": "Thick ascending limb",
+    "B": "Thick ascending limb of Henle",
     "C": "Tip of loop of Henle",
     "D": "Medullary collecting duct"
    },
@@ -1692,11 +1692,11 @@
   },
   "78/63": {
    "box": 20,
-   "stem": "ผู้ป่วย CKD stage 2 ร่วม OA ได้ NSAID แล้ว Cr ขึ้น ควรทำอย่างไร",
+   "stem": "CKD stage 2 + osteoarthritis ได้ยา NSAID ละ Cr คง ทำไงดี",
    "options": {
     "A": "เปลี่ยนเป็น COX-2 inhibitor",
-    "B": "ดูแลให้สารน้ำเพียงพอ (และหยุด NSAID)",
-    "C": "เพิ่ม ACEI",
+    "B": "คอยดูให้ fluid เพียงพอ",
+    "C": "ให้ ACEi",
     "D": "ให้ยาขับปัสสาวะ"
    },
    "answer": "B",
@@ -1706,11 +1706,11 @@
   },
   "78/65": {
    "box": 17,
-   "stem": "เจ็บคอแล้วปัสสาวะเป็นเลือดภายในไม่กี่วัน เป็นซ้ำหลายครั้ง biopsy ไตจะพบอะไร",
+   "stem": "เจ็บคอ ตามด้วยฉี่เป็นเลือดภายในไม่กี่วัน เป็นมาแล้วหลายรอบ ตรวจไตจะเจออะไร",
    "options": {
-    "A": "IgA ใน mesangium",
-    "B": "Diffuse immune complex",
-    "C": "Linear immune complex"
+    "A": "IgA in mesangium",
+    "B": "Diffuse IC",
+    "C": "Linear IC"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1718,7 +1718,7 @@
   },
   "78/75": {
    "box": 18,
-   "stem": "Proteinuria 5 g/วัน โครงสร้างใดผิดปกติ",
+   "stem": "Proteinuria 5 g/day. Which structure has the abnormality?",
    "options": {
     "A": "Podocyte",
     "B": "Lamina densa",
@@ -1730,7 +1730,7 @@
   },
   "78/78": {
    "box": 23,
-   "stem": "หญิงไข้หนาวสั่น UA พบ WBC และ WBC cast ควรทำอะไรต่อ",
+   "stem": "ผู้หญิงเป็นไข้หนาวสั่น ตรวจ UA เจอ WBC, WBC cast ควรทำอะไรต่อ",
    "options": {
     "A": "Discharge",
     "B": "Urine culture",
@@ -1742,10 +1742,10 @@
   },
   "78/94": {
    "box": 15,
-   "stem": "ทำไม secondary hyperparathyroidism (จาก CKD) จึงมี Ca ต่ำ",
+   "stem": "ทำไม secondary hyperparathyroidism ถึง Ca ต่ำ",
    "options": {
-    "A": "Ca จับกับ anion (phosphate) เป็น complex",
-    "B": "25-hydroxycholecalciferol ลดลง"
+    "A": "Calcium anion complex",
+    "B": "Decreased 25 hydroxycholecalciferol"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1754,10 +1754,10 @@
   },
   "78/97": {
    "box": 20,
-   "stem": "ผู้ป่วยแผลไหม้ระดับ 2 45% TBSA มี hypotension, BUN/Cr สูง, K สูง กลไกหลักคืออะไร",
+   "stem": "Patient with second-degree burns 45% of the total body surface. He developed hypotension, bradycardia, elevated serum BUN and serum creatine, hyperkalemia. What is the primary mechanism under these results?",
    "options": {
-    "A": "Cytokine จากการอักเสบทั่วร่าง",
-    "B": "เสียสารน้ำทางผิวหนัง"
+    "A": "Cytokine due to overall inflammation",
+    "B": "Fluid loss due to skin loss"
    },
    "answer": "B",
    "source": "เฉลย78",
@@ -1766,7 +1766,7 @@
   },
   "78/120": {
    "box": 26,
-   "stem": "ชาย 30 ปีปัสสาวะแสบ UA พบไข่ขนาด ~110–170 × 40–70 µm มี terminal spine เด่น เชื้อใด",
+   "stem": "A 30-year-old patient has painful urination. Urinalysis reveals an egg with 110-170 µm long, 40-70 µm wide with conspicuous terminal spine. What is the most likely organism?",
    "options": {
     "A": "Schistosoma haematobium",
     "B": "Schistosoma mansoni",
@@ -1779,7 +1779,7 @@
   },
   "78/188": {
    "box": 12,
-   "stem": "ชายมี lactic acidosis แต่ pH ในเซลล์คงเดิม buffer ใดแรงที่สุดใน ICF",
+   "stem": "A 30-year-old man presents with metabolic lactic acidosis. His pH = 7.37 pCO2 = XX, HCO3- = YY (<24). However, his intracellular pH remains unchanged. What is the strongest buffer system for intracellular fluid?",
    "options": {
     "A": "Phosphate buffer",
     "B": "Bicarbonate buffer",
@@ -1792,7 +1792,7 @@
   },
   "78/192": {
    "box": 7,
-   "stem": "ชายเป็น HT + DM ได้ ACEI แล้วความดันยังสูง ควรเพิ่มยาใด",
+   "stem": "ชายคนหนึ่งเป็นความดัน + DM รักษาด้วย ACEI พบว่าความดันยังสูงอยู่ ควรทำไงต่อ",
    "options": {
     "A": "Thiazide",
     "B": "Labetalol",
@@ -1804,13 +1804,13 @@
   },
   "78/195": {
    "box": 7,
-   "stem": "Essential hypertension เกิดจากกลไกใด",
+   "stem": "Essential hypertension เกิดจาก mechanism อะไร",
    "options": {
-    "A": "Renal pressure-natriuresis curve เลื่อนไปซ้าย",
-    "B": "เพิ่มการหลั่ง endothelium-derived constricting factor",
+    "A": "Renal pressure natriuresis shift to left",
+    "B": "Enhanced release of endothelium constricting factor",
     "C": "Vascular remodelling",
-    "D": "Sympathetic ถูกกด",
-    "E": "RAAS ถูกกด"
+    "D": "Sympathetic suppression",
+    "E": "RAAS suppression"
    },
    "answer": "C",
    "source": "เฉลย78",
@@ -1819,9 +1819,9 @@
   },
   "78/207": {
    "box": 27,
-   "stem": "ผู้ป่วยมี magnetic gait ปั่นจักรยานในอากาศได้ และปัสสาวะกลั้นไม่อยู่ วินิจฉัยใด",
+   "stem": "คนไข้มี magnetic gait, can perform air cycling, urinary incontinence. What is the diagnosis?",
    "options": {
-    "A": "Normal pressure hydrocephalus",
+    "A": "NPH",
     "B": "Frontotemporal dementia",
     "C": "Alzheimer"
    },
@@ -1831,9 +1831,9 @@
   },
   "78/X1": {
    "box": 23,
-   "stem": "Urethritis ที่ gram stain ไม่พบเชื้อ น่าจะเกิดจากเชื้อใด",
+   "stem": "urethritis gram stain ไม่เจอเชื้อ",
    "options": {
-    "A": "Chlamydia trachomatis",
+    "A": "Chlamydia",
     "B": "Neisseria gonorrhoeae",
     "C": "Treponema pallidum",
     "D": "Candida albicans"
@@ -1845,7 +1845,7 @@
   },
   "78/X3": {
    "box": 23,
-   "stem": "Pyuria + CVA tenderness + ไข้ วินิจฉัยใด",
+   "stem": "pyuria, cva tenderness, fever",
    "options": {
     "A": "Acute pyelonephritis",
     "B": "Acute cystitis",
@@ -1860,9 +1860,9 @@
   },
   "78/X5": {
    "box": 23,
-   "stem": "UTI เพาะเชื้อได้โคโลนีสีชมพูเยิ้ม (mucoid) บน MacConkey เชื้อใด",
+   "stem": "UTI with pink mucoid colony",
    "options": {
-    "A": "Klebsiella pneumoniae",
+    "A": "Klebsiella",
     "B": "Proteus mirabilis",
     "C": "Pseudomonas aeruginosa",
     "D": "Escherichia coli",
@@ -1875,9 +1875,9 @@
   },
   "78/X7": {
    "box": 27,
-   "stem": "ยาที่ใช้บ่อยในการรักษา BPH คือ",
+   "stem": "what is the common drug for BPH",
    "options": {
-    "A": "α1 antagonist",
+    "A": "Alpha1 antagonist",
     "B": "β2 agonist",
     "C": "Antimuscarinic",
     "D": "Loop diuretic"
@@ -1889,9 +1889,9 @@
   },
   "78/X10": {
    "box": 7,
-   "stem": "ผู้ป่วยความดันสูง ได้ ACEI แล้ว Cr ขึ้นสูงมากจนต้องหยุดยา น่าจะมีภาวะใด",
+   "stem": "ความดันสูง ให้ ACEi แต่ Cr ขึ้นสูงจัด เลยต้องหยุดให้ยา ถามว่าเป็นอะไร",
    "options": {
-    "A": "Renal artery stenosis (bilateral)",
+    "A": "Renal a. Stenosis",
     "B": "Essential hypertension",
     "C": "Primary hyperaldosteronism",
     "D": "Pheochromocytoma"
@@ -1903,7 +1903,7 @@
   },
   "78/X19": {
    "box": 22,
-   "stem": "เครื่อง hemodialysis มีไม่พอสำหรับผู้ป่วยทุกคน ควรทำอย่างไร",
+   "stem": "hemodialysis เครื่องเต็ม ทำไงดี",
    "options": {
     "A": "จัดสรรตามเกณฑ์ทางการแพทย์ที่โปร่งใสและเป็นธรรม",
     "B": "ให้คนที่จ่ายได้มากกว่าก่อน",
@@ -1918,7 +1918,7 @@
   },
   "78/X20": {
    "box": 12,
-   "stem": "แปลผล blood gas (ตัวเลขไม่ได้บันทึกไว้) คำตอบคือ chronic respiratory alkalosis ร่วม metabolic acidosis",
+   "stem": "blood gas; chronic respiratory alkalosis with met acidosis",
    "options": {
     "A": "Chronic respiratory alkalosis ร่วม metabolic acidosis",
     "B": "Acute respiratory alkalosis อย่างเดียว",
@@ -1933,7 +1933,7 @@
   },
   "79/31": {
    "box": 1,
-   "stem": "ทารกมีความผิดปกติไตแบบถุงน้ำแต่กำเนิด nephron ของไตถาวรเจริญมาจากโครงสร้างใด",
+   "stem": "A newborn is diagnosed with a congenital cystic kidney abnormality. Which embryonic structure gives rise to the renal tissue (nephrons) of the definitive kidney?",
    "options": {
     "A": "Mesonephric duct",
     "B": "Metanephric blastema",
@@ -1947,13 +1947,13 @@
   },
   "79/94": {
    "box": 9,
-   "stem": "บาดเจ็บ hypothalamus จากอุบัติเหตุ ฮอร์โมนใดเกี่ยวกับการคั่งน้ำโดยตรงที่สุด",
+   "stem": "A patient is involved in a motor vehicle accident and sustains an injury involving the hypothalamus. Which hormone is most directly associated with water retention?",
    "options": {
     "A": "Cortisol",
-    "B": "ADH",
+    "B": "Antidiuretic hormone",
     "C": "Renin",
     "D": "Aldosterone",
-    "E": "ANP"
+    "E": "Atrial natriuretic peptide"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -1961,13 +1961,13 @@
   },
   "79/146": {
    "box": 10,
-   "stem": "ผู้ป่วย CKD อ่อนแรง K 7.2 EKG peaked T + QRS กว้าง การรักษาทันทีที่เหมาะสมที่สุด",
+   "stem": "A 58-year-old man with chronic kidney disease presents with generalized weakness. His serum potassium is 7.2 mEq/L, and EKG shows peaked T waves with QRS widening. Which of the following is the most appropriate immediate treatment?",
    "options": {
-    "A": "Sodium polystyrene sulfonate กิน",
-    "B": "Calcium gluconate IV",
-    "C": "Furosemide IV",
-    "D": "Insulin IV โดยไม่ให้ glucose",
-    "E": "Sodium bicarbonate อย่างเดียว"
+    "A": "Oral sodium polystyrene sulfonate",
+    "B": "IV calcium gluconate",
+    "C": "IV furosemide",
+    "D": "IV insulin without glucose",
+    "E": "Sodium bicarbonate alone"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -1975,13 +1975,13 @@
   },
   "79/191": {
    "box": 20,
-   "stem": "หญิงมีไข้ ผื่นคัน หลังเริ่มยาปฏิชีวนะรักษา UTI 1 สัปดาห์ ต่อมาปัสสาวะออกน้อยและปวดเอว วินิจฉัยใด",
+   "stem": "A 40-year-old woman presents with fever, malaise, and a pruritic rash that began one week after starting a new antibiotic for a urinary tract infection. She subsequently develops decreased urine output and flank discomfort. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Acute tubular necrosis",
     "B": "Acute interstitial nephritis",
     "C": "Acute pyelonephritis",
     "D": "Minimal change disease",
-    "E": "PSGN"
+    "E": "Poststreptococcal glomerulonephritis"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -1989,10 +1989,10 @@
   },
   "79/192": {
    "box": 2,
-   "stem": "ชายปวดเอวขวาร้าวลงขาหนีบแบบ ureteric colic ทำภาพถ่ายรังสี นิ่วใน ureter น่าจะอยู่ตำแหน่งใดบนภาพ",
+   "stem": "A man presents with sudden, severe right flank pain radiating toward the groin, consistent with ureteric colic. Imaging is performed to identify the location of the lesion. At which anatomical site is a ureteric stone most likely to be located?",
    "options": {
-    "A": "แนว L5 transverse process เหนือ sacroiliac joint",
-    "B": "Rib 12 ด้านข้าง vertebral body",
+    "A": "L5 transverse process above the sacroiliac joint",
+    "B": "Rib 12 lateral to the vertebral body",
     "C": "Pubic symphysis",
     "D": "Greater trochanter",
     "E": "Ischial spine"
@@ -2005,7 +2005,7 @@
   },
   "79/193": {
    "box": 6,
-   "stem": "ผู้ป่วยมะเร็งโพรงหลังจมูก Ca 13.7 mg/dL หลังให้ IV fluid เพียงพอแล้ว ควรให้ยาใดเพิ่ม",
+   "stem": "A 40-year-old woman with nasopharyngeal carcinoma presents with fatigue, constipation, and increased thirst. Laboratory testing shows a serum calcium level of 13.7 mg/dL. After adequate IV hydration, which of the following is the most appropriate additional treatment?",
    "options": {
     "A": "Acetazolamide",
     "B": "Tolvaptan",
@@ -2020,12 +2020,12 @@
   },
   "79/194": {
    "box": 17,
-   "stem": "หญิงเป็น SLE มี proteinuria hematuria และไตเสื่อมลง ผล biopsy ใดจำเพาะกับ lupus nephritis",
+   "stem": "A 28-year-old woman with systemic lupus erythematosus develops proteinuria, hematuria, and worsening renal function. Kidney biopsy is performed. Which of the following histopathologic findings is most characteristic of lupus nephritis?",
    "options": {
-    "A": "Wire-loop lesion",
+    "A": "Wire-loop lesions",
     "B": "Cryoglobulin deposition",
     "C": "Crescent formation",
-    "D": "Exudative lesion",
+    "D": "Exudative lesions",
     "E": "Glomerulosclerosis"
    },
    "answer": "A",
@@ -2034,7 +2034,7 @@
   },
   "79/195": {
    "box": 22,
-   "stem": "ผู้ป่วย CKD stage 4 สติดี เข้าใจข้อมูลชัดเจน ปฏิเสธการฟอกเลือดซ้ำ ๆ แพทย์ควรยึดหลักจริยธรรมใด",
+   "stem": "A patient with stage 4 chronic kidney disease discusses the benefits and risks of dialysis with his physician. He is alert, well oriented, demonstrates a clear understanding of the information provided, and repeatedly states that he does not want dialysis. Which ethical principle should primarily guide the physician's management?",
    "options": {
     "A": "Autonomy",
     "B": "Paternalism",
@@ -2048,13 +2048,13 @@
   },
   "79/196": {
    "box": 11,
-   "stem": "ชายสุขภาพดี ความดันสูงต่อเนื่อง K ต่ำก้ำกึ่ง HCO3 สูง ไม่ได้ใช้ diuretic ควรส่งตรวจใดเป็นอันดับแรกเพื่อหา primary hyperaldosteronism",
+   "stem": "A 42-year-old previously healthy man is found to have persistent hypertension on several visits. Laboratory testing shows a borderline low serum potassium level and an elevated bicarbonate level. There is no history of diuretic use. Which of the following is the most appropriate initial test to evaluate for primary hyperaldosteronism?",
    "options": {
-    "A": "EKG",
-    "B": "CT angiography สมอง",
+    "A": "Electrocardiography",
+    "B": "CT angiography of the brain",
     "C": "Plasma aldosterone-to-renin ratio",
-    "D": "Serum cortisol อย่างเดียว",
-    "E": "24-h urine metanephrine"
+    "D": "Serum cortisol level alone",
+    "E": "24-hour urinary metanephrine level"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -2062,13 +2062,13 @@
   },
   "79/197": {
    "box": 8,
-   "stem": "ยาที่เป็น weak base ขับออกทาง glomerular filtration เป็นหลัก ข้อใดเพิ่มการขับยาทางปัสสาวะ",
+   "stem": "A patient is treated with a drug that is a weak base and is eliminated from the body primarily by glomerular filtration, with minimal tubular secretion or reabsorption. Which of the following would increase urinary excretion of this drug?",
    "options": {
-    "A": "ทำปัสสาวะเป็นด่าง",
-    "B": "เพิ่ม cardiac output",
-    "C": "เพิ่ม α-glucosidase",
-    "D": "ยับยั้ง tubular secretion",
-    "E": "ทำปัสสาวะเป็นกรด"
+    "A": "Alkalinization of urine",
+    "B": "Increased cardiac output",
+    "C": "Increased α-glucosidase activity",
+    "D": "Inhibition of tubular secretion",
+    "E": "Acidification of urine"
    },
    "answer": "E",
    "source": "เฉลย79",
@@ -2077,13 +2077,13 @@
   },
   "79/198": {
    "box": 3,
-   "stem": "ผู้ป่วยเบาหวานนานมี albuminuria เพิ่มขึ้น ความผิดปกติใดของ filtration barrier เป็นลักษณะของ diabetic nephropathy",
+   "stem": "A patient with long-standing diabetes mellitus develops progressive albuminuria. Which change in the glomerular filtration barrier is characteristic of diabetic nephropathy?",
    "options": {
-    "A": "GBM เสียประจุลบ",
-    "B": "GBM มีประจุบวกเพิ่ม",
-    "C": "Podocyte หายไปทั้งหมด",
-    "D": "Endothelial fenestration เพิ่มขึ้น",
-    "E": "GBM บางลง"
+    "A": "Loss of the negative charge of the glomerular basement membrane",
+    "B": "Increased positive charge of the glomerular basement membrane",
+    "C": "Complete loss of podocytes",
+    "D": "Increased fenestration of glomerular endothelial cells",
+    "E": "Thinning of the glomerular basement membrane"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -2091,7 +2091,7 @@
   },
   "79/199": {
    "box": 18,
-   "stem": "หญิงเบาหวานคุมไม่ดี (HbA1c 9.2%) มี microalbuminuria biopsy ไตพบ tubular basement membrane หนา ร่วม chronic interstitial inflammation วินิจฉัยใด",
+   "stem": "A 60-year-old woman with poorly controlled diabetes mellitus (HbA1c 9.2%) develops microalbuminuria. Kidney biopsy shows thickening of the tubular basement membranes with chronic interstitial inflammatory changes. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Diabetic glomerulosclerosis",
     "B": "Acute interstitial nephritis",
@@ -2105,7 +2105,7 @@
   },
   "79/200": {
    "box": 17,
-   "stem": "ชาย 25 ปี ไอเป็นเลือด + ปัสสาวะเป็นเลือด Cr สูง HT UA มี dysmorphic RBC + RBC cast anti-GBM บวก วินิจฉัยใด",
+   "stem": "A 25-year-old man presents with hemoptysis and hematuria. Laboratory testing shows elevated serum creatinine and hypertension. Urinalysis reveals dysmorphic RBCs and RBC casts. Serum testing is positive for anti-glomerular basement membrane (anti-GBM) antibodies. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Lupus nephritis",
     "B": "IgA nephropathy",
@@ -2119,13 +2119,13 @@
   },
   "79/201": {
    "box": 18,
-   "stem": "ชาย 25 ปี บวมรอบตา ปัสสาวะเป็นฟอง protein 4+ ไม่มี hematuria albumin ต่ำ biopsy พบ GBM หนา เซลล์ใดมีบทบาทหลักในการคง filtration barrier ในภาวะนี้",
+   "stem": "A 25-year-old man presents with periorbital edema and frothy urine. Urinalysis shows 4+ proteinuria without hematuria, and laboratory testing reveals hypoalbuminemia. Renal biopsy shows thickening of the glomerular basement membrane. Which cell is primarily involved in maintaining the glomerular filtration barrier in this condition?",
    "options": {
     "A": "Mesangial cell",
     "B": "Macula densa cell",
     "C": "Juxtaglomerular cell",
     "D": "Podocyte",
-    "E": "Parietal cell ของ Bowman capsule"
+    "E": "Parietal cell of Bowman's capsule"
    },
    "answer": "D",
    "source": "เฉลย79",
@@ -2133,13 +2133,13 @@
   },
   "79/202": {
    "box": 26,
-   "stem": "ชาย 55 ปี gross hematuria ไม่เจ็บ biopsy เป็น urothelial carcinoma ของ bladder ปัจจัยเสี่ยงสำคัญที่สุด",
+   "stem": "A 55-year-old man presents with painless gross hematuria. Cystoscopy and biopsy reveal urothelial carcinoma of the urinary bladder. Which of the following is the most important risk factor for this malignancy?",
    "options": {
-    "A": "สูบบุหรี่",
-    "B": "Schistosoma",
-    "C": "Alcohol เรื้อรัง",
-    "D": "การกลายพันธุ์ทางพันธุกรรม",
-    "E": "อาหารโปรตีนสูง"
+    "A": "Cigarette smoking",
+    "B": "Schistosoma infection",
+    "C": "Chronic alcohol consumption",
+    "D": "Inherited gene mutation",
+    "E": "High-protein diet"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -2147,7 +2147,7 @@
   },
   "79/203": {
    "box": 26,
-   "stem": "ชาย 68 ปี urothelial carcinoma ลุกลามชั้นกล้ามเนื้อ จะจัดเป็น muscle-invasive ต้องลุกถึงโครงสร้างใด",
+   "stem": "A 68-year-old man is diagnosed with urothelial carcinoma of the urinary bladder. The tumor has invaded the muscular layer of the bladder wall. Which structure must be involved for the tumor to be classified as muscle-invasive bladder cancer?",
    "options": {
     "A": "Muscularis mucosae",
     "B": "Detrusor muscle",
@@ -2161,12 +2161,12 @@
   },
   "79/204": {
    "box": 4,
-   "stem": "Cr เพิ่มจาก 1.1 เป็น 2.0 แพทย์ต้องการยืนยันว่าเป็นเพราะ filtration ลดจริง ไม่ใช่การสร้าง creatinine เปลี่ยน ควรวัดอะไร",
+   "stem": "A patient's serum creatinine increases from 1.1 to 2.0 mg/dL. The physician wants to determine whether the increase reflects a reduction in renal filtration rather than a change in creatinine production or other nonrenal factors. Which measurement most directly assesses renal creatinine clearance?",
    "options": {
     "A": "Renal creatinine clearance",
     "B": "Urine albumin-to-creatinine ratio",
-    "C": "Urine sodium",
-    "D": "FENa",
+    "C": "Urine sodium concentration",
+    "D": "Fractional excretion of sodium",
     "E": "Urine osmolality"
    },
    "answer": "A",
@@ -2175,13 +2175,13 @@
   },
   "79/206": {
    "box": 6,
-   "stem": "ผู้ป่วยเริ่มได้ acetazolamide คาดว่าจะเกิดการเปลี่ยนแปลงใด",
+   "stem": "A patient is started on acetazolamide, a carbonic anhydrase inhibitor. Which of the following changes would be expected after administration of this drug?",
    "options": {
-    "A": "Urine pH ลดลง",
-    "B": "ขับ HCO3⁻ ทางปัสสาวะเพิ่ม",
-    "C": "PCT หลั่ง H⁺ เพิ่ม",
-    "D": "ขับ NH4Cl เพิ่ม",
-    "E": "PCT ดูด Na กลับเพิ่ม"
+    "A": "Decreased urine pH",
+    "B": "Increased urinary HCO₃⁻ excretion",
+    "C": "Increased H⁺ secretion by the proximal tubule",
+    "D": "Increased NH₄Cl excretion",
+    "E": "Increased proximal tubular Na⁺ reabsorption"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -2189,11 +2189,11 @@
   },
   "79/207": {
    "box": 9,
-   "stem": "ชายเป็น schizophrenia สับสน Na 120, Sosm 270, Uosm 70, UNa < 20 สาเหตุใดน่าจะเป็นที่สุด",
+   "stem": "A 30-year-old man with schizophrenia develops confusion. Laboratory testing shows a serum Na⁺ of 120 mEq/L and serum osmolality of 270 mOsm/kg. Urine osmolality is markedly low at 70 mOsm/kg, and urine Na⁺ is less than 20 mEq/L. Which of the following is the most likely cause?",
    "options": {
     "A": "SIADH",
-    "B": "Central DI",
-    "C": "Nephrogenic DI",
+    "B": "Central diabetes insipidus",
+    "C": "Nephrogenic diabetes insipidus",
     "D": "Psychogenic polydipsia",
     "E": "Cerebral salt wasting"
    },
@@ -2203,13 +2203,13 @@
   },
   "79/208": {
    "box": 18,
-   "stem": "Nephrotic-range proteinuria biopsy เป็น membranous nephropathy IF พบ IgG และ C3 แบบ granular ตาม GBM antigen เป้าหมายที่น่าจะเป็นที่สุด",
+   "stem": "A patient presents with nephrotic-range proteinuria. Renal biopsy demonstrates features of membranous nephropathy, and immunofluorescence shows granular deposition of IgG and C3 along the glomerular basement membrane. Which of the following is the most likely target antigen?",
    "options": {
     "A": "NELL1",
     "B": "NCAM1",
     "C": "PLA2R",
     "D": "THSD7A",
-    "E": "Type IV collagen ของ GBM"
+    "E": "GBM type IV collagen"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -2217,13 +2217,13 @@
   },
   "79/209": {
    "box": 4,
-   "stem": "ชายเป็น AKI BUN และ Cr สูงขึ้นมาก solute อื่นปกติ ผลจาก urea ในพลาสมาที่สูงคืออะไร",
+   "stem": "A 30-year-old man develops acute renal failure with a marked increase in BUN and serum creatinine. Other major plasma solutes remain relatively unchanged. Which of the following changes is most likely to occur as a consequence of the increased plasma urea concentration?",
    "options": {
-    "A": "เซลล์เหี่ยว",
-    "B": "น้ำเคลื่อนเข้าเซลล์",
-    "C": "Plasma tonicity เพิ่ม",
-    "D": "Plasma osmolarity เพิ่ม",
-    "E": "ความเข้มข้น nitrogen ในเซลล์ไม่เปลี่ยน"
+    "A": "Cellular shrinking",
+    "B": "Water movement into cells",
+    "C": "Increased plasma tonicity",
+    "D": "Increased plasma osmolarity",
+    "E": "Unchanged intracellular nitrogen concentration"
    },
    "answer": "D",
    "source": "เฉลย79",
@@ -2231,13 +2231,13 @@
   },
   "79/210": {
    "box": 25,
-   "stem": "ชาย 25 ปี มีประวัติครอบครัวเป็น polycystic kidney disease ภาพ imaging (มีภาพ) โรคนี้ถ่ายทอดแบบใด",
+   "stem": "A 25-year-old man undergoes abdominal imaging because of a family history of polycystic kidney disease. Imaging is shown below. Which of the following best describes the inheritance pattern of this disease?",
    "options": {
     "A": "Autosomal dominant",
     "B": "Autosomal recessive",
     "C": "X-linked dominant",
     "D": "X-linked recessive",
-    "E": "Mitochondrial"
+    "E": "Mitochondrial inheritance"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -2246,7 +2246,7 @@
   },
   "79/211": {
    "box": 25,
-   "stem": "ทารกชายแรกเกิด ไตโตสองข้าง มี cyst เล็กจำนวนมาก โครงสร้างใดผิดปกติหลัก",
+   "stem": "A male newborn is found to have bilaterally enlarged kidneys containing numerous small cysts. Which embryologic structure is primarily involved?",
    "options": {
     "A": "Urachus",
     "B": "Collecting duct",
@@ -2260,13 +2260,13 @@
   },
   "79/212": {
    "box": 26,
-   "stem": "ผู้ป่วยจากพื้นที่ระบาด ปัสสาวะเป็นเลือดเรื้อรัง ผนัง bladder พบไข่พยาธิมีหินปูนล้อมด้วย granuloma กลไกหลักของปฏิกิริยาเนื้อเยื่อนี้คือ",
+   "stem": "A patient from an endemic area develops chronic hematuria. Examination of the bladder wall reveals calcified parasitic eggs surrounded by granulomatous inflammation. Which mechanism is primarily responsible for this tissue reaction?",
    "options": {
-    "A": "Toxin ทำลายเนื้อเยื่อโดยตรง",
-    "B": "ภูมิคุ้มกันตอบสนองต่อ antigen ของพยาธิ (ไข่)",
-    "C": "ตัวเต็มวัยอุดกั้นเชิงกล",
-    "D": "ติดเชื้อแบคทีเรียซ้ำ",
-    "E": "พยาธิบุกรุกเซลล์ urothelium โดยตรง"
+    "A": "Direct toxin-mediated destruction of bladder tissue",
+    "B": "Immune-mediated reaction to parasitic antigens",
+    "C": "Mechanical obstruction by adult worms",
+    "D": "Bacterial superinfection of the bladder",
+    "E": "Direct invasion of urothelial cells by the parasite"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -2274,7 +2274,7 @@
   },
   "79/242": {
    "box": 27,
-   "stem": "หญิง 42 ปี ปัสสาวะบ่อย ปวดปัสสาวะกะทันหันกลั้นยาก ไม่มี dysuria/hematuria/ไข้ UA ปกติ ควรให้ยาใด",
+   "stem": "A 42-year-old woman presents with urinary urgency and increased urinary frequency for several months. She frequently experiences a sudden, difficult-to-control urge to void. She has no dysuria, hematuria, or fever, and urinalysis is normal. Which of the following is the most appropriate pharmacologic treatment?",
    "options": {
     "A": "Phenylephrine",
     "B": "Desmopressin",
@@ -2288,13 +2288,13 @@
   },
   "79/252": {
    "box": 8,
-   "stem": "หญิงเบาหวานชนิด 2 เริ่มยาเบาหวานชนิดกินตัวใหม่ แล้ว UTI ซ้ำและระคายเคืองอวัยวะเพศ ยานี้ออกฤทธิ์อย่างไร",
+   "stem": "A 58-year-old woman with type 2 diabetes mellitus is started on a new oral antidiabetic medication. Several weeks later, she develops recurrent urinary tract infections and genital irritation. Which mechanism of action is most likely responsible for the effect of her medication?",
    "options": {
-    "A": "ยับยั้ง DPP-4",
-    "B": "กระตุ้น GLP-1 receptor",
-    "C": "ยับยั้ง SGLT2 ที่ proximal tubule",
-    "D": "ปิด K-ATP channel ที่ β-cell",
-    "E": "ยับยั้ง α-glucosidase ในลำไส้"
+    "A": "Inhibition of DPP-4",
+    "B": "Activation of GLP-1 receptors",
+    "C": "Inhibition of SGLT2-mediated glucose reabsorption in the proximal tubule",
+    "D": "Closure of ATP-sensitive K⁺ channels in pancreatic β-cells",
+    "E": "Inhibition of intestinal α-glucosidase"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -2302,7 +2302,7 @@
   },
   "79/256": {
    "box": 9,
-   "stem": "ชายบาดเจ็บที่ hypothalamus หลังอุบัติเหตุ ฮอร์โมนใดรับผิดชอบโดยตรงต่อการเพิ่มการดูดน้ำกลับที่ไต",
+   "stem": "A 30-year-old man is involved in a motor vehicle accident and sustains an injury involving the hypothalamus. After the injury, which hormone is most directly responsible for increasing renal water reabsorption?",
    "options": {
     "A": "Cortisol",
     "B": "ADH",
@@ -2316,13 +2316,13 @@
   },
   "79/150": {
    "box": 7,
-   "stem": "ผู้ป่วยความดันสูงไอแห้งเรื้อรัง ใช้ enalapril, losartan, atorvastatin ยาใดน่าเป็นสาเหตุ",
+   "stem": "A male patient visits the clinic for routine follow-up of his hypertension. His primary complaint is a persistent dry cough. He is currently taking enalapril, losartan, and atorvastatin. Which medication is most likely responsible for his cough?",
    "options": {
     "A": "Enalapril",
     "B": "Losartan",
     "C": "Atorvastatin",
-    "D": "Losartan และ atorvastatin",
-    "E": "Enalapril และ atorvastatin"
+    "D": "Losartan and atorvastatin",
+    "E": "Enalapril and atorvastatin"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -2331,7 +2331,7 @@
   },
   "79/233": {
    "box": 7,
-   "stem": "หญิงตั้งครรภ์ 28 ปี เป็น chronic hypertension ระหว่างตั้งครรภ์ ยาลดความดันใดเหมาะสม",
+   "stem": "A 28-year-old pregnant woman is diagnosed with chronic hypertension during pregnancy. Which antihypertensive drug is an appropriate treatment option?",
    "options": {
     "A": "Methyldopa",
     "B": "Enalapril",
@@ -2346,7 +2346,7 @@
   },
   "79/258": {
    "box": 10,
-   "stem": "หญิงเบาหวานชนิด 2 หยุด insulin ดื่มแต่น้ำ คลื่นไส้อ่อนแรง pH 7.29 pCO2 27 HCO3 15 glucose 454 ketone สูงมาก น่าจะพบความผิดปกติ electrolyte ใด",
+   "stem": "A 45-year-old woman with type 2 diabetes mellitus becomes ill and stops taking her insulin. She drinks only water and presents with nausea and weakness. Laboratory studies show: pH 7.29, PCO₂ 27 mmHg, HCO₃⁻ 15 mEq/L, glucose 454 mg/dL, and markedly elevated serum ketones. Which serum electrolyte abnormality is most likely to be present?",
    "options": {
     "A": "Hypokalemia",
     "B": "Hyperkalemia",
@@ -2361,13 +2361,13 @@
   },
   "79/263": {
    "box": 15,
-   "stem": "ชาย 25 ปี Ca สูงเล็กน้อยต่อเนื่อง Ca ในปัสสาวะต่ำมาก PTH สูงเล็กน้อยหรือปกติ ตรวจพบ inactivating mutation ของ CaSR อธิบายได้อย่างไร",
+   "stem": "A 25-year-old man is found to have persistent mild hypercalcemia and markedly decreased urinary calcium excretion. His parathyroid hormone level is mildly elevated or inappropriately normal. Genetic testing reveals an inactivating mutation of the calcium-sensing receptor (CaSR). Which of the following best explains this condition?",
    "options": {
-    "A": "PTH ลดเพราะ CaSR ไวขึ้น",
-    "B": "PTH เพิ่มเพราะ CaSR ไวลดลง",
-    "C": "PTH เพิ่มเพราะ osteoblast ไวต่อ PTH",
-    "D": "PTH ลดเพราะไตดูด Ca กลับบกพร่อง",
-    "E": "PTH เพิ่มเพราะไตขับ Ca เพิ่ม"
+    "A": "Decreased PTH secretion due to increased CaSR sensitivity",
+    "B": "Increased PTH secretion due to decreased CaSR sensitivity",
+    "C": "Increased PTH secretion due to increased osteoblast sensitivity to PTH",
+    "D": "Decreased PTH secretion due to impaired renal calcium reabsorption",
+    "E": "Increased PTH secretion due to increased renal calcium excretion"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -2376,7 +2376,7 @@
   },
   "79/226": {
    "box": 1,
-   "stem": "ทารกชายแรกเกิดมีรูเปิด urethra ด้าน ventral ของ penis แทนที่ปลาย glans เป็นความผิดปกติใด",
+   "stem": "A newborn male is found to have an abnormal urethral opening located on the ventral surface of the penis rather than at the tip of the glans. Which congenital anomaly is most likely?",
    "options": {
     "A": "Epispadias",
     "B": "Hypospadias",

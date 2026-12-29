@@ -2,10 +2,10 @@
  "exams": {
   "74.1/11": {
    "box": 19,
-   "stem": "หลังผ่าตัด temporal lobe ทั้งสองข้างรักษาลมชัก ผู้ป่วยกินมาก เชื่อง พฤติกรรมทางเพศเพิ่ม และ psychic blindness ภาวะนี้คืออะไร",
+   "stem": "คนไข้ hyperphagia , psychoyic blindness after temporal sugery epilepsy ถามว่าคนไข้เป็นอะไร",
    "options": {
-    "A": "Korsakoff syndrome",
-    "B": "Klüver–Bucy syndrome",
+    "A": "Kosakoff syndrome",
+    "B": "Kluver bucy syndrome",
     "C": "Gerstmann syndrome",
     "D": "Anton syndrome",
     "E": "Frontal lobe syndrome"
@@ -17,37 +17,33 @@
   },
   "74.1/13": {
    "box": 28,
-   "stem": "ทารก microcephaly, macular scar, subcortical calcification แม่มีไข้ ผื่น ตาแดงช่วงสัปดาห์ที่ 12 ควรส่งตรวจอะไร",
+   "stem": "A newborn has microcephaly and bilateral macular scarring. CT brain shows subcortical calcification. At the 12th week of pregnancy, his mother had fever, rash, headache, retro-orbital pain, red eyes, and myalgia that spontaneously resolved within 1 week. What is the most appropriate laboratory investigation?",
    "options": {
-    "A": "CMV PCR ในปัสสาวะ",
-    "B": "Toxoplasma IgG",
-    "C": "Zika IgM",
-    "D": "Rubella IgG",
-    "E": "VDRL"
+    "A": "VDRL",
+    "B": "Zika IgM",
+    "C": "HSV culture",
+    "D": "CMV PCR",
+    "E": "Rubella HI titers"
    },
-   "answer": "C",
-   "why": "แม่ไข้ ผื่น ตาแดง (ยุง Aedes) + microcephaly รุนแรง + subcortical calcification = congenital Zika\n✗ A: CMV เด่น periventricular calcification\n✗ B: Toxoplasma เด่น diffuse calcification + hydrocephalus + chorioretinitis\n✓ C: Zika IgM ยืนยันการติดเชื้อ Zika\n✗ D: Rubella เด่น cataract, PDA, SNHL\n✗ E: VDRL ตรวจ syphilis ไม่เข้ากับภาพนี้",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "B",
+   "why": "แม่มีไข้ ผื่น ตาแดง ปวดข้อ หายเองใน 1 สัปดาห์ + ลูก microcephaly รุนแรง + subcortical calcification + รอยโรคที่ macula = congenital Zika\n✗ A: VDRL ตรวจ syphilis ไม่ให้ภาพนี้\n✓ B: Zika IgM\n✗ C: HSV ไม่ให้ภาพนี้\n✗ D: CMV ให้ periventricular calcification + หูหนวก\n✗ E: Rubella ให้ cataract / PDA / หูหนวก",
+   "source": "วิเคราะห์"
   },
   "74.1/18": {
    "box": 17,
-   "stem": "หูอื้อและได้ยินลดลงหลังได้ furosemide ขนาดสูง ความผิดปกติอยู่ที่ใด",
+   "stem": "Bilateral hearing loss + tinnitus หลังได้รับยา furosemide ถามว่า lesion ที่ไหน",
    "options": {
-    "A": "External ear",
-    "B": "Middle ear",
-    "C": "Inner ear (cochlea)",
-    "D": "Auditory cortex",
-    "E": "CN VIII ที่ cerebellopontine angle"
+    "A": "middle ear",
+    "B": "inner ear",
+    "C": "inferior colliculus"
    },
-   "answer": "C",
-   "why": "Loop diuretic ขนาดสูงเป็นพิษต่อหู (ototoxic)\n✗ A: External ear ไม่ได้รับผลจากยา\n✗ B: Middle ear ไม่ได้รับผลจากยา (conductive loss)\n✓ C: Furosemide ยับยั้ง Na-K-2Cl ที่ stria vascularis ของ cochlea → endolymph ผิดปกติ → SNHL\n  (aminoglycoside ทำลาย hair cell ใน inner ear เช่นกัน)\n✗ D: Auditory cortex ไม่ใช่เป้าของยา\n✗ E: CN VIII ที่ CPA ถูกกดจาก acoustic neuroma ไม่ใช่จากยา",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "B",
+   "why": "Furosemide ทำให้หูอื้อและสูญเสียการได้ยินสองข้างแบบ sensorineural จากพิษต่อ cochlea\n✗ A: Middle ear เกี่ยวข้องกับ conductive hearing loss ไม่ใช่ตำแหน่งที่ loop diuretic ทำลาย\n✓ B: Loop diuretic ยับยั้ง NKCC ที่ stria vascularis ใน cochlea ของ inner ear ทำให้เสียสมดุล endolymph\n✗ C: Inferior colliculus เป็นทางเดินประสาทการได้ยินในก้านสมอง ไม่ได้รับพิษโดยตรงจาก furosemide",
+   "source": "วิเคราะห์"
   },
   "74.1/24": {
    "box": 28,
-   "stem": "ทารก microcephaly ร่วม subcortical calcification เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "เป็น Microencephaly ละก็เจอ Subcortical Calcification",
    "options": {
     "A": "Rubella virus",
     "B": "Zika virus",
@@ -62,85 +58,83 @@
   },
   "74.1/32": {
    "box": 2,
-   "stem": "รอยโรคที่ spiral groove ของกระดูก humerus จะพบอาการใด",
+   "stem": "Spiral groove of humerus เกิด lesion จะพบอะไร",
    "options": {
-    "A": "Claw hand",
-    "B": "Wrist drop",
-    "C": "Ape hand",
-    "D": "Winged scapula",
-    "E": "อ่อนแรงงอศอก"
+    "A": "hypothenar atrophy",
+    "B": "unopposed thumb",
+    "C": "Extended and pronated ... (จำมาไม่ครบ)"
    },
-   "answer": "B",
-   "why": "Radial nerve วิ่งใน spiral groove ของ humerus\n✗ A: Claw hand = ulnar n.\n✓ B: Radial n. เสีย → เหยียดข้อมือและนิ้วไม่ได้ = wrist drop\n✗ C: Ape hand = median n.\n✗ D: Winged scapula = long thoracic n.\n✗ E: งอศอกอ่อน = musculocutaneous n.",
+   "answer": "C",
+   "why": "Spiral groove มี radial n. + profunda brachii → wrist drop (triceps มักรอด)\n✗ A: Hypothenar atrophy = ulnar n.\n✗ B: Ape hand / oppose thumb ไม่ได้ = median n.\n✓ C: ท่ามือห้อย แขน pronated จาก extensor-supinator อ่อนแรง (ตัวเลือกจำมาไม่ครบ)",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false,
+   "doubt": "⚠ ตัวเลือก C ไม่ครบ คำตอบหลักวิชาคือ wrist drop (wrist flexed, forearm pronated จาก supinator อ่อนแรง) จึงเลือก C โดยตัดข้อ A/B ที่เป็นของ ulnar/median"
   },
   "74.1/38": {
    "box": 39,
-   "stem": "ชายรู้สึกอยากเป็นหญิงอย่างต่อเนื่องตั้งแต่เด็ก และทุกข์ใจกับเพศกำเนิด ภาวะนี้คืออะไร",
+   "stem": "ผู้ชายอยากเป็นผู้หญิงจะเรียกว่าเป็นอะไร",
    "options": {
-    "A": "Transvestic disorder",
-    "B": "Gender dysphoria",
-    "C": "Homosexuality",
+    "A": "gender dysphoria",
+    "B": "transvestism",
+    "C": "homosexuality",
     "D": "Delusional disorder",
     "E": "Body dysmorphic disorder"
    },
-   "answer": "B",
-   "why": "ทุกข์ใจต่อเนื่องจากเพศกำเนิดไม่ตรงกับ gender identity = gender dysphoria\n✗ A: Transvestic disorder = ตื่นเต้นทางเพศจากการแต่งกายเพศตรงข้าม\n✓ B: Gender dysphoria\n✗ C: Homosexuality เป็น sexual orientation (เพศที่ดึงดูด) ไม่ใช่ความผิดปกติ\n✗ D: Delusional disorder มีความเชื่อผิดที่ยึดแน่น ไม่ใช่เรื่อง gender identity\n✗ E: Body dysmorphic = หมกมุ่นกับตำหนิเล็ก ๆ ในรูปลักษณ์",
+   "answer": "A",
+   "why": "ทุกข์ใจต่อเนื่องจากเพศกำเนิดไม่ตรงกับ gender identity = gender dysphoria\n✓ A: Gender dysphoria = ทุกข์ใจเพราะเพศกำเนิดไม่ตรงกับ gender identity\n✗ B: Transvestic disorder = ตื่นเต้นทางเพศจากการแต่งกายเพศตรงข้าม\n✗ C: Homosexuality เป็น sexual orientation (เพศที่ดึงดูด) ไม่ใช่ความผิดปกติ\n✗ D: Delusional disorder มีความเชื่อผิดที่ยึดแน่น ไม่ใช่เรื่อง gender identity\n✗ E: Body dysmorphic = หมกมุ่นกับตำหนิเล็ก ๆ ในรูปลักษณ์",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.1/43": {
    "box": 33,
-   "stem": "ผู้ป่วยกระวนกระวาย ม่านตาขยาย ใจสั่น ความดันสูง เหงื่อออก สารที่น่าจะใช้คือข้อใด",
+   "stem": "คนไข้มาด้วยอาการ agitation คิดว่าได้ยาอะไรไป",
    "options": {
-    "A": "Heroin",
-    "B": "Cocaine",
-    "C": "Diazepam",
+    "A": "cocaine",
+    "B": "cannabis",
+    "C": "diazepam ?",
     "D": "Alcohol",
     "E": "Atropine"
    },
-   "answer": "B",
-   "why": "กระวนกระวาย + ม่านตาขยาย + HR/BP สูง + เหงื่อออก = sympathomimetic toxidrome\n✗ A: Heroin (opioid) ม่านตาเล็ก ซึม หายใจช้า\n✓ B: Cocaine ยับยั้ง reuptake ของ NE/DA/5-HT → sympathomimetic เหงื่อออก\n✗ C: Diazepam ซึม ไม่ทำ BP สูง\n✗ D: Alcohol intoxication ซึม (withdrawal ถึงจะคล้ายแบบนี้)\n✗ E: Atropine (anticholinergic) ม่านตาขยายเหมือนกัน แต่ผิวแห้ง ไม่มีเหงื่อ",
+   "answer": "A",
+   "why": "Agitation จากสารกระตุ้น = sympathomimetic toxidrome (มักมีม่านตาขยาย HR/BP สูง เหงื่อออกร่วม)\n✓ A: Cocaine ยับยั้ง reuptake ของ NE/DA/5-HT → sympathomimetic เหงื่อออก\n✗ B: Cannabis ตาแดง หิวบ่อย เคลิ้ม มักไม่ agitation เด่น\n✗ C: Diazepam กดประสาท ทำให้ซึม (อาจมี paradoxical agitation ได้แต่พบน้อย)\n✗ D: Alcohol intoxication ซึม (withdrawal ถึงจะคล้ายแบบนี้)\n✗ E: Atropine (anticholinergic) กระวนกระวายได้เหมือนกัน แต่ผิวแห้ง ไม่มีเหงื่อ",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.1/50": {
    "box": 36,
-   "stem": "Adrenal medulla เทียบเท่ากับส่วนใดของ autonomic nervous system",
+   "stem": "การกระตุ้น adrenal gland ออกฤทธิ์เหมือนกับอะไร",
    "options": {
-    "A": "Preganglionic sympathetic neuron",
-    "B": "Postganglionic sympathetic neuron",
-    "C": "Preganglionic parasympathetic neuron",
-    "D": "Postganglionic parasympathetic neuron",
-    "E": "Somatic motor neuron"
+    "A": "presynaptic of sympathetic",
+    "B": "postsynaptic of sympathetic",
+    "C": "presynaptic of parasympathetic",
+    "D": "post synaptic of parasympathetic",
+    "E": "target organ activation of parasympathetic"
    },
    "answer": "B",
-   "why": "Adrenal medulla (chromaffin cell) มาจาก neural crest รับสัญญาณจาก preganglionic โดยตรงผ่าน Nn receptor\n✗ A: Preganglionic sympathetic คือ splanchnic nerve ที่มาเลี้ยงต่อม ไม่ใช่ตัวต่อม\n✓ B: Chromaffin cell ทำหน้าที่เหมือน postganglionic sympathetic neuron แต่หลั่ง Epi/NE เข้ากระแสเลือด\n✗ C: Preganglionic parasympathetic ไม่เกี่ยว\n✗ D: Postganglionic parasympathetic ไม่เกี่ยว\n✗ E: Somatic motor neuron เลี้ยงกล้ามเนื้อลาย",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Chromaffin cell ใน adrenal medulla เปรียบเสมือน postganglionic sympathetic neuron ที่ไม่มี axon\n✗ A: เป็นใยประสาทที่วิ่งมาหลั่ง ACh กระตุ้น adrenal medulla ไม่ใช่ตัวต่อมเอง\n✓ B: รับ ACh ผ่าน nicotinic receptor แล้วหลั่ง epinephrine/norepinephrine เข้ากระแสเลือดโดยตรง\n✗ C: เป็นใยประสาทพาราซิมพาเทติก ไม่เกี่ยวข้องกับการทำงานของ adrenal medulla\n✗ D: เป็นเซลล์ประสาทพาราซิมพาเทติก ไม่ได้หลั่ง catecholamine\n✗ E: ผลของ adrenal medulla เป็น sympathetic ไม่ใช่ parasympathetic",
+   "source": "วิเคราะห์"
   },
   "74.1/51": {
    "box": 37,
-   "stem": "ให้ methacholine ในผู้ป่วย asthma จะเกิดผลใด",
+   "stem": "ให้ methacholine ในคนไข้ copd? หรือ asthma? จะทำให้เกิดอะไร",
    "options": {
-    "A": "หลอดลมขยาย",
-    "B": "Airway obstruction จากหลอดลมตีบ",
-    "C": "Tachycardia เป็นหลัก",
-    "D": "ม่านตาขยาย",
-    "E": "ปัสสาวะคั่ง"
+    "A": "airway obstruction",
+    "B": "Bronchodilation",
+    "C": "Mucus secretion ลดลง",
+    "D": "Tachycardia",
+    "E": "Mydriasis"
    },
-   "answer": "B",
-   "why": "Methacholine = muscarinic agonist กระตุ้น M3 ที่ smooth muscle หลอดลม\n✗ A: Muscarinic agonist ทำหลอดลมตีบ ไม่ใช่ขยาย\n✓ B: Bronchoconstriction → airway obstruction (ใช้เป็น bronchial challenge test ในคนสงสัย asthma)\n✗ C: Muscarinic (M2) agonist ทำให้ HR ช้าลง\n✗ D: M3 agonist ทำให้ม่านตาหด\n✗ E: M3 agonist ทำให้ detrusor บีบ ปัสสาวะออก ไม่คั่ง",
+   "answer": "A",
+   "why": "Methacholine = muscarinic agonist กระตุ้น M3 → หลอดลมหดตัว (bronchial challenge test)\n✓ A: Bronchoconstriction (asthma: FEV1 ลด ≥ 20% ที่ขนาดต่ำ)\n✗ B: เป็นผลตรงข้าม\n✗ C: Muscarinic กระตุ้นการหลั่ง mucus เพิ่ม\n✗ D: M2 ที่หัวใจทำให้ HR ช้าลง\n✗ E: M3 ที่ม่านตาทำให้ miosis",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.1/82": {
    "box": 1,
-   "stem": "ความผิดปกติของ microtubule ใน neuron จะกระทบหน้าที่ใดมากที่สุด",
+   "stem": "ถ้า microtubule abn ส่งผลต่ออะไร",
    "options": {
     "A": "Saltatory conduction",
-    "B": "Axonal transport",
+    "B": "Axon transport",
     "C": "การสร้าง myelin",
     "D": "Resting membrane potential",
     "E": "การเปิด voltage-gated Na⁺ channel"
@@ -152,86 +146,82 @@
   },
   "74.2/3": {
    "box": 37,
-   "stem": "ยารักษา glaucoma ที่ออกฤทธิ์ลดการสร้าง aqueous humor คือข้อใด",
+   "stem": "ลดaqueous humor production",
    "options": {
-    "A": "Latanoprost",
-    "B": "Pilocarpine",
-    "C": "Timolol",
-    "D": "α2 antagonist",
-    "E": "Atropine"
+    "A": "beta blocker",
+    "B": "mitotic agent",
+    "C": "osmotic agent",
+    "D": "alfa2 antagonist",
+    "E": "prostaglandin analogue"
    },
-   "answer": "C",
-   "why": "ยา glaucoma ที่ลดการสร้าง aqueous = β-blocker, α2 agonist, carbonic anhydrase inhibitor\n✗ A: Latanoprost (PGF2α analog) เพิ่ม uveoscleral outflow\n✗ B: Pilocarpine (muscarinic agonist) เพิ่ม trabecular outflow\n✓ C: Timolol (β-blocker) ลดการสร้าง aqueous ที่ ciliary epithelium\n✗ D: ต้องเป็น α2 agonist (brimonidine) ไม่ใช่ antagonist\n✗ E: Atropine ทำม่านตาขยาย ห้ามใน angle-closure",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "ยา glaucoma ที่ลดการสร้าง aqueous = β-blocker, α2 agonist, carbonic anhydrase inhibitor\n✓ A: Beta blocker (timolol) ยับยั้ง β2 ที่ ciliary epithelium → ลดการสร้าง aqueous\n✗ B: Miotic (pilocarpine) เพิ่ม trabecular outflow\n✗ C: Osmotic agent ดึงน้ำออกจาก vitreous\n✗ D: ยาที่ลดการสร้างคือ α2 agonist (brimonidine) ไม่ใช่ antagonist\n✗ E: Prostaglandin analogue เพิ่ม uveoscleral outflow",
+   "source": "วิเคราะห์"
   },
   "74.2/6": {
    "box": 35,
-   "stem": "ผู้ป่วย migraine ที่เคยเป็น myocardial infarction ยาใดห้ามใช้",
+   "stem": "คนเป็น migraine มีประวัติ mi (?) ห้ามใช้ยาอะไร",
    "options": {
-    "A": "Paracetamol",
-    "B": "Ergotamine",
-    "C": "Ibuprofen",
-    "D": "Metoclopramide",
-    "E": "Gepant"
+    "A": "ergot",
+    "B": "5-HT agonist",
+    "C": "CGRP antagonist"
    },
-   "answer": "B",
-   "why": "Migraine + เคย MI → ห้ามยาที่หดหลอดเลือดหัวใจ\n✗ A: Paracetamol ปลอดภัย\n✓ B: Ergotamine หดหลอดเลือดหัวใจแรง ห้ามใน CAD (triptan ก็ห้ามเช่นกัน)\n✗ C: Ibuprofen ใช้ได้ระวังบ้าง แต่ไม่ใช่ข้อห้ามเด็ดขาด\n✗ D: Metoclopramide เป็นยาแก้อาเจียน ไม่หดหลอดเลือด\n✗ E: Gepant (CGRP antagonist) ไม่หดหลอดเลือด ใช้ได้ในคนมี CAD",
+   "answer": "A",
+   "why": "ผู้ป่วยไมเกรนที่มีประวัติกล้ามเนื้อหัวใจตายห้ามใช้ยาที่ทำให้หลอดเลือดหัวใจหดตัวรุนแรง\n✓ A: Ergot alkaloid ก่อ vasoconstriction รุนแรงและยาวนาน เสี่ยงกระตุ้น coronary vasospasm และ MI ซ้ำ\n✗ B: Triptan ห้ามใน CAD เช่นกัน แต่ฤทธิ์หดหลอดเลือดรุนแรงและยาวนานน้อยกว่า ergot alkaloid\n✗ C: CGRP antagonist ไม่มีฤทธิ์หดหลอดเลือดโดยตรงจึงปลอดภัยกว่าในผู้ป่วยโรคหลอดเลือดหัวใจ",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "doubt": "⚠ triptan ก็ห้ามใน CAD/ประวัติ MI เช่นกัน — ตอบ ergot เพราะ vasoconstriction รุนแรงกว่า"
   },
   "74.2/7": {
    "box": 15,
-   "stem": "ผู้ป่วยมี nystagmus, miosis, ptosis และ vocal cord paralysis รอยโรคอยู่ที่ใด",
+   "stem": "คนไข้มีอาการ nystagmus miosis ptosis ส่องคอเจอ vocal cord deviation lesion อยู่ไหน",
    "options": {
-    "A": "Medial medulla",
-    "B": "Lateral medulla",
-    "C": "Medial pons",
-    "D": "Midbrain tegmentum",
+    "A": "medial medulla",
+    "B": "lateral medulla",
+    "C": "medial pons",
+    "D": "lateral pons",
     "E": "Cerebellar hemisphere"
    },
    "answer": "B",
-   "why": "Nystagmus + Horner (ptosis, miosis) + vocal cord paralysis = lateral medullary (Wallenberg)\n✗ A: Medial medulla = hemiparesis + ลิ้นเบี้ยว (CN XII) + เสีย proprioception\n✓ B: Lateral medulla (PICA/vertebral): nucleus ambiguus → เสียงแหบ กลืนลำบาก\n  descending sympathetic → Horner · vestibular nucleus → nystagmus\n✗ C: Medial pons = hemiparesis + CN VI\n✗ D: Midbrain tegmentum = CN III + tremor (Benedikt)\n✗ E: Cerebellar hemisphere = ataxia ไม่มี Horner/เสียงแหบ",
+   "why": "Nystagmus + Horner (ptosis, miosis) + vocal cord paralysis = lateral medullary (Wallenberg)\n✗ A: Medial medulla = hemiparesis + ลิ้นเบี้ยว (CN XII) + เสีย proprioception\n✓ B: Lateral medulla (PICA/vertebral): nucleus ambiguus → เสียงแหบ กลืนลำบาก\n  descending sympathetic → Horner · vestibular nucleus → nystagmus\n✗ C: Medial pons = hemiparesis + CN VI\n✗ D: Lateral pons (AICA) = Horner + nystagmus ได้ แต่เด่นที่หน้าเบี้ยว (CN VII) หูดับ ไม่มี vocal cord paralysis\n✗ E: Cerebellar hemisphere = ataxia ไม่มี Horner/เสียงแหบ",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.2/10": {
    "box": 13,
-   "stem": "Parinaud syndrome (มองขึ้นไม่ได้ light-near dissociation) รอยโรคอยู่ที่ใด",
+   "stem": "Parinaud syndrome lesion อยู่ไหน",
    "options": {
-    "A": "Medial longitudinal fasciculus",
-    "B": "Rostral midbrain tectum (superior colliculus/pretectal)",
-    "C": "Pons (PPRF)",
-    "D": "Lateral medulla",
-    "E": "Cerebellar vermis"
+    "A": "caudal midbrain tectum",
+    "B": "rostral midbrain tectum",
+    "C": "caudal pons tegmentum",
+    "D": "rostral pons tegmentum",
+    "E": "caudal midbrain tegmentum"
    },
    "answer": "B",
-   "why": "Parinaud = มองขึ้นไม่ได้ + light-near dissociation มักจาก pinealoma กด dorsal midbrain\n✗ A: MLF เสีย = INO (ตาข้างเดียวกัน adduct ไม่ได้)\n✓ B: Rostral midbrain tectum (superior colliculus/pretectal area)\n✗ C: PPRF เสีย = horizontal gaze palsy\n✗ D: Lateral medulla = Wallenberg\n✗ E: Cerebellar vermis = truncal ataxia",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Parinaud = มองขึ้นไม่ได้ + light-near dissociation มักจาก pinealoma กด dorsal midbrain\n✗ A: Caudal midbrain tectum = inferior colliculus เกี่ยวกับการได้ยิน\n✓ B: Rostral midbrain tectum (superior colliculus/pretectal area)\n✗ C: Caudal pons tegmentum = CN VI/VII nucleus, PPRF เสียแล้วมองด้านข้างไม่ได้ (horizontal gaze)\n✗ D: Rostral pons tegmentum = MLF, locus coeruleus ไม่ใช่ศูนย์ vertical gaze\n✗ E: Caudal midbrain tegmentum = CN IV nucleus เสียแล้วเห็นภาพซ้อนแนวดิ่ง ไม่ใช่ upgaze palsy",
+   "source": "วิเคราะห์"
   },
   "74.2/15": {
    "box": 13,
-   "stem": "ฉายไฟเข้าตาซ้าย ตาขวาหด แต่ตาซ้ายไม่หด รอยโรคอยู่ที่ใด",
+   "stem": "ส่องไฟตาซ้าย ตาขวาหด ตาซ้ายไม่หด nerve ไรเสีย",
    "options": {
-    "A": "Left optic n.",
-    "B": "Right optic n.",
-    "C": "Left oculomotor n.",
-    "D": "Right oculomotor n.",
+    "A": "left oculomotor",
+    "B": "right oculomotor",
+    "C": "left optic",
+    "D": "right optic",
     "E": "Edinger-Westphal ทั้งสองข้าง"
    },
-   "answer": "C",
-   "why": "ฉายตาซ้าย ตาขวาหด = afferent จากตาซ้ายปกติ\nตาซ้ายไม่หดเอง = efferent ข้างซ้ายเสีย (left CN III parasympathetic)\n✗ A: Left optic n. เสีย ฉายตาซ้ายแล้วทั้งสองตาจะไม่หด\n✗ B: Right optic n. เสีย ไม่กระทบการฉายไฟที่ตาซ้าย\n✓ C: Left oculomotor n. เสีย ตาซ้ายจึงหดไม่ได้ทั้งตรงและ consensual\n✗ D: Right CN III เสีย ตาขวาจะไม่หด\n✗ E: EW ทั้งสองข้างเสีย ทั้งสองตาจะไม่หด",
+   "answer": "A",
+   "why": "ฉายตาซ้าย ตาขวาหด = afferent จากตาซ้ายปกติ\nตาซ้ายไม่หดเอง = efferent ข้างซ้ายเสีย (left CN III parasympathetic)\n✓ A: Left oculomotor n. เสีย ตาซ้ายจึงหดไม่ได้ทั้งตรงและ consensual\n✗ B: Right CN III เสีย ตาขวาจะไม่หด\n✗ C: Left optic n. เสีย ฉายตาซ้ายแล้วทั้งสองตาจะไม่หด\n✗ D: Right optic n. เสีย ไม่กระทบการฉายไฟที่ตาซ้าย\n✗ E: EW ทั้งสองข้างเสีย ทั้งสองตาจะไม่หด",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.2/22": {
    "box": 39,
-   "stem": "ผู้ป่วย Alzheimer สูงอายุมี agitation เฉียบพลันร่วมกับ pneumonia การจัดการที่เหมาะสมที่สุดคือข้อใด",
+   "stem": "คนแก่มาด้วย Alzheimer agitation pneumonia จะจัดการยังไง",
    "options": {
     "A": "ให้ haloperidol ขนาดสูง",
     "B": "ให้ diazepam",
-    "C": "รักษา pneumonia ด้วย antibiotic (รักษาสาเหตุ)",
+    "C": "Antibiotics",
     "D": "เพิ่มยา donepezil",
     "E": "ผูกยึดตลอดเวลา"
    },
@@ -242,9 +232,9 @@
   },
   "74.2/23": {
    "box": 26,
-   "stem": "เด็กไข้ ซึม มีฟันผุหลายซี่ สงสัย brain abscess การจัดการที่เหมาะสมคือข้อใด",
+   "stem": "เด็กมาด้วย fever drowsiness พบ dental caries จะจัดการยังไง",
    "options": {
-    "A": "LP ทันที",
+    "A": "LP and culture",
     "B": "CT/MRI สมองก่อน แล้ว aspirate หนอง + antibiotic",
     "C": "ให้ steroid อย่างเดียว",
     "D": "สังเกตอาการ",
@@ -257,40 +247,38 @@
   },
   "74.2/27": {
    "box": 26,
-   "stem": "Meningitis CSF พบ lymphocyte เด่น protein สูง glucose ต่ำ ย้อมพบ gram-positive bacilli เชื้อใดน่าจะเป็น",
+   "stem": "ผู้ป่วยมาด้วย acute meningitis CSF profile: WBC เพิ่มขึ้น (PMN 10%, mononuclear cell90%), protein เพิ่มขึ้น, glucose ลดลง gram stain พบ gram positive bacilli เกิดจากเชื้ออะไร",
    "options": {
-    "A": "S. pneumoniae",
-    "B": "N. meningitidis",
-    "C": "Listeria monocytogenes",
+    "A": "Bacillus cereus",
+    "B": "Listeria monocytogenes",
+    "C": "Mycobacterium tuberculosis",
     "D": "H. influenzae",
     "E": "Cryptococcus neoformans"
    },
-   "answer": "C",
-   "why": "Gram-positive bacilli ใน CSF = Listeria (ทารก ผู้สูงอายุ ภูมิต่ำ ตั้งครรภ์)\n✗ A: S. pneumoniae = gram-positive diplococci\n✗ B: N. meningitidis = gram-negative diplococci\n✓ C: Listeria = gram-positive rod อาจมี lymphocyte เด่นใน CSF ได้\n✗ D: H. influenzae = gram-negative coccobacilli\n✗ E: Cryptococcus = yeast (India ink) ไม่ใช่ bacilli",
+   "answer": "B",
+   "why": "Gram-positive bacilli ใน CSF = Listeria (ทารก ผู้สูงอายุ ภูมิต่ำ ตั้งครรภ์)\n✗ A: Bacillus cereus = gram-positive rod เหมือนกัน แต่เด่นที่อาหารเป็นพิษ พบ meningitis น้อยมาก\n✓ B: Listeria = gram-positive rod อาจมี lymphocyte เด่นใน CSF ได้\n✗ C: M. tuberculosis = CSF lymphocyte เด่น glucose ต่ำได้ แต่ต้องย้อม AFB ไม่ติดสี gram ชัด\n✗ D: H. influenzae = gram-negative coccobacilli\n✗ E: Cryptococcus = yeast (India ink) ไม่ใช่ bacilli",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.2/53": {
    "box": 2,
-   "stem": "ทารกแขนหุบ หมุนเข้าใน ศอกเหยียด แขนคว่ำ (waiter's tip) รอยโรคอยู่ที่ root ใด",
+   "stem": "Arm? Medial rotate + adduct forearm extend + pronated? เสียที่ nerve ระดับไหน",
    "options": {
-    "A": "C5–C6",
-    "B": "C7",
-    "C": "C8–T1",
-    "D": "C3–C4",
-    "E": "T2"
+    "A": "c4-5",
+    "B": "c5-6",
+    "C": "c6-7"
    },
-   "answer": "A",
-   "why": "Waiter's tip = Erb palsy จาก upper trunk (C5–C6)\n✓ A: C5–C6 เสีย abductor, external rotator, elbow flexor, supinator\n✗ B: C7 เดี่ยว ๆ อ่อนแรง triceps/wrist extensor\n✗ C: C8–T1 = Klumpke (claw hand ± Horner)\n✗ D: C3–C4 เลี้ยง diaphragm ไม่ใช่แขน\n✗ E: T2 ไม่มีบทบาทกับกล้ามเนื้อแขน",
+   "answer": "B",
+   "why": "Waiter's tip = Erb–Duchenne palsy (upper trunk) จากการดึงคอ-ไหล่แยกจากกัน\nเสีย deltoid/supraspinatus (abduct), infraspinatus (lateral rotate), biceps (flex + supinate)\n✗ A: C4-5 ไม่ครอบคลุม biceps (C6)\n✓ B: C5-6\n✗ C: C6-7 ไม่ใช่ upper trunk (C8–T1 = Klumpke, claw hand)",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false
   },
   "74.2/59": {
    "box": 19,
-   "stem": "หลังผ่าตัด temporal lobe ทั้งสองข้างรักษาลมชัก ผู้ป่วยกินมาก เชื่อง พฤติกรรมทางเพศเพิ่ม และ psychic blindness ภาวะนี้คืออะไร",
+   "stem": "Placidity, hyperphagia, and ... after temporal lobe surgery",
    "options": {
     "A": "Korsakoff syndrome",
-    "B": "Klüver–Bucy syndrome",
+    "B": "Klüver-Bucy syndrome",
     "C": "Gerstmann syndrome",
     "D": "Anton syndrome",
     "E": "Frontal lobe syndrome"
@@ -302,7 +290,7 @@
   },
   "74.2/76": {
    "box": 4,
-   "stem": "ผู้ป่วยขาด vitamin B12 มีอาการทางระบบประสาท metabolite ใดสูงในเลือด",
+   "stem": "คนไข้มีอาการทางนิวโร ถามว่าตรวจสารในข้อไหนละจะสูงขึ้น",
    "options": {
     "A": "Homocysteine อย่างเดียว",
     "B": "Methylmalonic acid",
@@ -317,10 +305,10 @@
   },
   "74.2/77": {
    "box": 36,
-   "stem": "Adrenal medulla เทียบเท่ากับส่วนใดของ autonomic nervous system",
+   "stem": "*ช่วยปรับโจทย์ด้วย ข้อนี้เราอ่านละไม่เกท* Adrenal เทียบกับอะไร",
    "options": {
-    "A": "Preganglionic sympathetic neuron",
-    "B": "Postganglionic sympathetic neuron",
+    "A": "Preganglionic sym",
+    "B": "Postganglionic sym",
     "C": "Preganglionic parasympathetic neuron",
     "D": "Postganglionic parasympathetic neuron",
     "E": "Somatic motor neuron"
@@ -332,10 +320,10 @@
   },
   "74.2/78": {
    "box": 39,
-   "stem": "หญิงสาวมีอาการเป็นพัก ๆ หายใจเร็ว เหงื่อออก กลัวหายใจไม่ออก 3 ครั้ง/สัปดาห์ ตรวจร่างกายปกติ วินิจฉัยใด",
+   "stem": "สาวนางนึงหายใจเร็วหอบเหนื่อย เหงื่อออก กลัวว่าจะ suffocate เป็นมาสามรอบในหนึ่งสัปดาห์ไม่พบความผิดปกติทางกายอื่น ๆ",
    "options": {
     "A": "Generalized anxiety disorder",
-    "B": "Panic disorder",
+    "B": "panic disorder",
     "C": "Hyperthyroidism",
     "D": "Specific phobia",
     "E": "Somatic symptom disorder"
@@ -347,26 +335,26 @@
   },
   "74.2/79": {
    "box": 35,
-   "stem": "ยาป้องกัน migraine ที่ต้องเลี่ยงในผู้ป่วย asthma คือข้อใด",
+   "stem": "which of the following migraine prophylaxis should not be used in a patient wit asthma",
    "options": {
-    "A": "Amitriptyline",
-    "B": "Topiramate",
-    "C": "Propranolol",
-    "D": "Flunarizine",
-    "E": "Valproate"
+    "A": "propranolol",
+    "B": "amitriptyline",
+    "C": "valproate",
+    "D": "Topiramate",
+    "E": "Flunarizine"
    },
-   "answer": "C",
-   "why": "Propranolol เป็น non-selective β-blocker บล็อก β2 ที่หลอดลม → bronchospasm\n✗ A: Amitriptyline ไม่ทำหลอดลมตีบ\n✗ B: Topiramate ไม่ทำหลอดลมตีบ (ระวังนิ่ว น้ำหนักลด)\n✓ C: Propranolol ห้ามใน asthma\n✗ D: Flunarizine ไม่ทำหลอดลมตีบ (ระวังง่วง parkinsonism)\n✗ E: Valproate ไม่ทำหลอดลมตีบ (ห้ามในหญิงตั้งครรภ์)",
+   "answer": "A",
+   "why": "Propranolol เป็น non-selective β-blocker บล็อก β2 ที่หลอดลม → bronchospasm\n✓ A: Propranolol = non-selective β blocker → ยับยั้ง β2 ที่หลอดลม → bronchospasm\n✗ B: Amitriptyline ไม่มีผลต่อ β2\n✗ C: Valproate ไม่มีผลต่อ β2\n✗ D: Topiramate ไม่มีผลต่อ β2\n✗ E: Flunarizine ไม่มีผลต่อ β2",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.2/80": {
    "box": 39,
-   "stem": "ชายรู้สึกอยากเป็นหญิงอย่างต่อเนื่องตั้งแต่เด็ก และทุกข์ใจกับเพศกำเนิด ภาวะนี้คืออะไร",
+   "stem": "ชายคนหนึ่งมีปณิธานแรงกล้าที่จะเปลี่ยนเพศอยากเป็นหญิงตั้งแต่เด็ก ๆ",
    "options": {
     "A": "Transvestic disorder",
     "B": "Gender dysphoria",
-    "C": "Homosexuality",
+    "C": "Homosexual",
     "D": "Delusional disorder",
     "E": "Body dysmorphic disorder"
    },
@@ -377,26 +365,26 @@
   },
   "74.2/85": {
    "box": 18,
-   "stem": "ผู้ป่วยหลงทาง ไม่สนใจซีกซ้ายของร่างกายและสิ่งแวดล้อม (visuospatial neglect) รอยโรคอยู่ที่ใด",
+   "stem": "เหมือนมีถามว่า spatial function อยู่ที่สมองซีกไหน",
    "options": {
-    "A": "Dominant frontal lobe",
-    "B": "Non-dominant parieto-occipital (parietal) lobe",
+    "A": "parieto-occipital lobe of non-dominant hemisphere",
+    "B": "parieto-occipital lobe of dominant hemisphere",
     "C": "Dominant temporal lobe",
     "D": "Occipital lobe ทั้งสองข้าง",
     "E": "Cerebellum"
    },
-   "answer": "B",
-   "why": "Hemineglect + visuospatial disorientation = non-dominant (มักขวา) parietal lobe\n✗ A: Dominant frontal = Broca aphasia\n✓ B: Non-dominant parietal ทำ left neglect, dressing apraxia\n✗ C: Dominant temporal = Wernicke aphasia\n✗ D: Occipital ทั้งสองข้าง = cortical blindness\n✗ E: Cerebellum = ataxia",
+   "answer": "A",
+   "why": "Hemineglect + visuospatial disorientation = non-dominant (มักขวา) parietal lobe\n✓ A: Parieto-occipital ของ non-dominant hemisphere คุม spatial function · เสียแล้วหลงทาง + left neglect\n✗ B: Parieto-occipital ของ dominant hemisphere = Gerstmann syndrome, alexia ไม่ใช่ neglect\n✗ C: Dominant temporal = Wernicke aphasia\n✗ D: Occipital ทั้งสองข้าง = cortical blindness\n✗ E: Cerebellum = ataxia",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "74.2/90": {
    "box": 17,
-   "stem": "หูอื้อและได้ยินลดลงหลังได้ furosemide ขนาดสูง ความผิดปกติอยู่ที่ใด",
+   "stem": "Furosemide มีผลกับโครงสร้างใด (ปะวะ)",
    "options": {
     "A": "External ear",
     "B": "Middle ear",
-    "C": "Inner ear (cochlea)",
+    "C": "inner ear",
     "D": "Auditory cortex",
     "E": "CN VIII ที่ cerebellopontine angle"
    },
@@ -407,22 +395,22 @@
   },
   "74.2/93": {
    "box": 7,
-   "stem": "ชาซ้ายตั้งแต่ใต้สะดือลงไป ร่วมกับอ่อนแรงขาขวา รอยโรคอยู่ที่ใด",
+   "stem": "(เช้าหรือบ่ายมร) คนไข้ชา parasthesia ด้านซ้ายใต้สะดืออ่อนแรงด้านขวา lesion อยู๋ที่ไหน",
    "options": {
-    "A": "T8–T10 ซีกซ้าย",
-    "B": "T8–T10 ซีกขวา",
-    "C": "L1 ซีกขวา",
-    "D": "T4 ซีกขวา",
-    "E": "Cauda equina"
+    "A": "T8 ขวา",
+    "B": "T8 ซ้าย",
+    "C": "T10 ขวา",
+    "D": "T10 ซ้าย",
+    "E": "T12 ขวา"
    },
-   "answer": "B",
-   "why": "Brown-Séquard: อ่อนแรงข้างเดียวกับรอยโรค แต่เสีย pain/temp ฝั่งตรงข้าม\nอ่อนแรงขาขวา = รอยโรคซีกขวา · ชาระดับสะดือ = T10 (รอยโรคอยู่สูงกว่าระดับชาเล็กน้อย)\n✗ A: รอยโรคซีกซ้าย จะอ่อนแรงขาซ้าย\n✓ B: T8–T10 ซีกขวา\n✗ C: L1 ต่ำกว่าระดับสะดือ\n✗ D: T4 = ระดับหัวนม สูงเกินไป\n✗ E: Cauda equina เป็น LMN ไม่ทำ dissociated sensory loss แบบนี้",
+   "answer": "C",
+   "why": "Brown-Séquard: อ่อนแรงข้างเดียวกับรอยโรค แต่เสีย pain/temp ฝั่งตรงข้าม\nอ่อนแรงขวา = รอยโรคซีกขวา · ชาใต้สะดือ = ระดับ T10\n✗ A: T8 ขวา ระดับชาควรเริ่มสูงกว่าสะดือ (ราว T9–T10 ลงไป)\n✗ B: T8 ซ้าย จะอ่อนแรงข้างซ้าย และชาข้างขวา\n✓ C: T10 ขวา: อ่อนแรงข้างขวา + ชา pain/temp ข้างซ้ายใต้สะดือ (T10 dermatome)\n✗ D: T10 ซ้าย จะอ่อนแรงข้างซ้าย และชาข้างขวา\n✗ E: T12 ขวา ระดับชาจะต่ำกว่าสะดือ (ราวขาหนีบ)",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "doubt": "⚠ spinothalamic ไขว้สูงขึ้น 1–2 ระดับก่อนข้าม รอยโรคจริงจึงอาจอยู่สูงกว่าระดับชาเล็กน้อย (T8 ขวา) · ข้อนี้ตอบตามระดับ dermatome"
   },
   "74.2/94": {
    "box": 1,
-   "stem": "Wallerian degeneration สัมพันธ์กับข้อใด",
+   "stem": "wallerian degeneration เกี่ยวข้องกับตัวเลือกใด",
    "options": {
     "A": "Cell body ตายทันที",
     "B": "Axon ส่วนต้นต่อรอยโรคสลาย",
@@ -437,40 +425,40 @@
   },
   "74.2/97": {
    "box": 37,
-   "stem": "กลไกที่ α1 blocker ช่วยผู้ป่วย BPH คือข้อใด",
+   "stem": "alpha antagonist ช่วยใน BPH ผ่านกลไกใด",
    "options": {
-    "A": "ลดขนาดต่อมลูกหมาก",
-    "B": "ลด smooth muscle tone ของ prostate และ bladder neck",
+    "A": "cedrease bladder tone",
+    "B": "ลดขนาดต่อมลูกหมาก",
     "C": "เพิ่มการหดตัวของ detrusor",
-    "D": "ยับยั้ง 5α-reductase",
-    "E": "ลดการสร้างปัสสาวะ"
+    "D": "ลดการสร้าง DHT",
+    "E": "ยับยั้ง muscarinic receptor ของ bladder"
    },
-   "answer": "B",
-   "why": "α1A อยู่ที่ smooth muscle ของ prostate และ bladder neck\n✗ A: ลดขนาดต่อมเป็นกลไกของ finasteride\n✓ B: α1 blocker คลาย smooth muscle (dynamic component) ปัสสาวะคล่องเร็ว\n✗ C: เพิ่มการบีบ detrusor = bethanechol\n✗ D: ยับยั้ง 5α-reductase = finasteride/dutasteride\n✗ E: α1 blocker ไม่ได้ลดการสร้างปัสสาวะ",
+   "answer": "A",
+   "why": "ยากลุ่ม α1-antagonist บรรเทาอาการปัสสาวะลำบากใน BPH ได้เร็วด้วยการคลายกล้ามเนื้อเรียบบริเวณทางออกกระเพาะปัสสาวะ\n✓ A: บล็อก α1A receptor ที่กล้ามเนื้อเรียบของต่อมลูกหมากและคอกระเพาะปัสสาวะ ลด dynamic obstruction\n✗ B: เป็นผลของยากลุ่ม 5α-reductase inhibitor (เช่น finasteride) ซึ่งต้องใช้เวลาหลายเดือน\n✗ C: เป็นกลไกของยา muscarinic agonist เช่น bethanechol ไม่ใช่ α1-antagonist\n✗ D: เป็นกลไกของยากลุ่ม 5α-reductase inhibitor ที่ลดการเปลี่ยน testosterone เป็น DHT\n✗ E: เป็นกลไกของยารักษาภาวะกระเพาะปัสสาวะบีบตัวไวเกิน (เช่น oxybutynin) ซึ่งอาจทำให้ปัสสาวะคั่งมากขึ้นใน BPH",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": true,
+   "doubt": "⚠ ในไฟล์มีตัวเลือกเดียว"
   },
   "74.2/98": {
    "box": 37,
-   "stem": "สุนัขได้ยา Y แล้ว BP เพิ่ม HR เพิ่ม แต่ GI motility ไม่เปลี่ยน ยา Y น่าจะเป็นกลุ่มใด",
+   "stem": "การทดลอง Lab dog หลังให้สาร Y แล้ว BP & HR เพิ่ม แต่ GI motility เท่าเดิม ถามว่าสารที่ให้คืออะไร",
    "options": {
-    "A": "α1 agonist",
-    "B": "β agonist",
-    "C": "Muscarinic agonist",
-    "D": "Muscarinic antagonist",
-    "E": "Ganglionic blocker"
+    "A": "muscarinic",
+    "B": "alpha agonist",
+    "C": "alpha natagonist",
+    "D": "beta agonist",
+    "E": "beta antagonist"
    },
-   "answer": "B",
-   "why": "BP เพิ่ม + HR เพิ่ม + GI motility ไม่เปลี่ยน = β agonist\n✗ A: α1 agonist ทำ BP สูง แต่ HR ลดจาก baroreceptor reflex\n✓ B: β1 เพิ่ม HR และแรงบีบ → BP สูง ไม่มีผลต่อ GI ผ่าน muscarinic\n✗ C: Muscarinic agonist ทำ HR ช้าลงและ GI บีบมากขึ้น\n✗ D: Muscarinic antagonist ทำ GI motility ลดลง\n✗ E: Ganglionic blocker ลด BP และ GI motility",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "D",
+   "why": "สารที่เพิ่มทั้ง BP และ HR โดยไม่เปลี่ยนการเคลื่อนไหวของลำไส้อย่างชัดเจนคือ β agonist\n✗ A: Muscarinic agonist ลด HR ลด BP และเพิ่ม GI motility\n✗ B: Alpha agonist เพิ่ม BP แต่ทำให้ HR ลดลงจาก baroreceptor reflex\n✗ C: Alpha antagonist ทำให้หลอดเลือดขยายและ BP ลดลง\n✓ D: Beta agonist กระตุ้น β1 เพิ่ม HR และ contractility จน BP เพิ่มขึ้นโดยไม่เร่ง GI motility\n✗ E: Beta antagonist ลดทั้ง HR และ BP",
+   "source": "วิเคราะห์"
   },
   "74.2/104": {
    "box": 6,
-   "stem": "Tract ใดนำความรู้สึกเจ็บปวดและอุณหภูมิ",
+   "stem": "Nociceptive sensation ผ่าน tract อะไร",
    "options": {
     "A": "Dorsal column–medial lemniscus",
-    "B": "Lateral spinothalamic tract",
+    "B": "lateral spinothalamic tract",
     "C": "Lateral corticospinal tract",
     "D": "Spinocerebellar tract",
     "E": "Rubrospinal tract"
@@ -482,72 +470,69 @@
   },
   "74.2/105": {
    "box": 18,
-   "stem": "ผู้ป่วยหลงทาง ไม่สนใจซีกซ้ายของร่างกายและสิ่งแวดล้อม (visuospatial neglect) รอยโรคอยู่ที่ใด",
+   "stem": "คนไข้หลงทาง(?) ตรวจพบ visuospatial neglect ถามว่าสมองส่วนไหนผิดปกติ",
    "options": {
-    "A": "Dominant frontal lobe",
-    "B": "Non-dominant parieto-occipital (parietal) lobe",
+    "A": "parieto-occipital, dominant hemisphere",
+    "B": "parieto-occipital, non-dominant hemisphere",
     "C": "Dominant temporal lobe",
     "D": "Occipital lobe ทั้งสองข้าง",
     "E": "Cerebellum"
    },
    "answer": "B",
-   "why": "Hemineglect + visuospatial disorientation = non-dominant (มักขวา) parietal lobe\n✗ A: Dominant frontal = Broca aphasia\n✓ B: Non-dominant parietal ทำ left neglect, dressing apraxia\n✗ C: Dominant temporal = Wernicke aphasia\n✗ D: Occipital ทั้งสองข้าง = cortical blindness\n✗ E: Cerebellum = ataxia",
+   "why": "Hemineglect + visuospatial disorientation = non-dominant (มักขวา) parietal lobe\n✗ A: Parieto-occipital ของ dominant hemisphere = Gerstmann syndrome, alexia ไม่ใช่ neglect\n✓ B: Parieto-occipital ของ non-dominant hemisphere คุม spatial function · เสียแล้วหลงทาง + left neglect\n✗ C: Dominant temporal = Wernicke aphasia\n✗ D: Occipital ทั้งสองข้าง = cortical blindness\n✗ E: Cerebellum = ataxia",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "75.1/4": {
    "box": 39,
-   "stem": "Gender identity หมายถึงข้อใด",
+   "stem": "Gender identity คือ",
    "options": {
-    "A": "เพศที่ถูกดึงดูดทางเพศ",
-    "B": "การรับรู้ภายในของตนเองว่าเป็นชายหรือหญิง",
-    "C": "เพศตามโครโมโซม",
-    "D": "บทบาทที่สังคมคาดหวัง",
-    "E": "การแต่งกายตามเพศ"
+    "A": "Gender role",
+    "B": "Chromosomal",
+    "C": "Biological",
+    "D": "Sexaul attraction and sexual orientation",
+    "E": "Maleness and femaleness"
    },
-   "answer": "B",
-   "why": "Gender identity = การรับรู้ภายในว่าตนเองเป็นชาย หญิง หรืออื่น ๆ\n✗ A: เพศที่ดึงดูด = sexual orientation\n✓ B: การรับรู้ภายในของตนเองว่าเป็นชายหรือหญิง\n✗ C: เพศตามโครโมโซม = biological sex\n✗ D: บทบาทที่สังคมคาดหวัง = gender role\n✗ E: การแต่งกาย = gender expression",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "E",
+   "why": "Gender identity = การรับรู้ภายในว่าตนเองเป็นชาย หญิง หรืออื่น ๆ\n✗ A: บทบาทที่สังคมคาดหวัง = gender role\n✗ B: เพศตามโครโมโซม = biological sex\n✗ C: เพศทางชีววิทยา (chromosome, gonad, อวัยวะเพศ) = biological sex\n✗ D: เพศที่ดึงดูด = sexual orientation\n✓ E: การรับรู้ภายในของตนเองว่าเป็นชายหรือหญิง",
+   "source": "วิเคราะห์"
   },
   "75.1/10": {
    "box": 30,
-   "stem": "หญิงสูงอายุได้ metoclopramide ระยะยาว ความเสี่ยงสำคัญที่สุดคือข้อใด",
+   "stem": "ผู้หญิงอายุ 75ปี มีGI discomfort with atonia dyspepsia correlated with meal, ให้ยาmetoclopramide What is the most potent risk from this drug.",
    "options": {
-    "A": "Serotonin syndrome",
-    "B": "Tardive dyskinesia",
-    "C": "Hyperkalemia",
-    "D": "Agranulocytosis",
-    "E": "Ototoxicity"
+    "A": "Boating",
+    "B": "Constipation",
+    "C": "Gastroparesis",
+    "D": "Tardive dyskinesis",
+    "E": "Edema"
    },
-   "answer": "B",
-   "why": "Metoclopramide = D2 antagonist ที่ผ่าน BBB\n✗ A: Serotonin syndrome ไม่ใช่ความเสี่ยงหลัก\n✓ B: ใช้นานในผู้สูงอายุ (โดยเฉพาะหญิง) เสี่ยง tardive dyskinesia ซึ่งอาจไม่หาย\n✗ C: Hyperkalemia ไม่เกี่ยว\n✗ D: Agranulocytosis เป็นของ clozapine\n✗ E: Ototoxicity ไม่เกี่ยว",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "D",
+   "why": "Metoclopramide ผ่าน blood-brain barrier ได้ จึงเสี่ยงต่อผลข้างเคียงทางระบบประสาทโดยเฉพาะในผู้สูงอายุ\n✗ A: ยานี้ช่วยเร่งการระบายอาหาร จึงช่วยลดอาการท้องอืดมากกว่าทำให้เกิด\n✗ B: ยานี้กระตุ้นการเคลื่อนไหวของทางเดินอาหาร ไม่ได้ทำให้ท้องผูก\n✗ C: ยานี้ใช้รักษาภาวะ gastroparesis ไม่ใช่ผลข้างเคียงของยา\n✓ D: การบล็อก D2 receptor ในสมองระยะยาวเสี่ยงเกิด tardive dyskinesia ที่อาจถาวรได้\n✗ E: อาการบวมน้ำไม่ใช่ผลข้างเคียงเด่นของ metoclopramide",
+   "source": "วิเคราะห์"
   },
   "75.1/25": {
    "box": 10,
-   "stem": "ทารกใบหน้าผิดรูปกึ่งกลาง ร่วมกับ holoprosencephaly ความผิดปกติของยีนใดน่าจะเป็นสาเหตุ",
+   "stem": "25yo woman with intrauterine fetal death during 30 gestational week. Autopsy of fetal show severe facial abnormality with holoprocencephaly. What fetal gene is most likely mutated?",
    "options": {
-    "A": "Sonic hedgehog (SHH)",
-    "B": "PAX3",
-    "C": "HOX",
-    "D": "WNT7",
-    "E": "FGF8"
+    "A": "FGF",
+    "B": "FBN1",
+    "C": "WNT7",
+    "D": "Homeo box",
+    "E": "Sonic hedgehox"
    },
-   "answer": "A",
-   "why": "Holoprosencephaly + ใบหน้ากึ่งกลางผิดรูป = SHH บกพร่อง\n✓ A: SHH จำเป็นต่อการแยก prosencephalon และสร้างใบหน้าส่วนกลาง\n✗ B: PAX3 = Waardenburg syndrome\n✗ C: HOX = แกนหัว-หาง\n✗ D: WNT7 = แกน dorsal-ventral ของแขนขา\n✗ E: FGF8 = ยืดยาวของแขนขา (AER)",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "E",
+   "why": "Holoprosencephaly + ใบหน้ากึ่งกลางผิดรูป = SHH บกพร่อง\n✗ A: FGF (เช่น FGF8) ควบคุมการยืดยาวของแขนขา (AER)\n✗ B: FBN1 = fibrillin-1 → Marfan syndrome\n✗ C: WNT7 = แกน dorsal-ventral ของแขนขา\n✗ D: HOX = แกนหัว-หาง\n✓ E: SHH จำเป็นต่อการแยก prosencephalon และสร้างใบหน้าส่วนกลาง",
+   "source": "วิเคราะห์"
   },
   "75.1/33": {
    "box": 10,
-   "stem": "ทารกใบหน้าผิดรูปกึ่งกลาง ร่วมกับ holoprosencephaly ความผิดปกติของยีนใดน่าจะเป็นสาเหตุ",
+   "stem": "Holoprosencephaly is associated with?",
    "options": {
-    "A": "Sonic hedgehog (SHH)",
+    "A": "sonic hedgehog",
     "B": "PAX3",
     "C": "HOX",
-    "D": "WNT7",
+    "D": "WNT 7",
     "E": "FGF8"
    },
    "answer": "A",
@@ -557,223 +542,202 @@
   },
   "75.1/42": {
    "box": 39,
-   "stem": "Gender identity หมายถึงข้อใด",
+   "stem": "What is the best describes about gender identity?",
    "options": {
-    "A": "เพศที่ถูกดึงดูดทางเพศ",
-    "B": "การรับรู้ภายในของตนเองว่าเป็นชายหรือหญิง",
-    "C": "เพศตามโครโมโซม",
-    "D": "บทบาทที่สังคมคาดหวัง",
-    "E": "การแต่งกายตามเพศ"
+    "A": "Gender role",
+    "B": "Biological identity",
+    "C": "Chromosome identity",
+    "D": "Sense of femaleness/maleness",
+    "E": "sexual orientation"
    },
-   "answer": "B",
-   "why": "Gender identity = การรับรู้ภายในว่าตนเองเป็นชาย หญิง หรืออื่น ๆ\n✗ A: เพศที่ดึงดูด = sexual orientation\n✓ B: การรับรู้ภายในของตนเองว่าเป็นชายหรือหญิง\n✗ C: เพศตามโครโมโซม = biological sex\n✗ D: บทบาทที่สังคมคาดหวัง = gender role\n✗ E: การแต่งกาย = gender expression",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "D",
+   "why": "Gender identity = การรับรู้ภายในว่าตนเองเป็นชาย หญิง หรืออื่น ๆ\n✗ A: บทบาทที่สังคมคาดหวัง = gender role\n✗ B: เพศทางชีววิทยา (chromosome, gonad, อวัยวะเพศ) = biological sex\n✗ C: เพศตามโครโมโซม = biological sex\n✓ D: การรับรู้ภายในของตนเองว่าเป็นชายหรือหญิง\n✗ E: เพศที่ดึงดูด = sexual orientation",
+   "source": "วิเคราะห์"
   },
   "75.1/61": {
    "box": 30,
-   "stem": "หญิงสูงอายุได้ metoclopramide ระยะยาว ความเสี่ยงสำคัญที่สุดคือข้อใด",
+   "stem": "60-year-old women GI discomfort were prescribed with metoclopramide. What is the most potential risk?",
    "options": {
-    "A": "Serotonin syndrome",
-    "B": "Tardive dyskinesia",
-    "C": "Hyperkalemia",
-    "D": "Agranulocytosis",
-    "E": "Ototoxicity"
+    "A": "Edema",
+    "B": "Bloating",
+    "C": "Constipation",
+    "D": "Gastroparesis",
+    "E": "Tardive dyskinesia"
    },
-   "answer": "B",
-   "why": "Metoclopramide = D2 antagonist ที่ผ่าน BBB\n✗ A: Serotonin syndrome ไม่ใช่ความเสี่ยงหลัก\n✓ B: ใช้นานในผู้สูงอายุ (โดยเฉพาะหญิง) เสี่ยง tardive dyskinesia ซึ่งอาจไม่หาย\n✗ C: Hyperkalemia ไม่เกี่ยว\n✗ D: Agranulocytosis เป็นของ clozapine\n✗ E: Ototoxicity ไม่เกี่ยว",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "E",
+   "why": "ผลข้างเคียงที่สำคัญและรุนแรงที่สุดของ metoclopramide คืออาการผิดปกติของการเคลื่อนไหวจากฤทธิ์ต้าน D2 ในสมอง\n✗ A: อาการบวมน้ำไม่ใช่ผลข้างเคียงสำคัญของยานี้\n✗ B: ยานี้ช่วยเร่งการระบายอาหารจึงบรรเทาอาการท้องอืด ไม่ใช่ทำให้เกิด\n✗ C: ยานี้กระตุ้นการบีบตัวของลำไส้ ไม่ได้ทำให้ท้องผูก\n✗ D: ยานี้ใช้รักษา gastroparesis ไม่ใช่ผลข้างเคียง\n✓ E: ยาผ่าน BBB ไปบล็อก D2 ใน nigrostriatal pathway ทำให้เกิด EPS และ tardive dyskinesia ได้เมื่อใช้นาน",
+   "source": "วิเคราะห์"
   },
   "75.1/67": {
    "box": 20,
-   "stem": "ผู้สูงอายุหลงลืม PET พบ tau aggregate แรงหลักที่ทำให้โปรตีนจับกลุ่มคืออะไร",
+   "stem": "60-year-old man came to see a doctor with memory loss & difficult to organize thought. PET scan shows Tau protein aggregation. Which molecular force driving Tau protein aggregation?",
    "options": {
-    "A": "Covalent disulfide bond",
+    "A": "Hydrogen bonding",
     "B": "Hydrophobic interaction",
-    "C": "Ionic bond กับ phosphate",
-    "D": "Hydrogen bond ภายในสายเดียว",
-    "E": "Glycosidic bond"
+    "C": "Covalent bonding",
+    "D": "Ion-ion interaction",
+    "E": "Dipole-dipole interaction"
    },
    "answer": "B",
-   "why": "Tau ถูก hyperphosphorylate → หลุดจาก microtubule → พับผิดรูป เผยส่วน hydrophobic\n✗ A: Disulfide bond ไม่ใช่แรงหลักของการจับกลุ่ม\n✓ B: Hydrophobic interaction ทำให้จับกันเป็น β-sheet/paired helical filament\n✗ C: Phosphate ทำให้หลุดจาก microtubule ไม่ใช่แรงยึดกันเอง\n✗ D: H-bond ภายในสายเดียวไม่ทำให้หลายสายจับกลุ่ม\n✗ E: Glycosidic bond เป็นพันธะของน้ำตาล",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Tau ถูก hyperphosphorylate → หลุดจาก microtubule → พับผิดรูป เผยส่วน hydrophobic\n✗ A: Hydrogen bond ช่วยเสริมความคงตัวของ β-sheet แต่ไม่ใช่แรงหลักที่เริ่มการจับกลุ่ม\n✓ B: Hydrophobic interaction ทำให้จับกันเป็น β-sheet/paired helical filament\n✗ C: Covalent bond (เช่น disulfide) ไม่ใช่แรงหลักของการจับกลุ่ม\n✗ D: Ion-ion interaction: phosphate ที่มีประจุทำให้ tau หลุดจาก microtubule ไม่ใช่แรงหลักที่ยึดกันเอง\n✗ E: Dipole-dipole อ่อนและไม่จำเพาะ ไม่ใช่แรงขับหลัก",
+   "source": "วิเคราะห์"
   },
   "75.1/70": {
    "box": 16,
-   "stem": "เด็กมี PDA, microphthalmia และต้อกระจกสองข้าง น่าจะเกิดจากอะไร",
+   "stem": "เด็ก 2 ปีมารพด้วย patent ductus arteriosus, microphthalmia, bilateral cataract เป็นโรคอะไร",
    "options": {
-    "A": "Congenital CMV",
-    "B": "Congenital rubella",
-    "C": "Congenital toxoplasmosis",
-    "D": "Congenital syphilis",
-    "E": "Congenital Zika"
+    "A": "Congenital rubella",
+    "B": "toxoplasma Gondi",
+    "C": "Thalidomide"
    },
-   "answer": "B",
-   "why": "PDA + cataract (+ SNHL) = congenital rubella\n✗ A: CMV = periventricular calcification + SNHL\n✓ B: Congenital rubella triad: cataract, PDA, SNHL\n✗ C: Toxoplasma = chorioretinitis + hydrocephalus + diffuse calcification\n✗ D: Syphilis = snuffles, Hutchinson teeth, saddle nose\n✗ E: Zika = microcephaly + subcortical calcification",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "PDA + cataract (+ SNHL) = congenital rubella\n✓ A: Congenital rubella triad: cataract/ตาเล็ก + PDA + sensorineural deafness\n✗ B: Toxoplasma: chorioretinitis + hydrocephalus + calcification\n✗ C: Thalidomide: phocomelia",
+   "source": "วิเคราะห์"
   },
   "75.1/82": {
    "box": 10,
-   "stem": "ทารกอายุ 5 วัน ท้องอืด ไม่ถ่ายขี้เทา เกิดจากเซลล์ neural crest ไม่เคลื่อนมาที่ลำไส้ ภาวะนี้คืออะไร",
+   "stem": "5-day-old boy: abdominal distention, constipation. Condition อธิบาย ~ neuron migrate ไม่สมบูรณ์",
    "options": {
-    "A": "Meconium ileus",
-    "B": "Colonic aganglionosis (Hirschsprung)",
-    "C": "Pyloric stenosis",
-    "D": "Intussusception",
-    "E": "Duodenal atresia"
+    "A": "Colonic aganglionosis",
+    "B": "Omphalocele",
+    "C": "Umbilical hernia",
+    "D": "Midgut volvulus",
+    "E": "Gastroschisis"
    },
-   "answer": "B",
-   "why": "Neural crest ไม่ migrate ลงไปสร้าง plexus ของลำไส้ส่วนปลาย = Hirschsprung\n✗ A: Meconium ileus = cystic fibrosis\n✓ B: Colonic aganglionosis (RET) ลำไส้ส่วนปลายบีบไม่คลาย ไม่ถ่ายขี้เทา\n✗ C: Pyloric stenosis อาเจียนพุ่งไม่มีน้ำดี อายุ 2–6 สัปดาห์\n✗ D: Intussusception ปวดท้องเป็นพัก อุจจาระ currant jelly อายุ 6 เดือน–2 ปี\n✗ E: Duodenal atresia อาเจียนน้ำดี double bubble (Down)",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "ทารกท้องอืด ถ่ายขี้เทาไม่ออก จากการที่เซลล์ประสาทเคลื่อนลงมาไม่สมบูรณ์คือ Hirschsprung disease\n✓ A: Neural crest cell เคลื่อนลงมาไม่ถึงลำไส้ส่วนปลาย ทำให้ขาด ganglion cell ในผนังลำไส้และเกิดการอุดตัน\n✗ B: เป็นความผิดปกติของผนังหน้าท้องที่ลำไส้ไม่กลับเข้าช่องท้องและมีถุงหุ้ม\n✗ C: เป็นไส้เลื่อนสะดือจากวงแหวนสะดือปิดไม่สนิท ไม่เกี่ยวกับการเคลื่อนของเซลล์ประสาท\n✗ D: เกิดจาก malrotation ของลำไส้ ทำให้ลำไส้บิดพันและอาเจียนน้ำดีเฉียบพลัน\n✗ E: เป็นความผิดปกติของผนังหน้าท้องด้านข้างสะดือที่ลำไส้โผล่ออกมาโดยไม่มีถุงหุ้ม",
+   "source": "วิเคราะห์"
   },
   "75.1/93": {
    "box": 27,
-   "stem": "เปรียบเทียบผู้ได้ IPV กับ OPV ที่ 1 เดือน ภูมิคุ้มกันชนิดใดต่างกันมากที่สุด",
+   "stem": "Two patients are vaccinated against poliomyelitis. One patient receives an intramuscular inactivated vaccine and the other receives a lived attenuated oral vaccine. One month after vaccination, levels of which of the following poliovirus antibodies will differ the most between this 2 patients?",
    "options": {
-    "A": "IgG ในเลือด",
-    "B": "IgM ในเลือด",
-    "C": "IgA ใน duodenal lumen",
-    "D": "T cell ใน lymph node",
-    "E": "IgE"
+    "A": "CSF IgG",
+    "B": "Duodenal luminal IgA",
+    "C": "Serum IgG",
+    "D": "Serum IgA",
+    "E": "Serum IgM"
    },
-   "answer": "C",
-   "why": "OPV (เชื้อเป็น) เพิ่มจำนวนในลำไส้ → กระตุ้น secretory IgA ที่เยื่อบุ\n✗ A: IgG ในเลือดได้ดีพอกันทั้งสองแบบ\n✗ B: IgM ในเลือดไม่ต่างกันมาก\n✓ C: IgA ในลำไส้ (mucosal immunity) สูงกว่ามากใน OPV\n✗ D: T cell ใน lymph node ไม่ใช่ความต่างหลัก\n✗ E: IgE ไม่เกี่ยวกับวัคซีนโปลิโอ",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "B",
+   "why": "วัคซีนโปลิโอชนิดกิน (OPV) เป็นเชื้อเป็นที่เพิ่มจำนวนในลำไส้ จึงกระตุ้นภูมิคุ้มกันระดับเยื่อบุ (mucosal IgA) ได้ดีกว่าแบบฉีดมาก\n✗ A: แอนติบอดีในน้ำไขสันหลังไม่ใช่ตัวที่แตกต่างกันจากการให้วัคซีนสองชนิดนี้\n✓ B: OPV กระตุ้น Peyer patch ให้สร้าง secretory IgA ในโพรงลำไส้ได้สูงมาก ช่วยป้องกันการติดเชื้อและการแพร่เชื้อทางอุจจาระ\n✗ C: ทั้ง IPV และ OPV กระตุ้นระดับ serum IgG ได้ดีใกล้เคียงกัน\n✗ D: ระดับ IgA ในเลือดไม่ได้ต่างกันชัดเจนเท่า secretory IgA ในโพรงลำไส้\n✗ E: เป็นแอนติบอดีระยะแรกซึ่งกระตุ้นได้ใกล้เคียงกันทั้งสองชนิด",
+   "source": "วิเคราะห์"
   },
   "75.1/100": {
    "box": 30,
-   "stem": "หญิงสูงอายุได้ metoclopramide ระยะยาว ความเสี่ยงสำคัญที่สุดคือข้อใด",
+   "stem": "SE ของ metoclopramide",
    "options": {
-    "A": "Serotonin syndrome",
+    "A": "Bloating",
     "B": "Tardive dyskinesia",
-    "C": "Hyperkalemia",
-    "D": "Agranulocytosis",
-    "E": "Ototoxicity"
+    "C": "Constipation",
+    "D": "Gastroparesis"
    },
    "answer": "B",
-   "why": "Metoclopramide = D2 antagonist ที่ผ่าน BBB\n✗ A: Serotonin syndrome ไม่ใช่ความเสี่ยงหลัก\n✓ B: ใช้นานในผู้สูงอายุ (โดยเฉพาะหญิง) เสี่ยง tardive dyskinesia ซึ่งอาจไม่หาย\n✗ C: Hyperkalemia ไม่เกี่ยว\n✗ D: Agranulocytosis เป็นของ clozapine\n✗ E: Ototoxicity ไม่เกี่ยว",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Metoclopramide เป็น D2 antagonist ที่ผ่านเข้าสมองได้ จึงมีผลข้างเคียงสำคัญด้านการเคลื่อนไหวผิดปกติ\n✗ A: ยานี้ช่วยลดอาการท้องอืดโดยเร่งการบีบตัวของกระเพาะ\n✓ B: การต้าน D2 receptor ในระบบประสาทส่วนกลางทำให้เกิด EPS และ tardive dyskinesia เมื่อใช้นาน\n✗ C: ยานี้ช่วยเพิ่มการเคลื่อนไหวของทางเดินอาหาร ไม่ได้ทำให้ท้องผูก\n✗ D: ยานี้เป็นยารักษาภาวะ gastroparesis ไม่ใช่ผลข้างเคียง",
+   "source": "วิเคราะห์"
   },
   "75.2/9": {
    "box": 30,
-   "stem": "ให้ ondansetron คู่กับ cisplatin เพื่อวัตถุประสงค์ใด",
+   "stem": "ยาลดอาการ N/V after receiving Chemotherapy",
    "options": {
-    "A": "ป้องกันพิษต่อไต",
-    "B": "ลดคลื่นไส้อาเจียนจากเคมีบำบัด (CINV)",
-    "C": "ป้องกัน ototoxicity",
-    "D": "เพิ่มฤทธิ์ต้านมะเร็ง",
-    "E": "ป้องกัน peripheral neuropathy"
+    "A": "Odansetron",
+    "B": "Domperidone"
    },
-   "answer": "B",
-   "why": "Cisplatin ทำให้ enterochromaffin cell หลั่ง 5-HT กระตุ้น 5-HT3 ที่ vagal afferent และ CTZ\n✗ A: ป้องกันพิษไตใช้ hydration\n✓ B: Ondansetron (5-HT3 antagonist) ลด chemotherapy-induced nausea/vomiting\n✗ C: Ondansetron ไม่ป้องกัน ototoxicity\n✗ D: ไม่ได้เพิ่มฤทธิ์ต้านมะเร็ง\n✗ E: ไม่ป้องกัน neuropathy",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "อาการคลื่นไส้อาเจียนจากเคมีบำบัด (CINV) เกิดจาก serotonin ที่หลั่งจากลำไส้มากระตุ้น 5-HT3 receptor\n✓ A: เป็น 5-HT3 receptor antagonist ที่ยับยั้งสัญญาณอาเจียนจาก vagal afferent และ CTZ จึงเป็นยาหลักสำหรับ CINV\n✗ B: เป็น peripheral D2 antagonist ที่ใช้เป็น prokinetic และมีประสิทธิภาพต่ำใน CINV",
+   "source": "วิเคราะห์"
   },
   "75.2/11": {
    "box": 16,
-   "stem": "เด็กมี PDA, microphthalmia และต้อกระจกสองข้าง น่าจะเกิดจากอะไร",
+   "stem": "ให้อาการ patent ductus arteriosus, cataract บลาๆๆ ติดเชื้ออะไร",
    "options": {
-    "A": "Congenital CMV",
-    "B": "Congenital rubella",
-    "C": "Congenital toxoplasmosis",
-    "D": "Congenital syphilis",
-    "E": "Congenital Zika"
+    "A": "Congenital rubella infection",
+    "B": "Toxoplasma gondii"
    },
-   "answer": "B",
-   "why": "PDA + cataract (+ SNHL) = congenital rubella\n✗ A: CMV = periventricular calcification + SNHL\n✓ B: Congenital rubella triad: cataract, PDA, SNHL\n✗ C: Toxoplasma = chorioretinitis + hydrocephalus + diffuse calcification\n✗ D: Syphilis = snuffles, Hutchinson teeth, saddle nose\n✗ E: Zika = microcephaly + subcortical calcification",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "PDA + cataract (+ SNHL) = congenital rubella\n✓ A: Congenital rubella: cataract + PDA + SNHL (± blueberry muffin)\n✗ B: Toxoplasma: chorioretinitis + hydrocephalus + intracranial calcification",
+   "source": "วิเคราะห์"
   },
   "75.2/12": {
    "box": 10,
-   "stem": "ทารกใบหน้าผิดรูปกึ่งกลาง ร่วมกับ holoprosencephaly ความผิดปกติของยีนใดน่าจะเป็นสาเหตุ",
+   "stem": "เด็ก intrauterine death GA 30week severe facial abnormality holopreencephaly gene ไหน defect",
    "options": {
-    "A": "Sonic hedgehog (SHH)",
-    "B": "PAX3",
-    "C": "HOX",
-    "D": "WNT7",
-    "E": "FGF8"
+    "A": "sonic hedgehog",
+    "B": "WNT7",
+    "C": "FBN1",
+    "D": "PAX3",
+    "E": "HOX"
    },
    "answer": "A",
-   "why": "Holoprosencephaly + ใบหน้ากึ่งกลางผิดรูป = SHH บกพร่อง\n✓ A: SHH จำเป็นต่อการแยก prosencephalon และสร้างใบหน้าส่วนกลาง\n✗ B: PAX3 = Waardenburg syndrome\n✗ C: HOX = แกนหัว-หาง\n✗ D: WNT7 = แกน dorsal-ventral ของแขนขา\n✗ E: FGF8 = ยืดยาวของแขนขา (AER)",
+   "why": "Holoprosencephaly + ใบหน้ากึ่งกลางผิดรูป = SHH บกพร่อง\n✓ A: SHH จำเป็นต่อการแยก prosencephalon และสร้างใบหน้าส่วนกลาง\n✗ B: WNT7 = แกน dorsal-ventral ของแขนขา\n✗ C: FBN1 = fibrillin-1 → Marfan syndrome\n✗ D: PAX3 = Waardenburg syndrome\n✗ E: HOX = แกนหัว-หาง",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "75.2/37": {
    "box": 32,
-   "stem": "ผู้ป่วยหมดสติ หายใจช้า พบขวดยา alprazolam ว่าง ยาต้านพิษที่จำเพาะคือข้อใด",
+   "stem": "unconsciousness and apnea. เจอกระปุกยา alprazolam ที่หมด ใช้ยาอะไรแก้",
    "options": {
-    "A": "Naloxone",
-    "B": "Flumazenil",
-    "C": "Physostigmine",
-    "D": "N-acetylcysteine",
-    "E": "Atropine"
+    "A": "naloxone",
+    "B": "flumazenil",
+    "C": "epinephrine",
+    "D": "dobutamine",
+    "E": "methylphenidate"
    },
    "answer": "B",
-   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Physostigmine ใช้กับ anticholinergic toxicity\n✗ D: NAC ใช้กับ paracetamol overdose\n✗ E: Atropine ใช้กับ organophosphate",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Epinephrine ใช้ใน anaphylaxis/cardiac arrest ไม่แก้ฤทธิ์ BZD\n✗ D: Dobutamine = β1 agonist ใช้ใน cardiogenic shock\n✗ E: Methylphenidate = stimulant ใช้ใน ADHD ไม่ใช่ antidote",
+   "source": "วิเคราะห์"
   },
   "75.2/39": {
    "box": 31,
-   "stem": "กลไกการออกฤทธิ์ของ fluoxetine คือข้อใด",
+   "stem": "Mechanism of fluoxetine",
    "options": {
-    "A": "ยับยั้ง MAO-A",
-    "B": "ยับยั้ง serotonin transporter (SERT)",
-    "C": "5-HT2A antagonist",
+    "A": "Inhibit monoamine oxidase",
+    "B": "Inhibit dopamine receptor",
+    "C": "Inhibit serotonin reuptake transporter",
     "D": "ยับยั้ง NE reuptake เป็นหลัก",
-    "E": "D2 partial agonist"
+    "E": "5-HT2A antagonist"
    },
-   "answer": "B",
-   "why": "Fluoxetine เป็น SSRI\n✗ A: ยับยั้ง MAO-A = MAOI (phenelzine, moclobemide)\n✓ B: ยับยั้ง SERT → 5-HT ใน synapse เพิ่ม\n  half-life ยาวมาก ต้องเว้น ~5 สัปดาห์ก่อนเริ่ม MAOI\n✗ C: 5-HT2A antagonist = trazodone, atypical antipsychotic\n✗ D: ยับยั้ง NE reuptake เป็นหลัก = atomoxetine, TCA บางตัว\n✗ E: D2 partial agonist = aripiprazole",
+   "answer": "C",
+   "why": "Fluoxetine เป็น SSRI\n✗ A: ยับยั้ง monoamine oxidase = MAOI (phenelzine, moclobemide)\n✗ B: ยับยั้ง dopamine receptor = antipsychotic\n✓ C: ยับยั้ง SERT → 5-HT ใน synapse เพิ่ม\n  half-life ยาวมาก ต้องเว้น ~5 สัปดาห์ก่อนเริ่ม MAOI\n✗ D: ยับยั้ง NE reuptake เป็นหลัก = atomoxetine, TCA บางตัว\n✗ E: 5-HT2A antagonist = trazodone, atypical antipsychotic",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "75.2/41": {
    "box": 32,
-   "stem": "ผู้ป่วยหมดสติ หายใจช้า พบขวดยา alprazolam ว่าง ยาต้านพิษที่จำเพาะคือข้อใด",
+   "stem": "A 20-year-old woman was brought to hospital due to unconsciousness and apnea. A medication bottle of alprazolam was found. Which of following agent can reverse symptoms?",
    "options": {
     "A": "Naloxone",
     "B": "Flumazenil",
-    "C": "Physostigmine",
-    "D": "N-acetylcysteine",
-    "E": "Atropine"
+    "C": "Epinephrine",
+    "D": "Dobutamine",
+    "E": "Methylphenidate"
    },
    "answer": "B",
-   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Physostigmine ใช้กับ anticholinergic toxicity\n✗ D: NAC ใช้กับ paracetamol overdose\n✗ E: Atropine ใช้กับ organophosphate",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Epinephrine ใช้ใน anaphylaxis/cardiac arrest ไม่แก้ฤทธิ์ BZD\n✗ D: Dobutamine = β1 agonist ใช้ใน cardiogenic shock\n✗ E: Methylphenidate = stimulant ใช้ใน ADHD ไม่ใช่ antidote",
+   "source": "วิเคราะห์"
   },
   "75.2/43": {
    "box": 16,
-   "stem": "น้ำตาไหลซ้ำหลังรักษา distal nasolacrimal duct obstruction ต้องตรวจทางออกของท่อที่ใด",
+   "stem": "50yo woman went to another hospital with excessive tear and was diagnosed with distal nasolacrimal duct obstruction. However, after treatment, the symptom resurged so she decided to come to your hospital instead. Which area should you inspect for pathology?",
    "options": {
-    "A": "Superior nasal meatus",
+    "A": "Nasopharynx",
     "B": "Middle nasal meatus",
     "C": "Inferior nasal meatus",
-    "D": "Sphenoethmoidal recess",
-    "E": "Nasopharynx"
+    "D": "Superior nail meatus",
+    "E": "Sphenoethmoidal recess"
    },
    "answer": "C",
-   "why": "Nasolacrimal duct เปิดที่ inferior meatus ใต้ inferior turbinate\n✗ A: Superior meatus รับ posterior ethmoid sinus\n✗ B: Middle meatus รับ frontal, maxillary, anterior ethmoid sinus\n✓ C: Inferior meatus เป็นทางออกของ nasolacrimal duct\n✗ D: Sphenoethmoidal recess รับ sphenoid sinus\n✗ E: Nasopharynx มี eustachian tube เปิด",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Nasolacrimal duct เปิดที่ inferior meatus (valve of Hasner)\n✗ A: Nasopharynx ไม่ใช่ทางเปิดของ duct\n✗ B: Middle meatus รับ frontal, maxillary, anterior ethmoid sinus\n✓ C: Inferior nasal meatus\n✗ D: Superior meatus รับ posterior ethmoid\n✗ E: Sphenoethmoidal recess รับ sphenoid sinus",
+   "source": "วิเคราะห์"
   },
   "75.2/46": {
    "box": 12,
-   "stem": "ถุงน้ำใน interpeduncular cistern กดเส้นประสาทสมองเส้นใดมากที่สุด",
+   "stem": "Interpeduncular cistern มี CN อะไร/ มี subarachnoid cyst กระทบ CN ไหน",
    "options": {
-    "A": "CN II",
-    "B": "CN III",
-    "C": "CN IV",
-    "D": "CN V",
-    "E": "CN VI"
+    "A": "CN2",
+    "B": "CN3",
+    "C": "CN4",
+    "D": "CN5",
+    "E": "CN6"
    },
    "answer": "B",
    "why": "CN III ออกจาก midbrain ที่ interpeduncular fossa\n✗ A: CN II อยู่หน้ากว่า (optic chiasm)\n✓ B: CN III ออกตรง interpeduncular fossa ถูกกดก่อน\n✗ C: CN IV ออกด้านหลังของ midbrain\n✗ D: CN V ออกที่ด้านข้าง pons\n✗ E: CN VI ออกที่ pontomedullary junction",
@@ -782,13 +746,13 @@
   },
   "75.2/53": {
    "box": 11,
-   "stem": "ผู้ป่วย NPH มี triad ข้อใดเป็นลักษณะการเดินที่พบ",
+   "stem": "Gait difficulty, cognitive slowness, urine incontinence, เป็น communicating hydrocephalus ถามว่า gait difficulty หมายถึงอะไร",
    "options": {
-    "A": "Gait apraxia (magnetic gait)",
-    "B": "Steppage gait",
-    "C": "Waddling gait",
-    "D": "Festinating gait ร่วม resting tremor",
-    "E": "Scissor gait"
+    "A": "Gait ataxia",
+    "B": "Gait apraxia",
+    "C": "Spastic gait",
+    "D": "Shuffling gait",
+    "E": "Trendelenburg gait"
    },
    "answer": "A",
    "why": "NPH triad: wet (ปัสสาวะราด), wacky (dementia), wobbly (gait apraxia)\n✓ A: Gait apraxia/magnetic gait ก้าวสั้น เท้าติดพื้น\n✗ B: Steppage gait = foot drop\n✗ C: Waddling gait = proximal myopathy\n✗ D: Festinating + resting tremor = Parkinson\n✗ E: Scissor gait = spastic diplegia",
@@ -797,37 +761,36 @@
   },
   "75.2/54": {
    "box": 3,
-   "stem": "กระดูก tibia/fibula หัก มี foot drop แต่ eversion ปกติ เส้นประสาทใดบาดเจ็บ",
+   "stem": "45 years old, male, fell off bicycle Radio: fracture Rt. tibia & fibula PE: foot drop, normal eversion which nerve injured?",
    "options": {
-    "A": "Common peroneal n.",
-    "B": "Superficial peroneal n.",
-    "C": "Deep peroneal n.",
-    "D": "Tibial n.",
-    "E": "Femoral n."
+    "A": "tibia",
+    "B": "saphenous",
+    "C": "common peroneal",
+    "D": "deep peroneal",
+    "E": "superficial peroneal"
    },
-   "answer": "C",
-   "why": "Foot drop + eversion ปกติ = deep peroneal n.\n✗ A: Common peroneal เสียทั้ง dorsiflexion และ eversion\n✗ B: Superficial peroneal เสีย eversion แต่ dorsiflex ได้\n✓ C: Deep peroneal เลี้ยง anterior compartment (dorsiflexion)\n✗ D: Tibial n. เสีย plantarflexion/inversion\n✗ E: Femoral n. เสีย knee extension",
+   "answer": "D",
+   "why": "Foot drop แต่ eversion ปกติ = เสีย anterior compartment อย่างเดียว\n✗ A: Tibial เสีย plantarflexion / inversion\n✗ B: Saphenous เป็น sensory ล้วน (medial leg)\n✗ C: Common peroneal จะเสียทั้ง dorsiflexion + eversion\n✓ D: Deep peroneal (tibialis anterior, EHL, EDL) + ชา first web space\n✗ E: Superficial peroneal เสีย eversion",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false
   },
   "75.2/62": {
    "box": 32,
-   "stem": "ผู้ป่วยหมดสติ หายใจช้า พบขวดยา alprazolam ว่าง ยาต้านพิษที่จำเพาะคือข้อใด",
+   "stem": "ยาที่ช่วยแก้ toxicity if Alprazolam",
    "options": {
     "A": "Naloxone",
-    "B": "Flumazenil",
-    "C": "Physostigmine",
-    "D": "N-acetylcysteine",
-    "E": "Atropine"
+    "B": "Flumaxenil",
+    "C": "Epinephrine",
+    "D": "Dobutamine",
+    "E": "Methylphenidate"
    },
    "answer": "B",
-   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Physostigmine ใช้กับ anticholinergic toxicity\n✗ D: NAC ใช้กับ paracetamol overdose\n✗ E: Atropine ใช้กับ organophosphate",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Epinephrine ใช้ใน anaphylaxis/cardiac arrest ไม่แก้ฤทธิ์ BZD\n✗ D: Dobutamine = β1 agonist ใช้ใน cardiogenic shock\n✗ E: Methylphenidate = stimulant ใช้ใน ADHD ไม่ใช่ antidote",
+   "source": "วิเคราะห์"
   },
   "75.2/63": {
    "box": 38,
-   "stem": "ยาคลายกล้ามเนื้อที่ onset เร็วที่สุด นิยมใช้ใน rapid sequence intubation คือข้อใด",
+   "stem": "Anesthetic agent ที่ช่วยให้ใส่ endotracheal tube ได้ง่ายขึ้นในกรณีที่คนไข้ไม่ให้ความร่วมมือ",
    "options": {
     "A": "Succinylcholine",
     "B": "Vecuronium",
@@ -843,7 +806,7 @@
   },
   "75.2/66": {
    "box": 12,
-   "stem": "ถุงน้ำใน interpeduncular cistern กดเส้นประสาทสมองเส้นใดมากที่สุด",
+   "stem": "Arachanoid cyst in interpeduncularis cistern suppress which CN?",
    "options": {
     "A": "CN II",
     "B": "CN III",
@@ -858,130 +821,123 @@
   },
   "75.2/69": {
    "box": 18,
-   "stem": "ผู้ป่วยพูดคล่องแต่ไร้ความหมาย ไม่เข้าใจคำสั่ง และพูดทวนไม่ได้ รอยโรคอยู่ที่ใด",
+   "stem": "30-year-old man come to hospital with communication disorders. He can speak fluently but the word sound nonsense, and he cannot comprehend well. He cannot repeat word or phrase. What is the most likely diagnosis?",
    "options": {
-    "A": "Broca area",
-    "B": "Wernicke area",
-    "C": "Arcuate fasciculus",
-    "D": "Angular gyrus",
-    "E": "Watershed zone รอบ perisylvian"
+    "A": "Wernicke's aphasia",
+    "B": "Broca's aphasia",
+    "C": "Global aphasia",
+    "D": "Conductive aphasia",
+    "E": "Anomic aphasia"
    },
-   "answer": "B",
-   "why": "พูดคล่องแต่ไร้ความหมาย + ไม่เข้าใจ + ทวนไม่ได้ = Wernicke aphasia\n✗ A: Broca = non-fluent แต่เข้าใจดี\n✓ B: Wernicke area (posterior superior temporal gyrus)\n✗ C: Conduction aphasia (arcuate) เข้าใจดีแต่ทวนไม่ได้\n✗ D: Angular gyrus = alexia with agraphia/Gerstmann\n✗ E: Watershed = transcortical aphasia ทวนได้",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "พูดคล่องแต่ไร้ความหมาย + ไม่เข้าใจ + ทวนไม่ได้ = Wernicke aphasia\n✓ A: Wernicke's aphasia: พูดคล่องแต่ไร้ความหมาย ไม่เข้าใจ ทวนไม่ได้ (posterior superior temporal gyrus)\n✗ B: Broca = non-fluent แต่เข้าใจดี\n✗ C: Global aphasia = พูดไม่คล่อง + ไม่เข้าใจ + ทวนไม่ได้\n✗ D: Conduction aphasia (arcuate fasciculus) พูดคล่อง เข้าใจดี แต่ทวนไม่ได้\n✗ E: Anomic aphasia = นึกชื่อไม่ออกอย่างเดียว พูดคล่อง เข้าใจและทวนได้",
+   "source": "วิเคราะห์"
   },
   "75.2/71": {
    "box": 3,
-   "stem": "กระดูก tibia/fibula หัก มี foot drop แต่ eversion ปกติ เส้นประสาทใดบาดเจ็บ",
+   "stem": "Foot drop but can eversion. Which nerve is injury?",
    "options": {
-    "A": "Common peroneal n.",
-    "B": "Superficial peroneal n.",
-    "C": "Deep peroneal n.",
-    "D": "Tibial n.",
-    "E": "Femoral n."
+    "A": "Common peroneal",
+    "B": "Deep peroneal",
+    "C": "Superficial peroneal",
+    "D": "Tibial",
+    "E": "Saphenous"
    },
-   "answer": "C",
-   "why": "Foot drop + eversion ปกติ = deep peroneal n.\n✗ A: Common peroneal เสียทั้ง dorsiflexion และ eversion\n✗ B: Superficial peroneal เสีย eversion แต่ dorsiflex ได้\n✓ C: Deep peroneal เลี้ยง anterior compartment (dorsiflexion)\n✗ D: Tibial n. เสีย plantarflexion/inversion\n✗ E: Femoral n. เสีย knee extension",
+   "answer": "B",
+   "why": "Dorsiflexion เสีย แต่ eversion (lateral compartment) ปกติ\n✗ A: Common peroneal (fibular neck) เสียทั้ง dorsiflexion + eversion\n✓ B: Deep peroneal\n✗ C: Superficial peroneal เสีย eversion\n✗ D: Tibial เสีย plantarflexion\n✗ E: Saphenous เป็น sensory ล้วน",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false
   },
   "75.2/72": {
    "box": 2,
-   "stem": "กล้ามเนื้อ infraspinatus ฝ่อ เกิดจากเส้นประสาทใดบาดเจ็บ",
+   "stem": "Atrophy of infraspinatus muscle. Which nerve is injury?",
    "options": {
-    "A": "Axillary n.",
-    "B": "Suprascapular n.",
-    "C": "Long thoracic n.",
-    "D": "Thoracodorsal n.",
-    "E": "Dorsal scapular n."
+    "A": "Radial",
+    "B": "Axillary",
+    "C": "Accessory",
+    "D": "Suprascapular",
+    "E": "Dorsal scapular"
    },
-   "answer": "B",
-   "why": "Infraspinatus เลี้ยงโดย suprascapular n.\n✗ A: Axillary n. เลี้ยง deltoid + teres minor\n✓ B: Suprascapular n. (ถูกกดที่ spinoglenoid notch → infraspinatus ฝ่ออย่างเดียว)\n✗ C: Long thoracic n. เลี้ยง serratus anterior\n✗ D: Thoracodorsal n. เลี้ยง latissimus dorsi\n✗ E: Dorsal scapular n. เลี้ยง rhomboid + levator scapulae",
+   "answer": "D",
+   "why": "Infraspinatus เลี้ยงโดย suprascapular n.\n✗ A: Radial → triceps, extensor\n✗ B: Axillary → deltoid + teres minor\n✗ C: Accessory → trapezius\n✓ D: Suprascapular (C5–6) เลี้ยง supraspinatus + infraspinatus (กดที่ spinoglenoid notch → ฝ่อเฉพาะ infraspinatus)\n✗ E: Dorsal scapular → rhomboid / levator scapulae",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false
   },
   "75.2/73": {
    "box": 34,
-   "stem": "ADR รุนแรงที่ต้องระวังของ valproate คือข้อใด",
+   "stem": "What is the most common severe adverse drug reaction of valproate?",
    "options": {
-    "A": "Gingival hyperplasia",
-    "B": "Hepatotoxicity",
-    "C": "Stevens-Johnson จาก HLA-B*15:02",
-    "D": "Nephrolithiasis",
-    "E": "Agranulocytosis"
+    "A": "Liver toxicity",
+    "B": "Renal toxicity",
+    "C": "Coma",
+    "D": "More severe seizure",
+    "E": "SJS"
    },
-   "answer": "B",
-   "why": "Valproate: hepatotoxicity (โดยเฉพาะเด็กเล็ก), pancreatitis, teratogen (NTD)\n✗ A: Gingival hyperplasia = phenytoin\n✓ B: Hepatotoxicity เป็น ADR รุนแรงที่ต้องเฝ้าระวังของ valproate\n✗ C: SJS จาก HLA-B*15:02 = carbamazepine\n✗ D: นิ่วในไต = topiramate\n✗ E: Agranulocytosis = carbamazepine (aplastic anemia), clozapine",
+   "answer": "A",
+   "why": "Valproate มีคำเตือนสำคัญ (boxed warning) ด้านพิษต่อตับที่อาจรุนแรงถึงชีวิต\n✓ A: เกิด hepatotoxicity รุนแรงได้โดยเฉพาะในเด็กอายุน้อยกว่า 2 ปี ผู้ที่ใช้ยากันชักหลายตัว หรือมีโรคไมโทคอนเดรีย\n✗ B: ไม่ใช่พิษหลักของ valproate\n✗ C: อาการซึมหรือโคม่าอาจเกิดจากภาวะ hyperammonemia แต่ไม่ใช่ ADR หลักที่โจทย์เน้นเท่าพิษต่อตับ\n✗ D: ไม่ใช่ผลข้างเคียงเด่นของ valproate (พบได้ในยากลุ่ม sodium channel blocker บางชนิดใน absence seizure)\n✗ E: ผื่นแพ้รุนแรง SJS พบเด่นกับ carbamazepine, lamotrigine และ phenytoin มากกว่า",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "doubt": "⚠ ข้ามบท pharm (ยากันชัก)"
   },
   "75.2/74": {
    "box": 37,
-   "stem": "ยา vasopressor ที่ออกฤทธิ์ที่ α1 ใน septic shock (norepinephrine) มีลักษณะการออกฤทธิ์แบบใด",
+   "stem": "A patient present with hypotension from sepsis. A doctor gave him a vasoconstrictor drug. This drug act on alpha1 adrenergic receptor. What is the mechanism of action?",
    "options": {
-    "A": "Partial agonist",
-    "B": "Full agonist",
-    "C": "Inverse agonist",
-    "D": "Competitive antagonist",
-    "E": "Allosteric modulator"
+    "A": "Full agonist",
+    "B": "Inverse agonist",
+    "C": "Competitive antagonist",
+    "D": "Non-competitive antagonist",
+    "E": "Physiological antagonist"
    },
-   "answer": "B",
-   "why": "Norepinephrine เป็น endogenous ligand ของ α1 ให้ผลสูงสุด\n✗ A: Partial agonist ให้ผลไม่ถึงสูงสุด\n✓ B: Full agonist ผ่าน Gq → IP3/Ca²⁺ → หลอดเลือดหด\n✗ C: Inverse agonist ลดกิจกรรมพื้นฐานของ receptor\n✗ D: Competitive antagonist บล็อก receptor\n✗ E: Allosteric modulator จับคนละ site ปรับฤทธิ์ ligand",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "A",
+   "why": "ยา vasopressor ในภาวะ septic shock เช่น norepinephrine หรือ phenylephrine กระตุ้น α1 receptor อย่างเต็มที่\n✓ A: Full agonist จับและกระตุ้น α1 receptor ผ่าน Gq pathway ทำให้หลอดเลือดหดตัวและเพิ่ม SVR\n✗ B: Inverse agonist ให้ผลตรงข้ามกับการกระตุ้น receptor ซึ่งจะทำให้หลอดเลือดขยาย\n✗ C: Competitive antagonist เช่น prazosin บล็อก α1 ทำให้ความดันโลหิตลดลง\n✗ D: Non-competitive antagonist เช่น phenoxybenzamine บล็อก α receptor ถาวรทำให้ความดันตก\n✗ E: Physiological antagonist คือสารสองชนิดที่ออกฤทธิ์ต้านกันผ่านคนละ receptor",
+   "source": "วิเคราะห์"
   },
   "75.2/85": {
    "box": 35,
-   "stem": "ยาหลักรักษา acute migraine attack ออกฤทธิ์อย่างไร",
+   "stem": "Anti-migraine drugs ให้อาการมา ถามfirst line drug",
    "options": {
-    "A": "5-HT1B/1D agonist",
-    "B": "5-HT3 antagonist",
-    "C": "β1 antagonist",
-    "D": "CGRP agonist",
-    "E": "D2 agonist"
+    "A": "5-HT1B/D agonist",
+    "B": "CGRP agonist",
+    "C": "Beta adrenergic agonist",
+    "D": "Dopaminergic agonist",
+    "E": "substance P receptor agonist"
    },
    "answer": "A",
-   "why": "ยาหลักของ acute migraine = triptan (5-HT1B/1D agonist)\n✓ A: 1B หดหลอดเลือดที่ขยาย · 1D ยับยั้งการหลั่ง CGRP\n✗ B: 5-HT3 antagonist = ondansetron (แก้อาเจียน)\n✗ C: β1 antagonist ใช้ป้องกัน migraine ไม่ใช่รักษาเฉียบพลัน\n✗ D: ต้องการยับยั้ง CGRP ไม่ใช่กระตุ้น\n✗ E: D2 agonist ไม่ใช้รักษา migraine (D2 antagonist ใช้แก้อาเจียน)",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "why": "ยาหลักของ acute migraine = triptan (5-HT1B/1D agonist)\n✓ A: 1B หดหลอดเลือดที่ขยาย · 1D ยับยั้งการหลั่ง CGRP\n✗ B: ต้องการยับยั้ง CGRP ไม่ใช่กระตุ้น\n✗ C: β agonist ไม่ใช้รักษา migraine · ที่ใช้ป้องกันคือ β blocker (propranolol)\n✗ D: D2 agonist ไม่ใช้รักษา migraine (D2 antagonist ใช้แก้อาเจียน)\n✗ E: Substance P เป็นสารกระตุ้นความปวด จึงไม่ต้องการ agonist",
+   "source": "วิเคราะห์"
   },
   "75.2/119": {
    "box": 38,
-   "stem": "ยาคลายกล้ามเนื้อที่ใช้ช่วยใส่ท่อช่วยหายใจออกฤทธิ์อย่างไร",
+   "stem": "ใส่ tube ให้คนไข้ยา mechanism อะไร",
    "options": {
-    "A": "Muscarinic antagonist",
-    "B": "Nicotinic (Nm) antagonist ที่ NMJ",
-    "C": "GABA-A agonist",
-    "D": "ยับยั้ง acetylcholinesterase",
-    "E": "Ryanodine receptor blocker"
+    "A": "Nicotinic antagonist",
+    "B": "Muscarinic agonist"
    },
-   "answer": "B",
-   "why": "Neuromuscular blocker ออกฤทธิ์ที่ Nm receptor ของ motor end plate\n✗ A: Muscarinic antagonist = atropine ไม่ได้คลายกล้ามเนื้อลาย\n✓ B: Nm antagonist (rocuronium) บล็อกการส่งสัญญาณที่ NMJ\n✗ C: GABA-A agonist (BZD) คลายกล้ามเนื้อผ่าน CNS ไม่พอสำหรับใส่ท่อ\n✗ D: AChE inhibitor (neostigmine) ใช้ reverse ฤทธิ์ blocker\n✗ E: Ryanodine receptor blocker = dantrolene รักษา malignant hyperthermia",
+   "answer": "A",
+   "why": "NMB ออกฤทธิ์ที่ nicotinic (Nm) receptor ที่ motor end plate\n✓ A: Nicotinic antagonist (non-depolarizing; succinylcholine ผลสุทธิก็ block nicotinic transmission)\n✗ B: Muscarinic agonist ไม่ทำให้กล้ามเนื้อลายคลาย",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false,
+   "doubt": "⚠ ถ้าโจทย์จริงหมายถึง succinylcholine เคร่ง ๆ คือ nicotinic agonist (depolarizing) แต่ตัวเลือกที่มีให้ nicotinic antagonist ใกล้สุด"
   },
   "75.2/122": {
    "box": 26,
-   "stem": "ผู้ป่วย cryptococcal meningitis รุนแรง ยาที่ใช้ secondary prophylaxis ออกฤทธิ์ที่เป้าหมายใด",
+   "stem": "ผู้ป่วยชายเป็น severe cryptococcal meningitis หลังจากรักษาแล้วได้รับ prophylaxis ถาม target ของยา",
    "options": {
-    "A": "β-glucan synthase",
-    "B": "Lanosterol 14α-demethylase",
-    "C": "Ergosterol ใน membrane โดยตรง",
-    "D": "Squalene epoxidase",
-    "E": "Thymidylate synthase"
+    "A": "protease",
+    "B": "ergosterol",
+    "C": "squalene synthase",
+    "D": "lanosterol 14-alpha demethylase"
    },
-   "answer": "B",
-   "why": "Secondary prophylaxis ของ cryptococcal meningitis = fluconazole (azole)\n✗ A: β-glucan synthase = echinocandin (ไม่ได้ผลกับ Cryptococcus)\n✓ B: Fluconazole ยับยั้ง lanosterol 14α-demethylase (CYP51) ลดการสร้าง ergosterol\n✗ C: จับ ergosterol โดยตรง = amphotericin B (ใช้ช่วง induction)\n✗ D: Squalene epoxidase = terbinafine\n✗ E: Thymidylate synthase ถูกรบกวนโดย flucytosine (ใช้ช่วง induction)",
-   "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "answer": "D",
+   "why": "Secondary prophylaxis ของ cryptococcal meningitis = fluconazole\n✗ A: Protease ไม่ใช่เป้าของยาต้านเชื้อรา\n✗ B: Ergosterol เป็นเป้าของ amphotericin B (ช่วง induction)\n✗ C: Terbinafine ยับยั้ง squalene epoxidase ไม่ใช่ synthase\n✓ D: Lanosterol 14α-demethylase (CYP51)",
+   "source": "วิเคราะห์"
   },
   "75.2/124": {
    "box": 14,
-   "stem": "เสียงแหบหลังผ่าตัด thyroid หรือจาก aortic aneurysm เส้นประสาทใดได้รับบาดเจ็บ",
+   "stem": "ผู้ป่วย hoarness of voice มีสองข้อ post-thyroidectomy กับ suspected aortic aneurysm",
    "options": {
     "A": "Superior laryngeal n. (external branch)",
-    "B": "Recurrent laryngeal n.",
+    "B": "recurrent laryngeal nerve",
     "C": "Hypoglossal n.",
     "D": "Glossopharyngeal n.",
     "E": "Phrenic n."
@@ -993,52 +949,49 @@
   },
   "75.2/126": {
    "box": 32,
-   "stem": "ผู้ป่วยหมดสติ หายใจช้า พบขวดยา alprazolam ว่าง ยาต้านพิษที่จำเพาะคือข้อใด",
+   "stem": "คนไข้ไม่รู้สึกตัว พบว่าในห้องมีขวดยา Alprazolam ที่ว่างเปล่าอยู่ ต้องใช้ยาไหนแก้",
    "options": {
     "A": "Naloxone",
-    "B": "Flumazenil",
-    "C": "Physostigmine",
-    "D": "N-acetylcysteine",
+    "B": "Paracetamol",
+    "C": "Flumazenil",
+    "D": "Physostigmine",
     "E": "Atropine"
    },
-   "answer": "B",
-   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✓ B: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ C: Physostigmine ใช้กับ anticholinergic toxicity\n✗ D: NAC ใช้กับ paracetamol overdose\n✗ E: Atropine ใช้กับ organophosphate",
+   "answer": "C",
+   "why": "Alprazolam เป็น BZD → antidote = flumazenil\n✗ A: Naloxone ใช้กับ opioid\n✗ B: Paracetamol เป็นยาแก้ปวดลดไข้ ไม่ใช่ antidote\n✓ C: Flumazenil เป็น competitive antagonist ที่ BZD site ของ GABA-A\n  ระวังชักในผู้ใช้ BZD เรื้อรัง\n✗ D: Physostigmine ใช้กับ anticholinergic toxicity\n✗ E: Atropine ใช้กับ organophosphate",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "75.2/130": {
    "box": 5,
-   "stem": "ทารกได้กินน้ำผึ้ง ต่อมาท้องผูก ดูดนมแรงลดลง อ่อนแรงปวกเปียก วินิจฉัยใดเหมาะสมที่สุด",
+   "stem": "Infant with marked muscle weakness. Fed with honey what is the most likely responsible for the symptoms?",
    "options": {
-    "A": "Spinal muscular atrophy",
-    "B": "Infant botulism",
-    "C": "Guillain-Barré syndrome",
-    "D": "Congenital hypothyroidism",
-    "E": "Myasthenia gravis"
+    "A": "Toxin from spores",
+    "B": "Exotoxin A(?)"
    },
-   "answer": "B",
-   "why": "ทารก + น้ำผึ้ง + ท้องผูก + ดูดนมแรงลด + ปวกเปียกเฉียบพลัน = infant botulism (ดู [[5]])\n✗ A: SMA ค่อยเป็นค่อยไป มี fasciculation ของลิ้น\n✓ B: Infant botulism สปอร์ในน้ำผึ้งเติบโตในลำไส้ สร้าง toxin ยับยั้งการหลั่ง ACh\n✗ C: GBS พบน้อยในทารก และเป็นแบบ ascending\n✗ D: Congenital hypothyroidism ค่อยเป็น มีตัวเหลืองนาน ลิ้นโต\n✗ E: Neonatal MG พบในทารกที่แม่เป็น MG",
+   "answer": "A",
+   "why": "Infant botulism: กิน spore ในน้ำผึ้ง → งอกและ colonize ลำไส้ทารก → สร้าง toxin in vivo → ตัด SNARE → ไม่ปล่อย ACh\n✓ A: Toxin จากสปอร์ที่งอกในลำไส้ (ต่างจากผู้ใหญ่ที่กิน preformed toxin)\n✗ B: Exotoxin A เป็นของ Pseudomonas / S. pyogenes",
    "source": "วิเคราะห์",
-   "options_reconstructed": true
+   "options_reconstructed": false
   },
   "75.2/134": {
    "box": 26,
-   "stem": "คลอดที่บ้าน ไม่ฝากครรภ์ ทารกเป็น neonatal meningitis ซึ่งป้องกันได้ด้วย intrapartum antibiotic prophylaxis เชื้อคืออะไร",
+   "stem": "เด็กคลอดเองที่บ้าน แม่ไม่ได้ฝากครรภ์ (บอกอาการมาน่าจะเป็นmeningitisรึป่าวนะ ไม่แน่ใจ) บอกว่าถ้าไปรับprophylaxis antibioticมาก่อนจะป้องกันperinatal infectionได้ ถามว่าเชื้ออะไร",
    "options": {
-    "A": "Listeria monocytogenes",
-    "B": "E. coli K1",
+    "A": "N. meningitidis",
+    "B": "L. monocytogenes?",
     "C": "S. agalactiae",
-    "D": "S. aureus",
-    "E": "H. influenzae type b"
+    "D": "S. pneumoniae",
+    "E": "E. coli K1"
    },
    "answer": "C",
-   "why": "เชื้อที่ป้องกันได้ด้วย intrapartum antibiotic prophylaxis = Group B Streptococcus\n✗ A: Listeria ติดจากอาหารของแม่ ไม่มี IAP คัดกรอง\n✗ B: E. coli K1 เป็นเหตุสำคัญแต่ไม่มีโปรแกรม IAP\n✓ C: S. agalactiae คัดกรองด้วย rectovaginal swab GA 35–37 wk แล้วให้ penicillin ระหว่างคลอด\n✗ D: S. aureus ไม่ใช่เป้าของ IAP\n✗ E: Hib ป้องกันด้วยวัคซีน",
+   "why": "เชื้อที่ป้องกันได้ด้วย intrapartum antibiotic prophylaxis = Group B Streptococcus\n✗ A: N. meningitidis เป็นเหตุในเด็กโต/วัยรุ่น ไม่ใช่ช่วงแรกเกิด\n✗ B: Listeria ติดจากอาหารของแม่ ไม่มี IAP คัดกรอง\n✓ C: S. agalactiae คัดกรองด้วย rectovaginal swab GA 35–37 wk แล้วให้ penicillin ระหว่างคลอด\n✗ D: S. pneumoniae เป็นเหตุหลักหลังพ้นวัยแรกเกิดและในผู้ใหญ่\n✗ E: E. coli K1 เป็นเหตุสำคัญแต่ไม่มีโปรแกรม IAP",
    "source": "วิเคราะห์",
    "options_reconstructed": true
   },
   "76/5": {
    "box": 14,
-   "stem": "หญิงผ่าตัด thyroidectomy ระหว่างผูก superior thyroid vessels ศัลยแพทย์ทำให้เส้นประสาทที่วิ่งคู่ superior thyroid artery บาดเจ็บ ถามว่าเป็นเส้นใด",
+   "stem": "A woman has her thyroidectomy operation. While the surgeon is ligating the thyroid vessels, he accidentally damages the nerve alongside the superior thyroidal artery. What is that nerve?",
    "options": {
     "A": "Vagus nerve",
     "B": "Recurrent laryngeal nerve",
@@ -1052,7 +1005,7 @@
   },
   "76/7": {
    "box": 26,
-   "stem": "เด็กว่ายน้ำในทะเลสาบน้ำจืด 2 วันก่อน แล้วมีพยาธิสภาพในสมองรุนแรงภายในไม่กี่วัน ถามเชื้อก่อโรคที่น่าจะเป็นที่สุด",
+   "stem": "A kid swam in a lake two days ago and has brain pathology a few days later. What is the likely causative organism?",
    "options": {
     "A": "Entamoeba coli",
     "B": "Entamoeba histolytica",
@@ -1066,7 +1019,7 @@
   },
   "76/9": {
    "box": 10,
-   "stem": "เด็กมี cleft lip/palate ร่วมกับ holoprosencephaly ถามการวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A child presents with cleft lip palate and holoprosencephaly. What is the most likely diagnosis?",
    "options": {
     "A": "Patau syndrome",
     "B": "Edwards syndrome",
@@ -1080,7 +1033,7 @@
   },
   "76/18": {
    "box": 4,
-   "stem": "ผู้ป่วย pulmonary TB ไม่ดื้อยาได้ยาสูตรมาตรฐาน ต่อมามีอาการทางระบบประสาท เช่น รับรู้ความเจ็บปวดลดลง ถามว่าควรให้วิตามินใดเพื่อแก้ไข",
+   "stem": "A man is diagnosed with pulmonary TB with no drug resistant genes. He has been prescribed typical anti-TB drugs. Later, he has neurological symptoms such as feeling less pain. Which vitamin should he receive to alleviate these symptoms?",
    "options": {
     "A": "Thiamine",
     "B": "Riboflavin",
@@ -1094,7 +1047,7 @@
   },
   "76/21": {
    "box": 30,
-   "stem": "ถามกลไกการออกฤทธิ์ของ ondansetron",
+   "stem": "What is the mechanism of ondansetron?",
    "options": {
     "A": "Histamine receptor antagonist",
     "B": "Dopamine receptor antagonist",
@@ -1108,7 +1061,7 @@
   },
   "76/26": {
    "box": 16,
-   "stem": "ถามว่า autacoid ชนิดใดใช้ลดความดันลูกตาในการรักษา glaucoma",
+   "stem": "Which autacoid reduces glaucoma?",
    "options": {
     "A": "Prostacyclin",
     "B": "Serotonin",
@@ -1122,7 +1075,7 @@
   },
   "76/27": {
    "box": 2,
-   "stem": "ผู้ป่วยไหล่อ่อนแรง ได้รับการวินิจฉัย quadrangular space syndrome ถามว่าเส้นประสาทใดถูกกดทับ",
+   "stem": "A patient has a weak shoulder. He is diagnosed with quadrangular space syndrome. Which nerve is affected?",
    "options": {
     "A": "Suprascapular nerve",
     "B": "Subscapular nerve",
@@ -1136,7 +1089,7 @@
   },
   "76/31": {
    "box": 1,
-   "stem": "ผู้ป่วยบาดเจ็บ radial nerve (เส้นประสาทส่วนปลาย) ถามว่าเซลล์ชนิดใดจำเป็นต่อการซ่อมแซม/regeneration ของเส้นประสาท",
+   "stem": "A patient has radial nerve injury. Which cell is essential for nerve repair?",
    "options": {
     "A": "Astrocyte",
     "B": "Ependymal cell",
@@ -1150,9 +1103,9 @@
   },
   "76/37": {
    "box": 30,
-   "stem": "ถามกลไกการออกฤทธิ์ของ haloperidol",
+   "stem": "What is the mechanism of action of haloperidol?",
    "options": {
-    "A": "Inhibit dopamine reuptake",
+    "A": "Inhibit dopamine receptor reuptake",
     "B": "Dopamine receptor antagonist",
     "C": "Serotonin receptor antagonist",
     "D": "Acetylcholine receptor antagonist",
@@ -1164,7 +1117,7 @@
   },
   "76/40": {
    "box": 30,
-   "stem": "ถามกลไกของยาที่ใช้ป้องกันคลื่นไส้อาเจียนในผู้ป่วยที่ได้รับเคมีบำบัด",
+   "stem": "What is the mechanism of action of nausea/vomiting prophylactic drugs in chemotherapy patients?",
    "options": {
     "A": "5-HT2 agonist",
     "B": "5-HT2 antagonist",
@@ -1178,7 +1131,7 @@
   },
   "76/44": {
    "box": 26,
-   "stem": "คนชำแหละหมูโดนมีดบาดนิ้วระหว่างหั่นเนื้อหมูดิบ ต่อมาเป็น meningitis ถามเชื้อก่อโรคที่น่าจะเป็นที่สุด",
+   "stem": "A butcher accidentally cuts his finger while cutting uncooked pork. He later has meningitis. What is the most likely causative organism?",
    "options": {
     "A": "Streptococcus suis",
     "B": "Streptococcus pneumoniae",
@@ -1192,7 +1145,7 @@
   },
   "76/46": {
    "box": 23,
-   "stem": "ผู้ป่วยที่ใช้ dabigatran มีภาวะเลือดออกในกะโหลกศีรษะ ถามยาต้านฤทธิ์ (antidote)",
+   "stem": "A patient using dabigatran has intracranial hemorrhage. What is the antidote?",
    "options": {
     "A": "Rivaroxaban",
     "B": "Andexanet alfa",
@@ -1206,7 +1159,7 @@
   },
   "76/55": {
    "box": 32,
-   "stem": "ถามว่า flumazenil ใช้เป็น antidote ของยาใด",
+   "stem": "Flumazenil is used as an antidote for which drug?",
    "options": {
     "A": "Barbiturates",
     "B": "Zolpidem",
@@ -1220,7 +1173,7 @@
   },
   "76/59": {
    "box": 27,
-   "stem": "หลังรักษา herpes zoster แล้ว ผู้ป่วยบางรายอาจยังมีอาการใดหลงเหลือ",
+   "stem": "After treating herpes zoster, some patients may still have…",
    "options": {
     "A": "Postherpetic neuralgia",
     "B": "Myasthenia gravis",
@@ -1234,7 +1187,7 @@
   },
   "76/67": {
    "box": 16,
-   "stem": "ผู้ป่วยมีการอุดตันที่ inferior nasal meatus ถามว่าโครงสร้างใดที่เปิดเข้าช่องนี้จะได้รับผลกระทบ",
+   "stem": "A patient has inferior nasal meatus obstruction. Which of the following structures are affected?",
    "options": {
     "A": "Maxillary sinus",
     "B": "Frontonasal duct",
@@ -1248,7 +1201,7 @@
   },
   "76/71": {
    "box": 39,
-   "stem": "ถามข้อที่อธิบาย gender identity ได้ดีที่สุด",
+   "stem": "What is the best description of gender identity?",
    "options": {
     "A": "Gender role",
     "B": "Biological identity",
@@ -1262,7 +1215,7 @@
   },
   "76/75": {
    "box": 12,
-   "stem": "ผู้ป่วยมี palsy ของ CN III, IV, VI, V1 และ V2 ร่วมกัน ถามตำแหน่งรอยโรค",
+   "stem": "A patient has CN III, IV, VI, V1, V2 palsies. Where might the lesion be?",
    "options": {
     "A": "Parasellar region",
     "B": "Pineal gland",
@@ -1276,7 +1229,7 @@
   },
   "76/79": {
    "box": 28,
-   "stem": "ผู้ป่วยมีรอยโรคผิวหนังที่ชา (hyposensory) หลังเดินทางไปเชียงราย ตรวจพบ AFB บวก ถามเชื้อก่อโรคที่น่าจะเป็นที่สุด",
+   "stem": "A patient has hyposensory skin lesions after traveling to Chiang Rai. Lab investigation shows AFB positive. What is the most likely causative agent?",
    "options": {
     "A": "Mycobacterium leprae",
     "B": "Nocardia brasiliensis",
@@ -1290,7 +1243,7 @@
   },
   "76/88": {
    "box": 19,
-   "stem": "เด็กหญิงเคยเป็น HSV encephalitis ที่ temporal lobe ต่อมาครูสังเกตว่ากินมากผิดปกติและถูอวัยวะเพศในห้องเรียน ถามว่าพยาธิสภาพอยู่ที่ส่วนใดของสมอง",
+   "stem": "A girl used to have herpes encephalitis at the temporal lobe. Her teacher observes that she has some behavioral changes, including eating more than normal and inappropriately rubbing her genitals in class. In which part of the brain does the pathology occur?",
    "options": {
     "A": "Amygdala",
     "B": "Hippocampus",
@@ -1304,7 +1257,7 @@
   },
   "76/95": {
    "box": 16,
-   "stem": "ให้ภาพผลตรวจลานสายตา (visual field) ถามว่าเกิดจากการอุดตันของหลอดเลือดใด",
+   "stem": "The visual field test result is caused by which vessel occlusion?",
    "options": {
     "A": "Left anterior cerebral artery",
     "B": "Left middle cerebral artery",
@@ -1320,12 +1273,12 @@
   },
   "76/96": {
    "box": 10,
-   "stem": "ผู้ป่วยมีความผิดปกติจากการ migrate ของ neural crest cell ไม่ได้ ถามว่าโครงสร้างใดได้รับผลกระทบมากที่สุด",
+   "stem": "A patient has neural crest cell migration failure. Which structure is most severely affected?",
    "options": {
-    "A": "Spinal (dorsal root) ganglion",
+    "A": "Spinal ganglion",
     "B": "Pyramidal cell in cerebrum",
     "C": "Purkinje cell in cerebellum",
-    "D": "Anterior horn motor neuron",
+    "D": "Anterior horn motor neuron in spinal cord",
     "E": "Microglia"
    },
    "answer": "A",
@@ -1334,7 +1287,7 @@
   },
   "76/97": {
    "box": 5,
-   "stem": "ผู้ป่วยกล้ามเนื้ออ่อนแรงหลังกินหน่อไม้ปี๊บ (canned bamboo shoot) ถามว่า toxin ใดเป็นสาเหตุ",
+   "stem": "A patient develops muscle weakness after eating canned bamboo. What is the most likely causative toxin?",
    "options": {
     "A": "Botulinum toxin",
     "B": "Tetanus toxin",
@@ -1348,7 +1301,7 @@
   },
   "76/105": {
    "box": 39,
-   "stem": "ผู้ป่วย UTI นอนโรงพยาบาล มีอาการกระสับกระส่าย นอนไม่หลับ และเห็นภาพหลอน ถามการวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A patient with UTI is admitted in the hospital. He has agitated insomnia and visual hallucination. What is the most likely diagnosis?",
    "options": {
     "A": "Delirium",
     "B": "Insomnia disorder",
@@ -1362,7 +1315,7 @@
   },
   "76/118": {
    "box": 30,
-   "stem": "ผู้ป่วยมีอาการเดินไม่มั่นคงและ bradykinesia ถามว่ายาใดทำให้เกิดผลข้างเคียงนี้",
+   "stem": "A patient presents with gait instability and bradykinesia. Which of the following medications causes these side effects?",
    "options": {
     "A": "Dopamine receptor antagonist",
     "B": "Levodopa",
@@ -1376,7 +1329,7 @@
   },
   "76/123": {
    "box": 33,
-   "stem": "ชายไทย 20 ปี มี tachycardia, hyperthermia และกระสับกระส่าย วินิจฉัยว่า amphetamine overdose ถามว่าข้อใดเป็น antidote",
+   "stem": "A 20-year-old Thai male presents with tachycardia, hyperthermia and agitation. He is diagnosed with amphetamine overdose. Which of the following is an antidote for amphetamine overdose?",
    "options": {
     "A": "Ascorbic acid",
     "B": "Procainamide",
@@ -1391,7 +1344,7 @@
   },
   "76/125": {
    "box": 9,
-   "stem": "ผู้ป่วยมี resting tremor, bradykinesia, rigidity และ postural instability ถามตำแหน่งรอยโรค",
+   "stem": "A patient has tremor, bradykinesia, rigidity, and postural instability. Where is the lesion?",
    "options": {
     "A": "Basal ganglia",
     "B": "Dorsal thalamus",
@@ -1405,7 +1358,7 @@
   },
   "76/127": {
    "box": 27,
-   "stem": "ผู้ป่วยถูกสุนัขกัดและไม่ได้รับวัคซีน ต่อมามีอาการกลัวน้ำ ถามว่าเชื้อ rabies เข้าสู่ระบบประสาทส่วนกลางด้วยกลไกใด",
+   "stem": "A patient got bit by a dog but did not get vaccination. Later, he had hydrophobia. Which mechanism does rabies virus use to spread to the central nervous system?",
    "options": {
     "A": "Lymphatic spread",
     "B": "Hematogenous spread",
@@ -1419,7 +1372,7 @@
   },
   "76/128": {
    "box": 3,
-   "stem": "ผู้ป่วยปวดหลังเฉียบพลันร้าวลงขาซ้ายหลังยกของหนัก ถามการวินิจฉัยที่เป็นไปได้มากที่สุด",
+   "stem": "A patient suffers from sudden pain in the back radiating to the left leg. The pain occurs after lifting heavy objects. What is the most likely diagnosis?",
    "options": {
     "A": "Lumbar scoliosis",
     "B": "Lumbar spondylolisthesis",
@@ -1433,7 +1386,7 @@
   },
   "76/133": {
    "box": 28,
-   "stem": "ผลตรวจ Sabin-Feldman dye test เป็นบวก (สงสัย toxoplasmosis ในหญิงตั้งครรภ์) ถามการจัดการที่เหมาะสม",
+   "stem": "A lab test of a patient reports Sabin-Feldman dye test positive. Which of the following is the proper management?",
    "options": {
     "A": "Retina biopsy",
     "B": "Brain biopsy",
@@ -1448,7 +1401,7 @@
   },
   "76/139": {
    "box": 37,
-   "stem": "ชายได้ยารักษา overactive bladder และกินยา ketoconazole ร่วมด้วย ต่อมามีปากแห้งมาก ถามว่าควรเปลี่ยนเป็นยาใดเพื่อเลี่ยงผลข้างเคียงนี้",
+   "stem": "A drug has been administered to relieve overactive bladder for a man. That man has ketoconazole on his medication list as well. Later, the man complains about dry lips, which drug should be used instead to avoid this side effect?",
    "options": {
     "A": "Oxybutynin",
     "B": "Trospium",
@@ -1462,7 +1415,7 @@
   },
   "76/141": {
    "box": 13,
-   "stem": "ชาย 30 ปี ตาซ้าย adduct, elevate, depress ไม่ได้ ส่องไฟที่ตาขวา pupil ขวาหดแต่ซ้ายไม่หด และส่องไฟที่ตาซ้ายก็ได้ผลเหมือนกัน ถามตำแหน่งรอยโรค",
+   "stem": "A 30-year-old male patient has his eyes tested by a physician. Defects of adduction, elevation, and depression of the left eye are detected. When the doctor aims the flashlight at the right eye, his right pupil constricts, but his left pupil does not respond. The result is similar when the flashlight is aimed at the left eye. Where is the lesion?",
    "options": {
     "A": "Oculomotor nerve",
     "B": "Abducens nerve",
@@ -1476,7 +1429,7 @@
   },
   "76/151": {
    "box": 33,
-   "stem": "หญิงไทย 25 ปี หลังงานปาร์ตี้ปีใหม่รู้สึกไม่สบาย ตรวจพบปากแห้ง ตาแดง (conjunctival injection) และใจสั่น ถามว่าน่าจะเกิดจากสารใด",
+   "stem": "A 25-year-old Thai female participated in a new year party. After the party, she felt unwell and came to the Chulalongkorn Hospital. PE shows dry mouth, conjunctival injection, and tachycardia. Which of the following substances should be suspected as a cause of her symptoms?",
    "options": {
     "A": "Cannabis",
     "B": "Heroin",
@@ -1490,7 +1443,7 @@
   },
   "76/152": {
    "box": 22,
-   "stem": "นักศึกษาแพทย์ง่วงหลังอ่านหนังสือถึงตี 3 ถามว่าสารสื่อประสาทใดไม่เกี่ยวข้องกับภาวะตื่น (wakefulness)",
+   "stem": "A medical student feels sleepy after staying up until 3am preparing for the comprehensive test. Which of the following neurotransmitters is not associated with wakefulness?",
    "options": {
     "A": "Acetylcholine",
     "B": "Norepinephrine",
@@ -1504,7 +1457,7 @@
   },
   "76/159": {
    "box": 2,
-   "stem": "ผู้ป่วยมี claw hand ร่วมกับการเคลื่อนไหวของกล้ามเนื้อมือผิดปกติ ถามว่าหน้าที่ใดน่าจะเสีย",
+   "stem": "A patient has a clawed hand and impaired muscle movement. Which of the following is likely to be impaired in this patient?",
    "options": {
     "A": "Thumb abduction",
     "B": "Thumb flexion",
@@ -1518,7 +1471,7 @@
   },
   "76/161": {
    "box": 39,
-   "stem": "ถามว่าคำถามใดเหมาะสำหรับประเมิน cognitive impairment",
+   "stem": "Which of the following is an appropriate question for evaluating cognitive impairment?",
    "options": {
     "A": "What is this season?",
     "B": "Do you hear something others cannot hear?",
@@ -1531,9 +1484,9 @@
   },
   "76/176": {
    "box": 21,
-   "stem": "ไข้และการออกกำลังกายทำให้อุณหภูมิกายสูงทั้งคู่ ถามว่าลักษณะใดพบในไข้แต่ไม่พบใน exercise",
+   "stem": "Exercise and fever are both associated with high body temperatures. Which of the following is a characteristic of fever but not of exercise?",
    "options": {
-    "A": "Increased set point",
+    "A": "Increased setpoint",
     "B": "Sweating",
     "C": "Nonshivering thermogenesis"
    },
@@ -1543,7 +1496,7 @@
   },
   "76/178": {
    "box": 22,
-   "stem": "ผู้ป่วยหลับทันทีเมื่อตกใจเสียงปิดตู้ล็อกเกอร์ดัง และแม้นอนครบ 8 ชั่วโมงยังง่วงตลอด ถามยาที่เป็น drug of choice",
+   "stem": "A patient presents with sudden sleep when the locker doors shut aggressively. He sleeps for a full 8 hours but is still feeling sleepy. What is the drug of choice for this patient?",
    "options": {
     "A": "Modafinil",
     "B": "Methamphetamine",
@@ -1555,7 +1508,7 @@
   },
   "76/179": {
    "box": 14,
-   "stem": "ผู้ป่วยมีอาการปวดบริเวณ mastoid ตามด้วยใบหน้าอ่อนแรงครึ่งซีกทั้งส่วนบนและล่าง ถามการวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A man has half of his face paralyzed both upper and lower quadrants following mastoid pain. What is the most likely diagnosis?",
    "options": {
     "A": "Bell's palsy",
     "B": "Stroke at facial area",
@@ -1567,7 +1520,7 @@
   },
   "76/183": {
    "box": 18,
-   "stem": "ผู้ป่วยพูดคล่องแต่ไม่มีความหมาย ฟังไม่เข้าใจ ทำตามคำสั่งไม่ได้ และพูดทวนไม่ได้ ถามตำแหน่งรอยโรค",
+   "stem": "คนไข้พูดคล่องแต่ไม่รู้เรื่อง ฟังไม่รู้เรื่อง ไม่เข้าใจคำสั่ง repeat ตามคำสั่งไม่ได้ เสียที่ไหน",
    "options": {
     "A": "Arcuate fasciculus",
     "B": "Watershed zone",
@@ -1581,9 +1534,9 @@
   },
   "76/184": {
    "box": 18,
-   "stem": "ผู้ป่วยพูดไม่ออก/พูดไม่คล่อง หงุดหงิดที่พูดไม่ได้ แต่ฟังเข้าใจและทำตามคำสั่งได้ ถามตำแหน่งรอยโรค",
+   "stem": "คนไข้พูดไม่ได้ หงุดหงิดที่พูดไม่ได้ ฟังรู้เรื่อง ทำตามคำสั่งได้ เสียที่ไหน",
    "options": {
-    "A": "Arcuate fasciculus",
+    "A": "Arcuate fascicle",
     "B": "Watershed zone",
     "C": "Inferior frontal gyrus",
     "D": "Superior temporal gyrus",
@@ -1595,12 +1548,12 @@
   },
   "76/185": {
    "box": 23,
-   "stem": "ให้ aspirin เพื่อป้องกันลิ่มเลือด ถามว่ายายับยั้งขั้นตอนใด",
+   "stem": "ให้ยา aspirin ป้องกันลิ่มเลือด ยับยั้ง อะไร",
    "options": {
     "A": "Arachidonic acid from oleic acid",
     "B": "Thromboxane from arachidonic acid",
     "C": "Leukotriene from arachidonic acid",
-    "D": "สารอื่น from arachidonic acid"
+    "D": "ชื่อ ยาวๆ from arachidonic acid"
    },
    "answer": "B",
    "why": "Aspirin acetylate COX-1 แบบ irreversible ในเกล็ดเลือด → สร้าง TXA2 ไม่ได้ตลอดอายุเกล็ดเลือด 7–10 วัน\n✗ A: Arachidonic acid มาจาก membrane phospholipid (PLA2) ไม่ใช่จาก oleic acid\n✓ B: ยับยั้งการเปลี่ยน arachidonic acid → thromboxane\n✗ C: Leukotriene ผ่าน lipoxygenase ไม่ถูกยับยั้ง (จึงทำ aspirin-exacerbated asthma ได้)\n✗ D: ไม่ระบุเป้าหมายที่ชัดเจน",
@@ -1609,7 +1562,7 @@
   },
   "76/195": {
    "box": 3,
-   "stem": "ผู้ป่วยปวดหลังร้าวมาบริเวณผิวหนังเหนือ pubic symphysis ถามว่าเกิดจากเส้นประสาทใด",
+   "stem": "Back pain radiating to above symphysis pubis is caused by which nerve?",
    "options": {
     "A": "Ilioinguinal nerve",
     "B": "Obturator nerve",
@@ -1624,10 +1577,10 @@
   },
   "76/218": {
    "box": 25,
-   "stem": "ผู้ป่วยมี central cord lesion ยาวช่วง T1-T5 ร่วมกับ optic neuritis เป็นซ้ำ ๆ ถามว่า antibody ใดเกี่ยวข้อง",
+   "stem": "Central cord lesion T1-T5 recurrent optic neuritis",
    "options": {
     "A": "Anti-AQP4",
-    "B": "Anti-GQ1b",
+    "B": "Anti-GQ1B",
     "C": "Anti-GM1",
     "D": "Anti-GBM",
     "E": "Anti-GAD"
@@ -1638,12 +1591,12 @@
   },
   "76/222": {
    "box": 33,
-   "stem": "ผู้ป่วยมาห้องฉุกเฉินด้วย morphine overdose ถามว่าผล blood gas น่าจะเป็นแบบใด",
+   "stem": "A patient comes to the ER with morphine overdose. What should be the result of his blood gas?",
    "options": {
-    "A": "pH 7.27, PCO2 60, HCO3 26, AG 12",
-    "B": "pH 7.04, PCO2 60, HCO3 19",
-    "C": "PCO2 20",
-    "D": "PCO2 14"
+    "A": "pH 7.27, CO2 60, HCO3- 26, anion gap 12",
+    "B": "pH 7.04, CO2 60, HCO3- 19",
+    "C": "CO2 20",
+    "D": "CO2 14"
    },
    "answer": "A",
    "why": "Opioid กดศูนย์หายใจ → hypoventilation → acute respiratory acidosis\nAcute: HCO3 เพิ่ม ~1 ต่อ PCO2 ที่เพิ่ม 10\n✓ A: pH ต่ำ PCO2 60 HCO3 26 = acute respiratory acidosis ตรงตามคาด\n✗ B: HCO3 ต่ำ = มี metabolic acidosis ซ้อน\n✗ C: PCO2 ต่ำ = หายใจเร็ว\n✗ D: PCO2 ต่ำมาก = หายใจเร็ว",
@@ -1652,7 +1605,7 @@
   },
   "76/227": {
    "box": 10,
-   "stem": "ทารกไม่ถ่าย meconium และมี distal colon โป่งขยาย ถามว่าความผิดปกติมาจาก embryonic component ใด",
+   "stem": "A baby does not pass meconium. He also has a dilated distal colon. Which embryonic component causes this problem?",
    "options": {
     "A": "Neural crest cell",
     "B": "Visceral mesoderm"
@@ -1663,7 +1616,7 @@
   },
   "76/230": {
    "box": 2,
-   "stem": "ภาพ X-ray แสดง lunate เคลื่อนไปทางด้านหน้า (anterior lunate dislocation) ถามว่าหน้าที่ใดจะทำไม่ได้",
+   "stem": "ให้รูป X-ray กระดูก lunate เกิด anterior dislocation ถามว่าจะทำอะไรไม่ได้?",
    "options": {
     "A": "Thumb abduction",
     "B": "Thumb adduction",
@@ -1678,7 +1631,7 @@
   },
   "76/242": {
    "box": 24,
-   "stem": "ให้ภาพสมอง (CT/specimen) เห็นเลือดอยู่ในช่องที่ปกติควรมี CSF ถามการวินิจฉัย",
+   "stem": "ให้รูปสมอง (มีเลือดในพวกช่องสมองที่ควรมี CSF)",
    "options": {
     "A": "Abscess",
     "B": "Cortical necrosis",
@@ -1692,7 +1645,7 @@
   },
   "76/246": {
    "box": 3,
-   "stem": "หลังผ่าตัด inguinal hernia ผู้ป่วยชาที่ scrotum ส่วนบนและโคนองคชาต แต่ cremasteric reflex ยังปกติ ถามว่าเส้นประสาทใดได้รับบาดเจ็บ",
+   "stem": "Inguinal hernia ผ่าตัดโดน nerve ทำให้ upper scrotum, m base of penis ชา แต่ cremasteric reflex ปกติ โดน nerve อะไร",
    "options": {
     "A": "Ilioinguinal nerve",
     "B": "Obturator nerve",
@@ -1706,7 +1659,7 @@
   },
   "76/249": {
    "box": 3,
-   "stem": "ผู้ป่วยหญิงปวดบริเวณ vulva มีฝีคัณฑสูตร ต้องผ่าตัดที่ anterior recess ของ ischiorectal fossa ถามว่าควร block เส้นประสาทใด",
+   "stem": "คนไข้เจ็บ vulva มีฝีคัณฑสูตร ผ่าตัด anterior ischiorectal fossa ต้อง block nerve อะไร",
    "options": {
     "A": "Anterior labial nerve",
     "B": "Perineal nerve",
@@ -1719,9 +1672,9 @@
   },
   "76/250": {
    "box": 4,
-   "stem": "ผู้ป่วยอ่อนแรงทั้งแขนขา (quadriplegia) ร่วมกับไม่มี reflex ลักษณะเหมือน GBS ถามการวินิจฉัย",
+   "stem": "Quadriplegia no reflex (อาการ GBS)",
    "options": {
-    "A": "Acute inflammatory demyelinating polyneuropathy",
+    "A": "Acute inflammatory demyelinating polyneuropathies",
     "B": "Motor neuron disease"
    },
    "answer": "A",
@@ -1730,10 +1683,10 @@
   },
   "76/254": {
    "box": 26,
-   "stem": "ผู้ป่วยมี purpura ร่วมกับ meningitis ต้องการตรวจ CSF เพื่อหาเชื้อ ถามวิธีตรวจที่เหมาะสม",
+   "stem": "Purplish spot, meningitis, CSF sample",
    "options": {
     "A": "Gene-specific PCR",
-    "B": "18S rRNA PCR"
+    "B": "18s rRNA PCR"
    },
    "answer": "A",
    "why": "Purpura + meningitis = N. meningitidis (แบคทีเรีย)\n✓ A: PCR จำเพาะยีนของเชื้อ (เช่น ctrA) เหมาะกับแบคทีเรีย\n✗ B: 18S rRNA เป็นยีนของ eukaryote (เชื้อรา ปรสิต) ไม่ใช่แบคทีเรีย (แบคทีเรียใช้ 16S)",
@@ -1743,11 +1696,11 @@
   },
   "76/265": {
    "box": 20,
-   "stem": "ถามข้อความที่ถูกต้องเกี่ยวกับกลไกการเกิด Alzheimer's disease",
+   "stem": "Alzheimer’s disease",
    "options": {
-    "A": "Tau โดน covalent bond แล้วสะสม",
-    "B": "Tau hyperphosphorylation ทำให้เกิด neurofibrillary tangles",
-    "C": "Amyloid mutation ทำให้มี disulfide bond มากขึ้น",
+    "A": "Tau protein is covalently bonded -> tau accumulation",
+    "B": "Tau hyperphosphorylation leads to neurofibrillary tangles",
+    "C": "Amyloid mutation makes more disulfide bonds",
     "D": "Amyloid aggregation becomes toxic"
    },
    "answer": "B",
@@ -1757,10 +1710,10 @@
   },
   "76/267": {
    "box": 5,
-   "stem": "ทารกที่ได้กินน้ำผึ้ง มีกล้ามเนื้ออ่อนแรงแบบปวกเปียก (flaccid paralysis) ถามว่า toxin ใดเป็นสาเหตุ",
+   "stem": "honey, เด็ก weak muscle, flaccid paralysis",
    "options": {
-    "A": "Tetanus toxin",
-    "B": "Botulinum toxin"
+    "A": "tetanus toxin",
+    "B": "botulinum toxin"
    },
    "answer": "B",
    "why": "ทารก + น้ำผึ้ง + floppy = infant botulism\n✗ A: Tetanus toxin ยับยั้ง GABA/glycine → เกร็ง ไม่ใช่ปวกเปียก\n✓ B: Botulinum toxin ยับยั้งการหลั่ง ACh ที่ NMJ → flaccid paralysis",
@@ -1768,10 +1721,10 @@
   },
   "76/274": {
    "box": 15,
-   "stem": "ถามว่า nucleus/กลุ่มเซลล์ใดเป็นตัวสร้างจังหวะการหายใจ (respiratory rhythm generator)",
+   "stem": "Nucleus อะไรสั่งให้หายใจ (โจทย์มีมากกว่านี้)",
    "options": {
     "A": "Nucleus ambiguus",
-    "B": "Dorsal respiratory group",
+    "B": "Dorsal breathing center",
     "C": "Bötzinger complex",
     "D": "Pre-Bötzinger complex",
     "E": "Midpons"
@@ -1782,7 +1735,7 @@
   },
   "76/275": {
    "box": 26,
-   "stem": "ผู้ป่วย meningitis โจทย์ให้ค่า lab ของ CSF มาแล้วถามว่าเกิดจากสาเหตุใด (ไฟล์ไม่ได้บันทึกค่า lab)",
+   "stem": "Meningitis ให้ค่า lab ต่างๆมาแล้วถามว่าเกิดจากอะไร",
    "options": {
     "A": "Bacterial meningitis",
     "B": "Tuberculous meningitis",
@@ -1797,7 +1750,7 @@
   },
   "77/15": {
    "box": 8,
-   "stem": "โรค spinal muscular atrophy ถ่ายทอดแบบ autosomal recessive ชาย A มีพี่ชายเป็นโรค แต่งงานกับหญิง B ทั้งคู่ phenotype ปกติ prevalence ของโรคในทารกแรกเกิดคือ 1/14400 ถามโอกาสที่ลูกจะเป็นโรค",
+   "stem": "โรค Spinal muscular atrophy ถ่ายทอดแบบ autosomal recessive นาย A มีพี่ชายเป็นโรคนี้แต่งงานกับนางสาว B ทั้งนาย A และนางสาว B มี phenotype ที่ปกติทั้งคู่ ถามว่าโอกาสที่ลูกของทั้งสองคนนี้จะเป็นโรค คือเท่าไหร่ โดยกำหนดให้ prevalence ของโรคนี้ที่เด็กเกิดใหม่คือ 1/14400",
    "options": {
     "A": "1/480",
     "B": "1/300",
@@ -1811,9 +1764,9 @@
   },
   "77/21": {
    "box": 10,
-   "stem": "ทารกแรกเกิดไม่ถ่าย meconium รูทวารปกติ มี megacolon และ rectum ตีบแคบ ถามว่าจะพบอะไรหายไปใน biopsy",
+   "stem": "Newborn did not pass meconium. รูก้นปกติ มี megacolon , narrow rectum สิ่งใดที่หายไปใน biopsy",
    "options": {
-    "A": "Ganglion cell (Meissner/Auerbach plexus)",
+    "A": "Ganglion cell",
     "B": "Smooth muscle layer",
     "C": "Interstitial cell of Cajal",
     "D": "Mucosal crypt",
@@ -1826,7 +1779,7 @@
   },
   "77/22": {
    "box": 10,
-   "stem": "ถ้า neural crest cell ไม่ migrate ถามว่าเซลล์หรือโครงสร้างใดจะขาดหายไป",
+   "stem": "Neural crest cells fail to migrate. อะไรหาย",
    "options": {
     "A": "Chromaffin cell",
     "B": "Zona glomerulosa",
@@ -1839,7 +1792,7 @@
   },
   "77/25": {
    "box": 10,
-   "stem": "ถามว่าการให้ folate ในหญิงตั้งครรภ์ช่วยป้องกันความผิดปกติใด",
+   "stem": "Folate ให้ในคนท้องป้องกันอะไร",
    "options": {
     "A": "Neural tube defect",
     "B": "Cleft lip",
@@ -1854,13 +1807,13 @@
   },
   "77/29": {
    "box": 26,
-   "stem": "ถามลักษณะ CSF ใน meningitis ที่เกิดจาก gram-positive diplococci",
+   "stem": "CSF ใน meningitis จาก gram positive diplococci มีลักษณะอย่างไร",
    "options": {
-    "A": "Opening pressure สูง, protein สูง, glucose ปกติ",
-    "B": "Opening pressure สูง, protein สูง, glucose สูง",
-    "C": "Opening pressure ปกติ, protein ปกติ, glucose ปกติ",
-    "D": "Opening pressure ปกติ, protein สูง, glucose ปกติ",
-    "E": "Opening pressure สูง, protein สูง, glucose สูง"
+    "A": "elevated opening pressure, elevated protein, normal glucose",
+    "B": "elevated opening pressure, elevated protein, elevated glucose",
+    "C": "normal opening pressure, normal protein, normal glucose",
+    "D": "normal opening pressure, elevated protein, normal glucose",
+    "E": "elevated opening pressure, elevated protein, elevated glucose"
    },
    "answer": "A",
    "why": "Gram-positive diplococci = S. pneumoniae → bacterial meningitis\nCSF: opening pressure สูง PMN สูง protein สูง glucose ต่ำ\n✓ A: OP สูง protein สูง ใกล้เคียงที่สุด (ตัวเลือกไม่มี glucose ต่ำ)\n✗ B: Glucose สูงผิดแน่นอน\n✗ C: ค่าปกติทั้งหมดไม่ใช่ bacterial meningitis\n✗ D: Bacterial meningitis OP สูง ไม่ใช่ปกติ\n✗ E: Glucose สูงผิดแน่นอน",
@@ -1869,11 +1822,11 @@
   },
   "77/33": {
    "box": 27,
-   "stem": "ถามว่าข้อใดทำให้ inactivated polio vaccine (IPV) ดีกว่า oral polio vaccine (OPV)",
+   "stem": "อะไรที่ทำให้ inactivated polio vaccine ดีกว่า OPV",
    "options": {
-    "A": "ไม่มีโอกาสเกิด vaccine-associated paralytic polio",
-    "B": "หยุดการแพร่เชื้อในประชากรได้ดีกว่า",
-    "C": "Mucosal immunity ดีกว่า"
+    "A": "Eradicate rare chance of developing vaccine-associated paralytic polio",
+    "B": "Stop transmission in population",
+    "C": "Better mucosal immunity"
    },
    "answer": "A",
    "why": "IPV (Salk) เป็นเชื้อตาย ไม่มีโอกาสกลายพันธุ์กลับเป็นเชื้อก่อโรค\n✓ A: ไม่เกิด VAPP/cVDPV เป็นข้อดีของ IPV\n✗ B: หยุดการแพร่เชื้อในชุมชนได้ดีกว่าเป็นข้อดีของ OPV\n✗ C: Mucosal IgA ในลำไส้ดีกว่าเป็นข้อดีของ OPV",
@@ -1881,7 +1834,7 @@
   },
   "77/35": {
    "box": 5,
-   "stem": "เด็กเล็กกินมันหวาน (sweet potato) แล้วมีน้ำลายไหล ร้องเสียงเบา และ hypotonia ถามว่าเกิดจากอะไร",
+   "stem": "เด็กกิน sweet potato มีอาการ drooling, cry, hypotonia เกิดจาก",
    "options": {
     "A": "Botulinum toxin",
     "B": "Tetanus toxin"
@@ -1892,13 +1845,13 @@
   },
   "77/40": {
    "box": 23,
-   "stem": "ผู้ป่วยได้ clopidogrel แล้วยังเกิด stroke ซ้ำ ถามว่าน่าจะเกิดจาก genotype ใด",
+   "stem": "ให้ Clopidogrel ไปแล้วยังเป็น stroke ซ้ำอยู่ เกิดจากอะไร",
    "options": {
-    "A": "CYP2D6 *10/*10",
-    "B": "CYP2D6 *2/*2",
-    "C": "CYP2C19 *1/*1",
-    "D": "CYP2C19 *3/*3",
-    "E": "CYP2C19 *17/*17"
+    "A": "CYP2D6 10*10",
+    "B": "CYP2D6 2*2",
+    "C": "CYP2C19 1*1",
+    "D": "CYP2C19 3*3",
+    "E": "CYP2C19 17*17"
    },
    "answer": "D",
    "why": "Clopidogrel = prodrug ต้องถูก CYP2C19 เปลี่ยนเป็น active metabolite\n✗ A: CYP2D6 ไม่เกี่ยวกับ clopidogrel\n✗ B: CYP2D6 ไม่เกี่ยวกับ clopidogrel\n✗ C: CYP2C19 *1/*1 = normal metabolizer\n✓ D: CYP2C19 *3/*3 = poor metabolizer ได้ฤทธิ์ต้านเกล็ดเลือดน้อย → stroke ซ้ำ\n✗ E: CYP2C19 *17/*17 = ultrarapid (ได้ฤทธิ์มากขึ้น เสี่ยงเลือดออก)",
@@ -1906,7 +1859,7 @@
   },
   "77/46": {
    "box": 35,
-   "stem": "ถามว่า NSAID ตัวใดสัมพันธ์กับการเกิดอาการทางระบบประสาท (เช่นปวดศีรษะ เวียนศีรษะ สับสน) มากที่สุด",
+   "stem": "NSAID ตัวไหนทำให้เกิด neurological symptoms",
    "options": {
     "A": "Aspirin",
     "B": "Ibuprofen",
@@ -1919,9 +1872,9 @@
   },
   "77/79": {
    "box": 4,
-   "stem": "ผู้ป่วยมี polyneuropathy ร่วมกับ megaloblastic anemia ถามว่าขาดวิตามินใด",
+   "stem": "Polyneuropathy + megaloblastic anemia ขาด vitอะไร",
    "options": {
-    "A": "Vitamin B12",
+    "A": "B12",
     "B": "Folate"
    },
    "answer": "A",
@@ -1930,13 +1883,13 @@
   },
   "77/82": {
    "box": 13,
-   "stem": "หญิง 25 ปี ตรวจร่างกายไม่มี ptosis การกลอกตาปกติ pupil หดได้ปกติเมื่อมองใกล้ แต่ swinging flashlight test จากตาซ้ายไปตาขวาแล้ว pupil ทั้งสองข้างขยาย ถามว่าความผิดปกติทำให้สัญญาณส่งไปไม่ถึงบริเวณใด",
+   "stem": "A 25-year-old woman came to a regular doctor's visit. All vital signs are normal. PE: no ptosis, normal ocular movement, normal near sight pupil constrict, swing reflex left to right eye bilateral pupil dilates. โจทย์ถามว่า defect transmit information to which area?",
    "options": {
     "A": "Lateral geniculate nucleus",
     "B": "Medial geniculate",
-    "C": "Oculomotor nerve",
-    "D": "Edinger-Westphal nucleus",
-    "E": "Interstitial nucleus of Cajal"
+    "C": "oculomotor nerve",
+    "D": "Edinger westphal nucleus",
+    "E": "interstitial nucleus of Cajal"
    },
    "answer": "D",
    "why": "Swinging flashlight ไปตาขวาแล้ว pupil ขยาย = RAPD ของตาขวา (afferent ขวาเสีย)\nทาง afferent: optic nerve → pretectal nucleus → Edinger-Westphal ทั้งสองข้าง\n✗ A: LGN เป็นทางของการมองเห็น ไม่ใช่ pupillary reflex\n✗ B: Medial geniculate เป็นทางการได้ยิน\n✗ C: CN III ปกติ เพราะกลอกตาและ near response ปกติ\n✓ D: สัญญาณแสงจากตาขวาไปไม่ถึง Edinger-Westphal nucleus\n✗ E: Interstitial nucleus of Cajal ควบคุม vertical/torsional gaze",
@@ -1945,7 +1898,7 @@
   },
   "77/83": {
    "box": 39,
-   "stem": "ชายหมกมุ่นกับความสำเร็จของตนเอง ต้องการได้รับการปฏิบัติเป็นพิเศษ มองว่าผู้อื่นด้อยกว่า และขาด empathy ถามการวินิจฉัย",
+   "stem": "A person obsessed with his own achievement, seeking special treatment, view others as inferior, loss of empathy",
    "options": {
     "A": "Narcissistic personality",
     "B": "Histrionic personality",
@@ -1959,7 +1912,7 @@
   },
   "77/84": {
    "box": 31,
-   "stem": "ผู้ป่วย major depressive disorder ได้ MAO inhibitor ร่วมกับ fluoxetine 2 สัปดาห์ต่อมามีเหงื่อออก กระสับกระส่าย สั่น และไข้สูง ถามว่าสารสื่อประสาทใดเป็นตัวก่ออาการ",
+   "stem": "A patient diagnosed with major depressive disorder is prescribed MAO inhibitor and fluoxetine, 2 weeks later develops diaphoresis, agitation, tremor, hyperthermia. Which is the regulator of the patient’s symptoms",
    "options": {
     "A": "Histamine",
     "B": "Serotonin",
@@ -1972,7 +1925,7 @@
   },
   "77/85": {
    "box": 24,
-   "stem": "ผู้ป่วยมี right hemiparesis มา 1 ชั่วโมง CT สมองพบ lobar hemorrhage ที่สมองซีกซ้าย ถามสาเหตุที่พบบ่อยที่สุดของภาวะนี้",
+   "stem": "1 hour of right hemiparesis. CT brain reveals “lobar” lesion in the left hemisphere. What is the most common etiology of the disease?",
    "options": {
     "A": "Contusion",
     "B": "Hypertension",
@@ -1987,7 +1940,7 @@
   },
   "77/86": {
    "box": 15,
-   "stem": "ผู้ป่วยเสียความรู้สึกเจ็บปวดที่ใบหน้าและลำตัวคนละข้างกัน มี Horner syndrome และ gag reflex หาย ถามว่าหลอดเลือดใดเสียหาย",
+   "stem": "เสีย pain คนละข้างกันหัวกับตัว horner syndrome loss gag reflex ถามว่า artery ไหนเสียหาย",
    "options": {
     "A": "ACA",
     "B": "MCA",
@@ -2001,7 +1954,7 @@
   },
   "77/87": {
    "box": 13,
-   "stem": "ผู้ป่วยมีประวัติ right hemiparesis พูดผิด ๆ และไม่เข้าใจภาษา ถามว่าน่าจะพบความผิดปกติของตาแบบใด",
+   "stem": "มีประวัติ Right side hemiparesis, blabbing words, loss of function to comprehend? ถามว่า which defect is most likely to happen",
    "options": {
     "A": "Right side bilateral eye deviation",
     "B": "Left side bilateral eye deviation",
@@ -2015,7 +1968,7 @@
   },
   "77/88": {
    "box": 18,
-   "stem": "ผู้ป่วยมีประวัติ stroke ปัจจุบันพูดไม่มีความหมาย บอกชื่อสิ่งของไม่ได้ พูดทวนไม่ได้ และทำตามคำสั่งไม่ได้ ถามตำแหน่งรอยโรค",
+   "stem": "มีประวัติ stroke ตอนนี้มี meaningless speech, unable to identify objects, loss of repetition ไม่สามารถทำตามคำสั่งได้",
    "options": {
     "A": "Arcuate fasciculus",
     "B": "Inferior frontal gyrus",
@@ -2027,7 +1980,7 @@
   },
   "77/89": {
    "box": 20,
-   "stem": "ภรรยาสงสัยว่าสามีเป็น dementia 2 ปีก่อนเริ่มวางแผนและจัดระบบงานไม่ได้จนต้องลาออก ต่อมามี disinhibition ทำตามใจตัวเอง เปลือยกายในที่สาธารณะ ถามตำแหน่งที่ผิดปกติ",
+   "stem": "Patient’s wife suspected his husband had dementia. 2 years ago he was working but unable to order and organize that caused him to quit his job 6 months ago. PTA, presents with disinhibition, get what he wants, go naked in public. Where is the defect?",
    "options": {
     "A": "Lateral temporal lobe",
     "B": "Medial temporal lobe",
@@ -2042,11 +1995,11 @@
   },
   "77/90": {
    "box": 7,
-   "stem": "ชาย 30 ปี หลังอุบัติเหตุรถจักรยานยนต์ ตรวจพบเสีย vibration sense ขาขวา hyperreflexia ขาขวา และเสีย pain sensation ด้านซ้ายตั้งแต่ใต้สะดือลงไป ถามการวินิจฉัย",
+   "stem": "30 ปี ประวัติ motorcycle accident มา พอมาตรวจร่างกายซ้ำพบว่า loss of vibration sense ด้านขวา มี hyperreflexia ขาด้านขวา และ loss of pain sensation ด้านซ้ายเริ่มตั้งแต่ใต้สะดือ What is the diagnosis?",
    "options": {
     "A": "Posterolateral cord syndrome",
     "B": "Anterior spinal artery occlusion",
-    "C": "Brown-Séquard syndrome"
+    "C": "Brown-sequard syndrome"
    },
    "answer": "C",
    "why": "Vibration เสีย + hyperreflexia ขาขวา + pain เสียด้านซ้าย = hemisection ไขสันหลังซีกขวา\n✗ A: Posterolateral (SCD) ไม่เสีย pain/temperature\n✗ B: ASA occlusion เว้น dorsal column (vibration ปกติ) และเป็นทั้งสองข้าง\n✓ C: Brown-Séquard: dorsal column + corticospinal ข้างเดียวกัน · spinothalamic ข้างตรงข้าม",
@@ -2054,7 +2007,7 @@
   },
   "77/91": {
    "box": 8,
-   "stem": "ผู้ป่วยได้รับการวินิจฉัย amyotrophic lateral sclerosis ถามว่าโรคนี้เกี่ยวข้องกับความผิดปกติของ channel ใด",
+   "stem": "ให้อาการโรค ALS มา บอก diagnosis เป็น amyotrophic lateral sclerosis ถามว่าโรคนี้ defect ตรงไหน",
    "options": {
     "A": "Calcium channel",
     "B": "Sodium channel",
@@ -2068,12 +2021,12 @@
   },
   "77/92": {
    "box": 27,
-   "stem": "เด็กเล่นกับสุนัข ทั้งเด็กและสุนัขไม่เคยได้รับวัคซีนพิษสุนัขบ้า มีแผล 2 แผล คือแผลถลอกตื้นที่ไหล่และแผลฉีกขาดลึก 0.5 cm ที่แขน ทั้งสองแผลมีเลือดออก ถามการจัดการ",
+   "stem": "เด็กคนนึงเล่นกับหมา ไม่เคยฉีดวัคซีนพิษสุนัขบ้า ทั้งคนทั้งหมา มี 2 แผลหลัก อันหนึ่งเล็ก shallow แถวไหล่ (โจทย์เหมือนจะระบุด้วยว่าแผลแรกเป็น ablation) อีกอัน laceration ลึก 0.5 cm กว้าง 1 cm แถวแขน ทั้งสองแผล bleed ถามว่าควร manage อย่างไร",
    "options": {
-    "A": "Vaccine 2 เข็ม ไม่ให้ RIG",
-    "B": "Vaccine 2 เข็ม + RIG ที่แผลฉีกขาด",
-    "C": "Vaccine 4-5 เข็ม + RIG ที่แผลฉีกขาด",
-    "D": "Vaccine 4-5 เข็ม + RIG ทุกแผล"
+    "A": "Vaccine 2 เข็ม no rabies Ig",
+    "B": "Vaccine 2 เข็ม Rabies Ig into lacerated wound",
+    "C": "Vaccine 4-5 เข็ม Rabies Ig into lacerated wound",
+    "D": "Vaccine 4-5 เข็ม Rabies Ig into both wounds"
    },
    "answer": "D",
    "why": "แผลมีเลือดออก (รวมแผลถลอกที่เลือดซึม) = WHO category III\nไม่เคยได้วัคซีน → วัคซีนครบชุด + RIG ฉีดรอบทุกแผล\n✗ A: 2 เข็มไม่ให้ RIG ใช้กับคนที่เคยได้วัคซีนครบแล้ว\n✗ B: 2 เข็มใช้กับคนที่เคยได้วัคซีนครบ และ RIG ต้องฉีดทุกแผล\n✗ C: RIG ต้องครอบคลุมทุกแผล ไม่ใช่แผลเดียว\n✓ D: วัคซีน 4–5 เข็ม + RIG ทุกแผล",
@@ -2081,7 +2034,7 @@
   },
   "77/93": {
    "box": 5,
-   "stem": "ผู้ป่วยไปสวนพฤกษศาสตร์แล้วมีน้ำตาไหลและน้ำลายไหลมาก ถามว่าสารที่ได้รับมีกลไกใด",
+   "stem": "ไป botanical gardens แล้ว increased lacrimation increased salivation เกิดจากสารที่มี mechanism อะไร",
    "options": {
     "A": "Anticholinesterase",
     "B": "Nicotinic antagonist",
@@ -2093,7 +2046,7 @@
   },
   "77/94": {
    "box": 39,
-   "stem": "การให้รางวัลเด็กเมื่อทำความดี จัดเป็นหลักการเรียนรู้แบบใด",
+   "stem": "ให้รางวัลเด็กเมื่อทำดี",
    "options": {
     "A": "Positive reinforcement",
     "B": "Negative reinforcement",
@@ -2106,11 +2059,11 @@
   },
   "77/95": {
    "box": 39,
-   "stem": "ผู้ป่วยเห็นศาลเจ้าแล้วมีความคิดอยากด่าตลอด จึงต้องขอขมาศาลซ้ำ ๆ จนหายรู้สึกผิด ถ้าไม่ได้ทำจะกังวลและหมกมุ่น ถามการวินิจฉัย",
+   "stem": "เห็นศาลแล้วอยากด่าตลอด เลยต้องขอขมาศาลจนกว่าจะหายรู้สึกผิด ถ้าไม่ได้ทำก็จะกังวลหมกมุ่น give diagnosis",
    "options": {
     "A": "OCD",
     "B": "Anxiety",
-    "C": "Generalized anxiety disorder",
+    "C": "General anxiety disorder",
     "D": "Paranoid"
    },
    "answer": "A",
@@ -2119,10 +2072,10 @@
   },
   "77/96": {
    "box": 26,
-   "stem": "เด็กเล็กเป็น meningitis ตรวจพบ gram-positive bacilli ถามลักษณะของเชื้อตัวนี้",
+   "stem": "เด็กเล็ก เป็น meningitis เจอ gram positive bacilli เชื้อตัวนี้มีลักษณะอย่างไร",
    "options": {
-    "A": "Umbilicated colony",
-    "B": "Umbrella shape on motility tube",
+    "A": "umbilicated colony",
+    "B": "umbrella shape on motility tube",
     "C": "Gamma hemolysis on blood agar",
     "D": "CAMP test negative"
    },
@@ -2132,13 +2085,13 @@
   },
   "77/97": {
    "box": 17,
-   "stem": "ชาย 70 ปี ได้ยินลดลงทั้งสองหู Weber ไม่ lateralize Rinne AC > BC ทั้งสองข้าง ได้ยินเสียงความถี่ต่ำปกติแต่เสียงความถี่สูงลดลง ถามตำแหน่งรอยโรค",
+   "stem": "A 70-year-old man complained of reduced hearing in both ears. Weber test: no lateralization, Rinne test: air conduction > bone conduction both ears. He has normal hearing with low frequency sound but reduced hearing with high frequency sound. Where is the lesion in this patient?",
    "options": {
     "A": "Ossicles",
-    "B": "Stereocilia (hair cell)",
+    "B": "Stereocilia",
     "C": "Cochlear nerve",
-    "D": "Semicircular canal",
-    "E": "Tympanic membrane"
+    "D": "semicircular canal",
+    "E": "tympanic membrane"
    },
    "answer": "B",
    "why": "Presbycusis = SNHL สองข้างสมมาตร เริ่มที่ความถี่สูง (Rinne บวก, Weber กลาง)\n✗ A: Ossicle เสีย = conductive loss (BC > AC)\n✓ B: Hair cell/stereocilia ที่ฐาน cochlea (รับความถี่สูง) เสื่อมก่อน\n✗ C: Cochlear nerve lesion มักเป็นข้างเดียว\n✗ D: Semicircular canal เกี่ยวกับการทรงตัว\n✗ E: Tympanic membrane เสีย = conductive loss",
@@ -2146,12 +2099,12 @@
   },
   "77/98": {
    "box": 6,
-   "stem": "ผู้ป่วยรับรู้การสั่นสะเทือน (vibration) ลดลงที่ขาทั้งสองข้าง ถามตำแหน่งรอยโรค",
+   "stem": "A patient complained of reduced vibration sensation in both legs. Where is the lesion?",
    "options": {
-    "A": "Fasciculus gracilis",
-    "B": "Fasciculus cuneatus",
-    "C": "Anterior spinothalamic tract",
-    "D": "Lateral spinothalamic tract"
+    "A": "fasciculus gracilis",
+    "B": "fasciculus cuneatus",
+    "C": "anterior spinothalamic tract",
+    "D": "lateral spinothalamic tract"
    },
    "answer": "A",
    "why": "Vibration/proprioception วิ่งใน dorsal column\nใยจากขา (ต่ำกว่า T6) อยู่ใน fasciculus gracilis ด้าน medial\n✓ A: Fasciculus gracilis\n✗ B: Fasciculus cuneatus นำจากแขน\n✗ C: Anterior spinothalamic นำ crude touch\n✗ D: Lateral spinothalamic นำ pain/temperature",
@@ -2159,9 +2112,9 @@
   },
   "77/99": {
    "box": 34,
-   "stem": "เด็กชักมาที่ห้องฉุกเฉิน ได้ diazepam ไปแล้ว 2 ครั้งยังไม่หยุดชัก ถามว่าควรทำอะไรต่อ",
+   "stem": "เด็กชัก มา ER ให้ diazepam twice แล้วไม่ดีขึ้น ทำอะไรต่อ",
    "options": {
-    "A": "Oral carbamazepine",
+    "A": "oral carbamazepine",
     "B": "IV propofol",
     "C": "IV phenytoin",
     "D": "IV diazepam third dose"
@@ -2172,7 +2125,7 @@
   },
   "77/100": {
    "box": 31,
-   "stem": "ชาย 20 ปี มีอาการอ่อนเพลีย anhedonia และมีความคิดอยากฆ่าตัวตาย ถามยาที่เหมาะสมที่สุด",
+   "stem": "a 20-year-old man came to the office due to fatigue, anhedonia. He also has suicidal thought. What is the most appropriate drug?",
    "options": {
     "A": "Fluoxetine",
     "B": "Carbamazepine"
@@ -2183,7 +2136,7 @@
   },
   "77/101": {
    "box": 16,
-   "stem": "ให้ภาพ X-ray/ภาพถ่ายรังสีแสดงก้อนที่ pituitary gland ถามว่าจะพบความผิดปกติของลานสายตาแบบใด",
+   "stem": "ให้ภาพ x-ray ก้อนที่ pituitary gland ถามเกี่ยวกับ visual defect",
    "options": {
     "A": "Bitemporal hemianopia",
     "B": "Binasal hemianopia"
@@ -2195,7 +2148,7 @@
   },
   "77/102": {
    "box": 35,
-   "stem": "ถามยาที่ใช้รักษา trigeminal neuralgia",
+   "stem": "Trigeminal neuralgia ให้ยาอะไร",
    "options": {
     "A": "Anticonvulsant",
     "B": "Beta blocker",
@@ -2208,7 +2161,7 @@
   },
   "77/113": {
    "box": 21,
-   "stem": "ขนลุก (piloerection) เมื่ออากาศหนาว ถามว่ากลไกนี้มีจุดประสงค์เพื่ออะไร",
+   "stem": "Piloerection ตอนหนาว What is the purpose of this mechanism?",
    "options": {
     "A": "Heat insulation",
     "B": "Heat production from shivering",
@@ -2220,7 +2173,7 @@
   },
   "77/115": {
    "box": 2,
-   "stem": "เด็กตกต้นไม้มี supracondylar humerus fracture ถามว่ากล้ามเนื้อใดน่าจะได้รับผลกระทบ",
+   "stem": "เด็กปีนต้นไม้ เผลอร่วงลงมา ถามว่า supracondylar humerus fracture จะกระทบกับ muscle ไหน",
    "options": {
     "A": "Deltoid",
     "B": "Brachialis",
@@ -2234,7 +2187,7 @@
   },
   "77/116": {
    "box": 3,
-   "stem": "ผู้ป่วยถูกกระแทกด้านข้างเข่าขณะเล่นฟุตบอล มี fracture ที่ head of fibula กระดกข้อเท้าขึ้นและ evert เท้าไม่ได้ ถามว่าเส้นประสาทใดเสีย",
+   "stem": "โดนเสียบข้างเข้าตอนเล่นบอล มี Head of fibular fracture dorxiflex ไม่ได้ eversionไม่ได้ Nerve ไหนเสีย",
    "options": {
     "A": "Superficial peroneal nerve",
     "B": "Common peroneal nerve",
@@ -2247,7 +2200,7 @@
   },
   "77/118": {
    "box": 3,
-   "stem": "ถามว่า brachioradialis reflex บกพร่องสะท้อนการบาดเจ็บของ nerve root ระดับใดเป็นหลัก",
+   "stem": "Brachioradialis reflex mainly injured",
    "options": {
     "A": "C5",
     "B": "C6",
@@ -2261,7 +2214,7 @@
   },
   "77/119": {
    "box": 6,
-   "stem": "ขโมยกระชากแขนเพื่อแย่งกระเป๋า ถามว่า reflex ใดช่วยป้องกันการบาดเจ็บของกล้ามเนื้อ",
+   "stem": "โจรกระชากแขนจะเอากระเป๋า reflex อะไรช่วยป้องกัน muscle injury",
    "options": {
     "A": "Stretch reflex",
     "B": "Tendon reflex",
@@ -2275,7 +2228,7 @@
   },
   "77/120": {
    "box": 3,
-   "stem": "ผู้ป่วยยกของหนักแล้วปวดหลังร้าวลงขา ชาที่หลังเท้าและฝ่าเท้า hip abduction อ่อนแรงและกระดกเท้าขึ้นไม่ได้ ถาม provisional diagnosis",
+   "stem": "ยกของหนักร้าวจากหลังลงมาถึงขา มี dorsal and sole of foot loss of sensation, abduction of hip , unable to dorsiflex foot ถาม provisional diagnosis",
    "options": {
     "A": "Lumbar sprain",
     "B": "Spondylosis",
@@ -2290,9 +2243,9 @@
   },
   "77/125": {
    "box": 12,
-   "stem": "ผู้ป่วยมีก้อนที่ internal acoustic meatus ถามการวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "มีก้อนที่ internal acoustic meatus ถามโรค",
    "options": {
-    "A": "Schwannoma (vestibular)",
+    "A": "Schwannoma",
     "B": "Meningioma",
     "C": "Ependymoma",
     "D": "Glioblastoma",
@@ -2305,7 +2258,7 @@
   },
   "77/126": {
    "box": 1,
-   "stem": "Neuron บริเวณ corpus callosum ได้รับความเสียหาย ถามว่าเซลล์ใดช่วยซ่อมแซม (สร้าง myelin ใหม่) ในบริเวณนี้",
+   "stem": "Neuron damage ที่ corpus callosum หน้าที่ของเซลล์อะไรที่ช่วยซ่อม",
    "options": {
     "A": "Schwann cell",
     "B": "Oligodendrocyte"
@@ -2316,9 +2269,9 @@
   },
   "77/175": {
    "box": 30,
-   "stem": "ผู้ป่วยได้ยาแก้อาเจียนหลังเคมีบำบัด แล้วเกิด acute dystonia ถามกลไกของยาที่ได้รับ",
+   "stem": "A patient received an antiemetic drug after chemotherapy. She then developed acute dystonic symptoms. Which is the mechanism of the drug given?",
    "options": {
-    "A": "Inhibit D2 receptor",
+    "A": "Inhibit DA 2 receptor",
     "B": "Inhibit 5-HT3 receptor",
     "C": "Inhibit 5-HT4 receptor"
    },
@@ -2328,7 +2281,7 @@
   },
   "77/206": {
    "box": 28,
-   "stem": "ทารกแรกเกิดมี chorioretinitis, hepatosplenomegaly, periventricular calcification และ sensorineural hearing loss ถามว่าควรตรวจอะไร",
+   "stem": "Newborn present with chorioretinitis, hepatosplenomegaly, periventricular calcification and SNHL. Which test should be done?",
    "options": {
     "A": "HSV",
     "B": "CMV",
@@ -2342,10 +2295,10 @@
   },
   "77/236": {
    "box": 33,
-   "stem": "นักเรียนแอบสูบบุหรี่ในห้องน้ำ เมื่อครูจับได้ก็หัวเราะ ตาแดงปรือ ถามว่าจะตรวจพบสารใดในปัสสาวะ",
+   "stem": "เด็กแอบสูบบุหรี่ในห้องน้ำ ครูจับได้ ถามว่าทำอะไร เด็กตอบว่าดูดบุหรี่ครับครู แล้วก็ขำ ตาเยิ้ม ๆ แดง ๆ จะเจออะไรในปัสสาวะ",
    "options": {
     "A": "Methamphetamine",
-    "B": "Delta-9-tetrahydrocannabinol"
+    "B": "delta-9-tetrahydrocannabinol"
    },
    "answer": "B",
    "why": "หัวเราะง่าย + ตาแดงปรือ หลังสูบ = cannabis\n✗ A: Methamphetamine ทำตื่นตัว ม่านตาขยาย กระวนกระวาย ไม่เด่นตาแดง\n✓ B: Δ9-THC (ตรวจพบ THC-COOH ในปัสสาวะได้นาน)",
@@ -2353,7 +2306,7 @@
   },
   "77/240": {
    "box": 37,
-   "stem": "ผู้ป่วยไอและหอบเหนื่อยมา 6 เดือน สูบบุหรี่ 20 ปี (นึกถึง COPD) แพทย์ให้ยาพ่นเพื่อบรรเทาอาการ ถามกลไกของยาที่น่าจะเป็น",
+   "stem": "คนไข้มีอาการไอ หายใจหอบเหนื่อยมา 6 เดือน มีประวัติสูบบุหรี่ 20 ปี หมอสั่งยาพ่นเพื่อช่วยบรรเทาอาการ ถามว่ายาตัวนี้น่าจะมีกลไกอะไร",
    "options": {
     "A": "Nicotinic receptor antagonist",
     "B": "Nicotinic receptor agonist",
@@ -2367,13 +2320,13 @@
   },
   "78/3": {
    "box": 21,
-   "stem": "ถามกลไกของ paracetamol ที่ทำให้ลด temperature set point ได้โดยเฉพาะ",
+   "stem": "What is the mechanism of paracetamol that is specific to reduce body temperature set point?",
    "options": {
-    "A": "กระตุ้นกลไกระบายความร้อนที่ผิวหนัง",
-    "B": "ยับยั้ง COX ที่ peripheral tissue",
-    "C": "ยับยั้งการสร้าง prostaglandin ที่ hypothalamus",
-    "D": "เพิ่ม peripheral blood flow",
-    "E": "ยับยั้ง interleukin"
+    "A": "Activate heat-dissipating mechanism at skin",
+    "B": "Suppress COX enzyme at peripheral tissue",
+    "C": "Inhibit hypothalamic prostaglandin synthesis",
+    "D": "Enhance peripheral blood flow",
+    "E": "Inhibit interleukin"
    },
    "answer": "C",
    "why": "Pyrogen → COX-2 ใน hypothalamus → PGE2 → set point สูงขึ้น\n✗ A: การระบายความร้อนที่ผิวเป็นผลตามมา ไม่ใช่กลไกหลัก\n✗ B: Paracetamol แทบไม่ยับยั้ง COX ที่ peripheral (peroxide สูง) จึงไม่ต้านการอักเสบ\n✓ C: ยับยั้ง COX ใน CNS (peroxide ต่ำ) → PGE2 ใน hypothalamus ลด → set point ลง\n✗ D: เพิ่ม peripheral blood flow เป็นผลตามมา\n✗ E: Paracetamol ไม่ได้ยับยั้ง interleukin",
@@ -2381,7 +2334,7 @@
   },
   "78/49": {
    "box": 37,
-   "stem": "ผู้ป่วยกินยารักษา urge urinary incontinence (กลุ่ม antimuscarinic เช่น oxybutynin) ถาม side effect ของยา",
+   "stem": "กินยาแก้ urge, urinary incontinence อะไรเป็น side effect ของยานี้",
    "options": {
     "A": "Diarrhea",
     "B": "Dementia",
@@ -2393,12 +2346,12 @@
   },
   "78/55": {
    "box": 21,
-   "stem": "ผู้ป่วยดื่มน้ำวันละ 4 ลิตร serum osm 300 urine osm 100 หลังอดน้ำ urine osm ไม่เพิ่ม แต่หลังให้ desmopressin urine osm เพิ่มขึ้น ถามการวินิจฉัย",
+   "stem": "ดื่มน้ำ 4 ลิตรทุกวัน serum osmolarity = 300, urine osmolarity = 100 ให้ water restrict แล้ว urine osmolarity ไม่เปลี่ยนแปลง แต่พอให้ desmopressin พบว่า urine osmolarity มากขึ้น ถามว่าเป็นอะไร",
    "options": {
     "A": "Nephrogenic DI",
     "B": "Central DI",
     "C": "Psychogenic polydipsia",
-    "D": "Primary polydipsia",
+    "D": "Primary Polydipsia",
     "E": "SIADH"
    },
    "answer": "B",
@@ -2407,7 +2360,7 @@
   },
   "78/70": {
    "box": 37,
-   "stem": "ทำ spinal anesthesia เพื่อผ่าตัด hysterectomy แล้วความดันตกมาก สงสัยว่า sympathetic outflow ไปหลอดเลือดส่วนปลายถูกกดมากเกิน ถาม receptor ที่รับผิดชอบการลดลงของ BP",
+   "stem": "An anesthesiologist performed a spinal anesthesia for a patient undergoing total hysterectomy. After the procedure, the patient's blood pressure was severely decreased. Over-suppression of sympathetic outflow to peripheral vessels was suspected. Which of the following receptors is responsible for the decline in blood pressure in this patient?",
    "options": {
     "A": "Beta-1 receptor",
     "B": "Beta-2 receptor",
@@ -2421,7 +2374,7 @@
   },
   "78/71": {
    "box": 28,
-   "stem": "ทารกมี chorioretinitis และแม่มีความเสี่ยงติดเชื้อโปรโตซัว ถาม definitive host ของเชื้อนี้",
+   "stem": "Child with Chorioretinitis, maternal risk of protozoa infection, what is the definitive host of this organism?",
    "options": {
     "A": "Human",
     "B": "Cat",
@@ -2434,7 +2387,7 @@
   },
   "78/79": {
    "box": 37,
-   "stem": "หยอดยาตาที่ทำให้ม่านตาขยาย (mydriasis) ก่อนตรวจหรือผ่าตัด ถามว่ายานั้นอยู่ในกลุ่มใด",
+   "stem": "ให้ยาหยอดตา มีฤทธิ์ขยายรูม่านตา ยานี้เป็นยาชนิดใด",
    "options": {
     "A": "Beta-1 agonist",
     "B": "Beta-2 agonist",
@@ -2449,7 +2402,7 @@
   },
   "78/86": {
    "box": 37,
-   "stem": "ถามว่ายา tocolytic ตัวใดทำให้เกิด pulmonary edema และ tachycardia",
+   "stem": "Tocolytic drug ไรทำให้ pulmonary edema, tachycardia",
    "options": {
     "A": "Terbutaline",
     "B": "MgSO4",
@@ -2462,7 +2415,7 @@
   },
   "78/98": {
    "box": 39,
-   "stem": "หญิงอายุ 70 ปีไม่มีประวัติโรคจิตหรือใช้สารเสพติด ได้ prednisolone 5 วัน แล้ว live สดทั้งคืน แจกเงินพยาบาลแสนบาท ถามการวินิจฉัย",
+   "stem": "A 70-year-old female is admitted to hospital. She had no prior history of psychosis or substance abuse. She was prescribed prednisolone for some reason. After 5 days, she started to Live-streaming tiktok all night. Going to give her nurse 100,000 baht for taking care. What is the diagnosis?",
    "options": {
     "A": "Acute manic episode",
     "B": "Steroid-induced mania",
@@ -2476,7 +2429,7 @@
   },
   "78/100": {
    "box": 16,
-   "stem": "ผู้ป่วย rheumatoid arthritis ได้ยาตัวหนึ่งแล้วมีการมองเห็นลดลง ถามว่ายาใด",
+   "stem": "คนไข้ RA ยาอะไรทำให้ vision loss",
    "options": {
     "A": "Methotrexate",
     "B": "Leflunomide",
@@ -2490,13 +2443,13 @@
   },
   "78/102": {
    "box": 9,
-   "stem": "ผู้ป่วยเดินลากเท้า สั่นขณะพัก (อาการ Parkinson disease) ถามลักษณะ muscle tone และการเคลื่อนไหว",
+   "stem": "A patient has shuffling gait, resting tremor,…(อาการ parkinson’s disease). What is the muscle tone and movement of this patient?",
    "options": {
-    "A": "tone ปกติ การเคลื่อนไหวเพิ่ม",
-    "B": "tone เพิ่ม การเคลื่อนไหวเพิ่ม",
-    "C": "tone ลด การเคลื่อนไหวลด",
-    "D": "tone ลด การเคลื่อนไหวเพิ่ม",
-    "E": "tone เพิ่ม การเคลื่อนไหวลด"
+    "A": "Normal tone and increased movement",
+    "B": "Increased tone and movement",
+    "C": "Decreased tone and movement",
+    "D": "Decreased tone and increased movement",
+    "E": "Increased tone and decreased movement"
    },
    "answer": "E",
    "why": "Parkinson = hypokinetic disorder + rigidity\n✗ A: Tone ไม่ปกติ (rigidity)\n✗ B: การเคลื่อนไหวลดลง ไม่ใช่เพิ่ม\n✗ C: Tone เพิ่ม ไม่ใช่ลด\n✗ D: Tone ลด + เคลื่อนไหวเพิ่มพบใน chorea (Huntington)\n✓ E: Tone เพิ่ม (cogwheel/lead-pipe) + การเคลื่อนไหวลด (bradykinesia)",
@@ -2504,7 +2457,7 @@
   },
   "78/105": {
    "box": 12,
-   "stem": "ผู้ป่วยมีความผิดปกติของ CN III, IV, V1, VI แต่ CN V2 ปกติ ถามตำแหน่ง lesion",
+   "stem": "ผิดปกติที่ CNIII CNIV CNV1 CNVI, แต่ CNV2 ปกติ ถามว่า lesion อยู่ตรงไหน",
    "options": {
     "A": "Cavernous sinus",
     "B": "Superior orbital fissure"
@@ -2515,9 +2468,9 @@
   },
   "78/106": {
    "box": 13,
-   "stem": "ผู้ป่วยเห็นภาพซ้อน แย่ลงเมื่อมองไปทางซ้ายและมองไกล ดีขึ้นเมื่อมองขวาและมองใกล้ ถามตำแหน่งพยาธิสภาพ",
+   "stem": "Diplopia worsen when looking to the left and looking at farsight. Improve when looking to the right and look nearsighted. Where is the pathology?",
    "options": {
-    "A": "Left CN VI",
+    "A": "Left CNVI",
     "B": "Left CN III"
    },
    "answer": "A",
@@ -2526,13 +2479,13 @@
   },
   "78/107": {
    "box": 28,
-   "stem": "ผู้ป่วยมีผื่นด่างขาวร่วมกับชา (โรคเรื้อน) ถาม virulence factor ของเชื้อ",
+   "stem": "Hypopigment, Sensory loss. What is its virulence factor?",
    "options": {
     "A": "Phenolic glycolipid 1",
     "B": "Lipopolysaccharide",
     "C": "Teichoic acid",
     "D": "Galactomannan",
-    "E": "Beta 1,3 D glucan"
+    "E": "Beta 1,3 d glucan"
    },
    "answer": "A",
    "why": "ผื่นด่างขาว + ชา = leprosy (M. leprae)\n✓ A: PGL-1 จับ laminin-α2 บน Schwann cell → เชื้อเข้า Schwann cell ทำลายเส้นประสาท\n✗ B: LPS เป็นของ gram-negative\n✗ C: Teichoic acid เป็นของ gram-positive\n✗ D: Galactomannan เป็นของเชื้อรา (Aspergillus)\n✗ E: β-D-glucan เป็นของเชื้อรา",
@@ -2540,7 +2493,7 @@
   },
   "78/109": {
    "box": 12,
-   "stem": "มี lesion ที่ cisterna pontis (prepontine cistern) ถามเส้นประสาทสมองที่ได้รับผลกระทบ",
+   "stem": "Lesion in cisterna pontis. What is the affected nerve?",
    "options": {
     "A": "CN3",
     "B": "CN4",
@@ -2554,7 +2507,7 @@
   },
   "78/110": {
    "box": 33,
-   "stem": "ผู้ป่วยไอแห้งจนรบกวนการนอน ถามยาที่ควรให้",
+   "stem": "คนไข้ dry cough interferes sleep. ให้ยาอะไร",
    "options": {
     "A": "Acetylcysteine",
     "B": "Ambroxol",
@@ -2568,11 +2521,11 @@
   },
   "78/114": {
    "box": 25,
-   "stem": "ผู้ป่วยตามัวลงเรื่อย ๆ พบ optic nerve glioma ร่วมกับ café-au-lait spot และ axillary freckling ถามการวินิจฉัย",
+   "stem": "A patient has progressive visual problems, diagnosis with optic nerve glioma. further examination found café au lait spot and axillary freckling. What is the diagnosis?",
    "options": {
     "A": "NF1",
     "B": "NF2",
-    "C": "Tuberous sclerosis",
+    "C": "Tuberous Sclerosis",
     "D": "Sturge-Weber"
    },
    "answer": "A",
@@ -2581,7 +2534,7 @@
   },
   "78/115": {
    "box": 30,
-   "stem": "ผู้ป่วยมีหูแว่วมา 4 เดือน วินิจฉัย schizophrenia ถามยาที่เหมาะสม",
+   "stem": "A patient with hallucination for 4 months has been diagnosed with schizophrenia. What is the appropriate drug?",
    "options": {
     "A": "Risperidone",
     "B": "Clonazepam",
@@ -2594,11 +2547,11 @@
   },
   "78/116": {
    "box": 30,
-   "stem": "ผู้ป่วยได้ antipsychotic แล้วต่อมามี rigidity ถามกลไกของยานี้",
+   "stem": "Patient is treated with an antipsychotic drug. Later he developed rigidity. What is the mechanism of this drug?",
    "options": {
     "A": "Dopaminergic receptor antagonist",
     "B": "Dopaminergic receptor agonist",
-    "C": "Selective serotonin reuptake inhibitor",
+    "C": "Selective serotonin receptor inhibitor",
     "D": "GABA agonist"
    },
    "answer": "A",
@@ -2607,7 +2560,7 @@
   },
   "78/118": {
    "box": 24,
-   "stem": "ผู้ป่วย right epidural hematoma ต่อมาซึมลง และรูม่านตาขวาขยายไม่ตอบสนองต่อแสง ถามสาเหตุของการเปลี่ยนแปลงระดับความรู้สึกตัว",
+   "stem": "a man is admitted due to right epidural hematoma. hours later he became drowsy, fixed dilated right pupil. what is the cause of his alteration of consciousness",
    "options": {
     "A": "Right uncal herniation",
     "B": "Left uncal herniation",
@@ -2621,12 +2574,12 @@
   },
   "78/119": {
    "box": 20,
-   "stem": "ถามสิ่งตรวจพบที่จำเพาะที่สุดสำหรับการวินิจฉัย Alzheimer disease",
+   "stem": "What is the most specific finding for diagnosis of Alzheimer disease?",
    "options": {
-    "A": "CSF amyloid-beta 42 ต่อ phospho-tau ratio ลดลง",
-    "B": "cognitive impairment ชัดเจนในแบบทดสอบ",
-    "C": "FDG-PET พบ hypometabolism ที่ hypothalamus สองข้าง",
-    "D": "MRI พบ hippocampal atrophy รุนแรงสองข้าง"
+    "A": "Decrease amyloid beta 42/phospho-tau ratio in CSF",
+    "B": "Marked cognitive impairment on cognitive test",
+    "C": "Hypometabolism of bilateral hippothalamus on FDG",
+    "D": "Severe atrophy of bilateral hippocampus in MRI"
    },
    "answer": "A",
    "why": "CSF biomarker สะท้อนพยาธิสภาพจริงของ AD\nAβ42 ถูกดึงไปเป็น plaque → ใน CSF ลด, p-tau (tangle) เพิ่ม → ratio ลด\n✓ A: CSF Aβ42/p-tau ratio ลด จำเพาะต่อ AD\n✗ B: Cognitive test บอกแค่ว่ามี dementia ไม่บอกสาเหตุ\n✗ C: FDG-PET ใน AD = temporoparietal hypometabolism ไม่ใช่ hypothalamus\n✗ D: Hippocampal atrophy พบได้หลายโรค ไม่จำเพาะ",
@@ -2634,12 +2587,12 @@
   },
   "78/123": {
    "box": 25,
-   "stem": "ผู้ป่วยมี AQP4 antibody ผลบวก ถามการวินิจฉัย",
+   "stem": "AQP4 positive. What is the diagnosis?",
    "options": {
-    "A": "NMO (neuromyelitis optica)",
+    "A": "NMO",
     "B": "Multiple sclerosis",
     "C": "GBS",
-    "D": "Myasthenia gravis"
+    "D": "MG"
    },
    "answer": "A",
    "why": "Anti-AQP4 IgG จับ water channel บน astrocyte foot process → complement ทำลาย astrocyte\nลักษณะ: optic neuritis รุนแรง + longitudinally extensive transverse myelitis (≥3 segment)\n✓ A: NMO spectrum disorder\n✗ B: MS ไม่มี AQP4 Ab (พบ oligoclonal band)\n✗ C: GBS สัมพันธ์กับ anti-ganglioside\n✗ D: MG มี anti-AChR",
@@ -2647,7 +2600,7 @@
   },
   "78/125": {
    "box": 3,
-   "stem": "กล้ามเนื้อ quadriceps อ่อนแรง ถามว่าเกิดจากเส้นประสาทใด",
+   "stem": "Quadriceps พัง เกิดจาก nerve อะไร",
    "options": {
     "A": "Obturator",
     "B": "Femoral",
@@ -2661,7 +2614,7 @@
   },
   "78/134": {
    "box": 2,
-   "stem": "ให้ภาพ X-ray (น่าจะเป็นกระดูก surgical neck ของ humerus หักหรือไหล่หลุด) ถามว่า lesion ทำให้เส้นประสาทใดบาดเจ็บ",
+   "stem": "รูป film. The lesion is causing injury to which nerve?",
    "options": {
     "A": "Radial",
     "B": "Ulnar",
@@ -2676,7 +2629,7 @@
   },
   "78/140": {
    "box": 21,
-   "stem": "เข้าคอร์สลดน้ำหนักจนน้ำหนักลด ผ่านไปสักพักกลับกินเยอะขึ้น ถามว่า hormone ใดเป็นสาเหตุ",
+   "stem": "เข้าคอร์สลดน้ำหนัก แล้วน้ำหนักลง พอเวลาผ่านมาพบว่ากินเยอะขึ้น ถามว่าอะไรเป็น hormone ที่เป็นสาเหตุ",
    "options": {
     "A": "Leptin",
     "B": "Adiponectin",
@@ -2689,7 +2642,7 @@
   },
   "78/143": {
    "box": 24,
-   "stem": "ผู้ป่วย hemorrhagic stroke ที่ความดันสูง ถามยาลดความดันที่ควรให้ก่อน",
+   "stem": "เป็น hemorrhagic ischemic stroke แต่ความดันสูง ต้องให้ยาอะไรก่อน",
    "options": {
     "A": "Nicardipine",
     "B": "Nitroprusside",
@@ -2704,7 +2657,7 @@
   },
   "78/145": {
    "box": 27,
-   "stem": "พบ intracytoplasmic inclusion ที่เรียกว่า Negri body ถามสาเหตุของโรค",
+   "stem": "Found intracytoplasmic inclusion called Negri bodies. What is the cause of the disease?",
    "options": {
     "A": "Rabies",
     "B": "EBV",
@@ -2718,7 +2671,7 @@
   },
   "78/146": {
    "box": 34,
-   "stem": "ผู้ป่วย status epilepticus ได้ IV diazepam ไปแล้ว 2 ครั้งยังไม่หยุดชัก ถามขั้นต่อไป",
+   "stem": "status epilepticus ให้ IV Diazepam 2 เข็มไปแล้วทำไงต่อ",
    "options": {
     "A": "IV Levetiracetam",
     "B": "Oral phenytoin",
@@ -2730,12 +2683,12 @@
   },
   "78/151": {
    "box": 32,
-   "stem": "ชายทะเลาะกับภรรยาแล้วหยุดดื่มเหล้า 3 วัน มีอาการหลอน ได้ lorazepam ถามกลไกของยา",
+   "stem": "ชายทะเลาะกับเมียเลยไม่กินเหล้า 3 วัน มีอาการหลอน ให้ lorazepam mechanism คืออะไร",
    "options": {
-    "A": "GABA-A full agonist",
-    "B": "GABA-A partial agonist",
-    "C": "GABA-A positive allosteric modulator",
-    "D": "GABA-A negative allosteric modulator"
+    "A": "GABA-a full agonist",
+    "B": "GABA-a partial agonist",
+    "C": "GABA-a positive allosteric modulator",
+    "D": "GABA-a negative allosteric modulator"
    },
    "answer": "C",
    "why": "BZD จับ BZ site (ระหว่าง α กับ γ) ไม่ใช่ GABA site\nไม่เปิด Cl⁻ channel เอง แต่เพิ่ม affinity ของ GABA + เพิ่มความถี่การเปิด channel\n✗ A: Full agonist เปิด channel ได้เอง (เหมือน barbiturate ขนาดสูง)\n✗ B: Partial agonist จับ site เดียวกับ GABA ไม่ใช่กลไกของ BZD\n✓ C: Positive allosteric modulator\n✗ D: Negative allosteric modulator (inverse agonist) ทำให้ชักและวิตกกังวล",
@@ -2743,7 +2696,7 @@
   },
   "78/160": {
    "box": 26,
-   "stem": "ผู้ป่วย meningitis ตรวจ CSF พบ protein และ glucose ปกติ opening pressure 16 cmH2O ถามการวินิจฉัย",
+   "stem": "Meningitis with normal protein, normal glucose, 16 mmH20 open pressure. What is the diagnosis?",
    "options": {
     "A": "Viral meningitis",
     "B": "Bacterial meningitis",
@@ -2757,7 +2710,7 @@
   },
   "78/161": {
    "box": 5,
-   "stem": "ผู้ป่วยมีก้อนบริเวณคอ/mediastinum ร่วมกับหนังตาตก ภาพซ้อน ที่แย่ลงเมื่อมองขึ้นค้างนาน และกล้ามเนื้อต้นแขนต้นขาอ่อนแรง ถามว่าก้อนนั้นน่าจะเป็นอะไร",
+   "stem": "เป็นก้อนที่คอ แล้วให้อาการทางนิวโรมา ptosis, diplopia ที่จะเป็นมาก ๆ ถ้า vertical gaze ค้างไว้, proximal muscle weakness. What is the diagnosis?",
    "options": {
     "A": "Thymoma",
     "B": "Thymus carcinoma",
@@ -2770,9 +2723,9 @@
   },
   "78/162": {
    "box": 13,
-   "stem": "ผู้ป่วยกลอกตาทั้งสองข้างไปทางซ้ายไม่ได้ แต่ไปทางขวาได้ ถามตำแหน่ง lesion",
+   "stem": "Binocular hemianopia กลอกตาไปทางซ้ายไม่ได้ กลอกตาไปทางขวาได้. Where is the lesion?",
    "options": {
-    "A": "Left CN VI",
+    "A": "Lt. CN VI",
     "B": "FEF",
     "C": "PPRF",
     "D": "MLF"
@@ -2784,9 +2737,9 @@
   },
   "78/168": {
    "box": 20,
-   "stem": "ผู้ป่วยดื่มสุราเรื้อรัง มี ophthalmoplegia และความจำเสื่อม วินิจฉัย Wernicke encephalopathy ถามตำแหน่งที่ได้รับผลกระทบ",
+   "stem": "Chronic alcoholic, ophthalmoplegia, memory loss, diag wernicke encephalopathy, which part is effect?",
    "options": {
-    "A": "Dorsomedial nucleus (thalamus)",
+    "A": "Dorsomedial nucleus",
     "B": "Centromedial nucleus",
     "C": "Preoptic nucleus",
     "D": "Suprachiasmatic nucleus"
@@ -2797,11 +2750,11 @@
   },
   "78/172": {
    "box": 2,
-   "stem": "ผู้ป่วยกางแขน (abduct) และหมุนไหล่ออกด้านนอกไม่ได้ เกี่ยวข้องทั้ง supraspinatus และ infraspinatus ถามตำแหน่งที่ผิดปกติ",
+   "stem": "Abduct และ lateral rotation ไหล่ไม่ได้, involve ทั้ง supraspinatus และ infraspinatus m. ผิดปกติที่ไหน",
    "options": {
-    "A": "Axillary nerve ที่ quadrilateral space",
-    "B": "Suprascapular nerve ที่ suprascapular notch",
-    "C": "Suprascapular nerve ที่ spinoglenoid notch",
+    "A": "Axillary nerve at quadrilateral space",
+    "B": "Suprascapular nerve at suprascapular notch",
+    "C": "Suprascapular nerve at spinoglenoid notch",
     "D": "Subscapular nerve",
     "E": "Long thoracic nerve"
    },
@@ -2811,7 +2764,7 @@
   },
   "78/175": {
    "box": 35,
-   "stem": "ถามยาที่ใช้ป้องกัน (prophylaxis) migraine",
+   "stem": "What is migraine prophylaxis?",
    "options": {
     "A": "Ergot",
     "B": "NSAIDs",
@@ -2824,14 +2777,14 @@
   },
   "78/184": {
    "box": 17,
-   "stem": "ผู้ป่วยหูขวาได้ยินลดลง Weber lateralize ไปขวา Rinne หูขวา BC > AC หูซ้าย AC > BC otoscope ปกติ ถามการวินิจฉัย",
+   "stem": "hearing loss at right ear, Weber lateralization to the right, Rinne : right BC > AC, left AC > BC, normal otoscopy. What is the diagnosis?",
    "options": {
-    "A": "Right conductive hearing loss",
+    "A": "Right conduction hearing loss",
     "B": "Right sensorineural hearing loss",
-    "C": "Left conductive hearing loss",
+    "C": "Left conduction hearing loss",
     "D": "Left sensorineural hearing loss",
-    "E": "Wax ในช่องหู",
-    "F": "Otitis externa"
+    "E": "Wax in ear canal",
+    "F": "Lesion at Otitis externa"
    },
    "answer": "A",
    "why": "Rinne หูขวา BC > AC = conductive loss ข้างขวา\nWeber ไปข้าง conductive loss (masking เสียงรอบข้างลดลง) → สอดคล้องกัน\n✓ A: Right conductive hearing loss\n✗ B: Right SNHL: Weber จะไปข้างดี (ซ้าย) และ Rinne ปกติ\n✗ C: Left conductive: Rinne ซ้ายต้อง BC > AC แต่ซ้ายปกติ\n✗ D: Left SNHL: Weber จะไปขวาได้ แต่ Rinne ขวาต้องปกติ\n✗ E: Wax: otoscope ปกติ จึงไม่ใช่\n✗ F: Otitis externa: otoscope ปกติ จึงไม่ใช่",
@@ -2839,7 +2792,7 @@
   },
   "78/194": {
    "box": 37,
-   "stem": "ให้ norepinephrine แล้ว heart rate เพิ่มขึ้น ถามว่าผลนี้เรียกว่าอะไร",
+   "stem": "ให้ Norepinephrine แล้ว heart rate เพิ่ม เรียกอะไร",
    "options": {
     "A": "Positive inotropic",
     "B": "Negative inotropic",
@@ -2853,7 +2806,7 @@
   },
   "78/199": {
    "box": 4,
-   "stem": "ผู้ป่วย GBS มีกะบังลมอัมพาต การใส่ท่อช่วยหายใจและ assisted ventilation ช่วยปรับสิ่งใด",
+   "stem": "อาการ GBS diaphragm paralysis การใส่ท่อช่วยหายใจ assist ventilation ช่วยอะไร",
    "options": {
     "A": "Increase ventilation",
     "B": "Increase perfusion",
@@ -2865,7 +2818,7 @@
   },
   "78/200": {
    "box": 18,
-   "stem": "ผู้ป่วยอ่อนแรงซีกซ้ายจาก MCA ด้านขวาอุดตัน ถามว่าจะเสีย function ใดร่วมด้วย",
+   "stem": "Hemiparesis ด้านซ้าย MCA occlusion ด้านขวา จะเสีย function อะไร",
    "options": {
     "A": "Visuospatial",
     "B": "Motor planning",
@@ -2878,7 +2831,7 @@
   },
   "78/204": {
    "box": 9,
-   "stem": "ผู้ป่วยมี dysmetria ชี้นิ้วเลยเป้าทางด้านขวา ถามตำแหน่ง lesion",
+   "stem": "คนไข้ dysmetria, overshooting on right side. Where is the lesion?",
    "options": {
     "A": "Cerebellar vermis",
     "B": "Left cerebellar hemisphere",
@@ -2890,7 +2843,7 @@
   },
   "78/206": {
    "box": 4,
-   "stem": "ผู้ป่วยชาแบบ glove and stocking และ reflex หายหมด ถามว่าโครงสร้างใดเสีย",
+   "stem": "คนไข้มี numbness in glove and stocking pattern, areflexia น่าจะมีอะไรเสีย",
    "options": {
     "A": "Nerve",
     "B": "NMJ"
@@ -2901,7 +2854,7 @@
   },
   "78/207": {
    "box": 11,
-   "stem": "ผู้ป่วยมี magnetic gait ยังทำ air cycling ได้ (ขณะนอน) และปัสสาวะราด ถามการวินิจฉัย",
+   "stem": "คนไข้มี magnetic gait, can perform air cycling, urinary incontinence. What is the diagnosis?",
    "options": {
     "A": "NPH",
     "B": "Frontotemporal dementia",
@@ -2913,11 +2866,11 @@
   },
   "78/208": {
    "box": 23,
-   "stem": "ผู้ป่วยมี transient ischemic attack ถามขั้นต่อไปที่ควรทำ",
+   "stem": "Transient ischemic attack ทำไรต่อ",
    "options": {
     "A": "CT imaging",
     "B": "Lumbar puncture",
-    "C": "ให้กลับบ้าน"
+    "C": "ปล่อยกลับบ้านเมีย"
    },
    "answer": "A",
    "why": "TIA = สัญญาณเตือน stroke ระยะสั้น ต้องประเมินทันที\n✓ A: Brain imaging (CT/MRI) แยก hemorrhage/mimic แล้วหาสาเหตุ + เริ่ม antiplatelet\n✗ B: Lumbar puncture ไม่มีข้อบ่งชี้\n✗ C: ให้กลับบ้านโดยไม่ประเมิน เสี่ยง stroke ตามมา",
@@ -2925,7 +2878,7 @@
   },
   "78/214": {
    "box": 22,
-   "stem": "extern นอนไม่พอ ถามว่าจะเกิดอาการ/สิ่งตรวจพบใด",
+   "stem": "Extern นอนไม่พอ จะมีอาการอะไร",
    "options": {
     "A": "Immature neutrophil",
     "B": "Elevated mood",
@@ -2938,7 +2891,7 @@
   },
   "78/215": {
    "box": 21,
-   "stem": "ผู้ป่วยขาด FSH LH และ GnRH ถามว่า pituitary (anterior) เจริญมาจากโครงสร้างใด",
+   "stem": "ให้อาการขาด FSH LH GnRH ถามว่า pituitary เจริญมาจากไร",
    "options": {
     "A": "Oral ectoderm",
     "B": "Neuroectoderm",
@@ -2952,7 +2905,7 @@
   },
   "78/219": {
    "box": 39,
-   "stem": "ถามว่า obsessive-compulsive disorder (OCD) มีความผิดปกติที่วงจรใด",
+   "stem": "OCD มีความผิดปกติที่ส่วนไหน",
    "options": {
     "A": "Mesolimbic pathway",
     "B": "Nigrostriatal pathway",
@@ -2965,9 +2918,9 @@
   },
   "78/X14": {
    "box": 32,
-   "stem": "ผู้ป่วยดื่มสุราเรื้อรัง เมื่อหยุดดื่มมีอาการสับสนและหูแว่ว ถามการวินิจฉัย",
+   "stem": "คนไข้เป็น chronic alcohol drinking พอหยุดกินพบอาการสับสน , หูแว่ว",
    "options": {
-    "A": "Alcohol withdrawal delirium (delirium tremens)",
+    "A": "Alcohol withdrawal delirium",
     "B": "Wernicke encephalopathy",
     "C": "Korsakoff syndrome",
     "D": "Alcohol intoxication",
@@ -2980,13 +2933,13 @@
   },
   "79/2": {
    "box": 4,
-   "stem": "ผู้ป่วยอ่อนเพลียและชาเท้าสองข้าง มี macrocytic anemia ถามว่าผลตรวจใดตัดการขาด vitamin B12 ออกไปได้ว่าไม่ใช่สาเหตุเดียว",
+   "stem": "A 35-year-old patient presents with fatigue and numbness in both feet. Laboratory tests show macrocytic anemia. Which of the following findings would rule out vitamin B12 deficiency as the sole cause of these abnormalities?",
    "options": {
-    "A": "anti-intrinsic factor antibody ผลบวก",
-    "B": "methylmalonic acid ปกติ",
-    "C": "homocysteine สูง",
-    "D": "vitamin B12 ในเลือดต่ำ",
-    "E": "มีอาการทางระบบประสาท"
+    "A": "Positive anti-intrinsic factor antibody",
+    "B": "Normal methylmalonic acid level",
+    "C": "Elevated homocysteine level",
+    "D": "Low serum vitamin B12 level",
+    "E": "Neurological symptoms"
    },
    "answer": "B",
    "why": "B12 เป็น cofactor ของ methylmalonyl-CoA mutase และ methionine synthase\nขาด B12 → MMA และ homocysteine สูงทั้งคู่; ขาด folate → homocysteine สูงอย่างเดียว\n✗ A: Anti-IF Ab บวก สนับสนุน pernicious anemia (ขาด B12)\n✓ B: MMA ปกติ → ไม่ใช่ขาด B12 น่าจะขาด folate\n✗ C: Homocysteine สูง เกิดได้ทั้ง B12 และ folate\n✗ D: B12 ในเลือดต่ำ สนับสนุนขาด B12\n✗ E: อาการทางประสาท (SCD) สนับสนุนขาด B12",
@@ -2994,13 +2947,13 @@
   },
   "79/37": {
    "box": 36,
-   "stem": "คนสุขภาพดีวิ่ง 10 กม. กลางแดดร้อน เหงื่อออกมาก ถามกลไกหลักของการตอบสนองนี้",
+   "stem": "A healthy person runs 10 km on a hot, sunny day and develops profuse sweating. Which mechanism is primarily responsible for this response?",
    "options": {
-    "A": "Adrenergic กระตุ้น apocrine gland",
-    "B": "Cholinergic กระตุ้น eccrine gland",
-    "C": "กระตุ้น sebaceous gland",
+    "A": "Adrenergic stimulation of apocrine glands",
+    "B": "Cholinergic stimulation of eccrine glands",
+    "C": "Stimulation of sebaceous glands",
     "D": "Cutaneous vasoconstriction",
-    "E": "Insensible loss ผ่าน stratum corneum"
+    "E": "Insensible fluid loss through the stratum corneum"
    },
    "answer": "B",
    "why": "Thermoregulatory sweating = eccrine gland: sympathetic postganglionic แต่ใช้ ACh → M3 (ข้อยกเว้น)\n✗ A: Apocrine (รักแร้ อวัยวะเพศ) ตอบสนองต่ออารมณ์ ไม่ได้ระบายความร้อน\n✓ B: Cholinergic กระตุ้น eccrine gland\n✗ C: Sebaceous gland สร้าง sebum ไม่เกี่ยวกับระบายความร้อน\n✗ D: ตอนร้อนหลอดเลือดผิวหนังขยาย ไม่ใช่หด\n✗ E: Insensible loss ไม่ได้เพิ่มตามการออกกำลังกายเป็นกลไกหลัก",
@@ -3008,13 +2961,13 @@
   },
   "79/41": {
    "box": 30,
-   "stem": "ผู้ป่วยมะเร็งได้ cisplatin ร่วมกับ ondansetron ถามจุดประสงค์หลักของการให้ ondansetron",
+   "stem": "A patient with cancer is treated with cisplatin and is given ondansetron concurrently. What is the primary purpose of administering ondansetron?",
    "options": {
-    "A": "ลดคลื่นไส้อาเจียนจากเคมีบำบัด",
-    "B": "ลด nephrotoxicity ของ cisplatin",
-    "C": "ป้องกัน ototoxicity",
-    "D": "เพิ่มฤทธิ์ต้านมะเร็ง",
-    "E": "ป้องกัน myelosuppression"
+    "A": "Reduce nausea and vomiting caused by chemotherapy",
+    "B": "Reduce nephrotoxicity caused by cisplatin",
+    "C": "Prevent cisplatin-induced ototoxicity",
+    "D": "Increase the antitumor effect of cisplatin",
+    "E": "Prevent cisplatin-induced myelosuppression"
    },
    "answer": "A",
    "why": "Cisplatin = highly emetogenic → enterochromaffin cell ปล่อย serotonin → 5-HT3 ที่ vagal afferent + CTZ\n✓ A: Ondansetron = 5-HT3 antagonist ป้องกัน CINV\n✗ B: ป้องกันพิษต่อไตของ cisplatin ใช้ hydration\n✗ C: Ototoxicity ไม่มียาที่ช่วยได้ชัด\n✗ D: Ondansetron ไม่มีฤทธิ์ต้านมะเร็ง\n✗ E: Ondansetron ไม่ได้ป้องกัน myelosuppression",
@@ -3022,13 +2975,13 @@
   },
   "79/64": {
    "box": 39,
-   "stem": "ชายอายุ 70 ปีในโรงพยาบาลมีสับสนเฉียบพลัน ไม่รู้วันเวลาสถานที่ ความใส่ใจขึ้นลง กระวนกระวายเล็กน้อย แต่ hemodynamic คงที่และไม่เป็นอันตราย ถาม management แรกที่เหมาะสม",
+   "stem": "A 70-year-old man develops acute confusion, disorientation, and fluctuating attention during hospitalization. He becomes mildly agitated but is hemodynamically stable and does not pose an immediate danger to himself or others. What is the most appropriate initial management?",
    "options": {
-    "A": "ให้ IV diazepam",
-    "B": "ใส่ท่อช่วยหายใจและให้ยาสลบ",
-    "C": "หาและรักษาสาเหตุที่กระตุ้น",
-    "D": "ให้ opioid ขนาดสูง",
-    "E": "ผูกมัดทันที"
+    "A": "Administer intravenous diazepam",
+    "B": "Intubate the patient and administer an anesthetic agent",
+    "C": "Identify and treat the underlying precipitating cause",
+    "D": "Administer a high-dose opioid",
+    "E": "Place the patient under physical restraint immediately"
    },
    "answer": "C",
    "why": "สับสนเฉียบพลัน + attention ขึ้นลง ในผู้สูงอายุที่นอนโรงพยาบาล = delirium (acute brain failure จากสาเหตุทางกาย)\n✗ A: Benzodiazepine ทำให้ delirium แย่ลง (ยกเว้น alcohol withdrawal)\n✗ B: ใส่ท่อ + ยาสลบ เกินจำเป็น ผู้ป่วย hemodynamic คงที่\n✓ C: หาและรักษาสาเหตุ (ติดเชื้อ ยา electrolyte hypoxia) + non-pharmacologic measure\n✗ D: Opioid ขนาดสูงเพิ่มความเสี่ยง delirium\n✗ E: การผูกมัดเพิ่มความเสี่ยง delirium",
@@ -3036,13 +2989,13 @@
   },
   "79/65": {
    "box": 22,
-   "stem": "นักศึกษาอดนอน 3 วัน แล้วง่วงมากตอนกลางวัน ถามการเปลี่ยนแปลงทางสรีรวิทยาที่น่าจะเกิด",
+   "stem": "A student has experienced 3 days of sleep deprivation and develops marked daytime sleepiness. Which of the following physiological changes is most likely to occur?",
    "options": {
-    "A": "adenosine สะสมในสมองเพิ่มขึ้น",
-    "B": "sleep pressure ลดลง",
-    "C": "orexin หลั่งเพิ่มระหว่างตื่นนาน",
-    "D": "sleep-promoting neuron ทำงานลด",
-    "E": "adenosine receptor ไวต่อ caffeine มากขึ้น"
+    "A": "Increased adenosine accumulation in the brain",
+    "B": "Decreased sleep pressure",
+    "C": "Increased orexin release during prolonged wakefulness",
+    "D": "Decreased activity of sleep-promoting neurons",
+    "E": "Increased sensitivity of adenosine receptors to caffeine"
    },
    "answer": "A",
    "why": "ระหว่างตื่น ATP สลายเป็น adenosine สะสมใน basal forebrain = homeostatic sleep pressure (process S)\nAdenosine ยับยั้ง cholinergic wake neuron + กระตุ้น VLPO → ง่วง\n✓ A: Adenosine สะสมเพิ่ม\n✗ B: อดนอน → sleep pressure เพิ่ม ไม่ใช่ลด\n✗ C: Orexin รักษาการตื่น ไม่ได้อธิบายความง่วง\n✗ D: Sleep-promoting neuron (VLPO) ทำงานเพิ่ม ไม่ใช่ลด\n✗ E: Caffeine เป็น adenosine antagonist แต่การอดนอนไม่ได้ทำให้ receptor ไวต่อ caffeine เป็นกลไกหลัก",
@@ -3050,7 +3003,7 @@
   },
   "79/66": {
    "box": 5,
-   "stem": "ผู้ป่วยอ่อนแรงต้นแขนต้นขา (เป่าผม ขึ้นบันไดลำบาก) มีหนังตาตกเป็นพัก ๆ ตอนเย็น reflex ลดลง (+1) แต่เพิ่มเป็น +2 หลังเกร็งกล้ามเนื้อนาน ๆ ถามภาวะที่สัมพันธ์มากที่สุด",
+   "stem": "A patient develops proximal muscle weakness after activities such as drying their hair or climbing stairs. They also experience intermittent ptosis, especially later in the day. Deep tendon reflexes are initially reduced (+1) but become stronger (+2) after prolonged muscle contraction. Which underlying condition is most strongly associated with this presentation?",
    "options": {
     "A": "Thymoma",
     "B": "Small-cell lung carcinoma",
@@ -3064,13 +3017,13 @@
   },
   "79/68": {
    "box": 15,
-   "stem": "ผู้ป่วยมีหน้าซ้ายชา เสียงแหบ อาการด้านขวาของลำตัว (โจทย์ให้ hemiparesis) และ anhidrosis ถามการวินิจฉัย",
+   "stem": "A patient presents with left facial numbness, right-sided hemiparesis, hoarseness, and right-sided anhidrosis. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Medial medullary syndrome",
     "B": "Lateral medullary syndrome",
-    "C": "PCA rupture",
-    "D": "ACA rupture",
-    "E": "MCA rupture"
+    "C": "Posterior cerebral artery rupture",
+    "D": "Anterior cerebral artery rupture",
+    "E": "Middle cerebral artery rupture"
    },
    "answer": "B",
    "why": "อาการข้ามฝั่ง (หน้าข้างหนึ่ง ลำตัวอีกข้าง) = brainstem\nWallenberg (PICA/vertebral): spinal trigeminal (หน้าชาข้าง lesion), spinothalamic (ลำตัวตรงข้าม), nucleus ambiguus (เสียงแหบ), descending sympathetic (Horner/anhidrosis)\n✗ A: Medial medullary เสีย CN XII + pyramid ไม่มีหน้าชาหรือเสียงแหบ\n✓ B: Lateral medullary syndrome\n✗ C: PCA → occipital lobe, homonymous hemianopia\n✗ D: ACA → อ่อนแรงขาตรงข้าม\n✗ E: MCA → หน้า/แขนตรงข้าม ไม่ใช่อาการข้ามฝั่ง",
@@ -3079,13 +3032,13 @@
   },
   "79/69": {
    "box": 23,
-   "stem": "ผู้ป่วย acute ischemic stroke เริ่มมีอาการ 30 นาที ความดัน 150/90 mmHg ถาม management ที่เหมาะสม",
+   "stem": "A patient presents with symptoms of an acute ischemic stroke that began 30 minutes ago. His blood pressure is 150/90 mmHg. What is the most appropriate management?",
    "options": {
-    "A": "Alteplase อย่างเดียว",
-    "B": "Alteplase ร่วมกับ labetalol",
-    "C": "Labetalol อย่างเดียว",
-    "D": "Aspirin อย่างเดียว",
-    "E": "ไม่รักษา"
+    "A": "Alteplase alone",
+    "B": "Alteplase with labetalol",
+    "C": "Labetalol alone",
+    "D": "Aspirin alone",
+    "E": "No treatment"
    },
    "answer": "A",
    "why": "Onset 30 นาที อยู่ในช่วง thrombolysis (≤4.5 ชม.)\nลด BP ก่อนให้ tPA เฉพาะเมื่อ > 185/110 ซึ่งรายนี้ไม่เกิน\n✓ A: Alteplase อย่างเดียว\n✗ B: ไม่ต้องให้ labetalol ลด BP มากไปลด perfusion ใน penumbra\n✗ C: Labetalol อย่างเดียว ไม่ได้เปิดหลอดเลือด\n✗ D: Aspirin ให้หลัง tPA 24 ชม. หรือเมื่อให้ tPA ไม่ได้\n✗ E: ไม่รักษา เสียโอกาส thrombolysis",
@@ -3093,13 +3046,13 @@
   },
   "79/70": {
    "box": 23,
-   "stem": "ผู้ป่วยอ่อนแรงที่ขาขวาเป็นหลัก แขนและส่วนอื่นค่อนข้างปกติ ถามหลอดเลือดสมองที่น่าจะผิดปกติ",
+   "stem": "A patient presents with weakness predominantly affecting the right leg, while the tone and strength of the other extremities are relatively normal. Which cerebral artery is most likely affected?",
    "options": {
-    "A": "Left ACA",
-    "B": "Right MCA",
-    "C": "Left MCA",
-    "D": "Right ACA",
-    "E": "PCA"
+    "A": "Left anterior cerebral artery (ACA)",
+    "B": "Right middle cerebral artery (MCA)",
+    "C": "Left middle cerebral artery (MCA)",
+    "D": "Right anterior cerebral artery (ACA)",
+    "E": "Posterior cerebral artery (PCA)"
    },
    "answer": "A",
    "why": "Motor cortex ของขาอยู่ medial surface (paracentral lobule) เลี้ยงโดย ACA; corticospinal ไขว้ที่ medulla\n✓ A: Left ACA → ขาขวาอ่อนแรง\n✗ B: Right MCA → หน้า/แขนซ้าย\n✗ C: Left MCA → หน้า/แขนขวามากกว่าขา\n✗ D: Right ACA → ขาซ้าย\n✗ E: PCA → homonymous hemianopia",
@@ -3107,12 +3060,12 @@
   },
   "79/71": {
    "box": 8,
-   "stem": "ผู้ป่วยมีกล้ามเนื้อขาลีบลงเรื่อย ๆ และ reflex ที่แขนไวเกิน ถามการวินิจฉัย",
+   "stem": "A patient develops progressive muscle atrophy in the lower extremities and hyperreflexia in the upper extremities. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Myasthenia gravis",
     "B": "Guillain-Barré syndrome",
     "C": "Amyotrophic lateral sclerosis",
-    "D": "Lambert-Eaton",
+    "D": "Lambert-Eaton myasthenic syndrome",
     "E": "Multiple sclerosis"
    },
    "answer": "C",
@@ -3121,10 +3074,10 @@
   },
   "79/72": {
    "box": 18,
-   "stem": "ผู้ป่วยพูดคล่องแต่ไม่เข้าใจคำพูดที่ได้ยิน และพูดทวนประโยคไม่ได้ ถามบริเวณสมองที่เสียหาย",
+   "stem": "A patient speaks fluently but is unable to understand the meaning of spoken conversation and is unable to repeat sentences correctly. Which brain area is most likely damaged?",
    "options": {
-    "A": "Broca area",
-    "B": "Wernicke area",
+    "A": "Broca’s area",
+    "B": "Wernicke’s area",
     "C": "Arcuate fasciculus",
     "D": "Primary motor cortex",
     "E": "Primary auditory cortex"
@@ -3135,13 +3088,13 @@
   },
   "79/73": {
    "box": 13,
-   "stem": "ผู้ป่วยมี nystagmus เมื่อพยายามมองไปทางซ้าย และรู้สึกสบายกว่าเมื่อมองขวา ถามโครงสร้างที่น่าจะผิดปกติ",
+   "stem": "A patient develops nystagmus when attempting to look to the left, and vision is more comfortable when looking to the right. Which structure is most likely abnormal?",
    "options": {
     "A": "CN III",
     "B": "CN VI",
-    "C": "Frontal eye field",
-    "D": "Medial longitudinal fasciculus",
-    "E": "Left PPRF"
+    "C": "Frontal eye field (FEF)",
+    "D": "Medial longitudinal fasciculus (MLF)",
+    "E": "Left paramedian pontine reticular formation (PPRF)"
    },
    "answer": "D",
    "why": "MLF เชื่อม CN VI nucleus กับ CN III ตรงข้าม\nMLF lesion = INO: ตาข้างหนึ่ง adduct ไม่ได้ + ตาที่ abduct มี nystagmus (พบบ่อยใน MS)\n✗ A: CN III เสีย → ptosis ตาเบนลงออก\n✗ B: CN VI เสีย → abduct ไม่ได้ ภาพซ้อน\n✗ C: FEF lesion ตาเบนเข้าหา lesion\n✓ D: Medial longitudinal fasciculus\n✗ E: Left PPRF → มองซ้ายไม่ได้เลยทั้งสองตา ไม่ใช่ nystagmus",
@@ -3150,7 +3103,7 @@
   },
   "79/74": {
    "box": 24,
-   "stem": "ผู้ป่วยมีหนังตาขวาตกจากการกดทับ oculomotor nerve ถามภาวะที่น่าเป็นสาเหตุมากที่สุด",
+   "stem": "A patient develops right-sided ptosis due to compression of the oculomotor nerve. Which condition is most likely responsible?",
    "options": {
     "A": "Right uncal herniation",
     "B": "Left uncal herniation",
@@ -3164,13 +3117,13 @@
   },
   "79/75": {
    "box": 5,
-   "stem": "ชาวนาสัมผัสยาฆ่าแมลง มี miosis น้ำลายมาก เหงื่อ เสมหะในหลอดลม และกล้ามเนื้อกระตุก (fasciculation) ถามกลไก",
+   "stem": "A farmer is exposed to an insecticide and develops miosis, excessive salivation, sweating, bronchial secretions, and muscle fasciculations. Which mechanism is responsible for these findings?",
    "options": {
-    "A": "ยับยั้ง acetylcholinesterase",
-    "B": "กระตุ้น acetylcholinesterase",
-    "C": "บล็อก muscarinic receptor",
-    "D": "บล็อก nicotinic receptor",
-    "E": "ยับยั้ง COMT"
+    "A": "Inhibition of acetylcholinesterase",
+    "B": "Activation of acetylcholinesterase",
+    "C": "Blockade of muscarinic receptors",
+    "D": "Blockade of nicotinic receptors",
+    "E": "Inhibition of catechol-O-methyltransferase"
    },
    "answer": "A",
    "why": "Organophosphate จับ serine ของ AChE แบบ irreversible → ACh สะสม\nMuscarinic (DUMBELS: miosis น้ำลาย เหงื่อ bronchorrhea) + nicotinic ที่ NMJ (fasciculation แล้วอ่อนแรง)\nรักษา: atropine + pralidoxime (ก่อน aging)\n✓ A: ยับยั้ง acetylcholinesterase\n✗ B: กระตุ้น AChE → ACh ลด ได้อาการตรงข้าม\n✗ C: บล็อก muscarinic → อาการตรงข้าม (ตาขยาย ปากแห้ง)\n✗ D: บล็อก nicotinic → อ่อนแรง ไม่มี fasciculation และไม่มีอาการ muscarinic\n✗ E: COMT inhibitor เกี่ยวกับ catecholamine ไม่ใช่ ACh",
@@ -3178,9 +3131,9 @@
   },
   "79/76": {
    "box": 26,
-   "stem": "ผู้สูงอายุมีไข้ คอแข็ง Kernig sign บวก เพิ่งกินชีสชนิดนิ่มและ coleslaw ถามเชื้อก่อโรค",
+   "stem": "An elderly patient presents with fever, neck stiffness, and a positive Kernig sign. He recently ate soft cheese and coleslaw. Which pathogen is the most likely cause?",
    "options": {
-    "A": "E. coli",
+    "A": "Escherichia coli",
     "B": "Streptococcus pneumoniae",
     "C": "Neisseria meningitidis",
     "D": "Haemophilus influenzae type b",
@@ -3192,13 +3145,13 @@
   },
   "79/77": {
    "box": 26,
-   "stem": "ผู้ป่วยมี purpura ไข้ คอแข็ง Kernig บวก CSF neutrophil 90% เข้ากับ bacterial meningitis ถามลักษณะของเชื้อก่อโรค",
+   "stem": "A patient presents with purpura, fever, neck stiffness, and a positive Kernig sign. CSF shows 90% neutrophils, consistent with bacterial meningitis. Which characteristic best describes the causative organism?",
    "options": {
-    "A": "G+ cocci in clusters catalase บวก",
-    "B": "G+ cocci in chains ไวต่อ optochin",
-    "C": "G+ lancet-shaped diplococci",
-    "D": "G− kidney-shaped diplococci",
-    "E": "G− coccobacilli ต้องการ X และ V factor"
+    "A": "Gram-positive cocci in clusters, catalase positive",
+    "B": "Gram-positive cocci in chains and sensitive to optochin",
+    "C": "Gram-positive lancet-shaped diplococci",
+    "D": "Gram-negative, kidney-shaped diplococci",
+    "E": "Gram-negative coccobacilli requiring X and V factors"
    },
    "answer": "D",
    "why": "Meningitis + purpura = N. meningitidis; endotoxin (LOS) → DIC, Waterhouse-Friderichsen\n✗ A: G+ cocci clusters catalase บวก = Staphylococcus\n✗ B: G+ cocci chains ไวต่อ optochin ไม่ตรงลักษณะ (S. pneumoniae เป็น diplococci)\n✗ C: Lancet-shaped diplococci = S. pneumoniae ไม่เด่นเรื่อง purpura\n✓ D: G− kidney-shaped diplococci\n✗ E: ต้องการ X + V factor = H. influenzae",
@@ -3206,13 +3159,13 @@
   },
   "79/78": {
    "box": 28,
-   "stem": "ทารกแรกเกิดมี periventricular calcification, sensorineural hearing loss และผื่น blueberry muffin ถามเชื้อก่อโรค",
+   "stem": "A newborn presents with periventricular intracranial calcifications, sensorineural hearing loss, and a “blueberry muffin” rash. Which pathogen is the most likely cause?",
    "options": {
     "A": "Cytomegalovirus",
     "B": "Rubella virus",
     "C": "Toxoplasma gondii",
     "D": "Treponema pallidum",
-    "E": "HSV"
+    "E": "Herpes simplex virus"
    },
    "answer": "A",
    "why": "Congenital CMV พบบ่อยสุด: periventricular calcification + SNHL + blueberry muffin + microcephaly + chorioretinitis\n✓ A: Cytomegalovirus\n✗ B: Rubella: PDA, cataract, SNHL (blueberry muffin ได้ แต่ไม่มี periventricular calcification)\n✗ C: Toxoplasma: calcification กระจาย (diffuse) + hydrocephalus\n✗ D: Syphilis: snuffles, rash ฝ่ามือฝ่าเท้า, Hutchinson teeth\n✗ E: HSV: vesicle, encephalitis",
@@ -3220,7 +3173,7 @@
   },
   "79/79": {
    "box": 35,
-   "stem": "ผู้ป่วยปวดศีรษะเป็น ๆ หาย ๆ มา 1 ปี ปวดข้างเดียวบริเวณ orbit-temporal-occipital บางครั้งเป็นสองข้าง ครั้งละ 5-8 ชม. เดือนละ 1-2 ครั้ง ถามยาที่เหมาะสมสำหรับบรรเทาอาการตอนปวด",
+   "stem": "A patient has experienced intermittent headaches for 1 year, characterized by unilateral orbital-temporal-occipital pain that sometimes becomes bilateral. Each episode lasts 5–8 hours and occurs 1–2 times per month. Which medication is most appropriate for relieving an acute attack?",
    "options": {
     "A": "Beta blocker",
     "B": "Tricyclic antidepressant",
@@ -3234,13 +3187,13 @@
   },
   "79/80": {
    "box": 31,
-   "stem": "หญิงอายุ 32 ปีอารมณ์เศร้า 3 เดือน อ่อนเพลีย หมดความสุขในสิ่งที่เคยชอบ นอนไม่หลับ เบื่ออาหาร ผลตรวจปกติ แม่เป็น MDD ถามการเปลี่ยนแปลงทางเคมีประสาท",
+   "stem": "A 32-year-old woman presented with a 3-month history of low mood, fatigue, loss of joy doing previously enjoyable activities, difficulty sleeping, decreased appetite, physical examination is normal, laboratory including thyroid and CBC are normal, her mother has a history of major depressive disorder. What is neurochemical change in the patient?",
    "options": {
-    "A": "GABA inhibitory function เสีย",
-    "B": "serotonin และ norepinephrine ต่ำใน prefrontal cortex",
-    "C": "dopamine มากเกินใน mesolimbic",
-    "D": "acetylcholine เพิ่มใน basal forebrain",
-    "E": "dopamine เพิ่มใน mesocortical"
+    "A": "Loss of GABA inhibitory function",
+    "B": "Low serotonin and norepinephrine in prefrontal cortex",
+    "C": "Excessive Dopamine in mesolimbic pathway",
+    "D": "Enhance acetylcholine function in basal forebrain",
+    "E": "Increased dopamine activity in the mesocortical pathway"
    },
    "answer": "B",
    "why": "Monoamine hypothesis ของ MDD: serotonin + NE (และ DA) ลดลง → เหตุผลที่ใช้ SSRI/SNRI/TCA\n✗ A: GABA dysfunction เกี่ยวกับ anxiety มากกว่า\n✓ B: Serotonin + NE ต่ำใน prefrontal cortex\n✗ C: DA มากเกินใน mesolimbic = positive symptom ของ schizophrenia\n✗ D: ACh ลดลง (ไม่ใช่เพิ่ม) ใน Alzheimer\n✗ E: Mesocortical DA ลดลง (ไม่ใช่เพิ่ม) สัมพันธ์กับ negative symptom",
@@ -3248,13 +3201,13 @@
   },
   "79/81": {
    "box": 26,
-   "stem": "ผู้ป่วยปวดศีรษะ คอแข็ง CSF มี opening pressure สูง glucose ต่ำ protein สูง และ eosinophil 40% เพิ่งกินกุ้งหรือปลาน้ำจืดดิบ ถามการรักษาที่เหมาะสมที่สุด",
+   "stem": "A patient presents with headache and neck stiffness. CSF shows elevated opening pressure, low glucose, elevated protein, and 40% eosinophils. The patient recently consumed raw freshwater shrimp/fish. What is the most appropriate treatment?",
    "options": {
-    "A": "Corticosteroids",
-    "B": "Antifungal",
-    "C": "Anti-TB",
-    "D": "Supportive อย่างเดียว",
-    "E": "Broad-spectrum antibiotic"
+    "A": "Administration of corticosteroids",
+    "B": "Antifungal therapy",
+    "C": "Anti-tuberculosis therapy",
+    "D": "Supportive and symptomatic treatment only",
+    "E": "Broad-spectrum antibacterial therapy"
    },
    "answer": "A",
    "why": "CSF eosinophil > 10% + กินกุ้ง/ปลาน้ำจืดดิบ = eosinophilic meningitis (Angiostrongylus หรือ Gnathostoma)\n✓ A: Corticosteroid ลดการอักเสบ + เจาะหลังระบายน้ำ (ยาฆ่าพยาธิอาจทำให้อักเสบมากขึ้น)\n✗ B: Antifungal ไม่ตรงสาเหตุ\n✗ C: Anti-TB ไม่ตรงสาเหตุ\n✗ D: Supportive อย่างเดียว: steroid ช่วยลดอาการปวดได้ชัด\n✗ E: Antibiotic ไม่ตรงสาเหตุ",
@@ -3262,13 +3215,13 @@
   },
   "79/82": {
    "box": 30,
-   "stem": "ผู้ป่วย schizophrenia ได้ risperidone แล้วหน้าเฉย (masked face) และสั่นขณะพัก ถาม management ที่เหมาะสม",
+   "stem": "A patient with schizophrenia is treated with risperidone and develops masked facies and resting tremor. What is the most appropriate management?",
    "options": {
-    "A": "เปลี่ยนเป็น fluoxetine",
-    "B": "ใช้ risperidone ต่อแล้วเพิ่ม haloperidol",
-    "C": "ใช้ risperidone ต่อแล้วเพิ่ม benztropine",
-    "D": "เปลี่ยนเป็น clozapine",
-    "E": "เพิ่มขนาด risperidone"
+    "A": "Switch to fluoxetine",
+    "B": "Continue risperidone and add haloperidol",
+    "C": "Continue risperidone and add benztropine",
+    "D": "Switch to clozapine",
+    "E": "Increase the dose of risperidone"
    },
    "answer": "C",
    "why": "Masked face + resting tremor = drug-induced parkinsonism (บล็อก D2 ใน nigrostriatal → ACh เด่นเกินใน striatum)\n✗ A: Fluoxetine ไม่ใช่ antipsychotic\n✗ B: เพิ่ม haloperidol ทำให้ EPS แย่ลง\n✓ C: เพิ่ม anticholinergic (benztropine) คืนสมดุล DA–ACh โดยยังคุมโรคจิตได้\n✗ D: Clozapine สงวนไว้สำหรับ treatment-resistant (เสี่ยง agranulocytosis)\n✗ E: เพิ่มขนาด risperidone ทำให้ EPS แย่ลง",
@@ -3276,13 +3229,13 @@
   },
   "79/83": {
    "box": 39,
-   "stem": "หญิงอายุ 80 ปีสับสนและความจำระยะสั้นแย่ลงใน 2 สัปดาห์ ได้ first-generation antihistamine อยู่ ตรวจระบบประสาทไม่มี focal deficit ถาม management ที่เหมาะสม",
+   "stem": "An 80-year-old woman develops confusion and short-term memory impairment over the past 2 weeks. She has been taking first-generation antihistamine. Neurological examination shows no focal deficits. What is the most appropriate management?",
    "options": {
-    "A": "หยุดยาที่เป็นสาเหตุ",
-    "B": "MRI สมองทันที",
-    "C": "เริ่ม antipsychotic",
-    "D": "ส่ง neuropsychological testing",
-    "E": "เริ่ม cholinesterase inhibitor"
+    "A": "Discontinue the offending medication",
+    "B": "Perform brain MRI immediately",
+    "C": "Start an antipsychotic",
+    "D": "Refer for neuropsychological testing",
+    "E": "Start a cholinesterase inhibitor"
    },
    "answer": "A",
    "why": "First-generation antihistamine ผ่าน BBB + anticholinergic สูง → delirium/cognitive impairment ในผู้สูงอายุ (Beers criteria)\nอาการเร็วภายในสัปดาห์ ไม่มี focal sign → นึกถึงยา\n✓ A: หยุดยาที่เป็นสาเหตุ\n✗ B: MRI ไม่จำเป็นเมื่อไม่มี focal deficit\n✗ C: Antipsychotic ไม่ใช่ขั้นแรก ต้องแก้สาเหตุก่อน\n✗ D: Neuropsych testing ทำเมื่อสงสัย dementia ไม่ใช่ตอนมีสาเหตุจากยา\n✗ E: Cholinesterase inhibitor ใช้ใน Alzheimer ซึ่งค่อย ๆ เป็นหลายปี",
@@ -3290,13 +3243,13 @@
   },
   "79/84": {
    "box": 17,
-   "stem": "ตรวจหูด้วย otoscope ปกติ Weber lateralize ไปหูขวา Rinne หูซ้าย AC > BC หูขวา BC > AC ถามการวินิจฉัย",
+   "stem": "A patient undergoes a normal otoscopic examination. The Weber test lateralizes to the right ear. The Rinne test shows AC > BC in the left ear and BC > AC in the right ear. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Right conductive hearing loss",
     "B": "Right sensorineural hearing loss",
     "C": "Left conductive hearing loss",
     "D": "Right mixed hearing loss",
-    "E": "Bilateral SNHL"
+    "E": "Bilateral sensorineural hearing loss"
    },
    "answer": "A",
    "why": "Rinne ขวา BC > AC = conductive ขวา; Weber ไปข้าง conductive loss สอดคล้องกัน\n✓ A: Right conductive hearing loss\n✗ B: Right SNHL: Weber ไปซ้าย และ Rinne ยัง AC > BC\n✗ C: Left conductive: Rinne ซ้ายปกติ\n✗ D: Mixed: ไม่มีข้อมูลบ่งว่ามี SNHL ร่วม\n✗ E: Bilateral SNHL: Rinne ปกติทั้งสองข้าง",
@@ -3304,13 +3257,13 @@
   },
   "79/85": {
    "box": 25,
-   "stem": "หญิงอายุ 32 ปีมี optic neuritis รุนแรงเป็นซ้ำจนตามัว และ longitudinally extensive transverse myelitis หลาย segment MRI สมองค่อนข้างปกติ ถามการตรวจที่สนับสนุนการวินิจฉัย",
+   "stem": "A 32-year-old woman presents with recurrent episodes of severe optic neuritis causing visual loss and longitudinally extensive transverse myelitis involving multiple spinal cord segments. Brain MRI is relatively unremarkable. Which of the following tests is most appropriate to support the diagnosis?",
    "options": {
-    "A": "Anti-MOG antibody",
-    "B": "Anti-AQP4 antibody",
+    "A": "Anti-myelin oligodendrocyte glycoprotein (MOG) antibody",
+    "B": "Anti-aquaporin-4 (AQP4) antibody",
     "C": "Anti-NMDA receptor antibody",
-    "D": "Anti-AChR antibody",
-    "E": "Anti-VGCC antibody"
+    "D": "Anti-acetylcholine receptor antibody",
+    "E": "Anti-voltage-gated calcium channel antibody"
    },
    "answer": "B",
    "why": "Optic neuritis รุนแรง + LETM (≥3 segment) + MRI สมองไม่มี lesion แบบ MS = NMOSD\n✗ A: Anti-MOG ให้ภาพคล้ายกันแต่เป็นอีกโรค (MOGAD) AQP4 เป็น marker คลาสสิก\n✓ B: Anti-AQP4 antibody (จำเพาะสูง)\n✗ C: Anti-NMDA = autoimmune encephalitis\n✗ D: Anti-AChR = MG\n✗ E: Anti-VGCC = Lambert-Eaton",
@@ -3318,13 +3271,13 @@
   },
   "79/86": {
    "box": 18,
-   "stem": "ผู้ป่วยมี infarction ที่ prefrontal cortex และ parietal association cortex ถามความพิการที่น่าจะเกิด",
+   "stem": "A patient develops an infarction involving the prefrontal cortex and parietal association cortex. Which of the following disabilities is most likely to occur?",
    "options": {
-    "A": "แปรงฟันไม่ได้เพราะกล้ามเนื้ออ่อนแรง",
-    "B": "ไม่เข้าใจภาษาพูด",
-    "C": "จำหน้าคนคุ้นเคยไม่ได้",
-    "D": "ใช้ค้อนไม่ได้ทั้งที่กำลังกล้ามเนื้อปกติ",
-    "E": "เคลื่อนไหวไม่ประสานจาก cerebellum"
+    "A": "Inability to brush the teeth because of muscle weakness",
+    "B": "Inability to understand spoken language",
+    "C": "Inability to recognize familiar faces",
+    "D": "Inability to using a hammer despite having adequate muscle strength",
+    "E": "Inability to coordinate movements due to cerebellar dysfunction"
    },
    "answer": "D",
    "why": "Praxis (วางแผนการเคลื่อนไหวที่เรียนรู้มา) อาศัย parietal association cortex + premotor/prefrontal\n✗ A: อ่อนแรง มาจาก primary motor cortex\n✗ B: ไม่เข้าใจภาษา = Wernicke area\n✗ C: จำหน้าไม่ได้ (prosopagnosia) = fusiform gyrus\n✓ D: Ideomotor apraxia: ใช้เครื่องมือไม่ได้ทั้งที่กำลังปกติ\n✗ E: Incoordination มาจาก cerebellum ไม่ใช่ cortex ที่ infarct",
@@ -3332,10 +3285,10 @@
   },
   "79/87": {
    "box": 12,
-   "stem": "ผู้ป่วยมี tinnitus เสียการทรงตัว และ SNHL สงสัย lesion ที่ช่องซึ่งมี vestibulocochlear nerve วิ่งผ่าน ถามช่องใด",
+   "stem": "A patient presents with tinnitus, imbalance, and sensorineural hearing loss. A lesion is suspected to involve the space containing the vestibulocochlear nerve. Which of the following spaces is most likely affected?",
    "options": {
     "A": "Cisterna ambiens",
-    "B": "Interpeduncular cistern",
+    "B": "Cisterna interpeduncularis",
     "C": "Cerebellopontine angle",
     "D": "Cisterna magna",
     "E": "Quadrigeminal cistern"
@@ -3346,13 +3299,13 @@
   },
   "79/88": {
    "box": 16,
-   "stem": "แสงสว่างเข้าตา ถามเหตุการณ์แรกของ phototransduction",
+   "stem": "A person is exposed to bright light entering the eye. Which of the following events occurs first in the phototransduction pathway?",
    "options": {
-    "A": "Rhodopsin ถูกกระตุ้น",
-    "B": "เปลี่ยน GTP เป็น cGMP",
-    "C": "Na channel เปิด",
-    "D": "glutamate หลั่งเพิ่ม",
-    "E": "guanylyl cyclase ถูกกระตุ้น"
+    "A": "Activation of rhodopsin",
+    "B": "Conversion of GTP to cGMP",
+    "C": "Opening of Na⁺ channels",
+    "D": "Increased release of glutamate",
+    "E": "Activation of guanylyl cyclase"
    },
    "answer": "A",
    "why": "โฟตอน → 11-cis-retinal เป็น all-trans → rhodopsin ถูกกระตุ้น (ขั้นแรก) → transducin → PDE ย่อย cGMP\n✓ A: Rhodopsin ถูกกระตุ้น\n✗ B: PDE ย่อย cGMP เป็น GMP; ไม่ใช่สร้าง cGMP จาก GTP\n✗ C: cGMP ลด → Na channel ปิด (ไม่ใช่เปิด) → hyperpolarize\n✗ D: Glutamate หลั่งลดลง ไม่ใช่เพิ่ม\n✗ E: Guanylyl cyclase ทำงานในขั้นฟื้นตัวหลังแสง",
@@ -3360,7 +3313,7 @@
   },
   "79/89": {
    "box": 14,
-   "stem": "ผู้ป่วยหลับตาซ้ายไม่สนิท และมุมปากกับริมฝีปากซ้ายอ่อนแรง ถามโครงสร้างที่น่าจะผิดปกติ",
+   "stem": "A patient is unable to close the left eye and has weakness of the left side of the mouth and lips. Which of the following structures is most likely affected?",
    "options": {
     "A": "Left facial nerve",
     "B": "Right facial nerve",
@@ -3374,13 +3327,13 @@
   },
   "79/90": {
    "box": 20,
-   "stem": "ผู้ป่วยอายุ 72 ปีความจำแย่ลงเรื่อย ๆ ไม่มีประวัติครอบครัว early-onset dementia ส่งตรวจพันธุกรรมเพื่อประเมินความเสี่ยงของ sporadic Alzheimer ถามปัจจัยที่สัมพันธ์มากที่สุด",
+   "stem": "A 72-year-old patient develops progressive memory impairment and cognitive decline without a significant family history of early-onset dementia. Genetic testing is performed to assess susceptibility to sporadic Alzheimer disease. Which genetic factor is most strongly associated with an increased risk?",
    "options": {
     "A": "APOE ε4 allele",
-    "B": "MAPT mutation",
-    "C": "TRAM1 mutation",
-    "D": "SORL1 variant",
-    "E": "PSEN1 หรือ PSEN2 mutation"
+    "B": "MAPT gene mutation",
+    "C": "TRAM1 gene mutation",
+    "D": "SORL1 gene variant",
+    "E": "PSEN1 or PSEN2 mutation"
    },
    "answer": "A",
    "why": "APOE ε4 = genetic risk แรงสุดของ late-onset sporadic AD (1 allele ~3 เท่า, 2 allele ~12 เท่า) กำจัด Aβ ได้ไม่ดี\n✓ A: APOE ε4 allele\n✗ B: MAPT สัมพันธ์กับ frontotemporal dementia\n✗ C: TRAM1 ไม่ใช่ยีนเสี่ยงของ AD\n✗ D: SORL1 เป็น risk เล็กน้อย\n✗ E: PSEN1/PSEN2 (และ APP) = early-onset familial AD (autosomal dominant)",
@@ -3388,13 +3341,13 @@
   },
   "79/91": {
    "box": 20,
-   "stem": "ผู้ป่วยอายุ 72 ปีความจำและ cognition เสื่อมลงเรื่อย ๆ ถามสิ่งที่เป็นลักษณะเฉพาะของ Alzheimer และตรวจเห็นได้ด้วย brain imaging พิเศษ",
+   "stem": "A 72-year-old patient presents with progressive memory impairment and cognitive decline. Which of the following findings is most characteristic of Alzheimer disease and can be detected using specialized brain imaging?",
    "options": {
-    "A": "lateral ventricle โตอย่างเดียว",
-    "B": "cerebral perfusion เพิ่ม",
-    "C": "dopamine uptake ใน basal ganglia เพิ่ม",
-    "D": "Amyloid-beta plaque",
-    "E": "glucose metabolism ที่ temporoparietal เพิ่ม"
+    "A": "Isolated enlargement of the lateral ventricles",
+    "B": "Increased cerebral perfusion",
+    "C": "Increased dopamine uptake in the basal ganglia",
+    "D": "Amyloid-β plaques",
+    "E": "Increased glucose metabolism in the temporoparietal cortex"
    },
    "answer": "D",
    "why": "Amyloid PET ใช้ tracer จับ Aβ plaque ซึ่งเป็นพยาธิสภาพหลักของ AD\n✗ A: Ventricle โตอย่างเดียว ไม่จำเพาะ (พบใน atrophy ทุกแบบ, NPH)\n✗ B: Perfusion ใน AD ลดลง ไม่ใช่เพิ่ม\n✗ C: DaT scan ใช้ใน Parkinson/DLB ซึ่ง dopamine uptake ลดลง\n✓ D: Amyloid-beta plaque\n✗ E: FDG-PET ใน AD = temporoparietal hypometabolism (ลดลง)",
@@ -3402,7 +3355,7 @@
   },
   "79/92": {
    "box": 32,
-   "stem": "ผู้ป่วยได้ benzodiazepine รักษานอนไม่หลับ ตื่นเช้ายังง่วงและมึน ถามยาที่น่าจะทำให้เกิดผลค้างวันรุ่งขึ้น",
+   "stem": "A patient is treated for insomnia with a benzodiazepine. After waking the next morning, the patient continues to feel sleepy and dizzy. Which of the following drugs is most likely responsible for this prolonged next-day effect?",
    "options": {
     "A": "Alprazolam",
     "B": "Lorazepam",
@@ -3416,13 +3369,13 @@
   },
   "79/93": {
    "box": 39,
-   "stem": "ผู้ป่วยเมาสุราเฉียบพลันถูกนำส่งห้องฉุกเฉิน กระวนกระวายรุนแรง ตะโกนและก้าวร้าวกับเจ้าหน้าที่ ถาม management แรกที่เหมาะสม",
+   "stem": "A patient is brought to the emergency department with acute alcohol intoxication and severe agitation, shouting and behaving aggressively toward staff. What is the most appropriate initial management?",
    "options": {
-    "A": "ให้ haloperidol ทันที",
-    "B": "Verbal de-escalation และให้ความมั่นใจ ผูกมัดเมื่อจำเป็นเพื่อความปลอดภัย",
-    "C": "ให้ carbamazepine",
-    "D": "ย้ายเข้า ICU และใส่ท่อช่วยหายใจ",
-    "E": "ให้ disulfiram"
+    "A": "Administer haloperidol immediately",
+    "B": "Verbal de-escalation and reassurance, with physical restraint if necessary for safety",
+    "C": "Administer carbamazepine",
+    "D": "Transfer immediately to the ICU and intubate",
+    "E": "Administer disulfiram"
    },
    "answer": "B",
    "why": "จัดการ agitation: เริ่มจากวิธีที่รุกล้ำน้อยที่สุด\nAlcohol intoxication + ยากดประสาท → เสริมฤทธิ์กดการหายใจ\n✗ A: Haloperidol ทันที ไม่ควรเป็นอันดับแรก\n✓ B: Verbal de-escalation + ลดสิ่งกระตุ้น ผูกมัดเฉพาะเมื่อจำเป็นต่อความปลอดภัย\n✗ C: Carbamazepine ไม่ใช้จัดการ agitation เฉียบพลัน\n✗ D: ใส่ท่อช่วยหายใจไม่มีข้อบ่งชี้\n✗ E: Disulfiram ใช้ป้องกันการกลับไปดื่มในระยะยาว",
@@ -3430,13 +3383,13 @@
   },
   "79/94": {
    "box": 21,
-   "stem": "ผู้ป่วยอุบัติเหตุจราจรมีการบาดเจ็บที่ hypothalamus ถามว่า hormone ใดเกี่ยวข้องโดยตรงกับการกักเก็บน้ำ",
+   "stem": "A patient is involved in a motor vehicle accident and sustains an injury involving the hypothalamus. Which hormone is most directly associated with water retention?",
    "options": {
     "A": "Cortisol",
     "B": "Antidiuretic hormone",
     "C": "Renin",
     "D": "Aldosterone",
-    "E": "ANP"
+    "E": "Atrial natriuretic peptide"
    },
    "answer": "B",
    "why": "ADH สร้างที่ supraoptic + paraventricular nucleus → เก็บที่ posterior pituitary\nจับ V2 ที่ collecting duct → ใส่ aquaporin-2 ดูดน้ำกลับ; hypothalamus เสีย → central DI\n✗ A: Cortisol ไม่ได้คุมการดูดน้ำโดยตรง\n✓ B: Antidiuretic hormone\n✗ C: Renin มาจากไต\n✗ D: Aldosterone (adrenal) กักเก็บ Na เป็นหลัก น้ำตามไป\n✗ E: ANP ขับ Na และน้ำ",
@@ -3444,7 +3397,7 @@
   },
   "79/97": {
    "box": 28,
-   "stem": "ผู้ป่วยมีผื่นด่างขาวร่วมกับการสูญเสียความรู้สึก ตรวจผิวหนังพบ acid-fast bacilli จำนวนน้อย ถามเชื้อก่อโรค",
+   "stem": "A patient presents with a hypopigmented skin patch associated with loss of sensation. Skin examination shows a small number of acid-fast bacilli (AFB). Which of the following organisms is the most likely cause?",
    "options": {
     "A": "Mycobacterium tuberculosis",
     "B": "Mycobacterium leprae",
@@ -3458,13 +3411,13 @@
   },
   "79/100": {
    "box": 27,
-   "stem": "นักศึกษาอายุ 19 ปีมีแผลเริม (cold sore) ที่ริมฝีปาก เป็นซ้ำทุกไม่กี่เดือนโดยเฉพาะเมื่อเครียดหรือโดนแดด ถามพยาธิกำเนิดของการเป็นซ้ำ",
+   "stem": "A 19 year-old student complained of a \" cold sore \" at the lip which recur every few months especially during stress or after sun exposure. What is pathophysiology of recurrent infection?",
    "options": {
-    "A": "humoral immunity บกพร่องให้ไวรัสอยู่ในเลือดปริมาณสูง",
-    "B": "ติดเชื้อสายพันธุ์ใหม่จากภายนอก",
-    "C": "การติดเชื้อครั้งแรกไม่เคยหาย ยังปล่อยไวรัสจากแผลเดิม",
-    "D": "ไวรัสแฝงตัวแบบไม่แบ่งตัวใน sensory nerve ganglion แล้ว reactivate เป็นระยะ",
-    "E": "ไวรัสอยู่แบบเรื้อรังใน epithelial cell ที่ริมฝีปาก"
+    "A": "Defect of humoral immunity allow virus to persist with high titer in bloodstream",
+    "B": "Reinfection with new exogenous strain of virus",
+    "C": "Initial infection never fully clear, virus continue shedding from previous lesion",
+    "D": "Virus establish latent, non-duplicate state in sensory nerve ganglion, periodically reactivation",
+    "E": "Virus establish chronic, low reproducing state in epithelial cell in lip, periodically amplify"
    },
    "answer": "D",
    "why": "HSV-1 → retrograde axonal transport ไปแฝงที่ trigeminal ganglion (episome, LAT) ไม่สร้างไวรัส\nสิ่งกระตุ้น (เครียด UV ไข้) → reactivate → anterograde กลับมาผิวเดิม → แผลซ้ำ\n✗ A: ไม่ใช่ viremia เรื้อรังจาก humoral บกพร่อง\n✗ B: ไม่ใช่ติดเชื้อสายพันธุ์ใหม่\n✗ C: การติดเชื้อครั้งแรกหายแล้ว แผลใหม่มาจาก reactivation\n✓ D: แฝงใน sensory ganglion แล้ว reactivate เป็นระยะ\n✗ E: ไวรัสไม่ได้แฝงใน epithelial cell",
@@ -3472,7 +3425,7 @@
   },
   "79/106": {
    "box": 2,
-   "stem": "ผู้ป่วยดื่มเหล้าแล้วหลับโดยพาดแขนไว้บนพนักเก้าอี้ ตื่นมาชาที่หลังแขนท่อนปลายและหลังมือ ถามว่า function ใดน่าจะเสีย",
+   "stem": "A patient drinks alcohol at a party and falls asleep with his arm resting over the back of a chair. He develops numbness over the posterior forearm and dorsum of the hand. Which function is most likely impaired?",
    "options": {
     "A": "Thumb opposition",
     "B": "Finger flexion",
@@ -3486,7 +3439,7 @@
   },
   "79/109": {
    "box": 2,
-   "stem": "เด็กตกต้นไม้ใช้มือยันพื้นขณะเหยียดศอก X-ray พบ supracondylar fracture ของ humerus ขวา ถามความผิดปกติทางระบบประสาทที่อาจเกิด",
+   "stem": "A child falls from a tree onto an outstretched hand with the elbow extended. X-ray shows a supracondylar fracture of the right humerus. Which neurological abnormality may occur?",
    "options": {
     "A": "Wrist drop",
     "B": "Loss of thumb opposition",
@@ -3500,13 +3453,13 @@
   },
   "79/112": {
    "box": 3,
-   "stem": "ชายอายุ 22 ปีถูกกระแทกที่ด้านข้างเข่าขณะเตะฟุตบอล มีชาที่หลังเท้า และ dorsiflexion อ่อนแรง ถามความผิดปกติที่น่าจะพบ",
+   "stem": "A 22-year-old man sustains a direct blow to the lateral aspect of his knee while playing soccer. He develops numbness over the dorsum of the foot. Examination shows weakness in ankle dorsiflexion. Which of the following abnormalities is most likely?",
    "options": {
     "A": "Foot drop",
-    "B": "Plantarflex ข้อเท้าไม่ได้",
-    "C": "กางสะโพกไม่ได้",
-    "D": "เหยียดเข่าไม่ได้",
-    "E": "งอนิ้วเท้าไม่ได้"
+    "B": "Inability to plantarflex the ankle",
+    "C": "Inability to abduct the hip",
+    "D": "Loss of knee extension",
+    "E": "Inability to flex the toes"
    },
    "answer": "A",
    "why": "Common peroneal n. อ้อม neck of fibula ใต้ผิวหนังด้านข้างเข่า บาดเจ็บง่าย\nDeep peroneal → tibialis anterior (dorsiflexion); superficial → ความรู้สึกหลังเท้า\n✓ A: Foot drop (steppage gait)\n✗ B: Plantarflexion = tibial n.\n✗ C: กางสะโพก = superior gluteal n.\n✗ D: เหยียดเข่า = femoral n.\n✗ E: งอนิ้วเท้า = tibial n.",
@@ -3514,7 +3467,7 @@
   },
   "79/115": {
    "box": 14,
-   "stem": "หญิงอายุ 45 ปีผ่าตัด total thyroidectomy ศัลยแพทย์ต้องระวังเส้นประสาทใกล้ต่อม thyroid เพื่อป้องกัน vocal cord ผิดปกติหลังผ่าตัด ถามเส้นประสาทใด",
+   "stem": "A 45-year-old woman undergoes a total thyroidectomy for a large multinodular goiter. During the operation, the surgeon carefully identifies and preserves the nerves located near the thyroid gland to prevent postoperative vocal cord dysfunction. Which of the following nerves is particularly important to avoid injury during thyroidectomy?",
    "options": {
     "A": "Hypoglossal nerve",
     "B": "Phrenic nerve",
@@ -3528,7 +3481,7 @@
   },
   "79/166": {
    "box": 33,
-   "stem": "ชายอายุ 28 ปีท้องเสียเฉียบพลันไม่มีเลือด ไม่มีไข้หรืออาการติดเชื้อรุกราน ต้องการรักษาตามอาการด้วย peripheral mu-opioid receptor agonist เพื่อลดการเคลื่อนไหวของลำไส้ ถามยาที่เหมาะสม",
+   "stem": "A 28-year-old man presents with acute, non-bloody diarrhea occurring several times per day. He has no fever, severe abdominal pain, or signs of invasive infection. Symptomatic treatment is planned with a peripheral μ-opioid receptor agonist to reduce intestinal motility. Which of the following is the most appropriate drug?",
    "options": {
     "A": "Racecadotril",
     "B": "Diphenoxylate",
@@ -3542,7 +3495,7 @@
   },
   "79/216": {
    "box": 34,
-   "stem": "หญิงตั้งครรภ์ 35 สัปดาห์มีความดันสูงมาก ปวดศีรษะ ปวดใต้ชายโครงขวา ตรวจพบ enzyme ตับสูงและเกล็ดเลือดต่ำ (HELLP syndrome) ถามยาที่ป้องกัน eclamptic seizure",
+   "stem": "A 32-year-old pregnant woman at 35 weeks' gestation presents with severe hypertension, headache, and right upper quadrant abdominal pain. Laboratory studies show elevated liver enzymes and thrombocytopenia, consistent with HELLP syndrome. Which medication should be administered to prevent the development of eclamptic seizures?",
    "options": {
     "A": "Labetalol",
     "B": "Nifedipine",
@@ -3556,12 +3509,12 @@
   },
   "79/236": {
    "box": 10,
-   "stem": "หญิงตั้งครรภ์ 30 สัปดาห์ตรวจพบทารกมี neural tube defect บริเวณ lumbosacral ถามว่า maternal serum marker ใดน่าจะสูง",
+   "stem": "A 28-year-old pregnant woman at 30 weeks' gestation undergoes fetal assessment and is found to have a lumbosacral neural tube defect. Which maternal serum marker is most likely to be elevated?",
    "options": {
     "A": "Inhibin A",
     "B": "Sphingomyelin",
     "C": "Alpha-fetoprotein",
-    "D": "beta-hCG",
+    "D": "β-hCG",
     "E": "Estriol"
    },
    "answer": "C",
@@ -3570,7 +3523,7 @@
   },
   "79/239": {
    "box": 12,
-   "stem": "ผู้ป่วยได้ยินลดลงเรื่อย ๆ และเดินเซข้างเดียวกัน ภาพถ่ายพบ lesion ที่ cerebellopontine angle กดโครงสร้างที่เกี่ยวกับ CN VII และ VIII ถามว่าบริเวณนี้มี CSF อยู่ใน cistern ใด",
+   "stem": "A patient presents with progressive hearing impairment and ipsilateral ataxia. Imaging demonstrates a lesion in the cerebellopontine angle that compresses structures related to cranial nerves VII and VIII. Which cistern contains cerebrospinal fluid in this region?",
    "options": {
     "A": "Cisterna magna",
     "B": "Interpeduncular cistern",
@@ -3584,12 +3537,12 @@
   },
   "79/240": {
    "box": 28,
-   "stem": "หญิงตั้งครรภ์ติดเชื้อ Zika ทารกแรกเกิดมี microcephaly รุนแรงและความผิดปกติทางระบบประสาท ถามภาวะแทรกซ้อนที่เป็นที่รู้จักของ congenital Zika infection",
+   "stem": "A pregnant woman is infected with Zika virus during pregnancy. Her newborn is found to have severe microcephaly and other neurologic abnormalities. Which of the following is a recognized complication of congenital Zika virus infection?",
    "options": {
-    "A": "Chorioretinitis และ intracranial calcification",
-    "B": "SNHL และ cataract",
-    "C": "Periventricular calcification และชัก",
-    "D": "Blueberry muffin และตับม้ามโต",
+    "A": "Chorioretinitis and intracranial calcifications",
+    "B": "Sensorineural hearing loss and cataracts",
+    "C": "Periventricular calcifications and seizures",
+    "D": "“Blueberry muffin” skin lesions and hepatosplenomegaly",
     "E": "Congenital microcephaly"
    },
    "answer": "E",
@@ -3598,12 +3551,12 @@
   },
   "79/241": {
    "box": 36,
-   "stem": "ชายอายุ 35 ปีตกใจจากแผ่นดินไหว ภายในไม่กี่วินาทีร่างกายเกิด fight-or-flight response ถามว่า hormone ใดหลั่งออกมาเป็นอันดับแรก",
+   "stem": "A 35-year-old man experiences a sudden earthquake and becomes acutely frightened. Within seconds, his body initiates the “fight-or-flight” response. Which hormone is released first in this situation?",
    "options": {
     "A": "ACTH",
     "B": "Cortisol",
     "C": "Epinephrine",
-    "D": "Growth hormone",
+    "D": "Growth hormone (GH)",
     "E": "Glucagon"
    },
    "answer": "C",
@@ -3612,7 +3565,7 @@
   },
   "79/242": {
    "box": 37,
-   "stem": "หญิงอายุ 42 ปีปัสสาวะบ่อยและกลั้นไม่อยู่ฉับพลันมาหลายเดือน ไม่มีปัสสาวะแสบ เลือดปน หรือไข้ urinalysis ปกติ ถามยาที่เหมาะสม",
+   "stem": "A 42-year-old woman presents with urinary urgency and increased urinary frequency for several months. She frequently experiences a sudden, difficult-to-control urge to void. She has no dysuria, hematuria, or fever, and urinalysis is normal. Which of the following is the most appropriate pharmacologic treatment?",
    "options": {
     "A": "Phenylephrine",
     "B": "Desmopressin",
@@ -3626,13 +3579,13 @@
   },
   "79/249": {
    "box": 21,
-   "stem": "ชายอายุ 24 ปีออกกำลังกายหนักกลางแจ้งในวันที่ร้อนชื้นหลายชั่วโมง แล้วสับสน อุณหภูมิกาย 41 องศา และยังสูงขึ้นแม้พยายามระบายความร้อน ถามพยาธิสรีรวิทยา",
+   "stem": "A 24-year-old man participates in strenuous outdoor exercise on a hot, humid day. After several hours, he becomes confused and develops a core body temperature of 41°C. His temperature continues to rise despite an increased effort to dissipate heat. Which of the following best explains the pathophysiology of his hyperthermia?",
    "options": {
-    "A": "PGE2 ยก hypothalamic set point",
-    "B": "IL-1 ทำให้ hypothalamus หดหลอดเลือด",
-    "C": "การระบายความร้อนล้มเหลว อุณหภูมิแกนกลางจึงสูงขึ้น",
-    "D": "TRH เพิ่ม metabolic rate",
-    "E": "bacterial endotoxin ยก set point"
+    "A": "Increased hypothalamic temperature set point caused by PGE₂",
+    "B": "Increased IL-1 production causing hypothalamic vasoconstriction",
+    "C": "Failure of heat dissipation resulting in a rise in core body temperature",
+    "D": "Increased hypothalamic TRH secretion causing increased metabolic rate",
+    "E": "Increased hypothalamic set point caused by bacterial endotoxin"
    },
    "answer": "C",
    "why": "Exertional heat stroke = hyperthermia ที่ set point ปกติ\nความร้อนเกินความสามารถระบาย (อากาศชื้น เหงื่อระเหยไม่ได้) → > 40°C + CNS dysfunction\n✗ A: PGE2 ยก set point = ไข้ ไม่ใช่ heat stroke\n✗ B: IL-1 เป็น pyrogen ของไข้\n✓ C: การระบายความร้อนล้มเหลว (ยาลดไข้ไม่ได้ผล ต้องทำให้เย็นจากภายนอก)\n✗ D: TRH ไม่ใช่กลไกของ heat stroke\n✗ E: Endotoxin ยก set point = ไข้",
@@ -3640,13 +3593,13 @@
   },
   "79/250": {
    "box": 21,
-   "stem": "หญิงอายุ 25 ปีมีไข้ 39 องศาระหว่างติดเชื้อแบคทีเรีย มีหนาวสั่นก่อนไข้ขึ้น ถามกลไกหลักของการเกิดไข้",
+   "stem": "A 25-year-old woman develops a temperature of 39°C during an acute bacterial infection. She experiences chills and shivering before her temperature rises. Which of the following mechanisms is primarily responsible for the development of fever?",
    "options": {
-    "A": "toxin กระตุ้นต่อมเหงื่อโดยตรง",
-    "B": "PGE2 ที่ hypothalamus เพิ่มขึ้น ทำให้ set point สูงขึ้น",
-    "C": "hypothalamus ควบคุมอุณหภูมิล้มเหลว",
-    "D": "สร้างความร้อนมากขึ้นโดย set point ไม่เปลี่ยน",
-    "E": "endotoxin กระตุ้น brown fat โดยตรง"
+    "A": "Direct stimulation of sweat glands by bacterial toxins",
+    "B": "Increased hypothalamic PGE₂ production causing an elevation of the temperature set point",
+    "C": "Failure of hypothalamic temperature regulation",
+    "D": "Increased heat production without a change in hypothalamic set point",
+    "E": "Direct activation of brown adipose tissue by bacterial endotoxin"
    },
    "answer": "B",
    "why": "LPS → macrophage ปล่อย IL-1, IL-6, TNF-α → OVLT → COX-2 สร้าง PGE2 → EP3 ใน preoptic hypothalamus ยก set point\nอุณหภูมิจริงต่ำกว่า set point ใหม่ → หดหลอดเลือดผิว + หนาวสั่น\n✗ A: Toxin ไม่ได้กระตุ้นต่อมเหงื่อโดยตรง\n✓ B: PGE2 เพิ่ม → set point สูงขึ้น\n✗ C: Hypothalamus ล้มเหลว = hyperthermia ไม่ใช่ไข้\n✗ D: สร้างความร้อนโดย set point ไม่เปลี่ยน = hyperthermia\n✗ E: Endotoxin ไม่ได้กระตุ้น brown fat โดยตรง",
@@ -3654,7 +3607,7 @@
   },
   "79/256": {
    "box": 21,
-   "stem": "ชายอายุ 30 ปีอุบัติเหตุจราจรบาดเจ็บที่ hypothalamus ถามว่า hormone ใดทำหน้าที่เพิ่มการดูดน้ำกลับที่ไตโดยตรง",
+   "stem": "A 30-year-old man is involved in a motor vehicle accident and sustains an injury involving the hypothalamus. After the injury, which hormone is most directly responsible for increasing renal water reabsorption?",
    "options": {
     "A": "Cortisol",
     "B": "ADH",
@@ -3668,7 +3621,7 @@
   },
   "79/257": {
    "box": 21,
-   "stem": "MRI พบ pituitary adenoma ซึ่งอาจรบกวนการส่ง hormone จาก hypothalamus ผ่าน hypothalamic-hypophyseal portal system ถามว่า hormone ใดปกติไปถึง anterior pituitary ทาง portal circulation",
+   "stem": "MRI of a 50-year-old woman reveals a pituitary adenoma. The tumor may interfere with the delivery of hypothalamic hormones through the hypothalamic-hypophyseal portal system. Which of the following hormones normally reaches the anterior pituitary through this portal circulation?",
    "options": {
     "A": "Oxytocin",
     "B": "ADH",
@@ -3682,11 +3635,11 @@
   },
   "79/262": {
    "box": 16,
-   "stem": "หญิงอายุ 35 ปีพบก้อนที่ pituitary โดยบังเอิญจาก MRI ถามว่าในบรรดา pituitary adenoma ชนิดใดพบบ่อยที่สุด",
+   "stem": "A 35-year-old woman is evaluated for a pituitary mass discovered incidentally on MRI. Among pituitary adenomas, which is the most common type?",
    "options": {
     "A": "ACTH-secreting adenoma",
     "B": "Nonfunctioning adenoma",
-    "C": "GH-secreting adenoma",
+    "C": "Growth hormone-secreting adenoma",
     "D": "Prolactinoma",
     "E": "TSH-secreting adenoma"
    },

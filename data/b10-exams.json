@@ -2,7 +2,7 @@
  "exams": {
   "74.1/6": {
    "box": 21,
-   "stem": "ข้อใดไม่ได้มีส่วนเกี่ยวข้องกับระบบ renin–angiotensin–aldosterone (RAAS)",
+   "stem": "ข้อใดไม่เกี่ยวกับ RAAS",
    "options": {
     "A": "Liver",
     "B": "Zona fasciculata"
@@ -13,11 +13,11 @@
   },
   "74.1/22": {
    "box": 24,
-   "stem": "ข้อใดไม่ใช่ปัจจัยเสี่ยงของเบาหวานชนิดที่ 2",
+   "stem": "ข้อใดไม่ใช่ Risk Factor ของ DM Type 2",
    "options": {
-    "A": "High cholesterol",
+    "A": "High Cholesterol",
     "B": "Gestational DM",
-    "C": "Family history of type 1 DM"
+    "C": "Family history of Type 1 DM"
    },
    "answer": "C",
    "why": "ปัจจัยเสี่ยงของเบาหวานชนิดที่ 2 ได้แก่ ไขมันสูง ประวัติ GDM และประวัติญาติสายตรงเป็น T2DM\n✗ A: ภาวะไขมันในเลือดสูงเป็นส่วนหนึ่งของ metabolic syndrome และเป็นปัจจัยเสี่ยง T2DM\n✗ B: ประวัติเบาหวานขณะตั้งครรภ์เพิ่มความเสี่ยงการเกิด T2DM ในอนาคตอย่างชัดเจน\n✓ C: T1DM เป็นโรค autoimmune คนละกลไก ประวัติครอบครัวที่เป็นปัจจัยเสี่ยงคือ T2DM",
@@ -25,10 +25,10 @@
   },
   "74.1/27": {
    "box": 14,
-   "stem": "รูปเด็กขาโก่ง ถามว่าขาดวิตามินใด",
+   "stem": "ให้รูปเด็กขาโก่ง ถามว่าขาดวิตามินอะไร",
    "options": {
-    "A": "Vitamin A",
-    "B": "Vitamin D"
+    "A": "A",
+    "B": "D"
    },
    "answer": "B",
    "why": "เด็กขาโก่ง (bowed legs) เป็นลักษณะเด่นของ rickets จากการขาดวิตามินดี\n✗ A: ขาดแล้วทำให้ตาบอดกลางคืน ตาแห้ง (xerophthalmia) ไม่ทำให้กระดูกผิดรูป\n✓ B: ขาดแล้วทำให้ mineralization ของ growth plate บกพร่อง เกิดกระดูกอ่อนและขาโก่ง",
@@ -37,7 +37,7 @@
   },
   "74.1/31": {
    "box": 26,
-   "stem": "ผู้ป่วยเบาหวานกินยาชนิดหนึ่งแล้วเกิดการติดเชื้อทางเดินปัสสาวะซ้ำ ๆ ยาที่น่าจะเป็นสาเหตุคือข้อใด",
+   "stem": "กินยาอะไรแล้วพบ recurrent UTI",
    "options": {
     "A": "SGLT2 inhibitor",
     "B": "Metformin",
@@ -52,13 +52,13 @@
   },
   "74.1/33": {
    "box": 28,
-   "stem": "ผู้ป่วย Zollinger–Ellison syndrome จะพบการเพิ่มจำนวน (hyperplasia) ของเซลล์ใดในกระเพาะ",
+   "stem": "คนไข้ Zollinger Ellison จะพบ hyperplasia ของอะไร",
    "options": {
-    "A": "Chief cell",
-    "B": "Parietal cell",
-    "C": "Surface mucous cell",
-    "D": "Mucous neck cell",
-    "E": "Enterochromaffin cell"
+    "A": "chief cell",
+    "B": "parietal cell",
+    "C": "mucus something cell",
+    "D": "something mucus cell",
+    "E": "entero chromaffin cell"
    },
    "answer": "B",
    "why": "Zollinger–Ellison syndrome มี gastrin สูงตลอดเวลา ออกฤทธิ์ trophic effect กระตุ้น parietal cell\n✗ A: สร้าง pepsinogen ไม่ใช่เป้าหมายหลักของ trophic effect จาก gastrin\n✓ B: ถูก gastrin กระตุ้นให้เพิ่มจำนวน (hyperplasia) และหลั่งกรดมากจนเกิด rugal fold หนาและแผลหลายตำแหน่ง\n✗ C: สร้างเมือกและ bicarbonate ป้องกันกรด ไม่ได้เกิด hyperplasia เด่นจาก gastrin\n✗ D: สร้างเมือกบริเวณคอต่อม ไม่ใช่เซลล์เป้าหมายหลักของ gastrin\n✗ E: กระตุ้นให้หลั่ง histamine ได้บ้าง แต่เซลล์ที่เพิ่มจำนวนเด่นและหลั่งกรดโดยตรงคือ parietal cell",
@@ -67,13 +67,13 @@
   },
   "74.1/39": {
    "box": 29,
-   "stem": "ฮอร์โมนใดทำหน้าที่เพิ่มความอยากอาหาร",
+   "stem": "hormone responsible for increase appetite",
    "options": {
-    "A": "Ghrelin",
-    "B": "Insulin",
-    "C": "Leptin",
-    "D": "Catecholamine",
-    "E": "Cortisol"
+    "A": "ghrelin",
+    "B": "insulin",
+    "C": "leptin",
+    "D": "catecholamine",
+    "E": "cortisol"
    },
    "answer": "A",
    "why": "ฮอร์โมนหลักที่กระตุ้นความอยากอาหารคือ ghrelin ซึ่งหลั่งจากกระเพาะช่วงท้องว่าง\n✓ A: หลั่งจากกระเพาะเมื่อท้องว่าง กระตุ้น NPY/AgRP ใน arcuate nucleus ทำให้รู้สึกหิว\n✗ B: ส่งสัญญาณอิ่มที่ hypothalamus ช่วยยับยั้งความอยากอาหาร\n✗ C: หลั่งจากเนื้อเยื่อไขมัน ส่งสัญญาณอิ่มและลดความอยากอาหาร\n✗ D: ออกฤทธิ์ยับยั้งความอยากอาหารและกระตุ้นการสลายพลังงาน\n✗ E: เพิ่มความอยากอาหารได้บ้างในภาวะเครียดเรื้อรัง แต่ไม่ใช่ฮอร์โมนหลักของความหิว",
@@ -81,13 +81,13 @@
   },
   "74.1/50": {
    "box": 18,
-   "stem": "การกระตุ้นต่อม adrenal (medulla) ให้ผลเทียบเท่ากับการทำงานของส่วนใด",
+   "stem": "การกระตุ้น adrenal gland ออกฤทธิ์เหมือนกับอะไร",
    "options": {
-    "A": "Presynaptic (preganglionic) sympathetic",
-    "B": "Postsynaptic (postganglionic) sympathetic",
-    "C": "Presynaptic parasympathetic",
-    "D": "Postsynaptic parasympathetic",
-    "E": "Target organ activation of parasympathetic"
+    "A": "presynaptic of sympathetic",
+    "B": "postsynaptic of sympathetic",
+    "C": "presynaptic of parasympathetic",
+    "D": "post synaptic of parasympathetic",
+    "E": "target organ activation of parasympathetic"
    },
    "answer": "B",
    "why": "Chromaffin cell ใน adrenal medulla เปรียบเสมือน postganglionic sympathetic neuron ที่ไม่มี axon\n✗ A: เป็นใยประสาทที่วิ่งมาหลั่ง ACh กระตุ้น adrenal medulla ไม่ใช่ตัวต่อมเอง\n✓ B: รับ ACh ผ่าน nicotinic receptor แล้วหลั่ง epinephrine/norepinephrine เข้ากระแสเลือดโดยตรง\n✗ C: เป็นใยประสาทพาราซิมพาเทติก ไม่เกี่ยวข้องกับการทำงานของ adrenal medulla\n✗ D: เป็นเซลล์ประสาทพาราซิมพาเทติก ไม่ได้หลั่ง catecholamine\n✗ E: ผลของ adrenal medulla เป็น sympathetic ไม่ใช่ parasympathetic",
@@ -95,10 +95,10 @@
   },
   "74.1/70": {
    "box": 24,
-   "stem": "ลักษณะทางพยาธิของ glomerulus ในผู้ป่วยเบาหวานคือข้อใด",
+   "stem": "finding ของ glomerulus ในผู้ป่วย DM เป็นอย่างไร",
    "options": {
-    "A": "Amyloidosis",
-    "B": "Sclerosing glomerulonephritis (nodular glomerulosclerosis)"
+    "A": "amyloidosis",
+    "B": "sclerosing glomerulonephritis"
    },
    "answer": "B",
    "why": "พยาธิสภาพจำเพาะของ diabetic nephropathy คือ GBM หนาและ nodular glomerulosclerosis\n✗ A: เป็นการสะสมโปรตีน amyloid ที่ย้อม Congo red ติด ไม่ใช่ลักษณะของเบาหวาน\n✓ B: พบ mesangial expansion และ Kimmelstiel–Wilson nodule ซึ่งเป็นลักษณะ sclerosing lesion ของเบาหวาน",
@@ -106,10 +106,10 @@
   },
   "74.1/71": {
    "box": 10,
-   "stem": "ทารกมี upslanting palpebral fissure และ transverse palmar crease (Down syndrome) สัมพันธ์กับความผิดปกติของต่อมใด",
+   "stem": "a baby has slant palpebral fissure, transverse palmar crease > assoc กับความผิดปกติของต่อมอะไร",
    "options": {
-    "A": "Thyroid",
-    "B": "Parathyroid"
+    "A": "thyroid",
+    "B": "parathyroid"
    },
    "answer": "A",
    "why": "ทารกกลุ่มอาการ Down syndrome (trisomy 21) มีความเสี่ยงสูงต่อความผิดปกติของต่อมไทรอยด์\n✓ A: พบ congenital hypothyroidism และ autoimmune thyroiditis บ่อย จึงต้องคัดกรองตั้งแต่แรกเกิด\n✗ B: ความผิดปกติของพาราไทรอยด์สัมพันธ์กับ 22q11 deletion (DiGeorge syndrome) ไม่ใช่ Down syndrome",
@@ -117,11 +117,11 @@
   },
   "74.2/52": {
    "box": 3,
-   "stem": "ผู้ป่วย heat stroke ข้อใดไม่ควรทำในการรักษา",
+   "stem": "คนไข้เป็น heat stroke ไม่ควรรักษายังไง",
    "options": {
-    "A": "ถอดเสื้อผ้าที่เกินออก",
-    "B": "ให้ paracetamol ลดไข้",
-    "C": "ประคบน้ำแข็งที่รักแร้และขาหนีบ"
+    "A": "เอาเสื้อผ้า excess ออก",
+    "B": "ให้พารา",
+    "C": "ประคบน้ำแข็งที่ axilla+ groin"
    },
    "answer": "B",
    "why": "Heat stroke เกิดจากร่างกายระบายความร้อนไม่ทัน ไม่ใช่การตั้ง set point ของ hypothalamus สูงขึ้น\n✗ A: ช่วยเพิ่มการระบายความร้อนทางผิวหนัง เป็นสิ่งที่ควรทำ\n✓ B: ยาลดไข้ลด PGE2 set point จึงไม่ได้ผลใน heat stroke และอาจเป็นพิษต่อตับ\n✗ C: การประคบเย็นบริเวณหลอดเลือดใหญ่ช่วยลดอุณหภูมิแกนกลางได้อย่างรวดเร็ว เป็นสิ่งที่ควรทำ",
@@ -129,10 +129,10 @@
   },
   "74.2/77": {
    "box": 18,
-   "stem": "adrenal medulla เปรียบเทียบได้กับโครงสร้างใดของระบบประสาทอัตโนมัติ",
+   "stem": "*ช่วยปรับโจทย์ด้วย ข้อนี้เราอ่านละไม่เกท* Adrenal เทียบกับอะไร",
    "options": {
-    "A": "Preganglionic sympathetic neuron",
-    "B": "Postganglionic sympathetic neuron"
+    "A": "Preganglionic sym",
+    "B": "Postganglionic sym"
    },
    "answer": "B",
    "why": "Chromaffin cell ของ adrenal medulla มีต้นกำเนิดจาก neural crest เช่นเดียวกับ postganglionic sympathetic neuron\n✗ A: เป็นใยประสาทที่ปล่อย ACh มาเลี้ยง adrenal medulla ไม่ใช่ตัวเซลล์ต่อม\n✓ B: รับสัญญาณผ่าน nicotinic receptor แล้วหลั่ง catecholamine เข้าสู่กระแสเลือดแทนการปล่อยที่ synapse",
@@ -140,11 +140,11 @@
   },
   "74.2/96": {
    "box": 3,
-   "stem": "คนที่ย้ายมาอยู่เขตร้อนใหม่ ๆ ช่วงสัปดาห์แรก ๆ (heat acclimatization) เหงื่อจะเปลี่ยนแปลงอย่างไร",
+   "stem": "คนที่ย้ายมา tropical area ใหม่ๆ เกิด อะไรในช่วงวีคแรกๆเหงื่อเปนไง",
    "options": {
-    "A": "More oily",
-    "B": "More salty",
-    "C": "More dilute"
+    "A": "more oily",
+    "B": "more salty",
+    "C": "more dilute"
    },
    "answer": "C",
    "why": "การปรับตัวต่อความร้อน (heat acclimatization) เพิ่ม aldosterone ทำให้เหงื่อออกมากขึ้นแต่เจือจางลง\n✗ A: ต่อมเหงื่อ eccrine ไม่ได้หลั่งไขมัน เหงื่อจึงไม่มันขึ้น\n✗ B: การดูดกลับ NaCl ที่ท่อเหงื่อเพิ่มขึ้น ทำให้เหงื่อเค็มน้อยลง ไม่ใช่เค็มขึ้น\n✓ C: Aldosterone กระตุ้นให้ท่อเหงื่อดูดกลับ NaCl มากขึ้นเพื่อสงวนเกลือ เหงื่อจึงเจือจางลง",
@@ -152,11 +152,11 @@
   },
   "74.2/100": {
    "box": 3,
-   "stem": "คนจากเขตอากาศเย็นย้ายมาอยู่เขตร้อนใหม่ ๆ องค์ประกอบของเหงื่อจะเป็นอย่างไร",
+   "stem": "คนที่อยู่ในเขตอากาศเย็นตอนย้ายมาเขตร้อนใหม่ ๆเหงื่อจะเป็นอย่างไร",
    "options": {
-    "A": "More lipid content",
-    "B": "More dilute",
-    "C": "More concentrated"
+    "A": "more lipid content",
+    "B": "more dilute",
+    "C": "more concentrate"
    },
    "answer": "B",
    "why": "เมื่อปรับตัวต่ออากาศร้อน aldosterone จะเพิ่มการดูดกลับ NaCl ที่ท่อ eccrine gland ทำให้เหงื่อเจือจางลง\n✗ A: Eccrine sweat gland หลั่งน้ำและเกลือแร่ ไม่ได้หลั่งไขมัน\n✓ B: ท่อเหงื่อดูดกลับ Na และ Cl มากขึ้นเพื่อสงวนเกลือ ทำให้เหงื่อเจือจางลงแม้ปริมาณเพิ่มขึ้น\n✗ C: เหงื่อจะเข้มข้นน้อยลง ไม่ใช่เข้มข้นขึ้น",
@@ -164,9 +164,9 @@
   },
   "75.1/2": {
    "box": 18,
-   "stem": "ข้อใดไม่ใช่โรคต่อมไร้ท่อที่เกิดจาก autoimmune",
+   "stem": "ข้อไหนไม่ใช่ autoimmune endocrine disease",
    "options": {
-    "A": "Type 1 DM",
+    "A": "Type I DM",
     "B": "Hashimoto thyroiditis",
     "C": "Graves disease",
     "D": "Addison disease",
@@ -178,13 +178,13 @@
   },
   "75.1/8": {
    "box": 10,
-   "stem": "หญิงสูงอายุ อ่อนเพลีย ท้องผูก ผิวแห้ง ไขมันในเลือดสูง TSH สูง free T4 ต่ำ กลไกพยาธิสรีรวิทยาข้อใดเหมาะสม",
+   "stem": "หญิงแก่ มาด้วย fatigue, constipation, dry skin มี hyperlipidemia, high TSH, low free T4 ถามว่าข้อไหนอธิบาย pathophysio ได้เหมาะสม",
    "options": {
-    "A": "Autoantibody ต่อ TSH receptor",
-    "B": "เนื้อไทรอยด์ถูกทำลายจึงปล่อยฮอร์โมนออกมา",
-    "C": "การอักเสบเรื้อรังทำให้การทำงานของไทรอยด์ลดลง",
-    "D": "เนื้อไทรอยด์ถูกทำลายแล้วเกิด autoantibody",
-    "E": "ได้ iodine มากเกินจนต่อมทำงานเกิน"
+    "A": "autoantibody to TSH receptor",
+    "B": "breakdown thyroid tissue ทำให้ release thyroid hormone",
+    "C": "chronic inflammation reduce thyroid activity",
+    "D": "breakdown thyroid tissue เกิด autoantibody",
+    "E": "profound iodine ingestion เกิด exaggerated hyper thyroid activity"
    },
    "answer": "C",
    "why": "หญิงสูงอายุมีอาการ hypothyroidism พร้อม TSH สูงและ free T4 ต่ำ สาเหตุพบบ่อยสุดคือ Hashimoto thyroiditis\n✗ A: เป็นกลไกของ Graves disease ซึ่งทำให้เกิด hyperthyroidism\n✗ B: เป็นกลไกของ subacute หรือ painless thyroiditis ระยะแรกที่ทำให้ thyrotoxicosis ชั่วคราว\n✓ C: การอักเสบเรื้อรังจากลิมโฟไซต์ (Hashimoto) ทำลายเนื้อไทรอยด์จนสร้างฮอร์โมนได้ลดลง\n✗ D: กลับลำดับกลไก เพราะ autoimmunity เกิดขึ้นก่อนแล้วจึงนำไปสู่การทำลายเนื้อต่อม\n✗ E: ภาวะไอโอดีนเกินที่ทำให้ต่อมทำงานเกิน (Jod-Basedow) ทำให้เกิด hyperthyroidism",
@@ -192,11 +192,11 @@
   },
   "75.1/13": {
    "box": 24,
-   "stem": "เด็กเป็นเบาหวานชนิดที่ 1 เซลล์ใดของตับอ่อนถูกทำลาย",
+   "stem": "เด็ก DM type 1, affect pancreas ตรงไหน?",
    "options": {
-    "A": "Alpha cell",
-    "B": "Beta cell",
-    "C": "Delta cell",
+    "A": "alpha cell",
+    "B": "beta cell",
+    "C": "delta cell",
     "D": "PP cell",
     "E": "Pancreatic acinar cell"
    },
@@ -206,7 +206,7 @@
   },
   "75.1/17": {
    "box": 2,
-   "stem": "ผู้ป่วย acromegaly ต้องการตรวจการแสดงออกของ growth hormone ในต่อมใต้สมอง จะพบในเซลล์ใด",
+   "stem": "Acromegaly จะส่งตรวจ growth hormone expression",
    "options": {
     "A": "Thyrotroph",
     "B": "Gonadotroph",
@@ -220,7 +220,7 @@
   },
   "75.1/19": {
    "box": 29,
-   "stem": "lipid profile: TC 180, TG 900, HDL 45 การรักษาที่เหมาะสมที่สุดคือข้อใด",
+   "stem": "Total cholesterol 180 TG 900 HDL 45 ถาม proper management",
    "options": {
     "A": "Ezetimibe",
     "B": "Gemfibrozil",
@@ -234,10 +234,10 @@
   },
   "75.1/24": {
    "box": 19,
-   "stem": "ทารกครบกำหนด 46,XX อวัยวะเพศกำกวม คลำไม่พบก้อนที่ขาหนีบหรือ labia อัลตราซาวด์พบอวัยวะภายในเพศหญิงปกติ สาเหตุที่น่าจะเป็นมากที่สุด",
+   "stem": "A term 46,XX infant is noted on PE to have ambiguous genitalia. There are no inguinal and labial masses. Pelvic ultrasonography shows normal female internal anatomy. Which is the most likely cause of ambiguous genitalia in this infant?",
    "options": {
     "A": "Aromatase deficiency",
-    "B": "Mosaic Turner syndrome",
+    "B": "Mosaic turner syndrome",
     "C": "21-hydroxylase deficiency",
     "D": "SRY loss-of-function mutation",
     "E": "Androgen insensitivity syndrome"
@@ -248,7 +248,7 @@
   },
   "75.1/39": {
    "box": 29,
-   "stem": "ชายมาปรึกษาเรื่อง erectile dysfunction แพทย์สงสัย obesity ร่วมกับ hypogonadism การตรวจใดช่วยยืนยันการวินิจฉัย",
+   "stem": "คนไข้ชาย seek treatment for erectile dysfunction หมอวินิจฉัยว่าเป็น obesity, hypogonadism ถามว่าการตรวจไหนจะช่วย confirm diagnosis?",
    "options": {
     "A": "Estradiol",
     "B": "Testosterone",
@@ -262,7 +262,7 @@
   },
   "75.1/44": {
    "box": 29,
-   "stem": "หญิง 55 ปี TC 180, TG 900, HDL 45 ยาที่เหมาะสมที่สุดคือข้อใด",
+   "stem": "หญิง 55 ปี lipid profile total cholesterol 180, triglyceride 900, HDL 45. Which is the most appropriate medication?",
    "options": {
     "A": "Ezetimibe",
     "B": "Gemfibrozil",
@@ -276,10 +276,10 @@
   },
   "75.1/53": {
    "box": 20,
-   "stem": "หญิง 54 ปี มีเบาหวาน กระดูกพรุน ความดันสูง น้ำหนักเพิ่ม มี abdominal striae ACTH ต่ำ CT พบก้อนเดียวชิดไตขวา dexamethasone ทั้งขนาดต่ำและสูงกด cortisol ไม่ลง คำอธิบายที่เหมาะสมที่สุด",
+   "stem": "A 54-year-old woman presents to the physician with diabetic mellitus, osteoporosis, and hypertension. She has noted a recent weight gain and abdominal striae. Laboratory studies show a decreased ACTH level. A single mass is noted adjacent to the right kidney on abdominal CT scan. Neither low nor high-dose dexamethasone suppresses the patient’s cortisol production. Which of the following is the most likely explanation for these findings?",
    "options": {
     "A": "Adrenal adenoma",
-    "B": "Bilateral adrenal hyperplasia",
+    "B": "bilateral adrenal hyperplasia",
     "C": "Ectopic ACTH secretion",
     "D": "Exogenous corticosteroid administration",
     "E": "Pituitary adenoma"
@@ -290,7 +290,7 @@
   },
   "75.1/57": {
    "box": 12,
-   "stem": "ผู้ป่วยได้รับการผ่าตัดต่อมไทรอยด์ ต่อมาทำ I-131 total body scan พบก้อนที่จับ iodine สูงในตำแหน่งอื่น มะเร็งไทรอยด์ชนิดใดน่าจะเป็นมากที่สุด",
+   "stem": "คนไข้เป็น hyperthyroidism จึงทำ thyroidectomy ไป ต่อมาตรวจ total body scan I-131 พบ increase uptake mass ถามว่าเป็นมะเร็งชนิดไหน?",
    "options": {
     "A": "Follicular thyroid carcinoma",
     "B": "Medullary thyroid carcinoma",
@@ -302,7 +302,7 @@
   },
   "75.1/62": {
    "box": 29,
-   "stem": "หญิง 55 ปี TC 180, TG 900, HDL 45 ยาที่เหมาะสมที่สุดคือข้อใด",
+   "stem": "55-year-old women lipid profiles: TC 180, TG 900, HDL 45. What is the most appropriate medication?",
    "options": {
     "A": "Simvastatin",
     "B": "Nicotinic acid",
@@ -316,11 +316,11 @@
   },
   "75.1/69": {
    "box": 26,
-   "stem": "ผู้ป่วยเบาหวานกิน metformin แล้ว FBG ยัง 220 จึงเพิ่มยาอีกตัว ต่อมามีใจสั่นและมือสั่นช่วงก่อนมื้ออาหาร ยาที่เพิ่มมีกลไกอย่างไร",
+   "stem": "ให้อาการคนไข้ DM. Treat by metformin, FBG 220 เลยให้ยาเสริมอีกตัว แต่มี palpation & tremor before meal. What is the mechanism of the medication?",
    "options": {
-    "A": "กระตุ้น PPAR receptor",
-    "B": "ปิด K-ATP channel",
-    "C": "เพิ่ม hepatic gluconeogenesis",
+    "A": "PPAR recepter",
+    "B": "Close K/Atp channel",
+    "C": "Increase hepatic gluconeogenesis",
     "D": "GLP-1 agonist"
    },
    "answer": "B",
@@ -329,7 +329,7 @@
   },
   "75.1/71": {
    "box": 10,
-   "stem": "ทารกแรกเกิดมีลิ้นโต สะดือจุ่น กล้ามเนื้ออ่อนแรง ตัวเหลือง มารดามีต่อมที่หน้าคอโตไม่สม่ำเสมอ มารดาน่าจะขาดธาตุใด",
+   "stem": "A newborn presented with hyperglossia, umbilical hernia, hypotonia, jaundice. Mother has an irregular gland in front of her neck. Which element is deficient in the mother?",
    "options": {
     "A": "Na",
     "B": "I",
@@ -342,12 +342,12 @@
   },
   "75.1/72": {
    "box": 2,
-   "stem": "ผู้ป่วย acromegaly นำชิ้นเนื้อต่อมใต้สมองมาย้อม จะย้อมติดในเซลล์ชนิดใด",
+   "stem": "คนไข้เป็น acromegaly -> pituitary biopsy จะย้อมติดอะไร",
    "options": {
-    "A": "Somatotroph",
-    "B": "Lactotroph",
-    "C": "Thyrotroph",
-    "D": "Corticotroph",
+    "A": "somatotroph",
+    "B": "lactotroph",
+    "C": "thyrotroph",
+    "D": "corticotroph",
     "E": "Gonadotroph"
    },
    "answer": "A",
@@ -356,13 +356,13 @@
   },
   "75.1/73": {
    "box": 21,
-   "stem": "หญิงความดันโลหิตสูงที่คุมด้วยยาไม่ได้ CT พบก้อนอยู่ด้านหลังติดกับ IVC ก้อนนี้น่าจะมาจากอวัยวะใด",
+   "stem": "ผู้หญิงมาด้วยHT no improve with medication, CT เจอก้อนที่ posterior ต่อ IVC. ถามว่าก้อนน่าจะเป็นอะไร?",
    "options": {
-    "A": "Pancreas",
-    "B": "Uterus",
-    "C": "Ovary",
-    "D": "Gallbladder",
-    "E": "Adrenal gland"
+    "A": "pancreas",
+    "B": "uterus",
+    "C": "ovary",
+    "D": "gall bladder",
+    "E": "adrenal gland"
    },
    "answer": "E",
    "why": "ความดันโลหิตสูงที่ดื้อต่อยาร่วมกับก้อน retroperitoneal ชิดด้านหลัง IVC ตรงกับตำแหน่งของต่อมหมวกไตขวา\n✗ A: อยู่ในช่องท้องด้านหน้าต่อหลอดเลือดใหญ่และไม่ได้เป็นสาเหตุหลักของความดันสูงดื้อยา\n✗ B: อยู่ในอุ้งเชิงกราน ไม่ได้อยู่ชิด IVC\n✗ C: อยู่ในอุ้งเชิงกราน ไม่ได้อยู่ชิดด้านหลัง IVC\n✗ D: อยู่ใต้ตับด้านหน้า ไม่ได้อยู่หลัง IVC และไม่ทำให้ความดันสูงดื้อยา\n✓ E: ต่อมหมวกไตขวาอยู่ชิดด้านหลัง IVC และเนื้องอก (เช่น pheochromocytoma, aldosteronoma) ทำให้ความดันสูงดื้อยา",
@@ -370,7 +370,7 @@
   },
   "75.1/79": {
    "box": 28,
-   "stem": "ชาย 50 ปี ปวดท้องบริเวณลิ้นปี่ ถ่ายเป็นไขมัน ตรวจพบ gastrinoma ภาวะ steatorrhea เกิดจากกลไกใด",
+   "stem": "คนไข้ชาย 50 ปี epigastric pain, steatorrhea ตรวจ upper GI เจอ gastrin tumor (ไม่แน่ใจว่ามันเขียนว่าไร) ถามว่า steatorrhea เกิดได้ไง",
    "options": {
     "A": "Obstruction of bile duct",
     "B": "Inactivation of pancreatic lipase"
@@ -381,7 +381,7 @@
   },
   "75.1/83": {
    "box": 14,
-   "stem": "เด็กหญิง 2 ปี เลี้ยงไม่โต เดินผิดปกติ ขาโก่ง ข้อมือหนา ฟันผุ กินนมแม่เป็นหลัก อยู่แต่ในบ้าน ควรให้สารเสริมใดเหมาะสมที่สุด",
+   "stem": "2-year-old girl: failure to thrive, abnormal gait. Bowed legs, thick wrists, dental caries. Diet predominantly breast milk 5 times daily. Spent most time indoors. (ให้ภาพมา) which supplement is the most appropriate?",
    "options": {
     "A": "Iodine",
     "B": "Calcium",
@@ -396,12 +396,12 @@
   },
   "75.1/84": {
    "box": 22,
-   "stem": "หญิง 50 ปี หมดสติ BP 70/40 ผิวหนังและกระพุ้งแก้มคล้ำทั่วไป glucose และ cortisol ต่ำ เบื่ออาหาร คลื่นไส้อาเจียน น้ำหนักลด 3 เดือน การวินิจฉัยเบื้องต้น",
+   "stem": "50-year-old woman, unconscious มาที่ emergency department. BP 70/40 มี generalized hyperpigmentation ที่ skin & buccal mucosa. Serum glucose and cortisol are low. She complained of poor appetite, nausea, vomiting, and weight loss for 3 months. What is the provisional diagnosis?",
    "options": {
     "A": "Insulinoma",
     "B": "Gastrinoma",
-    "C": "Addison disease",
-    "D": "Cushing syndrome",
+    "C": "Addison’s disease",
+    "D": "Cushing’s syndrome",
     "E": "Pheochromocytoma"
    },
    "answer": "C",
@@ -410,7 +410,7 @@
   },
   "75.1/85": {
    "box": 29,
-   "stem": "TG 900, cholesterol 150, HDL 45 ควรให้ยาใด",
+   "stem": "TG 900, CL 150, HDL 45 ให้ยาอะไร",
    "options": {
     "A": "Simvastatin",
     "B": "Gemfibrozil",
@@ -423,7 +423,7 @@
   },
   "75.1/86": {
    "box": 29,
-   "stem": "เด็กชายมี xanthelasma และ xanthoma ที่ Achilles tendon พี่น้องเป็นเหมือนกัน บิดาเป็น MI อายุ 45 ปี ตรวจพบ LDL receptor mutation นอกจาก cholesterol สูงแล้วจะพบผลแล็บใด",
+   "stem": "Boy with xanthelasma and xanthoma at Achilles tendon. His brother has the same lesion. His father has MI from ACA occlusion at 45 years old. His chromosome study shows LDL receptor mutation. Beside from high cholesterol, which lab result will be found in this patient?",
    "options": {
     "A": "High LDL",
     "B": "High HDL",
@@ -437,7 +437,7 @@
   },
   "75.1/88": {
    "box": 29,
-   "stem": "ชาย 60 ปี อ้วนลงพุง (visceral obesity) ร่วมกับ male hypogonadism ผลแล็บใดสอดคล้องกับการวินิจฉัย",
+   "stem": "A 60-year-old male with obesity came to hospital for checkup. His diagnoses are visceral obesities and male hypogonadism. Which laboratory result supports and correlates to his diagnoses.",
    "options": {
     "A": "Increased estradiol",
     "B": "Increased free testosterone",
@@ -451,13 +451,13 @@
   },
   "75.1/91": {
    "box": 26,
-   "stem": "หญิง 50 ปี T2DM กินยาลดน้ำตาลประจำ FBG 110, HbA1c 5.8% แต่ urine glucose 4+ ตรวจอื่นปกติ ยาที่กินน่าจะเป็นยาใด",
+   "stem": "50-year-old woman with type 2 DM, regulary takes glucose lowering agent, FBG 110, HbA1c 5.8%, urine glucose 4+, otherwise normal ยาที่กินน่าจะเป็นยาอะไร?",
    "options": {
     "A": "Biguanide",
     "B": "Sulfonylurea",
-    "C": "DPP-4 inhibitor",
-    "D": "Alpha-glucosidase inhibitor",
-    "E": "Glucose transporter 2 inhibitor (หมายถึง SGLT2 inhibitor)"
+    "C": "DPP 4 inhibitor",
+    "D": "alpha-glucosidase inhibitor",
+    "E": "Glucose transporter 2 inhibitor"
    },
    "answer": "E",
    "why": "ผู้ป่วยเบาหวานคุมน้ำตาลในเลือดได้ดี (FBG 110, HbA1c 5.8%) แต่มี urine glucose 4+ บ่งชี้ยาที่ขับน้ำตาลออกทางไต\n✗ A: ลดการสร้างน้ำตาลที่ตับและเพิ่มความไวต่ออินซูลิน ไม่ทำให้เกิด glucosuria เมื่อน้ำตาลในเลือดปกติ\n✗ B: กระตุ้นการหลั่งอินซูลิน ไม่ทำให้เกิด glucosuria เมื่อน้ำตาลในเลือดปกติ\n✗ C: เพิ่มระดับ incretin ไม่ได้ขับน้ำตาลออกทางปัสสาวะ\n✗ D: ชะลอการย่อยคาร์โบไฮเดรตที่ลำไส้ ไม่ได้ทำให้เกิด glucosuria\n✓ E: ยับยั้ง SGLT2 ที่ proximal tubule ทำให้ลดการดูดกลับน้ำตาลและขับออกทางปัสสาวะแม้ระดับน้ำตาลในเลือดปกติ",
@@ -466,12 +466,12 @@
   },
   "75.1/97": {
    "box": 29,
-   "stem": "ชาย 21 ปี มี xanthelasma และ tendon xanthoma ที่ Achilles พี่ชายเป็นเหมือนกัน บิดาเป็น MI ตรวจพบ LDL receptor mutation และ cholesterol สูง จะพบผลแล็บใด",
+   "stem": "A 21-year-old man has multiple xanthelasma and tendon xanthelasma at Achilles tendon. His brother has the same lesion. His father has myocardial infarction … . His genetic study show LDL receptor mutation, high cholesterol. Which laboratory result can be observed in this patient?",
    "options": {
     "A": "High LDL",
     "B": "High VLDL",
     "C": "High HDL",
-    "D": "High triglyceride",
+    "D": "high triglyceride",
     "E": "High triglyceride but low HDL"
    },
    "answer": "A",
@@ -480,13 +480,13 @@
   },
   "75.2/1": {
    "box": 24,
-   "stem": "ใน diabetic nephropathy เซลล์ใดของไตเพิ่มจำนวน (proliferate)",
+   "stem": "Diabetic nephropathy renal cell ไหน proliferate",
    "options": {
     "A": "JG cell",
-    "B": "Intraglomerular mesangial cell",
-    "C": "Visceral cell of Bowman capsule",
-    "D": "Glomerular endothelial cell",
-    "E": "Podocyte"
+    "B": "intraglomerular mesangial",
+    "C": "visceral cell of bowman capsule",
+    "D": "glomerular endothelial cell",
+    "E": "podocyte"
    },
    "answer": "B",
    "why": "ใน diabetic nephropathy เกิดการขยายตัวของ mesangium จากการเพิ่มจำนวนเซลล์และการสะสม matrix\n✗ A: เป็นเซลล์สร้าง renin ที่ afferent arteriole ไม่ใช่เซลล์ที่เพิ่มจำนวนเด่นในเบาหวาน\n✓ B: เพิ่มจำนวนและสร้าง matrix มากขึ้นจนเกิด mesangial expansion และ Kimmelstiel–Wilson nodule\n✗ C: คือ podocyte ซึ่งในเบาหวานจะเสียหายและลดจำนวนลง ไม่ได้เพิ่มจำนวน\n✗ D: ไม่ใช่เซลล์ที่เกิดการเพิ่มจำนวนเด่นใน diabetic nephropathy\n✗ E: ได้รับบาดเจ็บและหลุดลอกออก (podocytopenia) ไม่ได้เพิ่มจำนวน",
@@ -494,11 +494,11 @@
   },
   "75.2/6": {
    "box": 29,
-   "stem": "หญิง BP 145/90 cholesterol 200, LDL 130 และ FBS สูง (เข้าได้กับ metabolic syndrome) ข้อใดน่าจะพบ",
+   "stem": "Woman with 145/90 BP 200 Cholesterol 30 LDL 130 FBS. Which is likely to be found?",
    "options": {
-    "A": "High serum renin และ aldosterone",
+    "A": "High serum renin aldosterone",
     "B": "High serum cortisol",
-    "C": "High C-reactive protein"
+    "C": "High C protein"
    },
    "answer": "C",
    "why": "ผู้ป่วยมีลักษณะของ metabolic syndrome ซึ่งสัมพันธ์กับภาวะอักเสบเรื้อรังระดับต่ำจากเนื้อเยื่อไขมัน\n✗ A: เป็นลักษณะของ secondary hypertension เช่น primary aldosteronism หรือ renal artery stenosis\n✗ B: เป็นลักษณะของ Cushing syndrome ไม่ใช่ metabolic syndrome ทั่วไป\n✓ C: เนื้อเยื่อไขมันในช่องท้องหลั่ง cytokine (IL-6, TNF-α) กระตุ้นให้ตับสร้าง CRP สูงขึ้น",
@@ -506,10 +506,10 @@
   },
   "75.2/8": {
    "box": 6,
-   "stem": "ผู้ป่วย lung cancer ภาวะน้ำในร่างกายปกติ (euvolemia) serum Na 110 แต่ urine osmolality และ urine Na ไม่ต่ำ น่าจะเป็นภาวะใด",
+   "stem": "เป็นlung cancer มี normovolemia serum Na = 110 แต่ normal urine osmolality, normal urine Na เป็นอะไร",
    "options": {
     "A": "SIADH",
-    "B": "Diabetes insipidus"
+    "B": "DI"
    },
    "answer": "A",
    "why": "ผู้ป่วยมะเร็งปอดมี euvolemic hyponatremia แต่ปัสสาวะเข้มข้น (urine osm และ Na ไม่ต่ำ) คือภาวะ SIADH\n✓ A: มะเร็งปอด (โดยเฉพาะ small cell) หลั่ง ADH เกิน ทำให้ไตดูดน้ำกลับมากเกินจน Na ในเลือดต่ำและปัสสาวะเข้มข้น\n✗ B: ขาดหรือดื้อต่อ ADH ทำให้ปัสสาวะเจือจางมากและ Na ในเลือดสูง (hypernatremia)",
@@ -517,9 +517,9 @@
   },
   "75.2/13": {
    "box": 24,
-   "stem": "diabetic nephropathy มีผลต่อโครงสร้างใดเป็นหลัก",
+   "stem": "DM nephropathy effect ที่ไหน",
    "options": {
-    "A": "Glomerular basement membrane (endothelial side)",
+    "A": "Glomerular endothelial membrane",
     "B": "Podocyte"
    },
    "answer": "A",
@@ -529,12 +529,12 @@
   },
   "75.2/26": {
    "box": 18,
-   "stem": "ข้อใดไม่ใช่โรค autoimmune",
+   "stem": "Which one is not an autoimmune disorder",
    "options": {
     "A": "Pheochromocytoma",
-    "B": "Addison disease",
+    "B": "Addison",
     "C": "Hashimoto thyroiditis",
-    "D": "Graves disease"
+    "D": "Grave's disease"
    },
    "answer": "A",
    "why": "Pheochromocytoma เป็นเนื้องอก ไม่ใช่โรคภูมิคุ้มกันทำลายตนเอง\n✓ A: เป็นเนื้องอกของ chromaffin cell ใน adrenal medulla ไม่ได้เกิดจาก autoimmune\n✗ B: ส่วนใหญ่เกิดจาก autoimmune adrenalitis ทำลาย adrenal cortex\n✗ C: เกิดจาก autoimmune ทำลายเนื้อไทรอยด์เรื้อรัง\n✗ D: เกิดจาก autoantibody กระตุ้น TSH receptor",
@@ -542,9 +542,9 @@
   },
   "75.2/124": {
    "box": 7,
-   "stem": "ผู้ป่วยเสียงแหบ (hoarseness) หลังผ่าตัดต่อมไทรอยด์ หรือจากสงสัย aortic aneurysm เกิดจากการบาดเจ็บของเส้นประสาทใด",
+   "stem": "ผู้ป่วย hoarness of voice มีสองข้อ post-thyroidectomy กับ suspected aortic aneurysm",
    "options": {
-    "A": "Recurrent laryngeal nerve",
+    "A": "recurrent laryngeal nerve",
     "B": "External branch of superior laryngeal nerve",
     "C": "Internal branch of superior laryngeal nerve",
     "D": "Hypoglossal nerve",
@@ -557,12 +557,12 @@
   },
   "75.2/125": {
    "box": 3,
-   "stem": "ข้อใดถูกต้องเกี่ยวกับ eccrine sweat gland",
+   "stem": "Which statement is true about eccocrine sweat gland",
    "options": {
-    "A": "ตำแหน่งแรกที่เหงื่อออกคือฝ่ามือฝ่าเท้า",
-    "B": "ตำแหน่งสุดท้ายที่เหงื่อออกคือหน้าผากและหนังศีรษะ",
-    "C": "ควบคุมการหลั่งน้ำ (ปริมาณเหงื่อ)",
-    "D": "ควบคุมการหลั่ง electrolyte"
+    "A": "The first site of sweating at palm and sole",
+    "B": "The last site of sweating at forehead and scalp",
+    "C": "Regulation of water secretion",
+    "D": "Regulation of electrolyte secretion"
    },
    "answer": "C",
    "why": "Eccrine sweat gland ควบคุมโดย sympathetic cholinergic เพื่อปรับปริมาณน้ำที่หลั่งในการระบายความร้อน\n✗ A: เหงื่อเพื่อระบายความร้อนเริ่มที่หน้าผากและลำตัว ส่วนฝ่ามือฝ่าเท้าตอบสนองต่ออารมณ์\n✗ B: หน้าผากและหนังศีรษะเป็นตำแหน่งแรก ๆ ที่เหงื่อออก ไม่ใช่ตำแหน่งสุดท้าย\n✓ C: หน้าที่หลักคือหลั่งน้ำ (ปริมาณเหงื่อ) เพื่อระบายความร้อนตามคำสั่งจาก hypothalamus\n✗ D: การปรับสมดุลเกลือแร่เกิดขึ้นที่ท่อเหงื่อภายใต้การควบคุมของ aldosterone ไม่ใช่หน้าที่หลักของการหลั่ง",
@@ -571,7 +571,7 @@
   },
   "76/5": {
    "box": 7,
-   "stem": "ระหว่างผ่าตัด thyroidectomy ศัลยแพทย์ผูก superior thyroid artery แล้วไปโดนเส้นประสาทที่วิ่งคู่ไปกับหลอดเลือดนี้ เส้นประสาทนั้นคืออะไร",
+   "stem": "A woman has her thyroidectomy operation. While the surgeon is ligating the thyroid vessels, he accidentally damages the nerve alongside the superior thyroidal artery. What is that nerve?",
    "options": {
     "A": "Vagus nerve",
     "B": "Recurrent laryngeal nerve",
@@ -585,7 +585,7 @@
   },
   "76/12": {
    "box": 1,
-   "stem": "Insulin receptor จัดเป็นตัวรับชนิดใด",
+   "stem": "Which type of receptor is the insulin receptor?",
    "options": {
     "A": "G protein-coupled receptor",
     "B": "Tyrosine kinase receptor",
@@ -599,7 +599,7 @@
   },
   "76/14": {
    "box": 8,
-   "stem": "หญิงตรวจพบระดับ thyroid hormone ต่ำกว่าปกติ น่าจะขาดกรดอะมิโนชนิดใด",
+   "stem": "A woman comes to the hospital. From the lab she has less thyroid hormone than normal. Which amino acid might she have deficiency of?",
    "options": {
     "A": "Asparagine",
     "B": "Glycine",
@@ -613,7 +613,7 @@
   },
   "76/17": {
    "box": 6,
-   "stem": "ชายถูกบังคับให้ดื่มน้ำ 20 ลิตรในเวลาสั้น ๆ (water load) ค่าใดจะลดลง",
+   "stem": "A man attends a freshy camp and is forced to drink 20 liters of water in quick succession. He comes to the hospital. Which parameter will decrease?",
    "options": {
     "A": "Urine flow rate",
     "B": "Urine osmolality",
@@ -627,7 +627,7 @@
   },
   "76/19": {
    "box": 29,
-   "stem": "ชายมีผลไขมัน total cholesterol 200, TG 150 แต่ HDL ต่ำมาก (10) กระบวนการใดบกพร่อง",
+   "stem": "A man presents with lipid profile shown below - Total cholesterol 200 - Triglyceride 150 - HDL 10 Which process is impaired?",
    "options": {
     "A": "Cholesterol transport from liver to tissue",
     "B": "Cholesterol transport from tissue to liver",
@@ -641,7 +641,7 @@
   },
   "76/25": {
    "box": 19,
-   "stem": "นักกีฬาชายสงสัยใช้ doping ด้วย anabolic steroid ข้อใดไม่ใช่ผลของการใช้",
+   "stem": "A male athlete is suspected of doping. Which of the following is not a symptom of anabolic steroid abuse?",
    "options": {
     "A": "Increased libido",
     "B": "Increased sperm count",
@@ -655,7 +655,7 @@
   },
   "76/76": {
    "box": 19,
-   "stem": "ฮอร์โมนที่ทำให้ plasma Na เพิ่มและ K ลด สร้างจากส่วนใดของต่อมหมวกไต",
+   "stem": "A hormone causes increased plasma Na+ concentration and decreased plasma K+ concentration. Where is it synthesized?",
    "options": {
     "A": "Adrenal capsule",
     "B": "Zona glomerulosa",
@@ -669,7 +669,7 @@
   },
   "76/82": {
    "box": 29,
-   "stem": "ชายมาด้วย erectile dysfunction แพทย์พบว่าอ้วนและสงสัย hypogonadism การตรวจใดช่วยยืนยันการวินิจฉัย",
+   "stem": "A patient seeks treatment for erectile dysfunction. The doctor diagnoses obesity and hypogonadism. Which investigation will help confirm the diagnosis?",
    "options": {
     "A": "Estradiol",
     "B": "Leptin",
@@ -683,12 +683,12 @@
   },
   "76/91": {
    "box": 12,
-   "stem": "ให้ภาพชิ้นเนื้อจากต่อมไทรอยด์ ถามการวินิจฉัย",
+   "stem": "The biopsy sample from the patient’s thyroid gland reveals the following pathological feature. Please give the diagnosis.",
    "options": {
     "A": "Papillary thyroid adenoma",
     "B": "Papillary thyroid carcinoma",
     "C": "Toxic goiter",
-    "D": "Graves' disease",
+    "D": "Grave’s disease",
     "E": "Hashimoto thyroiditis"
    },
    "answer": "B",
@@ -699,7 +699,7 @@
   },
   "76/93": {
    "box": 5,
-   "stem": "หญิงตกเลือดมากหลังคลอด ต่อมาปัสสาวะมากและให้นมลูกไม่ได้ ฮอร์โมนใดได้รับผลกระทบน้อยที่สุด",
+   "stem": "A mother bleeds a lot after giving birth. She later develops polyuria and can’t breastfeed. Which hormone is least affected in this patient?",
    "options": {
     "A": "ADH",
     "B": "Cortisol",
@@ -713,7 +713,7 @@
   },
   "76/94": {
    "box": 20,
-   "stem": "ผลใดเกิดจาก steroid-induced skin atrophy",
+   "stem": "Which of the following is an effect from steroid-induced skin atrophy?",
    "options": {
     "A": "Telangiectasia",
     "B": "Acne",
@@ -727,12 +727,12 @@
   },
   "76/109": {
    "box": 22,
-   "stem": "หญิงมีผิวคล้ำขึ้น เบื่ออาหาร และน้ำหนักลด การวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A woman has hyperpigmented skin, loss of appetite, and weight loss. What is the most likely diagnosis?",
    "options": {
     "A": "Cushing syndrome",
-    "B": "Crohn's disease",
-    "C": "Sheehan's syndrome",
-    "D": "Addison's disease",
+    "B": "Crohn’s disease",
+    "C": "Sheehan’s syndrome",
+    "D": "Addison’s disease",
     "E": "Diabetes insipidus"
    },
    "answer": "D",
@@ -741,7 +741,7 @@
   },
   "76/119": {
    "box": 15,
-   "stem": "หลังผ่าตัด thyroidectomy ผู้ป่วยชาและมี tetany การรักษาแรกคืออะไร",
+   "stem": "A patient who just had thyroidectomy presents with numbness and tetany. Which of the following should be the initial treatment?",
    "options": {
     "A": "Parathyroid hormone",
     "B": "Calcitonin",
@@ -755,9 +755,9 @@
   },
   "76/140": {
    "box": 11,
-   "stem": "ผู้ป่วยมีไข้ ปวดคอ ต่อมไทรอยด์โตกดเจ็บ ขนาดราว 3x3 cm ไม่มีตาโปน แล็บเข้าได้กับ hyperthyroidism",
+   "stem": "A patient presents to the OPD with fever and pain at the neck. Physical examination reveals thyroid gland enlargement with single nodule, pain, mass 3*3 cm2, but no exophthalmos. Lab investigation shows hyperthyroidism. What is the most likely diagnosis?",
    "options": {
-    "A": "Graves' disease",
+    "A": "Graves’ disease",
     "B": "Hashimoto thyroiditis",
     "C": "De Quervain thyroiditis",
     "D": "Toxic adenoma",
@@ -769,13 +769,13 @@
   },
   "76/149": {
    "box": 26,
-   "stem": "ยาเบาหวานกลุ่มใดไม่ทำให้เกิด hypoglycemia",
+   "stem": "Which class of diabetic drug does not cause hypoglycemia?",
    "options": {
-    "A": "GLP-1 agonist",
+    "A": "Glucagon-like peptide-1 agonist",
     "B": "Alpha-glucosidase inhibitor",
-    "C": "SGLT2 inhibitor",
+    "C": "Sodium-glucose transport protein inhibitor",
     "D": "Sulfonylurea",
-    "E": "Non-sulfonylurea insulin secretagogue (glinide)"
+    "E": "Non-sulfonylurea insulin secretagogue"
    },
    "answer": "B",
    "why": "Alpha-glucosidase inhibitor ชะลอการย่อยคาร์โบไฮเดรตโดยไม่กระตุ้นการหลั่งอินซูลิน จึงไม่ทำให้เกิดน้ำตาลต่ำ\n✗ A: เสี่ยงต่ำเมื่อใช้เดี่ยวแต่ยังกระตุ้นการหลั่งอินซูลิน (แบบ glucose-dependent)\n✓ B: ยับยั้งเอนไซม์ที่ brush border เพื่อชะลอการดูดซึมน้ำตาลหลังอาหาร ไม่มีผลกระตุ้นอินซูลินจึงไม่ทำ hypoglycemia\n✗ C: ขับน้ำตาลทางไต เสี่ยงน้ำตาลต่ำน้อยมากแต่มีฤทธิ์ลดระดับน้ำตาลในเลือดโดยตรง\n✗ D: กระตุ้นการหลั่งอินซูลินโดยไม่ขึ้นกับระดับน้ำตาล เสี่ยงเกิด hypoglycemia สูง\n✗ E: กระตุ้นการหลั่งอินซูลินอย่างรวดเร็ว (ปิด K-ATP channel) จึงทำให้เกิด hypoglycemia ได้",
@@ -784,7 +784,7 @@
   },
   "76/175": {
    "box": 13,
-   "stem": "ผลเลือดพบ phosphate ต่ำ แต่ electrolyte อื่นรวมถึง calcium ปกติ สาเหตุที่เป็นไปได้",
+   "stem": "A lab result of a patient shows low phosphate levels, but other electrolytes and ions levels are normal, including calcium levels. Which could be the cause of this lab result?",
    "options": {
     "A": "Hyperparathyroidism",
     "B": "Impaired sodium phosphate cotransporter",
@@ -796,7 +796,7 @@
   },
   "76/176": {
    "box": 3,
-   "stem": "การออกกำลังกายและไข้ต่างทำให้อุณหภูมิกายสูง ข้อใดเป็นลักษณะของไข้แต่ไม่ใช่ของการออกกำลังกาย",
+   "stem": "Exercise and fever are both associated with high body temperatures. Which of the following is a characteristic of fever but not of exercise?",
    "options": {
     "A": "Increased setpoint",
     "B": "Sweating",
@@ -808,7 +808,7 @@
   },
   "76/180": {
    "box": 9,
-   "stem": "ให้ค่า FT3, FT4, TSH เทียบกับตารางค่าปกติ ได้ FT3 และ FT4 ปกติ แต่ TSH สูง การวินิจฉัยคืออะไร",
+   "stem": "ให้ค่า FT3 FT4 TSH มา ต้องไปเทียบกับตารางค่าปกติ โดยจะได้เป็น normal FT3, FT4, high TSH. What is the most likely diagnosis? แต่สงสัยว่าค่าที่ให้มันเหมือนจะเป็นคนละหน่วยกับในตารางปะ ระวังดีๆ (โจทย์ต้องการให้ตีความ hypo/hyperthyroid + subclinical เป็น)",
    "options": {
     "A": "Subclinical hypothyroidism",
     "B": "Subclinical hyperthyroidism",
@@ -821,7 +821,7 @@
   },
   "76/193": {
    "box": 12,
-   "stem": "FNA ก้อนไทรอยด์พบ empty (ground-glass) nucleus, nuclear groove และ intranuclear pseudoinclusion",
+   "stem": "Thyroid nodule FNA. \"Empty nucleus appearance\", longitudinal fold, intranuclear pseudoinclusion",
    "options": {
     "A": "Papillary",
     "B": "Follicular",
@@ -835,7 +835,7 @@
   },
   "76/197": {
    "box": 19,
-   "stem": "ผู้ป่วย karyotype 46,XY อวัยวะเพศภายนอกเป็นแบบหญิง แต่อวัยวะเพศภายในเป็นแบบชาย",
+   "stem": "46 XY external genitalia female type internal genitalia male type",
    "options": {
     "A": "21-hydroxylase deficiency",
     "B": "17α-hydroxylase deficiency",
@@ -849,7 +849,7 @@
   },
   "76/198": {
    "box": 4,
-   "stem": "ชายมาด้วย libido ลด FSH/LH ต่ำ prolactin สูง และฮอร์โมนอื่นต่ำ ข้อใดน่าจะเป็นน้อยที่สุด",
+   "stem": "A male patient presents with decreased libido, low FSH/LH, high prolactin, and low everything else. Which of the following is the least likely diagnosis?",
    "options": {
     "A": "Hyperprolactinemia",
     "B": "Macroprolactinemia",
@@ -863,7 +863,7 @@
   },
   "76/200": {
    "box": 4,
-   "stem": "เด็กหญิงอายุ 7 ปี LH และ estrogen สูง bone age 10 ปี เต้านม Tanner 2",
+   "stem": "A 7-year-old girl has high LH and estrogen. Her bone age is 10 years old. Breast tanner stage II.",
    "options": {
     "A": "Central precocious puberty",
     "B": "Peripheral precocious puberty",
@@ -877,9 +877,9 @@
   },
   "76/208": {
    "box": 20,
-   "stem": "Glucocorticoid ออกฤทธิ์ต้านการอักเสบโดยยับยั้ง enzyme ใด",
+   "stem": "ให้ยา steroid ไปยับยั้ง เอนไซม์อะไร",
    "options": {
-    "A": "Phospholipase A2",
+    "A": "Inhibit phospholipase A2",
     "B": "Cyclooxygenase (แปลง AA เป็น prostaglandin)",
     "C": "Lipoxygenase (แปลง AA เป็น leukotriene)"
    },
@@ -890,11 +890,11 @@
   },
   "76/215": {
    "box": 27,
-   "stem": "ผลเลือดพบ hyperlactatemia ร่วมกับ hypoglycemia น่าจะขาด enzyme ใด",
+   "stem": "A patient's blood chemistry results show hyperlactatemia and hypoglycemia. Which of the following enzymes might the patient be deficient of?",
    "options": {
     "A": "Liver glucose-6-phosphatase",
     "B": "Pyruvate dehydrogenase",
-    "C": "Liver glycogen phosphorylase"
+    "C": "Liver?"
    },
    "answer": "A",
    "why": "ภาวะน้ำตาลในเลือดต่ำรุนแรงร่วมกับกรดแลคติกสูง (hyperlactatemia) เป็นลักษณะเด่นของ GSD type I (ขาด glucose-6-phosphatase)\n✓ A: ตับไม่สามารถปล่อยกลูโคสจากทั้ง glycogenolysis และ gluconeogenesis จึงเกิด hypoglycemia รุนแรงและ G6P ค้างถูกเปลี่ยนเป็น lactate\n✗ B: ทำให้เกิด lactic acidosis รุนแรง แต่ไม่เด่นเรื่อง fasting hypoglycemia\n✗ C: คือ GSD type VI (Hers disease) อาการน้ำตาลต่ำเบากว่าและไม่มีภาวะ hyperlactatemia เด่น",
@@ -903,7 +903,7 @@
   },
   "76/217": {
    "box": 26,
-   "stem": "ยาเบาหวานที่มีผลข้างเคียงท้องเสีย/ท้องอืดจากน้ำตาลที่ไม่ถูกดูดซึม",
+   "stem": "ยาเบาหวาน ผลข้างเคียงคือท้องเสียจากไม่ดูดซึมน้ำตาล",
    "options": {
     "A": "Alpha-glucosidase inhibitor",
     "B": "GLP1 inhibitor",
@@ -915,7 +915,7 @@
   },
   "76/220": {
    "box": 12,
-   "stem": "ก้อนที่คอ ย้อม calcitonin ให้ผลบวก",
+   "stem": "Neck mass บรรยายลักษณะบลาๆ Calcitonin body positive",
    "options": {
     "A": "Papillary",
     "B": "Follicular",
@@ -929,7 +929,7 @@
   },
   "76/221": {
    "box": 16,
-   "stem": "พบ ectopic thymus จะพบอวัยวะใดอยู่ผิดที่ร่วมด้วยได้",
+   "stem": "Ectopic thymus จะพบ ectopic organ ใดอีก",
    "options": {
     "A": "Inferior parathyroid gland",
     "B": "Thyroid gland"
@@ -940,7 +940,7 @@
   },
   "76/243": {
    "box": 27,
-   "stem": "ผู้ป่วยหมดสติ POCT glucose 32 mg/dL ฟื้นหลังได้ dextrose ผลใดสอดคล้อง",
+   "stem": "A patient presented to the emergency department with unconsciousness. The POCT found that the patient had blood glucose of 32 mg/dL. The physician injects dextrose for the patient and he gains consciousness. Which of the following results correlates with the patient’s condition?",
    "options": {
     "A": "High C peptide",
     "B": "Low insulin",
@@ -953,7 +953,7 @@
   },
   "76/258": {
    "box": 20,
-   "stem": "ผู้ป่วยกระดูกหักและพบ osteopenia ยาใดเป็นสาเหตุได้",
+   "stem": "Bone fracture reveals osteopenia. Which drug can cause this symptom?",
    "options": {
     "A": "Diclofenac",
     "B": "Prednisolone"
@@ -964,10 +964,10 @@
   },
   "76/260": {
    "box": 24,
-   "stem": "เจาะเลือดตรวจ FPG ใส่หลอดฝาสีฟ้า และ CBC ใส่หลอดสีม่วง ถูกหรือผิด เพราะอะไร",
+   "stem": "เจาะเลือดดู FPG กับ CBC ใส่หลอดสี blue กับสี lavender ตามลำดับ ถูกหรือผิดเพราะอะไร",
    "options": {
-    "A": "ถูก citrate ใช้กับ FPG และ EDTA ใช้กับ CBC",
-    "B": "ถูก EDTA ใช้ได้ทั้งคู่ citrate ใส่เผื่อ",
+    "A": "ถูกต้อง citrate ใช้กับ FPG, EDTA ใช้กับ CBC",
+    "B": "ถูกต้อง EDTA ใช้ได้ทั้งคู่ citrate เอามาเผื่อ",
     "C": "ผิด EDTA ใช้กับ CBC แต่ FPG ต้องใช้ NaF",
     "D": "ผิด EDTA ใช้กับ CBC แต่ FPG ต้องใช้ clotted blood",
     "E": "ผิด EDTA ใช้กับ CBC แต่ FPG ต้องใช้ heparin"
@@ -978,7 +978,7 @@
   },
   "76/264": {
    "box": 4,
-   "stem": "หญิงมี nipple discharge, amenorrhea, prolactin สูง, LH/FSH ต่ำ, thyroid ปกติ TSH ค่อนสูงแต่ยังอยู่ในเกณฑ์ปกติ",
+   "stem": "Nipple discharge, amenorrhea, hyperprolactinemia, LH FSH low, thyroid normal, TSH nearly high (but still normal)",
    "options": {
     "A": "Pituitary stalk tumor",
     "B": "Thyroid problem"
@@ -989,7 +989,7 @@
   },
   "77/1": {
    "box": 29,
-   "stem": "เด็กชาย 10 ปีมี mutation ของ LEPR ทำให้ leptin ใช้ไม่ได้ เสี่ยงต่อโรคใดมากที่สุด",
+   "stem": "A 10-year-old boy has mutations in LEPR, which leads to leptin deficiency. This boy is most vulnerable to which of the following diseases?",
    "options": {
     "A": "Marasmus",
     "B": "Kwashiorkor",
@@ -1003,7 +1003,7 @@
   },
   "77/5": {
    "box": 27,
-   "stem": "Glycogen storage disease type I มี hepatomegaly และ hypoglycemia เกิด defect ใน pathway ใด",
+   "stem": "glycogen storage disease type 1 มี hepatosplenomegaly and hypoglycemia เกิด defect ที่ pathway ไหน",
    "options": {
     "A": "Gluconeogenesis",
     "B": "Glycogenolysis",
@@ -1016,7 +1016,7 @@
   },
   "77/20": {
    "box": 16,
-   "stem": "ผู้ป่วยมีอาการเข้าได้กับ DiGeorge syndrome โครงสร้างใดผิดปกติ",
+   "stem": "ให้อาการ DiGeorge ถามสิ่งที่เสีย",
    "options": {
     "A": "2nd pharyngeal cleft",
     "B": "3rd pharyngeal pouch"
@@ -1028,7 +1028,7 @@
   },
   "77/22": {
    "box": 18,
-   "stem": "Neural crest cell ไม่ migrate จะขาดเซลล์ใด",
+   "stem": "Neural crest cells fail to migrate. อะไรหาย",
    "options": {
     "A": "Chromaffin cell",
     "B": "Zona glomerulosa",
@@ -1041,7 +1041,7 @@
   },
   "77/53": {
    "box": 15,
-   "stem": "ผู้ป่วยความดันสูงได้ยาแล้วเกิด hypokalemia, metabolic alkalosis และ hypercalcemia ยาใดเป็นสาเหตุ",
+   "stem": "A patient with hypertension received a drug that caused hypokalemia, metabolic alkalosis, hypercalcemia. Which is the culprit drug?",
    "options": {
     "A": "Hydrochlorothiazide",
     "B": "Furosemide",
@@ -1053,7 +1053,7 @@
   },
   "77/101": {
    "box": 4,
-   "stem": "ภาพ X-ray พบก้อนที่ต่อม pituitary จะเกิดความผิดปกติของลานสายตาแบบใด",
+   "stem": "ให้ภาพ x-ray ก้อนที่ pituitary gland ถามเกี่ยวกับ visual defect",
    "options": {
     "A": "Bitemporal hemianopia",
     "B": "Binasal hemianopia"
@@ -1064,7 +1064,7 @@
   },
   "77/113": {
    "box": 3,
-   "stem": "ขนลุก (piloerection) เมื่ออากาศหนาว มีจุดประสงค์ใด",
+   "stem": "Piloerection ตอนหนาว What is the purpose of this mechanism?",
    "options": {
     "A": "Heat insulation",
     "B": "Heat production from shivering",
@@ -1076,7 +1076,7 @@
   },
   "77/163": {
    "box": 28,
-   "stem": "ผู้ป่วยถ่ายเหลวเป็นน้ำสีน้ำตาลหลายครั้ง Na K Cl ต่ำ มี achlorhydria และ flushing น่าจะเป็นเนื้องอกชนิดใด",
+   "stem": "คนไข้มี brown colored watery diarrhea many times electrolytes: Na+ ต่ำ K+ ต่ำ Cl- ต่ำ achlorhydria ร่วมกับมี flushing คิดว่าน่าจะเป็นจากเนื้องอกอะไร",
    "options": {
     "A": "Gastrinoma",
     "B": "VIPoma",
@@ -1090,7 +1090,7 @@
   },
   "77/174": {
    "box": 24,
-   "stem": "ผู้ป่วย autoimmune pancreatitis ต่อมามี polyuria, polydipsia และ steatorrhea กลไกคืออะไร",
+   "stem": "คนไข้ป่วยเป็น autoimmune pancreatitis ต่อมา polyuria, polydipsia, steatorrhea ถามกลไก",
    "options": {
     "A": "Alpha cell pancreas โดนทำลาย",
     "B": "Beta cell pancreas โดนทำลาย",
@@ -1102,7 +1102,7 @@
   },
   "77/198": {
    "box": 6,
-   "stem": "ผู้ป่วย SIADH มี serum Na 120 และ urine osmolality 800 ข้อใดถูกต้อง",
+   "stem": "A patient with SIADH has serum Na 120, urine osmol 800. Which is correct?",
    "options": {
     "A": "Increase thirst center activation",
     "B": "Increased reabsorption of urea at medullary collecting tubule",
@@ -1114,7 +1114,7 @@
   },
   "77/216": {
    "box": 29,
-   "stem": "ชายอ้วนอายุ 60 ปี erectile dysfunction ไม่มี morning erection LH ลดลงเล็กน้อย วินิจฉัย hypogonadism สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "a 60-year-old obese man complained of erectile dysfunction and infrequent morning erection. Slightly decreased LH. He was diagnosed with hypogonadism. Which is the most likely cause of hypogonadism?",
    "options": {
     "A": "Andropause",
     "B": "Hypogonadotropic hypogonadism",
@@ -1126,13 +1126,13 @@
   },
   "77/219": {
    "box": 10,
-   "stem": "หญิงสูงอายุมีอ่อนเพลีย ท้องผูก ผิวแห้ง ไขมันในเลือดสูง TSH สูง free T4 ต่ำ ข้อใดอธิบาย pathophysiology ได้เหมาะสม",
+   "stem": "หญิงแก่มาด้วย fatigue, constipation, dry skin มี hyperlipidemia, high TSH, low free T4 ถามว่าข้อไหนอธิบาย pathophysio ได้เหมาะสม",
    "options": {
-    "A": "Autoantibody to TSH receptor",
-    "B": "Breakdown thyroid tissue ทำให้ release thyroid hormone",
-    "C": "Chronic inflammation reduce thyroid activity",
-    "D": "Breakdown thyroid tissue เกิด autoantibody",
-    "E": "Profound iodine ingestion เกิด exaggerated hyperthyroid activity"
+    "A": "autoantibody to TSH receptor",
+    "B": "breakdown thyroid tissue ทำให้ release thyroid hormone",
+    "C": "chronic inflammation reduce thyroid activity",
+    "D": "breakdown thyroid tissue เกิด autoantibody",
+    "E": "profound iodine ingestion เกิด exaggerated hyper thyroid activity"
    },
    "answer": "C",
    "why": "หญิงสูงอายุมี primary hypothyroidism (TSH สูง, FT4 ต่ำ) สาเหตุพบบ่อยสุดคือ Hashimoto thyroiditis ที่มีการอักเสบเรื้อรัง\n✗ A: แอนติบอดีกระตุ้น TSH receptor เป็นกลไกของ Graves disease ที่ทำให้เกิด hyperthyroidism\n✗ B: การแตกของเนื้อไทรอยด์แล้วปล่อยฮอร์โมนเป็นกลไกของ thyroiditis ระยะ thyrotoxic\n✓ C: การอักเสบเรื้อรังจากลิมโฟไซต์ค่อย ๆ ทำลายเนื้อต่อมไทรอยด์จนสร้างฮอร์โมนได้ลดลง\n✗ D: ลำดับกลไกไม่ถูกต้อง เพราะกระบวนการ autoimmune เกิดก่อนแล้วจึงทำลายเนื้อไทรอยด์\n✗ E: การได้ไอโอดีนมากเกินจนต่อมทำงานเกิน (Jod-Basedow) ทำให้เกิด hyperthyroidism",
@@ -1140,10 +1140,10 @@
   },
   "77/220": {
    "box": 9,
-   "stem": "TSH ต่ำ แต่ T3 และ T4 ปกติ",
+   "stem": "Low TSH, normal T3, T4",
    "options": {
-    "A": "Subclinical hyperthyroidism",
-    "B": "Subclinical hypothyroidism"
+    "A": "subclinical hyperthyroidism",
+    "B": "subclinical hypothyroidism"
    },
    "answer": "A",
    "why": "TSH ต่ำโดยที่ระดับ T3 และ T4 ยังอยู่ในเกณฑ์ปกติ คือภาวะ subclinical hyperthyroidism\n✓ A: ต่อมใต้สมองไวต่อไทรอยด์ฮอร์โมนที่เริ่มสูงขึ้น จึงกด TSH ลงก่อนที่ T3/T4 จะเกินค่าปกติ\n✗ B: จะพบ TSH สูงขึ้นร่วมกับระดับ T3/T4 ปกติ",
@@ -1151,7 +1151,7 @@
   },
   "77/221": {
    "box": 17,
-   "stem": "ผู้ป่วยมี pituitary adenoma และ insulinoma ควรพบเนื้องอกใดอีก",
+   "stem": "คนไข้มี pituitary adenoma และ insulinoma คนไข้คนนี้ควรจะพบเนื้องอกอะไรอีก",
    "options": {
     "A": "Medullary thyroid carcinoma",
     "B": "Parathyroid adenoma",
@@ -1165,7 +1165,7 @@
   },
   "77/222": {
    "box": 7,
-   "stem": "ผ่าตัดต่อมไทรอยด์และต้องการหยุดเลือดที่ inferior thyroid artery ควร ligate ที่จุดกำเนิดใด",
+   "stem": "ผ่าตัดต่อม thyroid อยากหยุดเลือดที่ไป inferior thyroid artery ถามว่าควร ligate origin ตรงไหน",
    "options": {
     "A": "External carotid",
     "B": "Internal carotid",
@@ -1179,9 +1179,9 @@
   },
   "77/223": {
    "box": 13,
-   "stem": "ผลของ PTH ต่อการดูดกลับที่ไตเป็นอย่างไร",
+   "stem": "ข้อใดเป็นผลของ parathyroid hormone ที่ regulate reabsorption at kidney",
    "options": {
-    "A": "Calcium ดูดกลับเพิ่ม phosphate ดูดกลับลด sodium ดูดกลับลด",
+    "A": "calcium (higher) phosphate (lower) sodium (lower)",
     "B": "Calcium ดูดกลับลด phosphate ดูดกลับเพิ่ม sodium ดูดกลับเพิ่ม",
     "C": "Calcium ดูดกลับเพิ่ม phosphate ดูดกลับเพิ่ม sodium ไม่เปลี่ยน",
     "D": "Calcium ดูดกลับลด phosphate ดูดกลับลด sodium ดูดกลับลด"
@@ -1193,7 +1193,7 @@
   },
   "77/224": {
    "box": 21,
-   "stem": "ผู้ป่วยความดันสูงดื้อยา renin ต่ำ aldosterone สูง Na 142 K 3 Cl 105",
+   "stem": "มีความดันสูง resistance, renin ต่ำ aldosterone สูง เจาะ lab มี Na 142 K3 Cl 105",
    "options": {
     "A": "Conn syndrome",
     "B": "Pheochromocytoma",
@@ -1206,7 +1206,7 @@
   },
   "77/225": {
    "box": 14,
-   "stem": "ผู้ป่วย CKD stage 4 ปวดเวลาเคี้ยว ภาพรังสีพบ lytic lesion ที่ mandible Ca ปกติ PTH 1180 สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "CKD stage 4 present with chewing pain. CXR shows a lytic lesion at mandible. Normal Ca2+ PTH level 1180. Which is the most likely cause?",
    "options": {
     "A": "Primary hyperparathyroidism",
     "B": "Secondary hyperparathyroidism",
@@ -1219,12 +1219,12 @@
   },
   "77/226": {
    "box": 24,
-   "stem": "บุคคลใดควรได้รับการคัดกรองเบาหวานมากที่สุด",
+   "stem": "Which of the following individuals should be screened for DM the most?",
    "options": {
-    "A": "History of gestational DM",
-    "B": "High LDL-C",
+    "A": "history of gestational DM",
+    "B": "high LDL-C",
     "C": "History of second degree relative having DM",
-    "D": "Struma ovarii"
+    "D": "struma ovarii"
    },
    "answer": "A",
    "why": "ประวัติเบาหวานขณะตั้งครรภ์ (GDM) เป็นปัจจัยเสี่ยงสำคัญที่ต้องได้รับการคัดกรองเบาหวานชนิดที่ 2 เป็นระยะ\n✓ A: ผู้ที่มีประวัติ GDM มีความเสี่ยงสูงมากที่จะพัฒนาเป็น T2DM ในอนาคต จึงเป็นข้อบ่งชี้หลักในการคัดกรอง\n✗ B: เกณฑ์คัดกรองเบาหวานจากไขมันในเลือดเน้นที่ HDL ต่ำหรือ TG สูง ไม่ใช่ LDL สูงเดี่ยว ๆ\n✗ C: เกณฑ์คัดกรองใช้ประวัติญาติสายตรงลำดับที่ 1 (พ่อแม่พี่น้อง) ไม่ใช่ลำดับที่ 2\n✗ D: เป็นเนื้องอกรังไข่ที่มีเนื้อไทรอยด์และสร้างไทรอยด์ฮอร์โมน ไม่ได้เกี่ยวข้องกับการคัดกรองเบาหวาน",
@@ -1232,7 +1232,7 @@
   },
   "77/227": {
    "box": 10,
-   "stem": "เด็กมี upslanting palpebral fissure, hypotonia และ macroglossia ควรตรวจอะไรเพิ่มเติม",
+   "stem": "เด็ก upslanting palpebral fissure, hypotonia, macroglossia ต้องตรวจอะไรเพิ่มเติม",
    "options": {
     "A": "Thyroid",
     "B": "Parathyroid"
@@ -1243,7 +1243,7 @@
   },
   "77/228": {
    "box": 26,
-   "stem": "ผู้ป่วยได้ยา GLP-1 analog จะมีค่าใดเพิ่มขึ้น",
+   "stem": "ได้ยา GLP-1 analog อะไรเพิ่ม",
    "options": {
     "A": "Lipolysis",
     "B": "Insulin sensitivity",
@@ -1257,7 +1257,7 @@
   },
   "77/229": {
    "box": 22,
-   "stem": "ผู้ป่วยผิวคล้ำ ทำ ACTH stimulation test แล้ว cortisol ไม่เพิ่มขึ้น",
+   "stem": "มี skin hyperpigmentation ACTH stimulation แล้ว cortisol ไม่ขึ้น",
    "options": {
     "A": "Addison disease",
     "B": "Secondary adrenal insufficiency",
@@ -1271,7 +1271,7 @@
   },
   "77/230": {
    "box": 5,
-   "stem": "หญิงตกเลือดหลังคลอด (postpartum hemorrhage) แล้วมีความผิดปกติของต่อมใต้สมอง การวินิจฉัยคืออะไร",
+   "stem": "Postpartum hemorrhage",
    "options": {
     "A": "Sheehan syndrome",
     "B": "Pituitary apoplexy จาก adenoma",
@@ -1285,7 +1285,7 @@
   },
   "77/231": {
    "box": 4,
-   "stem": "ชายมาด้วย libido ลด FSH/LH ต่ำ prolactin สูง และฮอร์โมนอื่นต่ำ ข้อใดน่าจะเป็นน้อยที่สุด",
+   "stem": "A male patient presents with decreased libido, low FSH/LH, high prolactin, and low everything else. Which of the following is the least likely diagnosis?",
    "options": {
     "A": "Hyperprolactinemia",
     "B": "Macroprolactinemia",
@@ -1299,7 +1299,7 @@
   },
   "77/232": {
    "box": 9,
-   "stem": "ใน Graves' disease การตรวจใดช่วยวินิจฉัยน้อยที่สุด",
+   "stem": "Graves’ disease อะไรช่วยวินิจฉัยน้อยสุด",
    "options": {
     "A": "T3",
     "B": "T4",
@@ -1311,7 +1311,7 @@
   },
   "77/233": {
    "box": 26,
-   "stem": "ผู้ป่วย T2DM ได้ metformin แล้ว FPG ยัง 220 จึงเพิ่มยาอีกตัว ต่อมามีใจสั่น มือสั่นก่อนมื้ออาหาร ยาที่เพิ่มมีกลไกใด",
+   "stem": "คนไข้เป็น DM type 2 แพทย์จ่ายยา metformin แต่ยังมี fasting plasma glucose 220 จึงให้ยาเสริมอีกตัว แต่มีเกิดอาการ palpitation tremor before meal What is the mechanism of the medication?",
    "options": {
     "A": "PPAR receptor",
     "B": "Closed K+/ATP channel",
@@ -1325,9 +1325,9 @@
   },
   "77/241": {
    "box": 8,
-   "stem": "ผลของ thyroid hormone ต่อระบบหัวใจและหลอดเลือดคือข้อใด",
+   "stem": "ข้อใดคือผลของ thyroid hormone ต่อ cardiovascular system",
    "options": {
-    "A": "Increased cardiac contractility",
+    "A": "increased cardiac contractility",
     "B": "Increased heart rate",
     "C": "Increased heart rate and decreased peripheral vascular resistance",
     "D": "Increased cardiac contractility and increased heart rate",
@@ -1339,13 +1339,13 @@
   },
   "78/3": {
    "box": 3,
-   "stem": "ยาพาราเซตามอลลด set point ของอุณหภูมิกายด้วยกลไกจำเพาะใด",
+   "stem": "What is the mechanism of paracetamol that is specific to reduce body temperature set point?",
    "options": {
-    "A": "กระตุ้นกลไกระบายความร้อนที่ผิวหนัง",
-    "B": "ยับยั้ง COX ที่เนื้อเยื่อส่วนปลาย",
-    "C": "ยับยั้งการสร้าง prostaglandin ที่ hypothalamus",
-    "D": "เพิ่มเลือดไปเลี้ยงส่วนปลาย",
-    "E": "ยับยั้ง interleukin"
+    "A": "Activate heat-dissipating mechanism at skin",
+    "B": "Suppress COX enzyme at peripheral tissue",
+    "C": "Inhibit hypothalamic prostaglandin synthesis",
+    "D": "Enhance peripheral blood flow",
+    "E": "Inhibit interleukin"
    },
    "answer": "C",
    "why": "Paracetamol ลดไข้โดยยับยั้งเอนไซม์ COX ในระบบประสาทส่วนกลาง ลดการสร้าง PGE2 ที่ hypothalamus\n✗ A: การระบายความร้อนที่ผิวหนังเป็นผลตามมาหลังจาก set point ลดลง ไม่ใช่กลไกจำเพาะของยา\n✗ B: ยาออกฤทธิ์ยับยั้ง COX ส่วนปลายได้น้อยมาก จึงแทบไม่มีฤทธิ์ต้านการอักเสบ\n✓ C: ยับยั้ง COX ในสมอง ทำให้ลดการสร้าง prostaglandin E2 ที่ hypothalamus จึงปรับ set point ลงสู่ปกติ\n✗ D: การขยายหลอดเลือดส่วนปลายเป็นผลรองจากการลด set point ไม่ใช่กลไกหลักของยา\n✗ E: ไม่ได้ยับยั้งการหลั่ง interleukin โดยตรง",
@@ -1353,13 +1353,13 @@
   },
   "78/9": {
    "box": 13,
-   "stem": "ผู้ป่วย CKD กระดูกหักง่าย เกิดจากขาดเอนไซม์ใด",
+   "stem": "เป็น CKD กระดูกหักง่าย ขาด enzyme อะไร",
    "options": {
-    "A": "1α-hydroxylase",
-    "B": "20α-hydroxylase",
-    "C": "23α-hydroxylase",
-    "D": "24α-hydroxylase",
-    "E": "25α-hydroxylase"
+    "A": "1-alpha hydroxylase",
+    "B": "20- alpha hydroxylase",
+    "C": "23-alpha hydroxylase",
+    "D": "24-alpha hydroxylase",
+    "E": "25-alpha hydroxylase"
    },
    "answer": "A",
    "why": "ไตวายเรื้อรังทำให้ขาดเอนไซม์ 1α-hydroxylase ที่ไต ไม่สามารถสร้าง active vitamin D (calcitriol) ได้\n✓ A: อยู่ที่ proximal tubule ของไต ทำหน้าที่เปลี่ยน 25-OH vitamin D เป็น 1,25-(OH)2 vitamin D เมื่อไตเสียจึงดูดซึมแคลเซียมไม่ได้และกระดูกพรุน\n✗ B: ไม่ใช่เอนไซม์ในวิถีการกระตุ้นวิตามินดี\n✗ C: ไม่ใช่เอนไซม์หลักในการสร้าง active vitamin D\n✗ D: ทำหน้าที่ทำลายวิตามินดีให้อยู่ในรูปที่ไม่ออกฤทธิ์ ไม่ใช่ตัวสร้าง active vitamin D\n✗ E: อยู่ที่ตับ เปลี่ยนวิตามินดีเป็น 25-OH vitamin D จึงไม่ได้บกพร่องจากโรคไตโดยตรง",
@@ -1367,11 +1367,11 @@
   },
   "78/13": {
    "box": 8,
-   "stem": "กลไกการออกฤทธิ์ของ methimazole",
+   "stem": "What is the mechanism of methimazole?",
    "options": {
-    "A": "ยับยั้ง coupling ของ iodine",
-    "B": "ยับยั้งการเปลี่ยน T4 เป็น T3 ส่วนปลาย",
-    "C": "ยับยั้งการนำ I- เข้าเซลล์"
+    "A": "Inhibit coupling of iodine",
+    "B": "Inhibit peripheral conversion",
+    "C": "Inhibit I- uptake"
    },
    "answer": "A",
    "why": "Methimazole ยับยั้งเอนไซม์ thyroid peroxidase (TPO) ทำให้ยับยั้ง oxidation, organification และ coupling\n✓ A: การยับยั้ง TPO ทำให้ไม่สามารถจับคู่ (coupling) MIT/DIT เป็น T3 และ T4 ได้\n✗ B: การยับยั้ง 5'-deiodinase ส่วนปลายเป็นฤทธิ์ของ PTU, propranolol และ steroid ไม่ใช่ methimazole\n✗ C: การยับยั้ง Na+/I- symporter เป็นกลไกของ perchlorate และ thiocyanate",
@@ -1379,7 +1379,7 @@
   },
   "78/28": {
    "box": 24,
-   "stem": "วัยรุ่นอายุ 15 ปี มาด้วย polyuria polydipsia ข้อใดไม่เกี่ยวข้องกับภาวะนี้",
+   "stem": "เด็กอายุ 15 มาด้วย polyuria, polydipsia ข้อใดไม่เกี่ยวข้อง",
    "options": {
     "A": "Insulin deficiency",
     "B": "Insulin resistance",
@@ -1392,10 +1392,10 @@
   },
   "78/29": {
    "box": 19,
-   "stem": "หญิงมีขนดก (hirsutism) อัตราส่วนฮอร์โมน gonadotropin ผิดปกติ (โจทย์จำมาว่า FSH:LH สูง) ระดับ 17-hydroxy steroid ปกติ วินิจฉัยใด",
+   "stem": "ผู้หญิง hirturism, FSH:LH ratio สูง, normal 17-hydroxypregnenolone level. What is the diagnosis?",
    "options": {
     "A": "PCOS",
-    "B": "Cushing syndrome"
+    "B": "Cushing’s syndrome"
    },
    "answer": "A",
    "why": "หญิงมีขนดก ร่วมกับอัตราส่วน gonadotropin ผิดปกติ และ 17-hydroxy steroid ปกติ เข้าได้กับ PCOS\n✓ A: พบภาวะแอนโดรเจนเกิน (ขนดก) และสัดส่วน LH:FSH สูง โดยระดับ 17-OH ปกติช่วยแยก non-classic CAH ออกไปได้\n✗ B: มักมาด้วยลักษณะ cushingoid และ cortisol สูง ไม่ได้มีจุดเด่นที่อัตราส่วน LH:FSH",
@@ -1404,13 +1404,13 @@
   },
   "78/30": {
    "box": 24,
-   "stem": "วัยรุ่น 18 ปีเป็น T1DM HbA1c 15% ไม่ยอมฉีด insulin เพราะกลัวน้ำหนักขึ้น ควรทำอย่างไร",
+   "stem": "เด็ก 18 เป็น DM type 1 HbA1C 15% ไม่ยอมฉีดอินซูลินเพราะกลัวน้ำหนักขึ้น ควรทำยังไง",
    "options": {
-    "A": "เพิ่มขนาด insulin",
-    "B": "เปลี่ยนเป็น long-acting ฉีดวันละครั้ง",
-    "C": "ส่งพบนักโภชนาการวางแผนอาหาร",
-    "D": "ให้ psychosocial support และประเมิน eating disorder",
-    "E": "ติดตามน้ำตาลต่อเนื่อง"
+    "A": "เพิ่มโดสอินซูลิน",
+    "B": "เปลี่ยนเป็นแบบ long acting ที่ฉีดวันละครั้ง",
+    "C": "Refer to nutritionist เพื่อ diet plan",
+    "D": "Psychosocial support and asses for eating disorder",
+    "E": "Continuously monitor blood glucose"
    },
    "answer": "D",
    "why": "วัยรุ่น T1DM งดฉีดอินซูลินเพราะกลัวน้ำหนักขึ้น (diabulimia) ต้องให้การดูแลด้านจิตสังคมและประเมิน eating disorder\n✗ A: การเพิ่มขนาดยาไม่ได้ผลหากผู้ป่วยตั้งใจงดฉีดยาเอง\n✗ B: การเปลี่ยนชนิดอินซูลินไม่ช่วยแก้ความกลัวน้ำหนักขึ้นที่เป็นสาเหตุหลัก\n✗ C: การวางแผนอาหารอย่างเดียวไม่เพียงพอต่อการแก้ไขปัญหา eating disorder\n✓ D: เป็นภาวะ diabulimia ต้องให้ psychosocial support และประเมิน/รักษา eating disorder เป็นอันดับแรก\n✗ E: การติดตามน้ำตาลต่อเนื่องไม่แก้พฤติกรรมการงดฉีดอินซูลิน",
@@ -1418,12 +1418,12 @@
   },
   "78/31": {
    "box": 6,
-   "stem": "ให้ 5% dextrose in half-NSS (D5/N/2) ปริมาณมากแบบ bolus ร่างกายตอบสนองอย่างไร",
+   "stem": "ให้ 5% dextrose ผสม half-NSS (D/N/2) ด้วย high volume bolus จะมีการตอบสนองยังไง",
    "options": {
-    "A": "ADH ลดลง ANP ถูกกด",
-    "B": "ADH ลดลง RAAS ลดลง",
-    "C": "ADH เพิ่ม RAAS ลดลง",
-    "D": "ADH เพิ่ม ANP เพิ่ม"
+    "A": "Decreased ADH, suppressed ANP",
+    "B": "Decreased ADH, decreased RAAS",
+    "C": "Increased ADH, decreased RAAS",
+    "D": "Increased ADH, increased ANP"
    },
    "answer": "B",
    "why": "การให้ D5/N/2 ปริมาณมาก (เมื่อ dextrose ถูกใช้ไปจะเหลือสารน้ำ hypotonic) ทำให้ osmolality ลดและปริมาตรน้ำเพิ่ม\n✗ A: ปริมาตรน้ำที่เพิ่มขึ้นจะกระตุ้นการหลั่ง ANP ไม่ใช่กด ANP\n✓ B: Osmolality ที่ลดลงกดการหลั่ง ADH และปริมาตรน้ำที่เพิ่มขึ้นกดระบบ RAAS\n✗ C: Osmolality ที่ลดลงและปริมาตรที่เพิ่มขึ้นจะกด ADH ไม่ใช่เพิ่ม ADH\n✗ D: ทั้ง osmolality ที่ลดลงและปริมาตรที่เพิ่มขึ้นจะกด ADH ไม่ได้กระตุ้นให้เพิ่มขึ้น",
@@ -1431,11 +1431,11 @@
   },
   "78/33": {
    "box": 4,
-   "stem": "แม่กังวลเรื่องความสูงของลูก สิ่งใดช่วยเพิ่มการหลั่ง GH ตามสรีรวิทยา",
+   "stem": "แม่กังวลเรื่องความสูงลูก อะไรช่วยเพิ่ม physiologic GH",
    "options": {
     "A": "Somatomedin",
     "B": "Somatostatin",
-    "C": "การออกกำลังกาย",
+    "C": "Exercise",
     "D": "ไม่ต้องทำอะไร"
    },
    "answer": "C",
@@ -1444,11 +1444,11 @@
   },
   "78/44": {
    "box": 20,
-   "stem": "ผลข้างเคียงของ glucocorticoid ข้อใดถูก",
+   "stem": "What is a side effect of steroids?",
    "options": {
     "A": "Hyperglycemia",
     "B": "Hyperkalemia",
-    "C": "ไขมันเพิ่มที่แขนขา",
+    "C": "Increase fat at limbs",
     "D": "Hyponatremia"
    },
    "answer": "A",
@@ -1457,10 +1457,10 @@
   },
   "78/45": {
    "box": 10,
-   "stem": "เด็กชาวเขามีต่อมไทรอยด์โต สาเหตุน่าจะเป็นอะไร",
+   "stem": "เด็กหลังเขา thyroid โต เกิดจากอะไร",
    "options": {
     "A": "Iodine deficiency",
-    "B": "Graves disease",
+    "B": "Grave’s disease",
     "C": "Toxic goiter"
    },
    "answer": "A",
@@ -1469,12 +1469,12 @@
   },
   "78/55": {
    "box": 6,
-   "stem": "ดื่มน้ำวันละ 4 L, Sosm 300, Uosm 100 หลังงดน้ำ Uosm ไม่เปลี่ยน แต่ให้ desmopressin แล้ว Uosm สูงขึ้น วินิจฉัยใด",
+   "stem": "ดื่มน้ำ 4 ลิตรทุกวัน serum osmolarity = 300, urine osmolarity = 100 ให้ water restrict แล้ว urine osmolarity ไม่เปลี่ยนแปลง แต่พอให้ desmopressin พบว่า urine osmolarity มากขึ้น ถามว่าเป็นอะไร",
    "options": {
     "A": "Nephrogenic DI",
     "B": "Central DI",
     "C": "Psychogenic (อื่น ๆ)",
-    "D": "Primary polydipsia",
+    "D": "Primary Polydipsia",
     "E": "SIADH"
    },
    "answer": "B",
@@ -1483,7 +1483,7 @@
   },
   "78/56": {
    "box": 4,
-   "stem": "เด็กหญิง 7 ขวบ เต้านมโตก่อนวัย Tanner breast stage 2 เซลล์ใดมีการเพิ่มจำนวน",
+   "stem": "เด็กผู้หญิง 7 ขวบ มาด้วย breast โตผิดปกติ เจอ breast tanner stage 2, no sign of infertility ถามว่าเซลล์อะไร proliferate",
    "options": {
     "A": "GnRH neuron",
     "B": "Gonadotroph",
@@ -1497,13 +1497,13 @@
   },
   "78/69": {
    "box": 20,
-   "stem": "ข้อใดไม่ใช้ในการตรวจคัดกรอง Cushing syndrome",
+   "stem": "ข้อใดไม่ใช้ในการตรวจ Cushing",
    "options": {
     "A": "Morning cortisol",
     "B": "Morning ACTH",
     "C": "Dexamethasone suppression test",
     "D": "Morning saliva cortisol",
-    "E": "24-hour urine free cortisol"
+    "E": "24 hour urine free cortisol"
    },
    "answer": "B",
    "why": "ACTH ไม่ใช่การตรวจคัดกรอง Cushing syndrome แต่ใช้แยกสาเหตุหลังยืนยันภาวะ cortisol เกินแล้ว\n✗ A: แม้จะสู้ late-night cortisol ไม่ได้ แต่ยังเป็นการประเมินระดับ cortisol โดยตรง\n✓ B: ใช้แยกว่าเป็น ACTH-dependent หรือ ACTH-independent หลังจากยืนยันการวินิจฉัย Cushing แล้วเท่านั้น\n✗ C: 1 mg overnight DST เป็นหนึ่งในการตรวจคัดกรองมาตรฐานของ Cushing syndrome\n✗ D: Salivary cortisol เป็นการตรวจคัดกรองมาตรฐาน (โดยเฉพาะช่วงดึก)\n✗ E: 24-hour urine free cortisol เป็นการตรวจคัดกรองมาตรฐานของ Cushing syndrome",
@@ -1512,11 +1512,11 @@
   },
   "78/74": {
    "box": 24,
-   "stem": "ปัจจัยใดทำให้ค่าน้ำตาลจาก POCT ไม่ตรงกับผลจาก lab",
+   "stem": "อะไรทำให้ผล POCT glucose ไม่ตรงกับ lab",
    "options": {
-    "A": "Hct สูงมาก",
-    "B": "Hemoglobinopathy",
-    "C": "ภาวะเหล็กเกิน"
+    "A": "Very high Hct",
+    "B": "Hemoglobinopathies",
+    "C": "Iron excess"
    },
    "answer": "A",
    "why": "เครื่องตรวจน้ำตาลปลายนิ้ว (POCT) ใช้เลือดครบส่วน (whole blood) จึงถูกรบกวนโดยระดับ Hct ที่ผิดปกติมาก\n✓ A: เมื่อ Hct สูงมาก สัดส่วนพลาสมาจะลดลงและเม็ดเลือดแดงขวางการซึมผ่าน ทำให้เครื่องอ่านค่าน้ำตาลต่ำกว่าความเป็นจริง\n✗ B: มีผลรบกวนการตรวจค่า HbA1c มากกว่าการวัดระดับน้ำตาลด้วยเครื่อง POCT\n✗ C: ภาวะเหล็กเกินไม่ได้รบกวนความแม่นยำของเครื่องตรวจน้ำตาลปลายนิ้วโดยตรง",
@@ -1524,13 +1524,13 @@
   },
   "78/80": {
    "box": 22,
-   "stem": "มีสีคล้ำที่ oral mucosa เหนื่อยง่าย น้ำหนักลด ซึมเศร้า เบื่ออาหาร วินิจฉัยใด",
+   "stem": "Hyperpigmentation at oral mucosa เหนื่อยง่าย น้ำหนักลด depression anorexia เป็นโรคอะไร",
    "options": {
     "A": "Primary aldosteronism",
-    "B": "Cushing syndrome",
-    "C": "Addison disease",
+    "B": "Cushing’s syndrome",
+    "C": "Addison’s disease",
     "D": "Pheochromocytoma",
-    "E": "Graves disease"
+    "E": "Grave’s disease"
    },
    "answer": "C",
    "why": "เยื่อบุช่องปากคล้ำร่วมกับเหนื่อยง่าย น้ำหนักลด และเบื่ออาหาร เป็นอาการเด่นของ primary adrenal insufficiency (Addison disease)\n✗ A: มาด้วยความดันสูงและโพแทสเซียมต่ำ ไม่มีอาการผิวหรือเยื่อบุคล้ำและน้ำหนักลด\n✗ B: มาด้วยน้ำหนักเพิ่ม อ้วนลงพุง และความดันสูง ไม่ใช่เบื่ออาหารและน้ำหนักลด\n✓ C: Cortisol ต่ำทำให้ POMC/ACTH สูงขึ้นและกระตุ้นเม็ดสีที่ผิวหนังและเยื่อบุช่องปาก ร่วมกับอ่อนเพลียและน้ำหนักลด\n✗ D: มาด้วยความดันสูงเป็นพัก ๆ ใจสั่น เหงื่อแตก ไม่มีเยื่อบุช่องปากคล้ำ\n✗ E: มาด้วยใจสั่น ขี้ร้อน น้ำหนักลด แต่ไม่มีสีคล้ำที่เยื่อบุช่องปาก",
@@ -1538,10 +1538,10 @@
   },
   "78/81": {
    "box": 22,
-   "stem": "ผู้ป่วย Addison (สีคล้ำเยื่อบุ เหนื่อยง่าย น้ำหนักลด cortisol ต่ำ) พยาธิกำเนิดที่พบบ่อยคือ",
+   "stem": "Hyperpigmentation at oral mucosa เหนื่อยง่าย น้ำหนักลด depression anorexia cortisol ต่ำ ถาม pathophysiology",
    "options": {
-    "A": "Autoimmune ทำลายต่อมหมวกไตทำให้สร้าง cortisol ลดลง",
-    "B": "เลือดออกในต่อมหมวกไต"
+    "A": "Autoimmune attack at adrenal gland lead to reduce cortisol synthesis",
+    "B": "Adrenal hemorrhage"
    },
    "answer": "A",
    "why": "พยาธิกำเนิดที่พบบ่อยที่สุดของ Addison disease แบบเรื้อรังคือ autoimmune adrenalitis\n✓ A: ภูมิคุ้มกัน (เช่น anti-21-hydroxylase) ค่อย ๆ ทำลาย adrenal cortex ทำให้สร้าง cortisol ลดลงและเกิดอาการเรื้อรัง\n✗ B: เลือดออกในต่อมหมวกไต (เช่น Waterhouse–Friderichsen) มักมาด้วยอาการช็อกเฉียบพลันรุนแรง ไม่ใช่เรื้อรัง",
@@ -1549,7 +1549,7 @@
   },
   "78/82": {
    "box": 9,
-   "stem": "การตรวจใดช่วยวินิจฉัย Graves disease ได้น้อยที่สุด",
+   "stem": "What is not useful to diagnose Grave’s disease?",
    "options": {
     "A": "FT3",
     "B": "FT4",
@@ -1563,7 +1563,7 @@
   },
   "78/85": {
    "box": 13,
-   "stem": "ยารักษากระดูกพรุนหลังหมดประจำเดือนตัวใดเป็นยาเพิ่มการสร้างกระดูก (anabolic)",
+   "stem": "What is a bone formation drug for menopause?",
    "options": {
     "A": "Teriparatide",
     "B": "Alendronate",
@@ -1576,7 +1576,7 @@
   },
   "78/90": {
    "box": 23,
-   "stem": "ดื่มชานมไข่มุกหวาน ตัวรับของฮอร์โมนที่จัดการระดับน้ำตาลในเลือดเป็นชนิดใด",
+   "stem": "กิน sweet bubble tea อะไรทำงานเกี่ยวกับการจัดการ blood glucose",
    "options": {
     "A": "Tyrosine kinase",
     "B": "Gs",
@@ -1588,12 +1588,12 @@
   },
   "78/92": {
    "box": 13,
-   "stem": "กลไกของการให้ PTH แบบเป็นช่วง (intermittent) ในการรักษา osteoporosis",
+   "stem": "What is the mechanism of intermittent parathyroid hormone use for osteoporosis?",
    "options": {
-    "A": "ยับยั้ง osteoclast",
-    "B": "กระตุ้น osteoblast",
-    "C": "เพิ่ม OPG",
-    "D": "ยับยั้ง RANKL"
+    "A": "Inhibit osteoclast",
+    "B": "Stimulate osteoblast",
+    "C": "Increase OPG",
+    "D": "Inhibit RANKL"
    },
    "answer": "B",
    "why": "การให้ PTH แบบเป็นช่วง (intermittent) ออกฤทธิ์หลักในการกระตุ้น osteoblast เพื่อเพิ่มการสร้างกระดูก\n✗ A: PTH ไม่ได้ยับยั้ง osteoclast โดยตรง (การให้ต่อเนื่องกลับกระตุ้น osteoclast)\n✓ B: การให้แบบเป็นช่วงกระตุ้น osteoblast มากกว่า osteoclast เกิด anabolic window เพิ่มมวลกระดูก\n✗ C: PTH มักลด OPG และเพิ่ม RANKL เมื่อให้ต่อเนื่อง ไม่ได้เพิ่ม OPG เป็นกลไกหลัก\n✗ D: การยับยั้ง RANKL โดยตรงเป็นกลไกของยา denosumab",
@@ -1601,10 +1601,10 @@
   },
   "78/94": {
    "box": 14,
-   "stem": "ทำไม secondary hyperparathyroidism (จาก CKD) จึงมี Ca ต่ำ",
+   "stem": "ทำไม secondary hyperparathyroidism ถึง Ca ต่ำ",
    "options": {
-    "A": "Ca จับกับ anion เกิด complex",
-    "B": "25-hydroxycholecalciferol ลดลง"
+    "A": "Calcium anion complex",
+    "B": "Decreased 25 hydroxycholecalciferol"
    },
    "answer": "A",
    "why": "ในผู้ป่วย CKD ไตขับฟอสเฟตไม่ได้ ทำให้ฟอสเฟตคั่งและจับกับแคลเซียมเกิด complex ส่งผลให้ ionized Ca ลดลง\n✓ A: ฟอสเฟตที่คั่งในเลือดจับกับแคลเซียมลดระดับ ionized Ca ร่วมกับการขาด calcitriol ทำให้กระตุ้นการหลั่ง PTH\n✗ B: 25-hydroxylation เกิดที่ตับจึงไม่ได้ลดลงโดยตรงจาก CKD ตัวที่ลดคือ 1,25-(OH)2 vitamin D (calcitriol) ที่สร้างจากไต",
@@ -1612,10 +1612,10 @@
   },
   "78/96": {
    "box": 27,
-   "stem": "ผู้ป่วยตับแข็งเกิด hypoglycemia ระหว่างมื้ออาหาร เกิดจากกลไกใดบกพร่อง",
+   "stem": "Cirrhosis, hypoglycemia ระหว่างมื้อ เกิดจาก mechanism ใด impair",
    "options": {
-    "A": "การเก็บ glycogen ในตับ",
-    "B": "Gluconeogenesis ในตับ"
+    "A": "Hepatic glycogen storage",
+    "B": "Hepatic gluconeogenesis"
    },
    "answer": "A",
    "why": "ผู้ป่วยตับแข็งมีเนื้อตับลดลงทำให้สะสมไกลโคเจนได้น้อย จึงเกิดน้ำตาลตกได้ง่ายระหว่างมื้ออาหาร\n✓ A: ช่วงอดอาหารสั้น ๆ ระหว่างมื้อ ร่างกายพึ่งพาการสลายไกลโคเจนจากตับเป็นหลัก เมื่อตับเก็บไกลโคเจนได้น้อยจึงเกิด hypoglycemia เร็ว\n✗ B: Gluconeogenesis มีบทบาทเด่นเมื่ออดอาหารเป็นเวลานานมากกว่าช่วงสั้น ๆ ระหว่างมื้ออาหาร",
@@ -1624,7 +1624,7 @@
   },
   "78/98": {
    "box": 20,
-   "stem": "หญิง 70 ปีไม่มีประวัติจิตเวช ได้ prednisolone 5 วันแล้วไลฟ์สดทั้งคืน จะให้เงินพยาบาลแสนบาท วินิจฉัยใด",
+   "stem": "A 70-year-old female is admitted to hospital. She had no prior history of psychosis or substance abuse. She was prescribed prednisolone for some reason. After 5 days, she started to Live-streaming tiktok all night. Going to give her nurse 100,000 baht for taking care. What is the diagnosis?",
    "options": {
     "A": "Acute manic episode",
     "B": "Steroid-induced mania",
@@ -1638,12 +1638,12 @@
   },
   "78/113": {
    "box": 27,
-   "stem": "หญิงสูงอายุหน้ามืดเหงื่อแตกซ้ำ ๆ ลูกสาวเรียกรถพยาบาลบ่อย glucose 25 mg/dL ในโรงพยาบาลปกติ กลับบ้านไม่กี่ชั่วโมงเป็นซ้ำ insulin สูงแต่ C-peptide ต่ำ วินิจฉัยใด",
+   "stem": "An elderly woman has recurrent diaphoresis and syncope, her daughter frequently calls an emergency saying her mother is about to syncope. At admission she is diagnosed with hypoglycemia with glucose 25 mg/dl. At the hospital, her condition stabilized with no abnormalities on further investigation. She has another syncope just a few hours after discharge. her blood test revealed high insulin with low C-peptide, what is the diagnosis?",
    "options": {
     "A": "Insulinoma",
-    "B": "Factitious disorder (ทำกับตัวเอง)",
-    "C": "Somatic symptom disorder",
-    "D": "Conversion disorder",
+    "B": "Factitious syndrome",
+    "C": "Somatic symptom",
+    "D": "Conversion syndrome",
     "E": "Munchausen syndrome by proxy"
    },
    "answer": "E",
@@ -1653,7 +1653,7 @@
   },
   "78/140": {
    "box": 29,
-   "stem": "ลดน้ำหนักได้แล้ว ต่อมากลับกินมากขึ้น ฮอร์โมนใดเป็นสาเหตุ",
+   "stem": "เข้าคอร์สลดน้ำหนัก แล้วน้ำหนักลง พอเวลาผ่านมาพบว่ากินเยอะขึ้น ถามว่าอะไรเป็น hormone ที่เป็นสาเหตุ",
    "options": {
     "A": "Leptin",
     "B": "Adiponectin",
@@ -1666,9 +1666,9 @@
   },
   "78/164": {
    "box": 26,
-   "stem": "ผู้ป่วย T1DM มีปัญหาน้ำตาลสูงหลังอาหาร insulin ตัวใดควรใช้เป็น bolus ใน intensive regimen",
+   "stem": "คนไข้ DM1 มีปัญหา postprandial hyperglycemia อะไรควรอยู่ใน bolus intensive insulin therapy",
    "options": {
-    "A": "NPH",
+    "A": "NPH insulin",
     "B": "Aspart",
     "C": "Regular insulin",
     "D": "Detemir",
@@ -1680,12 +1680,12 @@
   },
   "78/167": {
    "box": 16,
-   "stem": "เด็กมีลักษณะ DiGeorge syndrome (micrognathia, low-set ears, del 22q11.2) โครงสร้างใดไม่มีความผิดปกติโดยตรง",
+   "stem": "ให้อาการ digeorge syndrome (micrognathia, low set ear, p22q1.2) ไม่มี direct defect ที่ไหน",
    "options": {
-    "A": "หัวใจ",
-    "B": "Chief cell ของ parathyroid",
+    "A": "Heart",
+    "B": "Chief cell of parathyroid",
     "C": "Thymus",
-    "D": "B cell ที่ทำงานได้",
+    "D": "Functional B cell",
     "E": "Follicular T cell"
    },
    "answer": "D",
@@ -1694,7 +1694,7 @@
   },
   "78/196": {
    "box": 29,
-   "stem": "ชายมี cholesterol สูง พ่อเสียชีวิตก่อนวัยจาก atherosclerosis นอกจาก cholesterol สูงจะพบ lipoprotein ใดสูงอีก",
+   "stem": "ชายเป็น Hypercholesterol พ่อตายจาก premature death from atherosclerosis นอกจากตรวจพบ cholesterol สูง จะพบอะไรสูงอีก",
    "options": {
     "A": "Chylomicron",
     "B": "VLDL",
@@ -1707,7 +1707,7 @@
   },
   "78/215": {
    "box": 2,
-   "stem": "ผู้ป่วยขาด GnRH, FSH, LH ต่อม anterior pituitary เจริญมาจากโครงสร้างใด",
+   "stem": "ให้อาการขาด FSH LH GnRH ถามว่า pituitary เจริญมาจากไร",
    "options": {
     "A": "Oral ectoderm",
     "B": "Neuroectoderm",
@@ -1721,10 +1721,10 @@
   },
   "78/216": {
    "box": 7,
-   "stem": "ก้อนที่คอแนวกลาง ขยับขึ้นลงตามการกลืน มีลักษณะใด",
+   "stem": "ก้อนที่คอ ขยับขึ้นลงได้ตามการกลืน มี characteristic เป็นยังไง",
    "options": {
-    "A": "ส่วนใหญ่ทำให้เกิด hyperthyroidism",
-    "B": "อยู่ตามแนวทางเคลื่อนลงของต่อมไทรอยด์"
+    "A": "Mostly cause hyperthyroidism",
+    "B": "Located along the path of thyroid gland dissemination"
    },
    "answer": "B",
    "why": "ก้อนกลางคอที่ขยับขึ้นลงตามการกลืนคือ thyroglossal duct cyst ซึ่งอยู่ตามแนวทางเคลื่อนลงของต่อมไทรอยด์\n✗ A: เป็นถุงน้ำจากเนื้อเยื่อค้างในวัยตัวอ่อน ไม่ได้สร้างฮอร์โมนเกินจนทำให้เกิด hyperthyroidism\n✓ B: เกิดจากท่อ thyroglossal duct ที่ไม่สลายตัวไปตามแนวการเคลื่อนลงของไทรอยด์จาก foramen cecum มาที่ลำคอ",
@@ -1733,9 +1733,9 @@
   },
   "78/X2": {
    "box": 15,
-   "stem": "ผู้ป่วย PTH สูง (ข้อท้ายไฟล์ จำมาเพียงสั้น ๆ) สาเหตุที่พบบ่อยที่สุดคือ",
+   "stem": "Parathyroid สูง",
    "options": {
-    "A": "Parathyroid adenoma",
+    "A": "PTH adenoma",
     "B": "Parathyroid hyperplasia",
     "C": "Parathyroid carcinoma",
     "D": "Secondary hyperparathyroidism จาก CKD"
@@ -1748,13 +1748,13 @@
   },
   "79/1": {
    "box": 27,
-   "stem": "ผู้ป่วยตับแข็ง decompensated แพทย์แนะนำกินมื้อเล็กบ่อย 4–6 มื้อ และต้องมีอาหารคาร์โบไฮเดรตก่อนนอน เพื่อชดเชยความบกพร่องของ pathway ใด",
+   "stem": "A patient with decompensated cirrhosis. As part of his nutritional management, the physician instructs the patient to eat small, frequent meals (4–6 meals per day), including a mandatory late-night carbohydrate-rich snack. This dietary recommendation is designed to compensate for a defect in which of the following metabolic pathways?",
    "options": {
     "A": "Glycogenolysis",
     "B": "Gluconeogenesis",
     "C": "Glycogenesis",
     "D": "Fatty acid oxidation",
-    "E": "Transaminase"
+    "E": "Transaminase enzyme function"
    },
    "answer": "C",
    "why": "ผู้ป่วยตับแข็งมีเนื้อตับลดลงจึงสร้างและสะสมไกลโคเจน (glycogenesis) ได้น้อย ต้องกินคาร์โบไฮเดรตก่อนนอนเพื่อชดเชย\n✗ A: ปัญหาต้นตอคือไม่มีไกลโคเจนให้สลาย เพราะตับสะสมไว้ไม่พอตั้งแต่แรก\n✗ B: อาหารคาร์โบไฮเดรตก่อนนอนช่วยลดความจำเป็นในการสลายกล้ามเนื้อมาทำ gluconeogenesis ไม่ได้ชดเชยความบกพร่องของตัววิถีนี้โดยตรง\n✓ C: ความบกพร่องของการสร้างและเก็บไกลโคเจนทำให้เข้าสู่ภาวะอดอาหารเร็วข้ามคืน การกินมื้อก่อนนอนช่วยทดแทนแหล่งพลังงานที่ขาดไป\n✗ D: ไม่ใช่กลไกหลักที่อาหารว่างคาร์โบไฮเดรตก่อนนอนเข้าไปชดเชย\n✗ E: เป็นเอนไซม์เกี่ยวกับเมแทบอลิซึมกรดอะมิโน ไม่ใช่ pathway หลักที่มื้อก่อนนอนชดเชย",
@@ -1763,13 +1763,13 @@
   },
   "79/3": {
    "box": 29,
-   "stem": "ผู้ป่วยมี xanthoma ที่ข้อศอก ไขมันผิดปกติ และ plasma ขุ่นขาวหลังปั่น สาเหตุคือ",
+   "stem": "A 45-year-old patient presents with yellowish plaques and nodules (xanthomas) around the elbows. Laboratory evaluation reveals an abnormal lipid profile, and a blood sample appears milky after centrifugation. Which of the following lipid abnormalities is the most likely cause of this finding?",
    "options": {
-    "A": "Triglyceride สูง",
-    "B": "LDL สูง",
-    "C": "HDL สูง",
-    "D": "VLDL สูง",
-    "E": "Lp(a) สูง"
+    "A": "Increased triglycerides",
+    "B": "Increased LDL cholesterol",
+    "C": "Increased HDL cholesterol",
+    "D": "Increased VLDL",
+    "E": "Increased lipoprotein(a)"
    },
    "answer": "A",
    "why": "Plasma ขุ่นขาวคล้ายน้ำนม (lipemic) ร่วมกับ xanthoma ที่ข้อศอก เกิดจากระดับ triglyceride สูงมาก\n✓ A: ภาวะ severe hypertriglyceridemia (chylomicron สูงมาก) ทำให้พลาสมาขุ่นขาวและเกิด eruptive/tuberous xanthoma\n✗ B: LDL สูงทำให้เกิด tendon xanthoma แต่ไม่ทำให้พลาสมาขุ่นขาว\n✗ C: HDL สูงไม่ทำให้พลาสมาขุ่นและไม่ทำให้เกิด xanthoma\n✗ D: VLDL ทำให้พลาสมาขุ่นได้บ้างแต่ตัวที่เป็นสาเหตุหลักของพลาสมาขุ่นขาวคล้ายน้ำนมคือ TG/chylomicron สูงมาก\n✗ E: Lp(a) สูงเพิ่มความเสี่ยงโรคหลอดเลือดหัวใจ ไม่ได้ทำให้พลาสมาขุ่นขาว",
@@ -1777,7 +1777,7 @@
   },
   "79/23": {
    "box": 1,
-   "stem": "เซลล์มี rough ER เสียหายรุนแรง ฮอร์โมนใดได้รับผลกระทบโดยตรงที่สุด",
+   "stem": "A cell has severe damage to its rough endoplasmic reticulum (RER). Which of the following hormones would be most directly affected?",
    "options": {
     "A": "Insulin",
     "B": "Estrogen",
@@ -1791,12 +1791,12 @@
   },
   "79/26": {
    "box": 10,
-   "stem": "เด็ก Down syndrome จาก Robertsonian translocation ควรตรวจคัดกรองอะไรเป็นประจำ",
+   "stem": "A child with Down syndrome due to a Robertsonian translocation is being evaluated for associated medical conditions. Which of the following tests should be routinely performed?",
    "options": {
     "A": "Thyroid function test",
     "B": "Liver function test",
     "C": "Renal function test",
-    "D": "Serum calcium",
+    "D": "Serum calcium level",
     "E": "Coagulation profile"
    },
    "answer": "A",
@@ -1805,7 +1805,7 @@
   },
   "79/27": {
    "box": 23,
-   "stem": "ติดถ้ำไม่มีอาหาร 7 วัน สารใดจากเนื้อเยื่อไขมันถูกส่งไปตับเพื่อใช้ใน gluconeogenesis",
+   "stem": "A person becomes trapped in a cave and has no food for 7 days. During prolonged starvation, muscle and fat stores are broken down to provide energy. Which metabolite released from adipose tissue is transported to the liver and used for gluconeogenesis?",
    "options": {
     "A": "Urea",
     "B": "Ketone bodies",
@@ -1819,13 +1819,13 @@
   },
   "79/37": {
    "box": 3,
-   "stem": "วิ่ง 10 km กลางแดดร้อน เหงื่อออกมาก กลไกหลักคือ",
+   "stem": "A healthy person runs 10 km on a hot, sunny day and develops profuse sweating. Which mechanism is primarily responsible for this response?",
    "options": {
-    "A": "Adrenergic กระตุ้น apocrine gland",
-    "B": "Cholinergic กระตุ้น eccrine gland",
-    "C": "กระตุ้น sebaceous gland",
-    "D": "หลอดเลือดผิวหนังหดตัว",
-    "E": "Insensible loss ผ่าน stratum corneum"
+    "A": "Adrenergic stimulation of apocrine glands",
+    "B": "Cholinergic stimulation of eccrine glands",
+    "C": "Stimulation of sebaceous glands",
+    "D": "Cutaneous vasoconstriction",
+    "E": "Insensible fluid loss through the stratum corneum"
    },
    "answer": "B",
    "why": "การขับเหงื่อเพื่อระบายความร้อนขณะออกกำลังกายเกิดจากระบบซิมพาเทติกที่ใช้ ACh กระตุ้น eccrine sweat gland\n✗ A: Apocrine gland ตอบสนองต่ออารมณ์และความเครียดผ่าน adrenergic สร้างกลิ่นตัว ไม่ใช่กลไกหลักในการระบายความร้อน\n✓ B: Sympathetic cholinergic fiber หลั่ง ACh จับ muscarinic receptor บน eccrine gland เพื่อขับเหงื่อระบายความร้อน\n✗ C: สร้างไขมัน (sebum) เคลือบผิว ไม่ได้ทำหน้าที่ขับเหงื่อระบายความร้อน\n✗ D: การหดตัวของหลอดเลือดผิวหนังเป็นการเก็บรักษาความร้อนในอากาศหนาว ตรงข้ามกับการระบายความร้อน\n✗ E: เป็นการระเหยน้ำตามปกติโดยไม่ผ่านต่อมเหงื่อ ไม่ใช่กลไกหลักที่ตอบสนองต่อการออกกำลังกายกลางแดด",
@@ -1833,7 +1833,7 @@
   },
   "79/44": {
    "box": 29,
-   "stem": "เด็กกินไม่หยุด อ้วน กล้ามเนื้ออ่อนแรง พัฒนาการช้า ตัวเตี้ย กลุ่มอาการใด",
+   "stem": "A child presents with excessive hunger (hyperphagia), overeating, obesity, hypotonia, developmental delay, and short stature. Which genetic disorder is most likely?",
    "options": {
     "A": "Prader-Willi syndrome",
     "B": "Angelman syndrome",
@@ -1847,13 +1847,13 @@
   },
   "79/47": {
    "box": 15,
-   "stem": "ผู้สูงอายุปวดหลังเรื้อรัง albumin 3.0, Cr 2.0, Ca 13 mg/dL น่าจะพบผลแล็บใด",
+   "stem": "A 70-year-old patient presents with persistent back pain. Laboratory studies show an albumin level of 3.0 g/dL, serum creatinine of 2.0 mg/dL, and calcium of 13 mg/dL. Which of the following laboratory findings is most likely?",
    "options": {
-    "A": "Free light chain ชนิด monoclonal เพิ่มขึ้น",
-    "B": "Immunoglobulin ในซีรัมลดลง",
-    "C": "ALP สูง",
-    "D": "Erythropoietin เพิ่ม",
-    "E": "การสลายกระดูกลดลง"
+    "A": "Increased monoclonal free light chains relative to albumin",
+    "B": "Decreased serum immunoglobulin production",
+    "C": "Increased serum alkaline phosphatase",
+    "D": "Increased erythropoietin production",
+    "E": "Decreased bone resorption"
    },
    "answer": "A",
    "why": "ผู้สูงอายุปวดหลังเรื้อรัง แคลเซียมสูง (13 mg/dL) และไตเสื่อม (Cr 2.0) เข้าได้กับ multiple myeloma\n✓ A: Plasma cell เนื้องอกสร้าง monoclonal immunoglobulin และ free light chain (Bence Jones protein) เพิ่มขึ้น\n✗ B: ระดับ immunoglobulin รวมในซีรัมมักสูงขึ้นจาก M-protein (แม้แอนติบอดีปกติจะลดลง)\n✗ C: แม้มีการสลายกระดูกมากแต่ osteoblast ถูกกด ทำให้ระดับ ALP มักปกติ\n✗ D: ภาวะไตเสื่อมทำให้การสร้าง erythropoietin ลดลงและเกิดโลหิตจาง ไม่ได้เพิ่มขึ้น\n✗ E: โรคนี้กระตุ้น osteoclast ทำให้การสลายกระดูกเพิ่มขึ้นจนเกิด lytic lesion และแคลเซียมสูง",
@@ -1861,13 +1861,13 @@
   },
   "79/94": {
    "box": 6,
-   "stem": "บาดเจ็บที่ hypothalamus จากอุบัติเหตุ ฮอร์โมนใดเกี่ยวข้องโดยตรงกับการคั่งน้ำ",
+   "stem": "A patient is involved in a motor vehicle accident and sustains an injury involving the hypothalamus. Which hormone is most directly associated with water retention?",
    "options": {
     "A": "Cortisol",
-    "B": "ADH",
+    "B": "Antidiuretic hormone",
     "C": "Renin",
     "D": "Aldosterone",
-    "E": "ANP"
+    "E": "Atrial natriuretic peptide"
    },
    "answer": "B",
    "why": "ADH สร้างที่ hypothalamus และออกฤทธิ์โดยตรงต่อ collecting duct ในการดูดน้ำกลับ\n✗ A: สร้างจาก adrenal cortex ไม่ได้เป็นฮอร์โมนหลักที่ควบคุมการดูดกลับน้ำอิสระโดยตรง\n✓ B: สร้างจาก supraoptic/paraventricular nucleus ของ hypothalamus กระตุ้น aquaporin-2 ที่ไต เมื่อบาดเจ็บจึงเสียการคั่งน้ำ (central DI)\n✗ C: เป็นเอนไซม์สร้างจาก JG cell ของไต ไม่ได้สร้างที่ hypothalamus\n✗ D: สร้างจาก adrenal cortex ทำหน้าที่ดูดกลับโซเดียมเป็นหลัก ไม่ใช่การดูดน้ำอิสระโดยตรงจาก hypothalamus\n✗ E: สร้างจากหัวใจห้องบน ทำหน้าที่ขับโซเดียมและน้ำออก ไม่ใช่คั่งน้ำ",
@@ -1875,7 +1875,7 @@
   },
   "79/102": {
    "box": 29,
-   "stem": "หญิงมีผิวหนาสีดำนุ่มที่คอและรักแร้ ร่วมกับน้ำตาลสูงและไขมันผิดปกติ ภาวะใดสัมพันธ์มากที่สุด",
+   "stem": "A 35-year-old woman presents with dark, velvety thickening of the skin on the neck and axillae. Laboratory tests show hyperglycemia and dyslipidemia. Which underlying condition is most likely associated with these findings?",
    "options": {
     "A": "Metabolic syndrome",
     "B": "Cushing disease",
@@ -1889,7 +1889,7 @@
   },
   "79/111": {
    "box": 13,
-   "stem": "หญิง osteoporosis มีการสลายกระดูกเพิ่ม สารใดที่ osteoblast สร้างแล้วกระตุ้นการเจริญและทำงานของ osteoclast",
+   "stem": "A woman with osteoporosis has increased bone resorption. Which substance produced by osteoblasts promotes differentiation and activation of osteoclasts?",
    "options": {
     "A": "Osteoprotegerin",
     "B": "Calcitonin",
@@ -1903,7 +1903,7 @@
   },
   "79/115": {
    "box": 7,
-   "stem": "ผ่าตัด total thyroidectomy ต้องระวังไม่ให้เส้นประสาทใดบาดเจ็บเพื่อป้องกันสายเสียงผิดปกติ",
+   "stem": "A 45-year-old woman undergoes a total thyroidectomy for a large multinodular goiter. During the operation, the surgeon carefully identifies and preserves the nerves located near the thyroid gland to prevent postoperative vocal cord dysfunction. Which of the following nerves is particularly important to avoid injury during thyroidectomy?",
    "options": {
     "A": "Hypoglossal nerve",
     "B": "Phrenic nerve",
@@ -1917,7 +1917,7 @@
   },
   "79/183": {
    "box": 29,
-   "stem": "ชาย LDL 60, HDL 30, TG 1,500 mg/dL ยาใดเหมาะที่สุดเพื่อลด TG และป้องกันตับอ่อนอักเสบ",
+   "stem": "A 52-year-old man undergoes a lipid profile showing LDL-C of 60 mg/dL, HDL-C of 30 mg/dL, and triglycerides of 1,500 mg/dL. Which medication is most appropriate to reduce his markedly elevated triglyceride level and prevent pancreatitis?",
    "options": {
     "A": "PCSK9 inhibitor",
     "B": "HMG-CoA reductase inhibitor",
@@ -1931,13 +1931,13 @@
   },
   "79/184": {
    "box": 28,
-   "stem": "ชายมีแผลในกระเพาะซ้ำและท้องเสียเรื้อรัง gastrin สูงมาก (Zollinger-Ellison) เซลล์ใดในกระเพาะน่าจะ hyperplasia",
+   "stem": "A 52-year-old man presents with recurrent peptic ulcers and chronic diarrhea. Laboratory testing reveals markedly elevated serum gastrin levels, consistent with Zollinger-Ellison syndrome. Which gastric cell type is most likely to undergo hyperplasia?",
    "options": {
-    "A": "Mucous neck cell",
-    "B": "Parietal cell",
-    "C": "ECL cell",
-    "D": "Chief cell",
-    "E": "G cell"
+    "A": "Mucous neck cells",
+    "B": "Parietal cells",
+    "C": "Enterochromaffin-like (ECL) cells",
+    "D": "Chief cells",
+    "E": "G cells"
    },
    "answer": "C",
    "why": "ภาวะ hypergastrinemia เรื้อรังใน Zollinger–Ellison syndrome มี trophic effect โดยตรงต่อ ECL cell ในกระเพาะอาหาร\n✗ A: สร้างเมือกป้องกันกรด ไม่ใช่เซลล์เป้าหมายหลักของ trophic effect จาก gastrin\n✗ B: เพิ่มมวลเซลล์ได้เช่นกัน แต่ตัวที่ถูกกระตุ้นโดยตรงจาก gastrin จนเกิด hyperplasia และอาจกลายเป็น gastric carcinoid คือ ECL cell\n✓ C: Gastrin กระตุ้น ECL cell โดยตรงให้หลั่ง histamine และเกิด hyperplasia (อาจพัฒนาเป็น gastric carcinoid ได้)\n✗ D: สร้าง pepsinogen ไม่ใช่เซลล์เป้าหมายหลักของ gastrin\n✗ E: เป็นเซลล์ที่สร้าง gastrin แต่ใน ZES gastrin มาจากเนื้องอก gastrinoma จึงไม่ได้เกิด G cell hyperplasia",
@@ -1945,13 +1945,13 @@
   },
   "79/189": {
    "box": 29,
-   "stem": "ชายเป็น acute pancreatitis ผลแล็บใดเป็นสาเหตุที่ยอมรับของตับอ่อนอักเสบ",
+   "stem": "A 42-year-old man presents with severe epigastric pain radiating to the back and elevated serum lipase. He is diagnosed with acute pancreatitis. Which of the following laboratory findings is a recognized cause of acute pancreatitis?",
    "options": {
-    "A": "Lp(a) สูง",
-    "B": "LDL สูง",
-    "C": "HDL ต่ำ",
-    "D": "Total cholesterol สูง",
-    "E": "Triglyceride >1,000 mg/dL"
+    "A": "Elevated lipoprotein(a)",
+    "B": "Elevated LDL cholesterol",
+    "C": "Decreased HDL cholesterol",
+    "D": "Elevated total cholesterol",
+    "E": "Triglyceride level >1,000 mg/dL"
    },
    "answer": "E",
    "why": "ระดับ triglyceride >1,000 mg/dL เป็นสาเหตุสำคัญอันดับ 3 ของ acute pancreatitis รองจากนิ่วในถุงน้ำดีและแอลกอฮอล์\n✗ A: เพิ่มความเสี่ยงโรคหลอดเลือดหัวใจและหลอดเลือดสมอง ไม่ได้ทำให้เกิดตับอ่อนอักเสบ\n✗ B: เพิ่มความเสี่ยงหลอดเลือดแดงแข็ง ไม่ใช่สาเหตุของตับอ่อนอักเสบ\n✗ C: เป็นปัจจัยเสี่ยงโรคหลอดเลือดหัวใจ ไม่ทำให้เกิดตับอ่อนอักเสบ\n✗ D: คอเลสเตอรอลรวมสูงไม่ได้เป็นสาเหตุโดยตรงของ acute pancreatitis\n✓ E: Chylomicron ที่สูงมากทำให้เกิดการอุดตันหลอดเลือดฝอยและปลดปล่อยกรดไขมันอิสระที่เป็นพิษต่อเซลล์ตับอ่อน",
@@ -1959,7 +1959,7 @@
   },
   "79/193": {
    "box": 15,
-   "stem": "หญิงเป็นมะเร็งโพรงหลังจมูก อ่อนเพลีย ท้องผูก กระหายน้ำ Ca 13.7 mg/dL หลังให้น้ำเกลือเพียงพอแล้ว ควรให้ยาใดเพิ่ม",
+   "stem": "A 40-year-old woman with nasopharyngeal carcinoma presents with fatigue, constipation, and increased thirst. Laboratory testing shows a serum calcium level of 13.7 mg/dL. After adequate IV hydration, which of the following is the most appropriate additional treatment?",
    "options": {
     "A": "Acetazolamide",
     "B": "Tolvaptan",
@@ -1974,13 +1974,13 @@
   },
   "79/196": {
    "box": 21,
-   "stem": "ชาย 42 ปี ความดันสูงต่อเนื่อง K ต่ำก้ำกึ่ง HCO3 สูง ไม่ได้ใช้ยาขับปัสสาวะ ตรวจเบื้องต้นใดเพื่อหา primary hyperaldosteronism",
+   "stem": "A 42-year-old previously healthy man is found to have persistent hypertension on several visits. Laboratory testing shows a borderline low serum potassium level and an elevated bicarbonate level. There is no history of diuretic use. Which of the following is the most appropriate initial test to evaluate for primary hyperaldosteronism?",
    "options": {
-    "A": "EKG",
-    "B": "CT angiography สมอง",
+    "A": "Electrocardiography",
+    "B": "CT angiography of the brain",
     "C": "Plasma aldosterone-to-renin ratio",
-    "D": "Serum cortisol อย่างเดียว",
-    "E": "24-h urine metanephrine"
+    "D": "Serum cortisol level alone",
+    "E": "24-hour urinary metanephrine level"
    },
    "answer": "C",
    "why": "ความดันโลหิตสูงร่วมกับ hypokalemia และ metabolic alkalosis เป็นข้อบ่งชี้ให้คัดกรอง primary hyperaldosteronism ด้วย ARR\n✗ A: ใช้ประเมินภาวะแทรกซ้อนทางหัวใจหรือผลของโพแทสเซียมต่ำ ไม่ใช่การตรวจหาสาเหตุของโรค\n✗ B: ไม่เกี่ยวข้องกับการคัดกรอง primary hyperaldosteronism\n✓ C: Plasma aldosterone-to-renin ratio (ARR) เป็นการตรวจคัดกรองมาตรฐาน (aldosterone สูงร่วมกับ renin ถูกกดต่ำ)\n✗ D: ใช้ประเมิน Cushing syndrome ไม่ใช่ primary hyperaldosteronism\n✗ E: ใช้คัดกรอง pheochromocytoma ไม่ใช่ primary hyperaldosteronism",
@@ -1988,13 +1988,13 @@
   },
   "79/198": {
    "box": 24,
-   "stem": "ผู้ป่วยเบาหวานนานมี albuminuria เพิ่มขึ้น การเปลี่ยนแปลงของ glomerular filtration barrier ใดเป็นลักษณะของ diabetic nephropathy",
+   "stem": "A patient with long-standing diabetes mellitus develops progressive albuminuria. Which change in the glomerular filtration barrier is characteristic of diabetic nephropathy?",
    "options": {
-    "A": "สูญเสีย negative charge ของ GBM",
-    "B": "GBM มี positive charge เพิ่ม",
-    "C": "Podocyte หายทั้งหมด",
-    "D": "Endothelial fenestration เพิ่ม",
-    "E": "GBM บางลง"
+    "A": "Loss of the negative charge of the glomerular basement membrane",
+    "B": "Increased positive charge of the glomerular basement membrane",
+    "C": "Complete loss of podocytes",
+    "D": "Increased fenestration of glomerular endothelial cells",
+    "E": "Thinning of the glomerular basement membrane"
    },
    "answer": "A",
    "why": "การเกิด albuminuria ใน diabetic nephropathy เกี่ยวข้องกับการสูญเสียประจุลบบน glomerular basement membrane\n✓ A: Nonenzymatic glycation ทำให้ heparan sulfate ลดลง GBM จึงเสียประจุลบและไม่สามารถต้านทานการรั่วของ albumin ที่มีประจุลบได้\n✗ B: GBM ไม่ได้เพิ่มประจุบวก แต่เกิดจากการสูญเสียประจุลบเดิม\n✗ C: Podocyte ได้รับบาดเจ็บและลดจำนวนลง แต่ไม่ได้หายไปทั้งหมด\n✗ D: ไม่ใช่กลไกหลักของการรั่วโปรตีนใน diabetic nephropathy\n✗ E: ใน diabetic nephropathy GBM จะหนาตัวขึ้น ส่วน GBM บางลงเป็นลักษณะของ thin basement membrane disease",
@@ -2002,7 +2002,7 @@
   },
   "79/199": {
    "box": 24,
-   "stem": "หญิงเบาหวานคุมไม่ดี (HbA1c 9.2%) มี microalbuminuria biopsy ไตพบ tubular basement membrane หนาร่วมกับการอักเสบเรื้อรังใน interstitium วินิจฉัยใด",
+   "stem": "A 60-year-old woman with poorly controlled diabetes mellitus (HbA1c 9.2%) develops microalbuminuria. Kidney biopsy shows thickening of the tubular basement membranes with chronic interstitial inflammatory changes. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Diabetic glomerulosclerosis",
     "B": "Acute interstitial nephritis",
@@ -2016,11 +2016,11 @@
   },
   "79/207": {
    "box": 6,
-   "stem": "ชายเป็น schizophrenia สับสน Na 120, Sosm 270, Uosm 70 (ต่ำมาก), urine Na <20 สาเหตุคือ",
+   "stem": "A 30-year-old man with schizophrenia develops confusion. Laboratory testing shows a serum Na⁺ of 120 mEq/L and serum osmolality of 270 mOsm/kg. Urine osmolality is markedly low at 70 mOsm/kg, and urine Na⁺ is less than 20 mEq/L. Which of the following is the most likely cause?",
    "options": {
     "A": "SIADH",
-    "B": "Central DI",
-    "C": "Nephrogenic DI",
+    "B": "Central diabetes insipidus",
+    "C": "Nephrogenic diabetes insipidus",
     "D": "Psychogenic polydipsia",
     "E": "Cerebral salt wasting"
    },
@@ -2030,13 +2030,13 @@
   },
   "79/214": {
    "box": 4,
-   "stem": "หญิงหลังคลอดที่ให้นมลูกยังไม่มีประจำเดือนและไม่ตกไข่ กลไกหลักคือ",
+   "stem": "A woman remains amenorrheic and does not ovulate during the early postpartum period while breastfeeding. Which of the following mechanisms primarily contributes to the suppression of ovulation?",
    "options": {
-    "A": "Corpus luteum หลั่ง progesterone เพิ่ม",
-    "B": "Oxytocin กระตุ้นการตกไข่ต่อเนื่อง",
-    "C": "Prolactin ยับยั้งการหลั่ง GnRH",
-    "D": "LH เพิ่มขึ้น",
-    "E": "FSH เพิ่มขึ้น"
+    "A": "Increased progesterone secretion from the corpus luteum",
+    "B": "Sustained stimulation of ovulation by oxytocin",
+    "C": "Inhibition of GnRH secretion by prolactin",
+    "D": "Increased LH secretion from the anterior pituitary",
+    "E": "Increased FSH secretion from the anterior pituitary"
    },
    "answer": "C",
    "why": "การให้นมบุตรทำให้ระดับ prolactin สูง ซึ่งยับยั้งการหลั่ง GnRH จึงไม่ตกไข่และไม่มีประจำเดือน (lactational amenorrhea)\n✗ A: เมื่อไม่ตกไข่จะไม่มี corpus luteum มาสร้าง progesterone\n✗ B: Oxytocin ทำหน้าที่กระตุ้นการบีบตัวขับน้ำนม (milk let-down) ไม่ได้กระตุ้นการตกไข่\n✓ C: การดูดนมกระตุ้น prolactin ซึ่งกดการหลั่ง GnRH แบบ pulsatile ทำให้ LH/FSH ต่ำและยับยั้งการตกไข่\n✗ D: ระดับ LH ลดลงจากการถูกกด GnRH ไม่ใช่เพิ่มขึ้น\n✗ E: ระดับ FSH ลดลงจากการถูกกด GnRH ไม่ใช่เพิ่มขึ้น",
@@ -2044,7 +2044,7 @@
   },
   "79/231": {
    "box": 19,
-   "stem": "ทารก 46,XY อวัยวะเพศภายนอกกำกวม ต่อมามีความดันสูงและ K ต่ำ ขาดเอนไซม์ใด",
+   "stem": "A newborn with a 46,XY karyotype has ambiguous external genitalia but normal internal female reproductive organs. During childhood, the patient develops hypertension and hypokalemia. Which enzyme deficiency is most likely responsible?",
    "options": {
     "A": "21α-hydroxylase",
     "B": "17α-hydroxylase",
@@ -2058,12 +2058,12 @@
   },
   "79/241": {
    "box": 18,
-   "stem": "ชายเผชิญแผ่นดินไหว ตกใจกลัว ร่างกายเกิด fight-or-flight ภายในไม่กี่วินาที ฮอร์โมนใดหลั่งออกมาก่อน",
+   "stem": "A 35-year-old man experiences a sudden earthquake and becomes acutely frightened. Within seconds, his body initiates the “fight-or-flight” response. Which hormone is released first in this situation?",
    "options": {
     "A": "ACTH",
     "B": "Cortisol",
     "C": "Epinephrine",
-    "D": "GH",
+    "D": "Growth hormone (GH)",
     "E": "Glucagon"
    },
    "answer": "C",
@@ -2072,13 +2072,13 @@
   },
   "79/243": {
    "box": 4,
-   "stem": "ชาย 80 ปี IGF-1 ในเลือดต่ำมาก อธิบายได้ดีที่สุดด้วย",
+   "stem": "An 80-year-old man is found to have significantly reduced serum levels of insulin-like growth factor 1 (IGF-1). Which of the following best explains this finding?",
    "options": {
-    "A": "GH หลั่งลดลง",
-    "B": "GH หลั่งเพิ่มขึ้น",
-    "C": "ตับไวต่อ GH เพิ่มขึ้น",
-    "D": "Somatostatin หลั่งลดลง",
-    "E": "GHRH หลั่งเพิ่มขึ้น"
+    "A": "Decreased growth hormone (GH) secretion",
+    "B": "Increased growth hormone (GH) secretion",
+    "C": "Increased hepatic sensitivity to GH",
+    "D": "Decreased somatostatin secretion",
+    "E": "Increased hypothalamic GHRH secretion"
    },
    "answer": "A",
    "why": "ระดับ IGF-1 ที่ต่ำมากในผู้สูงอายุ 80 ปีอธิบายได้จากการหลั่ง growth hormone ที่ลดลงตามวัย (somatopause)\n✓ A: เมื่ออายุมากขึ้น การหลั่ง GH จากต่อมใต้สมองลดลงตามธรรมชาติ ทำให้ตับสร้าง IGF-1 ลดลงตามไปด้วย\n✗ B: หาก GH หลั่งเพิ่มขึ้นจะกระตุ้นให้ตับสร้าง IGF-1 สูงขึ้น\n✗ C: หากตับไวต่อ GH เพิ่มขึ้นจะทำให้ระดับ IGF-1 สูงขึ้น ไม่ใช่ต่ำลง\n✗ D: Somatostatin เป็นตัวยับยั้ง GH หากลดลงจะทำให้ GH และ IGF-1 สูงขึ้น\n✗ E: GHRH เป็นตัวกระตุ้น GH หากเพิ่มขึ้นจะทำให้ GH และ IGF-1 สูงขึ้น",
@@ -2086,11 +2086,11 @@
   },
   "79/244": {
    "box": 24,
-   "stem": "หญิงตั้งครรภ์ไตรมาสแรก มีประวัติโรคภูมิต้านตนเองและโรคต่อมไร้ท่อคุมไม่ดี ภาวะใดเสี่ยงภาวะแทรกซ้อนต่อแม่และทารกสูงเป็นพิเศษ",
+   "stem": "A 28-year-old pregnant woman is evaluated during her first trimester. She has a history of autoimmune disease and is found to have poorly controlled endocrine disease. Which condition is associated with a particularly high risk of complications for both the mother and fetus if poorly controlled during pregnancy?",
    "options": {
     "A": "Hashimoto thyroiditis",
     "B": "Graves disease",
-    "C": "Type 1 DM",
+    "C": "Type 1 diabetes mellitus",
     "D": "Iron deficiency anemia",
     "E": "Thyroid storm"
    },
@@ -2100,12 +2100,12 @@
   },
   "79/245": {
    "box": 12,
-   "stem": "หญิงมีก้อนไทรอยด์ ตรวจพบ RET mutation และ calcitonin สูง วินิจฉัยใด",
+   "stem": "A 45-year-old woman presents with a thyroid nodule. Genetic testing reveals a mutation in the RET proto-oncogene, and laboratory studies show an elevated serum calcitonin level. Which of the following is the most likely diagnosis?",
    "options": {
-    "A": "Papillary carcinoma",
-    "B": "Follicular carcinoma",
-    "C": "Anaplastic carcinoma",
-    "D": "Medullary carcinoma",
+    "A": "Papillary thyroid carcinoma",
+    "B": "Follicular thyroid carcinoma",
+    "C": "Anaplastic thyroid carcinoma",
+    "D": "Medullary thyroid carcinoma",
     "E": "Thyroid lymphoma"
    },
    "answer": "D",
@@ -2114,13 +2114,13 @@
   },
   "79/246": {
    "box": 22,
-   "stem": "หญิงอ่อนเพลีย น้ำหนักลด ผิวคล้ำ Na ต่ำ K สูง น้ำตาลต่ำ cortisol เช้าต่ำ ACTH สูงมาก ผลใดสนับสนุนว่าเป็น primary adrenal insufficiency มากที่สุด",
+   "stem": "A 45-year-old woman presents with fatigue, weight loss, and hyperpigmentation. Laboratory studies show hyponatremia, hyperkalemia, hypoglycemia, low morning cortisol, and markedly elevated ACTH. Which finding most strongly correlates with primary adrenal insufficiency?",
    "options": {
-    "A": "DHEA ต่ำ",
-    "B": "Urine Na ต่ำ",
-    "C": "17-OH progesterone ต่ำ",
-    "D": "11-deoxycorticosterone สูง",
-    "E": "Renin สูง"
+    "A": "Low DHEA",
+    "B": "Low urine sodium",
+    "C": "Low 17-hydroxyprogesterone",
+    "D": "High 11-deoxycorticosterone",
+    "E": "Elevated renin"
    },
    "answer": "E",
    "why": "Primary adrenal insufficiency (Addison) ทำลาย zona glomerulosa ด้วย ทำให้ขาด aldosterone และระดับ renin สูงชดเชย\n✗ A: DHEA ต่ำพบได้ทั้งใน primary และ secondary adrenal insufficiency จึงแยกกันไม่ได้ดีเท่า renin\n✗ B: การขาด aldosterone ทำให้ไตเสียโซเดียมออกทางปัสสาวะ ดังนั้น urine Na จะสูง ไม่ใช่ต่ำ\n✗ C: ไม่ใช่ค่าหลักที่ใช้แยก primary จาก secondary adrenal insufficiency\n✗ D: DOC สูงพบใน CAH บางชนิด (11β- หรือ 17α-hydroxylase deficiency) ไม่ใช่ Addison disease\n✓ E: การขาด aldosterone ใน primary AI ทำให้ความดันต่ำและเสียเกลือ กระตุ้นระบบ RAAS ให้หลั่ง renin สูงมาก ต่างจาก secondary AI ที่ RAAS ปกติ",
@@ -2128,13 +2128,13 @@
   },
   "79/247": {
    "box": 26,
-   "stem": "ชาย T2DM น้ำหนักเกิน ต้องเพิ่มยาและกังวลน้ำหนักขึ้น ยาใดช่วยลดน้ำหนัก",
+   "stem": "A 52-year-old man with type 2 diabetes mellitus is overweight and requires an additional medication to improve glycemic control. He is particularly concerned about further weight gain. Which of the following antidiabetic medications is most likely to promote weight loss?",
    "options": {
     "A": "Insulin",
-    "B": "Sulfonylurea",
-    "C": "GLP-1 receptor agonist",
-    "D": "DPP-4 inhibitor",
-    "E": "Alpha-glucosidase inhibitor"
+    "B": "Sulfonylureas",
+    "C": "GLP-1 receptor agonists",
+    "D": "DPP-4 inhibitors",
+    "E": "Alpha-glucosidase inhibitors"
    },
    "answer": "C",
    "why": "GLP-1 receptor agonist เป็นยาเบาหวานที่ช่วยลดน้ำหนักได้อย่างชัดเจนผ่านการชะลอการบีบตัวกระเพาะและกดความอยากอาหาร\n✗ A: เป็นฮอร์โมน anabolic ทำให้เกิดน้ำหนักตัวเพิ่มขึ้น\n✗ B: กระตุ้นการหลั่งอินซูลิน ทำให้น้ำหนักตัวเพิ่มขึ้น\n✓ C: ลดความอยากอาหารที่สมองและชะลอ gastric emptying จึงช่วยลดน้ำหนักได้ดีมาก\n✗ D: มีผลเป็นกลางต่อน้ำหนักตัว ไม่ช่วยลดน้ำหนัก\n✗ E: มีผลเป็นกลางหรือลดน้ำหนักได้น้อยมากเมื่อเทียบกับ GLP-1RA",
@@ -2142,13 +2142,13 @@
   },
   "79/248": {
    "box": 8,
-   "stem": "หญิงเป็น Graves ใจสั่น ตาโปน ขี้ร้อน อุณหภูมิกายสูง กลไกใดเพิ่มการสร้างความร้อนโดยตรง",
+   "stem": "A 35-year-old woman presents with thyroid enlargement, tachycardia, palpitations, and exophthalmos. She also reports heat intolerance and increased body temperature. Which mechanism most directly contributes to the increased heat production associated with excess thyroid hormone?",
    "options": {
-    "A": "หลอดเลือดแดงเล็กหดตัว",
-    "B": "กดการทำงานของ mitochondria ลด ATP",
-    "C": "เพิ่ม uncoupling ของ oxidative phosphorylation ใน brown fat",
-    "D": "เหงื่อออกเป็นกลไกหลักของการสร้างความร้อน",
-    "E": "Set point ที่ hypothalamus สูงขึ้น"
+    "A": "Vasoconstriction of arterioles",
+    "B": "Suppression of mitochondrial activity to reduce ATP production",
+    "C": "Increased uncoupling of oxidative phosphorylation in brown adipose tissue",
+    "D": "Increased sweating as the primary mechanism of heat production",
+    "E": "Increased hypothalamic temperature set point"
    },
    "answer": "C",
    "why": "Thyroid hormone เพิ่มการสร้างความร้อนโดยตรงผ่านการเพิ่ม Na+/K+-ATPase และ uncoupling protein ในไมโทคอนเดรีย\n✗ A: การหดตัวของหลอดเลือดช่วยลดการเสียความร้อน ไม่ได้เพิ่มการสร้างความร้อนโดยตรง\n✗ B: Thyroid hormone กระตุ้นการทำงานของไมโทคอนเดรียและเพิ่มการใช้ออกซิเจน ไม่ได้กด\n✓ C: เพิ่มการแสดงออกของ UCP-1 (thermogenin) ทำให้เกิด uncoupling ของ oxidative phosphorylation เปลี่ยนพลังงานเป็นความร้อน\n✗ D: การขับเหงื่อเป็นกลไกการระบายความร้อน ไม่ใช่การสร้างความร้อน\n✗ E: ภาวะไทรอยด์เป็นพิษไม่ได้ยก hypothalamic set point (ต่างจากไข้)",
@@ -2156,13 +2156,13 @@
   },
   "79/249": {
    "box": 3,
-   "stem": "ชายออกกำลังกลางแจ้งวันร้อนชื้นหลายชั่วโมง สับสน อุณหภูมิแกน 41°C และยังสูงขึ้นแม้พยายามระบายความร้อน พยาธิสรีรวิทยาคือ",
+   "stem": "A 24-year-old man participates in strenuous outdoor exercise on a hot, humid day. After several hours, he becomes confused and develops a core body temperature of 41°C. His temperature continues to rise despite an increased effort to dissipate heat. Which of the following best explains the pathophysiology of his hyperthermia?",
    "options": {
-    "A": "PGE2 ยก set point",
-    "B": "IL-1 ทำให้หลอดเลือด hypothalamus หดตัว",
-    "C": "ระบายความร้อนล้มเหลวจนอุณหภูมิแกนสูงขึ้น",
-    "D": "TRH เพิ่มทำให้ metabolic rate สูง",
-    "E": "Endotoxin ยก set point"
+    "A": "Increased hypothalamic temperature set point caused by PGE₂",
+    "B": "Increased IL-1 production causing hypothalamic vasoconstriction",
+    "C": "Failure of heat dissipation resulting in a rise in core body temperature",
+    "D": "Increased hypothalamic TRH secretion causing increased metabolic rate",
+    "E": "Increased hypothalamic set point caused by bacterial endotoxin"
    },
    "answer": "C",
    "why": "ออกกำลังกายกลางแจ้งร้อนชื้นจนอุณหภูมิแกน 41°C และสับสนคือ heat stroke ซึ่งเกิดจากความล้มเหลวในการระบายความร้อน\n✗ A: เป็นกลไกของการเกิดไข้ ไม่ใช่ heat stroke\n✗ B: เป็นไซโตไคน์ที่ทำให้เกิดไข้ ไม่ใช่กลไกของ heat stroke\n✓ C: ร่างกายรับและสร้างความร้อนเกินความสามารถในการระบายออก ทำให้อุณหภูมิแกนสูงขึ้นทั้งที่ set point ยังปกติ\n✗ D: ไม่ใช่กลไกหลักของ heat stroke\n✗ E: เป็น exogenous pyrogen ที่กระตุ้นการเกิดไข้ ไม่ใช่ heat stroke",
@@ -2170,13 +2170,13 @@
   },
   "79/250": {
    "box": 3,
-   "stem": "หญิงติดเชื้อแบคทีเรียมีไข้ 39°C หนาวสั่นก่อนไข้ขึ้น กลไกหลักของไข้คือ",
+   "stem": "A 25-year-old woman develops a temperature of 39°C during an acute bacterial infection. She experiences chills and shivering before her temperature rises. Which of the following mechanisms is primarily responsible for the development of fever?",
    "options": {
-    "A": "Toxin กระตุ้นต่อมเหงื่อโดยตรง",
-    "B": "PGE2 ใน hypothalamus เพิ่มขึ้นทำให้ set point สูงขึ้น",
-    "C": "Hypothalamus ควบคุมอุณหภูมิล้มเหลว",
-    "D": "สร้างความร้อนเพิ่มโดย set point ไม่เปลี่ยน",
-    "E": "Endotoxin กระตุ้น brown fat โดยตรง"
+    "A": "Direct stimulation of sweat glands by bacterial toxins",
+    "B": "Increased hypothalamic PGE₂ production causing an elevation of the temperature set point",
+    "C": "Failure of hypothalamic temperature regulation",
+    "D": "Increased heat production without a change in hypothalamic set point",
+    "E": "Direct activation of brown adipose tissue by bacterial endotoxin"
    },
    "answer": "B",
    "why": "การเกิดไข้จากการติดเชื้อแบคทีเรียมีกลไกหลักคือ pyrogen กระตุ้นการสร้าง PGE2 ที่ hypothalamus เพื่อยก set point\n✗ A: การกระตุ้นต่อมเหงื่อเป็นการระบายความร้อน ไม่ใช่กลไกทำให้ไข้ขึ้น\n✓ B: ไซโตไคน์ (IL-1, IL-6, TNF) กระตุ้น COX-2 สร้าง PGE2 ที่ hypothalamus ยก set point สูงขึ้น ทำให้หนาวสั่นเพื่อเพิ่มอุณหภูมิกาย\n✗ C: ความล้มเหลวของศูนย์ควบคุมอุณหภูมิเป็นกลไกของ hyperthermia/heat stroke ไม่ใช่ไข้\n✗ D: การสร้างความร้อนโดย set point ไม่เปลี่ยนคือ hyperthermia ไม่ใช่ไข้\n✗ E: Endotoxin กระตุ้นเม็ดเลือดขาวให้หลั่ง pyrogenic cytokine ไม่ได้กระตุ้น brown fat โดยตรง",
@@ -2184,7 +2184,7 @@
   },
   "79/251": {
    "box": 21,
-   "stem": "ชายมีก้อนต่อมหมวกไตพบขณะตรวจหาสาเหตุความดันสูง (มีภาพ histology) ก้อนนี้น่าจะสร้างฮอร์โมนใดเกิน",
+   "stem": "A 45-year-old man is found to have an adrenal gland mass during evaluation for hypertension. Histological examination is shown below. Which hormone is most likely being produced in excess by the adrenal mass?",
    "options": {
     "A": "Aldosterone",
     "B": "Cortisol",
@@ -2199,13 +2199,13 @@
   },
   "79/252": {
    "box": 26,
-   "stem": "หญิง T2DM เริ่มยาเบาหวานชนิดกินใหม่ หลายสัปดาห์ต่อมามี UTI ซ้ำและระคายเคืองอวัยวะเพศ ยานี้ออกฤทธิ์อย่างไร",
+   "stem": "A 58-year-old woman with type 2 diabetes mellitus is started on a new oral antidiabetic medication. Several weeks later, she develops recurrent urinary tract infections and genital irritation. Which mechanism of action is most likely responsible for the effect of her medication?",
    "options": {
-    "A": "ยับยั้ง DPP-4",
-    "B": "กระตุ้น GLP-1 receptor",
-    "C": "ยับยั้ง SGLT2 ที่ proximal tubule",
-    "D": "ปิด K-ATP channel ที่ β-cell",
-    "E": "ยับยั้ง α-glucosidase ในลำไส้"
+    "A": "Inhibition of DPP-4",
+    "B": "Activation of GLP-1 receptors",
+    "C": "Inhibition of SGLT2-mediated glucose reabsorption in the proximal tubule",
+    "D": "Closure of ATP-sensitive K⁺ channels in pancreatic β-cells",
+    "E": "Inhibition of intestinal α-glucosidase"
    },
    "answer": "C",
    "why": "ยาเบาหวานที่ทำให้เกิด UTI ซ้ำและเชื้อราที่อวัยวะเพศคือ SGLT2 inhibitor เพราะทำให้มีน้ำตาลรั่วออกทางปัสสาวะ\n✗ A: เพิ่มระดับ incretin ไม่ได้ทำให้เกิด glucosuria หรือ UTI ซ้ำ\n✗ B: ผลข้างเคียงเด่นคือคลื่นไส้อาเจียน ไม่ทำให้เกิด UTI ซ้ำ\n✓ C: ยับยั้งการดูดกลับกลูโคสที่ proximal tubule ทำให้มี glucosuria เป็นแหล่งอาหารของเชื้อแบคทีเรียและเชื้อรา\n✗ D: เป็นกลไกของ sulfonylurea ผลข้างเคียงเด่นคือน้ำตาลต่ำและน้ำหนักขึ้น\n✗ E: ผลข้างเคียงเด่นคือท้องอืด มีแก๊ส และท้องเสีย ไม่ทำให้เกิด UTI ซ้ำ",
@@ -2213,12 +2213,12 @@
   },
   "79/253": {
    "box": 9,
-   "stem": "หญิงเป็น primary hypothyroidism เริ่ม levothyroxine หลายสัปดาห์ ควรติดตามด้วยการตรวจใด",
+   "stem": "A 45-year-old woman with primary hypothyroidism is started on levothyroxine. After several weeks of treatment, which laboratory test is most appropriate for monitoring the adequacy of therapy?",
    "options": {
     "A": "Free T4",
     "B": "TSH",
-    "C": "Anti-thyroglobulin",
-    "D": "Anti-TPO",
+    "C": "Anti-thyroglobulin antibody",
+    "D": "Anti-TPO antibody",
     "E": "Thyroglobulin"
    },
    "answer": "B",
@@ -2227,13 +2227,13 @@
   },
   "79/254": {
    "box": 9,
-   "stem": "หญิงเป็น Graves ได้ยาต้านไทรอยด์ การตรวจใดเหมาะสำหรับติดตามระหว่างการรักษา (ตามตัวเลือกที่มี)",
+   "stem": "A 32-year-old woman with Graves disease is treated with an antithyroid medication. Which laboratory test is most appropriate for monitoring her thyroid function during treatment?",
    "options": {
-    "A": "Anti-TPO",
+    "A": "Anti-TPO antibody",
     "B": "TSH receptor antibody",
-    "C": "Anti-thyroglobulin",
+    "C": "Anti-thyroglobulin antibody",
     "D": "Thyroglobulin",
-    "E": "Calcitonin"
+    "E": "Serum calcitonin"
    },
    "answer": "B",
    "why": "ในตัวเลือกที่ให้มา TSH receptor antibody (TRAb) เป็นตัวเดียวที่จำเพาะต่อกลไก Graves disease และใช้ติดตามความสงบของโรคได้\n✗ A: ไม่จำเพาะต่อ Graves disease พบได้บ่อยใน Hashimoto จึงไม่ใช้ติดตามการรักษา Graves\n✓ B: สะท้อนระดับแอนติบอดีกระตุ้นไทรอยด์โดยตรง ใช้ประเมินโอกาสสงบของโรค (remission) ก่อนพิจารณาหยุดยาต้านไทรอยด์\n✗ C: ไม่จำเพาะต่อ Graves disease และไม่ใช้ติดตามการรักษา\n✗ D: ใช้ติดตามมะเร็งไทรอยด์ชนิด differentiated หลังการผ่าตัด\n✗ E: ใช้เป็น tumor marker สำหรับ medullary thyroid carcinoma",
@@ -2242,13 +2242,13 @@
   },
   "79/255": {
    "box": 9,
-   "stem": "หญิงอ่อนเพลีย ขี้หนาว น้ำหนักขึ้น TSH สูง FT4 ต่ำ antibody ใดสัมพันธ์กับ Hashimoto มากที่สุด",
+   "stem": "A 40-year-old woman presents with fatigue, cold intolerance, and weight gain. Laboratory studies show elevated TSH and low free T4. Anti-thyroid antibody testing is performed. Which antibody is most strongly associated with Hashimoto thyroiditis?",
    "options": {
-    "A": "Anti-TPO",
+    "A": "Anti-TPO antibody",
     "B": "TSH receptor-stimulating antibody",
-    "C": "Anti-dsDNA",
-    "D": "Anti-centromere",
-    "E": "Anti-mitochondrial"
+    "C": "Anti-dsDNA antibody",
+    "D": "Anti-centromere antibody",
+    "E": "Anti-mitochondrial antibody"
    },
    "answer": "A",
    "why": "แอนติบอดีที่พบได้บ่อยและไวที่สุด (~90%) ในผู้ป่วย Hashimoto thyroiditis คือ anti-TPO\n✓ A: Anti-thyroid peroxidase antibody เป็นตัวบ่งชี้ที่ไวและสัมพันธ์กับ Hashimoto thyroiditis มากที่สุด\n✗ B: เป็นแอนติบอดีจำเพาะของ Graves disease ที่ทำให้เกิด hyperthyroidism\n✗ C: เป็นแอนติบอดีจำเพาะของโรค SLE\n✗ D: เป็นแอนติบอดีจำเพาะของ limited cutaneous systemic sclerosis (CREST)\n✗ E: เป็นแอนติบอดีจำเพาะของ primary biliary cholangitis",
@@ -2256,7 +2256,7 @@
   },
   "79/256": {
    "box": 6,
-   "stem": "ชายบาดเจ็บที่ hypothalamus จากอุบัติเหตุ ฮอร์โมนใดเพิ่มการดูดน้ำกลับที่ไตโดยตรง",
+   "stem": "A 30-year-old man is involved in a motor vehicle accident and sustains an injury involving the hypothalamus. After the injury, which hormone is most directly responsible for increasing renal water reabsorption?",
    "options": {
     "A": "Cortisol",
     "B": "ADH",
@@ -2270,7 +2270,7 @@
   },
   "79/257": {
    "box": 2,
-   "stem": "หญิงมี pituitary adenoma อาจรบกวนการส่งฮอร์โมนผ่าน hypothalamic-hypophyseal portal system ฮอร์โมนใดปกติส่งไปถึง anterior pituitary ทางนี้",
+   "stem": "MRI of a 50-year-old woman reveals a pituitary adenoma. The tumor may interfere with the delivery of hypothalamic hormones through the hypothalamic-hypophyseal portal system. Which of the following hormones normally reaches the anterior pituitary through this portal circulation?",
    "options": {
     "A": "Oxytocin",
     "B": "ADH",
@@ -2284,7 +2284,7 @@
   },
   "79/258": {
    "box": 25,
-   "stem": "หญิง T2DM ป่วยแล้วหยุด insulin ดื่มแต่น้ำ คลื่นไส้อ่อนแรง pH 7.29, PCO2 27, HCO3 15, glucose 454, ketone สูงมาก น่าจะพบความผิดปกติของ electrolyte ใด",
+   "stem": "A 45-year-old woman with type 2 diabetes mellitus becomes ill and stops taking her insulin. She drinks only water and presents with nausea and weakness. Laboratory studies show: pH 7.29, PCO₂ 27 mmHg, HCO₃⁻ 15 mEq/L, glucose 454 mg/dL, and markedly elevated serum ketones. Which serum electrolyte abnormality is most likely to be present?",
    "options": {
     "A": "Hypokalemia",
     "B": "Hyperkalemia",
@@ -2298,13 +2298,13 @@
   },
   "79/259": {
    "box": 20,
-   "stem": "หญิงลักษณะ cushingoid ชัด (หน้ากลม ช้ำง่าย striae ม่วง buffalo hump ความดันสูง) 1-mg overnight DST cortisol เช้า 12 μg/dL ขั้นต่อไปเพื่อหาสาเหตุคือ",
+   "stem": "A 45-year-old woman presents with progressive weight gain, facial rounding, easy bruising, proximal muscle weakness, hirsutism, and irregular menstruation. Examination reveals hypertension, central obesity, purple abdominal striae, and dorsocervical fat deposition. Her 1-mg overnight dexamethasone suppression test shows a morning cortisol level of 12 μg/dL. Which of the following is the most appropriate next step to determine the cause of her hypercortisolism?",
    "options": {
-    "A": "วัด plasma ACTH",
-    "B": "High-dose DST",
-    "C": "24-h urine free cortisol",
-    "D": "CT ช่องท้อง",
-    "E": "Inferior petrosal sinus sampling"
+    "A": "Measure plasma ACTH",
+    "B": "Perform a high-dose dexamethasone suppression test",
+    "C": "Measure 24-hour urinary free cortisol",
+    "D": "Perform abdominal CT",
+    "E": "Perform inferior petrosal sinus sampling"
    },
    "answer": "A",
    "why": "เมื่อยืนยันภาวะ hypercortisolism แล้ว (1-mg DST กดไม่ลง) ขั้นตอนถัดไปคือตรวจ plasma ACTH เพื่อแยกสาเหตุ\n✓ A: วัด plasma ACTH เพื่อแยกว่าเป็น ACTH-dependent (pituitary/ectopic) หรือ ACTH-independent (adrenal)\n✗ B: ทำในขั้นตอนถัดไปเมื่อทราบแล้วว่า ACTH สูง เพื่อแยก pituitary จาก ectopic ACTH\n✗ C: ใช้เพื่อคัดกรอง/ยืนยันภาวะ hypercortisolism ซึ่งยืนยันไปแล้วจาก DST ไม่ใช่ขั้นหาสาเหตุ\n✗ D: ทำเมื่อตรวจพบว่า ACTH ถูกกดต่ำ (ACTH-independent) เพื่อหาก้อนที่ต่อมหมวกไต\n✗ E: เป็นหัตถการขั้นสูงใช้แยก pituitary จาก ectopic ACTH เมื่อผลตรวจไม่ชัดเจนหลังทราบว่า ACTH สูง",
@@ -2313,7 +2313,7 @@
   },
   "79/260": {
    "box": 11,
-   "stem": "หญิงเป็น Graves ได้ propylthiouracil (PTU) ผลข้างเคียงร้ายแรงใดสัมพันธ์กับยานี้มากที่สุด",
+   "stem": "A 30-year-old woman with Graves disease is treated with propylthiouracil (PTU). Which serious adverse effect is most strongly associated with this medication?",
    "options": {
     "A": "Aplastic anemia",
     "B": "Severe hepatotoxicity",
@@ -2327,13 +2327,13 @@
   },
   "79/261": {
    "box": 23,
-   "stem": "ภายใต้ภาวะปกติ เมื่อน้ำตาลในเลือดสูง กลไกใดเป็นตัวกระตุ้นโดยตรงให้ β-cell หลั่ง insulin",
+   "stem": "A patient develops recurrent episodes of hypoglycemia associated with sweating, tremor, and palpitations. Under normal conditions, an increase in blood glucose stimulates pancreatic β-cells to secrete insulin. Which mechanism directly triggers insulin secretion?",
    "options": {
-    "A": "ปิด ATP-sensitive K+ channel",
-    "B": "Insulin ถูกทำลายมากขึ้น",
-    "C": "Insulin receptor ไวขึ้น",
-    "D": "เปิด voltage-gated K+ channel",
-    "E": "ยับยั้ง voltage-gated Ca2+ channel"
+    "A": "Closure of ATP-sensitive K⁺ channels",
+    "B": "Increased insulin degradation",
+    "C": "Increased insulin receptor sensitivity",
+    "D": "Opening of voltage-gated K⁺ channels",
+    "E": "Inhibition of voltage-gated Ca²⁺ channels"
    },
    "answer": "A",
    "why": "เมื่อระดับกลูโคสในเลือดสูงขึ้น ATP ใน beta cell จะเพิ่มขึ้นและไปปิด ATP-sensitive K+ channel เพื่อกระตุ้นการหลั่งอินซูลิน\n✓ A: การปิด K-ATP channel ทำให้เยื่อหุ้มเซลล์ depolarize ส่งผลให้ voltage-gated Ca2+ channel เปิดและเกิด exocytosis ของอินซูลิน\n✗ B: ไม่ใช่กลไกที่กระตุ้นการหลั่งอินซูลินจาก beta cell\n✗ C: ความไวของตัวรับที่เนื้อเยื่อส่วนปลายไม่ได้เป็นตัวกระตุ้นการหลั่งอินซูลินโดยตรง\n✗ D: การเปิด K+ channel จะทำให้เซลล์ hyperpolarize และยับยั้งการหลั่งอินซูลิน\n✗ E: การยับยั้ง Ca2+ channel จะหยุดการหลั่งอินซูลิน",
@@ -2341,13 +2341,13 @@
   },
   "79/262": {
    "box": 4,
-   "stem": "หญิงพบก้อนต่อมใต้สมองโดยบังเอิญจาก MRI ในบรรดา pituitary adenoma ชนิดใดพบบ่อยที่สุด",
+   "stem": "A 35-year-old woman is evaluated for a pituitary mass discovered incidentally on MRI. Among pituitary adenomas, which is the most common type?",
    "options": {
-    "A": "ACTH-secreting",
+    "A": "ACTH-secreting adenoma",
     "B": "Nonfunctioning adenoma",
-    "C": "GH-secreting",
+    "C": "Growth hormone-secreting adenoma",
     "D": "Prolactinoma",
-    "E": "TSH-secreting"
+    "E": "TSH-secreting adenoma"
    },
    "answer": "D",
    "why": "ในบรรดาเนื้องอกต่อมใต้สมองชนิดที่สร้างฮอร์โมน (functioning pituitary adenoma) ชนิดที่พบบ่อยที่สุดคือ prolactinoma\n✗ A: พบน้อยกว่า prolactinoma (ราว 10–15% ของ pituitary adenoma)\n✗ B: พบได้บ่อยเช่นกันแต่ในบริบทของ adenoma ชนิดสร้างฮอร์โมน prolactinoma เป็นคำตอบมาตรฐานที่พบบ่อยที่สุด\n✗ C: พบน้อยกว่า prolactinoma (ราว 10–15%)\n✓ D: เป็น functioning pituitary adenoma ที่พบบ่อยที่สุด (ประมาณ 40% ของ pituitary adenoma ทั้งหมด)\n✗ E: พบน้อยที่สุด (<1% ของ pituitary adenoma)",
@@ -2356,13 +2356,13 @@
   },
   "79/263": {
    "box": 15,
-   "stem": "ชาย 25 ปี Ca สูงเล็กน้อยคงที่ ขับ Ca ทางปัสสาวะต่ำมาก PTH สูงเล็กน้อยหรือปกติไม่สมควร พบ inactivating mutation ของ CaSR อธิบายได้อย่างไร",
+   "stem": "A 25-year-old man is found to have persistent mild hypercalcemia and markedly decreased urinary calcium excretion. His parathyroid hormone level is mildly elevated or inappropriately normal. Genetic testing reveals an inactivating mutation of the calcium-sensing receptor (CaSR). Which of the following best explains this condition?",
    "options": {
-    "A": "PTH ลดลงเพราะ CaSR ไวขึ้น",
-    "B": "PTH เพิ่มขึ้นเพราะ CaSR ไวลดลง",
-    "C": "PTH เพิ่มเพราะ osteoblast ไวต่อ PTH",
-    "D": "PTH ลดเพราะไตดูด Ca กลับบกพร่อง",
-    "E": "PTH เพิ่มเพราะขับ Ca ทางไตเพิ่ม"
+    "A": "Decreased PTH secretion due to increased CaSR sensitivity",
+    "B": "Increased PTH secretion due to decreased CaSR sensitivity",
+    "C": "Increased PTH secretion due to increased osteoblast sensitivity to PTH",
+    "D": "Decreased PTH secretion due to impaired renal calcium reabsorption",
+    "E": "Increased PTH secretion due to increased renal calcium excretion"
    },
    "answer": "B",
    "why": "Familial hypocalciuric hypercalcemia (FHH) เกิดจาก inactivating mutation ของ CaSR ทำให้ตัวรับไวต่อแคลเซียมลดลง\n✗ A: Inactivating mutation ทำให้ CaSR ไวลดลง ไม่ใช่ไวขึ้น (activating mutation จึงจะทำให้ไวขึ้นและ PTH ต่ำ)\n✓ B: CaSR ที่พาราไทรอยด์ไวลดลงจึงต้องใช้แคลเซียมสูงขึ้นเพื่อกด PTH และที่ไตก็ดูดกลับแคลเซียมมากขึ้นจนขับออกทางปัสสาวะต่ำมาก\n✗ C: ความผิดปกติอยู่ที่ตัวรับ CaSR บนพาราไทรอยด์และไต ไม่ใช่ความไวของ osteoblast ต่อ PTH\n✗ D: ไตในภาวะนี้ดูดกลับแคลเซียมเพิ่มขึ้น ไม่ได้บกพร่อง และ PTH ไม่ได้ลดลง\n✗ E: การขับแคลเซียมทางไตในโรคนี้ลดลงมาก (hypocalciuria) ไม่ใช่เพิ่มขึ้น",

@@ -2,9 +2,9 @@
  "exams": {
   "74.1/1": {
    "box": 28,
-   "stem": "ผู้ป่วย HT + DM (GFR >60) เริ่มยา ARB เช่น losartan ผลทาง renal hemodynamics ที่คาดว่าจะพบคืออะไร",
+   "stem": "Mechanism ของ ARB",
    "options": {
-    "A": "Decreased GFR (เล็กน้อย)",
+    "A": "Decreased GFR",
     "B": "Increased GFR",
     "C": "Increased aldosterone secretion",
     "D": "Hypokalemia",
@@ -17,7 +17,7 @@
   },
   "74.1/6": {
    "box": 9,
-   "stem": "ข้อใดไม่เกี่ยวข้องกับระบบ RAAS",
+   "stem": "ข้อใดไม่เกี่ยวกับ RAAS",
    "options": {
     "A": "Liver",
     "B": "Zona fasciculata",
@@ -32,7 +32,7 @@
   },
   "74.1/10": {
    "box": 28,
-   "stem": "หญิง 40 ปี เป็น HT ตั้งครรภ์ 10 สัปดาห์ ยาลดความดันใดห้ามใช้",
+   "stem": "คนไข้หญิง 40 ปีเป็น hypertension ตอนนี้ตั้งครรภ์ 10wk ห้ามใช้ยาอะไรลดความดัน",
    "options": {
     "A": "Irbesartan",
     "B": "Nifedipine",
@@ -45,7 +45,7 @@
   },
   "74.1/12": {
    "box": 10,
-   "stem": "ปัจจัยหลักที่ทำให้ aerobic capacity (VO₂max) เพิ่มขึ้นหลังฝึกออกกำลังกายคืออะไร",
+   "stem": "Which of the following is the principal contributor to increase aerobic capacity when exercise training ?",
    "options": {
     "A": "Decrease maximal heart rate",
     "B": "Increase maximal cardiac output",
@@ -59,10 +59,10 @@
   },
   "74.1/15": {
    "box": 28,
-   "stem": "ผู้ป่วย HT ที่ตั้งครรภ์ ยาใดเป็นข้อห้ามใช้",
+   "stem": "ความดันสูง+ตั้งครรภ์อะไรเป็น contraindication",
    "options": {
     "A": "Losartan",
-    "B": "Methyldopa",
+    "B": "Methydopa",
     "C": "Nifedipine",
     "D": "Labetalol"
    },
@@ -73,11 +73,11 @@
   },
   "74.1/18": {
    "box": 21,
-   "stem": "หลังได้ furosemide ผู้ป่วยมีหูอื้อและสูญเสียการได้ยิน 2 ข้าง พยาธิสภาพอยู่ที่ใด",
+   "stem": "Bilateral hearing loss + tinnitus หลังได้รับยา furosemide ถามว่า lesion ที่ไหน",
    "options": {
-    "A": "Middle ear",
-    "B": "Inner ear",
-    "C": "Inferior colliculus"
+    "A": "middle ear",
+    "B": "inner ear",
+    "C": "inferior colliculus"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -85,10 +85,10 @@
   },
   "74.1/40": {
    "box": 2,
-   "stem": "กล้ามเนื้อชนิดใดมี nucleus อยู่กลางเซลล์ (central nuclei)",
+   "stem": "Muscle อะไรมี central nuclei",
    "options": {
-    "A": "Cardiac muscle",
-    "B": "Tensor tympani (skeletal muscle)",
+    "A": "cardiac muscle",
+    "B": "tensor tympani",
     "C": "Biceps brachii (skeletal muscle)"
    },
    "answer": "A",
@@ -98,10 +98,10 @@
   },
   "74.1/41": {
    "box": 2,
-   "stem": "ให้รูป histology กล้ามเนื้อหัวใจที่เซลล์ใหญ่ ซีด (มี glycogen มาก) ถามว่ามาจากตำแหน่งใด",
+   "stem": "ให้รูป cardiac muscle (?) ถามว่ามาจากไหน",
    "options": {
-    "A": "Bundle of His / Purkinje fibers",
-    "B": "Papillary muscle"
+    "A": "bundle of his",
+    "B": "papillary muscle"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -110,11 +110,11 @@
   },
   "74.1/88": {
    "box": 30,
-   "stem": "รายใดควรส่งตรวจหา thrombophilia มากที่สุด",
+   "stem": "ข้อใดต้องส่งตรวจแลป",
    "options": {
-    "A": "อายุ 25 ปี เป็น pulmonary embolism โดยไม่มีปัจจัยกระตุ้น",
-    "B": "อายุ 40 ปี DVT จากมะเร็งรังไข่",
-    "C": "อายุ 40 ปี DVT ขณะกินยาคุมกำเนิด"
+    "A": "อายุ 25 เป็น pulmonary embolism",
+    "B": "อายุ 40 DVT เนื่องจากเป็นมะเร็งรังไข่",
+    "C": "อายุ 40 เป็น DVT มีการกินยาคุม"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -122,9 +122,9 @@
   },
   "74.1/90": {
    "box": 2,
-   "stem": "ต้องการศึกษาการบีบตัวพร้อมกัน (synchronous contraction) ของกล้ามเนื้อหัวใจ ควรศึกษาโครงสร้างใด",
+   "stem": "To study (simultaneous heart contraction?), what molecule should be investigated?",
    "options": {
-    "A": "Desmosome",
+    "A": "desmosome",
     "B": "Gap junction",
     "C": "Tight junction",
     "D": "Hemidesmosome"
@@ -136,7 +136,7 @@
   },
   "74.2/4": {
    "box": 31,
-   "stem": "ชาย 60 ปี bacterial pneumonia → septic shock ต้องใช้ vasopressor; AST/ALT ขึ้นเป็นหลักพันจากที่สัปดาห์ก่อนปกติ สาเหตุคืออะไร",
+   "stem": "A 60 year-old man came to the hospital with bacterial pneumonia. His condition is complicated by septic shock requiring vasopressor. Lab: TB 2.0 DB 1.2 AST 1500 ALT 1800.One week ago his liver function test was normal. What is the most likely cause of his abnormal liver function test?",
    "options": {
     "A": "Liver ischemia",
     "B": "Acute viral hepatitis",
@@ -150,11 +150,11 @@
   },
   "74.2/5": {
    "box": 28,
-   "stem": "หญิงตั้งครรภ์ที่มีความดันสูง ห้ามใช้ยาใด",
+   "stem": "คนท้องห้ามใช้ยาอะไร",
    "options": {
-    "A": "Nifedipine",
-    "B": "Methyldopa",
-    "C": "Hydralazine",
+    "A": "nifedipine",
+    "B": "methyldopa",
+    "C": "hydralazine",
     "D": "Losartan"
    },
    "answer": "D",
@@ -164,10 +164,10 @@
   },
   "74.2/6": {
    "box": 20,
-   "stem": "ผู้ป่วย migraine ที่มีประวัติ MI ห้ามใช้ยาใด",
+   "stem": "คนเป็น migraine มีประวัติ mi (?) ห้ามใช้ยาอะไร",
    "options": {
-    "A": "Ergot alkaloid",
-    "B": "5-HT1B/1D agonist (triptan)",
+    "A": "ergot",
+    "B": "5-HT agonist",
     "C": "CGRP antagonist"
    },
    "answer": "A",
@@ -177,13 +177,13 @@
   },
   "74.2/12": {
    "box": 5,
-   "stem": "ข้อใดไม่ใช่องค์ประกอบของ Tetralogy of Fallot",
+   "stem": "Tet of fallot ไม่พบอะไร",
    "options": {
-    "A": "ASD",
-    "B": "VSD",
-    "C": "Overriding aorta",
-    "D": "Pulmonary stenosis",
-    "E": "Right ventricular hypertrophy"
+    "A": "asd",
+    "B": "vsd",
+    "C": "overriding aorta",
+    "D": "pulmonary stenosis",
+    "E": "right ventricular hypertrophy"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -191,11 +191,11 @@
   },
   "74.2/13": {
    "box": 2,
-   "stem": "Anterior interventricular septum ได้เลือดจากหลอดเลือดใด",
+   "stem": "Anterior ventricular septum เส้นเลือดไรมาเลี้ยง",
    "options": {
     "A": "RCA",
     "B": "LAD",
-    "C": "LCx"
+    "C": "LCA"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -204,12 +204,12 @@
   },
   "74.2/14": {
    "box": 15,
-   "stem": "STEMI มี ST elevation ที่ lead II, III, aVF และ V1 (±aVR) หลอดเลือดใดอุดตัน",
+   "stem": "ตรวจเจอ STEMI ที่ lead II III aVF aVR V1 หลอดเลือดอะไรอุดตัน",
    "options": {
     "A": "PDA",
     "B": "RCA",
     "C": "LAD",
-    "D": "LCx"
+    "D": "LCX"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -217,9 +217,9 @@
   },
   "74.2/16": {
    "box": 25,
-   "stem": "ผู้ป่วยมีอาการของ rheumatic fever อาการเกิดจากปัจจัยใดของเชื้อ",
+   "stem": "คนไข้มาด้วยอาการของ rheumatic fever ถามว่าอาการเกิดจากอะไร",
    "options": {
-    "A": "Streptolysin O",
+    "A": "streptolysin O",
     "B": "M protein",
     "C": "Hyaluronic acid capsule",
     "D": "Streptokinase"
@@ -231,13 +231,13 @@
   },
   "74.2/20": {
    "box": 1,
-   "stem": "Aortic arch dissection จะพบรอยโรคใน mediastinum ส่วนใด",
+   "stem": "Aortic arch dissection จะพบ lesion ที่ไหน",
    "options": {
-    "A": "Superior mediastinum",
-    "B": "Middle mediastinum",
-    "C": "Anterior mediastinum",
-    "D": "Inferior mediastinum",
-    "E": "Anterior and superior mediastinum"
+    "A": "superior mediastinum",
+    "B": "middle",
+    "C": "anterior",
+    "D": "inferior",
+    "E": "anterior and superior"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -245,10 +245,10 @@
   },
   "74.2/25": {
    "box": 30,
-   "stem": "ผู้ป่วยรายใดควรสงสัยและส่งตรวจ thrombophilia",
+   "stem": "คนไข้คนไหนควรสงสัย thrombophilia",
    "options": {
     "A": "อายุน้อย DVT โดยไม่มีปัจจัยกระตุ้น",
-    "B": "DVT ขณะกิน OCP",
+    "B": "กิน OCP เจอ DVT",
     "C": "DVT ในผู้ป่วยมะเร็ง"
    },
    "answer": "A",
@@ -258,10 +258,10 @@
   },
   "74.2/39": {
    "box": 22,
-   "stem": "นักกีฬามีเหนื่อย ตรวจพบ septal hypertrophy มากร่วมกับ subaortic stenosis (LVOT obstruction) คือโรคใด",
+   "stem": "คนไข้ athlete มาด้วย dyspnea ตรวจเจอ massive hypertrophy กับ subaortic stenosis เป็นอะไร",
    "options": {
-    "A": "Dilated cardiomyopathy",
-    "B": "Restrictive cardiomyopathy",
+    "A": "dilated cardiomyopathy",
+    "B": "restrictive cardiomyopathy",
     "C": "Hypertrophic cardiomyopathy",
     "D": "Athlete's heart"
    },
@@ -272,12 +272,12 @@
   },
   "74.2/51": {
    "box": 20,
-   "stem": "Celecoxib เพิ่มความเสี่ยง MI ผ่านกลไกใด",
+   "stem": "Celecoxib ทำให้เกิด mi จากอะไร",
    "options": {
-    "A": "PGE2 เพิ่ม",
+    "A": "PGE2 เพิ่ม?",
     "B": "PGD2 เพิ่ม",
     "C": "PGI2 ลด",
-    "D": "PGF2 ลด",
+    "D": "PGF2 ลด?",
     "E": "TXA2 ลด"
    },
    "answer": "C",
@@ -286,7 +286,7 @@
   },
   "74.2/56": {
    "box": 7,
-   "stem": "ESV 60 mL, EDV 125 mL ejection fraction เท่ากับเท่าใด",
+   "stem": "ถาม ejection fraction เปลี่ยนเลขจาก 50 120 เป็น 60 125",
    "options": {
     "A": "50%",
     "B": "52%",
@@ -301,10 +301,10 @@
   },
   "74.2/57": {
    "box": 10,
-   "stem": "ผลของการฝึกออกกำลังกายแบบ endurance ต่อระบบไหลเวียนคือข้อใด",
+   "stem": "อะไรคือผลของการออกกำลังกายซัมติง",
    "options": {
-    "A": "เพิ่ม maximal blood pressure",
-    "B": "เพิ่ม arterial O₂ content ขณะพัก",
+    "A": "เพิ่ม maximal BP",
+    "B": "เพิ่ม arterial oxygen concentration at rest",
     "C": "ลด venous O₂ content ขณะพัก",
     "D": "เพิ่ม maximal cardiac output / stroke volume"
    },
@@ -315,11 +315,11 @@
   },
   "74.2/66": {
    "box": 18,
-   "stem": "ผู้ป่วย MI มา 3 ชั่วโมง ควรตรวจ marker ใดดีที่สุด",
+   "stem": "คนเป็น MI มา 3 ชม. ตรวจ marker อะไรดีที่สุด",
    "options": {
-    "A": "Myoglobin",
+    "A": "myoglobin",
     "B": "CK-MB",
-    "C": "Cardiac troponin"
+    "C": "cardiac troponin"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -327,13 +327,13 @@
   },
   "74.2/67": {
    "box": 24,
-   "stem": "ผู้ป่วยมี diastolic blowing murmur ที่ right 2nd ICS (aortic regurgitation) ข้อใดไม่ใช่ hemodynamic change",
+   "stem": "คนไข้มี diastolic blowing murmur at ICS 2 rt sternal border ข้อใดไม่ใช่ hemodynamic change ที่เกิดขึ้น",
    "options": {
-    "A": "Increased stroke volume",
-    "B": "Increased pulse pressure",
-    "C": "Increased SBP",
-    "D": "Decreased DBP",
-    "E": "Decreased LV EDV"
+    "A": "increase stroke volume (มั้ง)",
+    "B": "increased pulse pressure",
+    "C": "increased SBP",
+    "D": "decrease DBP",
+    "E": "decreased LV EDV"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -341,11 +341,11 @@
   },
   "74.2/79": {
    "box": 28,
-   "stem": "ยาป้องกัน migraine ข้อใดไม่ควรใช้ในผู้ป่วย asthma",
+   "stem": "which of the following migraine prophylaxis should not be used in a patient wit asthma",
    "options": {
-    "A": "Propranolol",
-    "B": "Amitriptyline",
-    "C": "Valproate"
+    "A": "propranolol",
+    "B": "amitriptyline",
+    "C": "valproate"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -353,12 +353,12 @@
   },
   "74.2/81": {
    "box": 28,
-   "stem": "ผู้ป่วยลืมกินยาบ่อย ควรเลือก β-blocker ตัวใดที่ออกฤทธิ์ยาว (วันละครั้ง)",
+   "stem": "คนไข้ชอบลืมกินยามั้ง ถามว่าให้ยาตัวไหนดีสุด (ก้คือถามว่า beta blocker อันไหนเป็น long acting)",
    "options": {
-    "A": "Pindolol",
-    "B": "Atenolol",
-    "C": "Acebutolol",
-    "D": "Propranolol"
+    "A": "pindolol",
+    "B": "atenolol",
+    "C": "acetabulol",
+    "D": "propranolol"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -366,12 +366,12 @@
   },
   "74.2/86": {
    "box": 11,
-   "stem": "ยาใดใช้แก้ arrhythmia จาก hyperkalemia (stabilize myocardium) เป็นอันดับแรก",
+   "stem": "ยาอะไรแก้ arrythmia จาก hyper K",
    "options": {
     "A": "10% calcium gluconate",
     "B": "5% dextrose",
-    "C": "K-binding resin",
-    "D": "Sodium bicarbonate"
+    "C": "resin ที่ดูด K+",
+    "D": "HCO3- ปะนะ มนจข้อนี้เลย"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -380,9 +380,9 @@
   },
   "74.2/90": {
    "box": 21,
-   "stem": "Furosemide มีผลเสีย (ototoxicity) ต่อโครงสร้างใด",
+   "stem": "Furosemide มีผลกับโครงสร้างใด (ปะวะ)",
    "options": {
-    "A": "Inner ear",
+    "A": "inner ear",
     "B": "Middle ear",
     "C": "Tympanic membrane",
     "D": "Auditory cortex"
@@ -394,11 +394,11 @@
   },
   "74.2/91": {
    "box": 24,
-   "stem": "ข้อใดทำให้เกิด diastolic murmur",
+   "stem": "Diastolic murmur",
    "options": {
-    "A": "Aortic stenosis",
-    "B": "Mitral stenosis",
-    "C": "PDA"
+    "A": "aortic stenosis",
+    "B": "mitral stenosis",
+    "C": "pda"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -406,11 +406,11 @@
   },
   "74.2/92": {
    "box": 5,
-   "stem": "ข้อใดไม่ใช่องค์ประกอบของ Tetralogy of Fallot",
+   "stem": "ข้อได้ไม่ใช่อปก ของ TOF",
    "options": {
     "A": "ASD",
-    "B": "Pulmonary stenosis",
-    "C": "Overriding aorta",
+    "B": "pulmonary strnosis",
+    "C": "overriding aorta",
     "D": "RV hypertrophy"
    },
    "answer": "A",
@@ -419,13 +419,13 @@
   },
   "74.2/98": {
    "box": 9,
-   "stem": "สุนัขทดลองได้สาร Y แล้ว BP และ HR เพิ่ม แต่ GI motility เท่าเดิม สาร Y คืออะไร",
+   "stem": "การทดลอง Lab dog หลังให้สาร Y แล้ว BP & HR เพิ่ม แต่ GI motility เท่าเดิม ถามว่าสารที่ให้คืออะไร",
    "options": {
-    "A": "Muscarinic agonist",
-    "B": "Alpha agonist",
-    "C": "Alpha antagonist",
-    "D": "Beta agonist",
-    "E": "Beta antagonist"
+    "A": "muscarinic",
+    "B": "alpha agonist",
+    "C": "alpha natagonist",
+    "D": "beta agonist",
+    "E": "beta antagonist"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -433,7 +433,7 @@
   },
   "75.1/19": {
    "box": 17,
-   "stem": "Lipid profile: TC 180, TG 900, HDL 45 การรักษาที่เหมาะสมคือยาใด",
+   "stem": "Total cholesterol 180 TG 900 HDL 45 ถาม proper management",
    "options": {
     "A": "Ezetimibe",
     "B": "Gemfibrozil",
@@ -447,9 +447,9 @@
   },
   "75.1/32": {
    "box": 11,
-   "stem": "EKG เข้าได้กับ hyperkalemia การรักษาใดมีประโยชน์น้อยที่สุด (ในภาวะเฉียบพลัน)",
+   "stem": "ให้ekg hyperk ถามleast benefit management",
    "options": {
-    "A": "Beta-2 agonist",
+    "A": "Beta agonist",
     "B": "IV sodium bicarbonate",
     "C": "IV glucose + insulin",
     "D": "IV calcium",
@@ -462,7 +462,7 @@
   },
   "75.1/44": {
    "box": 17,
-   "stem": "หญิง 55 ปี TC 180, TG 900, HDL 45 ยาที่เหมาะสมที่สุดคือ",
+   "stem": "หญิง 55 ปี lipid profile total cholesterol 180, triglyceride 900, HDL 45. Which is the most appropriate medication?",
    "options": {
     "A": "Ezetimibe",
     "B": "Gemfibrozil",
@@ -476,9 +476,9 @@
   },
   "75.1/50": {
    "box": 30,
-   "stem": "หญิงที่มีความผิดปกติของระบบการแข็งตัวของเลือด (thrombosis) และตรวจ syphilis (VDRL) ให้ผลบวกลวง นึกถึงภาวะใด",
+   "stem": "ให้ประวัติผู้หญิง coagulation system ผิดปกติ cross-react กับการตรวจ syphilis",
    "options": {
-    "A": "Antiphospholipid syndrome",
+    "A": "antiphospholipid",
     "B": "Factor V Leiden",
     "C": "Protein C deficiency",
     "D": "Hemophilia A"
@@ -490,11 +490,11 @@
   },
   "75.1/54": {
    "box": 19,
-   "stem": "ชาย 60 ปี หลัง MI ความดันต่ำ perfusion ไม่พอ 3 วัน BUN 44 Cr 3.3 urine มี granular/muddy brown cast ส่วนใดของไตรับผิดชอบ",
+   "stem": "A 60-year-old man with history of myocardial infarction having problem in controlling his blood pressure and maintain adequate tissue perfusion for 3 days. His BUN is 44 mg/dL and serum creatinine 3.3 mg/dL. Urine microscopic examination shows granular casts and brown casts. Which part of the urinary tract is responsible for the findings?",
    "options": {
     "A": "Glomerulus",
     "B": "Proximal convoluted tubule",
-    "C": "Henle's loop",
+    "C": "Henle’s loop",
     "D": "Distal convoluted tubule",
     "E": "Collecting duct"
    },
@@ -504,7 +504,7 @@
   },
   "75.1/62": {
    "box": 17,
-   "stem": "หญิง 60 ปี TC 180, TG 900, HDL 45 ยาที่เหมาะสมที่สุดคือ",
+   "stem": "55-year-old women lipid profiles: TC 180, TG 900, HDL 45. What is the most appropriate medication?",
    "options": {
     "A": "Simvastatin",
     "B": "Nicotinic acid",
@@ -518,11 +518,11 @@
   },
   "75.1/70": {
    "box": 4,
-   "stem": "เด็ก 2 ปี มี PDA, microphthalmia และ bilateral cataract เป็นโรคใด",
+   "stem": "เด็ก 2 ปีมารพด้วย patent ductus arteriosus, microphthalmia, bilateral cataract เป็นโรคอะไร",
    "options": {
     "A": "Congenital rubella",
-    "B": "Congenital toxoplasmosis",
-    "C": "Thalidomide embryopathy"
+    "B": "toxoplasma Gondi",
+    "C": "Thalidomide"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -530,13 +530,13 @@
   },
   "75.1/73": {
    "box": 27,
-   "stem": "หญิง HT ที่คุมด้วยยาไม่ได้ CT พบก้อนอยู่ด้านหลังต่อ IVC ก้อนน่าจะมาจากอวัยวะใด",
+   "stem": "ผู้หญิงมาด้วยHT no improve with medication, CT เจอก้อนที่ posterior ต่อ IVC. ถามว่าก้อนน่าจะเป็นอะไร?",
    "options": {
-    "A": "Pancreas",
-    "B": "Uterus",
-    "C": "Ovary",
-    "D": "Gallbladder",
-    "E": "Adrenal gland"
+    "A": "pancreas",
+    "B": "uterus",
+    "C": "ovary",
+    "D": "gall bladder",
+    "E": "adrenal gland"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -544,7 +544,7 @@
   },
   "75.1/85": {
    "box": 17,
-   "stem": "TG 900, cholesterol 150, HDL 45 ควรให้ยาใด",
+   "stem": "TG 900, CL 150, HDL 45 ให้ยาอะไร",
    "options": {
     "A": "Simvastatin",
     "B": "Gemfibrozil",
@@ -557,13 +557,13 @@
   },
   "75.1/86": {
    "box": 17,
-   "stem": "เด็กชายมี xanthelasma และ Achilles tendon xanthoma พี่ชายเป็นเหมือนกัน พ่อเป็น MI อายุ 45 ตรวจพบ LDL receptor mutation นอกจาก cholesterol สูงจะพบผลแล็บใด",
+   "stem": "Boy with xanthelasma and xanthoma at Achilles tendon. His brother has the same lesion. His father has MI from ACA occlusion at 45 years old. His chromosome study shows LDL receptor mutation. Beside from high cholesterol, which lab result will be found in this patient?",
    "options": {
     "A": "High LDL",
     "B": "High HDL",
     "C": "High VLDL",
     "D": "High triglycerides",
-    "E": "Very high TG but low HDL"
+    "E": "Very high triglycerides but low HDL"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -571,13 +571,13 @@
   },
   "75.1/97": {
    "box": 17,
-   "stem": "ชาย 21 ปี มี xanthelasma, tendon xanthoma พี่ชายเป็นเหมือนกัน พ่อเป็น MI ตรวจพบ LDL receptor mutation จะพบแล็บใด",
+   "stem": "A 21-year-old man has multiple xanthelasma and tendon xanthelasma at Achilles tendon. His brother has the same lesion. His father has myocardial infarction … . His genetic study show LDL receptor mutation, high cholesterol. Which laboratory result can be observed in this patient?",
    "options": {
     "A": "High LDL",
     "B": "High VLDL",
     "C": "High HDL",
-    "D": "High triglyceride",
-    "E": "High TG but low HDL"
+    "D": "high triglyceride",
+    "E": "High triglyceride but low HDL"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -585,11 +585,11 @@
   },
   "75.2/6": {
    "box": 16,
-   "stem": "หญิง BP 145/90, cholesterol 200, LDL 130 สิ่งใดน่าจะตรวจพบ",
+   "stem": "Woman with 145/90 BP 200 Cholesterol 30 LDL 130 FBS. Which is likely to be found?",
    "options": {
-    "A": "High serum renin/aldosterone",
+    "A": "High serum renin aldosterone",
     "B": "High serum cortisol",
-    "C": "High C-reactive protein"
+    "C": "High C protein"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -598,13 +598,13 @@
   },
   "75.2/10": {
    "box": 21,
-   "stem": "เด็กหอบ DTR ลดลง cardiomegaly + pulmonary edema แม่ให้กินแต่นมข้นหวานผสมน้ำ ขาด vitamin ใด",
+   "stem": "เด็ก dyspnea aphonic... Afebrile serious decrease DTR cardiomegaly pulmonary edema แม่ให้แต่ water diluted condensed sweetened milk ขาด vitaminไร",
    "options": {
-    "A": "Thiamine",
-    "B": "Niacin",
-    "C": "Cobalamin",
-    "D": "Tocopherol",
-    "E": "Ascorbic acid"
+    "A": "thiamine",
+    "B": "niacin",
+    "C": "cobalamin",
+    "D": "tocopherol",
+    "E": "ascorbic acid"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -612,7 +612,7 @@
   },
   "75.2/11": {
    "box": 4,
-   "stem": "เด็กมี PDA และ cataract ติดเชื้อใดในครรภ์",
+   "stem": "ให้อาการ patent ductus arteriosus, cataract บลาๆๆ ติดเชื้ออะไร",
    "options": {
     "A": "Congenital rubella infection",
     "B": "Toxoplasma gondii"
@@ -623,12 +623,12 @@
   },
   "75.2/25": {
    "box": 21,
-   "stem": "Pleural effusion ชนิด transudate และ amylase ปกติ สาเหตุคืออะไร",
+   "stem": "Transudate, normal amylase เกิดจากอะไร",
    "options": {
-    "A": "Malignancy",
-    "B": "Congestive heart failure",
-    "C": "Acute pancreatitis",
-    "D": "Bacterial infection"
+    "A": "malignant",
+    "B": "congestive heart failure",
+    "C": "acute pancreatitis",
+    "D": "bacterial infection?"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -636,13 +636,13 @@
   },
   "75.2/28": {
    "box": 7,
-   "stem": "CO 4 L/min, HR 100/min, ESV 160 mL ejection fraction เท่าใด",
+   "stem": "Co 4L/min ESV 160ml pulse 100bpm ถาม ejection fraction",
    "options": {
-    "A": "80%",
-    "B": "40%",
-    "C": "25%",
-    "D": "20%",
-    "E": "75%"
+    "A": "80",
+    "B": ".40",
+    "C": "25",
+    "D": "20",
+    "E": "75"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -650,10 +650,10 @@
   },
   "75.2/30": {
    "box": 5,
-   "stem": "ทารกแรกเกิดเขียว ให้ภาพ CXR (egg-on-a-string) ถามว่าเป็นโรคใด",
+   "stem": "เด็กแรกเกิด มี cyanosis ให้รูปมา ถามว่าเป็นโรคอะไร",
    "options": {
-    "A": "Tetralogy of Fallot",
-    "B": "Patent ductus arteriosus",
+    "A": "TOF",
+    "B": "Patent dictus arteriosus",
     "C": "Pulmonary stenosis",
     "D": "Truncus arteriosus",
     "E": "Transposition of great vessels"
@@ -667,7 +667,7 @@
   },
   "75.2/32": {
    "box": 18,
-   "stem": "หญิง 50 ปี เจ็บอกร้าวไปคอ มาถึง ER ใน 30 นาที biomarker ใด sensitive ที่สุดในเวลานั้น",
+   "stem": "A 50-year-old woman experiences substwrnal chest pain radiating to the neck. She was brought to the emergency department 30 minutes later. What is the most sensitive biomarker at that time point to evaluate?",
    "options": {
     "A": "Troponin I",
     "B": "Troponin T",
@@ -682,12 +682,12 @@
   },
   "75.2/33": {
    "box": 3,
-   "stem": "การไม่เชื่อม (non-fusion) ของ septum primum กับ endocardial cushion เรียกว่าอะไร",
+   "stem": "Non fusion ของ septum … กับ endocardial cushion เรียกว่า ?",
    "options": {
     "A": "Common ASD",
-    "B": "Ostium secundum ASD",
-    "C": "Ostium primum ASD",
-    "D": "Endocardial cushion defect with ostium primum ASD"
+    "B": "Ostium Secundum ASD",
+    "C": "Ostium Primum ASD",
+    "D": "Endocardial cushion with ostium primum ASD"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -696,13 +696,13 @@
   },
   "75.2/35": {
    "box": 18,
-   "stem": "ผู้ป่วย MI มา 30 นาที marker ใด sensitive ที่สุด",
+   "stem": "MI 30 นาที ใช้อะไร sensitive สุด",
    "options": {
     "A": "LDH1",
-    "B": "Troponin T",
-    "C": "Troponin I",
+    "B": "Trop T",
+    "C": "Trop I",
     "D": "Myoglobin",
-    "E": "CK-MB"
+    "E": "CKMB"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -711,9 +711,9 @@
   },
   "75.2/36": {
    "box": 15,
-   "stem": "หญิง 65 ปี เจ็บอกรุนแรง peripheral edema และ JVD ECG มี ST elevation ที่ V3R–V4R (ผนังหลัง sternum คือ RV) หลอดเลือดใดอุดตัน",
+   "stem": "A 65-year-old woman presents with severe chest pain, acute peripheral edema, and jugular venous distention. Echocardiogram shows a presence of ST elevation in the right-sided precordial leads (V3R, V4R), suggesting that the portion of the heart immediately behind the sternum is infarcted. Which artery is most likely occluded?",
    "options": {
-    "A": "Left circumflex",
+    "A": "Left Circumflex",
     "B": "Left marginal",
     "C": "Right coronary",
     "D": "Posterior descending",
@@ -725,7 +725,7 @@
   },
   "75.2/44": {
    "box": 21,
-   "stem": "ชาย 65 ปี HT มีเหนื่อย 2 วัน O₂ sat 92% CXR พบ pulmonary edema + cardiomegaly สาเหตุของ O₂ sat ลดคืออะไร",
+   "stem": "65-year-old man with hypertension has dyspnea 2 days. O2 sat 92% Cxr shows pulmonary edema and cardiomegaly. What is the cause of decreased o2 sat?",
    "options": {
     "A": "Decreased tidal volume",
     "B": "Decreased cardiac pumping",
@@ -739,12 +739,12 @@
   },
   "75.2/47": {
    "box": 21,
-   "stem": "ผู้ป่วย pulmonary edema + cardiomegaly O₂ sat 92% ทำไม O₂ sat จึงต่ำ",
+   "stem": "คนไข้มี pulmonary edema + cardiomegaly oxygen saturation 92% ถามว่าทำไม oxygen saturation ถึงต่ำ",
    "options": {
     "A": "Decreased tidal volume",
     "B": "Decreased cardiac output",
     "C": "Decreased cardiac pumping",
-    "D": "Decreased alveolar diffusion",
+    "D": "Decreased arteriole diffusion",
     "E": "Decreased pulmonary perfusion"
    },
    "answer": "D",
@@ -754,13 +754,13 @@
   },
   "75.2/48": {
    "box": 24,
-   "stem": "ผู้ป่วยเหนื่อย มี severe mitral valve prolapse ฟังเสียงได้ชัดที่สุดที่ใด",
+   "stem": "คนไข้ dyspnea มี severe mitral valve prolapse ต้องฟังเสียงตรงไหนชัดสุด",
    "options": {
-    "A": "เหนือ manubrium",
-    "B": "Lower sternum",
-    "C": "Left 5th ICS midclavicular line",
-    "D": "Left 2nd ICS lateral to sternum",
-    "E": "Right 2nd ICS lateral to sternum"
+    "A": "Directly above manubrium",
+    "B": "Lower sternum (?)",
+    "C": "Left 5th intercostal space at midclavicular line",
+    "D": "Left 2nd intercostal space at lateral border of sternum",
+    "E": "Right 2nd intercostal space at lateral border of sternum"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -768,12 +768,12 @@
   },
   "75.2/52": {
    "box": 13,
-   "stem": "BP 140/70 HR 150 EKG เป็น narrow complex tachycardia มี sawtooth P wave กลไกของ tachycardia คืออะไร",
+   "stem": "BP140/70, HR150 12 lead EKG เจอ narrow complex tachycardia, sawtooth pattern P wave. Which of the following is the mechanism of this tachycardia?",
    "options": {
     "A": "Reentry",
-    "B": "Early afterdepolarization",
-    "C": "Delayed afterdepolarization",
-    "D": "Enhanced automaticity",
+    "B": "Early after depolarization",
+    "C": "Delayed after depolarization",
+    "D": "Enhance automaticity",
     "E": "Abnormal automaticity"
    },
    "answer": "A",
@@ -782,7 +782,7 @@
   },
   "75.2/55": {
    "box": 20,
-   "stem": "ผู้ป่วย STEMI ได้ streptokinase กลไกของยาคืออะไร",
+   "stem": "บรรยายอาการบลาๆ ให้ยา streptokinase ถาม mechanism Inhibit plasminogen -> plasmin",
    "options": {
     "A": "จับกับ plasminogen ทำให้เปลี่ยนเป็น plasmin",
     "B": "ยับยั้ง plasminogen",
@@ -798,11 +798,11 @@
   },
   "75.2/60": {
    "box": 13,
-   "stem": "ชาย 60 ปี ใจสั่น 1 ชม. BP 140/70 HR 150 EKG regular narrow complex tachycardia มี sawtooth P wave กลไกคืออะไร",
+   "stem": "60-year-old man present with heart racing for 1 hour. BP 140/70 HR 150. 12-lead EKG shows regular narrow complex tachycardia with sawtooth appearance of P wave. Which of the following is the most likely mechanism of tachycardia in this patient?",
    "options": {
     "A": "Reentry",
-    "B": "Early afterdepolarization",
-    "C": "Delayed afterdepolarization",
+    "B": "Early after depolarization",
+    "C": "Delay after depolarization",
     "D": "Enhanced automaticity",
     "E": "Abnormal automaticity"
    },
@@ -812,7 +812,7 @@
   },
   "75.2/74": {
    "box": 31,
-   "stem": "ผู้ป่วย sepsis มี hypotension แพทย์ให้ vasoconstrictor ที่ออกฤทธิ์ที่ α1 adrenergic receptor กลไกออกฤทธิ์คือแบบใด",
+   "stem": "A patient present with hypotension from sepsis. A doctor gave him a vasoconstrictor drug. This drug act on alpha1 adrenergic receptor. What is the mechanism of action?",
    "options": {
     "A": "Full agonist",
     "B": "Inverse agonist",
@@ -826,7 +826,7 @@
   },
   "75.2/75": {
    "box": 18,
-   "stem": "หญิงมีอาการแบบ angina มา ER ภายใน 30 นาที marker ใด sensitive ที่สุด",
+   "stem": "คนไข้ผู้หญิง ปวดอาการแบบangina มาERภายใน30นาที ถามว่าตรวจmarkerไหน most sensitive",
    "options": {
     "A": "LDH1",
     "B": "Myoglobin",
@@ -841,13 +841,13 @@
   },
   "75.2/76": {
    "box": 3,
-   "stem": "ภาวะใดเกิดจากการไม่เชื่อมของ septum primum กับ endocardial cushion",
+   "stem": "Which following condition is caused by non-fusion septum primum and endocardium cushion?",
    "options": {
-    "A": "Normal atrial septum",
+    "A": "Normal atrium septum",
     "B": "Membranous VSD",
-    "C": "Endocardial cushion defect with ostium primum ASD",
-    "D": "Common atrium",
-    "E": "Ostium secundum defect"
+    "C": "Endocardium cushion defect with ostrium primum ASD",
+    "D": "common atrium",
+    "E": "ostium secundum defect"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -855,12 +855,12 @@
   },
   "75.2/94": {
    "box": 4,
-   "stem": "เด็กมี murmur ที่ left upper parasternal border (2nd ICS) ร่วมกับ aortic arch โป่งและ LVH เป็นโรคใด",
+   "stem": "pansystolic murmur at left 2nd upper parasternal border, dilated aortic arch and left ventricular hypertrophy seen. เป็นโรคอะไร",
    "options": {
-    "A": "Tetralogy of Fallot",
+    "A": "TOF",
     "B": "Pulmonary stenosis",
     "C": "VSD",
-    "D": "Patent ductus arteriosus",
+    "D": "patent ductus arteriosus",
     "E": "Coarctation of aorta"
    },
    "answer": "D",
@@ -870,13 +870,13 @@
   },
   "75.2/96": {
    "box": 15,
-   "stem": "หญิง 65 ปี เจ็บอกรุนแรง JVD peripheral edema ECG ST elevation V3R–V4R บ่ง infarct ส่วนหลัง sternum หลอดเลือดใดอุดตัน",
+   "stem": "A 65-year-old woman present with severe chest pain, jugular venous distention, acute peripheral edema. ECG show ST elevation of right-side precordial leads (v3r-v4r). Suggesting portion of heart behind the sternum is infarct, which artery is most likely occluded.",
    "options": {
     "A": "Circumflex",
-    "B": "Left marginal",
-    "C": "Right coronary",
-    "D": "Posterior descending",
-    "E": "Left anterior descending"
+    "B": "left marginal",
+    "C": "right coronary",
+    "D": "posterior descending",
+    "E": "left anterior descending"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -884,13 +884,13 @@
   },
   "75.2/98": {
    "box": 4,
-   "stem": "เด็ก 1 ปี กินได้น้อย เหนื่อย ไม่เขียว continuous murmur ที่ left 2nd upper parasternal border CXR aortic arch โป่ง LV โต ความผิดปกติคืออะไร",
+   "stem": "A 1-year-old child presents with poor feeding and dyspnea without cyanosis. PE: continuous murmur is heard best at second left upper parasternal border. CXR shows dilated aortic arch and LV enlargement. What is the congenital abnormality in this child?",
    "options": {
     "A": "Pulmonary stenosis",
     "B": "ASD",
     "C": "PDA",
-    "D": "Tetralogy of Fallot",
-    "E": "VSD",
+    "D": "TOF",
+    "E": "VSD(?)",
     "F": "Coarctation of aorta"
    },
    "answer": "C",
@@ -899,7 +899,7 @@
   },
   "75.2/99": {
    "box": 8,
-   "stem": "PV loop ของ LV เปลี่ยนจากเส้นสีส้มเป็นสีดำ น่าจะเกิดจากอะไร (ดูรูป)",
+   "stem": "Pressure-volume loop ของ LV เปลี่ยนจากเส้นสีส้มเป็นเส้นสีดำ น่าจะเป็นอะไร",
    "options": {
     "A": "Aortic stenosis",
     "B": "Hypertensive emergency",
@@ -915,11 +915,11 @@
   },
   "75.2/102": {
    "box": 24,
-   "stem": "ตำแหน่งที่ดีที่สุดในการฟัง mitral valve prolapse",
+   "stem": "The best site to auscultate mitral valve prolapse?",
    "options": {
-    "A": "Left 5th ICS midclavicular line",
-    "B": "Left 2nd ICS near sternal border",
-    "C": "Right 2nd ICS near sternal border"
+    "A": "5th left intercostal space, midclaviciular line",
+    "B": "2nd left intercostal space near sternal border",
+    "C": "2nd right intercostal space near sternal border"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -927,7 +927,7 @@
   },
   "75.2/104": {
    "box": 8,
-   "stem": "Pressure-volume loop ของ LV เปลี่ยนจากเส้นสีดำเป็นสีเขียว เกิดจากอะไร (ดูรูป)",
+   "stem": "Graph pressure volume loop at LV จากกราฟสีดำshift เป็นเขียว ถามว่าเกิดจากอะไร",
    "options": {
     "A": "Aortic stenosis",
     "B": "Hypertensive emergency",
@@ -943,7 +943,7 @@
   },
   "75.2/112": {
    "box": 25,
-   "stem": "ชายมีประวัติ IVDU มีไข้ echo พบ vegetation ที่ลิ้นหัวใจ เกิดจากเชื้อใด",
+   "stem": "ผช history of IVDU has fever Echo found vegetation at valve เกิดจากเชื้ออะไร",
    "options": {
     "A": "Staphylococcus aureus",
     "B": "Streptococcus viridans",
@@ -958,7 +958,7 @@
   },
   "75.2/113": {
    "box": 25,
-   "stem": "ผู้ป่วยมีอาการ rheumatic heart disease เกิดจากปัจจัยใดของเชื้อ",
+   "stem": "ให้อาการ Reumatic heart disease ถามว่าเกิดจากอะไร",
    "options": {
     "A": "M protein",
     "B": "Streptolysin O",
@@ -972,9 +972,9 @@
   },
   "75.2/114": {
    "box": 23,
-   "stem": "เด็กเล็กมีไข้ เจ็บหน้าอกร้าวไปหลัง พบ pericardial effusion ควรตรวจหาเชื้อใด",
+   "stem": "เด็กเล็ก มีไข้ เจ็บหน้าอกร้าวไปที่หลัง พบ pericardial effusion ควรทำอะไร(ปมว่าหาเชื้ออะไร)",
    "options": {
-    "A": "Coxsackie B virus PCR",
+    "A": "Coxsackie B pcr",
     "B": "Hemoculture for bacteria",
     "C": "RSV antigen",
     "D": "Mycobacterium tuberculosis culture"
@@ -986,9 +986,9 @@
   },
   "75.2/120": {
    "box": 1,
-   "stem": "Thymoma จะเห็นเป็นก้อนอยู่ตรงไหนของ mediastinum บน CXR",
+   "stem": "Thymoma ก้อนอยู่ตรงไหนของ CXR (เหมือนมันจะบอกมาอีกปะนะว่ากดsympathetic trunkด้วย)",
    "options": {
-    "A": "Anterior (and superior) mediastinum",
+    "A": "Anterior and superior medeastenum",
     "B": "Middle mediastinum",
     "C": "Posterior mediastinum",
     "D": "Inferior-middle (pericardium)"
@@ -1000,7 +1000,7 @@
   },
   "75.2/121": {
    "box": 21,
-   "stem": "กลไกการออกฤทธิ์ของ spironolactone",
+   "stem": "mechanism ของ spironolactone",
    "options": {
     "A": "Aldosterone (mineralocorticoid receptor) antagonist",
     "B": "ยับยั้ง ENaC โดยตรง",
@@ -1015,9 +1015,9 @@
   },
   "75.2/124": {
    "box": 1,
-   "stem": "ผู้ป่วยเสียงแหบ (หลังผ่าตัดต่อมไทรอยด์ หรือสงสัย aortic arch aneurysm) เส้นประสาทใดได้รับผลกระทบ",
+   "stem": "ผู้ป่วย hoarness of voice มีสองข้อ post-thyroidectomy กับ suspected aortic aneurysm",
    "options": {
-    "A": "Recurrent laryngeal nerve",
+    "A": "recurrent laryngeal nerve",
     "B": "External branch of superior laryngeal nerve",
     "C": "Phrenic nerve",
     "D": "Hypoglossal nerve"
@@ -1029,9 +1029,9 @@
   },
   "75.2/131": {
    "box": 15,
-   "stem": "ST elevation ที่ V3R, V4R หลอดเลือดใดรับผิดชอบ",
+   "stem": "ST elevation @V3R, V4R vss ไหน responsible for that?",
    "options": {
-    "A": "Right coronary artery",
+    "A": "RCA",
     "B": "Left anterior descending",
     "C": "Left circumflex",
     "D": "Left main"
@@ -1043,11 +1043,11 @@
   },
   "75.2/132": {
    "box": 23,
-   "stem": "เด็ก 10 ขวบ มีไข้ เจ็บหน้าอกแบบแหลม นอนหงายแล้วแย่ลง ฟังได้ friction rub ควรส่งตรวจอะไร",
+   "stem": "เด็ก10ขวบ มีไข้ sharp chest pain, นอนหงายแล้วแย่กว่าเดิม Heart:PMI at 5th ICS, friction rub at apex ถามควรส่งตรวจอะไร",
    "options": {
     "A": "Echocardiography",
-    "B": "Hemoculture for bacteria",
-    "C": "Blood Coxsackie B RT-PCR",
+    "B": "Hemoculture แบคทีเรียสักตัวมั้ง",
+    "C": "Blood coxsakie B RT-PCR",
     "D": "hMPV RT-PCR",
     "E": "Nasopharyngeal RSV"
    },
@@ -1058,13 +1058,13 @@
   },
   "76/19": {
    "box": 17,
-   "stem": "ผล lipid: TC 200, TG 150, HDL 10 กระบวนการใดบกพร่อง",
+   "stem": "A man presents with lipid profile shown below - Total cholesterol 200 - Triglyceride 150 - HDL 10 Which process is impaired?",
    "options": {
-    "A": "Cholesterol transport จาก liver ไป tissue",
-    "B": "Cholesterol transport จาก tissue กลับ liver",
-    "C": "TG transport จาก liver ไป tissue",
-    "D": "TG transport จาก intestine ไป liver",
-    "E": "Liver receptor-mediated endocytosis"
+    "A": "Cholesterol transport from liver to tissue",
+    "B": "Cholesterol transport from tissue to liver",
+    "C": "Triglyceride transport from liver to tissue",
+    "D": "Triglyceride transport from intestine to liver",
+    "E": "Liver receptor mediated endocytosis"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -1072,7 +1072,7 @@
   },
   "76/28": {
    "box": 28,
-   "stem": "ยาลดความดันใดไม่ควรให้ในหญิงตั้งครรภ์",
+   "stem": "Which drug should not be given to pregnant women?",
    "options": {
     "A": "Labetalol",
     "B": "Nicardipine",
@@ -1086,7 +1086,7 @@
   },
   "76/30": {
    "box": 28,
-   "stem": "ACE inhibitor ออกฤทธิ์ที่ตำแหน่งใดในไต",
+   "stem": "Where is the target of ACE inhibitors?",
    "options": {
     "A": "Afferent arteriole",
     "B": "Efferent arteriole",
@@ -1100,7 +1100,7 @@
   },
   "76/43": {
    "box": 24,
-   "stem": "Systolic ejection murmur ที่ left 2nd ICS ชิด sternum วินิจฉัยใด",
+   "stem": "A patient has systolic ejection murmur at the left 2nd intercostal space next to the sternum. What is the diagnosis?",
    "options": {
     "A": "Pulmonary valve stenosis",
     "B": "Aortic valve stenosis",
@@ -1114,7 +1114,7 @@
   },
   "76/47": {
    "box": 21,
-   "stem": "ผู้ป่วย HFrEF ควรได้ยาใดเพื่อป้องกัน cardiac remodeling",
+   "stem": "A patient suffers from heart failure with reduced ejection fraction. Which drug should be prescribed to prevent cardiac remodeling?",
    "options": {
     "A": "Enalapril",
     "B": "Propranolol",
@@ -1128,7 +1128,7 @@
   },
   "76/53": {
    "box": 25,
-   "stem": "Subacute endocarditis, culture พบ Gram-positive coccobacilli เชื้อใดน่าจะเป็น",
+   "stem": "A patient has subacute endocarditis. Culture reveals Gram-positive coccobacilli. What is the most likely causative agent?",
    "options": {
     "A": "Abiotrophia defectiva",
     "B": "Granulicatella adiacens",
@@ -1143,7 +1143,7 @@
   },
   "76/70": {
    "box": 11,
-   "stem": "ผู้ป่วยโรคหัวใจ ECG มี tented T wave ยาใดน่าจะเป็นสาเหตุ",
+   "stem": "A patient suffers from a heart condition. EKG shows tented t wave. Which drug might cause this condition?",
    "options": {
     "A": "Losartan",
     "B": "Acetazolamide",
@@ -1157,7 +1157,7 @@
   },
   "76/84": {
    "box": 25,
-   "stem": "Valvular vegetation, hemoculture พบ Gram-positive cocci in clusters ใช้ test ใดแยก species",
+   "stem": "A patient has valvular vegetation. Hemoculture found Gram-positive cocci in clusters. Which test will help specify the species of the causative agent?",
    "options": {
     "A": "Oxidase",
     "B": "Indole",
@@ -1171,7 +1171,7 @@
   },
   "76/86": {
    "box": 2,
-   "stem": "ระหว่างหัตถการรักษา arrhythmia บาด posterior interventricular branch ของ RCA หลอดเลือดดำใดที่วิ่งคู่กันน่าจะบาดเจ็บด้วย",
+   "stem": "A patient undergoes a treatment of arrhythmia. The surgeon accidentally damages the posterior interventricular branch of the right coronary artery. Which vein is also likely to be damaged?",
    "options": {
     "A": "Small cardiac vein",
     "B": "Middle cardiac vein",
@@ -1185,7 +1185,7 @@
   },
   "76/99": {
    "box": 28,
-   "stem": "หญิงตั้งครรภ์มีความดันโลหิตสูง ควรได้ยาใด",
+   "stem": "A pregnant woman with hypertension should be given which drug?",
    "options": {
     "A": "Nitroglycerine",
     "B": "Nicardipine",
@@ -1199,7 +1199,7 @@
   },
   "76/108": {
    "box": 2,
-   "stem": "ผู้ป่วยมีความผิดปกติของหลอดเลือดใหญ่ที่ tunica media หนาและมี elastic fiber แทรกหลายชั้น หลอดเลือดใดน่าจะเป็น",
+   "stem": "A patient has an abnormality of a large vessel with thick tunica media and interspersed elastic fiber. Which is the most likely affected vessel?",
    "options": {
     "A": "Pulmonary vein",
     "B": "Inferior vena cava",
@@ -1213,7 +1213,7 @@
   },
   "76/117": {
    "box": 3,
-   "stem": "ผู้ป่วย coarctation of aorta มี BP แขนซ้ายต่ำผิดปกติ แขนขวาสูง เกิดจากความผิดปกติของโครงสร้างใด",
+   "stem": "A patient has abnormally low blood pressure at the left arm and abnormally high blood pressure at the right arm. He is diagnosed with coarctation of aorta. It is caused by an abnormality of which structure?",
    "options": {
     "A": "2nd pharyngeal aortic arch",
     "B": "3rd pharyngeal aortic arch",
@@ -1227,7 +1227,7 @@
   },
   "76/120": {
    "box": 1,
-   "stem": "อุบัติเหตุรถยนต์ พวงมาลัยกระแทก sternum ส่วนใดของหัวใจบาดเจ็บมากที่สุด",
+   "stem": "A patient suffered from a car accident. The steering wheel crushed towards his sternum. Which part of his heart is most likely to be injured?",
    "options": {
     "A": "Right ventricle",
     "B": "Right atrium",
@@ -1241,13 +1241,13 @@
   },
   "76/142": {
    "box": 16,
-   "stem": "คำแนะนำใดเหมาะกับผู้ที่มีความเสี่ยงสูงต่อ CAD",
+   "stem": "Which of the following should be recommended to patients with high risk of CAD?",
    "options": {
-    "A": "กิน DASH/Mediterranean/animal-based diet",
-    "B": "Vigorous exercise 75–150 min/week",
-    "C": "เปลี่ยน unsaturated fat เป็น saturated fat",
-    "D": "คง LDL ให้สูง",
-    "E": "ลดเกลือ < 5 g/day"
+    "A": "Eat a healthy diet, such as DASH, Mediterranean diet, and animal- based diet",
+    "B": "Vigorous exercise for 75-150 min/week",
+    "C": "Swap unsaturated fat with saturated fat",
+    "D": "Keep LDL high",
+    "E": "Reduce salt intake to less than 5 grams per day"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -1255,13 +1255,13 @@
   },
   "76/144": {
    "box": 30,
-   "stem": "ข้อใดผิดเกี่ยวกับ protein C ในผู้ป่วย DVT/PE",
+   "stem": "What is wrong about protein C in DVT & PE patients?",
    "options": {
     "A": "Vitamin K dependent",
     "B": "Activated by thrombin",
     "C": "Inhibit factor VII",
-    "D": "Deficiency ทำให้ pregnancy loss",
-    "E": "เป็นส่วนหนึ่งของระบบ anticoagulation"
+    "D": "Deficiency leads to pregnancy loss",
+    "E": "Protein C is a part of the anticoagulation system"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -1269,7 +1269,7 @@
   },
   "76/147": {
    "box": 20,
-   "stem": "นักศึกษาแพทย์เป็น angina ยาใดใช้ป้องกัน angina ระยะยาว",
+   "stem": "A medical student has angina. Which is a drug used to treat angina for the long term?",
    "options": {
     "A": "Atenolol",
     "B": "Pindolol",
@@ -1284,12 +1284,12 @@
   },
   "76/164": {
    "box": 10,
-   "stem": "ขณะออกแรง (exertion) การปรับตัวของระบบหัวใจและหายใจเป็นอย่างไร",
+   "stem": "Which of the following is the cardiopulmonary adaptation during exertion?",
    "options": {
-    "A": "Increased CO, minute ventilation; SpO2 คงที่",
-    "B": "Increased CO, minute ventilation, SpCO2",
-    "C": "Decreased tidal volume",
-    "D": "Decreased CO"
+    "A": "Increased CO MV SpO2",
+    "B": "Increased CO MV SpCO2",
+    "C": "Decreased TV",
+    "D": "Decreased TV"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1298,10 +1298,10 @@
   },
   "76/167": {
    "box": 23,
-   "stem": "ชาย 45 ปี หอบขณะพัก distant heart sounds, hypotension, ECG low-voltage QRS, มี pericardial fluid ลิ้นหัวใจปกติ จะพบอะไรอีก",
+   "stem": "A 45-year-old man presents with dyspnea at rest. PE shows distant heart sounds and hypotension. EKG shows sinus rhythm with generalized low voltage QRS complexes. Pericardial fluid and normal heart valves are also found. What else can be found?",
    "options": {
-    "A": "ไม่มี pulsus paradoxus",
-    "B": "มี cardiac murmur",
+    "A": "Absence of pulsus paradoxus",
+    "B": "Presence of cardiac murmur",
     "C": "Increased central venous pressure",
     "D": "Increased pulse pressure"
    },
@@ -1311,7 +1311,7 @@
   },
   "76/169": {
    "box": 29,
-   "stem": "ให้รูปความผิดปกติของหลอดเลือดที่มือ/นิ้ว ถามสาเหตุ",
+   "stem": "What is the cause of this condition?",
    "options": {
     "A": "Vasoconstriction",
     "B": "Thrombosis",
@@ -1324,12 +1324,12 @@
   },
   "76/185": {
    "box": 20,
-   "stem": "ให้ aspirin ป้องกันหลอดเลือดอุดตัน ยาไปยับยั้งการสร้างสารใด",
+   "stem": "ให้ยา aspirin ป้องกันลิ่มเลือด ยับยั้ง อะไร",
    "options": {
-    "A": "Arachidonic acid จาก oleic acid",
-    "B": "Thromboxane จาก arachidonic acid",
-    "C": "Leukotriene จาก arachidonic acid",
-    "D": "Lipoxin จาก arachidonic acid"
+    "A": "Arachidonic acid from oleic acid",
+    "B": "Thromboxane from arachidonic acid",
+    "C": "Leukotriene from arachidonic acid",
+    "D": "ชื่อ ยาวๆ from arachidonic acid"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -1338,7 +1338,7 @@
   },
   "76/187": {
    "box": 12,
-   "stem": "ชายสูงอายุ 69 ปี มา ER ด้วย syncope ให้ ECG มา ถามตำแหน่ง lesion",
+   "stem": "A 69-year-old man is presented to the emergency department with syncope. Initial EKG results are as follows. Where is the lesion?",
    "options": {
     "A": "SA node",
     "B": "Atrium",
@@ -1353,7 +1353,7 @@
   },
   "76/203": {
    "box": 25,
-   "stem": "Pansystolic murmur ที่ apex มีประวัติ subcutaneous nodules ปวดข้อ และเจ็บคอ ควรส่งตรวจใดก่อน",
+   "stem": "A patient presents with pansystolic murmur at heart apex. He has a history of subcutaneous nodules, joint pain, and sore throat. Which test needs to be done first?",
    "options": {
     "A": "ASO titer",
     "B": "HACEK hemoculture",
@@ -1367,7 +1367,7 @@
   },
   "76/210": {
    "box": 22,
-   "stem": "เด็กหลังติด COVID-19 มี LVEF ลดลง NT-proBNP สูง กลไกคืออะไร",
+   "stem": "A boy got COVID and left ejection decreased NT pro BNP …",
    "options": {
     "A": "Sensitization to myocardium",
     "B": "Delayed hypersensitivity",
@@ -1379,10 +1379,10 @@
   },
   "76/212": {
    "box": 22,
-   "stem": "เจ็บอก 1 วัน fine crackles, cardiomegaly, apical impulse เลื่อนไป ICS 6 lateral ต่อ MCL ควรส่งตรวจใด",
+   "stem": "Chest pain for 1 day, fine crackles in lung, cardiomegaly, apical impulse 6th intercostal space lateral to midclavicular line",
    "options": {
     "A": "Coxsackie B virus RT-PCR",
-    "B": "ASO titer",
+    "B": "Check ASO titer",
     "C": "Blood culture (HACEK)",
     "D": "Troponin เพียงอย่างเดียว"
    },
@@ -1393,11 +1393,11 @@
   },
   "76/216": {
    "box": 29,
-   "stem": "เด็กเป็น intussusception ได้รับการรักษา ต่อมามี purplish spot และถ่ายเป็นเลือด วินิจฉัยใด",
+   "stem": "Intussusception ได้รับการรักษาต่อมามี purplish spot แล้วก็ฉี่มีเลือดปน",
    "options": {
     "A": "Henoch-Schönlein purpura",
-    "B": "Crohn disease ระยะเริ่มต้น",
-    "C": "Intestinal polyp with intermittent intussusception"
+    "B": "Crohn’s disease ระยะเริ่มต้น",
+    "C": "Intestinal polyps with intermittent intussusception"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1405,7 +1405,7 @@
   },
   "76/229": {
    "box": 31,
-   "stem": "ผู้ป่วย septic shock ภาวะช็อกเกิดจากกลไก hemodynamic ใดเป็นหลัก",
+   "stem": "ให้อาการของ septic shock มา เกิดจากอะไร",
    "options": {
     "A": "Decreased blood volume",
     "B": "Decreased cardiac output",
@@ -1418,7 +1418,7 @@
   },
   "76/234": {
    "box": 15,
-   "stem": "ECG ST elevation ใน I, aVL, V5, V6 หลอดเลือดใดอุดตัน",
+   "stem": "ให้รูป EKG: ST elevation in lead I, aVL, V5, V6. Which vessel is occluded?",
    "options": {
     "A": "Left circumflex artery",
     "B": "Left main coronary artery",
@@ -1433,7 +1433,7 @@
   },
   "76/235": {
    "box": 15,
-   "stem": "ECG ST elevation ใน V1–V4 หลอดเลือดใดอุดตัน",
+   "stem": "ให้รูปมา EKG: ST elevation in lead V1, V2, V3, V4. Which vessel is occluded?",
    "options": {
     "A": "Left circumflex artery",
     "B": "Left main coronary artery",
@@ -1448,13 +1448,13 @@
   },
   "76/241": {
    "box": 8,
-   "stem": "ให้กราฟ LV pressure-volume loop ถามภาวะใดทำให้ระยะระหว่าง LVEDV กับ LVESV (stroke volume) กว้างขึ้น",
+   "stem": "ให้กราฟ LV ejection fraction ถามว่าอะไรจะส่งผลต่อการ increase volume ช่วง low pressure (อะไรทำให้ระยะทางระหว่าง I กับ H กว้างขึ้น โดย H กับ I ชี้ตรง LVEDV LVESV)",
    "options": {
     "A": "Aortic stenosis",
     "B": "IVC obstruction",
     "C": "Acute myocardial infarction",
     "D": "Cardiac tamponade",
-    "E": "Adrenaline"
+    "E": "Adrenaline sth."
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -1464,11 +1464,11 @@
   },
   "76/251": {
    "box": 11,
-   "stem": "ผู้ป่วย hyperkalemia ต้องการ stabilize myocardium ให้ยาใดก่อน",
+   "stem": "Hyperkalemia and want to stabilize the heart",
    "options": {
     "A": "10% calcium gluconate",
     "B": "IV beta blocker",
-    "C": "7.5% sodium bicarbonate"
+    "C": "7.5%"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1477,7 +1477,7 @@
   },
   "76/252": {
    "box": 23,
-   "stem": "ไข้ร่วมกับ pericardial friction rub (acute pericarditis) รักษาด้วยยาใด",
+   "stem": "Fever with pericardial friction rub EKG บอกว่าจะมีให้เเต่ไม่มีรูป",
    "options": {
     "A": "Paracetamol",
     "B": "Indomethacin",
@@ -1489,10 +1489,10 @@
   },
   "76/253": {
    "box": 11,
-   "stem": "ECG มี tall peaked T รักษาด้วยอะไร (เพื่อปกป้องหัวใจทันที)",
+   "stem": "Tall peak T รักษาด้วยอะไร",
    "options": {
     "A": "Potassium binding resin",
-    "B": "Calcium gluconate IV",
+    "B": "Calcium",
     "C": "Insulin + glucose",
     "D": "Salbutamol nebulizer"
    },
@@ -1503,7 +1503,7 @@
   },
   "77/36": {
    "box": 21,
-   "stem": "Pleural fluid: fluid/serum protein ratio 0.45, fluid/serum LDH ratio 0.35 สาเหตุใดเป็นไปได้มากที่สุด",
+   "stem": "Pleural fluid. fluid serum protein ratio 0.45 , fluid serum LDH ratio 0.35. Most likely cause?",
    "options": {
     "A": "Malignancy",
     "B": "Congestive heart failure",
@@ -1515,13 +1515,13 @@
   },
   "77/40": {
    "box": 20,
-   "stem": "ผู้ป่วยได้ clopidogrel แล้วยังเกิด stroke ซ้ำ genotype ใดอธิบายได้",
+   "stem": "ให้ Clopidogrel ไปแล้วยังเป็น stroke ซ้ำอยู่ เกิดจากอะไร",
    "options": {
-    "A": "CYP2D6 *10/*10",
-    "B": "CYP2D6 *2/*2",
-    "C": "CYP2C19 *1/*1",
-    "D": "CYP2C19 *3/*3",
-    "E": "CYP2C19 *17/*17"
+    "A": "CYP2D6 10*10",
+    "B": "CYP2D6 2*2",
+    "C": "CYP2C19 1*1",
+    "D": "CYP2C19 3*3",
+    "E": "CYP2C19 17*17"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -1529,7 +1529,7 @@
   },
   "77/53": {
    "box": 11,
-   "stem": "ผู้ป่วย HT ได้ยาแล้วเกิด hypokalemia, metabolic alkalosis, hypercalcemia ยาใดเป็นสาเหตุ",
+   "stem": "A patient with hypertension received a drug that caused hypokalemia, metabolic alkalosis, hypercalcemia. Which is the culprit drug?",
    "options": {
     "A": "Hydrochlorothiazide",
     "B": "Furosemide",
@@ -1541,9 +1541,9 @@
   },
   "77/69": {
    "box": 30,
-   "stem": "ผู้ป่วยมีขาแดงบวมระหว่างเดินทางด้วยเครื่องบิน แล้วเจ็บอกเฉียบพลัน D-dimer สูง สาเหตุของอาการคืออะไร",
+   "stem": "A patient developed an erythematous leg during the flight and suddenly developed chest pain. Lab D-dimer high. What is the cause of the symptom?",
    "options": {
-    "A": "DVT (embolize เป็น pulmonary embolism)",
+    "A": "DVT",
     "B": "Thrombocytopenia",
     "C": "Acute myocardial infarction",
     "D": "Aortic dissection"
@@ -1555,11 +1555,11 @@
   },
   "77/105": {
    "box": 29,
-   "stem": "เด็ก 10 ปี palpable purpura, ปัสสาวะเป็นเลือด, ถ่ายเป็นเลือด, ปวดข้อ ถาม pathogenesis",
+   "stem": "Red palpable rash, 10 yrs old, ฉี่เป็นเลือด ขี้เลือด ปวดข้อ ถาม pathogenesis",
    "options": {
     "A": "Eosinophil activation",
     "B": "IgA immune complex deposition",
-    "C": "Fibrinoid necrosis จาก ANCA",
+    "C": "Necrosis something",
     "D": "Anti-GBM antibody"
    },
    "answer": "B",
@@ -1569,11 +1569,11 @@
   },
   "77/136": {
    "box": 1,
-   "stem": "มี thymoma ใน anterior/superior mediastinum หลอดเลือดดำใดน่าจะถูกกดเป็นอันดับแรก",
+   "stem": "If there is thymoma, which vein would most likely be obstructed",
    "options": {
-    "A": "Right brachiocephalic vein",
-    "B": "Left brachiocephalic vein",
-    "C": "Right subclavian vein",
+    "A": "Right brachiocephalic",
+    "B": "Left brachiocephalic",
+    "C": "Right subclavian",
     "D": "Left internal jugular vein",
     "E": "Right internal jugular vein"
    },
@@ -1583,13 +1583,13 @@
   },
   "77/145": {
    "box": 9,
-   "stem": "ผู้ป่วย HT ที่คุมได้ดี กินเกลือแล้ววัดความดันพบว่าสูงขึ้น reflex/กลไกใดเสียไป",
+   "stem": "คนไข้เป็น Hypertension well controlled กินเกลือไปแล้ววัดความดันพบว่าความดันขึ้น reflex อะไรที่เสียไป",
    "options": {
     "A": "Baroreceptor reflex",
     "B": "RAAS",
     "C": "Chemoreceptors",
     "D": "ADH",
-    "E": "Loss function of NO secretion"
+    "E": "loss function of NO secretion"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1598,7 +1598,7 @@
   },
   "77/146": {
    "box": 14,
-   "stem": "ชาย 60 ปี AF with rapid ventricular response ยาใดเหมาะที่สุดสำหรับ rate control",
+   "stem": "A 60-year-old man has atrial fibrillation with rapid ventricular response. Which of the following drug is the most appropriate to control his ventricular rate?",
    "options": {
     "A": "Lidocaine",
     "B": "Phenytoin",
@@ -1612,9 +1612,9 @@
   },
   "77/147": {
    "box": 2,
-   "stem": "Purkinje cell hamartoma เกิดอยู่ที่ชั้นใดของหัวใจ",
+   "stem": "มี purkinje hamartoma lesion อยู่ชั้นไหน",
    "options": {
-    "A": "Myocardium",
+    "A": "myocardium",
     "B": "Endocardium",
     "C": "Subendocardium",
     "D": "Epicardium",
@@ -1626,7 +1626,7 @@
   },
   "77/148": {
    "box": 24,
-   "stem": "Holosystolic blowing murmur ที่ right sternal border ร่วมกับขาบวมสองข้าง สาเหตุคืออะไร",
+   "stem": "Holosystolic blowing murmur radiating to right sternal border มีขาบวมสองข้างหน้าบวมด้วยมั้ง ถามว่าเกิดจากอะไร",
    "options": {
     "A": "ASD",
     "B": "VSD",
@@ -1641,7 +1641,7 @@
   },
   "77/149": {
    "box": 4,
-   "stem": "Wide fixed splitting S2 ร่วมกับ systolic murmur ที่ sternal border วินิจฉัยใด",
+   "stem": "wide fixed split S2 systolic murmur at right sternal border",
    "options": {
     "A": "ASD",
     "B": "VSD",
@@ -1654,11 +1654,11 @@
   },
   "77/150": {
    "box": 5,
-   "stem": "เด็กมี cyanosis ที่ดีขึ้นเมื่อนั่งยอง (squatting)",
+   "stem": "เด็กมี cyanosis ที่ดีขึ้นถ้า squatting",
    "options": {
     "A": "ASD",
     "B": "VSD",
-    "C": "Coarctation of aorta",
+    "C": "Coarctation aorta",
     "D": "TOF",
     "E": "PDA"
    },
@@ -1668,7 +1668,7 @@
   },
   "77/151": {
    "box": 15,
-   "stem": "ECG ST elevation ใน II, III, aVF ร่วมกับ AV block และ bradycardia หลอดเลือดใดอุดตัน",
+   "stem": "ST elevation lead II, III, aVF มี AV block and bradycardia ถามว่าเส้นเลือดไหนอุดตัน",
    "options": {
     "A": "Left main coronary a.",
     "B": "Right coronary a.",
@@ -1682,7 +1682,7 @@
   },
   "77/152": {
    "box": 15,
-   "stem": "ECG ST elevation ใน V5, V6 หลอดเลือดใดน่าจะอุดตัน",
+   "stem": "ST elevation lead V5, V6 ถามว่าเส้นเลือดไหนน่าจะอุดตัน",
    "options": {
     "A": "Left main coronary a.",
     "B": "Right coronary a.",
@@ -1695,13 +1695,13 @@
   },
   "77/153": {
    "box": 21,
-   "stem": "ยาใดไม่ช่วยปรับ neurohormonal regulation และ cardiac remodeling ใน non-ischemic HFrEF",
+   "stem": "ยาตัวไหนไม่ช่วย hormonal regulation และ cardiac modeling ในโรค non-ischemic heart failure with reduced ejection fraction",
    "options": {
-    "A": "Aspirin",
-    "B": "Beta blocker",
+    "A": "aspirin",
+    "B": "beta blocker",
     "C": "SGLT2 inhibitor",
-    "D": "Mineralocorticoid receptor antagonist",
-    "E": "Angiotensin receptor antagonist"
+    "D": "mineralocorticoid receptor antagonist",
+    "E": "angiotensin receptor antagonist"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1709,9 +1709,9 @@
   },
   "77/154": {
    "box": 8,
-   "stem": "Echo พบ EF 0.3, EDV 180 mL ค่า end-diastolic volume วัดได้ที่ช่วงใดของ cardiac cycle",
+   "stem": "หมอใช้ echocardiogram เพื่อประเมินการเต้นของหัวใจ พบว่า ejection fraction 0.3, end diastolic volume 180 mL ถามว่าหมอคนนี้จะวัดค่า end-diastolic volume ได้จากช่วงไหน",
    "options": {
-    "A": "End of atrial systole",
+    "A": "At the end of atrial systole",
     "B": "Before isovolumic relaxation",
     "C": "After rapid filling",
     "D": "End of ejection"
@@ -1723,7 +1723,7 @@
   },
   "77/155": {
    "box": 8,
-   "stem": "ให้ P-V loop ถามภาวะใดทำให้ loop เปลี่ยนจากเส้นสีดำเป็นสีเขียว (loop เล็กลงและเลื่อนซ้าย)",
+   "stem": "ให้ P-V loop ถามว่า condition ที่ทำให้เปลี่ยนจากกราฟสีดำเป็นสีเขียว",
    "options": {
     "A": "Acute diarrhea",
     "B": "Hyperthyroidism",
@@ -1738,7 +1738,7 @@
   },
   "77/156": {
    "box": 1,
-   "stem": "ถูกกระแทกที่ sternum แบบ crushing injury โครงสร้างใดน่าจะบาดเจ็บเป็นอันดับแรก",
+   "stem": "Traumatic crushing injury to the sternum. ถามว่า structure ไหนน่าจะโดนเป็นอันดับแรก",
    "options": {
     "A": "Right atrium",
     "B": "Right ventricle",
@@ -1752,7 +1752,7 @@
   },
   "77/157": {
    "box": 28,
-   "stem": "ผู้ป่วย HT, GFR >60, FBS สูง เริ่ม losartan 1 สัปดาห์ จะเกิดอะไรขึ้น",
+   "stem": "คนไข้มี Hypertension GFR 60 กว่า Fasting blood sugar สูง ให้ Losartan ไป 1 อาทิตย์จะเกิดอะไรขึ้น",
    "options": {
     "A": "Decrease urine volume",
     "B": "Decrease eGFR",
@@ -1766,7 +1766,7 @@
   },
   "77/158": {
    "box": 25,
-   "stem": "ผู้ป่วยทำหัตถการทางทันตกรรม เสี่ยงต่อ infective endocarditis จากเชื้อใด",
+   "stem": "คนไข้ทำ Dental procedure เสี่ยงต่อการติดเชื้ออะไร",
    "options": {
     "A": "Streptococcus mutans",
     "B": "Staphylococcus aureus",
@@ -1778,7 +1778,7 @@
   },
   "77/159": {
    "box": 25,
-   "stem": "ผู้ป่วยใช้สารเสพติดทางหลอดเลือด (IVDU) เสี่ยงต่อ IE จากเชื้อใด",
+   "stem": "คนไข้ใช้ IVDU เสี่ยงต่อการติดเชื้ออะไร",
    "options": {
     "A": "Streptococcus mutans",
     "B": "Staphylococcus aureus",
@@ -1790,7 +1790,7 @@
   },
   "77/160": {
    "box": 25,
-   "stem": "เกิด vegetation หลังผ่าตัดใส่ prosthetic valve เชื้อใดเป็นสาเหตุ",
+   "stem": "คนไข้เกิด vegetative valve หลังทำ prosthetic valve เกิดจากติดเชื้ออะไร",
    "options": {
     "A": "Viridans streptococcus",
     "B": "Coagulase-negative Staphylococcus"
@@ -1801,11 +1801,11 @@
   },
   "77/161": {
    "box": 12,
-   "stem": "Second-degree AV block มีลักษณะ ECG ใด",
+   "stem": "Second degree av block ถาม character ของ EKG",
    "options": {
-    "A": "Prolonged QT interval",
-    "B": "QRS complex distorted",
-    "C": "Atrial rate เร็วกว่า ventricular rate"
+    "A": "Prolong QT interval",
+    "B": "QRS complex distort",
+    "C": "Atrial rate is faster than ventricular rate"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -1813,11 +1813,11 @@
   },
   "77/162": {
    "box": 26,
-   "stem": "คำแนะนำใดเหมาะสำหรับผู้ป่วยความดันโลหิตสูง",
+   "stem": "Which one is the recommendation for people ที่เป็น hypertension",
    "options": {
-    "A": "Sodium intake < 5 g/day",
-    "B": "สูบบุหรี่เท่าที่จำเป็น",
-    "C": "Moderate exercise 150 min/week",
+    "A": "Sodium intake less than 5 g/day",
+    "B": "smoking เท่าที่จำเป็น",
+    "C": "Moderate exercise 150 min/wk",
     "D": "ไม่แนะนำ Mediterranean diet"
    },
    "answer": "C",
@@ -1827,7 +1827,7 @@
   },
   "77/189": {
    "box": 27,
-   "stem": "ผู้ป่วย BP 200/100 ฟังได้ abdominal bruit วินิจฉัยใดเป็นไปได้มากที่สุด",
+   "stem": "A patient with BP 200/100 with abdominal bruit heard. What is the most likely diagnosis?",
    "options": {
     "A": "Renal artery stenosis",
     "B": "Primary aldosteronism",
@@ -1842,7 +1842,7 @@
   },
   "77/224": {
    "box": 27,
-   "stem": "Resistant HT, renin ต่ำ aldosterone สูง Na 142 K 3 Cl 105 วินิจฉัยใด",
+   "stem": "มีความดันสูง resistance, renin ต่ำ aldosterone สูง เจาะ lab มี Na 142 K3 Cl 105",
    "options": {
     "A": "Conn syndrome",
     "B": "Pheochromocytoma",
@@ -1855,13 +1855,13 @@
   },
   "77/241": {
    "box": 9,
-   "stem": "ข้อใดคือผลของ thyroid hormone ต่อระบบหัวใจและหลอดเลือด",
+   "stem": "ข้อใดคือผลของ thyroid hormone ต่อ cardiovascular system",
    "options": {
-    "A": "Increased cardiac contractility",
+    "A": "increased cardiac contractility",
     "B": "Increased heart rate",
-    "C": "Increased HR และ decreased PVR",
-    "D": "Increased contractility และ HR",
-    "E": "Increased contractility, HR และ decreased PVR"
+    "C": "Increased heart rate and decreased peripheral vascular resistance",
+    "D": "Increased cardiac contractility and increased heart rate",
+    "E": "Increased cardiac contractility, increased heart rate and decreased peripheral vascular resistance"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -1869,13 +1869,13 @@
   },
   "78/10": {
    "box": 21,
-   "stem": "ผู้ป่วย pulmonary HT + heart failure มี ascites: serum albumin 3, ascitic albumin 1.2, ascitic protein 1 g/dL, WBC 5 — สาเหตุของ ascites คืออะไร",
+   "stem": "A patient with a history of pulmonary hypertension and heart failure now presents with ascites. Serum albumin 3, ascitic albumin 1.2, ascitic protein 1, ascitic WBC 5. What is the cause of his ascites?",
    "options": {
     "A": "Back pressure from heart",
     "B": "Capillarization of hepatic sinusoids",
     "C": "Intrahepatic obstruction",
     "D": "Extrahepatic protein loss",
-    "E": "Malignancy at peritoneum"
+    "E": "Malignancy at peritoneal"
    },
    "answer": "B",
    "source": "เฉลย78",
@@ -1883,9 +1883,9 @@
   },
   "78/X10": {
    "box": 27,
-   "stem": "ผู้ป่วยความดันสูง เริ่ม ACEI แล้ว creatinine ขึ้นสูงมากจนต้องหยุดยา — ภาวะพื้นฐานคืออะไร",
+   "stem": "ความดันสูง ให้ ACEi แต่ Cr ขึ้นสูงจัด เลยต้องหยุดให้ยา ถามว่าเป็นอะไร",
    "options": {
-    "A": "Renal artery stenosis (bilateral)",
+    "A": "Renal a. Stenosis",
     "B": "Primary aldosteronism",
     "C": "Pheochromocytoma",
     "D": "Essential hypertension",
@@ -1898,7 +1898,7 @@
   },
   "78/12": {
    "box": 26,
-   "stem": "ให้รูป arteriole ผนังหนาแบบ hyaline arteriolosclerosis — ผู้ป่วยน่าจะมีโรคพื้นฐานอะไร",
+   "stem": "ให้รูป, คนไข้มี underlying อะไร",
    "options": {
     "A": "Kawasaki disease",
     "B": "Severe hypertension",
@@ -1912,7 +1912,7 @@
   },
   "78/31": {
    "box": 9,
-   "stem": "ให้ D5/NSS/2 แบบ bolus ปริมาณมาก ร่างกายตอบสนองทาง hormone อย่างไร",
+   "stem": "ให้ 5% dextrose ผสม half-NSS (D/N/2) ด้วย high volume bolus จะมีการตอบสนองยังไง",
    "options": {
     "A": "Decreased ADH, suppressed ANP",
     "B": "Decreased ADH, decreased RAAS",
@@ -1925,11 +1925,11 @@
   },
   "78/46": {
    "box": 11,
-   "stem": "กินยาแล้วเกิด arrhythmia และ ECG มี tented T wave — ยานี้ออกฤทธิ์อย่างไร",
+   "stem": "กินยาแล้วหัวใจเต้นไม่ปกติ มี tented T wave ถาม mechanism ของยาตัวนี้",
    "options": {
     "A": "Inhibit carbonic anhydrase",
     "B": "Inhibit NKCC",
-    "C": "Inhibit Na-Cl cotransporter",
+    "C": "Inhibit Na-Cl channel",
     "D": "Binding at mineralocorticoid receptor"
    },
    "answer": "D",
@@ -1938,7 +1938,7 @@
   },
   "78/70": {
    "box": 9,
-   "stem": "หลัง spinal anesthesia ความดันตกมาก สงสัยกด sympathetic outflow ไปหลอดเลือดส่วนปลาย — receptor ใดเป็นตัวที่ทำให้ BP ลด",
+   "stem": "An anesthesiologist performed a spinal anesthesia for a patient undergoing total hysterectomy. After the procedure, the patient's blood pressure was severely decreased. Over-suppression of sympathetic outflow to peripheral vessels was suspected. Which of the following receptors is responsible for the decline in blood pressure in this patient?",
    "options": {
     "A": "Beta-1 receptor",
     "B": "Beta-2 receptor",
@@ -1952,9 +1952,9 @@
   },
   "78/97": {
    "box": 31,
-   "stem": "ไฟไหม้ second-degree 45% TBSA ต่อมามี hypotension, bradycardia, BUN/Cr สูง, hyperkalemia — กลไกหลักคืออะไร",
+   "stem": "Patient with second-degree burns 45% of the total body surface. He developed hypotension, bradycardia, elevated serum BUN and serum creatine, hyperkalemia. What is the primary mechanism under these results?",
    "options": {
-    "A": "Cytokine from overall inflammation",
+    "A": "Cytokine due to overall inflammation",
     "B": "Fluid loss due to skin loss"
    },
    "answer": "B",
@@ -1963,7 +1963,7 @@
   },
   "78/112": {
    "box": 16,
-   "stem": "ข้อใดไม่ใช่ส่วนประกอบของ atherosclerotic plaque",
+   "stem": "What is not a component of atherosclerosis?",
    "options": {
     "A": "Fibrous cap",
     "B": "Thrombosis",
@@ -1977,11 +1977,11 @@
   },
   "78/121": {
    "box": 30,
-   "stem": "ผู้ป่วย DVT ควรตรวจประเมินแล็บพื้นฐาน (เช่น CBC, coagulation, renal/liver) เมื่อใด",
+   "stem": "DVT ต้องตรวจ evaluate ตอนไหน",
    "options": {
     "A": "Before giving anticoagulant",
-    "B": "After anticoagulant 1 month",
-    "C": "After anticoagulant 2 months",
+    "B": "After giving anticoagulant for 1 month",
+    "C": "After giving anticoagulant for 2 months",
     "D": "Immediately after giving anticoagulant",
     "E": "No need to evaluate"
    },
@@ -1992,7 +1992,7 @@
   },
   "78/131": {
    "box": 7,
-   "stem": "คำนวณ resistance ของหลอดเลือดในกล้ามเนื้อ: MAP 120 mmHg, venous pressure ในกล้ามเนื้อ 5 mmHg, blood flow ไปกล้ามเนื้อ 120 mL/min, CO 4 L/min",
+   "stem": "จงคำนวณ resistance of artery in muscle. กำหนด MAP = 120 mmHg, venous pressure at muscle = 5 mmHg, BF to muscle = 120 ml, CO =4 L",
    "options": {
     "A": "0.2",
     "B": "2",
@@ -2007,7 +2007,7 @@
   },
   "78/137": {
    "box": 26,
-   "stem": "ผู้ป่วย HT ผนัง LV หนา ขนาดโพรง LV ปกติ LVEF 60% — วินิจฉัยอะไร",
+   "stem": "Hypertension, thickened LV wall, normal LV capacity, LVEF 60%. What is the diagnosis?",
    "options": {
     "A": "Eccentric hypertrophy",
     "B": "Concentric hypertrophy",
@@ -2019,13 +2019,13 @@
   },
   "78/138": {
    "box": 29,
-   "stem": "ปวดอกแบบฉีกร้าวไปหลัง วัด pulse 2 แขนไม่เท่ากัน ฟังได้ diastolic blowing murmur — วินิจฉัยอะไร",
+   "stem": "Diastolic blowing murmur, tearing pain radiates to the back วัด pulse แขน 2 ข้าง ไม่เท่ากัน. What is the diagnosis?",
    "options": {
-    "A": "MI with AR",
-    "B": "MI with AS",
-    "C": "MI with MR",
-    "D": "Aortic dissection with AR",
-    "E": "Aortic dissection with MR"
+    "A": "Myocardial infarction, AR",
+    "B": "Myocardial infarction, AS",
+    "C": "Myocardial infarction, MR",
+    "D": "Aortic dissection, AR",
+    "E": "Aortic dissection, MR"
    },
    "answer": "D",
    "source": "เฉลย78",
@@ -2033,12 +2033,12 @@
   },
   "78/139": {
    "box": 15,
-   "stem": "ECG มี ST elevation ใน II, III ร่วมกับ ST depression V1–V3 — หลอดเลือดใดอุดตัน",
+   "stem": "ให้กราฟ EKG มา แล้วมี ST elevation (2,3) มี V1-V3 depression ถามว่าเกิดจากอะไร",
    "options": {
     "A": "LCX occlusion",
     "B": "RCA occlusion",
     "C": "LAD occlusion",
-    "D": "Left main occlusion",
+    "D": "Left main coronary a. Occlusion",
     "E": "Restrictive cardiomyopathy",
     "F": "Stress-induced cardiomyopathy"
    },
@@ -2049,12 +2049,12 @@
   },
   "78/141": {
    "box": 5,
-   "stem": "เด็กมี R→L shunt ผ่าน VSD + RV outflow tract stenosis + systolic ejection murmur ที่ LUSB — วินิจฉัยอะไร",
+   "stem": "เด็กมี right to left shunt via VSD, right heart outflow tract stenosis, systolic ejection murmur at LUSB. What is the diagnosis?",
    "options": {
-    "A": "Tetralogy of Fallot",
+    "A": "TOF",
     "B": "Truncus arteriosus",
-    "C": "Tricuspid atresia",
-    "D": "Transposition of great vessels",
+    "C": "Tricuspid valve atresia",
+    "D": "Transposition of great vessel",
     "E": "TAPVR"
    },
    "answer": "A",
@@ -2063,7 +2063,7 @@
   },
   "78/143": {
    "box": 28,
-   "stem": "Hemorrhagic stroke ร่วมกับความดันสูง — ควรให้ยาลดความดันตัวใดก่อน",
+   "stem": "เป็น hemorrhagic ischemic stroke แต่ความดันสูง ต้องให้ยาอะไรก่อน",
    "options": {
     "A": "Nicardipine",
     "B": "Nitroprusside",
@@ -2078,7 +2078,7 @@
   },
   "78/165": {
    "box": 4,
-   "stem": "ได้ยิน continuous murmur — โครงสร้างใดผิดปกติ",
+   "stem": "Continuous murmur structure ไหนผิดปกติ",
    "options": {
     "A": "Ductus arteriosus",
     "B": "Ductus venosus",
@@ -2091,9 +2091,9 @@
   },
   "78/171": {
    "box": 25,
-   "stem": "สงสัย rheumatic fever (ปวดข้อ หลังเจ็บคอ) — ควรตรวจอะไร",
+   "stem": "น่าจะ rheumatic fever ปวดข้อ เจ็บคอ ตรวจอะไร",
    "options": {
-    "A": "Antistreptolysin O (ASO)",
+    "A": "Antistreptolysin O",
     "B": "Hemoculture"
    },
    "answer": "A",
@@ -2102,7 +2102,7 @@
   },
   "78/173": {
    "box": 25,
-   "stem": "เด็ก ToF มีไข้ Roth spot ที่จอตา splinter hemorrhage ที่เล็บ RV heave และ SEM ที่ LUSB — วินิจฉัยอะไร",
+   "stem": "Kid with TOF present with fever, white spot in retina, straight necrosis lesion in nail plate. RV heave. Systolic ejection murmur at LUSB. What is the diagnosis?",
    "options": {
     "A": "Infective endocarditis",
     "B": "Rheumatic heart disease"
@@ -2113,7 +2113,7 @@
   },
   "78/177": {
    "box": 7,
-   "stem": "ทำไม left coronary artery จึงมีเลือดไหลมากขึ้นช่วง diastole",
+   "stem": "Left coronary a. มี blood flow เพิ่มตอน diastole เกิดจากอะไร",
    "options": {
     "A": "Autoregulation",
     "B": "Sympathetic",
@@ -2126,12 +2126,12 @@
   },
   "78/178": {
    "box": 7,
-   "stem": "Atherosclerosis รุนแรงทำให้หลอดเลือดแดงมีผลอย่างไร",
+   "stem": "Severe atherosclerosis ทำให้เส้นเลือดเป็นยังไง",
    "options": {
     "A": "Increased laminar flow",
     "B": "Narrow pulse pressure",
     "C": "Increased SBP",
-    "D": "Decreased velocity"
+    "D": "Decrease velocity"
    },
    "answer": "C",
    "source": "เฉลย78",
@@ -2139,12 +2139,12 @@
   },
   "78/179": {
    "box": 23,
-   "stem": "หลังอุบัติเหตุ หอบ ความดันต่ำ เจ็บอก มีรอยช้ำ CXR cardiothoracic ratio โต neck vein โป่ง — วินิจฉัยอะไร",
+   "stem": "คนไข้ประสบอุบัติเหตุ dyspnea, hypotension, chest pain ตอนหายใจมั้ง มีรอยช้ำที่ right flank and thoracic x-ray เจอ increased cardiothoracic ratio, engorged neck vein. What is the diagnosis?",
    "options": {
     "A": "Cardiac tamponade",
     "B": "Pneumothorax",
     "C": "Pneumohemothorax",
-    "D": "Fractured rib"
+    "D": "Fractured rib?"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -2152,7 +2152,7 @@
   },
   "78/180": {
    "box": 24,
-   "stem": "มีประวัติ ARF ตอนเด็ก มาด้วย pitting edema แขนขา ไม่มี PND ไม่มี crackles ไม่มี neck vein โป่ง — วินิจฉัยลิ้นใด",
+   "stem": "คนไข้มีประวัติ ARF ตอนเด็ก มาด้วย pitting edema ที่แขนขา ไม่มี PND, no crackles, no dilated jugular v. What is the diagnosis?",
    "options": {
     "A": "MR",
     "B": "AS",
@@ -2167,12 +2167,12 @@
   },
   "78/181": {
    "box": 12,
-   "stem": "ECG: atrial rate 80, ventricular rate 40, QRS แคบ PR คงที่ — วินิจฉัยอะไร",
+   "stem": "P wave 80 bpm, QRS complex 40 bpm with narrow QRS complex, constant PR interval. What is the diagnosis?",
    "options": {
-    "A": "First-degree AV block",
-    "B": "Mobitz type I",
-    "C": "Mobitz type II (2:1)",
-    "D": "Third-degree AV block"
+    "A": "First degree heart block",
+    "B": "Mobitz type 1",
+    "C": "Mobitz type 2 (2:1)",
+    "D": "Third degree heart block"
    },
    "answer": "C",
    "source": "เฉลย78",
@@ -2181,12 +2181,12 @@
   },
   "78/183": {
    "box": 13,
-   "stem": "หลังได้ยารักษา atrial fibrillation กลับมาด้วย ECG ตามรูป (torsades) — เกี่ยวกับกลไกใด",
+   "stem": "ผู้ป่วยพึ่งได้รับยารักษาอาการ atrial fibrillation แล้วกลับมาหาหมอ ตรวจ EKG แล้วเป็นดังรูป ถามว่าเกี่ยวกับอะไร",
    "options": {
     "A": "Automatic pulse formation",
     "B": "Irregular pulse conduction",
-    "C": "Early afterdepolarization",
-    "D": "Delayed afterdepolarization",
+    "C": "Early after depolarization",
+    "D": "Delayed after depolarization",
     "E": "Reentry"
    },
    "answer": "C",
@@ -2196,7 +2196,7 @@
   },
   "78/185": {
    "box": 29,
-   "stem": "รูปผิวหนังเป็น leukocytoclastic vasculitis — มีกลไกคล้ายโรคใด",
+   "stem": "ให้รูปนี้มา บอกว่าโรคนี้เจอ leukocytoclastic vasculitis ถามว่ามี pathophysiology คล้ายโรคใด",
    "options": {
     "A": "Atopic dermatitis",
     "B": "SLE",
@@ -2209,7 +2209,7 @@
   },
   "78/186": {
    "box": 23,
-   "stem": "เจ็บอกแบบแหลม (sharp) จาก pericardium — เชื้อก่อโรคที่พบบ่อยคืออะไร",
+   "stem": "sharp pain at pericardium. What is the causative organism?",
    "options": {
     "A": "Coxsackie B",
     "B": "Norovirus",
@@ -2221,7 +2221,7 @@
   },
   "78/192": {
    "box": 28,
-   "stem": "ผู้ป่วย HT + DM รักษาด้วย ACEI แล้วความดันยังสูง — ควรเพิ่มยาใด",
+   "stem": "ชายคนหนึ่งเป็นความดัน + DM รักษาด้วย ACEI พบว่าความดันยังสูงอยู่ ควรทำไงต่อ",
    "options": {
     "A": "Thiazide",
     "B": "Labetalol",
@@ -2233,7 +2233,7 @@
   },
   "78/193": {
    "box": 13,
-   "stem": "ให้ ECG (VF/pulseless VT) — next step management คืออะไร",
+   "stem": "ให้ EKG มา ควรทำไรเป็น next step management",
    "options": {
     "A": "Defibrillation",
     "B": "Adenosine",
@@ -2246,7 +2246,7 @@
   },
   "78/194": {
    "box": 6,
-   "stem": "ให้ norepinephrine แล้ว heart rate เพิ่ม เรียกผลนี้ว่าอะไร",
+   "stem": "ให้ Norepinephrine แล้ว heart rate เพิ่ม เรียกอะไร",
    "options": {
     "A": "Positive inotropic",
     "B": "Negative inotropic",
@@ -2260,7 +2260,7 @@
   },
   "78/195": {
    "box": 26,
-   "stem": "Essential hypertension เกิดจากกลไกใด",
+   "stem": "Essential hypertension เกิดจาก mechanism อะไร",
    "options": {
     "A": "Renal pressure natriuresis shift to left",
     "B": "Enhanced release of endothelium constricting factor",
@@ -2274,7 +2274,7 @@
   },
   "78/196": {
    "box": 17,
-   "stem": "ชาย hypercholesterolemia พ่อเสียชีวิตก่อนวัยจาก atherosclerosis — นอกจาก cholesterol สูง จะตรวจพบอะไรสูงอีก",
+   "stem": "ชายเป็น Hypercholesterol พ่อตายจาก premature death from atherosclerosis นอกจากตรวจพบ cholesterol สูง จะพบอะไรสูงอีก",
    "options": {
     "A": "Chylomicron",
     "B": "VLDL",
@@ -2287,9 +2287,9 @@
   },
   "78/213": {
    "box": 29,
-   "stem": "ไข้ไม่ลงด้วย paracetamol มี strawberry tongue และมือเท้าบวม — น่าจะเป็นโรคใด",
+   "stem": "Strawberry tongue เป็นไข้กินพาราก็ไม่หาย แขนขาบวม น่าจะเป็นโรคอะไร",
    "options": {
-    "A": "Kawasaki disease",
+    "A": "Kawasaki",
     "B": "Scarlet fever"
    },
    "answer": "A",
@@ -2298,7 +2298,7 @@
   },
   "79/3": {
    "box": 17,
-   "stem": "ผู้ป่วยมี xanthoma ที่ข้อศอก plasma ขุ่นขาวหลังปั่น — lipid ผิดปกติแบบใด",
+   "stem": "A 45-year-old patient presents with yellowish plaques and nodules (xanthomas) around the elbows. Laboratory evaluation reveals an abnormal lipid profile, and a blood sample appears milky after centrifugation. Which of the following lipid abnormalities is the most likely cause of this finding?",
    "options": {
     "A": "Increased triglycerides",
     "B": "Increased LDL cholesterol",
@@ -2312,7 +2312,7 @@
   },
   "79/7": {
    "box": 3,
-   "stem": "ทารกเป็น ASD ร่วมกับ endocardial cushion defect — โครงสร้าง embryo ใดผิดปกติ",
+   "stem": "A newborn is diagnosed with an atrial septal defect (ASD) associated with an endocardial cushion defect. Which of the following embryonic structures is most likely abnormal?",
    "options": {
     "A": "Septum primum and endocardial cushions",
     "B": "Septum secundum and truncus arteriosus",
@@ -2326,7 +2326,7 @@
   },
   "79/8": {
    "box": 4,
-   "stem": "ทารกได้ยิน continuous machine-like murmur — โครงสร้างของ fetal circulation ใดยังเปิดอยู่",
+   "stem": "A newborn is found to have a continuous, machine-like cardiac murmur on auscultation. Which of the following fetal cardiovascular structures is most likely to remain patent after birth?",
    "options": {
     "A": "Ductus venosus",
     "B": "Ductus arteriosus",
@@ -2340,7 +2340,7 @@
   },
   "79/29": {
    "box": 29,
-   "stem": "ทารกมี facial hemangioma — รอยโรคนี้กำเนิดจาก germ layer ใด",
+   "stem": "A newborn has a facial hemangioma. From which embryologic germ layer does the lesion primarily originate?",
    "options": {
     "A": "Ectoderm only",
     "B": "Mesoderm only",
@@ -2354,13 +2354,13 @@
   },
   "79/30": {
    "box": 5,
-   "stem": "ทารกแรกเกิดเป็น TGA เขียวมากแม้ให้ O₂ — initial management คืออะไร",
+   "stem": "A newborn is diagnosed with transposition of the great arteries (TGA) shortly after birth. The infant develops severe cyanosis and hypoxemia despite supplemental oxygen. What is the most appropriate initial management?",
    "options": {
-    "A": "IV prostaglandin E1",
-    "B": "IV indomethacin",
-    "C": "Immediate surgical closure of ductus arteriosus",
-    "D": "High-dose furosemide",
-    "E": "High-dose misoprostol"
+    "A": "Administer intravenous prostaglandin E₁",
+    "B": "Administer intravenous indomethacin",
+    "C": "Perform immediate surgical closure of the ductus arteriosus",
+    "D": "Administer high-dose furosemide",
+    "E": "Administer high-dose misoprostol"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -2368,7 +2368,7 @@
   },
   "79/34": {
    "box": 20,
-   "stem": "หลัง PCI ต้องใช้ยาต้าน P2Y12 แต่ genotype เป็น CYP2C19*3/*3 — ควรเลือกยาใด",
+   "stem": "A patient undergoes percutaneous coronary intervention (PCI) and requires antiplatelet therapy targeting the platelet ADP receptor. Genetic testing shows a CYP2C193/3. Which medication is most appropriate?",
    "options": {
     "A": "Clopidogrel",
     "B": "Aspirin",
@@ -2382,7 +2382,7 @@
   },
   "79/40": {
    "box": 25,
-   "stem": "เด็กเป็น acute rheumatic fever (carditis) แล้วได้ penicillin V ต่อเนื่องอีก 10 ปี — การใช้ยาแบบนี้เรียกว่าอะไร",
+   "stem": "A 5-year-old boy presents with a migrating polyarthritis affecting his knees and ankles, a new-onset holosystolic murmur, and a faint, non-pruritic, erythematous rash with central clearing on his trunk following an untreated sore throat three weeks prior. He got diagnosed with acute rheumatic fever. He was administered with penicillin V for ten more years. What is this type of drug usage called?",
    "options": {
     "A": "Switch therapy",
     "B": "Primary prophylaxis",
@@ -2396,7 +2396,7 @@
   },
   "79/57": {
    "box": 30,
-   "stem": "หญิง HT หลังผ่าตัดเปลี่ยนข้อสะโพกนอนติดเตียง วันที่ 3 น่องบวมกดเจ็บข้างเดียว — ปัจจัยร่วมที่ทำให้เกิดคืออะไร",
+   "stem": "A 54-year-old woman with hypertension undergoes hip arthroplasty and remains mostly bedridden after surgery. Three days later, she developed unilateral calf swelling and tenderness. Which combination of factors most contributes to the development of her acute condition?",
    "options": {
     "A": "Low fibrinogen level",
     "B": "Increased arterial resistance",
@@ -2410,7 +2410,7 @@
   },
   "79/69": {
    "box": 28,
-   "stem": "Acute ischemic stroke เริ่มมีอาการ 30 นาที BP 150/90 — management ที่เหมาะสมคืออะไร",
+   "stem": "A patient presents with symptoms of an acute ischemic stroke that began 30 minutes ago. His blood pressure is 150/90 mmHg. What is the most appropriate management?",
    "options": {
     "A": "Alteplase alone",
     "B": "Alteplase with labetalol",
@@ -2424,13 +2424,13 @@
   },
   "79/113": {
    "box": 10,
-   "stem": "นักวิ่งมาราธอนเร่งความเร็วช่วงใกล้เส้นชัย — การเปลี่ยนแปลงของระบบหัวใจหลอดเลือดข้อใดน่าจะเกิด",
+   "stem": "A 25-year-old man is running a marathon. As he approaches the finish line, he suddenly increases his running speed and exercise intensity. Which of the following cardiovascular changes is most likely to occur?",
    "options": {
-    "A": "↑HR, ↑SV, ↓arteriovenous CO₂ difference",
-    "B": "↑HR, ↑SV, ↓arteriovenous O₂ difference",
-    "C": "↓HR, ↑SV, ↑a-vO₂ difference",
-    "D": "↑HR, ↓SV, ↓cardiac output",
-    "E": "↓HR, ↓SV, ↑cardiac output"
+    "A": "Increased heart rate, increased stroke volume, decreased arteriovenous CO₂ difference",
+    "B": "Increased heart rate, increased stroke volume, decreased arteriovenous O₂ difference",
+    "C": "Decreased heart rate, increased stroke volume, increased arteriovenous O₂ difference",
+    "D": "Increased heart rate, decreased stroke volume, decreased cardiac output",
+    "E": "Decreased heart rate, decreased stroke volume, increased cardiac output"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -2439,13 +2439,13 @@
   },
   "79/125": {
    "box": 21,
-   "stem": "ชาย CHF หายใจเร็วตื้น crackles สองข้าง SpO₂ 92% — ข้อใดอธิบายความผิดปกติทางหายใจได้ดีที่สุด",
+   "stem": "A 72-year-old man with congestive heart failure presents with rapid, shallow breathing. On physical examination, fine inspiratory crackles are heard bilaterally, and his oxygen saturation is 92% on room air. Which of the following statements best explains his respiratory abnormality?",
    "options": {
     "A": "Pulmonary edema primarily causes chest pain",
-    "B": "Edema causes deep slow breathing via ↑compliance",
-    "C": "Airway resistance unchanged in pulmonary edema",
-    "D": "Severe pulmonary edema may cause hypoxemia not fully corrected by 100% O₂",
-    "E": "Edema ↑compliance and ↓work of breathing"
+    "B": "Pulmonary edema causes deep, slow breathing due to increased lung compliance",
+    "C": "Airway resistance remains unchanged because pulmonary edema does not affect lung mechanics",
+    "D": "Severe pulmonary edema may cause hypoxemia that is not completely corrected by 100% oxygen",
+    "E": "Pulmonary edema increases lung compliance and reduces the work of breathing"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -2453,13 +2453,13 @@
   },
   "79/133": {
    "box": 30,
-   "stem": "หอบเฉียบพลัน + pleuritic chest pain หลังบินนาน สงสัย PE — การตรวจที่ยืนยันวินิจฉัยได้คืออะไร",
+   "stem": "A 55-year-old man develops sudden-onset dyspnea and pleuritic chest pain shortly after completing a long-distance flight. Pulmonary embolism is suspected. Which of the following investigations is most appropriate to definitively establish the diagnosis?",
    "options": {
     "A": "Chest X-ray",
     "B": "D-dimer assay",
     "C": "CT pulmonary angiography",
     "D": "Electrocardiography",
-    "E": "Arterial blood gas"
+    "E": "Arterial blood gas analysis"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -2467,13 +2467,13 @@
   },
   "79/141": {
    "box": 21,
-   "stem": "ชาย CHF หอบ crackles สองข้าง CXR pulmonary edema + pleural effusion เล็กน้อย — ข้อใดถูก",
+   "stem": "A 70-year-old man with congestive heart failure presents with progressive dyspnea. Chest examination reveals bilateral crackles, and chest X-ray shows pulmonary edema with a small bilateral pleural effusion. Which of the following statements is correct?",
    "options": {
-    "A": "Alveolar edema commonly causes pleuritic pain",
-    "B": "Airway resistance unaffected by edema",
-    "C": "Pulmonary edema decreases lung compliance and increases work of breathing",
-    "D": "Pleural effusion increases lung compliance",
-    "E": "Edema causes airway obstruction without affecting compliance"
+    "A": "Alveolar edema commonly causes pleuritic chest pain",
+    "B": "Airway resistance is not affected by pulmonary edema",
+    "C": "Pulmonary edema decreases lung compliance and increases the work of breathing",
+    "D": "Pleural effusion increases lung compliance and facilitates lung expansion",
+    "E": "Pulmonary edema primarily causes airway obstruction without affecting lung compliance"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -2481,11 +2481,11 @@
   },
   "79/142": {
    "box": 23,
-   "stem": "ชายเจ็บอกแหลม แย่ลงตอนหายใจเข้า หัวใจเต้นเร็ว ความดันต่ำ JVD และ heart sound เบา — วินิจฉัยอะไร",
+   "stem": "A 28-year-old man presents with sharp chest pain that worsens with inspiration and improves with rest. He is tachycardic and hypotensive. Physical examination reveals jugular venous distension and muffled heart sounds. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Acute pericarditis with cardiac tamponade",
-    "B": "Acute MI",
-    "C": "Massive PE",
+    "B": "Acute myocardial infarction",
+    "C": "Massive pulmonary embolism",
     "D": "Tension pneumothorax",
     "E": "Acute aortic dissection"
    },
@@ -2495,7 +2495,7 @@
   },
   "79/143": {
    "box": 8,
-   "stem": "ชาย tachycardia JVD เด่น ฟังได้ holosystolic murmur ดังขึ้นตอนหายใจเข้า — JVP จะพบลักษณะใด",
+   "stem": "A 65-year-old man presents with tachycardia and prominent jugular venous distension. Cardiac examination reveals a holosystolic murmur that increases with inspiration. Which abnormality would most likely be found in the jugular venous pulse?",
    "options": {
     "A": "Absent A wave",
     "B": "Giant V wave",
@@ -2509,7 +2509,7 @@
   },
   "79/144": {
    "box": 8,
-   "stem": "ผู้ป่วย HF มี S3 gallop — S3 เกิดในช่วงใดของ cardiac cycle",
+   "stem": "A 68-year-old man with heart failure is found to have an S3 gallop on cardiac auscultation. During which phase of the cardiac cycle is the S3 heart sound normally heard?",
    "options": {
     "A": "Rapid ventricular filling",
     "B": "Ventricular ejection",
@@ -2523,10 +2523,10 @@
   },
   "79/145": {
    "box": 15,
-   "stem": "เจ็บอกรุนแรงเฉียบพลัน ECG ST elevation ใน lead I และ aVL — หลอดเลือดใดน่าจะอุดตัน",
+   "stem": "A 60-year-old man presents with acute, severe chest pain. His ECG shows ST-segment elevation in leads I and aVL. Which coronary artery is most likely responsible for the myocardial infarction?",
    "options": {
-    "A": "LAD",
-    "B": "RCA",
+    "A": "Left anterior descending artery",
+    "B": "Right coronary artery",
     "C": "Left circumflex artery",
     "D": "Posterior descending artery",
     "E": "Right marginal artery"
@@ -2537,7 +2537,7 @@
   },
   "79/146": {
    "box": 11,
-   "stem": "ผู้ป่วย CKD K 7.2 ECG peaked T + QRS กว้าง — การรักษาทันทีคืออะไร",
+   "stem": "A 58-year-old man with chronic kidney disease presents with generalized weakness. His serum potassium is 7.2 mEq/L, and EKG shows peaked T waves with QRS widening. Which of the following is the most appropriate immediate treatment?",
    "options": {
     "A": "Oral sodium polystyrene sulfonate",
     "B": "IV calcium gluconate",
@@ -2551,12 +2551,12 @@
   },
   "79/147": {
    "box": 15,
-   "stem": "ชายเจ็บอกรุนแรง 45 นาที ให้ ECG และ troponin T สูง — วินิจฉัยอะไร",
+   "stem": "A 62-year-old man presents with severe chest pain lasting 45 minutes. EKG is shown below. Serum troponin T is elevated. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Stable angina",
     "B": "Unstable angina",
-    "C": "NSTEMI",
-    "D": "STEMI",
+    "C": "Non–ST-segment elevation myocardial infarction (NSTEMI)",
+    "D": "ST-segment elevation myocardial infarction (STEMI)",
     "E": "GERD"
    },
    "answer": "D",
@@ -2567,7 +2567,7 @@
   },
   "79/148": {
    "box": 6,
-   "stem": "คืนก่อนวิ่งมาราธอน พักและกินอาหารปกติ — ขณะพักหัวใจใช้อะไรเป็นเชื้อเพลิงหลัก",
+   "stem": "A 25-year-old man is preparing for a marathon the following day. The night before the race, he rests and eats a normal meal. During this resting state, which substrate is the principal fuel metabolized by the heart?",
    "options": {
     "A": "Fatty acids",
     "B": "Glucose",
@@ -2581,9 +2581,9 @@
   },
   "79/149": {
    "box": 10,
-   "stem": "ชายสุขภาพดีเริ่มออกกำลังหนัก — การเปลี่ยนแปลงของระบบหัวใจหลอดเลือดข้อใดน่าจะเกิด",
+   "stem": "A healthy young man begins vigorous exercise. Which of the following cardiovascular changes is most likely to occur?",
    "options": {
-    "A": "Increased SVR",
+    "A": "Increased systemic vascular resistance",
     "B": "Decreased heart rate",
     "C": "Decreased cardiac output",
     "D": "Decreased diastolic time",
@@ -2595,7 +2595,7 @@
   },
   "79/150": {
    "box": 28,
-   "stem": "ผู้ป่วย HT ไอแห้งเรื้อรัง ได้ enalapril, losartan และ atorvastatin — ยาใดน่าจะเป็นสาเหตุ",
+   "stem": "A male patient visits the clinic for routine follow-up of his hypertension. His primary complaint is a persistent dry cough. He is currently taking enalapril, losartan, and atorvastatin. Which medication is most likely responsible for his cough?",
    "options": {
     "A": "Enalapril",
     "B": "Losartan",
@@ -2609,13 +2609,13 @@
   },
   "79/151": {
    "box": 14,
-   "stem": "ผู้ป่วย HFrEF ได้ digoxin — ผลทางเภสัชวิทยาเฉพาะของ digoxin คืออะไร",
+   "stem": "A 70-year-old man with heart failure with reduced ejection fraction is prescribed digoxin. Which of the following is the characteristic pharmacologic effect of digoxin?",
    "options": {
-    "A": "Blockade of L-type Ca channels",
-    "B": "Inhibition of Ang II binding to AT1",
+    "A": "Blockade of L-type calcium channels",
+    "B": "Inhibition of angiotensin II binding to AT₁ receptors",
     "C": "Increased myocardial contractility",
-    "D": "Inhibition of NKCC2",
-    "E": "Inhibition of PDE-3"
+    "D": "Inhibition of the Na⁺/K⁺/2Cl⁻ cotransporter",
+    "E": "Inhibition of phosphodiesterase-3"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -2623,13 +2623,13 @@
   },
   "79/152": {
    "box": 26,
-   "stem": "ชายสูบบุหรี่ BP ~150/90 ซ้ำหลายครั้ง ไม่มี target organ damage เฉียบพลัน — คำแนะนำ lifestyle ข้อใดเหมาะสม",
+   "stem": "A 55-year-old man who smokes cigarettes has a blood pressure of approximately 150/90 mmHg on repeated measurements. He has no symptoms of acute target-organ damage. Which of the following is an appropriate lifestyle recommendation to help reduce his cardiovascular risk?",
    "options": {
-    "A": "Limit sodium <5 mg/day",
-    "B": "Moderate aerobic exercise ≥150 min/week",
-    "C": "Reduce smoking without aiming for cessation",
-    "D": "Avoid DASH/Mediterranean diet",
-    "E": "Target BMI 25–30"
+    "A": "Limit sodium intake to less than 5 mg/day",
+    "B": "Perform at least 150 minutes of moderate-intensity aerobic exercise per week",
+    "C": "Reduce cigarette smoking as much as possible without aiming for cessation",
+    "D": "Avoid the DASH or Mediterranean diet",
+    "E": "Set a target BMI of 25–30 kg/m²"
    },
    "answer": "B",
    "source": "วิเคราะห์",
@@ -2637,7 +2637,7 @@
   },
   "79/153": {
    "box": 25,
-   "stem": "หญิง 20 ปี ไข้ migratory polyarthritis murmur ใหม่ หลังเจ็บคอไม่กี่สัปดาห์ — วินิจฉัยอะไร",
+   "stem": "A 20-year-old woman presents with fever, malaise, migratory polyarthritis, and a newly detected heart murmur. She reports having had pharyngitis several weeks earlier. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Infective endocarditis",
     "B": "Acute rheumatic fever",
@@ -2651,12 +2651,12 @@
   },
   "79/154": {
    "box": 13,
-   "stem": "ผู้ป่วยหมดสติทันที คลำชีพจรไม่ได้ ให้ ECG — management ทันทีคืออะไร",
+   "stem": "A patient suddenly loses consciousness and has no palpable pulse. The ECG is shown below. What is the most appropriate immediate management?",
    "options": {
     "A": "Carotid massage",
-    "B": "IV epinephrine",
-    "C": "IV propranolol",
-    "D": "IV adenosine",
+    "B": "IV Epinephrine",
+    "C": "IV Propranolol",
+    "D": "IV Adenosine",
     "E": "Defibrillation"
    },
    "answer": "E",
@@ -2667,13 +2667,13 @@
   },
   "79/155": {
    "box": 7,
-   "stem": "ชายมี claudication: brachial ขวา 140 ซ้าย 120; ขวา DP 80 PT 100; ซ้าย DP 60 PT 120 — ABI ขวาและซ้ายเป็นเท่าใด",
+   "stem": "A 68-year-old man with a history of smoking and hypertension presents with intermittent calf pain while walking that is relieved by rest. Physical examination reveals diminished pedal pulses in both legs. His blood pressure measurements are: - Right brachial: 140 mmHg - Left brachial: 120 mmHg - Right dorsalis pedis: 80 mmHg - Right posterior tibial: 100 mmHg - Left dorsalis pedis: 60 mmHg - Left posterior tibial: 120 mmHg What are the patient's right and left ankle-brachial indices (ABI), respectively?",
    "options": {
     "A": "0.57, 0.50",
-    "B": "0.64, 0.75",
-    "C": "0.71, 0.86",
-    "D": "0.83, 0.75",
-    "E": "1.40, 1.00"
+    "B": "0.64,0.75",
+    "C": "0.71,0.86",
+    "D": "0.83,0.75",
+    "E": "1.40,1.00"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -2681,7 +2681,7 @@
   },
   "79/156": {
    "box": 25,
-   "stem": "ชายใช้ยาเสพติดทางเส้นเลือด ไข้สูง หอบ SpO₂ 88% conjunctival hemorrhage JVD pansystolic murmur crackles และ macule ไม่เจ็บที่ฝ่ามือ — เชื้อที่น่าจะเป็นคืออะไร",
+   "stem": "A 30-year-old man with a history of recreational IV drug use presents with 5 days of high-grade fever, cough, and dyspnea. He has T 40°C, HR 130/min, RR 30/min, SpO₂ 88% on room air, bilateral conjunctival hemorrhages, JVD, a pansystolic murmur, bilateral basal crackles, and a non-tender macule on the palm. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Enterococcus spp.",
     "B": "Streptococcus viridans",
@@ -2695,7 +2695,7 @@
   },
   "79/157": {
    "box": 6,
-   "stem": "Amlodipine ยับยั้ง L-type Ca²⁺ channel — ออกฤทธิ์ช่วง phase ใดของ cardiac action potential (myocyte)",
+   "stem": "A 65-year-old man with hypertension is prescribed amlodipine. As a calcium channel blocker, amlodipine primarily inhibits L-type Ca²⁺ channels during which phase of the cardiac action potential?",
    "options": {
     "A": "Phase 0",
     "B": "Phase 1",
@@ -2709,13 +2709,13 @@
   },
   "79/158": {
    "box": 15,
-   "stem": "Anterior STEMI (ST↑ V1–V4) ไม่ได้ reperfusion — 24 ชม. ต่อมา ECG น่าจะพบอะไร",
+   "stem": "A 58-year-old man presents with 45 minutes of severe substernal chest pain and palpitations. ECG shows ST-segment elevation in leads V1–V4, consistent with an anterior STEMI. Primary PCI cannot be performed immediately. If reperfusion is delayed and the patient is reassessed 24 hours later, which ECG finding is most likely to develop?",
    "options": {
     "A": "New pathologic Q waves in V1–V4",
     "B": "Complete heart block",
-    "C": "LBBB",
-    "D": "RBBB",
-    "E": "Diffuse ST elevation in all leads"
+    "C": "Left bundle branch block",
+    "D": "Right bundle branch block",
+    "E": "Diffuse ST-segment elevation in all leads"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -2723,9 +2723,9 @@
   },
   "79/159": {
    "box": 6,
-   "stem": "ยา HF ตัวหนึ่งทำให้ระยะคลายตัวของกล้ามเนื้อหัวใจยาวขึ้นเพราะขน Ca²⁺ ออกจาก cytosol ช้าลง — protein ใดเกี่ยวข้องโดยตรงที่สุด",
+   "stem": "A 68-year-old man with heart failure is started on a drug that prolongs the relaxation phase of cardiac muscle by reducing the rate of cytosolic Ca²⁺ removal after contraction. Which of the following proteins is most directly involved in this mechanism?",
    "options": {
-    "A": "L-type Ca channel",
+    "A": "L-type Ca²⁺ channel",
     "B": "SERCA",
     "C": "Phospholamban",
     "D": "Na⁺/Ca²⁺ exchanger (NCX)",
@@ -2737,7 +2737,7 @@
   },
   "79/160": {
    "box": 8,
-   "stem": "ผู้ป่วย ADHF + pulmonary edema ได้ยา IV แล้ว PV loop จุด C เลื่อนเข้าใกล้จุด A — ยาใดทำให้เกิด",
+   "stem": "A 65-year-old man with acute decompensated heart failure and pulmonary edema is treated with an intravenous medication. A subsequent left ventricular pressure-volume loop shows a shift of point C to be closer with point A. Which of the following drugs most likely produced this change?",
    "options": {
     "A": "Verapamil",
     "B": "Dobutamine",
@@ -2753,13 +2753,13 @@
   },
   "79/161": {
    "box": 22,
-   "stem": "ชาย DM + HT มีไข้ หอบ บวม อาการ acute HF ไม่กี่วันหลังฉีดวัคซีน COVID-19 — กลไกพื้นฐานคืออะไร",
+   "stem": "A 45-year-old man with diabetes mellitus and hypertension presents with 4 days of fever, dyspnea, and peripheral edema. He developed these symptoms several days after receiving a COVID-19 vaccination. Examination reveals signs of acute heart failure. Which of the following is the most likely underlying pathophysiologic event?",
    "options": {
     "A": "Acute vaccine-associated myocarditis",
-    "B": "Plaque rupture causing acute MI",
-    "C": "Acute bacterial endocarditis",
-    "D": "Coronary vasospasm",
-    "E": "Acute PE causing RV failure"
+    "B": "Rupture of an atherosclerotic plaque causing acute myocardial infarction",
+    "C": "Acute bacterial endocarditis with valvular destruction",
+    "D": "Coronary artery vasospasm causing transient myocardial ischemia",
+    "E": "Acute pulmonary embolism causing right ventricular failure"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -2767,7 +2767,7 @@
   },
   "79/162": {
    "box": 9,
-   "stem": "เสียเลือดมากจากอุบัติเหตุ ความดันตก กระตุ้น baroreceptor reflex — การเปลี่ยนแปลงใดน่าจะเกิด",
+   "stem": "A 24-year-old man develops acute hypotension after significant blood loss from a traumatic injury. His blood pressure falls markedly, triggering the baroreceptor reflex to maintain arterial pressure. Which of the following changes is most likely to occur?",
    "options": {
     "A": "Increased afferent vagal nerve activity",
     "B": "Activation of the cardio-acceleratory center",
@@ -2781,7 +2781,7 @@
   },
   "79/163": {
    "box": 14,
-   "stem": "ชายใจสั่น ECG regular rhythm 125/min (ตามรูป) ต้องการ rate control — ยาใดเหมาะสม",
+   "stem": "A 52-year-old man presents with palpitations. His EKG shows a regular rhythm at 125 beats/min as shown in the figure, and pharmacologic rate control is indicated. Which of the following is the most appropriate medication?",
    "options": {
     "A": "Verapamil",
     "B": "Digoxin",
@@ -2797,13 +2797,13 @@
   },
   "79/164": {
    "box": 29,
-   "stem": "ชาย HT คุมไม่ได้ ปวดอกเฉียบพลันร้าวไปหลัง ได้ยิน blowing murmur ใหม่ที่ LSB — วินิจฉัยอะไร",
+   "stem": "A 62-year-old man with poorly controlled hypertension develops sudden severe chest pain radiating to the back. On examination, a new blowing murmur is heard along the left sternal border. Which of the following is the most likely diagnosis?",
    "options": {
-    "A": "Acute AR due to ascending aortic dissection",
-    "B": "Acute MR due to papillary muscle rupture",
-    "C": "AR due to infective endocarditis",
-    "D": "VSR after MI",
-    "E": "Calcific AS"
+    "A": "Acute aortic regurgitation due to ascending aortic dissection",
+    "B": "Acute mitral regurgitation due to papillary muscle rupture",
+    "C": "Aortic regurgitation due to infective endocarditis",
+    "D": "Ventricular septal rupture following myocardial infarction",
+    "E": "Aortic stenosis due to calcific valve disease"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -2811,7 +2811,7 @@
   },
   "79/183": {
    "box": 17,
-   "stem": "Lipid profile: LDL 60, HDL 30, TG 1,500 mg/dL — ยาใดเหมาะลด TG เพื่อป้องกัน pancreatitis",
+   "stem": "A 52-year-old man undergoes a lipid profile showing LDL-C of 60 mg/dL, HDL-C of 30 mg/dL, and triglycerides of 1,500 mg/dL. Which medication is most appropriate to reduce his markedly elevated triglyceride level and prevent pancreatitis?",
    "options": {
     "A": "PCSK9 inhibitor",
     "B": "HMG-CoA reductase inhibitor",
@@ -2825,13 +2825,13 @@
   },
   "79/189": {
    "box": 17,
-   "stem": "ชายเป็น acute pancreatitis — ผล lipid ใดเป็นสาเหตุของ acute pancreatitis ได้",
+   "stem": "A 42-year-old man presents with severe epigastric pain radiating to the back and elevated serum lipase. He is diagnosed with acute pancreatitis. Which of the following laboratory findings is a recognized cause of acute pancreatitis?",
    "options": {
     "A": "Elevated lipoprotein(a)",
-    "B": "Elevated LDL",
-    "C": "Decreased HDL",
+    "B": "Elevated LDL cholesterol",
+    "C": "Decreased HDL cholesterol",
     "D": "Elevated total cholesterol",
-    "E": "Triglyceride >1,000 mg/dL"
+    "E": "Triglyceride level >1,000 mg/dL"
    },
    "answer": "E",
    "source": "วิเคราะห์",
@@ -2839,13 +2839,13 @@
   },
   "79/196": {
    "box": 27,
-   "stem": "ชายสุขภาพดีมีความดันสูงต่อเนื่อง K ต่ำค่อนข้างปกติ HCO₃ สูง ไม่ได้ใช้ diuretic — initial test เพื่อหา primary hyperaldosteronism คืออะไร",
+   "stem": "A 42-year-old previously healthy man is found to have persistent hypertension on several visits. Laboratory testing shows a borderline low serum potassium level and an elevated bicarbonate level. There is no history of diuretic use. Which of the following is the most appropriate initial test to evaluate for primary hyperaldosteronism?",
    "options": {
     "A": "Electrocardiography",
-    "B": "CT angiography of brain",
+    "B": "CT angiography of the brain",
     "C": "Plasma aldosterone-to-renin ratio",
-    "D": "Serum cortisol alone",
-    "E": "24-h urine metanephrine"
+    "D": "Serum cortisol level alone",
+    "E": "24-hour urinary metanephrine level"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -2853,9 +2853,9 @@
   },
   "79/205": {
    "box": 21,
-   "stem": "ชายมี ascites: serum albumin 3.0, ascitic albumin 1.2, ascitic protein 1.0 g/dL — พยาธิสรีรวิทยาใดอธิบายได้",
+   "stem": "A 58-year-old man presents with abdominal distension and ascites. Laboratory analysis shows a serum albumin of 3.0 g/dL and an ascitic fluid albumin of 1.2 g/dL, with ascitic fluid protein of 1.0 g/dL. Which of the following pathophysiologic changes most likely explains these findings?",
    "options": {
-    "A": "Increased hepatic lymphatic drainage",
+    "A": "Increased lymphatic drainage from the liver",
     "B": "Increased hepatic venous outflow",
     "C": "Increased plasma oncotic pressure",
     "D": "Capillarization of hepatic sinusoids",
@@ -2867,7 +2867,7 @@
   },
   "79/216": {
    "box": 28,
-   "stem": "หญิงตั้งครรภ์ 35 สัปดาห์ ความดันสูงมาก ปวดหัว ปวดท้องขวาบน เป็น HELLP syndrome — ยาใดป้องกันการชักแบบ eclampsia",
+   "stem": "A 32-year-old pregnant woman at 35 weeks' gestation presents with severe hypertension, headache, and right upper quadrant abdominal pain. Laboratory studies show elevated liver enzymes and thrombocytopenia, consistent with HELLP syndrome. Which medication should be administered to prevent the development of eclamptic seizures?",
    "options": {
     "A": "Labetalol",
     "B": "Nifedipine",
@@ -2881,7 +2881,7 @@
   },
   "79/233": {
    "box": 28,
-   "stem": "หญิงตั้งครรภ์ได้รับวินิจฉัย chronic hypertension — ยาลดความดันใดใช้ได้",
+   "stem": "A 28-year-old pregnant woman is diagnosed with chronic hypertension during pregnancy. Which antihypertensive drug is an appropriate treatment option?",
    "options": {
     "A": "Methyldopa",
     "B": "Enalapril",
@@ -2895,13 +2895,13 @@
   },
   "79/249": {
    "box": 10,
-   "stem": "ชายออกกำลังกลางแดดร้อนชื้นหลายชั่วโมง สับสน อุณหภูมิกาย 41°C และยังสูงขึ้นแม้พยายามระบายความร้อน — พยาธิสรีรวิทยาคืออะไร",
+   "stem": "A 24-year-old man participates in strenuous outdoor exercise on a hot, humid day. After several hours, he becomes confused and develops a core body temperature of 41°C. His temperature continues to rise despite an increased effort to dissipate heat. Which of the following best explains the pathophysiology of his hyperthermia?",
    "options": {
-    "A": "↑hypothalamic set point by PGE2",
-    "B": "↑IL-1 causing hypothalamic vasoconstriction",
-    "C": "Failure of heat dissipation causing rise in core temperature",
-    "D": "↑TRH increasing metabolic rate",
-    "E": "↑set point from bacterial endotoxin"
+    "A": "Increased hypothalamic temperature set point caused by PGE₂",
+    "B": "Increased IL-1 production causing hypothalamic vasoconstriction",
+    "C": "Failure of heat dissipation resulting in a rise in core body temperature",
+    "D": "Increased hypothalamic TRH secretion causing increased metabolic rate",
+    "E": "Increased hypothalamic set point caused by bacterial endotoxin"
    },
    "answer": "C",
    "source": "วิเคราะห์",
@@ -2909,7 +2909,7 @@
   },
   "79/251": {
    "box": 27,
-   "stem": "ชายพบก้อนที่ต่อมหมวกไตระหว่าง evaluate ความดันสูง ให้รูป histology — ก้อนน่าจะสร้าง hormone ใดเกิน",
+   "stem": "A 45-year-old man is found to have an adrenal gland mass during evaluation for hypertension. Histological examination is shown below. Which hormone is most likely being produced in excess by the adrenal mass?",
    "options": {
     "A": "Aldosterone",
     "B": "Cortisol",

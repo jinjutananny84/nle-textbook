@@ -2,7 +2,7 @@
  "exams": {
   "79/29": {
    "box": 1,
-   "stem": "ทารกมี facial hemangioma — รอยโรคนี้กำเนิดจาก germ layer ใด",
+   "stem": "A newborn has a facial hemangioma. From which embryologic germ layer does the lesion primarily originate?",
    "options": {
     "A": "Ectoderm only",
     "B": "Mesoderm only",
@@ -16,7 +16,7 @@
   },
   "77/22": {
    "box": 6,
-   "stem": "ถ้า neural crest cell ไม่ migrate ถามว่าเซลล์หรือโครงสร้างใดจะขาดหายไป",
+   "stem": "Neural crest cells fail to migrate. อะไรหาย",
    "options": {
     "A": "Chromaffin cell",
     "B": "Zona glomerulosa",
@@ -29,12 +29,12 @@
   },
   "76/96": {
    "box": 6,
-   "stem": "ผู้ป่วยมีความผิดปกติจากการ migrate ของ neural crest cell ไม่ได้ ถามว่าโครงสร้างใดได้รับผลกระทบมากที่สุด",
+   "stem": "A patient has neural crest cell migration failure. Which structure is most severely affected?",
    "options": {
-    "A": "Spinal (dorsal root) ganglion",
+    "A": "Spinal ganglion",
     "B": "Pyramidal cell in cerebrum",
     "C": "Purkinje cell in cerebellum",
-    "D": "Anterior horn motor neuron",
+    "D": "Anterior horn motor neuron in spinal cord",
     "E": "Microglia"
    },
    "answer": "A",
@@ -43,7 +43,7 @@
   },
   "76/227": {
    "box": 6,
-   "stem": "ทารกไม่ถ่าย meconium และมี distal colon โป่งขยาย ถามว่าความผิดปกติมาจาก embryonic component ใด",
+   "stem": "A baby does not pass meconium. He also has a dilated distal colon. Which embryonic component causes this problem?",
    "options": {
     "A": "Neural crest cell",
     "B": "Visceral mesoderm"
@@ -54,7 +54,7 @@
   },
   "75.1/82": {
    "box": 6,
-   "stem": "ทารกชายอายุ 5 วัน ท้องอืด ถ่ายไม่ออก ภาวะนี้อธิบายได้ด้วย neuron migrate ไม่สมบูรณ์ คือภาวะใด",
+   "stem": "5-day-old boy: abdominal distention, constipation. Condition อธิบาย ~ neuron migrate ไม่สมบูรณ์",
    "options": {
     "A": "Colonic aganglionosis",
     "B": "Omphalocele",
@@ -68,22 +68,21 @@
   },
   "75.1/25": {
    "box": 7,
-   "stem": "ทารกใบหน้าผิดรูปกึ่งกลาง ร่วมกับ holoprosencephaly ความผิดปกติของยีนใดน่าจะเป็นสาเหตุ",
+   "stem": "25yo woman with intrauterine fetal death during 30 gestational week. Autopsy of fetal show severe facial abnormality with holoprocencephaly. What fetal gene is most likely mutated?",
    "options": {
-    "A": "Sonic hedgehog (SHH)",
-    "B": "PAX3",
-    "C": "HOX",
-    "D": "WNT7",
-    "E": "FGF8"
+    "A": "FGF",
+    "B": "FBN1",
+    "C": "WNT7",
+    "D": "Homeo box",
+    "E": "Sonic hedgehox"
    },
-   "answer": "A",
-   "why": "Holoprosencephaly + ใบหน้ากึ่งกลางผิดรูป = SHH บกพร่อง\n✓ A: SHH จำเป็นต่อการแยก prosencephalon เป็นสองซีกและการสร้างใบหน้าส่วนกลาง\n  ขาดแล้วเกิด holoprosencephaly ร่วม cyclopia/cleft\n✗ B: PAX3 ผิดปกติ = Waardenburg syndrome (ผมขาวหย่อมหน้าผาก หูหนวก)\n✗ C: HOX กำหนดแกนหัว-หาง ผิดปกติแล้วอวัยวะผิดตำแหน่ง\n✗ D: WNT7 กำหนดแกน dorsal-ventral ของแขนขา\n✗ E: FGF8 (apical ectodermal ridge) ควบคุมการยืดยาวของแขนขา\n▶ อาจารย์อธิบาย [t=1:04:31]",
-   "source": "วิเคราะห์ · จากบท B3",
-   "options_reconstructed": true
+   "answer": "E",
+   "why": "Holoprosencephaly + ใบหน้ากึ่งกลางผิดรูป = SHH บกพร่อง\n✗ A: FGF (เช่น FGF8) ควบคุมการยืดยาวของแขนขา (AER)\n✗ B: FBN1 = fibrillin-1 → Marfan syndrome\n✗ C: WNT7 กำหนดแกน dorsal-ventral ของแขนขา\n✗ D: HOX กำหนดแกนหัว-หาง ผิดปกติแล้วอวัยวะผิดตำแหน่ง\n✓ E: SHH จำเป็นต่อการแยก prosencephalon เป็นสองซีกและการสร้างใบหน้าส่วนกลาง\n  ขาดแล้วเกิด holoprosencephaly ร่วม cyclopia/cleft\n▶ อาจารย์อธิบาย [t=1:04:31]",
+   "source": "วิเคราะห์ · จากบท B3"
   },
   "76/9": {
    "box": 7,
-   "stem": "เด็กมี cleft lip/palate ร่วมกับ holoprosencephaly ถามการวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A child presents with cleft lip palate and holoprosencephaly. What is the most likely diagnosis?",
    "options": {
     "A": "Patau syndrome",
     "B": "Edwards syndrome",
@@ -97,7 +96,7 @@
   },
   "77/25": {
    "box": 7,
-   "stem": "ถามว่าการให้ folate ในหญิงตั้งครรภ์ช่วยป้องกันความผิดปกติใด",
+   "stem": "Folate ให้ในคนท้องป้องกันอะไร",
    "options": {
     "A": "Neural tube defect",
     "B": "Cleft lip",
@@ -112,12 +111,12 @@
   },
   "79/236": {
    "box": 7,
-   "stem": "หญิงตั้งครรภ์ 30 สัปดาห์ตรวจพบทารกมี neural tube defect บริเวณ lumbosacral ถามว่า maternal serum marker ใดน่าจะสูง",
+   "stem": "A 28-year-old pregnant woman at 30 weeks' gestation undergoes fetal assessment and is found to have a lumbosacral neural tube defect. Which maternal serum marker is most likely to be elevated?",
    "options": {
     "A": "Inhibin A",
     "B": "Sphingomyelin",
     "C": "Alpha-fetoprotein",
-    "D": "beta-hCG",
+    "D": "β-hCG",
     "E": "Estriol"
    },
    "answer": "C",
@@ -126,7 +125,7 @@
   },
   "78/215": {
    "box": 7,
-   "stem": "ผู้ป่วยขาด GnRH, FSH, LH ต่อม anterior pituitary เจริญมาจากโครงสร้างใด",
+   "stem": "ให้อาการขาด FSH LH GnRH ถามว่า pituitary เจริญมาจากไร",
    "options": {
     "A": "Oral ectoderm",
     "B": "Neuroectoderm",
@@ -140,12 +139,12 @@
   },
   "75.2/33": {
    "box": 8,
-   "stem": "การไม่เชื่อม (non-fusion) ของ septum primum กับ endocardial cushion เรียกว่าอะไร",
+   "stem": "Non fusion ของ septum … กับ endocardial cushion เรียกว่า ?",
    "options": {
     "A": "Common ASD",
-    "B": "Ostium secundum ASD",
-    "C": "Ostium primum ASD",
-    "D": "Endocardial cushion defect with ostium primum ASD"
+    "B": "Ostium Secundum ASD",
+    "C": "Ostium Primum ASD",
+    "D": "Endocardial cushion with ostium primum ASD"
    },
    "answer": "D",
    "source": "วิเคราะห์ · จากบท B7",
@@ -154,7 +153,7 @@
   },
   "79/7": {
    "box": 8,
-   "stem": "ทารกเป็น ASD ร่วมกับ endocardial cushion defect — โครงสร้าง embryo ใดผิดปกติ",
+   "stem": "A newborn is diagnosed with an atrial septal defect (ASD) associated with an endocardial cushion defect. Which of the following embryonic structures is most likely abnormal?",
    "options": {
     "A": "Septum primum and endocardial cushions",
     "B": "Septum secundum and truncus arteriosus",
@@ -168,7 +167,7 @@
   },
   "76/117": {
    "box": 9,
-   "stem": "ผู้ป่วย coarctation of aorta มี BP แขนซ้ายต่ำผิดปกติ แขนขวาสูง เกิดจากความผิดปกติของโครงสร้างใด",
+   "stem": "A patient has abnormally low blood pressure at the left arm and abnormally high blood pressure at the right arm. He is diagnosed with coarctation of aorta. It is caused by an abnormality of which structure?",
    "options": {
     "A": "2nd pharyngeal aortic arch",
     "B": "3rd pharyngeal aortic arch",
@@ -182,12 +181,12 @@
   },
   "75.2/94": {
    "box": 9,
-   "stem": "เด็กมี murmur ที่ left upper parasternal border (2nd ICS) ร่วมกับ aortic arch โป่งและ LVH เป็นโรคใด",
+   "stem": "pansystolic murmur at left 2nd upper parasternal border, dilated aortic arch and left ventricular hypertrophy seen. เป็นโรคอะไร",
    "options": {
-    "A": "Tetralogy of Fallot",
+    "A": "TOF",
     "B": "Pulmonary stenosis",
     "C": "VSD",
-    "D": "Patent ductus arteriosus",
+    "D": "patent ductus arteriosus",
     "E": "Coarctation of aorta"
    },
    "answer": "D",
@@ -197,7 +196,7 @@
   },
   "78/165": {
    "box": 9,
-   "stem": "ได้ยิน continuous murmur — โครงสร้างใดผิดปกติ",
+   "stem": "Continuous murmur structure ไหนผิดปกติ",
    "options": {
     "A": "Ductus arteriosus",
     "B": "Ductus venosus",
@@ -210,7 +209,7 @@
   },
   "79/8": {
    "box": 9,
-   "stem": "ทารกได้ยิน continuous machine-like murmur — โครงสร้างของ fetal circulation ใดยังเปิดอยู่",
+   "stem": "A newborn is found to have a continuous, machine-like cardiac murmur on auscultation. Which of the following fetal cardiovascular structures is most likely to remain patent after birth?",
    "options": {
     "A": "Ductus venosus",
     "B": "Ductus arteriosus",
@@ -224,13 +223,13 @@
   },
   "74.2/12": {
    "box": 10,
-   "stem": "ข้อใดไม่ใช่องค์ประกอบของ Tetralogy of Fallot",
+   "stem": "Tet of fallot ไม่พบอะไร",
    "options": {
-    "A": "ASD",
-    "B": "VSD",
-    "C": "Overriding aorta",
-    "D": "Pulmonary stenosis",
-    "E": "Right ventricular hypertrophy"
+    "A": "asd",
+    "B": "vsd",
+    "C": "overriding aorta",
+    "D": "pulmonary stenosis",
+    "E": "right ventricular hypertrophy"
    },
    "answer": "A",
    "source": "วิเคราะห์ · จากบท B7",
@@ -238,12 +237,12 @@
   },
   "78/141": {
    "box": 10,
-   "stem": "เด็กมี R→L shunt ผ่าน VSD + RV outflow tract stenosis + systolic ejection murmur ที่ LUSB — วินิจฉัยอะไร",
+   "stem": "เด็กมี right to left shunt via VSD, right heart outflow tract stenosis, systolic ejection murmur at LUSB. What is the diagnosis?",
    "options": {
-    "A": "Tetralogy of Fallot",
+    "A": "TOF",
     "B": "Truncus arteriosus",
-    "C": "Tricuspid atresia",
-    "D": "Transposition of great vessels",
+    "C": "Tricuspid valve atresia",
+    "D": "Transposition of great vessel",
     "E": "TAPVR"
    },
    "answer": "A",
@@ -252,10 +251,10 @@
   },
   "75.2/30": {
    "box": 10,
-   "stem": "ทารกแรกเกิดเขียว ให้ภาพ CXR (egg-on-a-string) ถามว่าเป็นโรคใด",
+   "stem": "เด็กแรกเกิด มี cyanosis ให้รูปมา ถามว่าเป็นโรคอะไร",
    "options": {
-    "A": "Tetralogy of Fallot",
-    "B": "Patent ductus arteriosus",
+    "A": "TOF",
+    "B": "Patent dictus arteriosus",
     "C": "Pulmonary stenosis",
     "D": "Truncus arteriosus",
     "E": "Transposition of great vessels"
@@ -269,13 +268,13 @@
   },
   "79/30": {
    "box": 10,
-   "stem": "ทารกแรกเกิดเป็น TGA เขียวมากแม้ให้ O₂ — initial management คืออะไร",
+   "stem": "A newborn is diagnosed with transposition of the great arteries (TGA) shortly after birth. The infant develops severe cyanosis and hypoxemia despite supplemental oxygen. What is the most appropriate initial management?",
    "options": {
-    "A": "IV prostaglandin E1",
-    "B": "IV indomethacin",
-    "C": "Immediate surgical closure of ductus arteriosus",
-    "D": "High-dose furosemide",
-    "E": "High-dose misoprostol"
+    "A": "Administer intravenous prostaglandin E₁",
+    "B": "Administer intravenous indomethacin",
+    "C": "Perform immediate surgical closure of the ductus arteriosus",
+    "D": "Administer high-dose furosemide",
+    "E": "Administer high-dose misoprostol"
    },
    "answer": "A",
    "source": "วิเคราะห์ · จากบท B7",
@@ -283,10 +282,10 @@
   },
   "74.2/24": {
    "box": 11,
-   "stem": "ทารกคลอดก่อนกำหนดมีภาวะ neonatal respiratory distress syndrome (hyaline membrane disease) พยาธิกำเนิดหลักคือข้อใด",
+   "stem": "Respiratory distress syndrome พบอะไร",
    "options": {
-    "A": "Surfactant insufficiency จาก type II pneumocyte ยังไม่เจริญเต็มที่",
-    "B": "Inadequate type I pneumocyte",
+    "A": "surfactant insufficiency",
+    "B": "inadequate pneumocyte type 1",
     "C": "Meconium aspiration",
     "D": "Congenital diaphragmatic hernia",
     "E": "Increased lung compliance"
@@ -298,7 +297,7 @@
   },
   "76/213": {
    "box": 11,
-   "stem": "ทารกแรกเกิดน้ำลายไหลล้นจากปากและจมูก ปอดมีเสมหะ/สำลัก ท้องอืด ไม่ค่อยยอมกลืนนม น่าจะเป็นโรคใด",
+   "stem": "เด็กน้ำลายล้นมาที่ปากกับจมูก ปอดแฉะ ท้องป่อง ไม่ค่อยยอมกลืนนม? ถามว่าเป็นไร",
    "options": {
     "A": "Tracheoesophageal fistula",
     "B": "Pyloric sphincter hyperplasia"
@@ -309,7 +308,7 @@
   },
   "77/142": {
    "box": 11,
-   "stem": "ทารกคลอดก่อนกำหนด หายใจลำบาก ภาพรังสีไม่พบลมของลำไส้ในช่องท้อง (no bowel gas) วินิจฉัยว่า",
+   "stem": "ถาม diagnosis เด็ก Preterm no bowel gas",
    "options": {
     "A": "Congenital diaphragmatic hernia",
     "B": "Respiratory distress syndrome"
@@ -321,13 +320,13 @@
   },
   "79/124": {
    "box": 11,
-   "stem": "ทารกแรกเกิดหายใจลำบาก CXR พบ multicystic lesion ที่ปอดซ้าย mediastinum/trachea เบี่ยงไปขวา เสียงหายใจซ้ายลดลง ท้องไม่แฟบ (scaphoid ไม่ชัด) กระบวนการใดผิดปกติ",
+   "stem": "A newborn develops respiratory distress shortly after birth. Chest X-ray shows a multicystic lesion in the left lung, with mediastinal and tracheal deviation to the right and decreased breath sounds over the left hemithorax. The abdomen appears relatively flat. Which embryologic process is most likely impaired?",
    "options": {
-    "A": "Fusion ของ pleuroperitoneal membranes",
-    "B": "การแยก foregut โดย tracheoesophageal septum",
-    "C": "การแตกแขนงของ bronchial tree ผิดปกติ",
-    "D": "Midgut rotation",
-    "E": "Fusion ของ lateral body folds"
+    "A": "Fusion of the pleuroperitoneal membranes",
+    "B": "Separation of the foregut by the tracheoesophageal septum",
+    "C": "Abnormal branching and development of the bronchial tree",
+    "D": "Rotation of the midgut",
+    "E": "Fusion of the lateral body folds"
    },
    "answer": "C",
    "source": "เฉลย79 · จากบท B6",
@@ -335,9 +334,9 @@
   },
   "79/165": {
    "box": 12,
-   "stem": "ทารกแรกเกิดอาเจียนเป็นน้ำดีและท้องอืดไม่นานหลังคลอด ภาพรังสีพบ triple bubble มีลำไส้ส่วนต้นโป่งหลายห่วงและลมส่วนปลายน้อย วินิจฉัยใด",
+   "stem": "A newborn develops bilious vomiting and abdominal distension shortly after birth. Abdominal radiography shows a characteristic “triple-bubble” sign with multiple dilated proximal bowel loops and little distal gas. Which of the following is the most likely diagnosis?",
    "options": {
-    "A": "Hirschsprung disease",
+    "A": "Hirschsprung disease due to loss of ganglion cells",
     "B": "Jejunal atresia",
     "C": "Hypertrophic pyloric stenosis",
     "D": "Meconium ileus",
@@ -349,7 +348,7 @@
   },
   "75.1/55": {
    "box": 13,
-   "stem": "ทารกอายุ 2 วัน มีขี้เทา (meconium) ปนออกมาในปัสสาวะ การพัฒนาของโครงสร้างใดผิดปกติ",
+   "stem": "เด็กอายุ 2 วัน มี meconium in urine ถามว่าพัฒนาโครงสร้างใดผิดปกติ",
    "options": {
     "A": "Ureteric bud",
     "B": "Urogenital diaphragm",
@@ -361,7 +360,7 @@
   },
   "76/174": {
    "box": 13,
-   "stem": "ผู้ป่วยมีเยื่อบุลำไส้อยู่ที่สะดือ ถามว่ามีต้นกำเนิดจากโครงสร้างตัวอ่อนใด",
+   "stem": "A patient has intestinal mucosa at the umbilicus. What is its embryonic origin?",
    "options": {
     "A": "Urachus",
     "B": "Umbilical cord",
@@ -373,7 +372,7 @@
   },
   "79/168": {
    "box": 13,
-   "stem": "เด็กอายุ 6 ปีถ่ายเป็นเลือดแบบไม่เจ็บ Tc-99m pertechnetate scan พบ gastric mucosa ผิดที่ในลำไส้เล็ก ความผิดปกติมาจากโครงสร้างตัวอ่อนใด",
+   "stem": "A 6-year-old boy presents with painless lower gastrointestinal bleeding. A Tc-99m pertechnetate scan demonstrates ectopic gastric mucosa within the small intestine. Which embryologic structure is responsible for the congenital abnormality?",
    "options": {
     "A": "Vitelline duct",
     "B": "Urachus",
@@ -387,13 +386,13 @@
   },
   "79/6": {
    "box": 14,
-   "stem": "ทารกแรกเกิดมีความผิดปกติของผนังหน้าท้องตามรูป สาเหตุทางคัพภวิทยาน่าจะเป็นข้อใด",
+   "stem": "A newborn is noted to have an abnormality as shown in the figure. Which of the following embryologic abnormalities is the most likely cause?",
    "options": {
-    "A": "Vitelline duct ไม่ปิด",
-    "B": "Midgut ไม่กลับจาก yolk sac เข้าช่องท้อง",
-    "C": "ไม่เกิด physiological midgut herniation",
-    "D": "Pleuroperitoneal folds ไม่เชื่อมกัน",
-    "E": "Lateral body folds เชื่อมกันไม่สมบูรณ์"
+    "A": "Failure of vitelline duct obliteration",
+    "B": "Failure of the midgut to return from the yolk sac to the abdominal cavity",
+    "C": "Failure of physiological midgut herniation",
+    "D": "Failure of fusion of the pleuroperitoneal folds",
+    "E": "Failure of lateral body folds to fuse"
    },
    "answer": "E",
    "why": "ลำไส้ออกนอกผนังหน้าท้องโดยไม่มีเยื่อหุ้ม (มักด้านขวาสะดือ) = gastroschisis\n✗ A: Vitelline duct ไม่ปิด → Meckel diverticulum/fistula\n✗ B: Midgut ไม่กลับเข้าช่องท้อง = omphalocele (มีเยื่อหุ้ม ออกที่สะดือ)\n✗ C: Physiological herniation เป็นเรื่องปกติ ไม่เกิดก็ไม่ได้ทำให้ผนังหน้าท้องเปิด\n✗ D: Pleuroperitoneal fold ไม่เชื่อม = congenital diaphragmatic hernia\n✓ E: Lateral body folds ปิดไม่สมบูรณ์ ลำไส้จึงออกมานอกผนังหน้าท้อง = gastroschisis\n▶ อาจารย์อธิบาย [t=55:09]",
@@ -403,7 +402,7 @@
   },
   "77/17": {
    "box": 15,
-   "stem": "ทารกแรกเกิดหายใจล้มเหลวรุนแรง มี renal agenesis ไม่มี minor/major calyx, pelvis และ collecting tubule เกิดจากความผิดปกติของการเจริญส่วนใด",
+   "stem": "Newborn suffered from severe respiratory failure. Renal agenesis with no minor calyx, major calyx, pelvis, and collecting tubule เกิดจาก developmental defect อะไร",
    "options": {
     "A": "Pronephros",
     "B": "Mesonephros",
@@ -416,7 +415,7 @@
   },
   "77/20": {
    "box": 15,
-   "stem": "ผู้ป่วยมีอาการเข้าได้กับ DiGeorge syndrome โครงสร้างใดผิดปกติ",
+   "stem": "ให้อาการ DiGeorge ถามสิ่งที่เสีย",
    "options": {
     "A": "2nd pharyngeal cleft",
     "B": "3rd pharyngeal pouch"
@@ -428,12 +427,12 @@
   },
   "78/167": {
    "box": 15,
-   "stem": "เด็กมีลักษณะ DiGeorge syndrome (micrognathia, low-set ears, del 22q11.2) โครงสร้างใดไม่มีความผิดปกติโดยตรง",
+   "stem": "ให้อาการ digeorge syndrome (micrognathia, low set ear, p22q1.2) ไม่มี direct defect ที่ไหน",
    "options": {
-    "A": "หัวใจ",
-    "B": "Chief cell ของ parathyroid",
+    "A": "Heart",
+    "B": "Chief cell of parathyroid",
     "C": "Thymus",
-    "D": "B cell ที่ทำงานได้",
+    "D": "Functional B cell",
     "E": "Follicular T cell"
    },
    "answer": "D",
@@ -442,7 +441,7 @@
   },
   "79/31": {
    "box": 15,
-   "stem": "ทารกมีความผิดปกติไตแบบถุงน้ำแต่กำเนิด nephron ของไตถาวรเจริญมาจากโครงสร้างใด",
+   "stem": "A newborn is diagnosed with a congenital cystic kidney abnormality. Which embryonic structure gives rise to the renal tissue (nephrons) of the definitive kidney?",
    "options": {
     "A": "Mesonephric duct",
     "B": "Metanephric blastema",

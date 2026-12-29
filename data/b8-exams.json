@@ -2,12 +2,12 @@
  "exams": {
   "74.1/3": {
    "box": 18,
-   "stem": "ผู้ป่วยกิน egg salad แล้วอาเจียนภายในราว 4 ชั่วโมง สาเหตุน่าจะเป็นอะไร",
+   "stem": "กิน egg salad หลังสี่ชั่วโมงแล้วอ้วก ถามว่าเกิดจากอะไร",
    "options": {
     "A": "ETEC",
-    "B": "Heat-labile toxin ของ B. cereus",
-    "C": "Heat-stable toxin ของ Clostridium",
-    "D": "Enterotoxin ของ Staphylococcus aureus (ข้อสอบพิมพ์ว่า heat-labile)"
+    "B": "Heat-labile B. Cereus",
+    "C": "Heat-stable Clostridium",
+    "D": "Heat-labile Staphylococcus aureus"
    },
    "answer": "D",
    "why": "อาเจียนเด่นภายใน 1–6 ชม. หลังกินอาหารที่มือสัมผัสมาก เช่น สลัดไข่ เป็นลักษณะของ preformed enterotoxin จาก S. aureus\n✗ A: ฟักตัวนานกว่า 16 ชม. และทำให้ถ่ายเหลวเป็นน้ำเด่น\n✗ B: ชนิด heat-labile ทำให้ท้องเสียใน 8–16 ชม. ส่วนชนิดอาเจียนมักมากับข้าวผัด\n✗ C: C. perfringens ฟักตัว 8–16 ชม. และทำให้ถ่ายเหลวพร้อมปวดบิดท้อง\n✓ D: เป็น preformed enterotoxin ที่ออกฤทธิ์เร็วใน 1–6 ชม. ทำให้อาเจียนเด่น (จริงแล้วทนร้อน)",
@@ -16,9 +16,9 @@
   },
   "74.1/4": {
    "box": 24,
-   "stem": "ให้รูปไข่ lung fluke ถามว่าผู้ป่วยติดเชื้อจากการกินอะไร",
+   "stem": "ให้รูปไข่ lung fluke มา คนไข้กินอะไร",
    "options": {
-    "A": "ปูน้ำจืดดิบ (เช่น ปูดอง)",
+    "A": "ปูดิบ",
     "B": "ปลาน้ำจืดตระกูลปลาตะเพียนดิบ",
     "C": "เนื้อหมูดิบ",
     "D": "พืชน้ำดิบ (ผักบุ้ง กระจับ)",
@@ -33,7 +33,7 @@
   },
   "74.1/7": {
    "box": 21,
-   "stem": "ผู้สูงอายุท้องผูก ต้องการยาประเภท stool softener ควรเลือกยาใด",
+   "stem": "คนแก่ stool-softening agent",
    "options": {
     "A": "Docusate",
     "B": "Castor oil",
@@ -48,13 +48,13 @@
   },
   "74.1/33": {
    "box": 9,
-   "stem": "ผู้ป่วย Zollinger-Ellison syndrome จะพบเซลล์ชนิดใดในกระเพาะเกิด hyperplasia",
+   "stem": "คนไข้ Zollinger Ellison จะพบ hyperplasia ของอะไร",
    "options": {
-    "A": "Chief cell",
-    "B": "Parietal cell",
-    "C": "Mucous neck cell",
-    "D": "Surface mucous cell",
-    "E": "Enterochromaffin(-like) cell"
+    "A": "chief cell",
+    "B": "parietal cell",
+    "C": "mucus something cell",
+    "D": "something mucus cell",
+    "E": "entero chromaffin cell"
    },
    "answer": "B",
    "why": "Zollinger-Ellison syndrome มี gastrinoma หลั่ง gastrin สูงเรื้อรังซึ่งออกฤทธิ์ trophic ต่อเซลล์สร้างกรดในกระเพาะ\n✗ A: ทำหน้าที่หลั่ง pepsinogen ไม่ใช่เป้าหมายหลักของฤทธิ์ trophic จาก gastrin\n✓ B: ถูก gastrin กระตุ้นให้แบ่งตัวเพิ่มจำนวน (hyperplasia) จนรอยพับกระเพาะหนาและหลั่งกรดมากผิดปกติ\n✗ C: สร้างเมือกและเป็นเซลล์ต้นกำเนิด ไม่เกิด hyperplasia เด่นในภาวะนี้\n✗ D: สร้างเมือกและ bicarbonate เพื่อป้องกันกรด ไม่ใช่เป้าหมายหลักของ gastrin\n✗ E: ถูกกระตุ้นให้หลั่ง histamine ได้แต่เซลล์ที่เกิด hyperplasia เด่นชัดจนเห็น rugae หนาคือ parietal cell",
@@ -63,13 +63,13 @@
   },
   "74.1/39": {
    "box": 9,
-   "stem": "ฮอร์โมนใดทำให้อยากอาหารเพิ่มขึ้น",
+   "stem": "hormone responsible for increase appetite",
    "options": {
-    "A": "Ghrelin",
-    "B": "Insulin",
-    "C": "Leptin",
-    "D": "Catecholamine",
-    "E": "Cortisol"
+    "A": "ghrelin",
+    "B": "insulin",
+    "C": "leptin",
+    "D": "catecholamine",
+    "E": "cortisol"
    },
    "answer": "A",
    "why": "ฮอร์โมนหลักที่หลั่งเมื่อท้องว่างเพื่อกระตุ้นศูนย์หิวใน hypothalamus คือ ghrelin\n✓ A: หลั่งจาก fundus ของกระเพาะเมื่อท้องว่างแล้วกระตุ้น NPY/AgRP ใน arcuate nucleus ให้หิว\n✗ B: หลั่งหลังกินอาหารและส่งสัญญาณกดความอยากอาหารที่สมอง\n✗ C: หลั่งจากเซลล์ไขมันเพื่อกระตุ้น POMC/CART ทำให้รู้สึกอิ่มและลดความอยากอาหาร\n✗ D: กระตุ้นระบบ sympathetic ซึ่งช่วยลดความอยากอาหาร\n✗ E: อาจเพิ่มความอยากอาหารทางอ้อมเมื่อสูงเรื้อรัง แต่ไม่ใช่ฮอร์โมนหลักที่ควบคุมความหิว",
@@ -77,12 +77,12 @@
   },
   "74.1/46": {
    "box": 30,
-   "stem": "organelle ใดในเซลล์ตับทำหน้าที่กำจัด xenobiotics (ยา/สารพิษ)",
+   "stem": "Organelle อะไรในเซลล์ตับที่ใช้กำจัด xenobiotics",
    "options": {
-    "A": "Lysosome",
-    "B": "Golgi apparatus",
-    "C": "Rough ER",
-    "D": "Smooth ER"
+    "A": "lysosome",
+    "B": "golgi",
+    "C": "rer",
+    "D": "ser"
    },
    "answer": "D",
    "why": "เซลล์ตับใช้เอนไซม์ใน smooth ER สำหรับกำจัดยาและสารพิษ (xenobiotics)\n✗ A: ทำหน้าที่ย่อยสลายโมเลกุลขนาดใหญ่และออร์แกเนลล์ที่เสื่อมสภาพ\n✗ B: ทำหน้าที่ดัดแปลง คัดแยก และบรรจุโปรตีนเพื่อส่งออก\n✗ C: มีไรโบโซมเกาะอยู่ ทำหน้าที่สังเคราะห์โปรตีนส่งออก เช่น albumin\n✓ D: มีเอนไซม์ cytochrome P450 (phase I) และ glucuronidation (phase II) สำหรับกำจัดยาและสารพิษ",
@@ -90,9 +90,9 @@
   },
   "74.1/49": {
    "box": 6,
-   "stem": "เด็ก Down syndrome มีความเสี่ยงเกิด atresia ที่อวัยวะใด",
+   "stem": "Down syndrome เสี่ยงพบ atresia ที่อวัยวะอะไร",
    "options": {
-    "A": "Duodenum",
+    "A": "duodenum",
     "B": "Esophagus",
     "C": "Jejunum",
     "D": "Ileum",
@@ -105,12 +105,12 @@
   },
   "74.1/53": {
    "box": 24,
-   "stem": "การกินหมูดิบไม่ทำให้ติดเชื้อใด",
+   "stem": "กินหมูดิบไม่ติดเชื้ออะไร",
    "options": {
-    "A": "Trichinella spiralis",
-    "B": "Trichuris trichiura",
-    "C": "Toxoplasma gondii",
-    "D": "Sarcocystis (suihominis)"
+    "A": "Trichinella",
+    "B": "Trichuris",
+    "C": "Toxoplasma",
+    "D": "Sarcocystis hominis"
    },
    "answer": "B",
    "why": "พยาธิที่ติดจากการกลืนไข่ในดินโดยไม่ผ่านเนื้อสัตว์คือ Trichuris trichiura\n✗ A: ติดจากการกินเนื้อหมูดิบที่มีตัวอ่อนระยะ encysted larva ในกล้ามเนื้อ\n✓ B: ติดจากการกลืนไข่ระยะติดต่อที่ปนเปื้อนในดินหรืออาหาร ไม่เกี่ยวกับการกินเนื้อหมูดิบ\n✗ C: ติดได้จากการกินเนื้อหมูดิบที่มี tissue cyst (bradyzoite)\n✗ D: ติดจากการกินเนื้อหมูดิบที่มีระยะ sarcocyst ในกล้ามเนื้อ",
@@ -118,7 +118,7 @@
   },
   "74.1/54": {
    "box": 14,
-   "stem": "ผู้ป่วยมีภาวะ gastroparesis ควรให้ยาใด",
+   "stem": "ให้เคสมา มีภาวะ gastroparesis ควรให้ยาอะไร",
    "options": {
     "A": "Ranitidine",
     "B": "Omeprazole",
@@ -132,10 +132,10 @@
   },
   "74.1/64": {
    "box": 12,
-   "stem": "ผู้ป่วย chronic gastric ulcer มีภาวะซีด ผลแล็บเหล็กน่าจะเป็นแบบใด",
+   "stem": "คนไข้เป็น chronic gastric ulcer แล้ว anemia ผลแลปเป็นยังไง",
    "options": {
-    "A": "TIBC ต่ำ, ferritin สูง, %Tsat ต่ำ",
-    "B": "TIBC สูง, ferritin ต่ำ"
+    "A": "TIBC ต่ำ, ferritin สูง, tsat ต่ำ",
+    "B": "TIBC สูง, ferrin ต่ำ"
    },
    "answer": "B",
    "why": "แผลในกระเพาะเรื้อรังทำให้เสียเลือดทีละน้อยจนเกิดภาวะโลหิตจางจากการขาดธาตุเหล็ก (IDA)\n✗ A: เป็นรูปแบบของ anemia of chronic disease ที่ hepcidin สูงจนกักเหล็กไว้ในเซลล์\n✓ B: เหล็กสะสมหมดลงจึงทำให้ ferritin ต่ำ และตับสร้าง transferrin เพิ่มขึ้นทำให้ TIBC สูง",
@@ -143,12 +143,12 @@
   },
   "74.1/67": {
    "box": 11,
-   "stem": "ผู้ป่วยโรคถุงน้ำดี (น้ำดีลงลำไส้ไม่พอ) จะดูดซึมสารใดได้ผิดปกติ",
+   "stem": "คนไข้มีปัญหาเกี่ยวกับถุงน้ำดี (จำไม่ได้ว่าอะไร) จะมีความผิดปกติในการดูดซึมสารในข้อใด",
    "options": {
-    "A": "Vitamin A",
-    "B": "Short-chain fatty acid",
-    "C": "Medium-chain fatty acid",
-    "D": "Branched-chain fatty acid"
+    "A": "vitamin A",
+    "B": "SCFA",
+    "C": "MCFA",
+    "D": "branch chain FA"
    },
    "answer": "A",
    "why": "ภาวะน้ำดีลงลำไส้ไม่พอทำให้สร้าง micelle ไม่ได้ ส่งผลต่อการดูดซึมไขมันสายยาวและวิตามินที่ละลายในไขมัน\n✓ A: เป็นวิตามินที่ละลายในไขมัน (A, D, E, K) ซึ่งต้องอาศัย bile salt micelle ในการดูดซึม\n✗ B: สร้างจากแบคทีเรียในลำไส้ใหญ่และดูดซึมผ่านเยื่อบุได้โดยตรงไม่ต้องใช้ micelle\n✗ C: ละลายน้ำได้บางส่วนจึงดูดซึมเข้า portal vein ได้โดยตรงโดยไม่ต้องพึ่งน้ำดี\n✗ D: เป็นกรดไขมันส่วนน้อยที่ไม่ได้เป็นสารหลักที่ขาดจากการไม่มี bile salt micelle",
@@ -157,10 +157,10 @@
   },
   "74.1/68": {
    "box": 26,
-   "stem": "ผู้ป่วยนิ่วในถุงน้ำดีเกิด fistula กับลำไส้ ตำแหน่งที่พบบ่อยที่สุดคือลำไส้ส่วนใด",
+   "stem": "คนไข้เป็นนิ้วในถุงน้ำดี เกิด fistula กับลำไส้ fistula จะเกิดในล้ำไส้ส่วนใด",
    "options": {
-    "A": "Duodenum",
-    "B": "Jejunum",
+    "A": "duodenum",
+    "B": "jejunum",
     "C": "Terminal ileum",
     "D": "Transverse colon"
    },
@@ -171,10 +171,10 @@
   },
   "74.1/83": {
    "box": 27,
-   "stem": "ผู้ป่วยดื่มสุราหนักมาก เอนไซม์ตับสูง พยาธิสภาพของตับน่าจะเป็นแบบใด",
+   "stem": "คนไข้กิน alcohol เยอะม้ากกก ค่า enz ขึ้นเรย ถามว่า patho เป็นยังไง",
    "options": {
-    "A": "Lymphoplasmacytic infiltrate (interface hepatitis)",
-    "B": "Hepatocyte แบบ ground-glass",
+    "A": "lymphoplasmacytic infiltrate",
+    "B": "hepatocyte with ground glass appearance",
     "C": "Steatosis + ballooning + Mallory-Denk body + neutrophil infiltrate",
     "D": "Granuloma"
    },
@@ -186,9 +186,9 @@
   },
   "74.2/4": {
    "box": 27,
-   "stem": "ชาย 60 ปี bacterial pneumonia → septic shock ต้องใช้ vasopressor; TB 2.0 DB 1.2, AST 1500 ALT 1800 ทั้งที่ 1 สัปดาห์ก่อน LFT ปกติ สาเหตุคืออะไร",
+   "stem": "A 60 year-old man came to the hospital with bacterial pneumonia. His condition is complicated by septic shock requiring vasopressor. Lab: TB 2.0 DB 1.2 AST 1500 ALT 1800.One week ago his liver function test was normal. What is the most likely cause of his abnormal liver function test?",
    "options": {
-    "A": "Liver ischemia (ischemic hepatitis)",
+    "A": "Liver ischemia",
     "B": "Acute viral hepatitis",
     "C": "Autoimmune hepatitis",
     "D": "Acute biliary obstruction"
@@ -201,11 +201,11 @@
   },
   "74.2/40": {
    "box": 2,
-   "stem": "ต้องการตรวจหลอดเลือดที่ไปเลี้ยงม้าม ต้องดูจากแขนงของหลอดเลือดใด",
+   "stem": "จะดูเส้นเลือดที่ไปเลี้ยงม้าม ต้องดูจากเส้นเลือดอะไร",
    "options": {
-    "A": "Celiac trunk",
-    "B": "Superior mesenteric artery",
-    "C": "Inferior mesenteric artery"
+    "A": "celiac trunk",
+    "B": "SMA",
+    "C": "IMA"
    },
    "answer": "A",
    "why": "หลอดเลือดหลักที่เลี้ยงม้ามคือ splenic artery ซึ่งเป็นหนึ่งในสามแขนงหลักของ celiac trunk\n✓ A: แตกแขนงเป็น splenic artery (ร่วมกับ left gastric และ common hepatic) เพื่อไปเลี้ยงม้าม\n✗ B: เลี้ยงอวัยวะกลุ่ม midgut ตั้งแต่ duodenum ส่วนปลายจนถึง transverse colon\n✗ C: เลี้ยงอวัยวะกลุ่ม hindgut ตั้งแต่ distal transverse colon จนถึง rectum ส่วนบน",
@@ -213,11 +213,11 @@
   },
   "74.2/64": {
    "box": 20,
-   "stem": "มีผู้ป่วยท้องเสียจำนวนมากพร้อมกัน สงสัย norovirus ระบาด วิธีตรวจหาเชื้อที่เหมาะสมที่สุดคือ",
+   "stem": "มีคนท้องเสียหลายคนมาก สงสัย norovirus ระบาดถามว่าใช้วิธีการตรวจให้เชื้อแบบใดจึงจะเหมาะสมที่สุด",
    "options": {
     "A": "RT-PCR",
-    "B": "Antigen detection",
-    "C": "Antibody detection"
+    "B": "Ag detection",
+    "C": "Ab detection"
    },
    "answer": "A",
    "why": "Norovirus เป็น RNA virus ที่ไม่สามารถเพาะเลี้ยงได้ทั่วไป วิธีมาตรฐานสำหรับยืนยันและสอบสวนการระบาดคือ RT-PCR\n✓ A: มีความไวและความจำเพาะสูง สามารถตรวจสารพันธุกรรมจากอุจจาระและแยกสายพันธุ์ได้\n✗ B: วิธี EIA มีความไวต่ำ จึงไม่เหมาะเป็นวิธีหลักในการยืนยันการระบาด\n✗ C: ไม่ช่วยวินิจฉัยการติดเชื้อเฉียบพลันและแยกสายพันธุ์ระบาดไม่ได้",
@@ -225,12 +225,12 @@
   },
   "75.1/10": {
    "box": 14,
-   "stem": "หญิง 75 ปี dyspepsia แบบ atonic สัมพันธ์กับมื้ออาหาร แพทย์ให้ metoclopramide ความเสี่ยงสำคัญที่สุดคืออะไร",
+   "stem": "ผู้หญิงอายุ 75ปี มีGI discomfort with atonia dyspepsia correlated with meal, ให้ยาmetoclopramide What is the most potent risk from this drug.",
    "options": {
-    "A": "Bloating",
+    "A": "Boating",
     "B": "Constipation",
     "C": "Gastroparesis",
-    "D": "Tardive dyskinesia",
+    "D": "Tardive dyskinesis",
     "E": "Edema"
    },
    "answer": "D",
@@ -239,13 +239,13 @@
   },
   "75.1/12": {
    "box": 24,
-   "stem": "ชาย 55 ปี ท้องเสียเรื้อรัง กล้ามเนื้อลีบ น้ำหนักลด กินปลาน้ำจืดดิบบ่อย albumin และ K ต่ำมาก (ตัวเลือกเป็นรูปไข่/พยาธิ) ติดเชื้ออะไร",
+   "stem": "A 55-year-old male presented with chronic diarrhea, muscle wasting, (weight loss?). He frequently eat raw freshwater fish. lab very low albumin, potassium. ติดเชื้ออะไร ช้อยเป็นรูป",
    "options": {
-    "A": "ไข่ Ascaris",
-    "B": "ไข่ Capillaria",
-    "C": "ไข่ Opisthorchis",
-    "D": "ไข่ Trichuris",
-    "E": "ตัวอ่อน Strongyloides"
+    "A": "ไข่ ascaris",
+    "B": "ไข่ capillaria",
+    "C": "ไข่ opisthorchis",
+    "D": "ไข่ trichuris",
+    "E": "พยาธิ strongyloides"
    },
    "answer": "B",
    "why": "กินปลาน้ำจืดดิบ ท้องเสียเรื้อรังรุนแรง กล้ามเนื้อลีบ และ albumin/K ต่ำมาก เป็นลักษณะจำเพาะของ Capillaria philippinensis\n✗ A: ติดจากการกลืนไข่ในดิน ไม่ได้ติดจากปลาน้ำจืดดิบ\n✓ B: ติดจากปลาน้ำจืดดิบและเกิด autoinfection ได้ ทำให้เกิด protein-losing enteropathy รุนแรง (ไข่รูปถั่วลิสงมี plug สองข้าง)\n✗ C: ติดจากปลาดิบเช่นกัน แต่ก่อโรคในท่อน้ำดี ไม่ทำให้ท้องเสียจน albumin/K ต่ำรุนแรง\n✗ D: ติดจากการกลืนไข่ในดิน และมักทำให้ถ่ายเป็นมูกเลือดหรือ rectal prolapse ในเด็ก\n✗ E: ติดโดยตัวอ่อนไชผ่านผิวหนัง ไม่ใช่จากการกินปลาดิบ",
@@ -254,13 +254,13 @@
   },
   "75.1/16": {
    "box": 1,
-   "stem": "Blunt abdominal trauma มี hematoma และอากาศรั่วเข้า retroperitoneum อวัยวะใดน่าจะบาดเจ็บ",
+   "stem": "Blunt trauma มี hematoma, air leak เข้าไปใน retroperitoneal ถามว่า organ อะไรโดนกระทบ",
    "options": {
     "A": "Stomach",
     "B": "Sigmoid colon",
     "C": "Transverse colon",
     "D": "Jejunum/Ileum",
-    "E": "Duodenum ส่วนที่ 2"
+    "E": "Second part duodenum"
    },
    "answer": "E",
    "why": "Blunt abdominal trauma ที่มีเลือดและลมรั่วเข้า retroperitoneum บ่งชี้การบาดเจ็บของอวัยวะที่อยู่ใน retroperitoneum\n✗ A: อยู่ในช่องท้อง (intraperitoneal) หากทะลุจะพบ free air ใต้กระบังลม\n✗ B: อยู่ในช่องท้องและมี mesentery ไม่ใช่อวัยวะ retroperitoneal\n✗ C: อยู่ในช่องท้องและมี transverse mesocolon\n✗ D: อยู่ในช่องท้องเกือบทั้งหมด หากทะลุจะมี pneumoperitoneum\n✓ E: เป็น secondarily retroperitoneal ที่พาดผ่านกระดูกสันหลัง จึงถูกกระแทกแตกแล้วมีเลือดและลมใน retroperitoneum",
@@ -268,7 +268,7 @@
   },
   "75.1/35": {
    "box": 20,
-   "stem": "เดือนธันวาคม มีการระบาดของอาเจียนและท้องเสียในโรงเรียนมัธยม ไวรัสขนาด 27–48 nm ภายใต้ EM เชื้อใดน่าเป็นมากที่สุด",
+   "stem": "In December, endemic virus causing vomiting and diarrhea in high school. Its size is 27-48nm under EM.",
    "options": {
     "A": "Norovirus",
     "B": "Sapovirus",
@@ -282,11 +282,11 @@
   },
   "75.1/36": {
    "box": 29,
-   "stem": "ผู้ป่วย alcoholic liver disease มี ascites และกล้ามเนื้อลีบ กล้ามเนื้อลีบเกิดจากกลไกใด",
+   "stem": "Alcoholic liver disease muscle wasting มี ascite muscle wasting เกิดจากอะไร",
    "options": {
-    "A": "Gluconeogenesis ลดลง",
-    "B": "ตับเก็บ glycogen ได้น้อยลง",
-    "C": "ตับสังเคราะห์โปรตีนลดลง"
+    "A": "Less gluconeogenesis",
+    "B": "less hepatic glycogen storage",
+    "C": "Less protein synthesis from liver"
    },
    "answer": "B",
    "why": "ตับแข็งเก็บสะสม glycogen ได้น้อยลงมาก ทำให้ร่างกายต้องสลายโปรตีนจากกล้ามเนื้อมาใช้สร้างพลังงานแทน\n✗ A: ในภาวะนี้ gluconeogenesis จะเพิ่มขึ้นเพื่อนำ amino acid มาสร้างน้ำตาล ไม่ได้ลดลง\n✓ B: ตับเก็บ glycogen ได้น้อยจึงเข้าสู่ภาวะ accelerated starvation เร็ว ต้องสลายกล้ามเนื้อเอา amino acid มาทำ gluconeogenesis\n✗ C: อธิบายภาวะ hypoalbuminemia และ ascites ได้ แต่ไม่ได้เป็นกลไกหลักที่ทำให้กล้ามเนื้อสลายลีบ",
@@ -295,12 +295,12 @@
   },
   "75.1/41": {
    "box": 30,
-   "stem": "ภาวะที่ smooth ER ทำงานผิดปกติจะกระทบอวัยวะ/เซลล์ใดมากที่สุด",
+   "stem": "A Condition with sER dysfunction most likely affect which organ?",
    "options": {
-    "A": "Neuron",
-    "B": "Hepatocyte",
+    "A": "neuron",
+    "B": "Hepatocytes",
     "C": "Parafollicular cell",
-    "E": "Intestinal goblet cell"
+    "E": "intestinal goblet cell"
    },
    "answer": "B",
    "why": "เซลล์ที่มี smooth ER มากที่สุดและต้องพึ่งพาในการกำจัดสารพิษ สังเคราะห์ไขมัน และสลาย glycogen คือ hepatocyte\n✗ A: มี rough ER (Nissl body) เด่นมากเพื่อสังเคราะห์โปรตีนและสารสื่อประสาท\n✓ B: มี smooth ER จำนวนมากสำหรับ CYP450, สร้างไขมัน และเอนไซม์ glucose-6-phosphatase\n✗ C: เป็นเซลล์ต่อมไร้ท่อที่สร้างเปปไทด์ฮอร์โมน calcitonin จึงเด่นที่ rough ER\n✗ E: สร้างและหลั่ง mucin จึงเด่นที่ rough ER และ Golgi apparatus",
@@ -309,13 +309,13 @@
   },
   "75.1/45": {
    "box": 1,
-   "stem": "มี hematoma บริเวณ retroperitoneum หลังบาดเจ็บ อวัยวะใดน่าจะบาดเจ็บมากที่สุด",
+   "stem": "Hematoma @retroperitoneal region which organ most likely injured?",
    "options": {
     "A": "Stomach",
     "B": "2nd part of duodenum",
     "C": "Transverse colon",
     "D": "Sigmoid colon",
-    "E": "Ileum และ/หรือ jejunum"
+    "E": "Ileum and/or jejunum"
    },
    "answer": "B",
    "why": "การเกิด retroperitoneal hematoma หลังอุบัติเหตุกระแทกหน้าท้องเกิดจากอวัยวะที่วางตัวในช่อง retroperitoneum\n✗ A: เป็นอวัยวะ intraperitoneal จึงมักทำให้เกิดเลือดในช่องท้อง\n✓ B: อยู่ตำแหน่ง secondarily retroperitoneal และพาดหน้ากระดูกสันหลัง จึงบาดเจ็บแล้วเกิด retroperitoneal hematoma\n✗ C: เป็นอวัยวะ intraperitoneal ที่มี mesentery\n✗ D: เป็นอวัยวะ intraperitoneal ที่มี sigmoid mesocolon\n✗ E: เป็นอวัยวะ intraperitoneal ทั้งหมด",
@@ -323,13 +323,13 @@
   },
   "75.1/47": {
    "box": 12,
-   "stem": "แผลที่ antrum ตรวจ urease positive (H. pylori) สัมพันธ์กับเนื้องอกชนิดใด",
+   "stem": "Ulcerated lesion @antrum urease positive associated กับ neoplasm ไหน?",
    "options": {
     "A": "Adenocarcinoma",
     "B": "Leiomyosarcoma",
     "C": "Squamous cell carcinoma",
-    "D": "Neuroendocrine tumor",
-    "E": "GIST"
+    "D": "Neuroendocrine",
+    "E": "Gastrointestinal stromal tumor"
    },
    "answer": "A",
    "why": "การติดเชื้อ H. pylori เรื้อรังที่กระเพาะอาหารกระตุ้นลำดับการเปลี่ยนแปลงจนเกิดมะเร็งชนิด adenocarcinoma\n✓ A: กระตุ้นให้เกิด chronic gastritis, atrophy, intestinal metaplasia และ dysplasia จนกลายเป็น intestinal-type adenocarcinoma\n✗ B: เป็นมะเร็งกล้ามเนื้อเรียบ ไม่มีความสัมพันธ์กับ H. pylori\n✗ C: เป็นมะเร็งหลอดอาหาร ไม่ใช่ผลจากการติดเชื้อ H. pylori ที่กระเพาะ\n✗ D: มักสัมพันธ์กับภาวะ hypergastrinemia เรื้อรังจาก autoimmune gastritis มากกว่า\n✗ E: เกิดจากการกลายพันธุ์ของยีน KIT หรือ PDGFRA ไม่ได้เกิดจาก H. pylori",
@@ -338,12 +338,12 @@
   },
   "75.1/51": {
    "box": 19,
-   "stem": "เพาะเชื้ออุจจาระบน SS agar ได้ colony ที่มี black center (H2S+) ข้อใดถูกเกี่ยวกับเชื้อนี้",
+   "stem": "เพาะเชื้อบน SS agar ได้ colony มี black center ข้อใดถูก?",
    "options": {
-    "A": "ระยะฟักตัว < 6 ชั่วโมง",
-    "B": "กระตุ้นการเรียก neutrophil ผ่าน IL-8",
-    "C": "ติดจากการกินอาหารทะเลเป็นหลัก",
-    "D": "ติดต่อเฉพาะจากคนสู่คน"
+    "A": "incubation period < 6 hours",
+    "B": "recruit neutrophil by IL-8",
+    "C": "ติดเชื้อจากการกิน seafood",
+    "D": "only human-to-human transmission"
    },
    "answer": "B",
    "why": "Colony สีดำตรงกลางบน SS agar (H2S+) คือ Salmonella ซึ่งรุกล้ำเยื่อบุลำไส้และกระตุ้นการอักเสบแบบนิวโทรฟิลเด่น\n✗ A: ระยะฟักตัวสั้นกว่า 6 ชม. เป็นลักษณะของ preformed toxin เช่น S. aureus หรือ B. cereus\n✓ B: เชื้อรุกล้ำเยื่อบุผ่าน M cell แล้วกระตุ้นการหลั่ง IL-8 เพื่อดึงดูด neutrophil ทำให้เกิด inflammatory diarrhea\n✗ C: การติดเชื้อจากอาหารทะเลเป็นลักษณะเด่นของ Vibrio parahaemolyticus\n✗ D: Non-typhoidal Salmonella มีสัตว์ปีกและไข่เป็นแหล่งรังโรค ไม่ได้ติดจากคนสู่คนเท่านั้น",
@@ -351,7 +351,7 @@
   },
   "75.1/55": {
    "box": 7,
-   "stem": "ทารกอายุ 2 วัน มีขี้เทา (meconium) ปนออกมาในปัสสาวะ การพัฒนาของโครงสร้างใดผิดปกติ",
+   "stem": "เด็กอายุ 2 วัน มี meconium in urine ถามว่าพัฒนาโครงสร้างใดผิดปกติ",
    "options": {
     "A": "Ureteric bud",
     "B": "Urogenital diaphragm",
@@ -363,7 +363,7 @@
   },
   "75.1/56": {
    "box": 30,
-   "stem": "ผู้ป่วย aldolase B mutation ต้องเลี่ยงอาหารที่มี fructose ควรเลี่ยงสารใดเพิ่มเติมด้วย",
+   "stem": "Patients with aldolase B mutation are required to avoid certain food and product that contain fructose. Which of the following should also be avoided?",
    "options": {
     "A": "Lactose",
     "B": "Sorbitol",
@@ -377,7 +377,7 @@
   },
   "75.1/61": {
    "box": 14,
-   "stem": "หญิง 60 ปี ไม่สบายท้อง ได้ metoclopramide ความเสี่ยงที่สำคัญที่สุดคืออะไร",
+   "stem": "60-year-old women GI discomfort were prescribed with metoclopramide. What is the most potential risk?",
    "options": {
     "A": "Edema",
     "B": "Bloating",
@@ -391,11 +391,11 @@
   },
   "75.1/75": {
    "box": 19,
-   "stem": "ชาย 40 ปี ไข้ 3 สัปดาห์ hepatosplenomegaly Widal titer > 1:1280 pathogenesis ของเชื้อคืออะไร",
+   "stem": "ผู้ชาย 40 ปีเป็นไข้มา 3 สัปดาห์, hepatosplenomegaly, widal titer > 1280 ข้อใดเป็น pathogenesis?",
    "options": {
-    "A": "Tissue invasion โดย endoflagella",
-    "B": "ติดเชื้อที่ endothelial cell ของหลอดเลือด",
-    "C": "ติดต่อผ่าน vector",
+    "A": "Tissue invasion by endoflagella",
+    "B": "Endothelial cell infection",
+    "C": "Vector borne transmission",
     "D": "อยู่รอดและแบ่งตัวใน macrophage"
    },
    "answer": "D",
@@ -406,10 +406,10 @@
   },
   "75.1/77": {
    "box": 11,
-   "stem": "ภูมิคุ้มกันของลำไส้เล็กที่อาศัยการ transcytosis นำ antigen ข้ามเยื่อบุ อาศัยเซลล์หรือโครงสร้างใด",
+   "stem": "Small intestine immunity โดย trancytosis",
    "options": {
     "A": "Paneth cell",
-    "B": "M cell ของ Peyer patch",
+    "B": "M cell Peyers patch",
     "C": "IgA",
     "D": "Tight junction"
    },
@@ -420,10 +420,10 @@
   },
   "75.1/79": {
    "box": 9,
-   "stem": "ชาย 50 ปี ปวด epigastrium มี steatorrhea พบ gastrin-secreting tumor steatorrhea เกิดจากอะไร",
+   "stem": "คนไข้ชาย 50 ปี epigastric pain, steatorrhea ตรวจ upper GI เจอ gastrin tumor (ไม่แน่ใจว่ามันเขียนว่าไร) ถามว่า steatorrhea เกิดได้ไง",
    "options": {
-    "A": "ท่อน้ำดีอุดตัน",
-    "B": "กรดจำนวนมากทำให้ pancreatic lipase หมดฤทธิ์"
+    "A": "Obstruction of bile duct",
+    "B": "Inactivation of pancreatic lipase"
    },
    "answer": "B",
    "why": "ใน Zollinger-Ellison syndrome กรดที่หลั่งออกมามากเกินไปทำให้สภาพใน duodenum เป็นกรดจัดจนย่อยไขมันไม่ได้\n✗ A: Gastrinoma ไม่ได้ทำให้เกิดการอุดตันของท่อน้ำดีโดยตรง\n✓ B: pH ที่ต่ำมากใน duodenum ทำให้ pancreatic lipase เสื่อมสภาพและ bile salt ตกตะกอน จึงย่อยและดูดซึมไขมันไม่ได้",
@@ -431,7 +431,7 @@
   },
   "75.1/82": {
    "box": 7,
-   "stem": "ทารกชายอายุ 5 วัน ท้องอืด ถ่ายไม่ออก ภาวะนี้อธิบายได้ด้วย neuron migrate ไม่สมบูรณ์ คือภาวะใด",
+   "stem": "5-day-old boy: abdominal distention, constipation. Condition อธิบาย ~ neuron migrate ไม่สมบูรณ์",
    "options": {
     "A": "Colonic aganglionosis",
     "B": "Omphalocele",
@@ -445,12 +445,12 @@
   },
   "75.1/90": {
    "box": 19,
-   "stem": "ชาย 40 ปี ไข้ 3 สัปดาห์ BT 39 ชีพจรช้าเทียบกับไข้ (PR 60) hepatosplenomegaly Widal > 1:1280 pathogenesis ของเชื้อคืออะไร",
+   "stem": "40-yeal-old male fever 3 weeks, BT 39, BP110/70, PR60, RR20, hepatosplenomegaly. Widal test show titers more than 1,280. What is the pathogenesis of causative organisms?",
    "options": {
-    "A": "Vector-borne disease",
-    "B": "Tissue invasion โดย endoflagella",
-    "C": "ติดเชื้อที่ vascular endothelial cell",
-    "D": "อยู่รอดใน macrophage",
+    "A": "Vector borne disease",
+    "B": "Tissue invasion by endoflagella",
+    "C": "Vascular endothelial cell infection",
+    "D": "Persistence in macrophage",
     "E": "อยู่ใน renal proximal tubule"
    },
    "answer": "D",
@@ -459,7 +459,7 @@
   },
   "75.1/93": {
    "box": 11,
-   "stem": "คนหนึ่งได้วัคซีนโปลิโอชนิดฉีด (IPV) อีกคนได้ชนิดกิน (OPV) 1 เดือนต่อมา ระดับ antibody ใดจะต่างกันมากที่สุด",
+   "stem": "Two patients are vaccinated against poliomyelitis. One patient receives an intramuscular inactivated vaccine and the other receives a lived attenuated oral vaccine. One month after vaccination, levels of which of the following poliovirus antibodies will differ the most between this 2 patients?",
    "options": {
     "A": "CSF IgG",
     "B": "Duodenal luminal IgA",
@@ -473,13 +473,13 @@
   },
   "75.1/95": {
    "box": 24,
-   "stem": "ให้รูปจากการตรวจอุจจาระ ถามยาที่เหมาะสมเพื่อกำจัดปรสิตทั้งหมดในร่างกาย",
+   "stem": "stool exam เจออันนี้ what is the appropriate drug to eradicate all parasite in the body?",
    "options": {
     "A": "Albendazole",
     "B": "Metronidazole",
     "C": "Praziquantel",
-    "D": "Albendazole + Metronidazole",
-    "E": "Praziquantel + Metronidazole"
+    "D": "Albendazole and Metronidazole",
+    "E": "Praziquantel and Metronidazole"
    },
    "answer": "D",
    "why": "โจทย์ต้องการกำจัดปรสิตทั้งหมดในร่างกายจากการติดเชื้อผสมระหว่างโปรโตซัวกับพยาธิตัวกลม จึงต้องใช้ยาสองกลุ่มร่วมกัน\n✗ A: ออกฤทธิ์ดีต่อพยาธิตัวกลม (nematode) แต่ไม่สามารถกำจัดโปรโตซัวบางชนิดได้ครบ\n✗ B: ออกฤทธิ์ต่อโปรโตซัวในลำไส้ เช่น Entamoeba หรือ Giardia แต่ไม่ได้ผลกับพยาธิตัวกลม\n✗ C: ใช้รักษาพยาธิใบไม้และพยาธิตัวตืดเป็นหลัก ไม่ครอบคลุมพยาธิตัวกลมและโปรโตซัว\n✓ D: ครอบคลุมทั้งพยาธิตัวกลม (albendazole) และโปรโตซัวในลำไส้ (metronidazole) พร้อมกัน\n✗ E: เหมาะกับการติดเชื้อผสมระหว่างพยาธิใบไม้/ตัวตืดกับโปรโตซัว",
@@ -489,7 +489,7 @@
   },
   "75.1/100": {
    "box": 14,
-   "stem": "Side effect สำคัญของ metoclopramide คืออะไร",
+   "stem": "SE ของ metoclopramide",
    "options": {
     "A": "Bloating",
     "B": "Tardive dyskinesia",
@@ -502,12 +502,12 @@
   },
   "75.2/2": {
    "box": 2,
-   "stem": "ผู้ป่วยปวดท้อง barium study พบแผลที่ผนังด้านหลังของ duodenal cap ถ้าแผลทะลุจะกัดหลอดเลือดใด",
+   "stem": "คนไข้ abdominal pain barium study เจอ ulcerที่ posterior wall of duodenal cap ulcer perforate จะโดน vssไหน",
    "options": {
-    "A": "Right gastric artery",
-    "B": "Gastroduodenal artery",
-    "C": "Proper hepatic artery",
-    "D": "Hepatic portal vein",
+    "A": "right gastric artery",
+    "B": "gastroduodenal artery",
+    "C": "proper hepatic artery",
+    "D": "hepatic portal vein",
     "E": "SMA"
    },
    "answer": "B",
@@ -516,11 +516,11 @@
   },
   "75.2/7": {
    "box": 7,
-   "stem": "ทารก 2 วันถ่ายขี้เทาออกมาทางปัสสาวะ ความผิดปกติเกิดที่โครงสร้างใด",
+   "stem": "2-day old baby passes meconium in urine. Defect in which structure?",
    "options": {
     "A": "Urogenital diaphragm",
     "B": "Urorectal septum",
-    "C": "Cloacal membrane"
+    "C": "cloacal membrane"
    },
    "answer": "B",
    "why": "ทารกถ่ายขี้เทาปนออกทางปัสสาวะเกิดจากมีทางเชื่อมระหว่างลำไส้ตรงกับทางเดินปัสสาวะ เพราะ cloaca แบ่งไม่สมบูรณ์\n✗ A: เป็นกล้ามเนื้อพื้นเชิงกราน ไม่ได้ทำหน้าที่แบ่งแยกท่อลำไส้กับทางเดินปัสสาวะ\n✓ B: แบ่ง cloaca ไม่สมบูรณ์ทำให้เกิด rectourethral หรือ rectovesical fistula ขี้เทาจึงไหลปนออกมาในปัสสาวะ\n✗ C: หากไม่สลายจะทำให้เกิด imperforate anus แต่ไม่ได้สร้างทางเชื่อมเข้าสู่ทางเดินปัสสาวะ",
@@ -528,9 +528,9 @@
   },
   "75.2/9": {
    "box": 14,
-   "stem": "ยาแก้คลื่นไส้อาเจียนหลังได้ยาเคมีบำบัดคือยาใด",
+   "stem": "ยาลดอาการ N/V after receiving Chemotherapy",
    "options": {
-    "A": "Ondansetron",
+    "A": "Odansetron",
     "B": "Domperidone"
    },
    "answer": "A",
@@ -539,7 +539,7 @@
   },
   "75.2/14": {
    "box": 8,
-   "stem": "การคลายตัวของ LES และ fundus (receptive relaxation) ถูกกระตุ้นด้วยสารใด",
+   "stem": "LES and fundus relaxation stimulated by which hormone?",
    "options": {
     "A": "Motilin",
     "B": "Gastrin",
@@ -551,7 +551,7 @@
   },
   "75.2/20": {
    "box": 30,
-   "stem": "ผู้ป่วย aldolase B mutation ต้องหลีกเลี่ยงอาหารที่มี fructose และสารใดต่อไปนี้",
+   "stem": "Patient with aldolase B mutation have to avoid certain food that contains fructose. Which of the following should be avoided?",
    "options": {
     "A": "Lactose",
     "B": "Sorbitol",
@@ -565,13 +565,13 @@
   },
   "75.2/22": {
    "box": 28,
-   "stem": "ผล HBsAg negative, anti-HBs positive, anti-HBc positive หมายถึงอะไร",
+   "stem": "HBV Ag neg, AntiHBs pos, AntiHBc pos indicate what?",
    "options": {
-    "A": "เคยติดเชื้อ HBV ตามธรรมชาติและหายแล้ว (มีภูมิ)",
-    "B": "มีภูมิจากการฉีดวัคซีน",
-    "C": "ไม่มีภูมิคุ้มกัน",
-    "D": "ได้ภูมิบางส่วน",
-    "E": "ฉีดวัคซีนไม่ครบ"
+    "A": "Past HBV infection due to natural infection",
+    "B": "Past infection from vaccination",
+    "C": "not have immunization against",
+    "D": "partial immunization",
+    "E": "incomplete"
    },
    "answer": "A",
    "why": "การตรวจพบ anti-HBs ร่วมกับ anti-HBc โดยที่ HBsAg เป็นลบ บ่งชี้ว่าเคยติดเชื้อไวรัสตับอักเสบบีจริงและหายขาดจนมีภูมิคุ้มกันแล้ว\n✓ A: anti-HBc เกิดเฉพาะจากการติดเชื้อตามธรรมชาติ ส่วน anti-HBs บอกว่ามีภูมิและ HBsAg ลบยืนยันว่าหายแล้ว\n✗ B: การฉีดวัคซีนจะตรวจพบเฉพาะ anti-HBs บวกเพียงตัวเดียว โดย anti-HBc เป็นลบ\n✗ C: หากไม่มีภูมิคุ้มกันและไม่เคยติดเชื้อ ผลทั้ง HBsAg, anti-HBs และ anti-HBc จะเป็นลบทั้งหมด\n✗ D: รูปแบบนี้แสดงถึงภูมิคุ้มกันสมบูรณ์จากการหายป่วย ไม่ใช่ภูมิบางส่วน\n✗ E: การฉีดวัคซีนไม่ครบจะไม่ทำให้เกิด anti-HBc บวก",
@@ -579,12 +579,12 @@
   },
   "75.2/25": {
    "box": 29,
-   "stem": "น้ำในช่องท้อง/ช่องเยื่อหุ้มเป็น transudate และ amylase ปกติ สาเหตุน่าจะเป็นอะไร",
+   "stem": "Transudate, normal amylase เกิดจากอะไร",
    "options": {
-    "A": "Malignancy",
-    "B": "Congestive heart failure",
-    "C": "Acute pancreatitis",
-    "D": "Bacterial infection"
+    "A": "malignant",
+    "B": "congestive heart failure",
+    "C": "acute pancreatitis",
+    "D": "bacterial infection?"
    },
    "answer": "B",
    "why": "น้ำในช่องท้องหรือช่องเยื่อหุ้มที่เป็น transudate ร่วมกับ amylase ปกติเกิดจากแรงดัน hydrostatic เพิ่มหรือ oncotic ลดลง\n✗ A: ทำให้เกิด exudate ที่มีโปรตีนและ LDH สูงจากการอักเสบและหลอดเลือดรั่ว\n✓ B: ทำให้ความดันหลอดเลือดดำ (hydrostatic pressure) สูงขึ้นจนน้ำซึมออกเป็น transudate\n✗ C: ทำให้เกิด exudate ที่มีระดับ amylase สูงมาก\n✗ D: การติดเชื้อแบคทีเรียกระตุ้นการอักเสบจนได้น้ำแบบ exudate",
@@ -592,7 +592,7 @@
   },
   "75.2/27": {
    "box": 10,
-   "stem": "หลังทำ vagotomy การบีบไล่อาหารแข็งออกจากกระเพาะช้าลง ข้อใดถูกต้องเกี่ยวกับ gastric emptying",
+   "stem": "Vagotomy delayed solid gastric emptying. What is true about gastric emptying time?",
    "options": {
     "A": "อาหารแข็งออกช้า แต่ของเหลวออกเร็วขึ้น",
     "B": "ทั้งอาหารแข็งและของเหลวออกช้าลง",
@@ -608,13 +608,13 @@
   },
   "75.2/38": {
    "box": 3,
-   "stem": "ผู้ป่วยอุบัติเหตุ hypovolemic shock ซี่โครงซ้ายที่ 9–10 หัก มีเลือดออกในช่องท้อง อวัยวะใดบาดเจ็บ",
+   "stem": "เกิด accident hypovolemic shock มี rib 9,10 หักด้านซ้าย intrabdominal bleeding injury อวัยวะใด",
    "options": {
-    "A": "Liver",
-    "B": "Ileum",
-    "C": "Spleen",
-    "D": "Pancreas",
-    "E": "Left kidney"
+    "A": "liver",
+    "B": "ilium",
+    "C": "spleen",
+    "D": "pancreas",
+    "E": "left kidney"
    },
    "answer": "C",
    "why": "ซี่โครงซ้ายที่ 9–10 หักร่วมกับภาวะช็อกและเลือดออกในช่องท้องเป็นภาพจำเพาะของการบาดเจ็บที่ม้าม\n✗ A: อยู่ที่ช่องท้องด้านขวาบนใต้ซี่โครงขวา\n✗ B: เป็นอวัยวะกลวง หากบาดเจ็บมักทะลุเกิดลมในช่องท้องมากกว่าเสียเลือดรุนแรงจนช็อกทันที\n✓ C: วางตัวใต้ซี่โครงซ้ายที่ 9–11 และมีเลือดมาเลี้ยงมาก เป็นอวัยวะในช่องท้องที่แตกบ่อยที่สุดจาก blunt trauma\n✗ D: อยู่ใน retroperitoneum เลือดที่ออกจึงมักขังในช่อง retroperitoneum\n✗ E: อยู่ใน retroperitoneum เช่นกัน เลือดออกจึงไม่เด่นในช่องท้อง (intraperitoneal)",
@@ -622,7 +622,7 @@
   },
   "75.2/57": {
    "box": 22,
-   "stem": "ชาย 60 ปี ตรวจ stool occult blood (sensitivity 80%, specificity 90%) ได้ผลบวก ความชุกมะเร็งลำไส้ใหญ่ในชายไทยวัยนี้ 10% โอกาสที่เขาจะเป็นมะเร็งจริงคือเท่าใด",
+   "stem": "ผช 60 stool occult test เป็น test colon cancer มี sensitivity 80% specificity 90% prevalence ของ colon cencer ในคนอายุ 60 ของไทยคือ 10% ถามโอกาสเป็น colon cancer ของชายคนนี้",
    "options": {
     "A": "0.2",
     "B": "0.08",
@@ -638,12 +638,12 @@
   },
   "75.2/73": {
    "box": 27,
-   "stem": "ADR ที่รุนแรงและพบได้บ่อยของ valproate คืออะไร",
+   "stem": "What is the most common severe adverse drug reaction of valproate?",
    "options": {
     "A": "Liver toxicity",
     "B": "Renal toxicity",
     "C": "Coma",
-    "D": "ชักรุนแรงขึ้น",
+    "D": "More severe seizure",
     "E": "SJS"
    },
    "answer": "A",
@@ -653,13 +653,13 @@
   },
   "75.2/108": {
    "box": 29,
-   "stem": "ชาย 60 ปี advanced cirrhosis มี hypoalbuminemia จะกระทบกระบวนการใดมากที่สุด",
+   "stem": "60 ปี advanced cirrhosis lab test พบ hypoalbuminemia อะไรจะได้รับผลกระทบมากสุด",
    "options": {
-    "A": "Tubular secretion ของ basic drug",
-    "B": "Tubular secretion ของ acidic drug",
-    "C": "Glomerular filtration ของ basic drug",
-    "D": "Glomerular filtration ของ acidic drug",
-    "E": "Tubular reabsorption ของ basic drug"
+    "A": "Tubular secretion of basic drug",
+    "B": "Tubular secretion of acidic drug",
+    "C": "Glomerular filtration of basic drug",
+    "D": "Glomerular filtration of acidic drug",
+    "E": "Tubular reabsorption of basic drug"
    },
    "answer": "D",
    "why": "Albumin จับยาที่เป็นกรดเป็นหลัก เมื่อระดับ albumin ต่ำลง สัดส่วนยาอิสระ (free fraction) ที่กรองผ่านไตได้จะเพิ่มขึ้นมาก\n✗ A: ยาที่เป็นเบสจับกับ alpha-1 acid glycoprotein เป็นหลัก และ tubular secretion ดึงยาจากโปรตีนได้\n✗ B: Tubular secretion ใช้ transporter ดึงยาที่จับโปรตีนออกได้ จึงได้รับผลกระทบจาก albumin ต่ำน้อยกว่า\n✗ C: ยาที่เป็นเบสจับกับ alpha-1 acid glycoprotein ไม่ใช่ albumin เป็นหลัก\n✓ D: ยาที่เป็นกรดจับกับ albumin เป็นหลัก เมื่อ albumin ต่ำ free fraction จะเพิ่มและถูกกรองผ่าน glomerulus มากขึ้น\n✗ E: ยาที่เป็นเบสไม่ค่อยพึ่งพา albumin และการดูดกลับที่ท่อไตขึ้นกับ pH และความละลายไขมัน",
@@ -668,11 +668,11 @@
   },
   "75.2/116": {
    "box": 25,
-   "stem": "ผู้ป่วยตัวเหลืองแบบ indirect bilirubin สูง (คิดถึง intravascular hemolysis) ผลเลือดข้อใดจะไม่พบ",
+   "stem": "Jaundice indirect bilirubin สูง (น่าจะ intravascular hemolysis) ตรวจเลือดจะไม่พบอะไร",
    "options": {
-    "A": "LDH เพิ่มขึ้น",
-    "B": "Haptoglobin เพิ่มขึ้น",
-    "C": "Reticulocyte เพิ่มขึ้น"
+    "A": "increased LDH",
+    "B": "increased haptoglobin",
+    "C": "Increased reticulocyte"
    },
    "answer": "B",
    "why": "ภาวะ intravascular hemolysis ทำให้ฮีโมโกลบินอิสระถูกปล่อยออกมาจับกับ haptoglobin จนระดับในเลือดลดต่ำลง\n✗ A: พบเพิ่มขึ้นจริงเพราะเม็ดเลือดแดงที่แตกจะปล่อยเอนไซม์ LDH ออกสู่กระแสเลือด\n✓ B: ในภาวะเม็ดเลือดแดงแตกในหลอดเลือด haptoglobin จะจับกับ free hemoglobin แล้วถูกกำจัด ทำให้ระดับลดลง ไม่ใช่เพิ่มขึ้น\n✗ C: พบเพิ่มขึ้นจริงจากการที่ไขกระดูกเร่งสร้างเม็ดเลือดแดงใหม่มาชดเชย",
@@ -680,10 +680,10 @@
   },
   "75.2/130": {
    "box": 18,
-   "stem": "ทารกอ่อนแรงมาก ประวัติได้กินน้ำผึ้ง อาการเกิดจากอะไร",
+   "stem": "Infant with marked muscle weakness. Fed with honey what is the most likely responsible for the symptoms?",
    "options": {
-    "A": "Spore ที่กินเข้าไปงอกในลำไส้และสร้าง toxin",
-    "B": "Exotoxin A",
+    "A": "Toxin from spores",
+    "B": "Exotoxin A(?)",
     "C": "Preformed toxin ที่อยู่ในน้ำผึ้ง"
    },
    "answer": "A",
@@ -694,7 +694,7 @@
   },
   "76/8": {
    "box": 23,
-   "stem": "เด็กมีถ่ายเหลวร่วมกับ steatorrhea ตรวจอุจจาระพบเชื้อเคลื่อนที่แบบ falling leaf ถามว่าคนติดโรคจากการกลืนเชื้อระยะใด",
+   "stem": "A kid comes with steatorrhea and diarrhea. Stool examination shows falling leaf organisms. The disease is caused by ingestion of which stage of the pathogen?",
    "options": {
     "A": "Trophozoite",
     "B": "Mature cyst",
@@ -708,7 +708,7 @@
   },
   "76/21": {
    "box": 14,
-   "stem": "ถามกลไกการออกฤทธิ์ของ ondansetron",
+   "stem": "What is the mechanism of ondansetron?",
    "options": {
     "A": "Histamine receptor antagonist",
     "B": "Dopamine receptor antagonist",
@@ -722,7 +722,7 @@
   },
   "76/40": {
    "box": 14,
-   "stem": "ยาป้องกันคลื่นไส้อาเจียนในผู้ป่วยที่ได้รับเคมีบำบัดออกฤทธิ์ด้วยกลไกใด",
+   "stem": "What is the mechanism of action of nausea/vomiting prophylactic drugs in chemotherapy patients?",
    "options": {
     "A": "5-HT2 agonist",
     "B": "5-HT2 antagonist",
@@ -736,7 +736,7 @@
   },
   "76/42": {
    "box": 31,
-   "stem": "ผู้ป่วยเป็น liver abscess ซ้ำหลายครั้งจากแบคทีเรีย catalase positive ถาม primary immunodeficiency ที่น่าจะเป็น",
+   "stem": "A patient has recurrent liver abscesses with catalase positive bacteria. What is the most likely primary immunodeficiency disorder of this patient?",
    "options": {
     "A": "IgA deficiency",
     "B": "X-linked agammaglobulinemia",
@@ -751,7 +751,7 @@
   },
   "76/66": {
    "box": 29,
-   "stem": "ถามค่าที่ใช้แยก DIC ออกจาก coagulopathy จากตับแข็งที่มีเกล็ดเลือดต่ำ",
+   "stem": "Which of the following is used to differentiate between disseminated intravascular coagulation and cirrhosis coagulopathy with thrombocytopenia?",
    "options": {
     "A": "Fibrinogen",
     "B": "Hepcidin",
@@ -765,7 +765,7 @@
   },
   "76/74": {
    "box": 13,
-   "stem": "ยาใดรักษา peptic ulcer ได้ได้ผลดีที่สุด",
+   "stem": "Which of the following is the most effective drug to treat peptic ulcer?",
    "options": {
     "A": "Pantoprazole",
     "B": "Cimetidine",
@@ -779,7 +779,7 @@
   },
   "76/80": {
    "box": 13,
-   "stem": "ผู้ชายกิน NSAID ต้องป้องกันแผลกระเพาะจึงกิน omeprazole มานาน เสี่ยงขาดวิตามินใด",
+   "stem": "A man has a peptic ulcer prophylaxis because he needs to take NSAIDS. He has been taking omeprazole for a long time. Which vitamin deficiency might he have?",
    "options": {
     "A": "Vitamin A",
     "B": "Vitamin B1",
@@ -793,7 +793,7 @@
   },
   "76/83": {
    "box": 15,
-   "stem": "ผู้ป่วยดื่มเหล้าเรื้อรัง ปวดท้องร้าวไปหลัง amylase และ lipase สูง พยาธิสภาพที่คาดว่าจะพบ",
+   "stem": "A patient suffers from abdominal pain radiating to the back. He has a history of chronic alcohol intake. He also has rising levels of amylase and lipase. What is the most likely pathological finding?",
    "options": {
     "A": "Necrosis of pancreatic acini and fat",
     "B": "Fibrosis and chronic inflammation",
@@ -807,7 +807,7 @@
   },
   "76/97": {
    "box": 18,
-   "stem": "ผู้ป่วยกล้ามเนื้ออ่อนแรงหลังกินหน่อไม้ปี๊บ (บรรจุกระป๋อง) ถามสารพิษที่เป็นสาเหตุ",
+   "stem": "A patient develops muscle weakness after eating canned bamboo. What is the most likely causative toxin?",
    "options": {
     "A": "Botulinum toxin",
     "B": "Tetanus toxin",
@@ -821,7 +821,7 @@
   },
   "76/100": {
    "box": 13,
-   "stem": "ผู้ป่วยต้องใช้ aspirin ต่อเนื่อง ยาใดเหมาะเป็นยาป้องกัน peptic ulcer",
+   "stem": "A patient is using aspirin. What is the drug of choice for peptic ulcer prophylaxis?",
    "options": {
     "A": "Cimetidine",
     "B": "Antacid",
@@ -836,7 +836,7 @@
   },
   "76/107": {
    "box": 28,
-   "stem": "ไวรัสตับอักเสบชนิดใดมีการตรวจ antibody ต่อหลายส่วนของตัวไวรัส (หลาย antigen)",
+   "stem": "For a type of viral hepatitis, there are many lab investigations available to detect antibodies to each part of the virus. What is the virus?",
    "options": {
     "A": "HAV",
     "B": "HBV",
@@ -850,11 +850,11 @@
   },
   "76/111": {
    "box": 18,
-   "stem": "ผู้ป่วยถ่ายเหลวเป็นน้ำประมาณ 10 ชั่วโมงหลังกินสลัด สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "A patient has watery diarrhea 10 hours after eating salad. What is the most likely cause?",
    "options": {
     "A": "ETEC",
-    "B": "Heat-stable toxin ของ S. aureus",
-    "C": "Heat-labile toxin ของ B. cereus",
+    "B": "heat-stable Staphylococcus aureus",
+    "C": "heat-labile Bacillus cereus",
     "D": "Shiga toxin",
     "E": "Vibrio cholerae"
    },
@@ -865,7 +865,7 @@
   },
   "76/122": {
    "box": 18,
-   "stem": "ผู้ป่วยอาหารเป็นพิษหลังกินซุปข้าวโพด (แป้งข้าวโพดหมัก) สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "A patient has food poisoning from corn soup. What is the most likely cause?",
    "options": {
     "A": "Tetanus toxin",
     "B": "Cholera toxin",
@@ -879,7 +879,7 @@
   },
   "76/132": {
    "box": 20,
-   "stem": "ทารกอายุ 1 ปี ถ่ายเหลว อาเจียน ขาดน้ำรุนแรง ตรวจอุจจาระ pH < 5 และ reducing substance 2+ เชื้อไวรัสที่น่าจะเป็นที่สุด",
+   "stem": "A 1-year-old infant suffers from diarrhea, vomiting, and severe dehydration. Stool analysis reveals pH<5 and reducing agent 2+. Which virus is the most likely cause?",
    "options": {
     "A": "Rotavirus",
     "B": "Norovirus",
@@ -893,7 +893,7 @@
   },
   "76/143": {
    "box": 23,
-   "stem": "ผู้ป่วยติดเชื้อ Giardia lamblia ซ้ำหลายครั้ง ควรตรวจอะไรเพิ่ม",
+   "stem": "A patient has recurrent infections of Giardia lamblia. What is the proper investigation?",
    "options": {
     "A": "Anti-HIV",
     "B": "Small bowel series",
@@ -907,7 +907,7 @@
   },
   "76/158": {
    "box": 19,
-   "stem": "ถาม pathogenesis ของ antibiotic-associated colitis",
+   "stem": "What is the pathogenesis of antibiotic-associated colitis?",
    "options": {
     "A": "Mucosal epithelium apoptosis",
     "B": "Attaching and effacement",
@@ -923,7 +923,7 @@
   },
   "76/170": {
    "box": 30,
-   "stem": "ผู้ป่วย fatty liver ปฏิเสธการดื่มสุรา ถ้าไม่รักษาจะเกิดอะไรตามมา",
+   "stem": "A patient with fatty liver comes to visit a physician. He denies a history of alcohol consumption. If left untreated, which of the following would happen in this patient?",
    "options": {
     "A": "Hypercholesterolemia",
     "B": "Cirrhosis",
@@ -935,7 +935,7 @@
   },
   "76/174": {
    "box": 7,
-   "stem": "ผู้ป่วยมีเยื่อบุลำไส้อยู่ที่สะดือ ถามว่ามีต้นกำเนิดจากโครงสร้างตัวอ่อนใด",
+   "stem": "A patient has intestinal mucosa at the umbilicus. What is its embryonic origin?",
    "options": {
     "A": "Urachus",
     "B": "Umbilical cord",
@@ -947,7 +947,7 @@
   },
   "76/188": {
    "box": 1,
-   "stem": "หลังตัด polyp ลำไส้ใหญ่ทางกล้อง พบลมใน pararenal fat ถามว่าส่วนใดทะลุ",
+   "stem": "Colonic polypectomy complication. Has air bubbles in pararenal fat. From which structure?",
    "options": {
     "A": "Appendix",
     "B": "Ascending colon",
@@ -961,10 +961,10 @@
   },
   "76/209": {
    "box": 10,
-   "stem": "ถามหน้าที่ของ migrating motor complex (MMC)",
+   "stem": "What is the purpose of migrating motor complexes (MMC)?",
    "options": {
     "A": "Promote gastric emptying",
-    "B": "Sweep residue mass to the colon",
+    "B": "Sweep the residue mass to the colon",
     "C": "Initiate swallowing reflex in esophagus",
     "D": "Colon mass movement"
    },
@@ -974,7 +974,7 @@
   },
   "76/213": {
    "box": 6,
-   "stem": "ทารกแรกเกิดน้ำลายไหลล้นออกปากและจมูก ปอดชื้น ท้องอืด ดูดกลืนนมไม่ได้ วินิจฉัยใด",
+   "stem": "เด็กน้ำลายล้นมาที่ปากกับจมูก ปอดแฉะ ท้องป่อง ไม่ค่อยยอมกลืนนม? ถามว่าเป็นไร",
    "options": {
     "A": "Tracheoesophageal fistula",
     "B": "Pyloric sphincter hyperplasia"
@@ -985,11 +985,11 @@
   },
   "76/215": {
    "box": 30,
-   "stem": "ผู้ป่วยมี lactic acidosis ร่วมกับ hypoglycemia ถามว่าน่าจะขาดเอนไซม์ใด",
+   "stem": "A patient's blood chemistry results show hyperlactatemia and hypoglycemia. Which of the following enzymes might the patient be deficient of?",
    "options": {
     "A": "Liver glucose-6-phosphatase",
     "B": "Pyruvate dehydrogenase",
-    "C": "Liver glycogen phosphorylase"
+    "C": "Liver?"
    },
    "answer": "A",
    "why": "ภาวะน้ำตาลในเลือดต่ำรุนแรงร่วมกับ lactic acidosis เป็นลักษณะจำเพาะของโรคสะสมไกลโคเจนชนิดที่ 1 (Von Gierke disease)\n✓ A: ขาด glucose-6-phosphatase ทำให้ตับปล่อยกลูโคสออกสู่เลือดไม่ได้และ G6P ค้างจนไหลเข้า glycolysis เกิด lactic acidosis\n✗ B: ทำให้เกิด lactic acidosis รุนแรงและอาการทางระบบประสาท แต่ไม่ได้เด่นเรื่อง fasting hypoglycemia จากการปล่อยกลูโคสไม่ได้\n✗ C: โรค Hers disease ทำให้เกิดน้ำตาลต่ำเพียงเล็กน้อยและไม่มีภาวะ lactic acidosis",
@@ -998,10 +998,10 @@
   },
   "76/216": {
    "box": 22,
-   "stem": "เด็กเคยได้รับการรักษา intussusception ต่อมามีจ้ำเลือดสีม่วงและปัสสาวะเป็นเลือด วินิจฉัยใด",
+   "stem": "Intussusception ได้รับการรักษาต่อมามี purplish spot แล้วก็ฉี่มีเลือดปน",
    "options": {
     "A": "Henoch-Schönlein purpura",
-    "B": "Crohn's disease ระยะเริ่มต้น",
+    "B": "Crohn’s disease ระยะเริ่มต้น",
     "C": "Intestinal polyps with intermittent intussusception"
    },
    "answer": "A",
@@ -1010,10 +1010,10 @@
   },
   "76/217": {
    "box": 33,
-   "stem": "ยาเบาหวานตัวใดมีผลข้างเคียงท้องเสีย/ท้องอืดจากน้ำตาลที่ไม่ถูกดูดซึม",
+   "stem": "ยาเบาหวาน ผลข้างเคียงคือท้องเสียจากไม่ดูดซึมน้ำตาล",
    "options": {
     "A": "Alpha-glucosidase inhibitor",
-    "B": "GLP-1 inhibitor",
+    "B": "GLP1 inhibitor",
     "C": "GLUT4"
    },
    "answer": "A",
@@ -1022,12 +1022,12 @@
   },
   "76/219": {
    "box": 22,
-   "stem": "วิธีใดช่วยป้องกันมะเร็งลำไส้ใหญ่",
+   "stem": "CA colon prevent ยังไง",
    "options": {
     "A": "Eat more vegetables",
     "B": "Eat red meat",
     "C": "Eat barbeque",
-    "D": "3 drinks/day ในชาย 1.5 drinks/day ในหญิง",
+    "D": "3 drink/day for men, 1.5 drink/day for women",
     "E": "Reduce chocolate consumption"
    },
    "answer": "A",
@@ -1036,7 +1036,7 @@
   },
   "76/227": {
    "box": 7,
-   "stem": "ทารกไม่ถ่ายขี้เทาและลำไส้ใหญ่ส่วนปลายโป่งพอง ความผิดปกติเกิดจากส่วนใดของตัวอ่อน",
+   "stem": "A baby does not pass meconium. He also has a dilated distal colon. Which embryonic component causes this problem?",
    "options": {
     "A": "Neural crest cell",
     "B": "Visceral mesoderm"
@@ -1047,10 +1047,10 @@
   },
   "76/228": {
    "box": 28,
-   "stem": "ชายมาตรวจสุขภาพ ไม่มีอาการ ALT ปกติ HBsAg+, anti-HBs−, anti-HBc+, HBeAg+ แปลผลอย่างไร",
+   "stem": "A man presents to the OPD for a health checkup without specific symptoms. He receives LFT and viral hepatitis tests. The results are as follows: HBsAg positive, anti-HBs negative, anti-HBc positive, HBeAg positive, and normal ALT. Please interpret the results. ไม่แน่ใจช้อยส์ไหนเกินมา",
    "options": {
     "A": "Asymptomatic carrier",
-    "B": "Immune-tolerant phase",
+    "B": "Immunetolerant phase",
     "C": "Chronic infection (incubation period)",
     "D": "Chronic infection (convalescent)",
     "E": "Chronic infection with anti-HBe positive",
@@ -1064,7 +1064,7 @@
   },
   "76/231": {
    "box": 2,
-   "stem": "ภาพ CT พบ infarction ที่ม้าม ถามหลอดเลือดที่เลี้ยง",
+   "stem": "ให้รูป CT มี infarction ที่ม้าม ถามว่าเส้นเลือดไหนไป supply",
    "options": {
     "A": "Splenic artery",
     "B": "Gastric artery",
@@ -1079,7 +1079,7 @@
   },
   "76/232": {
    "box": 2,
-   "stem": "ภาพ CT พบ infarction ของลำไส้ใหญ่ด้านซ้าย (descending colon) ถามหลอดเลือดที่เลี้ยง",
+   "stem": "ให้รูป CT มี infarction ที่ลำไส้ใหญ่ฝั่งซ้าย ถามว่าเส้นเลือดไหนไป supply",
    "options": {
     "A": "Splenic artery",
     "B": "Gastric artery",
@@ -1094,7 +1094,7 @@
   },
   "76/236": {
    "box": 26,
-   "stem": "ให้ภาพนิ่วในถุงน้ำดีสีเหลือง ถามสาเหตุการเกิดนิ่ว",
+   "stem": "ให้รูปนิ่วถุงน้ำดีมา สีเหลืองๆ ถามสาเหตุการเกิด",
    "options": {
     "A": "Intravascular hemolysis",
     "B": "Biliary hypersecretion of cholesterol",
@@ -1108,9 +1108,9 @@
   },
   "76/262": {
    "box": 9,
-   "stem": "ผู้ป่วยที่มีกรดในกระเพาะสูงเรื้อรัง ถามว่าเซลล์เยื่อบุ duodenum จะเปลี่ยนแปลงอย่างไร",
+   "stem": "In patients with high gastric acid levels, which of the following pathological features should be found in duodenal lining cells?",
    "options": {
-    "A": "Hyperplasia of S cell",
+    "A": "Hyperplasia S cell",
     "B": "Increased secretion from crypt of Lieberkühn",
     "C": "Brunner gland hyperplasia / gastric metaplasia"
    },
@@ -1122,11 +1122,11 @@
   },
   "76/263": {
    "box": 17,
-   "stem": "Cholera toxin จับกับ receptor ใดบนเซลล์ลำไส้",
+   "stem": "Cholera toxin",
    "options": {
-    "A": "Muscarinic receptor",
-    "B": "Acetylcholine receptor",
-    "C": "GM1 ganglioside"
+    "A": "Muscarinic",
+    "B": "Acetylcholine",
+    "C": "GM1- ganglioside"
    },
    "answer": "C",
    "why": "Cholera toxin ใช้หน่วยย่อย B จับกับตัวรับจำเพาะบนผิวเซลล์เยื่อบุลำไส้ก่อนส่งหน่วยย่อย A เข้าไปเพิ่ม cAMP\n✗ A: เป็นตัวรับของระบบประสาท parasympathetic ไม่ใช่ตัวรับของ cholera toxin\n✗ B: เป็นตัวรับสารสื่อประสาทที่กล้ามเนื้อและปมประสาท ไม่เกี่ยวข้องกับ cholera toxin\n✓ C: เป็นตัวรับบนผิว enterocyte ที่จับกับ B subunit ของ cholera toxin เพื่อนำ A subunit เข้าเซลล์ไปกระตุ้น Gs และ cAMP",
@@ -1134,9 +1134,9 @@
   },
   "76/272": {
    "box": 25,
-   "stem": "ผู้ป่วยอาการเข้าได้กับ Gilbert syndrome มี indirect hyperbilirubinemia ถามกลไก",
+   "stem": "ให้อาการ Gilbert syndrome มี increase indirect hyperbilirubinemia",
    "options": {
-    "A": "UDP-glucuronyltransferase ทำงานลดลง",
+    "A": "ลดการทำงานของ UDP-glucuronyltransferase",
     "B": "ขาด UDP-glucuronyltransferase ทั้งหมด",
     "C": "ขับ conjugated bilirubin ออกทาง canaliculi ไม่ได้ (MRP2)",
     "D": "Hemolysis"
@@ -1148,7 +1148,7 @@
   },
   "77/5": {
    "box": 30,
-   "stem": "Glycogen storage disease type I มีตับม้ามโตและน้ำตาลในเลือดต่ำ ถามว่าความผิดปกติอยู่ที่ pathway ใด",
+   "stem": "glycogen storage disease type 1 มี hepatosplenomegaly and hypoglycemia เกิด defect ที่ pathway ไหน",
    "options": {
     "A": "Gluconeogenesis",
     "B": "Glycogenolysis",
@@ -1161,11 +1161,11 @@
   },
   "77/6": {
    "box": 30,
-   "stem": "ภาวะขาด hepcidin อย่างรุนแรงจะทำให้เกิดอาการใด",
+   "stem": "severe hepcidin insufficiency มีอาการอะไร",
    "options": {
     "A": "Polycythemia vera จากเหล็กเกิน",
     "B": "Cirrhosis จากเหล็กเกิน",
-    "C": "Anemia ที่รักษาไม่หายจากขาดเหล็ก"
+    "C": "Untreatable anemia จากเหล็กขาด"
    },
    "answer": "B",
    "why": "Hepcidin ยับยั้งการดูดซึมเหล็กจากลำไส้ หากขาดอย่างรุนแรงเหล็กจะถูกดูดซึมเกินจนสะสมทำลายตับและอวัยวะอื่น\n✗ A: เกิดจากการกลายพันธุ์ของยีน JAK2 ไม่ได้เกิดจากภาวะเหล็กเกิน\n✓ B: ขาด hepcidin ทำให้ ferroportin ทำงานไม่หยุด เหล็กดูดซึมและสะสมในตับจนเกิดพังผืดและตับแข็ง (hemochromatosis)\n✗ C: ภาวะโลหิตจางที่ดื้อต่อธาตุเหล็ก (IRIDA) เกิดจากระดับ hepcidin สูงเกิน ไม่ใช่ขาด",
@@ -1174,7 +1174,7 @@
   },
   "77/21": {
    "box": 7,
-   "stem": "ทารกไม่ถ่ายขี้เทา รูทวารปกติ มี megacolon และ rectum ตีบแคบ ชิ้นเนื้อจะขาดอะไร",
+   "stem": "Newborn did not pass meconium. รูก้นปกติ มี megacolon , narrow rectum สิ่งใดที่หายไปใน biopsy",
    "options": {
     "A": "Ganglion cell",
     "B": "Smooth muscle layer",
@@ -1188,7 +1188,7 @@
   },
   "77/39": {
    "box": 27,
-   "stem": "ผู้ป่วยวัณโรค (เชื้อไม่ดื้อยา) ได้ยาสูตรมาตรฐานแล้วเกิดตับอักเสบจากยา ยาใดมีโอกาสทำให้เกิดผลข้างเคียงนี้น้อยที่สุด",
+   "stem": "ให้เคสคนไข้มาเป็น TB ให้ยาละตับพัง พบว่าเชื้อไม่ดื้อยา ถามว่ายาที่เขาใช้ตัวไหนมีโอกาสก่อให้เกิด SE นี้น้อยที่สุด",
    "options": {
     "A": "Linezolid",
     "B": "Rifampicin",
@@ -1202,7 +1202,7 @@
   },
   "77/163": {
    "box": 9,
-   "stem": "ผู้ป่วยถ่ายเหลวเป็นน้ำสีน้ำตาลหลายครั้ง Na K Cl ต่ำ ไม่มีกรดในกระเพาะ (achlorhydria) และหน้าแดง (flushing) น่าจะเป็นเนื้องอกใด",
+   "stem": "คนไข้มี brown colored watery diarrhea many times electrolytes: Na+ ต่ำ K+ ต่ำ Cl- ต่ำ achlorhydria ร่วมกับมี flushing คิดว่าน่าจะเป็นจากเนื้องอกอะไร",
    "options": {
     "A": "Gastrinoma",
     "B": "VIPoma",
@@ -1216,7 +1216,7 @@
   },
   "77/164": {
    "box": 2,
-   "stem": "ผูก/ตัด splenic artery แล้วหลอดเลือดใดจะขาดเลือดตามไปด้วย",
+   "stem": "ตัด splenic artery ไป แล้ว vessel ไหนจะขาดเลือดไปด้วย",
    "options": {
     "A": "Left gastroepiploic a.",
     "B": "Right gastroepiploic a.",
@@ -1230,7 +1230,7 @@
   },
   "77/165": {
    "box": 4,
-   "stem": "ผู้ป่วยมี esophageal varices ถามว่าเกี่ยวข้องกับหลอดเลือดดำใดมากที่สุด",
+   "stem": "เป็น esophageal varices มาแล้วถามว่าน่าจะเกี่ยวกับ vein ไหน",
    "options": {
     "A": "Left gastric vein",
     "B": "Right gastric vein",
@@ -1243,7 +1243,7 @@
   },
   "77/166": {
    "box": 5,
-   "stem": "ผู้ป่วย heart failure มีปวดท้อง tenesmus ส่องกล้องพบ exudate patch ที่ splenic flexure และ rectosigmoid junction วินิจฉัยใด",
+   "stem": "คนไข้ Heart failure มี tenesmus ปวดท้อง เจอ exudate patch ที่ splenic flexure กับ rectosigmoid junction. Most appropriate diagnosis",
    "options": {
     "A": "Ischemic colitis",
     "B": "Tuberculosis"
@@ -1254,7 +1254,7 @@
   },
   "77/167": {
    "box": 24,
-   "stem": "ผู้ป่วยปวดท้องได้รับการผ่าตัดไส้ติ่ง พบพยาธิ/ไข่ในชิ้นเนื้อ (ให้รูป) เป็นพยาธิชนิดใด",
+   "stem": "ปวดท้อง Appendectomy ตัวไร",
    "options": {
     "A": "Ascaris lumbricoides",
     "B": "Ancylostoma duodenale",
@@ -1269,13 +1269,13 @@
   },
   "77/168": {
    "box": 28,
-   "stem": "ผู้ป่วยไม่มีอาการ ALT/AST ปกติ ตรวจพบ anti-HBc+, HBsAg−, anti-HBs− ข้อใดเป็นคำอธิบายที่เป็นไปได้น้อยที่สุด",
+   "stem": "Asymptomatic patient ALT 20 AST 15 มั้ง ตรวจเจอ Anti-HbC positive, HbsAg neg, Anti-HbsAg neg ถามว่า least likely cause HBV test คืออะไร",
    "options": {
     "A": "Occult HBV",
     "B": "Resolved HBV นานแล้ว",
-    "C": "Acute resolved HBV (window period)",
+    "C": "Acute resolved HBV (มั้ง)",
     "D": "False positive anti-HBc",
-    "E": "เคยได้รับวัคซีน"
+    "E": "Vaccination มา"
    },
    "answer": "E",
    "why": "ผลเลือด isolated anti-HBc positive (HBsAg ลบ, anti-HBs ลบ) เกิดได้หลายสาเหตุ แต่ไม่สามารถเกิดจากการฉีดวัคซีน HBV ได้\n✗ A: เกิดได้ใน occult HBV ที่ตรวจไม่พบ HBsAg แต่ยังมีไวรัสแฝงและมี anti-HBc บวก\n✗ B: เกิดได้เมื่อเคยติดเชื้อและหายนานแล้วจนระดับ anti-HBs ลดต่ำกว่าเกณฑ์ตรวจพบ\n✗ C: เกิดได้ในช่วง window period ที่ HBsAg หายไปแล้วแต่ anti-HBs ยังไม่ขึ้น\n✗ D: เกิดได้จากผลบวกลวงของการตรวจ anti-HBc\n✓ E: วัคซีน HBV ประกอบด้วย HBsAg เท่านั้น จึงกระตุ้นได้เฉพาะ anti-HBs ไม่มีทางทำให้เกิด anti-HBc บวก",
@@ -1283,12 +1283,12 @@
   },
   "77/169": {
    "box": 24,
-   "stem": "ตรวจอุจจาระย้อม iodine พบตัวอ่อนพยาธิ (ให้รูป เข้าได้กับ Strongyloides) ถามระยะติดต่อ (infective stage)",
+   "stem": "เจอตัวนี้ใน iodine stain ถาม Infective stage",
    "options": {
-    "A": "Rhabditiform larva",
-    "B": "Filariform larva",
-    "C": "Egg",
-    "D": "Free-living adult"
+    "A": "rhabditiform larva",
+    "B": "filariform larva",
+    "C": "egg",
+    "D": "free living adult"
    },
    "answer": "B",
    "why": "Strongyloides stercoralis วินิจฉัยได้จากการพบตัวอ่อน rhabditiform ในอุจจาระ แต่ระยะที่เข้าสู่ร่างกายคือ filariform larva\n✗ A: เป็นระยะวินิจฉัย (diagnostic stage) ที่พบในอุจจาระ ไม่ใช่ระยะที่ไชเข้าผิวหนัง\n✓ B: เป็นระยะติดต่อ (infective stage, L3) ที่ไชผ่านผิวหนังเข้าสู่ร่างกายและสามารถก่อ autoinfection ในลำไส้ได้\n✗ C: ไข่ฟักเป็นตัวอ่อนตั้งแต่ในผนังลำไส้ จึงแทบไม่พบในอุจจาระและไม่ใช่ระยะติดต่อ\n✗ D: เป็นวงจรชีวิตอิสระในดิน ไม่ใช่ระยะที่เข้าสู่ร่างกายมนุษย์",
@@ -1298,7 +1298,7 @@
   },
   "77/170": {
    "box": 24,
-   "stem": "จากข้อก่อนหน้า (Strongyloides) ควรรักษาอย่างไร",
+   "stem": "รักษายังไง",
    "options": {
     "A": "Mebendazole",
     "B": "Praziquantel",
@@ -1313,7 +1313,7 @@
   },
   "77/171": {
    "box": 30,
-   "stem": "ใน fatty liver เซลล์ใดเป็นที่สะสมไขมัน",
+   "stem": "เซลล์อะไร ทำสะสมไขมันใน fatty liver",
    "options": {
     "A": "Stellate cell",
     "B": "Macrophage",
@@ -1327,11 +1327,11 @@
   },
   "77/172": {
    "box": 11,
-   "stem": "ผู้ป่วยถูกตัด terminal ileum ถามกลไกที่ทำให้ขาด B12",
+   "stem": "ตัด terminal ileum ถามว่า กลไกที่ทำให้ขาด B12 เกิดจากอะไร",
    "options": {
-    "A": "Decreased absorption of intrinsic factor-B12 complex",
+    "A": "Decrease absorption of Intrinsic Factor/B12-complex",
     "B": "Autoantibody to intrinsic factor",
-    "C": "Decreased production of intrinsic factor"
+    "C": "Decrease production of intrinsic factor"
    },
    "answer": "A",
    "why": "การผ่าตัดตัด terminal ileum ทำให้สูญเสียตำแหน่งเดียวในทางเดินอาหารที่ใช้ดูดซึมวิตามิน B12\n✓ A: Intrinsic factor-B12 complex ถูกดูดซึมจำเพาะผ่านตัวรับ cubilin ที่ terminal ileum เท่านั้น\n✗ B: เป็นกลไกของ pernicious anemia ซึ่งเป็นโรคแพ้ภูมิตัวเอง ไม่ได้เกิดจากการตัดลำไส้\n✗ C: Intrinsic factor สร้างจาก parietal cell ในกระเพาะอาหาร จึงยังสร้างได้ปกติหลังตัด ileum",
@@ -1339,9 +1339,9 @@
   },
   "77/173": {
    "box": 11,
-   "stem": "หลังตัด ileum ผู้ป่วยมี steatorrhea ถามกลไก",
+   "stem": "ileal transection แล้ว steatorrhea เกิดจากอะไร",
    "options": {
-    "A": "Emulsification ของไขมันลดลงจาก bile salt pool ลดลง",
+    "A": "Emulsification fat น้อยลง",
     "B": "ขาด pancreatic lipase",
     "C": "Villous atrophy ของ jejunum",
     "D": "Lymphatic obstruction"
@@ -1353,11 +1353,11 @@
   },
   "77/174": {
    "box": 15,
-   "stem": "ผู้ป่วย autoimmune pancreatitis ต่อมามี polyuria, polydipsia และ steatorrhea ถามกลไก",
+   "stem": "คนไข้ป่วยเป็น autoimmune pancreatitis ต่อมา polyuria, polydipsia, steatorrhea ถามกลไก",
    "options": {
-    "A": "Alpha cell ของตับอ่อนถูกทำลาย",
-    "B": "Beta cell ของตับอ่อนถูกทำลาย",
-    "C": "Chronic inflammation ของตับอ่อน"
+    "A": "Alpha cell pancreas โดนทำลาย",
+    "B": "Beta cell pancreas โดนทำลาย",
+    "C": "Chronic inflammation of pancreas"
    },
    "answer": "C",
    "why": "ผู้ป่วยตับอ่อนอักเสบจากภูมิคุ้มกันที่มีทั้งอาการเบาหวาน (polyuria, polydipsia) และถ่ายเป็นไขมัน แสดงว่าเสียหน้าที่ทั้งต่อมไร้ท่อและต่อมมีท่อ\n✗ A: การทำลาย alpha cell จะทำให้ขาด glucagon ไม่ได้ทำให้เกิดเบาหวานและ steatorrhea\n✗ B: การทำลายเฉพาะ beta cell อธิบายภาวะเบาหวานได้แต่ไม่อธิบายภาวะขาดเอนไซม์ย่อยไขมัน (steatorrhea)\n✓ C: การอักเสบเรื้อรังและพังผืดทำลายเนื้อตับอ่อนทั้งส่วน exocrine (เกิด steatorrhea) และ endocrine (เกิดเบาหวาน) พร้อมกัน",
@@ -1365,9 +1365,9 @@
   },
   "77/175": {
    "box": 14,
-   "stem": "ผู้ป่วยได้ยาแก้อาเจียนหลังเคมีบำบัด แล้วเกิด acute dystonia ถามกลไกของยาที่ได้",
+   "stem": "A patient received an antiemetic drug after chemotherapy. She then developed acute dystonic symptoms. Which is the mechanism of the drug given?",
    "options": {
-    "A": "Inhibit D2 receptor",
+    "A": "Inhibit DA 2 receptor",
     "B": "Inhibit 5-HT3 receptor",
     "C": "Inhibit 5-HT4 receptor"
    },
@@ -1377,7 +1377,7 @@
   },
   "77/176": {
    "box": 23,
-   "stem": "ผู้ป่วยถ่ายมีมูก tenesmus ตรวจพบเชื้อที่กิน RBC ข้อใดไม่ใช่ pathogenesis ของเชื้อนี้",
+   "stem": "A patient complained of mucus diarrhea and tenesmus. RBC ingested organisms were found. Which is not pathogenesis of the organism?",
    "options": {
     "A": "Tissue invasion by protease",
     "B": "Tissue destruction by amoebapore",
@@ -1390,9 +1390,9 @@
   },
   "77/177": {
    "box": 12,
-   "stem": "ผู้ป่วยมีอาการที่โจทย์บรรยายว่าเป็น Ménétrier disease (rugal fold ผิดปกติ/หายไป) ถามว่าจะพบอะไรร่วม",
+   "stem": "Rugae fold หาย (ให้อาการ Menetrier Disease มา) ถามจะเจอไรอีกบ้าง",
    "options": {
-    "A": "Blood smear พบ macrocytic RBC และ hypersegmented neutrophil",
+    "A": "Blood smear เจอ macrocytic rbc & multi segmented neutrophil",
     "B": "Hypoalbuminemia จาก protein-losing gastropathy",
     "C": "Gastrin สูงมากร่วมกับแผลหลายตำแหน่ง",
     "D": "Signet-ring cell ในรังไข่"
@@ -1405,9 +1405,9 @@
   },
   "77/178": {
    "box": 23,
-   "stem": "ข้อใดถูกต้องเกี่ยวกับ Entamoeba histolytica",
+   "stem": "What is true about E.histolytica ?",
    "options": {
-    "A": "Trophozoite มี RBC อยู่ใน cytoplasm",
+    "A": "มี intracytoplasmic RBC",
     "B": "Cyst มี 8 nuclei",
     "C": "มี hydrogenosome",
     "D": "เคลื่อนที่แบบ falling leaf"
@@ -1419,7 +1419,7 @@
   },
   "77/179": {
    "box": 26,
-   "stem": "ผู้ป่วยปวด RUQ ร้าวไปสะบักขวา กด RUQ แล้วหยุดหายใจเข้าทันที ถามว่านิ่วอุดที่ใด",
+   "stem": "เจ็บ RUQ ร้าวไป right scapula When palpated RUQ area, the patient suddenly stops their inspiratory effort ถาม stone อุดที่ไหน",
    "options": {
     "A": "Cystic duct",
     "B": "Common bile duct",
@@ -1432,12 +1432,12 @@
   },
   "77/180": {
    "box": 26,
-   "stem": "Hemolysis ทำให้เกิดนิ่วในถุงน้ำดีเพราะอะไร",
+   "stem": "Hemolysis caused gallstone in gallbladder ? เพราะอะไร",
    "options": {
     "A": "Stasis of bile flow",
     "B": "Bacterial colonization",
     "C": "Secretin",
-    "D": "High conjugated (glucuronide) bilirubin ในน้ำดี"
+    "D": "High gluconate bilirubin"
    },
    "answer": "D",
    "why": "ภาวะเม็ดเลือดแดงแตกเรื้อรังทำให้ร่างกายสร้างและขับ bilirubin ลงในน้ำดีมากผิดปกติจนตกตะกอนเป็นนิ่วเม็ดสีดำ\n✗ A: เป็นปัจจัยสำคัญของนิ่วคอเลสเตอรอลหรือ biliary sludge มากกว่ากลไกหลักจาก hemolysis\n✗ B: การติดเชื้อแบคทีเรียที่มีเอนไซม์ beta-glucuronidase ทำให้เกิดนิ่วเม็ดสีน้ำตาล (brown pigment stone) ในท่อน้ำดี\n✗ C: เป็นฮอร์โมนที่กระตุ้นการหลั่งน้ำและ bicarbonate จากท่อตับอ่อนและท่อน้ำดี ไม่ได้ทำให้เกิดนิ่ว\n✓ D: ตับต้อง conjugate และขับ bilirubin ลงน้ำดีปริมาณมาก ส่วนหนึ่งถูกย่อยกลับเป็น unconjugated bilirubin แล้วตกตะกอนกับแคลเซียมเป็น black pigment stone",
@@ -1446,10 +1446,10 @@
   },
   "77/181": {
    "box": 29,
-   "stem": "ผู้ป่วยมี ascites และ spider nevi ถาม pathophysiology เริ่มต้น",
+   "stem": "Ascites, spider nevi. What is the initial pathophysiology?",
    "options": {
     "A": "Increased portal blood flow",
-    "B": "Increased hydrostatic pressure in liver (portal hypertension)"
+    "B": "Increased hydrostatic pressure in liver"
    },
    "answer": "B",
    "why": "ภาวะท้องมาน (ascites) และ spider nevi ในโรคตับแข็งมีจุดเริ่มต้นจากความต้านทานในเนื้อตับเพิ่มขึ้นจนความดันพอร์ทัลสูง\n✗ A: การเพิ่มเลือดไหลเข้าหลอดเลือดพอร์ทัลจาก splanchnic vasodilation เป็นกลไกที่เกิดตามมาภายหลังเพื่อซ้ำเติมความดันให้สูงขึ้น\n✓ B: พังผืดและก้อนเนื้อตับงอกใหม่เพิ่มแรงต้านใน sinusoid ทำให้ความดัน hydrostatic ในตับและระบบพอร์ทัลสูงเป็นจุดเริ่มต้นของท้องมาน",
@@ -1457,10 +1457,10 @@
   },
   "77/182": {
    "box": 11,
-   "stem": "หลังผ่าตัดตัด ileum ข้อใดเป็นผลแทรกซ้อนที่พบได้น้อยที่สุด",
+   "stem": "Post-ileal resection. Which is the least likely consequence?",
    "options": {
     "A": "Tetany",
-    "B": "Depression of vertebral disk (vertebral collapse)",
+    "B": "Depression of vertebral disk",
     "C": "Polyneuropathy",
     "D": "Macrocytosis",
     "E": "Glossitis"
@@ -1472,10 +1472,10 @@
   },
   "77/183": {
    "box": 6,
-   "stem": "ทารกหญิงอายุ 10 วัน อาเจียนพุ่งไม่มีน้ำดีไม่มีเลือด คลำได้ก้อนที่ลิ้นปี่ สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "A 10-day-old girl presents with non-bloody and non bilious projectile vomiting. PE palpable knot at epigastric area. Which is the most likely cause?",
    "options": {
-    "A": "Hypertrophy ของ pylorus",
-    "B": "Defect in recanalization ของ duodenum"
+    "A": "Hypertrophic of pylorus",
+    "B": "Defect in recanalization of duodenum"
    },
    "answer": "A",
    "why": "ทารกอาเจียนพุ่งไม่มีน้ำดีปนและคลำได้ก้อนที่ลิ้นปี่ (olive mass) เป็นอาการจำเพาะของ pyloric stenosis\n✓ A: กล้ามเนื้อหูรูด pylorus หนาตัวอุดกั้นทางออกกระเพาะซึ่งอยู่เหนือรูเปิดท่อน้ำดี จึงอาเจียนพุ่งไม่มีน้ำดีและคลำก้อนได้\n✗ B: Duodenal atresia มักอาเจียนมีน้ำดีตั้งแต่วันแรกๆ เห็นภาพ double bubble และคลำก้อนที่ลิ้นปี่ไม่ได้",
@@ -1483,7 +1483,7 @@
   },
   "77/184": {
    "box": 30,
-   "stem": "ผู้ป่วยมีตับแข็ง ไขมันสูง ตรวจตาพบวงสีน้ำตาลที่กระจกตา ชิ้นเนื้อตับจะพบอะไร",
+   "stem": "ให้อาการ cirrhosis , ไขมันสูง Eye exam shows brown ring. Which of the following is expected to present in liver biopsy?",
    "options": {
     "A": "Fat accumulation",
     "B": "Copper",
@@ -1495,10 +1495,10 @@
   },
   "77/185": {
    "box": 22,
-   "stem": "ชายอายุ 21 ปี พ่อเป็นมะเร็งลำไส้ใหญ่ตั้งแต่อายุน้อย colonoscopy พบ polyp ประมาณ 200 อัน วินิจฉัยใด",
+   "stem": "ชาย 21 ปี มีพ่อที่เป็น colon cancer ตั้งแต่อายุน้อย Colonoscopy พบ 200 polyps in colon",
    "options": {
     "A": "Familial adenomatous polyposis",
-    "B": "Hereditary non-polyposis colorectal cancer",
+    "B": "Hereditary Non-polyposis Colorectal Cancer",
     "C": "Von Hippel-Lindau disease",
     "D": "Peutz-Jeghers syndrome"
    },
@@ -1508,7 +1508,7 @@
   },
   "77/186": {
    "box": 30,
-   "stem": "พยาธิวิทยาของ non-alcoholic fatty liver disease (NAFLD) จะพบอะไร",
+   "stem": "Non-alcoholic fatty liver disease (NAFLD) patho จะเจออะไร",
    "options": {
     "A": "Macrovesicular steatosis ใน hepatocyte (± ballooning, Mallory-Denk body ใน NASH)",
     "B": "Kayser-Fleischer ring และ copper สะสม",
@@ -1524,7 +1524,7 @@
   },
   "77/197": {
    "box": 19,
-   "stem": "ผู้ป่วยท้องเสียหลังกินอาหารทะเล เพาะเชื้อพบว่าโตได้ใน NaCl 6% เชื้อใด",
+   "stem": "กิน seafood เเล้วท้องเสีย เชื้อโตใน 6% NaCl",
    "options": {
     "A": "Vibrio parahaemolyticus",
     "B": "Aeromonas hydrophila"
@@ -1535,7 +1535,7 @@
   },
   "78/7": {
    "box": 2,
-   "stem": "หลอดเลือดแดงเส้นใดเลี้ยงกระเพาะอาหารด้าน greater curvature ฝั่งขวา",
+   "stem": "Which vessel supplies the right greater curvature of the stomach?",
    "options": {
     "A": "Right gastroepiploic a.",
     "B": "Short gastric a.",
@@ -1550,7 +1550,7 @@
   },
   "78/8": {
    "box": 23,
-   "stem": "ผู้ป่วยท้องเสีย ตรวจพบเชื้อที่เคลื่อนที่แบบ falling-leaf ภาวะแทรกซ้อนระยะยาวที่พบบ่อยคืออะไร",
+   "stem": "Diarrhea, an organism found with falling-leaf motility. What is the common long-term complication?",
    "options": {
     "A": "Colitis",
     "B": "Colorectal cancer",
@@ -1564,13 +1564,13 @@
   },
   "78/10": {
    "box": 29,
-   "stem": "ผู้ป่วยมีประวัติ pulmonary hypertension และ heart failure มาด้วย ascites: serum albumin 3, ascitic albumin 1.2, ascitic protein 1, ascitic WBC 5 สาเหตุของ ascites คืออะไร",
+   "stem": "A patient with a history of pulmonary hypertension and heart failure now presents with ascites. Serum albumin 3, ascitic albumin 1.2, ascitic protein 1, ascitic WBC 5. What is the cause of his ascites?",
    "options": {
-    "A": "Back pressure จากหัวใจ",
+    "A": "Back pressure from heart",
     "B": "Capillarization of hepatic sinusoids",
     "C": "Intrahepatic obstruction",
     "D": "Extrahepatic protein loss",
-    "E": "Malignancy ที่ peritoneum"
+    "E": "Malignancy at peritoneal"
    },
    "answer": "B",
    "why": "ค่า SAAG = 1.8 (≥ 1.1) บ่งชี้ portal hypertension ส่วนโปรตีนในน้ำช่องท้องต่ำ (< 2.5) แปลว่า sinusoid ตับกลายเป็นพังผืดจนโปรตีนรั่วออกไม่ได้แล้ว\n✗ A: หากเป็น cardiac ascites จากแรงดันย้อนกลับโดยที่เนื้อตับยังปกติ sinusoid จะยังมีรูพรุนทำให้โปรตีนในน้ำช่องท้องสูง (≥ 2.5 g/dL)\n✓ B: ตับแข็ง (เช่น cardiac cirrhosis) ทำให้ sinusoid สูญเสีย fenestration กลายเป็น capillary (capillarization) โปรตีนจึงรั่วออกไม่ได้ทำให้ ascitic protein ต่ำ\n✗ C: เป็นคำกว้างที่ไม่ได้ระบุกลไกการลดลงของโปรตีนในน้ำช่องท้องจำเพาะเท่าการเปลี่ยนแปลงของ sinusoid\n✗ D: ภาวะเสียโปรตีนนอกตับ เช่น nephrotic syndrome จะมีค่า SAAG ต่ำ (< 1.1)\n✗ E: มะเร็งแพร่กระจายเยื่อบุช่องท้องจะมี SAAG ต่ำ (< 1.1) และโปรตีนสูง",
@@ -1579,12 +1579,12 @@
   },
   "78/15": {
    "box": 24,
-   "stem": "ผู้ป่วยมีอาการเข้าได้กับ cholangitis และพบพยาธิ/ไข่ตามรูป ถามว่าติดเชื้อนี้มาทางใด",
+   "stem": "ให้อาการมาน่าจะ cholangitis เจอ organism นี้ ถามว่า infect จากทางไหน",
    "options": {
-    "A": "กินเนื้อหมูดิบ",
-    "B": "กินปลาน้ำจืดดิบ/ไม่สุก",
+    "A": "Eating raw pig meat",
+    "B": "Eating undercooked fish",
     "C": "Soil-transmitted",
-    "D": "ว่ายน้ำในทะเลสาบ",
+    "D": "Swimming in the lake",
     "E": "Skin penetration"
    },
    "answer": "B",
@@ -1595,11 +1595,11 @@
   },
   "78/16": {
    "box": 13,
-   "stem": "Omeprazole ใช้รักษา GERD ด้วยกลไกใด",
+   "stem": "What is the mechanism of omeprazole in GERD?",
    "options": {
-    "A": "ลดการหลั่งกรด",
-    "B": "จับ/สะเทินกรดในกระเพาะโดยตรง",
-    "C": "เพิ่มการสร้าง mucus"
+    "A": "decrease acid secretion",
+    "B": "จับกับกรดในกระเพาะอาหารโดยตรง",
+    "C": "increase mucus production"
    },
    "answer": "A",
    "why": "Omeprazole เป็นยากลุ่ม proton pump inhibitor ที่รักษาโรคกรดไหลย้อนโดยยับยั้งการหลั่งกรดที่ต้นทาง\n✓ A: จับยับยั้ง H+/K+-ATPase บน parietal cell แบบถาวร จึงลดการหลั่งกรดได้อย่างมีประสิทธิภาพ\n✗ B: การสะเทินกรดในกระเพาะโดยตรงเป็นกลไกของยาลดกรดกลุ่ม antacid\n✗ C: การเพิ่มเมือกและปกป้องเยื่อบุเป็นกลไกของ misoprostol, sucralfate หรือ bismuth",
@@ -1607,10 +1607,10 @@
   },
   "78/19": {
    "box": 21,
-   "stem": "กลไกของ lactulose (ในการรักษา hepatic encephalopathy) คืออะไร",
+   "stem": "What is the mechanism of lactulose?",
    "options": {
-    "A": "ลดการดูดซึม NH₃",
-    "B": "เพิ่มการขับ ammonia ทางน้ำดี"
+    "A": "Reduce NH3 absorption",
+    "B": "Increase ammonia secretion to bile"
    },
    "answer": "A",
    "why": "Lactulose ใช้รักษา hepatic encephalopathy โดยลดปริมาณแอมโมเนียที่จะถูกดูดซึมจากลำไส้ใหญ่เข้าสู่กระแสเลือด\n✓ A: แบคทีเรียในลำไส้ใหญ่ย่อย lactulose เป็นกรดอินทรีย์ทำให้ลำไส้เป็นกรด เปลี่ยน NH3 เป็น NH4+ ที่ดูดซึมไม่ได้แล้วขับออกทางอุจจาระ\n✗ B: ร่างกายไม่ได้กำจัดแอมโมเนียออกทางน้ำดี แต่กำจัดผ่าน urea cycle ที่ตับ",
@@ -1618,12 +1618,12 @@
   },
   "78/20": {
    "box": 22,
-   "stem": "ลำไส้ใหญ่มี polyp จำนวนมาก ชิ้นเนื้อเป็น tubular adenoma ยีนใดน่าจะกลายพันธุ์",
+   "stem": "Colon มี polyp เยอะ, มี tubular adenoma ถาม gene อะไร mutate",
    "options": {
-    "A": "RET",
-    "B": "APC",
-    "C": "K-RAS",
-    "D": "C-MYC"
+    "A": "RET gene",
+    "B": "APC gene",
+    "C": "K-RAS gene",
+    "D": "C-MYC gene"
    },
    "answer": "B",
    "why": "การพบติ่งเนื้อชนิด tubular adenoma จำนวนมากในลำไส้ใหญ่คือกลุ่มอาการ FAP ซึ่งเกิดจากการกลายพันธุ์ของยีน APC\n✗ A: สัมพันธ์กับกลุ่มอาการ MEN2 และ Hirschsprung disease\n✓ B: เป็น tumor suppressor gene ในวิถี Wnt/beta-catenin ที่กลายพันธุ์เป็นขั้นแรกของ FAP และ adenoma-carcinoma sequence\n✗ C: กลายพันธุ์ในขั้นตอนถัดมาระหว่างที่ adenoma โตขึ้น ไม่ใช่ยีนต้นเหตุของ polyposis แต่กำเนิด\n✗ D: เป็น oncogene ที่สัมพันธ์เด่นกับ Burkitt lymphoma",
@@ -1631,7 +1631,7 @@
   },
   "78/24": {
    "box": 21,
-   "stem": "ผู้สูงอายุเป็น Parkinson disease กินใยอาหารน้อย ท้องผูก ต้องใช้ยาระบายระยะยาว ควรเลือกตัวใด",
+   "stem": "คนแก่เป็น Parkinson disease กินไฟเบอร์น้อย ต้องใช้ยาถ่าย long term ควรใช้อะไรดี",
    "options": {
     "A": "Ispaghula husk",
     "B": "Glycerin suppository",
@@ -1645,11 +1645,11 @@
   },
   "78/25": {
    "box": 31,
-   "stem": "หญิงใช้ยาเม็ดคุมกำเนิด (OCP) มานาน ตรวจพบก้อนที่ตับ น่าจะเป็นก้อนชนิดใด",
+   "stem": "ผู้หญิงใช้ OCP บ่อย มีก้อนที่ตับ ก้อนนั้นคือก้อนอะไร",
    "options": {
     "A": "Hemangioma",
-    "B": "Hepatic adenoma",
-    "C": "Focal nodular hyperplasia"
+    "B": "hepatic adenoma",
+    "C": "focal nodular hyperplasia"
    },
    "answer": "B",
    "why": "หญิงที่ใช้ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวมเป็นเวลานานแล้วพบก้อนที่ตับต้องนึกถึง hepatic adenoma ซึ่งเสี่ยงแตกเลือดออก\n✗ A: เป็นเนื้องอกหลอดเลือดตับที่พบบ่อยที่สุดแต่ไม่ได้มีสาเหตุโดยตรงจากยาคุมกำเนิด\n✓ B: สัมพันธ์ชัดเจนกับการใช้ estrogen/OCP และ anabolic steroid มีความเสี่ยงแตกเลือดออกในช่องท้องโดยเฉพาะขณะตั้งครรภ์\n✗ C: เป็นการตอบสนองต่อหลอดเลือดผิดปกติที่มีแผลเป็นตรงกลาง (central scar) และสัมพันธ์กับ OCP น้อยกว่ามาก",
@@ -1657,7 +1657,7 @@
   },
   "78/32": {
    "box": 15,
-   "stem": "ปวดลิ้นปี่ร้าวไปหลัง lipase สูง และ conjugated bilirubin สูง นิ่วน่าจะอุดอยู่ตำแหน่งใด",
+   "stem": "Epigastric pain radiates to back, elevated lipase, conjugated bilirubin พบ stone obstruction ที่ไหน",
    "options": {
     "A": "Cystic duct",
     "B": "Ampulla of Vater",
@@ -1669,11 +1669,11 @@
   },
   "78/39": {
    "box": 11,
-   "stem": "หญิงวัยกลางคนกินผลิตภัณฑ์นมแล้วปวดท้อง ท้องอืด นอกจากอายุแล้วปัจจัยใดเกี่ยวข้อง",
+   "stem": "ผู้หญิงวัยกลางคน กิน dairy products แล้วมีอาการปวดท้อง ท้องอืด. apart from her age อะไรเป็นหนึ่งในปัจจัยที่ทำให้เกิดอาการนี้",
    "options": {
-    "A": "เพศหญิง",
-    "B": "เชื้อชาติเอเชีย",
-    "C": "เคยเป็น viral diarrhea"
+    "A": "Female",
+    "B": "Asian ethnicity",
+    "C": "History Viral diarrhea"
    },
    "answer": "B",
    "why": "อาการปวดท้องท้องอืดหลังดื่มนมในหญิงวัยกลางคนคือภาวะขาดเอนไซม์ lactase แบบปฐมภูมิซึ่งพบสูงมากในประชากรเอเชีย\n✗ A: เพศไม่ใช่ปัจจัยเสี่ยงจำเพาะของภาวะ lactose intolerance\n✓ B: ความชุกของภาวะ adult-type lactase non-persistence สูงมากในคนเอเชีย (และแอฟริกัน) โดยกิจกรรมเอนไซม์จะลดลงตามอายุ\n✗ C: ท้องเสียจากไวรัสทำให้เกิด secondary lactase deficiency เพียงชั่วคราว ไม่ใช่สาเหตุหลักของอาการเรื้อรังในวัยกลางคน",
@@ -1681,10 +1681,10 @@
   },
   "78/64": {
    "box": 26,
-   "stem": "ปวดท้องเป็นๆหายๆ ปวดมากหลังกินอาหาร และเป็นถี่ขึ้น อัลตราซาวนด์พบนิ่วในถุงน้ำดี ควรรักษาอย่างไร",
+   "stem": "ปวดท้องเป็น ๆ หาย ๆ ปวดมากหลังกินข้าว ปวดมากขึ้นเรื่อยๆ มา u/s เจอนิ่วที่ gallbladder รักษาด้วยอะไร",
    "options": {
     "A": "Cholecystectomy",
-    "B": "Ursodeoxycholic acid"
+    "B": "Ursodioxycholic acid"
    },
    "answer": "A",
    "why": "นิ่วในถุงน้ำดีที่เริ่มมีอาการปวดท้องหลังอาหารซ้ำๆ และถี่ขึ้น (symptomatic gallstone) มีข้อบ่งชี้ในการผ่าตัดเอาถุงน้ำดีออก\n✓ A: การผ่าตัดถุงน้ำดี (laparoscopic cholecystectomy) เป็นการรักษามาตรฐานเพื่อหายขาดและป้องกันภาวะแทรกซ้อน เช่น ถุงน้ำดีหรือตับอ่อนอักเสบ\n✗ B: ใช้ละลายได้เฉพาะนิ่วคอเลสเตอรอลขนาดเล็ก ใช้เวลานานและกลับเป็นซ้ำบ่อย จึงเก็บไว้เฉพาะผู้ป่วยที่ไม่สามารถผ่าตัดได้",
@@ -1693,9 +1693,9 @@
   },
   "78/68": {
    "box": 17,
-   "stem": "ผู้ป่วยถ่ายเป็นน้ำซาวข้าว (rice-water) เชื้อก่อโรคด้วยกลไกใด",
+   "stem": "Rice water diarrhea กลไกของเชื้อคืออะไร",
    "options": {
-    "A": "เพิ่ม cAMP",
+    "A": "Increase cAMP",
     "B": "Direct invasion",
     "C": "Effacement",
     "D": "กระตุ้น inflammation"
@@ -1706,9 +1706,9 @@
   },
   "78/84": {
    "box": 19,
-   "stem": "ไข้ อาเจียน ถ่ายเป็นเลือด รักษาด้วยยากลุ่ม macrolide แล้วหาย เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "Fever vomiting, bloody diarrhea, treat with macrolides แล้วหาย เชื้ออะไร",
    "options": {
-    "A": "Vibrio cholerae",
+    "A": "Vibrio cholera",
     "B": "Campylobacter jejuni",
     "C": "E. coli"
    },
@@ -1718,13 +1718,13 @@
   },
   "78/88": {
    "box": 10,
-   "stem": "ข้อใดไม่ถูกต้องเกี่ยวกับกระบวนการขับถ่าย (defecation)",
+   "stem": "What is wrong about defecation?",
    "options": {
-    "A": "Rectal smooth muscle หดตัว",
-    "B": "Puborectalis หดตัว",
-    "C": "Internal anal sphincter คลายตัว",
-    "D": "Rectus abdominis หดตัว",
-    "E": "Smooth muscle ของ sigmoid colon หดตัว"
+    "A": "Rectal smooth muscle contraction",
+    "B": "Puborectalis contraction",
+    "C": "Internal anal sphincter relaxation",
+    "D": "Rectus abdominis contraction",
+    "E": "Smooth muscle in sigmoid colon contraction"
    },
    "answer": "B",
    "why": "ขณะขับถ่ายกล้ามเนื้อ puborectalis ต้องคลายตัวเพื่อให้มุมระหว่างลำไส้ตรงกับทวารหนัก (anorectal angle) กางตรงออก\n✗ A: ถูกต้อง เพราะกล้ามเนื้อเรียบของลำไส้ตรงต้องหดตัวเพื่อดันอุจจาระลงสู่ทวารหนัก\n✓ B: ไม่ถูกต้อง เพราะ puborectalis ต้องคลายตัวเพื่อเปิดทางออก (การหดตัวใช้สำหรับกลั้นอุจจาระ)\n✗ C: ถูกต้อง เพราะหูรูดชั้นในต้องคลายตัวผ่าน rectoanal inhibitory reflex\n✗ D: ถูกต้อง เพราะกล้ามเนื้อหน้าท้องหดตัวเพื่อเพิ่มแรงดันในช่องท้อง (Valsalva maneuver)\n✗ E: ถูกต้อง เพราะลำไส้ใหญ่ส่วนซิกมอยด์บีบตัวไล่อุจจาระลงมา",
@@ -1732,7 +1732,7 @@
   },
   "78/89": {
    "box": 9,
-   "stem": "ปวดท้องหลังกินอาหารมัน ฮอร์โมนใดทำงาน",
+   "stem": "ปวดท้องตอนกินอาหารมัน อะไรทำงาน",
    "options": {
     "A": "VIP",
     "B": "Gastrin",
@@ -1746,11 +1746,11 @@
   },
   "78/91": {
    "box": 8,
-   "stem": "พยาธิสรีรวิทยาหลักของ GERD คืออะไร",
+   "stem": "What is the pathophysiology of GERD?",
    "options": {
-    "A": "การหลั่งกรดผิดปกติ",
+    "A": "Abnormal acid secretion",
     "B": "LES relaxation",
-    "C": "กระเพาะเป็นแผล"
+    "C": "Ulcerated stomach"
    },
    "answer": "B",
    "why": "พยาธิสรีรวิทยาหลักของโรคกรดไหลย้อน (GERD) คือการคลายตัวผิดปกติชั่วคราวของหูรูดหลอดอาหารส่วนล่าง (transient LES relaxation)\n✗ A: ผู้ป่วย GERD ส่วนใหญ่มีการหลั่งกรดในระดับปกติ ไม่ใช่ภาวะหลั่งกรดเกินแบบ ZES\n✓ B: การคลายตัวของ LES โดยไม่สัมพันธ์กับการกลืนหรือแรงบีบ LES ต่ำทำให้กรดไหลย้อนขึ้นสู่หลอดอาหาร\n✗ C: แผลในกระเพาะอาหารไม่ใช่กลไกที่ทำให้เกิดการไหลย้อนของกรดขึ้นหลอดอาหาร",
@@ -1758,10 +1758,10 @@
   },
   "78/95": {
    "box": 6,
-   "stem": "ภาพรังสีพบ triple bubble sign ความผิดปกตินี้เกิดจากกลไกใด",
+   "stem": "Triple bubble sign สาเหตุการเกิดโรคคืออะไร",
    "options": {
     "A": "Vascular ischemia in utero",
-    "B": "Failure of recanalization"
+    "B": "Failure to recanalization"
    },
    "answer": "A",
    "why": "ภาพรังสี triple bubble sign บ่งชี้ jejunal atresia ซึ่งเกิดจากภาวะลำไส้ขาดเลือดขณะอยู่ในครรภ์\n✓ A: การอุดตันของหลอดเลือดเลี้ยงลำไส้ในครรภ์ทำให้ลำไส้ส่วน jejunum ขาดเลือดและตีบตัน เกิดภาพ triple bubble sign\n✗ B: เป็นกลไกของ duodenal atresia ซึ่งเห็นเป็น double bubble sign และสัมพันธ์กับ Down syndrome",
@@ -1769,7 +1769,7 @@
   },
   "78/96": {
    "box": 29,
-   "stem": "ผู้ป่วย cirrhosis มีน้ำตาลต่ำช่วงระหว่างมื้อ กลไกใดของตับเสียไป",
+   "stem": "Cirrhosis, hypoglycemia ระหว่างมื้อ เกิดจาก mechanism ใด impair",
    "options": {
     "A": "Hepatic glycogen storage",
     "B": "Hepatic gluconeogenesis"
@@ -1781,7 +1781,7 @@
   },
   "78/157": {
    "box": 2,
-   "stem": "ม้าม (spleen) ได้รับเลือดจากหลอดเลือดใด",
+   "stem": "Spleen ได้เลือดจากที่ไหน",
    "options": {
     "A": "Gastroduodenal a.",
     "B": "SMA",
@@ -1795,7 +1795,7 @@
   },
   "79/1": {
    "box": 29,
-   "stem": "ผู้ป่วย decompensated cirrhosis ได้รับคำแนะนำให้กินมื้อเล็กๆ บ่อย 4–6 มื้อ และต้องมีของว่างคาร์โบไฮเดรตก่อนนอน คำแนะนำนี้ชดเชยความบกพร่องของ pathway ใด",
+   "stem": "A patient with decompensated cirrhosis. As part of his nutritional management, the physician instructs the patient to eat small, frequent meals (4–6 meals per day), including a mandatory late-night carbohydrate-rich snack. This dietary recommendation is designed to compensate for a defect in which of the following metabolic pathways?",
    "options": {
     "A": "Glycogenolysis",
     "B": "Gluconeogenesis",
@@ -1809,13 +1809,13 @@
   },
   "79/6": {
    "box": 6,
-   "stem": "ทารกแรกเกิดมีความผิดปกติของผนังหน้าท้องตามรูป สาเหตุทางคัพภวิทยาน่าจะเป็นข้อใด",
+   "stem": "A newborn is noted to have an abnormality as shown in the figure. Which of the following embryologic abnormalities is the most likely cause?",
    "options": {
-    "A": "Vitelline duct ไม่ปิด",
-    "B": "Midgut ไม่กลับจาก yolk sac เข้าช่องท้อง",
-    "C": "ไม่เกิด physiological midgut herniation",
-    "D": "Pleuroperitoneal folds ไม่เชื่อมกัน",
-    "E": "Lateral body folds เชื่อมกันไม่สมบูรณ์"
+    "A": "Failure of vitelline duct obliteration",
+    "B": "Failure of the midgut to return from the yolk sac to the abdominal cavity",
+    "C": "Failure of physiological midgut herniation",
+    "D": "Failure of fusion of the pleuroperitoneal folds",
+    "E": "Failure of lateral body folds to fuse"
    },
    "answer": "E",
    "why": "ความผิดปกติของผนังหน้าท้องชนิด gastroschisis (ลำไส้ออกมานอกช่องท้องข้างสะดือโดยไม่มีถุงหุ้ม) เกิดจากผนังหน้าท้องปิดไม่สนิท\n✗ A: ทำให้เกิด Meckel diverticulum หรือ umbilical fistula ไม่ใช่ผนังหน้าท้องโหว่\n✗ B: เป็นสาเหตุของ omphalocele ซึ่งลำไส้อยู่ตรงสะดือและมีเยื่อหุ้มคลุมอยู่\n✗ C: การไม่เกิด physiological herniation ไม่ใช่กลไกของความผิดปกติผนังหน้าท้องกลุ่มนี้\n✗ D: ทำให้เกิดไส้เลื่อนกะบังลมแต่กำเนิด (congenital diaphragmatic hernia)\n✓ E: การเชื่อมกันไม่สมบูรณ์ของ lateral body folds ทำให้เกิดช่องเปิดที่ผนังหน้าท้องด้านข้างสะดือจนลำไส้ทะลักออกมาโดยไม่มีถุงหุ้ม",
@@ -1825,7 +1825,7 @@
   },
   "79/24": {
    "box": 3,
-   "stem": "ผู้ป่วยกระดูกซี่โครงซ้ายซี่ 8–10 หักจากแรงกระแทกที่ท้อง ไม่มี free air ในช่องท้อง ให้ PRC 2 unit แล้วอาการไม่ดีขึ้น อวัยวะใดน่าจะบาดเจ็บ",
+   "stem": "A patient sustains fractures of the left 8th–10th ribs after blunt abdominal trauma. There is no free air in the peritoneal cavity. Despite receiving 2 units of packed red blood cells, the patient's condition does not improve. Which organ is most likely injured?",
    "options": {
     "A": "Liver",
     "B": "Spleen",
@@ -1839,13 +1839,13 @@
   },
   "79/41": {
    "box": 14,
-   "stem": "ผู้ป่วยมะเร็งได้รับ cisplatin ร่วมกับ ondansetron จุดประสงค์หลักของ ondansetron คืออะไร",
+   "stem": "A patient with cancer is treated with cisplatin and is given ondansetron concurrently. What is the primary purpose of administering ondansetron?",
    "options": {
-    "A": "ลดคลื่นไส้อาเจียนจากเคมีบำบัด",
-    "B": "ลดพิษต่อไตจาก cisplatin",
-    "C": "ป้องกันพิษต่อหู",
-    "D": "เพิ่มฤทธิ์ต้านมะเร็ง",
-    "E": "ป้องกันกดไขกระดูก"
+    "A": "Reduce nausea and vomiting caused by chemotherapy",
+    "B": "Reduce nephrotoxicity caused by cisplatin",
+    "C": "Prevent cisplatin-induced ototoxicity",
+    "D": "Increase the antitumor effect of cisplatin",
+    "E": "Prevent cisplatin-induced myelosuppression"
    },
    "answer": "A",
    "why": "Cisplatin เป็นยาเคมีบำบัดที่กระตุ้นอาเจียนรุนแรง จึงให้ ondansetron เพื่อยับยั้งตัวรับ 5-HT3 และป้องกันอาการคลื่นไส้อาเจียน\n✓ A: ยับยั้ง 5-HT3 receptor ที่ vagal afferent และ CTZ จาก serotonin ที่หลั่งเมื่อเยื่อบุลำไส้ถูก cisplatin กระตุ้น\n✗ B: พิษต่อไตจาก cisplatin ป้องกันด้วยการให้สารน้ำทางหลอดเลือดและ amifostine ไม่ใช่ ondansetron\n✗ C: Ondansetron ไม่มีฤทธิ์ป้องกันพิษต่อหูจาก cisplatin\n✗ D: ไม่มีผลเสริมฤทธิ์ทำลายเซลล์มะเร็งของ cisplatin\n✗ E: ไม่มีผลป้องกันภาวะกดไขกระดูก",
@@ -1853,7 +1853,7 @@
   },
   "79/53": {
    "box": 3,
-   "stem": "ชายประสบอุบัติเหตุจักรยานยนต์ ภาพรังสีทรวงอกพบซี่โครงซ้ายซี่ 8–10 หัก ไม่มี pneumothorax และไม่มี free air ให้ PRC 2 unit แล้วไม่ดีขึ้น โครงสร้างใดน่าจะบาดเจ็บ",
+   "stem": "A man is involved in a motorcycle collision. Chest X-ray shows fractures of the left 8th–10th ribs. There is no pneumothorax and no free air in the abdomen. Despite receiving 2 units of packed red blood cells, his condition does not improve. Which structure is most likely injured?",
    "options": {
     "A": "Liver",
     "B": "Spleen",
@@ -1867,9 +1867,9 @@
   },
   "79/165": {
    "box": 6,
-   "stem": "ทารกแรกเกิดอาเจียนเป็นน้ำดีและท้องอืดไม่นานหลังคลอด ภาพรังสีพบ triple bubble มีลำไส้ส่วนต้นโป่งหลายห่วงและลมส่วนปลายน้อย วินิจฉัยใด",
+   "stem": "A newborn develops bilious vomiting and abdominal distension shortly after birth. Abdominal radiography shows a characteristic “triple-bubble” sign with multiple dilated proximal bowel loops and little distal gas. Which of the following is the most likely diagnosis?",
    "options": {
-    "A": "Hirschsprung disease",
+    "A": "Hirschsprung disease due to loss of ganglion cells",
     "B": "Jejunal atresia",
     "C": "Hypertrophic pyloric stenosis",
     "D": "Meconium ileus",
@@ -1881,7 +1881,7 @@
   },
   "79/166": {
    "box": 21,
-   "stem": "ชายอายุ 28 ปี ท้องเสียเฉียบพลันไม่มีเลือด ไม่มีไข้ ไม่มีลักษณะ invasive ต้องการยาตามอาการที่เป็น peripheral μ-opioid agonist ลดการเคลื่อนไหวลำไส้ ยาใดเหมาะที่สุด",
+   "stem": "A 28-year-old man presents with acute, non-bloody diarrhea occurring several times per day. He has no fever, severe abdominal pain, or signs of invasive infection. Symptomatic treatment is planned with a peripheral μ-opioid receptor agonist to reduce intestinal motility. Which of the following is the most appropriate drug?",
    "options": {
     "A": "Racecadotril",
     "B": "Diphenoxylate",
@@ -1895,13 +1895,13 @@
   },
   "79/167": {
    "box": 31,
-   "stem": "ผู้ป่วยรายใดมีความเสี่ยงเกิด hepatocellular carcinoma สูงที่สุด",
+   "stem": "A 48-year-old man presents for evaluation of chronic liver disease. Which of the following patients has the highest risk of developing hepatocellular carcinoma (HCC)?",
    "options": {
-    "A": "Anti-HCV บวกแต่ไม่พบ HCV RNA",
-    "B": "หญิงอายุน้อยเป็น acute hepatitis A",
-    "C": "ชายแอฟริกันเป็น chronic HBV และสัมผัส aflatoxin นาน",
-    "D": "Alcoholic fatty liver ไม่มี fibrosis",
-    "E": "Acute hepatitis E"
+    "A": "A man with isolated hepatitis C antibody positivity but no detectable HCV RNA",
+    "B": "A young woman with acute hepatitis A infection",
+    "C": "An African man with chronic hepatitis B infection and long-term aflatoxin exposure",
+    "D": "A patient with uncomplicated alcoholic fatty liver disease without fibrosis",
+    "E": "A patient with acute hepatitis E infection"
    },
    "answer": "C",
    "why": "ความเสี่ยงมะเร็งตับ (HCC) สูงที่สุดเกิดจากการเสริมฤทธิ์กันระหว่างการติดเชื้อ HBV เรื้อรังและการสัมผัสสารอะฟลาท็อกซิน\n✗ A: การพบ anti-HCV โดยไม่มี HCV RNA แปลว่าหายจากการติดเชื้อแล้ว ความเสี่ยงต่ำกว่ามาก\n✗ B: ไวรัสตับอักเสบเอเป็นโรคเฉียบพลัน หายขาดได้และไม่กลายเป็นพาหะหรือมะเร็งตับ\n✓ C: HBV แทรกตัวเข้าดีเอ็นเอเซลล์ตับได้โดยตรงและ aflatoxin B1 กระตุ้นการกลายพันธุ์ของยีน p53 จึงเสริมฤทธิ์ก่อมะเร็งตับสูงมาก\n✗ D: ภาวะไขมันพอกตับระยะเริ่มต้นที่ยังไม่มีพังผืดมีความเสี่ยงมะเร็งตับต่ำ\n✗ E: ไวรัสตับอักเสบอีในคนทั่วไปเป็นแบบเฉียบพลัน ไม่ก่อมะเร็งตับ",
@@ -1909,7 +1909,7 @@
   },
   "79/168": {
    "box": 7,
-   "stem": "เด็กอายุ 6 ปีถ่ายเป็นเลือดแบบไม่เจ็บ Tc-99m pertechnetate scan พบ gastric mucosa ผิดที่ในลำไส้เล็ก ความผิดปกติมาจากโครงสร้างตัวอ่อนใด",
+   "stem": "A 6-year-old boy presents with painless lower gastrointestinal bleeding. A Tc-99m pertechnetate scan demonstrates ectopic gastric mucosa within the small intestine. Which embryologic structure is responsible for the congenital abnormality?",
    "options": {
     "A": "Vitelline duct",
     "B": "Urachus",
@@ -1923,13 +1923,13 @@
   },
   "79/169": {
    "box": 17,
-   "stem": "ชายอายุ 22 ปี ถ่ายเป็นน้ำปริมาณมากไม่ปวดหลังกินอาหาร/น้ำปนเปื้อน ขาดน้ำรุนแรง ไม่มีไข้ กลไกท้องเสียคืออะไร",
+   "stem": "A 22-year-old man develops profuse, painless watery diarrhea after consuming contaminated food and water. He has severe dehydration without significant fever or abdominal pain. Which of the following mechanisms is most likely responsible for his diarrhea?",
    "options": {
-    "A": "เพิ่ม cGMP ในเซลล์",
-    "B": "เพิ่ม cAMP ในเซลล์",
-    "C": "ยับยั้งการสร้างโปรตีนที่ 60S",
-    "D": "รุกรานและทำลายเยื่อบุลำไส้",
-    "E": "เพิ่ม Ca²⁺ ในเซลล์"
+    "A": "Increased intracellular cGMP",
+    "B": "Increased intracellular cAMP",
+    "C": "Inhibition of protein synthesis by inactivation of the 60S ribosomal subunit",
+    "D": "Direct invasion and destruction of intestinal epithelial cells",
+    "E": "Increased intracellular Ca²⁺"
    },
    "answer": "B",
    "why": "ถ่ายเหลวเป็นน้ำปริมาณมากไม่ปวดท้อง ไม่มีไข้ และขาดน้ำรุนแรง คืออหิวาตกโรคซึ่งเกิดจาก cholera toxin เพิ่มระดับ cAMP\n✗ A: เป็นกลไกของ heat-stable enterotoxin (ST) จากเชื้อ ETEC\n✓ B: Cholera toxin กระตุ้น Gs-alpha ให้ adenylate cyclase ทำงานต่อเนื่องจน cAMP สูง ทำให้ CFTR หลั่ง Cl- และน้ำออกมามหาศาล\n✗ C: เป็นกลไกของ Shiga toxin ที่ทำให้เซลล์ตายและถ่ายเป็นมูกเลือด\n✗ D: เป็นกลไกของเชื้อ invasive เช่น Shigella หรือ Campylobacter ซึ่งจะมีไข้และถ่ายเป็นเลือด\n✗ E: เป็นกลไกหลักของสารพิษ NSP4 จากเชื้อ rotavirus",
@@ -1937,7 +1937,7 @@
   },
   "79/170": {
    "box": 20,
-   "stem": "เด็กอายุ 2 ปี ถ่ายเป็นน้ำ อาเจียน ไข้ต่ำ 2 วัน เด็กหลายคนในเนอสเซอรีมีอาการคล้ายกัน เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A 2-year-old boy is brought to the clinic with acute watery diarrhea, vomiting, and low-grade fever for 2 days. Several children at his daycare have similar symptoms. Which of the following is the most likely causative pathogen?",
    "options": {
     "A": "Rotavirus",
     "B": "Norovirus",
@@ -1951,7 +1951,7 @@
   },
   "79/171": {
    "box": 23,
-   "stem": "ชายอายุ 32 ปี ถ่ายเหลวเป็นมันกลิ่นเหม็นหลังดื่มน้ำลำธารระหว่างเดินป่า เชื้อเกาะผิวเยื่อบุ duodenum ทำลาย brush border จนดูดซึมผิดปกติ เชื้อใด",
+   "stem": "A 32-year-old man develops foul-smelling, greasy diarrhea after returning from a hiking trip where he drank untreated stream water. The causative organism attaches to the duodenal mucosal surface and damages the brush border, leading to malabsorption. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Entamoeba histolytica",
     "B": "Giardia lamblia",
@@ -1965,7 +1965,7 @@
   },
   "79/172": {
    "box": 31,
-   "stem": "ชายอายุ 58 ปีเป็น chronic hepatitis B พบก้อนเดี่ยวที่ตับ ชิ้นเนื้อเป็นเซลล์ตับร้ายที่สร้างน้ำดีได้ วินิจฉัยใด",
+   "stem": "A 58-year-old man with chronic hepatitis B infection is found to have a solitary liver mass. Biopsy demonstrates malignant hepatocytes with bile production. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Hepatic adenoma",
     "B": "Cholangiocarcinoma",
@@ -1979,13 +1979,13 @@
   },
   "79/173": {
    "box": 17,
-   "stem": "ชายอายุ 28 ปีเป็น ulcerative colitis ถ่ายมูกเลือดบ่อย ส่องกล้องพบการอักเสบต่อเนื่องเริ่มที่ rectum กลไกท้องเสียข้อใดเหมาะที่สุด",
+   "stem": "A 28-year-old man with ulcerative colitis presents with frequent bloody, mucoid diarrhea. Colonoscopy shows continuous mucosal inflammation beginning at the rectum. Which mechanism best explains his diarrhea?",
    "options": {
-    "A": "เพิ่มการหลั่ง Cl⁻ จาก crypt ลำไส้เล็ก",
-    "B": "ลดการหลั่ง Na⁺ จาก crypt ลำไส้ใหญ่",
-    "C": "การดูดซึมน้ำและเกลือแร่ลดลงจากลำไส้ใหญ่อักเสบ",
-    "D": "ลำไส้เคลื่อนไหวมากขึ้นจาก enteric nervous system ถูกทำลาย",
-    "E": "เอนไซม์ตับอ่อนหลั่งมากจนดูดซึมผิดปกติ"
+    "A": "Increased Cl⁻ secretion from small-intestinal crypts",
+    "B": "Decreased Na⁺ secretion from colonic crypts",
+    "C": "Impaired absorption of water and electrolytes due to colonic inflammation",
+    "D": "Increased intestinal motility due to enteric nervous system destruction",
+    "E": "Increased pancreatic enzyme secretion causing malabsorption"
    },
    "answer": "C",
    "why": "Ulcerative colitis มีการอักเสบเป็นแผลต่อเนื่องที่เยื่อบุลำไส้ใหญ่ ทำให้สูญเสียหน้าที่หลักในการดูดซึมน้ำและเกลือแร่กลับ\n✗ A: เป็นกลไกของ secretory diarrhea ในลำไส้เล็ก เช่น อหิวาตกโรค\n✗ B: หน้าที่ปกติของลำไส้ใหญ่คือการดูดซึม Na+ กลับ ไม่ใช่การหลั่ง Na+\n✓ C: เยื่อบุลำไส้ใหญ่ที่อักเสบและเป็นแผลดูดซึมน้ำและโซเดียมไม่ได้ ร่วมกับมีเลือดและเมือกรั่วออกมาจึงเกิดท้องเสีย\n✗ D: การสูญเสีย enteric nervous system ทำให้ลำไส้คลายตัวไม่ได้และเกิดท้องผูกอุดตัน เช่น Hirschsprung disease\n✗ E: การหลั่งเอนไซม์ตับอ่อนมากไม่ได้เป็นสาเหตุของท้องเสียใน ulcerative colitis",
@@ -1993,13 +1993,13 @@
   },
   "79/174": {
    "box": 25,
-   "stem": "หญิงอายุ 25 ปี ตัวเหลือง ตาเหลือง ม้ามโต TB 2.5 DB 0.3 mg/dL AST ALT ALP ปกติ ภาพถ่ายพบนิ่วถุงน้ำดีหลายก้อนโดยท่อน้ำดีไม่ขยาย พยาธิสรีรวิทยาคืออะไร",
+   "stem": "A 25-year-old woman presents with jaundice. Physical examination reveals icteric sclerae and splenomegaly. Laboratory results show total bilirubin 2.5 mg/dL, direct bilirubin 0.3 mg/dL, AST 15 U/L, ALT 20 U/L, and ALP 80 U/L. Abdominal imaging reveals multiple gallstones without dilation of the bile ducts. Which of the following best explains the underlying pathophysiology?",
    "options": {
-    "A": "นิ่วอุด common bile duct",
-    "B": "เม็ดเลือดแดงแตกมากจน bilirubin สร้างเกิน",
-    "C": "ตับ conjugate bilirubin ได้ลดลง",
-    "D": "เซลล์ตับบาดเจ็บรับ bilirubin ไม่ได้",
-    "E": "ท่อน้ำดีในตับอุดตัน"
+    "A": "Obstruction of the common bile duct by a gallstone",
+    "B": "Increased destruction of erythrocytes causing excessive bilirubin production",
+    "C": "Impaired bilirubin conjugation by hepatocytes",
+    "D": "Hepatocellular injury causing impaired bilirubin uptake",
+    "E": "Obstruction of the intrahepatic bile ducts"
    },
    "answer": "B",
    "why": "ตัวเหลืองชนิด indirect bilirubin เด่น เอนไซม์ตับปกติ ม้ามโต และมีนิ่วถุงน้ำดีตั้งแต่อายุน้อย บ่งชี้ภาวะเม็ดเลือดแดงแตกเรื้อรัง\n✗ A: จะทำให้ direct bilirubin และ ALP สูง พร้อมท่อน้ำดีขยายตัว\n✓ B: เม็ดเลือดแดงแตกเรื้อรังทำให้สร้าง unconjugated bilirubin เกินและขับลงน้ำดีมากจนตกตะกอนเป็นนิ่วเม็ดสีดำร่วมกับม้ามโต\n✗ C: ภาวะ conjugation บกพร่อง เช่น Gilbert syndrome ไม่ทำให้ม้ามโตและไม่เกิดนิ่วถุงน้ำดีหลายก้อน\n✗ D: การบาดเจ็บของเซลล์ตับจะทำให้ค่า AST และ ALT สูงขึ้นชัดเจน\n✗ E: ท่อน้ำดีในตับอุดตันจะทำให้ direct bilirubin และ ALP สูงเด่น",
@@ -2007,13 +2007,13 @@
   },
   "79/175": {
    "box": 4,
-   "stem": "ชายอายุ 45 ปีตรวจทวารหนัก พบรอยโรคใน rectum เหนือ pectinate line เลือดดำบริเวณนี้ระบายผ่านหลอดเลือดดำใดเป็นหลัก",
+   "stem": "A 45-year-old man undergoes an anorectal examination. The lesion is located in the rectum above the pectinate line. Which vein is the primary venous drainage of this region?",
    "options": {
-    "A": "Superior rectal v.",
-    "B": "Middle rectal v.",
-    "C": "Inferior rectal v.",
-    "D": "Internal pudendal v.",
-    "E": "Left colic v."
+    "A": "Superior rectal vein",
+    "B": "Middle rectal vein",
+    "C": "Inferior rectal vein",
+    "D": "Internal pudendal vein",
+    "E": "Left colic vein"
    },
    "answer": "A",
    "why": "ลำไส้ตรงส่วนที่อยู่เหนือ pectinate line มีต้นกำเนิดจาก hindgut จึงระบายเลือดดำเข้าสู่ระบบพอร์ทัลผ่าน superior rectal vein\n✓ A: ระบายเลือดจาก rectum เหนือ pectinate line ขึ้นไปยัง inferior mesenteric vein และเข้าสู่ระบบพอร์ทัล\n✗ B: ระบายเลือดจาก rectum ส่วนล่างเข้าสู่ internal iliac vein เป็นทางรอง\n✗ C: ระบายเลือดจากบริเวณใต้ pectinate line เข้าสู่ internal pudendal vein (ระบบ systemic)\n✗ D: รับเลือดจาก inferior rectal vein ในบริเวณใต้ pectinate line\n✗ E: ระบายเลือดดำจากลำไส้ใหญ่ส่วน descending colon",
@@ -2021,7 +2021,7 @@
   },
   "79/176": {
    "box": 14,
-   "stem": "ทารกอายุ 6 เดือนเป็น rotavirus gastroenteritis ถ่ายเป็นน้ำและอาเจียน ไม่มีหลักฐานติดเชื้อแบคทีเรีย ยาใดอาจใช้บรรเทาอาการได้",
+   "stem": "A 6-month-old infant is diagnosed with rotavirus gastroenteritis and presents with acute watery diarrhea and vomiting. There is no evidence of bacterial infection. Which of the following pharmacological treatments may be used to manage the patient's symptoms?",
    "options": {
     "A": "Norfloxacin",
     "B": "Ceftriaxone",
@@ -2036,7 +2036,7 @@
   },
   "79/177": {
    "box": 19,
-   "stem": "ผู้ป่วยถ่ายเหลวเป็นน้ำเฉียบพลัน เพาะเชื้อพบ Gram-negative bacillus ที่มี IMViC ++-- virulence factor ของเชื้อนี้คืออะไร",
+   "stem": "A patient develops acute watery diarrhea. Stool culture grows a Gram-negative bacillus with an IMViC pattern of ++--. Which of the following is the most likely virulence factor of this organism?",
    "options": {
     "A": "P fimbriae",
     "B": "K1 capsule",
@@ -2051,7 +2051,7 @@
   },
   "79/178": {
    "box": 13,
-   "stem": "ชายอายุ 50 ปีเป็น peptic ulcer ได้ยาลดการหลั่งกรดโดย competitive block H2 receptor บน parietal cell ยานี้คือข้อใด",
+   "stem": "A 50-year-old man with peptic ulcer disease is prescribed a medication that reduces gastric acid secretion by competitively blocking histamine H₂ receptors on gastric parietal cells. Which of the following is this drug?",
    "options": {
     "A": "Omeprazole",
     "B": "Ranitidine",
@@ -2065,7 +2065,7 @@
   },
   "79/179": {
    "box": 12,
-   "stem": "หญิงอายุ 42 ปีพบก้อนที่รังไข่ทั้งสองข้าง พยาธิพบ signet-ring cell ที่มี mucin มาก มะเร็งปฐมภูมิน่าจะมาจากอวัยวะใด",
+   "stem": "A 42-year-old woman presents with bilateral ovarian masses. Histopathology shows signet-ring cells containing abundant mucin. Which of the following is the most likely primary site of the malignancy?",
    "options": {
     "A": "Lung",
     "B": "Stomach",
@@ -2079,13 +2079,13 @@
   },
   "79/180": {
    "box": 24,
-   "stem": "ชายอายุ 38 ปีปวดท้องด้านขวาบนและมีอาการทางตับ-ท่อน้ำดี ตรวจอุจจาระพบไข่มีฝา (operculum) มีบ่า (shoulder) และปุ่มเล็กที่ปลายอีกด้าน ติดเชื้อมาทางใด",
+   "stem": "A 38-year-old man presents with right upper quadrant abdominal pain and hepatobiliary symptoms. Stool examination reveals an operculated egg with distinct shoulders and a small knob at the opposite end. Which of the following is the most likely mode of transmission?",
    "options": {
-    "A": "เท้าเปล่าแล้วตัวอ่อนไชผิวหนัง",
-    "B": "ดื่มน้ำปนเปื้อน",
-    "C": "กินผักปนเปื้อน",
-    "D": "กินปลาน้ำจืดดิบหรือไม่สุก",
-    "E": "กินหมูไม่สุก"
+    "A": "Skin penetration while walking barefoot",
+    "B": "Consumption of contaminated drinking water",
+    "C": "Ingestion of contaminated vegetables",
+    "D": "Ingestion of undercooked freshwater fish",
+    "E": "Ingestion of undercooked pork"
    },
    "answer": "D",
    "why": "อาการทางท่อน้ำดีร่วมกับไข่พยาธิขนาดเล็กมีฝาปิด บ่า (shoulder) และปุ่มท้าย (knob) คือพยาธิใบไม้ตับ Opisthorchis viverrini\n✗ A: เป็นทางติดต่อของพยาธิปากขอและ Strongyloides\n✗ B: ไม่ใช่ทางติดต่อหลักของพยาธิใบไม้ตับ\n✗ C: เป็นทางติดต่อของพยาธิใบไม้ลำไส้ใหญ่ (Fasciolopsis) หรือพยาธิในดิน (Ascaris)\n✓ D: ติดจากการกินปลาน้ำจืดดิบหรือสุกๆ ดิบๆ ที่มีระยะ metacercaria ซึ่งเป็นสาเหตุของท่อน้ำดีอักเสบและมะเร็งท่อน้ำดี\n✗ E: เป็นทางติดต่อของ Taenia solium และ Trichinella spiralis",
@@ -2093,13 +2093,13 @@
   },
   "79/181": {
    "box": 2,
-   "stem": "ชายอายุ 58 ปีกิน NSAID นาน มาด้วยเลือดออกทางเดินอาหารส่วนบน ส่องกล้องพบแผลเลือดออกที่ greater curvature ของ gastric antrum หลอดเลือดใดน่าจะเป็นแหล่งเลือดออก",
+   "stem": "A 58-year-old man with a history of long-term NSAID use presents with upper gastrointestinal bleeding. Endoscopy reveals a bleeding ulcer along the greater curvature of the gastric antrum. Which artery is the most likely source of bleeding?",
    "options": {
-    "A": "Left gastroepiploic a.",
-    "B": "Right gastroepiploic a.",
-    "C": "Left gastric a.",
-    "D": "Right gastric a.",
-    "E": "Gastroduodenal a."
+    "A": "Left gastroepiploic artery",
+    "B": "Right gastroepiploic artery",
+    "C": "Left gastric artery",
+    "D": "Right gastric artery",
+    "E": "Gastroduodenal artery"
    },
    "answer": "B",
    "why": "แผลเลือดออกบริเวณ greater curvature ของ gastric antrum (ส่วนล่างขวาของกระเพาะ) อยู่ตรงแนวของ right gastroepiploic artery\n✗ A: วิ่งเลี้ยง greater curvature ส่วนบนด้านซ้าย ไม่ใช่บริเวณ antrum\n✓ B: เป็นแขนงของ gastroduodenal artery ที่วิ่งเลาะ greater curvature บริเวณ antrum ด้านขวาโดยตรง\n✗ C: วิ่งเลี้ยงขอบ lesser curvature ด้านบน\n✗ D: วิ่งเลี้ยงขอบ lesser curvature ด้านล่าง\n✗ E: เป็นแหล่งเลือดออกจำเพาะของแผลผนังด้านหลังของ duodenal bulb ไม่ใช่ greater curvature ของกระเพาะ",
@@ -2107,13 +2107,13 @@
   },
   "79/182": {
    "box": 13,
-   "stem": "ชายอายุ 45 ปีมีอาการกรดเกินซ้ำๆ ต้องการยาที่กินวันละครั้งและกดกรดได้แรง ยานี้มีกลไกใด",
+   "stem": "A 45-year-old man has recurrent symptoms of gastric acid hypersecretion. He prefers a medication that can be taken once daily and provides potent suppression of gastric acid secretion. Which mechanism best describes the drug?",
    "options": {
-    "A": "สะเทินกรดโดยตรง",
-    "B": "ยับยั้ง H⁺/K⁺-ATPase ของ parietal cell แบบ irreversible",
-    "C": "Competitive block H2 receptor",
-    "D": "ยับยั้งการหลั่ง gastrin โดยตรง",
-    "E": "กระตุ้นการสร้าง prostaglandin"
+    "A": "Direct neutralization of gastric acid",
+    "B": "Irreversible inhibition of the H⁺/K⁺-ATPase in parietal cells",
+    "C": "Competitive blockade of H₂ receptors on parietal cells",
+    "D": "Direct inhibition of gastrin secretion",
+    "E": "Stimulation of prostaglandin synthesis"
    },
    "answer": "B",
    "why": "ยาลดกรดที่กินวันละครั้งแต่กดกรดได้แรงและยาวนานที่สุดคือกลุ่ม PPI ที่ยับยั้งปั๊มกรดแบบถาวร\n✗ A: เป็นกลไกของ antacid ซึ่งออกฤทธิ์สั้นและต้องกินบ่อย\n✓ B: PPI จับกับ H+/K+-ATPase แบบ covalent (irreversible) ทำให้ต้องรอเซลล์สร้างปั๊มใหม่จึงออกฤทธิ์นานและกินวันละครั้งได้\n✗ C: เป็นกลไกของ H2 blocker ซึ่งกดกรดได้น้อยกว่าและเกิดภาวะดื้อยา (tolerance) ได้\n✗ D: ยากลุ่ม PPI ไม่ได้ลด gastrin แต่กลับทำให้ระดับ gastrin สูงขึ้นจากการที่กรดลดลง\n✗ E: เป็นกลไกของ misoprostol ซึ่งไม่ได้กดกรดได้แรงเท่า PPI",
@@ -2121,7 +2121,7 @@
   },
   "79/183": {
    "box": 15,
-   "stem": "ชายอายุ 52 ปี LDL-C 60 HDL-C 30 triglyceride 1,500 mg/dL ยาใดเหมาะที่สุดเพื่อลด TG และป้องกันตับอ่อนอักเสบ",
+   "stem": "A 52-year-old man undergoes a lipid profile showing LDL-C of 60 mg/dL, HDL-C of 30 mg/dL, and triglycerides of 1,500 mg/dL. Which medication is most appropriate to reduce his markedly elevated triglyceride level and prevent pancreatitis?",
    "options": {
     "A": "PCSK9 inhibitor",
     "B": "HMG-CoA reductase inhibitor",
@@ -2135,11 +2135,11 @@
   },
   "79/184": {
    "box": 9,
-   "stem": "ชายอายุ 52 ปีมีแผลในกระเพาะ/ลำไส้ซ้ำๆ และท้องเสียเรื้อรัง gastrin สูงมาก เข้าได้กับ Zollinger-Ellison syndrome เซลล์ใดในกระเพาะน่าจะ hyperplasia",
+   "stem": "A 52-year-old man presents with recurrent peptic ulcers and chronic diarrhea. Laboratory testing reveals markedly elevated serum gastrin levels, consistent with Zollinger-Ellison syndrome. Which gastric cell type is most likely to undergo hyperplasia?",
    "options": {
     "A": "Mucous neck cells",
     "B": "Parietal cells",
-    "C": "ECL cells",
+    "C": "Enterochromaffin-like (ECL) cells",
     "D": "Chief cells",
     "E": "G cells"
    },
@@ -2149,13 +2149,13 @@
   },
   "79/185": {
    "box": 28,
-   "stem": "ชายอายุ 35 ปีตรวจก่อนเข้าทำงาน: HBsAg บวก, anti-HBs ลบ, total anti-HBc บวก, HBeAg ลบ สถานะของเขาคืออะไร",
+   "stem": "A 35-year-old man undergoes routine screening before starting work at a hospital. His hepatitis B serology shows: - HBsAg: positive - Anti-HBs: negative - Total anti-HBc: positive - HBeAg: negative Which of the following best describes his current hepatitis B status?",
    "options": {
-    "A": "Acute infection ช่วง window period",
-    "B": "Chronic active hepatitis B",
-    "C": "ได้รับวัคซีน",
-    "D": "Inactive carrier",
-    "E": "ไม่เคยติดเชื้อ"
+    "A": "Acute infection during the window period",
+    "B": "Chronic active hepatitis B infection",
+    "C": "Vaccinated against hepatitis B",
+    "D": "Inactive carrier state",
+    "E": "Never infected"
    },
    "answer": "D",
    "why": "ตรวจคัดกรองในคนไม่มีอาการพบ HBsAg บวก, total anti-HBc บวก แต่ HBeAg ลบ บ่งชี้ว่าติดเชื้อเรื้อรังในระยะไวรัสแบ่งตัวน้อย\n✗ A: ช่วง window period ของการติดเชื้อเฉียบพลันจะต้องตรวจพบ HBsAg เป็นลบ\n✗ B: มักมี HBeAg บวก หรือมีระดับ HBV DNA และค่าเอนไซม์ตับ ALT สูงร่วมด้วย\n✗ C: ผู้ที่ได้รับวัคซีนจะมีผลตรวจเฉพาะ anti-HBs เป็นบวกเพียงอย่างเดียว\n✓ D: เป็นภาวะ inactive carrier (HBeAg-negative chronic HBV infection) ที่มีการติดเชื้อแต่ไวรัสแบ่งตัวต่ำ\n✗ E: ผู้ที่ไม่เคยติดเชื้อจะมีผล HBsAg, anti-HBs และ anti-HBc เป็นลบทั้งหมด",
@@ -2163,13 +2163,13 @@
   },
   "79/186": {
    "box": 12,
-   "stem": "หญิงอายุ 67 ปีเป็น osteoarthritis กิน ibuprofen ประจำหลายเดือน เกิดปวดลิ้นปี่และถ่ายดำ กลไกการบาดเจ็บของเยื่อบุกระเพาะคืออะไร",
+   "stem": "A 67-year-old woman with osteoarthritis has been taking ibuprofen regularly for several months. She develops epigastric pain and black, tarry stools. Which of the following best explains the mechanism of her gastric mucosal injury?",
    "options": {
-    "A": "ยับยั้ง COX-1 อย่างเดียว",
-    "B": "ยับยั้ง COX-2 อย่างเดียว",
-    "C": "ยับยั้งทั้ง COX-1 และ COX-2 ทำให้ prostaglandin ที่ปกป้องลดลง",
-    "D": "ยับยั้งทั้ง COX-1 และ COX-2 โดยการยับยั้งเกล็ดเลือดเป็นกลไกหลัก",
-    "E": "กระตุ้นการหลั่งกรดโดยตรง"
+    "A": "Selective inhibition of COX-1",
+    "B": "Selective inhibition of COX-2",
+    "C": "Inhibition of both COX-1 and COX-2 with reduced protective prostaglandin synthesis",
+    "D": "Inhibition of both COX-1 and COX-2 with inhibition of platelet aggregation as the primary mechanism",
+    "E": "Direct stimulation of gastric acid secretion"
    },
    "answer": "C",
    "why": "Ibuprofen เป็นยาแก้ปวดกลุ่ม non-selective NSAID ที่ทำให้เกิดแผลและเลือดออกในกระเพาะจากการลด prostaglandin ที่ปกป้องเยื่อบุ\n✗ A: Ibuprofen ไม่ใช่ยาที่จำเพาะต่อ COX-1 เพียงอย่างเดียว\n✗ B: การยับยั้งเฉพาะ COX-2 (เช่น celecoxib) ทำให้เกิดแผลในกระเพาะน้อยกว่ามาก\n✓ C: ยับยั้งทั้ง COX-1 และ COX-2 ทำให้ prostaglandin (PGE2/PGI2) ที่ช่วยสร้างเมือก ไบคาร์บอเนต และเลือดเลี้ยงเยื่อบุลดลง\n✗ D: การยับยั้งเกล็ดเลือดช่วยเสริมให้เลือดออกง่ายขึ้น แต่ไม่ใช่กลไกหลักที่ทำให้เกิดแผลในเยื่อบุกระเพาะ\n✗ E: NSAID ไม่ได้กระตุ้นการหลั่งกรดโดยตรง แต่ทำลายเกราะป้องกันกรดของเยื่อบุกระเพาะ",
@@ -2177,9 +2177,9 @@
   },
   "79/187": {
    "box": 21,
-   "stem": "ชายอายุ 24 ปีถ่ายเป็นน้ำเฉียบพลันและอาเจียน ไม่มีไข้สูง ไม่มีเลือด ไม่มีลักษณะ invasive ยาใดเหมาะสำหรับรักษาอาการท้องเสียตามอาการ",
+   "stem": "A 24-year-old man presents with acute watery diarrhea and vomiting. There is no high fever, bloody stool, or evidence of invasive bacterial infection. Which medication is most appropriate for symptomatic treatment of diarrhea?",
    "options": {
-    "A": "Hyoscine-N-butylbromide",
+    "A": "Hyoscine-N-butyl bromide",
     "B": "Racecadotril",
     "C": "Metoclopramide",
     "D": "Sucralfate",
@@ -2191,13 +2191,13 @@
   },
   "79/188": {
    "box": 26,
-   "stem": "หญิงอายุ 45 ปีอัลตราซาวนด์พบนิ่วถุงน้ำดีหลายก้อน เข้าได้กับ cholesterol stone พยาธิกำเนิดข้อใดเหมาะที่สุด",
+   "stem": "A 45-year-old woman undergoes abdominal ultrasonography, which shows multiple gallstones. The stones are consistent with cholesterol stones. Which of the following best explains the underlying pathophysiology?",
    "options": {
-    "A": "ถุงน้ำดีบีบตัวน้อย น้ำดีค้างนาน (stasis)",
-    "B": "สร้าง hemoglobin มากเกิน",
-    "C": "หลั่ง bile acid มากขึ้น",
-    "D": "ท่อน้ำดีติดเชื้อ E. coli",
-    "E": "ดูดซึม cholesterol จากลำไส้มากขึ้น"
+    "A": "Gallbladder stasis causing prolonged bile retention",
+    "B": "Excessive hemoglobin production",
+    "C": "Increased bile acid secretion",
+    "D": "Infection of the biliary tree by Escherichia coli",
+    "E": "Increased intestinal absorption of cholesterol"
    },
    "answer": "A",
    "why": "นิ่วคอเลสเตอรอลเกิดจากสามปัจจัยหลักคือน้ำดีอิ่มตัวด้วยคอเลสเตอรอล การตกผลึกเร็ว และการคั่งค้างของน้ำดีในถุงน้ำดี\n✓ A: ถุงน้ำดีบีบตัวน้อยทำให้น้ำดีค้างนาน (stasis) จึงเอื้อให้ผลึกคอเลสเตอรอลรวมตัวกันเป็นนิ่วได้ง่าย\n✗ B: การสร้างหรือสลายฮีโมโกลบินมากเกินทำให้เกิดนิ่วเม็ดสีดำ (black pigment stone)\n✗ C: การหลั่ง bile acid มากขึ้นจะช่วยละลายคอเลสเตอรอลได้ดีขึ้น จึงลดโอกาสเกิดนิ่ว\n✗ D: การติดเชื้อแบคทีเรียในท่อน้ำดีทำให้เกิดนิ่วเม็ดสีน้ำตาล (brown pigment stone)\n✗ E: การดูดซึมคอเลสเตอรอลจากลำไส้ไม่ใช่กลไกหลักของการเกิดนิ่วคอเลสเตอรอลในถุงน้ำดี",
@@ -2205,13 +2205,13 @@
   },
   "79/189": {
    "box": 15,
-   "stem": "ชายอายุ 42 ปีปวดลิ้นปี่รุนแรงร้าวไปหลัง lipase สูง วินิจฉัย acute pancreatitis ผลตรวจข้อใดเป็นสาเหตุที่ยอมรับของตับอ่อนอักเสบ",
+   "stem": "A 42-year-old man presents with severe epigastric pain radiating to the back and elevated serum lipase. He is diagnosed with acute pancreatitis. Which of the following laboratory findings is a recognized cause of acute pancreatitis?",
    "options": {
-    "A": "Lipoprotein(a) สูง",
-    "B": "LDL สูง",
-    "C": "HDL ต่ำ",
-    "D": "Total cholesterol สูง",
-    "E": "Triglyceride >1,000 mg/dL"
+    "A": "Elevated lipoprotein(a)",
+    "B": "Elevated LDL cholesterol",
+    "C": "Decreased HDL cholesterol",
+    "D": "Elevated total cholesterol",
+    "E": "Triglyceride level >1,000 mg/dL"
    },
    "answer": "E",
    "why": "ภาวะไขมันไตรกลีเซอไรด์ในเลือดสูงรุนแรง (> 1,000 mg/dL) เป็นสาเหตุสำคัญที่กระตุ้นให้เกิดตับอ่อนอักเสบเฉียบพลัน\n✗ A: เป็นปัจจัยเสี่ยงโรคหลอดเลือดหัวใจ ไม่ได้ทำให้เกิดตับอ่อนอักเสบเฉียบพลัน\n✗ B: สัมพันธ์กับภาวะหลอดเลือดแดงแข็ง (atherosclerosis) ไม่ใช่สาเหตุของตับอ่อนอักเสบ\n✗ C: เป็นปัจจัยเสี่ยงโรคหลอดเลือดหัวใจ ไม่ได้ทำให้เกิดตับอ่อนอักเสบ\n✗ D: ระดับคอเลสเตอรอลรวมสูงไม่ได้เป็นสาเหตุโดยตรงของตับอ่อนอักเสบเฉียบพลัน\n✓ E: เอนไซม์ lipase ย่อย TG ปริมาณมหาศาลเป็นกรดไขมันอิสระที่เป็นพิษต่อเซลล์ตับอ่อนและ chylomicron อุดตันหลอดเลือดฝอย",
@@ -2219,7 +2219,7 @@
   },
   "79/190": {
    "box": 18,
-   "stem": "ชายอายุ 20 ปีกินข้าวผัดที่หุงไว้และวางทิ้งที่อุณหภูมิห้อง หลายชั่วโมงต่อมาคลื่นไส้อาเจียนเด่นและปวดท้อง เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A 20-year-old man eats fried rice that had been cooked previously and left at room temperature. Several hours later, he develops prominent nausea and repeated vomiting, followed by abdominal discomfort. Which organism is the most likely cause?",
    "options": {
     "A": "Staphylococcus aureus",
     "B": "Clostridium perfringens",
@@ -2233,13 +2233,13 @@
   },
   "79/205": {
    "box": 29,
-   "stem": "ชายอายุ 58 ปีท้องโตมี ascites: serum albumin 3.0, ascitic albumin 1.2 และ ascitic protein 1.0 g/dL พยาธิสรีรวิทยาใดอธิบายได้ดีที่สุด",
+   "stem": "A 58-year-old man presents with abdominal distension and ascites. Laboratory analysis shows a serum albumin of 3.0 g/dL and an ascitic fluid albumin of 1.2 g/dL, with ascitic fluid protein of 1.0 g/dL. Which of the following pathophysiologic changes most likely explains these findings?",
    "options": {
-    "A": "การระบายน้ำเหลืองจากตับเพิ่มขึ้น",
-    "B": "Hepatic venous outflow เพิ่มขึ้น",
-    "C": "Plasma oncotic pressure เพิ่มขึ้น",
+    "A": "Increased lymphatic drainage from the liver",
+    "B": "Increased hepatic venous outflow",
+    "C": "Increased plasma oncotic pressure",
     "D": "Capillarization of hepatic sinusoids",
-    "E": "Portal venous pressure ลดลง"
+    "E": "Decreased portal venous pressure"
    },
    "answer": "D",
    "why": "ค่า SAAG = 1.8 (≥ 1.1) บ่งชี้ portal hypertension ร่วมกับ ascitic protein ต่ำ (< 2.5) แสดงว่า sinusoid ตับแข็งจนโปรตีนรั่วออกไม่ได้\n✗ A: ท้องมานเกิดขึ้นเมื่อการระบายน้ำเหลืองจากตับไม่เพียงพอ ไม่ใช่เพิ่มขึ้นจนอธิบายโปรตีนต่ำ\n✗ B: การอุดกั้นทางออกหลอดเลือดดำตับ (outflow ลดลง) ต่างหากที่ทำให้เกิดท้องมาน\n✗ C: แรงดัน oncotic ในพลาสมาที่ลดลง (จาก albumin ต่ำ) ต่างหากที่ทำให้เกิดท้องมาน\n✓ D: ในโรคตับแข็ง sinusoid สูญเสียรูพรุนและมี basement membrane (capillarization) ทำให้ความดันสูงแต่โปรตีนรั่วออกไม่ได้\n✗ E: ท้องมานจากโรคตับเกิดจากความดันหลอดเลือดพอร์ทัลสูงขึ้น ไม่ใช่ลดลง",
@@ -2247,7 +2247,7 @@
   },
   "79/213": {
    "box": 4,
-   "stem": "หญิงตั้งครรภ์ปวดรอบทวารขณะถ่าย มีเลือดแดงสดติดอุจจาระ อาการดีขึ้นและหายไปหลังคลอด วินิจฉัยใดน่าจะเป็นมากที่สุด",
+   "stem": "A pregnant woman develops pain around the anus during defecation with bright-red blood on the stool. The symptoms improve and eventually resolve after delivery. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Hemorrhoids",
     "B": "Angioma",

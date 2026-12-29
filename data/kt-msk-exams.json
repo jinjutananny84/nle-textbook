@@ -1,11 +1,11 @@
 {
  "exams": {
   "78/172": {
-   "stem": "กาง (abduct) และหมุนไหล่ออก (lateral rotation) ไม่ได้ โดย supraspinatus และ infraspinatus เสียทั้งคู่ ตำแหน่งรอยโรคอยู่ที่ใด",
+   "stem": "Abduct และ lateral rotation ไหล่ไม่ได้, involve ทั้ง supraspinatus และ infraspinatus m. ผิดปกติที่ไหน",
    "options": {
-    "A": "Axillary n. ที่ quadrangular space",
-    "B": "Suprascapular n. ที่ suprascapular notch",
-    "C": "Suprascapular n. ที่ spinoglenoid notch",
+    "A": "Axillary nerve at quadrilateral space",
+    "B": "Suprascapular nerve at suprascapular notch",
+    "C": "Suprascapular nerve at spinoglenoid notch",
     "D": "Subscapular n.",
     "E": "Long thoracic n."
    },
@@ -17,7 +17,7 @@
    "box": 1
   },
   "75.2/72": {
-   "stem": "infraspinatus ฝ่อ เส้นประสาทใดบาดเจ็บ",
+   "stem": "Atrophy of infraspinatus muscle. Which nerve is injury?",
    "options": {
     "A": "Radial",
     "B": "Axillary",
@@ -33,13 +33,13 @@
    "box": 1
   },
   "76/27": {
-   "stem": "ผู้ป่วยไหล่อ่อนแรง วินิจฉัย quadrangular space syndrome ถามว่า nerve ใดถูกกด",
+   "stem": "A patient has a weak shoulder. He is diagnosed with quadrangular space syndrome. Which nerve is affected?",
    "options": {
-    "A": "Suprascapular n.",
-    "B": "Subscapular n.",
-    "C": "Radial n.",
-    "D": "Ulnar n.",
-    "E": "Axillary n."
+    "A": "Suprascapular nerve",
+    "B": "Subscapular nerve",
+    "C": "Radial nerve",
+    "D": "Ulnar nerve",
+    "E": "Axillary nerve"
    },
    "answer": "E",
    "why": "Quadrangular space มี axillary n. + posterior circumflex humeral a. ผ่าน\nขอบ = teres minor / teres major / long head triceps / surgical neck humerus\n✗ A: Suprascapular n. ผ่าน suprascapular notch ไม่ใช่ quadrangular space\n✗ B: Subscapular n. วิ่งบนผิวหน้า subscapularis ไม่ผ่านช่องนี้\n✗ C: Radial n. ผ่าน triangular interval (ใต้ teres major)\n✗ D: Ulnar n. อยู่ medial ของต้นแขน ผ่านหลัง medial epicondyle\n✓ E: Axillary n. ถูกกดใน quadrangular space\n  deltoid + teres minor อ่อน ชาที่ regimental badge\n▶ ฟังอาจารย์เฉลย [t=9:28]",
@@ -49,7 +49,7 @@
    "box": 1
   },
   "78/134": {
-   "stem": "ให้ภาพ X-ray แล้วถามว่า lesion ทำให้ nerve ใดบาดเจ็บ",
+   "stem": "รูป film. The lesion is causing injury to which nerve?",
    "options": {
     "A": "Radial",
     "B": "Ulnar",
@@ -65,7 +65,7 @@
    "box": 1
   },
   "79/106": {
-   "stem": "ดื่มเหล้าแล้วหลับโดยพาดแขนบนพนักเก้าอี้ ชาที่ด้านหลังแขนท่อนล่างและหลังมือ หน้าที่ใดเสีย",
+   "stem": "A patient drinks alcohol at a party and falls asleep with his arm resting over the back of a chair. He develops numbness over the posterior forearm and dorsum of the hand. Which function is most likely impaired?",
    "options": {
     "A": "Thumb opposition",
     "B": "Finger flexion",
@@ -81,7 +81,7 @@
    "box": 2
   },
   "76/159": {
-   "stem": "claw hand ร่วมกับกล้ามเนื้อเคลื่อนไหวผิดปกติ การเคลื่อนไหวใดเสีย",
+   "stem": "A patient has a clawed hand and impaired muscle movement. Which of the following is likely to be impaired in this patient?",
    "options": {
     "A": "Thumb abduction",
     "B": "Thumb flexion",
@@ -97,7 +97,7 @@
    "box": 2
   },
   "76/230": {
-   "stem": "X-ray lunate dislocation ไปด้านหน้า การเคลื่อนไหวใดทำไม่ได้",
+   "stem": "ให้รูป X-ray กระดูก lunate เกิด anterior dislocation ถามว่าจะทำอะไรไม่ได้?",
    "options": {
     "A": "Thumb abduction",
     "B": "Thumb adduction",
@@ -113,12 +113,12 @@
    "box": 2
   },
   "77/116": {
-   "stem": "โดนกระแทกข้างเข่า กระดูก head of fibula หัก dorsiflex และ evert ไม่ได้ nerve ใดเสีย",
+   "stem": "โดนเสียบข้างเข้าตอนเล่นบอล มี Head of fibular fracture dorxiflex ไม่ได้ eversionไม่ได้ Nerve ไหนเสีย",
    "options": {
-    "A": "Superficial peroneal n.",
-    "B": "Common peroneal n.",
-    "C": "Deep peroneal n.",
-    "D": "Sciatic n."
+    "A": "Superficial peroneal nerve",
+    "B": "Common peroneal nerve",
+    "C": "Deep peroneal nerve",
+    "D": "Sciatic nerve"
    },
    "answer": "B",
    "why": "Common peroneal n. พันรอบ neck of fibula\nเสียทั้ง dorsiflexion และ eversion = บาดเจ็บก่อนแตกแขนง\n✗ A: Superficial peroneal n. อย่างเดียว เสียแค่ eversion\n  dorsiflexion ยังปกติ\n✓ B: Common peroneal n. เสียทั้ง deep (dorsiflexion → foot drop) และ superficial (eversion)\n  ชาหลังเท้าและ lateral leg ด้วย\n✗ C: Deep peroneal n. อย่างเดียว เสีย dorsiflexion + ชาง่ามนิ้ว 1–2\n  eversion ยังปกติ\n✗ D: Sciatic n. จะเสีย hamstring + tibial n. ด้วย\n  และไม่ได้บาดเจ็บจาก head of fibula หัก\n▶ ฟังอาจารย์เฉลย [t=48:39]",
@@ -128,13 +128,13 @@
    "box": 3
   },
   "75.2/54": {
-   "stem": "ชาย 45 ปี ตกจักรยาน tibia+fibula หักขวา มี foot drop แต่ eversion ปกติ เส้นประสาทใดบาดเจ็บ",
+   "stem": "45 years old, male, fell off bicycle Radio: fracture Rt. tibia & fibula PE: foot drop, normal eversion which nerve injured?",
    "options": {
-    "A": "Tibial",
-    "B": "Saphenous",
-    "C": "Common peroneal",
-    "D": "Deep peroneal",
-    "E": "Superficial peroneal"
+    "A": "tibia",
+    "B": "saphenous",
+    "C": "common peroneal",
+    "D": "deep peroneal",
+    "E": "superficial peroneal"
    },
    "answer": "D",
    "why": "Foot drop แต่ eversion ปกติ = เสียเฉพาะ anterior compartment\n✗ A: Tibial n. เสีย plantarflexion/inversion ไม่ใช่ foot drop\n✗ B: Saphenous n. เป็น sensory ล้วน (medial leg) ไม่มีผลต่อการขยับเท้า\n✗ C: Common peroneal n. จะเสียทั้ง dorsiflexion และ eversion\n  โจทย์บอก eversion ปกติ จึงไม่ใช่\n✓ D: Deep peroneal n. เลี้ยง tibialis anterior, EHL, EDL\n  เสียแล้ว dorsiflexion อ่อน = foot drop + ชาง่ามนิ้ว 1–2\n✗ E: Superficial peroneal n. เลี้ยง peroneus longus/brevis = eversion\n  ซึ่งโจทย์บอกว่ายังปกติ\n▶ ฟังอาจารย์เฉลย [t=50:30]",
@@ -144,7 +144,7 @@
    "box": 3
   },
   "75.2/71": {
-   "stem": "foot drop แต่ยัง evert เท้าได้ เส้นประสาทใดบาดเจ็บ",
+   "stem": "Foot drop but can eversion. Which nerve is injury?",
    "options": {
     "A": "Common peroneal",
     "B": "Deep peroneal",
@@ -160,13 +160,13 @@
    "box": 3
   },
   "79/109": {
-   "stem": "เด็กล้มเอามือยันพื้นแขนเหยียด X-ray พบ supracondylar fracture ของ humerus ขวา อาจพบความผิดปกติทางประสาทใด",
+   "stem": "A child falls from a tree onto an outstretched hand with the elbow extended. X-ray shows a supracondylar fracture of the right humerus. Which neurological abnormality may occur?",
    "options": {
     "A": "Wrist drop",
     "B": "Loss of thumb opposition",
     "C": "Ulnar claw hand",
     "D": "Loss of finger abduction",
-    "E": "Inability to extend fingers"
+    "E": "Inability to extend the fingers"
    },
    "answer": "B",
    "why": "Supracondylar fracture (extension type) บาดเจ็บ median n./AIN บ่อยที่สุด\nและเสี่ยง brachial a. บาดเจ็บ → Volkmann ischemic contracture\n✗ A: Wrist drop = radial n. (midshaft humerus fracture)\n✓ B: Median n. บาดเจ็บ → thenar อ่อน thumb opposition เสีย (ape hand)\n✗ C: Ulnar claw hand = ulnar n. (medial epicondyle fracture)\n✗ D: Finger abduction = dorsal interossei (ulnar n.)\n✗ E: เหยียดนิ้วไม่ได้ = radial n./PIN\n▶ ฟังอาจารย์เฉลย [t=46:17]",
@@ -177,7 +177,7 @@
    "box": 4
   },
   "77/115": {
-   "stem": "เด็กตกต้นไม้ supracondylar humerus fracture กล้ามเนื้อใดได้รับผลกระทบ",
+   "stem": "เด็กปีนต้นไม้ เผลอร่วงลงมา ถามว่า supracondylar humerus fracture จะกระทบกับ muscle ไหน",
    "options": {
     "A": "Deltoid",
     "B": "Brachialis",
@@ -194,10 +194,10 @@
    "doubt": "อาจารย์บอกว่าโจทย์ที่จดมาอาจไม่ครบ ตอบ FPL ตามหลัก median ผ่านหน้าข้อศอก"
   },
   "75.2/136": {
-   "stem": "ผู้ป่วย 70 ปี ปวดต้นขา X-ray มีรอยโรค ให้รูป gross specimen เป็นก้อนสีขาวหลายก้อนอัดแน่นใน marrow cavity ยังไม่ทะลุ cortex",
+   "stem": "โจทย์ให้ประวัติประมาณว่า คนไข้~70ปี ปวดๆต้นขาไปหาหมอมีX-rayดูlesion แล้วก็ให้รูป gross specimen มาดังรูป(ไม่แน่ใจว่าใช่ไหม แต่ลักษณะ lesionคือเป็นลักษณะก้อนขาวๆหลายก้อนอัดแน่นกันในbone marrow แต่ไม่ invade ออกมานอก compact bone)",
    "options": {
-    "A": "Osteosarcoma",
-    "B": "Chondrosarcoma"
+    "A": "osteosarcoma",
+    "B": "chondrosarcoma"
    },
    "answer": "B",
    "why": "อายุ 70 ปี + proximal femur + ก้อนสีขาว lobulated ใน marrow ยังไม่ทะลุ cortex = chondrosarcoma\n✗ A: Osteosarcoma พบวัยรุ่นรอบเข่า (metaphysis)\n  ก้อนแข็งเป็นกระดูก ทะลุ cortex ยก periosteum (Codman triangle, sunburst)\n✓ B: Chondrosarcoma พบอายุ 40–70 ปี ที่ pelvis, proximal femur, humerus\n  gross เป็นก้อน lobulated สีขาวเทา-ฟ้า มันวาว (hyaline cartilage) อยู่ใน medullary cavity\n  X-ray มี ring-and-arc (popcorn) calcification\n▶ ฟังอาจารย์เฉลย [t=1:03:54]",
@@ -208,7 +208,7 @@
    "box": 5
   },
   "78/103": {
-   "stem": "ก้อนที่ distal femur พยาธิพบ cartilage cap เป็น hyaline cartilage และ medullary cavity ต่อเนื่องกับกระดูก femur",
+   "stem": "A patient has a tumor at distal femur. Pathology shows cartilage cap containing hyaline-type cartilage, medullary cavity of tumor is continuous with femur. What is the diagnosis?",
    "options": {
     "A": "Enchondroma",
     "B": "Osteoblastoma",
@@ -224,7 +224,7 @@
    "box": 5
   },
   "79/107": {
-   "stem": "ผู้ป่วย 40 ปีมีก้อนกระดูกงอกจาก medullary bone ภาพถ่ายเป็นก้อน osteocartilaginous ยื่นออกนอกกระดูก",
+   "stem": "A 40-year-old patient presents with a bony mass arising from the medullary bone. Imaging shows an osteocartilaginous mass that projects outward from the bone. What is the most likely diagnosis?",
    "options": {
     "A": "Osteochondroma",
     "B": "Osteosarcoma",
@@ -240,7 +240,7 @@
    "box": 5
   },
   "76/128": {
-   "stem": "ปวดหลังร้าวลงขาซ้ายทันทีหลังยกของหนัก วินิจฉัยอะไร",
+   "stem": "A patient suffers from sudden pain in the back radiating to the left leg. The pain occurs after lifting heavy objects. What is the most likely diagnosis?",
    "options": {
     "A": "Lumbar scoliosis",
     "B": "Lumbar spondylolisthesis",
@@ -256,13 +256,13 @@
    "box": 6
   },
   "77/120": {
-   "stem": "ยกของหนักปวดร้าวหลังลงขา ชาหลังเท้าและฝ่าเท้า hip abduction อ่อน dorsiflex ไม่ได้ วินิจฉัย",
+   "stem": "ยกของหนักร้าวจากหลังลงมาถึงขา มี dorsal and sole of foot loss of sensation, abduction of hip , unable to dorsiflex foot ถาม provisional diagnosis",
    "options": {
     "A": "Lumbar sprain",
     "B": "Spondylosis",
-    "C": "Disc herniation L3-L4",
-    "D": "Disc herniation L4-L5",
-    "E": "Disc herniation L5-S1"
+    "C": "Disc herniation of L3-L4",
+    "D": "Disc herniation of L4-L5",
+    "E": "Disc herniation of L5-S1"
    },
    "answer": "D",
    "why": "Posterolateral herniation กดรากที่ออกระดับล่าง\nDorsiflexion อ่อน + hip abduction อ่อน + ชาหลังเท้า = L5 root → disc L4–L5\n✗ A: Lumbar sprain ไม่มีอาการทางระบบประสาท\n✗ B: Spondylosis เป็นข้อเสื่อมเรื้อรัง ไม่ใช่ปวดร้าวเฉียบพลัน\n✗ C: L3–L4 กด L4 root: knee reflex ลด ชา medial leg\n✓ D: L4–L5 กด L5 root: dorsiflexion/big toe extension อ่อน\n  hip abduction (gluteus medius) อ่อน ชาหลังเท้า\n✗ E: L5–S1 กด S1 root: plantarflexion อ่อน ankle reflex ลด ชาฝ่าเท้า/lateral foot\n▶ ฟังอาจารย์เฉลย [t=1:13:01]",
@@ -273,7 +273,7 @@
    "box": 6
   },
   "77/8": {
-   "stem": "เด็กหญิง 10 ปีกระดูกหักจากล้มจักรยาน มีประวัติ long bone fracture ซ้ำ PE ตามรูป (น่าจะ blue sclera) collagen ชนิดใดผิดปกติ",
+   "stem": "A 10-year-old girl fell off a bike, bone fracture. PE: shown in figure. Hx of long bone fractures. What type of collagen is defective in the patient?",
    "options": {
     "A": "Type I",
     "B": "Type II",
@@ -289,7 +289,7 @@
    "box": 7
   },
   "79/114": {
-   "stem": "เด็ก 4 ปีศีรษะเอียงไปขวาค้าง คางชี้ไปทางซาย กล้ามเนื้อใดผิดปกติ",
+   "stem": "A 4-year-old child is brought to the clinic because his head is persistently tilted to the right, with his chin pointing toward the left. Which of the following muscles is most likely affected?",
    "options": {
     "A": "Trapezius",
     "B": "Splenius capitis",
@@ -305,7 +305,7 @@
    "box": 7
   },
   "78/85": {
-   "stem": "ยาใดเป็นยากระตุ้นการสร้างกระดูกสำหรับ postmenopausal osteoporosis",
+   "stem": "What is a bone formation drug for menopause?",
    "options": {
     "A": "Teriparatide",
     "B": "Alendronate",
@@ -320,12 +320,12 @@
    "box": 8
   },
   "78/92": {
-   "stem": "กลไกของ PTH แบบให้เป็นช่วง ๆ (intermittent) ในการรักษา osteoporosis",
+   "stem": "What is the mechanism of intermittent parathyroid hormone use for osteoporosis?",
    "options": {
-    "A": "ยับยั้ง osteoclast",
-    "B": "กระตุ้น osteoblast",
-    "C": "เพิ่ม OPG",
-    "D": "ยับยั้ง RANKL"
+    "A": "Inhibit osteoclast",
+    "B": "Stimulate osteoblast",
+    "C": "Increase OPG",
+    "D": "Inhibit RANKL"
    },
    "answer": "B",
    "why": "PTH แบบเป็นช่วง ๆ = anabolic, PTH สูงต่อเนื่อง = resorption\n✗ A: ยับยั้ง osteoclast เป็นกลไกยา antiresorptive (bisphosphonate)\n✓ B: Intermittent PTH กระตุ้น osteoblast (ลด sclerostin ลด osteoblast apoptosis)\n  bone formation > resorption\n✗ C: เพิ่ม OPG เป็นผลตรงข้าม PTH สูงต่อเนื่องจะลด OPG\n✗ D: ยับยั้ง RANKL เป็นกลไก denosumab\n▶ ฟังอาจารย์เฉลย [t=1:32:36]",
@@ -335,7 +335,7 @@
    "box": 8
   },
   "76/258": {
-   "stem": "กระดูกหักพบ osteopenia ยาใดเป็นสาเหตุ",
+   "stem": "Bone fracture reveals osteopenia. Which drug can cause this symptom?",
    "options": {
     "A": "Diclofenac",
     "B": "Prednisolone"
