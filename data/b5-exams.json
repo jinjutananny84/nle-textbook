@@ -1,11 +1,11 @@
 {
  "exams": {
   "74.2/71": {
-   "stem": "หญิงสูงอายุปวดข้อนิ้วมือ และปวดข้อเท้า/เท้ามากขึ้นเมื่อยืนเดินระหว่างวัน",
+   "stem": "คนไข้หญิงแก่ มีอาการปวดข้อนิ้วมือและมีการอาการปวดข้อเท้ามากขึ้นเมื่อยืนระหว่างวันคนไข้คนนี้เป็นโรคอะไร",
    "options": {
     "A": "Osteoarthritis",
-    "B": "Gouty arthritis",
-    "C": "Rheumatoid arthritis"
+    "B": "gouty arthritis",
+    "C": "rhumatoid arthritis"
    },
    "answer": "A",
    "why": "ปวดแบบ mechanical (มากขึ้นเมื่อลงน้ำหนักระหว่างวัน ดีขึ้นเมื่อพัก) ในผู้สูงอายุ\n✓ A: OA: ข้อนิ้ว DIP/PIP (Heberden/Bouchard)\n✗ B: Gout = acute monoarthritis ปวดบวมแดงฉับพลัน\n✗ C: RA: morning stiffness > 1 ชม. ดีขึ้นเมื่อขยับ MCP/PIP สมมาตร",
@@ -15,7 +15,7 @@
    "box": 1
   },
   "76/244": {
-   "stem": "เข่าไม่บวม ไม่แดง มีแต่ crepitation วินิจฉัยอะไร",
+   "stem": "Knee no swelling no redness only crepitation sound",
    "options": {
     "A": "Osteoarthritis",
     "B": "Ankylosing spondylitis",
@@ -30,12 +30,12 @@
    "box": 1
   },
   "77/121": {
-   "stem": "ปวดมือ-เข่า morning stiffness บวมที่ knee, MCP, PIP ไม่เป็น DIP กลไกในข้อคืออะไร",
+   "stem": "มีอาการปวดมือปวดเข่า มี stiffness ที่ดีขึ้นตอนเช้า อาการมีบวมที่ข้อเข่า MCP, PIP ส่วน DIP normal ถาม pathogenesis occur ในข้อ",
    "options": {
     "A": "Pannus formation + synovial hyperplasia",
     "B": "Necrosis of articular cartilage",
-    "C": "Degenerative change of articular cartilage + subchondral sclerosis",
-    "D": "Crystal-induced knee inflammation"
+    "C": "Degenerative change of articular cartilage and subchondral sclerosis",
+    "D": "Crystal induced knee inflammation"
    },
    "answer": "A",
    "why": "MCP/PIP spare DIP + morning stiffness = RA\n✓ A: Synovitis → synovial hyperplasia + pannus กัด cartilage/bone (marginal erosion)\n✗ B: Necrosis of cartilage = AVN\n✗ C: Degenerative + subchondral sclerosis = OA (DIP/PIP, stiffness สั้น)\n✗ D: Crystal = gout/CPPD",
@@ -45,12 +45,12 @@
    "box": 1
   },
   "75.1/81": {
-   "stem": "ผู้ป่วย RA รักษาด้วย CTLA4-Ig fusion protein ที่กันไม่ให้ CD28 จับ CD80/86 บน APC แล้ว IL-2 ลดลง อาการดีขึ้น ถามว่ากลไกคืออะไร",
+   "stem": "เป็น Rheumatoid arthritis รักษาด้วย CTLA4 Ig fusion protein ที่ป้องกันการ binding ของCD28 กับ CD80/86 บน APC แล้ว protein C กับ IL-2 ลดลง อาการดีขึ้น ถามว่าดีขึ้นเพราะกลไกอะไร",
    "options": {
-    "A": "Sensitization",
-    "B": "Peripheral tolerance",
-    "C": "Complement inhibition",
-    "D": "Clearance of immune complex"
+    "A": "sensitization",
+    "B": "peripheral tolerance",
+    "C": "complement inhibition",
+    "D": "clearance of immune complex"
    },
    "answer": "B",
    "why": "Abatacept ปิด costimulation signal 2 (CD28–B7) → T cell ได้แค่ signal 1 → anergy\n✗ A: Sensitization เป็นทิศตรงข้าม\n✓ B: Peripheral tolerance\n✗ C: ไม่เกี่ยวกับ complement\n✗ D: ไม่เกี่ยวกับ immune complex clearance",
@@ -60,7 +60,7 @@
    "box": 2
   },
   "76/199": {
-   "stem": "ยาที่จับ CD80/86 กันไม่ให้จับ CD28 ผลคืออะไร",
+   "stem": "A drug that has anti-CD80/86 property is administered to a patient in need. It interferes with CD80/86 and CD28 interaction. What is the consequence of this mechanism?",
    "options": {
     "A": "Sensitization",
     "B": "T cell anergy",
@@ -76,7 +76,7 @@
    "box": 2
   },
   "76/65": {
-   "stem": "monoclonal antibody ต่อ interleukin ใดใช้รักษา rheumatoid arthritis",
+   "stem": "Monoclonal antibodies targeting which interleukin is used for rheumatoid arthritis?",
    "options": {
     "A": "IL-1",
     "B": "IL-2",
@@ -93,9 +93,9 @@
    "box": 2
   },
   "77/124": {
-   "stem": "ผู้ป่วย RA ใช้อะไรรักษา (ตัวเลือกจำได้ IL-1)",
+   "stem": "ให้อาการ rheumatoid arthritis ถามว่าใช้อะไรรักษา",
    "options": {
-    "A": "IL-1 (anti-IL-1/IL-1R antagonist)"
+    "A": "IL-1"
    },
    "answer": "A",
    "why": "ไฟล์จำตัวเลือกได้แค่ IL-1 (น่าจะชุดเดียวกับ 76/65)\n✓ A: IL-1 (anakinra)\n  Biologics หลักใน RA: anti-TNF, anti-IL-6R, CTLA4-Ig, anti-CD20, JAK inhibitor",
@@ -106,12 +106,12 @@
    "box": 2
   },
   "77/44": {
-   "stem": "รักษา RA ด้วย tofacitinib กลไกคืออะไร",
+   "stem": "ในการรักษา RA ให้ยา tofacitinib ถามกลไกการออกฤทธิ์",
    "options": {
     "A": "Inhibit JAK2 & JAK3",
     "B": "Inhibit IL-1",
     "C": "Inhibit IL-6",
-    "D": "Inhibit TNF-α"
+    "D": "Inhibit TNF-a"
    },
    "answer": "A",
    "why": "✓ A: Tofacitinib = JAK inhibitor (เด่น JAK1/3) ตัดสัญญาณ JAK-STAT; SE: herpes zoster, VTE\n✗ B: IL-1 = anakinra\n✗ C: IL-6R = tocilizumab\n✗ D: TNF-α = infliximab/adalimumab/etanercept",
@@ -121,7 +121,7 @@
    "box": 2
   },
   "77/62": {
-   "stem": "หญิง 40 ปีเป็น RA ใช้ NSAID: Hb 10, MCV 76, serum iron 30, TIBC 180, ferritin 100 เข้าได้กับภาวะใด",
+   "stem": "ผู้ป่วยหญิงอายุ 40 ปี ป่วยเป็นโรค Rheumatoid arthritis และใช้ NSAIDs อยู่มีผล CBC ดังนี้ Hb 10, Hct 30, WBC 6,000 (N70 L30) Platelet 250,000 MCV 76, Serum iron 30, TIBC 180, Serum ferritin 100 อาการของผู้ป่วยน่าจะสอดคล้องกับภาวะใดมากที่สุด",
    "options": {
     "A": "Thalassemia",
     "B": "Iron deficiency anemia",
@@ -137,7 +137,7 @@
    "box": 2
   },
   "77/80": {
-   "stem": "methotrexate ทำให้ขาดวิตามินอะไร",
+   "stem": "Methotrexate ทำให้ขาดวิตามินอะไร",
    "options": {
     "A": "B12",
     "B": "Folate"
@@ -150,7 +150,7 @@
    "box": 2
   },
   "78/100": {
-   "stem": "ผู้ป่วย RA ยาใดทำให้สูญเสียการมองเห็น",
+   "stem": "คนไข้ RA ยาอะไรทำให้ vision loss",
    "options": {
     "A": "Methotrexate",
     "B": "Leflunomide",
@@ -166,7 +166,7 @@
    "box": 2
   },
   "78/154": {
-   "stem": "Morning stiffness ดีขึ้นเมื่อขยับ ปวดที่ข้อ PIP และ MCP",
+   "stem": "Morning stiffness, relief at rest, pain at PIP MCP joint. What is the diagnosis?",
    "options": {
     "A": "Rheumatoid arthritis",
     "B": "Ankylosing spondylitis",
@@ -181,7 +181,7 @@
    "box": 2
   },
   "79/108": {
-   "stem": "หญิง 45 ปีปวดและข้อติดหลายข้อเล็กสมมาตร แย่ตอนเช้า autoantibody ใดจำเพาะที่สุด",
+   "stem": "A 45-year-old woman presents with symmetrical pain and stiffness of multiple small joints that is worse in the morning. Laboratory testing is performed to identify an autoantibody with high specificity for the suspected diagnosis. Which antibody is most specific?",
    "options": {
     "A": "Anti-Sm",
     "B": "Anti-SSA",
@@ -197,7 +197,7 @@
    "box": 2
   },
   "79/4": {
-   "stem": "หญิง 50 ปีเป็น RA ใช้ยาระยะยาวคู่กับ folic acid แล้วหยุดกิน (folate) ต่อมามีแผลในปาก อ่อนเพลีย ซีด MCV 132 fL ยาใดเป็นสาเหตุ",
+   "stem": "A 50-year-old woman with rheumatoid arthritis has been receiving long-term treatment with medication along with folic acid supplementation. She stops taking it and subsequently develops mouth ulcers and fatigue. Laboratory results show anemia with an MCV of 132 fL. Which of the following medications is most likely responsible?",
    "options": {
     "A": "Etanercept",
     "B": "Hydroxychloroquine",
@@ -213,7 +213,7 @@
    "box": 2
   },
   "74.1/60": {
-   "stem": "เข่าบวม แดง ร้อน (น่าจะ septic arthritis) เชื้อก่อโรคที่พบบ่อยที่สุด",
+   "stem": "เข่าบวมแดง (น่าจะ septic arthritis) what is the most likely cause",
    "options": {
     "A": "Staphylococcus epidermidis",
     "B": "Staphylococcus aureus"
@@ -226,7 +226,7 @@
    "box": 3
   },
   "74.1/73": {
-   "stem": "ผู้ป่วยอาการเข้าได้กับ SLE ถามว่าตรวจ serum antibody จะพบอะไร",
+   "stem": "อาการมาแบบ SLE ถามว่าตรวจ serum Ab จะเจออะไร",
    "options": {
     "A": "ANA"
    },
@@ -239,9 +239,9 @@
   },
   "74.2/16": {
    "box": 3,
-   "stem": "ผู้ป่วยมีอาการของ rheumatic fever อาการเกิดจากปัจจัยใดของเชื้อ",
+   "stem": "คนไข้มาด้วยอาการของ rheumatic fever ถามว่าอาการเกิดจากอะไร",
    "options": {
-    "A": "Streptolysin O",
+    "A": "streptolysin O",
     "B": "M protein",
     "C": "Hyaluronic acid capsule",
     "D": "Streptokinase"
@@ -252,7 +252,7 @@
    "options_reconstructed": true
   },
   "76/165": {
-   "stem": "หญิงมี arthritis, malar rash, discoid rash ควรตรวจคัดกรองด้วยอะไร",
+   "stem": "A woman has arthritis, malar rash, and discoid rash. Which of the following is the most appropriate screening?",
    "options": {
     "A": "Anti-Sm",
     "B": "Anti-dsDNA",
@@ -269,7 +269,7 @@
   },
   "76/203": {
    "box": 3,
-   "stem": "Pansystolic murmur ที่ apex มีประวัติ subcutaneous nodules ปวดข้อ และเจ็บคอ ควรส่งตรวจใดก่อน",
+   "stem": "A patient presents with pansystolic murmur at heart apex. He has a history of subcutaneous nodules, joint pain, and sore throat. Which test needs to be done first?",
    "options": {
     "A": "ASO titer",
     "B": "HACEK hemoculture",
@@ -282,7 +282,7 @@
    "options_reconstructed": true
   },
   "77/122": {
-   "stem": "3 เดือนหลัง knee arthroplasty เข่าบวมแดง joint fluid WBC 90,000 gram-positive cocci in clusters กลไกก่อโรคสำคัญที่สุด",
+   "stem": "ประวัติ knee arthroplasty 3 เดือนพบว่าเข่า บวมแดง เจาะ joint aspiration WBC 90000 with gram positive cocci in cluster. Most important pathogenesis",
    "options": {
     "A": "Biofilm formation",
     "B": "Streptolysin O",
@@ -296,12 +296,12 @@
    "box": 3
   },
   "77/27": {
-   "stem": "ผู้ป่วยมี malar rash (SLE active) ระดับ complement เป็นอย่างไร",
+   "stem": "Malar rash",
    "options": {
-    "A": "Low C3, low C4, low CH50",
-    "B": "Low C3, low C4, high CH50",
-    "C": "Low C3, high C4, high CH50",
-    "D": "High C3, low C4, low CH50"
+    "A": "Low C3 low C4 low CD 50",
+    "B": "Low C3 low C4 high CD 50",
+    "C": "Low C3 high C4 high CD 50",
+    "D": "High C3 low C4 low CD 50"
    },
    "answer": "A",
    "why": "SLE active: immune complex → classical pathway → ใช้ C1q/C4/C2/C3\n✓ A: C3 ต่ำ C4 ต่ำ CH50 ต่ำ\n✗ B: CH50 ต้องต่ำตาม (วัด classical pathway ทั้งเส้น)\n✗ C: C3 ต่ำ C4 ปกติ/สูง = alternative pathway (PSGN, C3 glomerulopathy)\n✗ D: C3 สูงไม่เข้ากับการใช้ complement",
@@ -311,7 +311,7 @@
    "box": 3
   },
   "78/153": {
-   "stem": "เข่าบวมแดง อาการเข้า septic arthritis เชื้อที่เป็นสาเหตุ",
+   "stem": "Red swollen knee อาการ septic arthritis. What is the causative organism?",
    "options": {
     "A": "Streptococcus pyogenes",
     "B": "Staphylococcus aureus"
@@ -324,7 +324,7 @@
    "box": 3
   },
   "78/170": {
-   "stem": "ชาย 60 ปี DM เข่าบวมแดงแบบ acute X-ray มี joint effusion ไม่มีประวัติบาดเจ็บ เชื้อน่าจะเป็นอะไร",
+   "stem": "A 60-year-old man with underlying diabetes presents with an erythematous, swelling knee. X-ray shows concentric joint swallowing. What is the causative organism? (โจทย์ให้มาแค่นี้ onset ค่อนข้าง acute มาก ๆ ไม่มีประวัติ trauma อะไรที่จะ inoculate เชื้อเข้าไปในเข่า)",
    "options": {
     "A": "Haemophilus spp.",
     "B": "Kingella kingae",
@@ -340,9 +340,9 @@
   },
   "78/171": {
    "box": 3,
-   "stem": "สงสัย rheumatic fever (ปวดข้อ หลังเจ็บคอ) — ควรตรวจอะไร",
+   "stem": "น่าจะ rheumatic fever ปวดข้อ เจ็บคอ ตรวจอะไร",
    "options": {
-    "A": "Antistreptolysin O (ASO)",
+    "A": "Antistreptolysin O",
     "B": "Hemoculture"
    },
    "answer": "A",
@@ -351,7 +351,7 @@
   },
   "79/153": {
    "box": 3,
-   "stem": "หญิง 20 ปี ไข้ migratory polyarthritis murmur ใหม่ หลังเจ็บคอไม่กี่สัปดาห์ — วินิจฉัยอะไร",
+   "stem": "A 20-year-old woman presents with fever, malaise, migratory polyarthritis, and a newly detected heart murmur. She reports having had pharyngitis several weeks earlier. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Infective endocarditis",
     "B": "Acute rheumatic fever",
@@ -365,7 +365,7 @@
   },
   "79/40": {
    "box": 3,
-   "stem": "เด็กเป็น acute rheumatic fever (carditis) แล้วได้ penicillin V ต่อเนื่องอีก 10 ปี — การใช้ยาแบบนี้เรียกว่าอะไร",
+   "stem": "A 5-year-old boy presents with a migrating polyarthritis affecting his knees and ankles, a new-onset holosystolic murmur, and a faint, non-pruritic, erythematous rash with central clearing on his trunk following an untreated sore throat three weeks prior. He got diagnosed with acute rheumatic fever. He was administered with penicillin V for ten more years. What is this type of drug usage called?",
    "options": {
     "A": "Switch therapy",
     "B": "Primary prophylaxis",
@@ -378,7 +378,7 @@
    "why": "✗ A: Switch therapy = เปลี่ยนยาฉีดเป็นยากิน\n✗ B: Primary = รักษา strep pharyngitis กันไม่ให้เกิด ARF ครั้งแรก\n✓ C: Secondary prophylaxis: ให้ต่อเนื่องหลังเป็น ARF กันติด GAS ซ้ำและ RHD\n✗ D: PrEP ใช้กับ HIV\n✗ E: PEP = ให้หลังสัมผัสเชื้อครั้งเดียว"
   },
   "75.2/111": {
-   "stem": "ชายมี acute gout attack ระหว่างรักษา TB ด้วย regimen มาตรฐาน ยาตัวใดเป็นสาเหตุ",
+   "stem": "ผช เป็น gout have acute gout attack ก่อนหน้านี้เป็น TB ได้รับยา regimen ปกติ ยาอะไรที่ทำให้เกิดอาการนี้",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -394,7 +394,7 @@
    "box": 4
   },
   "75.2/68": {
-   "stem": "ยาต้านวัณโรคตัวใดทำให้ปวดข้อ",
+   "stem": "Anti-TB drugs that cause joint pain?",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -410,12 +410,12 @@
    "box": 4
   },
   "75.2/87": {
-   "stem": "ยาต้าน TB ตัวใดทำให้เกิด gout",
+   "stem": "Effect Anti TB drugs อันไหนที่ทำให้เกิด gout",
    "options": {
     "A": "Isoniazid",
     "B": "Pyrazinamide",
     "C": "Rifampicin",
-    "D": "Ethambutol"
+    "D": "Ethambutol?"
    },
    "answer": "B",
    "why": "✗ A: INH → neuropathy, hepatitis\n✓ B: Pyrazinamide กระตุ้น URAT1 reabsorption → hyperuricemia/gout\n✗ C: Rifampicin → orange secretion\n✗ D: Ethambutol ทำได้แต่พบน้อย SE หลักคือ optic neuritis",
@@ -425,10 +425,10 @@
    "box": 4
   },
   "77/3": {
-   "stem": "ผู้ป่วยอาการเข้าได้กับ gout ได้ colchicine กลไกยาคืออะไร",
+   "stem": "ให้อาการประมาณว่าเป็น gout ละให้ยา Colchicine What is the mechanism of this drug?",
    "options": {
     "A": "Inhibit xanthine oxidase",
-    "B": "Inhibit uric acid reabsorption",
+    "B": "Inhibit uric reabsorption",
     "C": "Inhibit microtubule polymerization"
    },
    "answer": "C",
@@ -439,7 +439,7 @@
    "box": 4
   },
   "78/111": {
-   "stem": "ผู้ป่วย gout ที่ 1st MTP สองข้าง ยาใดห้ามใช้ถ้ามี HLA-B*58:01",
+   "stem": "A patient has swelling at the 1st MTP joint of both toes. Blood test suggests hyperuricemia. A patient is going to be prescribed a drug to alleviate symptoms. What is the HLA-B*58:01 contraindication drug?",
    "options": {
     "A": "Allopurinol",
     "B": "Colchicine",
@@ -454,7 +454,7 @@
    "box": 4
   },
   "78/142": {
-   "stem": "ให้รูป crystal จากน้ำไขข้อ ถามว่าเป็น crystal อะไร",
+   "stem": "รูป crystal นี้เป็นอะไร",
    "options": {
     "A": "Calcium pyrophosphate dihydrate crystals",
     "B": "Monosodium urate crystals"
@@ -467,7 +467,7 @@
    "box": 4
   },
   "79/10": {
-   "stem": "ผู้ป่วยวัณโรคได้ยาสูตรมาตรฐานไม่กี่สัปดาห์ มีปวดข้อและ uric acid สูง ยาใดเป็นสาเหตุ",
+   "stem": "A 45-year-old patient with pulmonary tuberculosis is started on standard anti-tuberculosis therapy. After several weeks of treatment, he develops joint pain and an elevated serum uric acid level. Which of the following drugs is most likely responsible?",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -483,13 +483,13 @@
    "box": 4
   },
   "79/104": {
-   "stem": "ผู้ป่วย gout เกิด SJS/TEN หลังเริ่ม allopurinol การจัดการระยะยาวที่เหมาะสม",
+   "stem": "A patient with gout developed Stevens-Johnson syndrome/toxic epidermal necrolysis (SJS/TEN) after starting allopurinol. What is the most appropriate long-term management?",
    "options": {
-    "A": "ตรวจ HLA-B*58:01 ถ้าลบให้ยาต่อ",
-    "B": "เริ่มใหม่ขนาดต่ำ",
-    "C": "หยุดถาวรและหลีกเลี่ยง allopurinol",
-    "D": "ให้ต่อพร้อม steroid ป้องกัน",
-    "E": "เปลี่ยนเป็น xanthine oxidase inhibitor ตัวอื่นทันที"
+    "A": "Check HLA-B58:01 and restart allopurinol if negative",
+    "B": "Restart allopurinol at a lower dose",
+    "C": "Permanently discontinue and avoid allopurinol",
+    "D": "Continue allopurinol with corticosteroid prophylaxis",
+    "E": "Switch to another xanthine oxidase inhibitor immediately"
    },
    "answer": "C",
    "why": "SJS/TEN/DRESS = ห้าม rechallenge ตลอดชีวิต บันทึกแพ้ยา\n✗ A: ตรวจ HLA ใช้ก่อนเริ่มยา ไม่ใช่หลังเกิดแล้ว\n✗ B: ลดขนาดไม่ป้องกัน\n✓ C: หยุดถาวรและหลีกเลี่ยง allopurinol\n✗ D: Steroid ไม่ป้องกัน\n✗ E: Febuxostat ต้องระวัง เริ่มโดยผู้เชี่ยวชาญ ไม่ใช่เปลี่ยนทันที (อาจใช้ probenecid แทน)",
@@ -499,12 +499,12 @@
    "box": 4
   },
   "74.2/51": {
-   "stem": "celecoxib เพิ่มความเสี่ยง MI ผ่านกลไกใด",
+   "stem": "Celecoxib ทำให้เกิด mi จากอะไร",
    "options": {
-    "A": "PGE2 เพิ่ม",
+    "A": "PGE2 เพิ่ม?",
     "B": "PGD2 เพิ่ม",
     "C": "PGI2 ลด",
-    "D": "PGF2 ลด",
+    "D": "PGF2 ลด?",
     "E": "TXA2 ลด"
    },
    "answer": "C",
@@ -515,7 +515,7 @@
    "box": 5
   },
   "76/208": {
-   "stem": "steroid ยับยั้งเอนไซม์อะไร",
+   "stem": "ให้ยา steroid ไปยับยั้ง เอนไซม์อะไร",
    "options": {
     "A": "Inhibit phospholipase A2",
     "B": "(enzyme เปลี่ยน AA → ... จำไม่ครบ)",
@@ -529,7 +529,7 @@
    "box": 5
   },
   "77/46": {
-   "stem": "NSAID ตัวใดทำให้เกิด neurological symptoms",
+   "stem": "NSAID ตัวไหนทำให้เกิด neurological symptoms",
    "options": {
     "A": "Aspirin",
     "B": "Ibuprofen",
@@ -544,7 +544,7 @@
    "box": 5
   },
   "77/48": {
-   "stem": "ผู้ป่วยซึมเศร้ากิน aspirin เกินขนาด ระดับ salicylate สูง ข้อใดเกิดน้อยที่สุด",
+   "stem": "คนไข้คนหนึ่งมีภาวะซึมเศร้า ใช้ aspirin เกินขนาด มา ER เจาะพบ salicylate level สูง ถามว่าคนนี้น่าจะเกิดอะไรน้อยที่สุด",
    "options": {
     "A": "Respiratory alkalosis",
     "B": "Higher risk of peptic ulcer",
@@ -560,13 +560,13 @@
    "box": 5
   },
   "78/3": {
-   "stem": "กลไกของ paracetamol ที่ลด set point ของอุณหภูมิกายโดยเฉพาะคืออะไร",
+   "stem": "What is the mechanism of paracetamol that is specific to reduce body temperature set point?",
    "options": {
-    "A": "กระตุ้นกลไกระบายความร้อนที่ผิวหนัง",
-    "B": "ยับยั้ง COX ที่ peripheral tissue",
-    "C": "ยับยั้งการสร้าง prostaglandin ที่ hypothalamus",
-    "D": "เพิ่ม peripheral blood flow",
-    "E": "ยับยั้ง interleukin"
+    "A": "Activate heat-dissipating mechanism at skin",
+    "B": "Suppress COX enzyme at peripheral tissue",
+    "C": "Inhibit hypothalamic prostaglandin synthesis",
+    "D": "Enhance peripheral blood flow",
+    "E": "Inhibit interleukin"
    },
    "answer": "C",
    "why": "Paracetamol ยับยั้ง COX ใน CNS เป็นหลัก → PGE2 ที่ hypothalamus ลด → set point ลด\n✗ A: ระบายความร้อนเป็นผลตามหลัง\n✗ B: ฤทธิ์ peripheral COX อ่อนมาก (จึงไม่ต้านอักเสบ)\n✓ C: ยับยั้งการสร้าง PG ที่ hypothalamus\n✗ D: เลือดไปผิวเพิ่มเป็นผลตามหลัง\n✗ E: ไม่ได้ยับยั้ง interleukin โดยตรง",
@@ -576,10 +576,10 @@
    "box": 5
   },
   "78/63": {
-   "stem": "ผู้ป่วย CKD stage 2 + osteoarthritis ใช้ NSAID อยู่ Cr คงที่ ควรทำอย่างไร",
+   "stem": "CKD stage 2 + osteoarthritis ได้ยา NSAID ละ Cr คง ทำไงดี",
    "options": {
     "A": "เปลี่ยนเป็น COX-2 inhibitor",
-    "B": "ดูแลให้ได้ fluid เพียงพอ",
+    "B": "คอยดูให้ fluid เพียงพอ",
     "C": "ให้ ACEi",
     "D": "ให้ยาขับปัสสาวะ"
    },
@@ -591,13 +591,13 @@
    "box": 5
   },
   "79/186": {
-   "stem": "หญิง 67 ปีเป็น OA ทาน ibuprofen ประจำหลายเดือน มีปวดลิ้นปี่และถ่ายดำ กลไกที่ทำลายเยื่อบุกระเพาะ",
+   "stem": "A 67-year-old woman with osteoarthritis has been taking ibuprofen regularly for several months. She develops epigastric pain and black, tarry stools. Which of the following best explains the mechanism of her gastric mucosal injury?",
    "options": {
-    "A": "ยับยั้ง COX-1 แบบจำเพาะ",
-    "B": "ยับยั้ง COX-2 แบบจำเพาะ",
-    "C": "ยับยั้งทั้ง COX-1/COX-2 ทำให้ PG ที่ปกป้องเยื่อบุลดลง",
-    "D": "ยับยั้งทั้งสองและการยับยั้งเกล็ดเลือดเป็นกลไกหลัก",
-    "E": "กระตุ้นการหลั่งกรดโดยตรง"
+    "A": "Selective inhibition of COX-1",
+    "B": "Selective inhibition of COX-2",
+    "C": "Inhibition of both COX-1 and COX-2 with reduced protective prostaglandin synthesis",
+    "D": "Inhibition of both COX-1 and COX-2 with inhibition of platelet aggregation as the primary mechanism",
+    "E": "Direct stimulation of gastric acid secretion"
    },
    "answer": "C",
    "why": "Ibuprofen เป็น non-selective NSAID\n✗ A: ไม่ได้จำเพาะ COX-1\n✗ B: ไม่ได้จำเพาะ COX-2 (COX-2 selective ทำแผลน้อยกว่า)\n✓ C: ยับยั้งทั้งคู่ → PGE2/PGI2 ที่คุม mucus, HCO3⁻, mucosal blood flow ลด → peptic ulcer\n✗ D: ต้านเกล็ดเลือดทำให้เลือดออกมากขึ้น แต่ไม่ใช่กลไกหลักของแผล\n✗ E: ไม่ได้กระตุ้นการหลั่งกรดโดยตรง",
@@ -607,10 +607,10 @@
    "box": 5
   },
   "74.2/75": {
-   "stem": "เซลล์ต้นกำเนิดของ connective tissue cells ส่วนใหญ่คืออะไร",
+   "stem": "Which of the following is a precursor of most connective tissue cells",
    "options": {
-    "A": "Fibroblast",
-    "B": "Mesenchyme"
+    "A": "fibroblast",
+    "B": "mesenchyme"
    },
    "answer": "B",
    "why": "✗ A: Fibroblast เป็นเซลล์ที่ differentiate แล้ว\n✓ B: Mesenchyme (ส่วนใหญ่จาก mesoderm) → fibroblast, chondroblast, osteoblast, adipocyte, smooth muscle",
@@ -620,7 +620,7 @@
    "box": 6
   },
   "76/258": {
-   "stem": "กระดูกหักพบ osteopenia ยาใดเป็นสาเหตุ",
+   "stem": "Bone fracture reveals osteopenia. Which drug can cause this symptom?",
    "options": {
     "A": "Diclofenac",
     "B": "Prednisolone"
@@ -633,11 +633,11 @@
    "box": 6
   },
   "78/44": {
-   "stem": "ผลข้างเคียงของ steroid คือข้อใด",
+   "stem": "What is a side effect of steroids?",
    "options": {
     "A": "Hyperglycemia",
     "B": "Hyperkalemia",
-    "C": "ไขมันเพิ่มที่แขนขา",
+    "C": "Increase fat at limbs",
     "D": "Hyponatremia"
    },
    "answer": "A",
@@ -648,7 +648,7 @@
    "box": 6
   },
   "78/85": {
-   "stem": "ยาใดเป็นยากระตุ้นการสร้างกระดูกสำหรับ postmenopausal osteoporosis",
+   "stem": "What is a bone formation drug for menopause?",
    "options": {
     "A": "Teriparatide",
     "B": "Alendronate",
@@ -663,12 +663,12 @@
    "box": 6
   },
   "78/92": {
-   "stem": "กลไกของ PTH แบบให้เป็นช่วง ๆ (intermittent) ในการรักษา osteoporosis",
+   "stem": "What is the mechanism of intermittent parathyroid hormone use for osteoporosis?",
    "options": {
-    "A": "ยับยั้ง osteoclast",
-    "B": "กระตุ้น osteoblast",
-    "C": "เพิ่ม OPG",
-    "D": "ยับยั้ง RANKL"
+    "A": "Inhibit osteoclast",
+    "B": "Stimulate osteoblast",
+    "C": "Increase OPG",
+    "D": "Inhibit RANKL"
    },
    "answer": "B",
    "why": "Intermittent PTH → กระตุ้น osteoblast (ลด sclerostin + ลด osteoblast apoptosis) → formation > resorption\n✗ A: ยับยั้ง osteoclast = กลไก antiresorptive\n✓ B: กระตุ้น osteoblast\n✗ C: เพิ่ม OPG = กลไก antiresorptive (PTH ต่อเนื่องจะลด OPG)\n✗ D: ยับยั้ง RANKL = denosumab",
@@ -678,7 +678,7 @@
    "box": 6
   },
   "79/111": {
-   "stem": "หญิง osteoporosis มี bone resorption เพิ่ม สารใดที่ osteoblast สร้างแล้วกระตุ้นการ differentiate/activate osteoclast",
+   "stem": "A woman with osteoporosis has increased bone resorption. Which substance produced by osteoblasts promotes differentiation and activation of osteoclasts?",
    "options": {
     "A": "Osteoprotegerin",
     "B": "Calcitonin",
@@ -694,13 +694,13 @@
    "box": 6
   },
   "79/35": {
-   "stem": "เด็ก 13 ปีโตเร็วในปีที่ผ่านมา เซลล์ใดรับผิดชอบการเพิ่มความยาวของกระดูกยาว",
+   "stem": "A 13-year-old child has height and weight around the 75th percentile and has experienced rapid growth in height over the past year. Which cell is primarily responsible for the process that increases the length of long bones?",
    "options": {
-    "A": "Fibroblast ของ endosteum",
-    "B": "Osteoblast ของ periosteum",
-    "C": "Osteoclast ของ periosteum",
-    "D": "Chondrocyte ของ growth plate",
-    "E": "Mesenchymal cell ใน bone marrow"
+    "A": "Fibroblasts of the endosteum",
+    "B": "Osteoblasts of the periosteum",
+    "C": "Osteoclasts of the periosteum",
+    "D": "Chondrocytes of the growth plate",
+    "E": "Mesenchymal cells of the bone marrow"
    },
    "answer": "D",
    "why": "ความยาวเพิ่มจาก endochondral ossification ที่ epiphyseal plate\n✗ A: Endosteum ไม่ได้เพิ่มความยาว\n✗ B: Periosteal osteoblast เพิ่มความกว้าง (appositional growth)\n✗ C: Osteoclast ทำหน้าที่ remodel\n✓ D: Chondrocyte ของ growth plate แบ่งตัว → hypertrophy → calcify → แทนด้วยกระดูก\n✗ E: Mesenchymal cell ใน marrow ไม่ได้เพิ่มความยาวโดยตรง",
@@ -710,10 +710,10 @@
    "box": 6
   },
   "74.1/27": {
-   "stem": "ให้รูปเด็กขาโก่ง (bowed legs) ถามว่าขาดวิตามินอะไร",
+   "stem": "ให้รูปเด็กขาโก่ง ถามว่าขาดวิตามินอะไร",
    "options": {
-    "A": "Vitamin A",
-    "B": "Vitamin D"
+    "A": "A",
+    "B": "D"
    },
    "answer": "B",
    "why": "✗ A: ขาด vit A → night blindness, xerophthalmia ไม่ทำกระดูกโก่ง\n✓ B: Vitamin D: rickets → mineralization ของ osteoid/growth plate บกพร่อง (genu varum, rachitic rosary, craniotabes)",
@@ -723,7 +723,7 @@
    "box": 7
   },
   "75.1/83": {
-   "stem": "เด็กหญิง 2 ขวบ failure to thrive เดินผิดปกติ ขาโก่ง ข้อมือหนา ฟันผุ กินนมแม่เป็นหลัก อยู่แต่ในบ้าน (มีรูป) ควรเสริมอะไร",
+   "stem": "2-year-old girl: failure to thrive, abnormal gait. Bowed legs, thick wrists, dental caries. Diet predominantly breast milk 5 times daily. Spent most time indoors. (ให้ภาพมา) which supplement is the most appropriate?",
    "options": {
     "A": "Iodine",
     "B": "Calcium",
@@ -739,7 +739,7 @@
    "box": 7
   },
   "76/119": {
-   "stem": "หลัง thyroidectomy มีชาและ tetany รักษาเริ่มต้นด้วยอะไร",
+   "stem": "A patient who just had thyroidectomy presents with numbness and tetany. Which of the following should be the initial treatment?",
    "options": {
     "A": "Parathyroid hormone",
     "B": "Calcitonin",
@@ -755,7 +755,7 @@
    "box": 7
   },
   "76/175": {
-   "stem": "lab phosphate ต่ำ แต่ electrolyte อื่นและ Ca ปกติ สาเหตุคืออะไร",
+   "stem": "A lab result of a patient shows low phosphate levels, but other electrolytes and ions levels are normal, including calcium levels. Which could be the cause of this lab result?",
    "options": {
     "A": "Hyperparathyroidism",
     "B": "Impaired sodium phosphate cotransporter",
@@ -770,13 +770,13 @@
    "box": 7
   },
   "76/186": {
-   "stem": "blood smear พบ Rouleaux formation จะพบ lab ใดผิดปกติ",
+   "stem": "A patient’s peripheral blood smear reveals Rouleaux formation.",
    "options": {
     "A": "Increased AST",
     "B": "Increased ALT",
     "C": "Increased ALP",
     "D": "Increased indirect bilirubin",
-    "E": "Globulin (เพิ่ม)"
+    "E": "Globulin"
    },
    "answer": "E",
    "why": "Rouleaux = protein ในพลาสมาสูง (M protein) เช่น multiple myeloma\n✗ A: AST ไม่เกี่ยว\n✗ B: ALT ไม่เกี่ยว\n✗ C: ALP มักปกติใน myeloma (lytic ล้วน ไม่กระตุ้น osteoblast)\n✗ D: Indirect bilirubin ไม่เกี่ยว\n✓ E: Globulin เพิ่ม (A/G ratio กลับ)",
@@ -786,10 +786,10 @@
    "box": 7
   },
   "77/182": {
-   "stem": "หลังตัด ileum ผลข้อใดเกิดน้อยที่สุด",
+   "stem": "Post-ileal resection. Which is the least likely consequence?",
    "options": {
     "A": "Tetany",
-    "B": "Depression of vertebral disk (codfish vertebra)",
+    "B": "Depression of vertebral disk",
     "C": "Polyneuropathy",
     "D": "Macrocytosis",
     "E": "Glossitis"
@@ -803,9 +803,9 @@
    "box": 7
   },
   "77/223": {
-   "stem": "ผลของ PTH ต่อการดูดกลับที่ไตคืออะไร",
+   "stem": "ข้อใดเป็นผลของ parathyroid hormone ที่ regulate reabsorption at kidney",
    "options": {
-    "A": "Calcium ↑, phosphate ↓ (ตามที่จำมา: Ca higher, PO4 lower, Na lower)"
+    "A": "calcium (higher) phosphate (lower) sodium (lower)"
    },
    "answer": "A",
    "why": "✓ A: PTH เพิ่ม Ca reabsorption ที่ DCT, ลด phosphate reabsorption ที่ PCT (ยับยั้ง NaPi-IIa) → phosphaturia\n  กระตุ้น 1α-hydroxylase → calcitriol และลด HCO₃⁻ reabsorption ที่ PCT",
@@ -815,7 +815,7 @@
    "box": 7
   },
   "77/225": {
-   "stem": "CKD stage 4 ปวดเวลาเคี้ยว X-ray พบ lytic lesion ที่ mandible Ca ปกติ PTH 1180 สาเหตุคือ",
+   "stem": "CKD stage 4 present with chewing pain. CXR shows a lytic lesion at mandible. Normal Ca2+ PTH level 1180. Which is the most likely cause?",
    "options": {
     "A": "Primary hyperparathyroidism",
     "B": "Secondary hyperparathyroidism",
@@ -830,12 +830,12 @@
    "doubt": "⚠ ไฟล์วิเคราะห์เดิมตอบ secondary · เฉลย77 ตอบ tertiary (PTH สูงมากแม้ Ca ปกติ)"
   },
   "78/128": {
-   "stem": "มาด้วยกระดูกหัก เลือดพบ rouleaux formation X-ray พบ punched-out lesion ที่กะโหลก",
+   "stem": "มาด้วย fracture เจอ Rouleaux formation X Ray เจอ punch out lesion at skull. What is the diagnosis?",
    "options": {
-    "A": "Hyperparathyroidism",
+    "A": "Hyperparathyroid",
     "B": "Multiple myeloma",
     "C": "Cancer metastasis",
-    "D": "MGUS"
+    "D": "Monoclonal gammopathy of undetermined significance"
    },
    "answer": "B",
    "why": "Plasma cell neoplasm: M-protein → rouleaux; RANKL/IL-6 → punched-out lesion, pathologic fracture (CRAB)\n✗ A: HyperPTH → salt-and-pepper skull\n✓ B: Multiple myeloma\n✗ C: Metastasis ไม่ทำ rouleaux\n✗ D: MGUS ไม่มี end-organ damage",
@@ -845,10 +845,10 @@
    "box": 7
   },
   "78/9": {
-   "stem": "ผู้ป่วย CKD กระดูกหักง่าย ขาด enzyme ใด",
+   "stem": "เป็น CKD กระดูกหักง่าย ขาด enzyme อะไร",
    "options": {
     "A": "1-alpha hydroxylase",
-    "B": "20-alpha hydroxylase",
+    "B": "20- alpha hydroxylase",
     "C": "23-alpha hydroxylase",
     "D": "24-alpha hydroxylase",
     "E": "25-alpha hydroxylase"
@@ -861,10 +861,10 @@
    "box": 7
   },
   "78/94": {
-   "stem": "ทำไม secondary hyperparathyroidism (จากไตวาย) ถึงมี Ca ต่ำ",
+   "stem": "ทำไม secondary hyperparathyroidism ถึง Ca ต่ำ",
    "options": {
-    "A": "Ca จับกับ anion (phosphate) เป็น complex",
-    "B": "25-hydroxycholecalciferol ลดลง"
+    "A": "Calcium anion complex",
+    "B": "Decreased 25 hydroxycholecalciferol"
    },
    "answer": "A",
    "why": "✓ A: CKD ขับ phosphate ไม่ได้ → PO4 สูงจับ Ca ionized → Ca ต่ำ (ร่วมกับ 1,25(OH)2D ลด)\n✗ B: ที่ลดคือ 1,25(OH)2D ไม่ใช่ 25-OH (สร้างที่ตับ)",
@@ -875,26 +875,26 @@
   },
   "79/263": {
    "box": 7,
-   "stem": "ชาย 25 ปี Ca สูงเล็กน้อยคงที่ ขับ Ca ทางปัสสาวะต่ำมาก PTH สูงเล็กน้อยหรือปกติไม่สมควร พบ inactivating mutation ของ CaSR อธิบายได้อย่างไร",
+   "stem": "A 25-year-old man is found to have persistent mild hypercalcemia and markedly decreased urinary calcium excretion. His parathyroid hormone level is mildly elevated or inappropriately normal. Genetic testing reveals an inactivating mutation of the calcium-sensing receptor (CaSR). Which of the following best explains this condition?",
    "options": {
-    "A": "PTH ลดลงเพราะ CaSR ไวขึ้น",
-    "B": "PTH เพิ่มขึ้นเพราะ CaSR ไวลดลง",
-    "C": "PTH เพิ่มเพราะ osteoblast ไวต่อ PTH",
-    "D": "PTH ลดเพราะไตดูด Ca กลับบกพร่อง",
-    "E": "PTH เพิ่มเพราะขับ Ca ทางไตเพิ่ม"
+    "A": "Decreased PTH secretion due to increased CaSR sensitivity",
+    "B": "Increased PTH secretion due to decreased CaSR sensitivity",
+    "C": "Increased PTH secretion due to increased osteoblast sensitivity to PTH",
+    "D": "Decreased PTH secretion due to impaired renal calcium reabsorption",
+    "E": "Increased PTH secretion due to increased renal calcium excretion"
    },
    "answer": "B",
    "why": "FHH: CaSR ที่ parathyroid ไวลดลง → ต้องใช้ Ca สูงขึ้นจึงกด PTH ได้; CaSR ที่ไตไวลดลง → ดูด Ca กลับมาก\n✗ A: CaSR ไวขึ้น = activating mutation → PTH ต่ำ\n✓ B: PTH เพิ่มเพราะ CaSR ไวลดลง\n✗ C: Osteoblast ไม่ได้ไวต่อ PTH มากขึ้น\n✗ D: ไตดูด Ca กลับมากขึ้น ไม่ใช่บกพร่อง\n✗ E: การขับ Ca ทางไตลดลง ไม่ใช่เพิ่ม",
    "source": "เฉลย79"
   },
   "79/47": {
-   "stem": "ผู้ป่วย 70 ปีปวดหลังเรื้อรัง albumin 3.0, Cr 2.0, Ca 13 mg/dL ผลแล็บใดน่าจะพบ",
+   "stem": "A 70-year-old patient presents with persistent back pain. Laboratory studies show an albumin level of 3.0 g/dL, serum creatinine of 2.0 mg/dL, and calcium of 13 mg/dL. Which of the following laboratory findings is most likely?",
    "options": {
-    "A": "Monoclonal free light chain เพิ่มขึ้น",
-    "B": "การสร้าง immunoglobulin ในซีรัมลดลง",
-    "C": "ALP เพิ่มขึ้น",
-    "D": "Erythropoietin เพิ่มขึ้น",
-    "E": "Bone resorption ลดลง"
+    "A": "Increased monoclonal free light chains relative to albumin",
+    "B": "Decreased serum immunoglobulin production",
+    "C": "Increased serum alkaline phosphatase",
+    "D": "Increased erythropoietin production",
+    "E": "Decreased bone resorption"
    },
    "answer": "A",
    "why": "CRAB (hyperCa, renal, anemia, bone) ในผู้สูงอายุ = multiple myeloma\n✓ A: Monoclonal free light chain เพิ่ม (M-spike, Bence Jones)\n✗ B: Ig รวมเพิ่ม (monoclonal) ไม่ใช่ลด\n✗ C: ALP มักปกติ (osteoblast ถูกกด lytic ล้วน)\n✗ D: EPO ไม่เพิ่ม (ไตเสีย)\n✗ E: Bone resorption เพิ่ม (RANKL/IL-6)",
@@ -905,10 +905,10 @@
    "box": 7
   },
   "74.1/66": {
-   "stem": "ผู้ป่วยมีอาการ scurvy (เลือดออกเหงือก perifollicular hemorrhage) ถามว่าความผิดปกติเกิดที่สารใด",
+   "stem": "[มีอาการของ scurvy] ถามว่ามีความผิดปกติกับสารใด",
    "options": {
-    "A": "Hydroxylysine",
-    "B": "Hydroxyproline"
+    "A": "hydroxylysine",
+    "B": "hydroxyproline"
    },
    "answer": "B",
    "why": "Vit C เป็น cofactor ของ prolyl + lysyl hydroxylase\n✗ A: Hydroxylysine ลดด้วย แต่มีบทบาทใน glycosylation/cross-link ไม่ใช่คำตอบคลาสสิก\n✓ B: Hydroxyproline สร้าง H-bond ทำให้ triple helix เสถียร",
@@ -919,7 +919,7 @@
    "box": 8
   },
   "76/124": {
-   "stem": "ทารก OI เสียชีวิต พ่อแม่ปกติ ควรตรวจอะไร (ประเมินโอกาสเกิดซ้ำ)",
+   "stem": "A baby with osteogenesis imperfecta has died. The baby’s father and mother have normal chromosomes. Which of the following should be evaluated?",
    "options": {
     "A": "The father's WBC",
     "B": "The father's sperm",
@@ -936,7 +936,7 @@
    "box": 8
   },
   "76/225": {
-   "stem": "พ่อแม่ปกติ ลูกชายเป็น achondroplasia โอกาสลูกคนถัดไปเป็น และโอกาสลูกของลูกชายเป็น",
+   "stem": "Healthy parents, son has achondroplasia. What is the chance that the next kid has achondroplasia and the chance that the son’s kid has achondroplasia respectively?",
    "options": {
     "A": "25%, 50%",
     "B": "<1%, 50%",
@@ -952,7 +952,7 @@
    "box": 8
   },
   "76/33": {
-   "stem": "ยาใดทำให้เกิด phocomelia",
+   "stem": "Which drug has a teratogenic side effect called “phocomelia”?",
    "options": {
     "A": "Phenytoin",
     "B": "Carbamazepine",
@@ -968,7 +968,7 @@
    "box": 8
   },
   "77/24": {
-   "stem": "ลูกเป็น achondroplasia พ่อแม่ไม่เป็น (โรคมี complete penetrance) อธิบายด้วยกลไกอะไร",
+   "stem": "ลูกเป็น Achondroplasia พ่อแม่ไม่เป็น ถ้าจะให้มี severe form (complete penetrance) เกิดจากอะไร",
    "options": {
     "A": "Anticipation",
     "B": "Gonadal mosaicism",
@@ -983,7 +983,7 @@
    "box": 8
   },
   "77/8": {
-   "stem": "เด็กหญิง 10 ปีกระดูกหักจากล้มจักรยาน มีประวัติ long bone fracture ซ้ำ PE ตามรูป (น่าจะ blue sclera) collagen ชนิดใดผิดปกติ",
+   "stem": "A 10-year-old girl fell off a bike, bone fracture. PE: shown in figure. Hx of long bone fractures. What type of collagen is defective in the patient?",
    "options": {
     "A": "Type I",
     "B": "Type II",
@@ -999,10 +999,10 @@
    "box": 8
   },
   "78/126": {
-   "stem": "ฟกช้ำง่าย ผิวยืดได้มาก ข้อหลวม (hypermobile joint) เกิดจากความผิดปกติใดของ collagen",
+   "stem": "Easily bruising hyperextensible skin, hypermotility joint เกิดจากความผิดปกติอะไรของ collagen",
    "options": {
     "A": "COL1 gene mutation",
-    "B": "Hydroxylation ของ proline และ lysine",
+    "B": "Hydroxylation of proline and lysine",
     "C": "Collagen crosslink"
    },
    "answer": "C",
@@ -1014,11 +1014,11 @@
    "box": 8
   },
   "78/174": {
-   "stem": "เด็กหญิง 6 เดือน ขาขวาสั้นกว่า มีเสียง clunk เมื่อ abduct สะโพกที่งออยู่ คลอดทางช่องคลอด สาเหตุ/ปัจจัยคืออะไร",
+   "stem": "A 6 month old girl has an asymmetrical leg, right leg is shorter, which has audible sound when abduct on hip flexor, she has history of trans vaginal delivery, otherwise normal. What is the underlying cause?",
    "options": {
-    "A": "Breech (ก้นออกก่อน)",
-    "B": "Anterior hip capsule ถูกยืดมากเกิน",
-    "C": "Pelvis พัฒนาไม่ดี"
+    "A": "breech (bottom) first on delivery",
+    "B": "Excessive stretching of anterior hip capsule",
+    "C": "Poor development of pelvic"
    },
    "answer": "A",
    "why": "DDH: risk = breech, female, first-born, family history, oligohydramnios; ตรวจด้วย Ortolani/Barlow\n✓ A: Breech (ท่าในครรภ์ทำให้ hip flex + adduct)\n✗ B: ที่ถูกยืดคือ posterior capsule ไม่ใช่ anterior\n✗ C: ไม่ได้เกิดจาก pelvis ทั้งหมด",
@@ -1029,17 +1029,20 @@
   },
   "78/191": {
    "box": 8,
-   "stem": "โรค autosomal dominant แบบ complete penetrance (เช่น achondroplasia) pedigree ของผู้ป่วยที่พ่อแม่ปกติจะเป็นแบบใด",
+   "stem": "A condition is inherited as an autosomal dominant trait with complete penetrance. Which is the most likely pedigree? (ให้ข้อมูลมาแค่นี้จริง ๆ เหมือนจะบอกโรคมา อาจจะเป็น Achondroplasia แต่แค่นี้ก็ทำได้สิๆ)",
    "options": {
-    "A": "No previous family history (new mutation)"
+    "A": "Mitochondrial Inheritance",
+    "B": "No Previous Family History",
+    "C": "Genomic Imprinting",
+    "D": "Variable Expressivity",
+    "E": "Pleiotropy"
    },
-   "answer": "A",
+   "answer": "B",
    "source": "เฉลย78",
-   "why": "✓ A: ไม่มีประวัติครอบครัว (new mutation)\n  Achondroplasia > 80% เป็น de novo (สัมพันธ์อายุพ่อมาก); ยกเว้นกรณี gonadal mosaicism",
-   "options_reconstructed": true
+   "why": "✗ A: Mitochondrial = ถ่ายทอดจากแม่เท่านั้น ไม่ใช่ autosomal dominant\n✓ B: ไม่มีประวัติครอบครัว (new mutation)\n  Achondroplasia > 80% เป็น de novo (สัมพันธ์อายุพ่อมาก); ยกเว้นกรณี gonadal mosaicism\n✗ C: Genomic imprinting = แสดงออกตามว่ายีนมาจากพ่อหรือแม่ (Prader-Willi/Angelman)\n✗ D: Variable expressivity = อาการหนักเบาต่างกันในคนที่มียีนเดียวกัน\n✗ E: Pleiotropy = ยีนเดียวมีผลหลายระบบ"
   },
   "74.2/37": {
-   "stem": "ผู้ป่วย high-grade sarcoma ถามว่าข้อใดใช้ใน tumor staging",
+   "stem": "เป็น high grade sarcoma ข้อใดใช้ใน tumor staging",
    "options": {
     "A": "Tumor size",
     "B": "Tumor grading",
@@ -1054,13 +1057,13 @@
    "box": 9
   },
   "75.2/117": {
-   "stem": "ก้อนที่หลัง 2 cm well-encapsulated ผิวตัดเหลือง มาจากเซลล์อะไร",
+   "stem": "ก้อนที่หลัง 2cm well encapsulted mass yellow cut surface originจากcellอะไร",
    "options": {
-    "A": "Fibroblast",
-    "B": "Adipocyte",
-    "C": "Endothelial",
-    "D": "Skeletal muscle cell",
-    "E": "Smooth muscle cell"
+    "A": "fibroblast",
+    "B": "adipocyte",
+    "C": "endothelial",
+    "D": "skeletal muscle cell",
+    "E": "smooth muscle cell"
    },
    "answer": "B",
    "why": "✗ A: Fibroblast → fibroma หน้าตัดขาว\n✓ B: Adipocyte: lipoma ผิวตัดเหลือง encapsulated (ถ้าโตเร็ว ลึก > 5 cm นึกถึง liposarcoma)\n✗ C: Endothelial → hemangioma สีแดง\n✗ D: Skeletal muscle → rhabdomyoma (พบน้อย)\n✗ E: Smooth muscle → leiomyoma ขาว whorled",
@@ -1070,10 +1073,10 @@
    "box": 9
   },
   "75.2/136": {
-   "stem": "ผู้ป่วย 70 ปี ปวดต้นขา X-ray มีรอยโรค ให้รูป gross specimen เป็นก้อนสีขาวหลายก้อนอัดแน่นใน marrow cavity ยังไม่ทะลุ cortex",
+   "stem": "โจทย์ให้ประวัติประมาณว่า คนไข้~70ปี ปวดๆต้นขาไปหาหมอมีX-rayดูlesion แล้วก็ให้รูป gross specimen มาดังรูป(ไม่แน่ใจว่าใช่ไหม แต่ลักษณะ lesionคือเป็นลักษณะก้อนขาวๆหลายก้อนอัดแน่นกันในbone marrow แต่ไม่ invade ออกมานอก compact bone)",
    "options": {
-    "A": "Osteosarcoma",
-    "B": "Chondrosarcoma"
+    "A": "osteosarcoma",
+    "B": "chondrosarcoma"
    },
    "answer": "B",
    "why": "อายุ 70 + ก้อน lobulated สีขาว glistening ใน medullary cavity ยังไม่ทะลุ cortex\n✗ A: Osteosarcoma: วัยรุ่น รอบเข่า ก้อนแข็งเป็นกระดูก ทะลุ cortex (Codman, sunburst)\n✓ B: Chondrosarcoma: ผู้ใหญ่ 40–70 ปี pelvis/proximal femur, endosteal scalloping, popcorn calcification",
@@ -1084,7 +1087,7 @@
    "box": 9
   },
   "75.2/34": {
-   "stem": "ชาย 40 ปี ก้อนที่ท้ายทอย/หลังคอ ไม่ติด dermis ตัดออกได้ก้อน 2 cm ขอบเขตชัด ผิวหน้าตัดสีเหลือง ถามว่ามาจากเซลล์อะไร",
+   "stem": "40-year-old male presented with mass at the back of the neck, which doesn’t attach to dermis. Excised specimen was 2 cm well-circumcised mass with yellow cut surfaced. What does the mass originate from?",
    "options": {
     "A": "Adipocyte",
     "B": "Endothelial cell",
@@ -1100,7 +1103,7 @@
    "box": 9
   },
   "76/273": {
-   "stem": "เด็ก ~5 ขวบ ก้อนที่ขากรรไกร ผ่าออกมาดูภาพ ถามวินิจฉัย",
+   "stem": "เด็ก 5 ขวบ? มีก้อนตรง jaw ตัดออกมาตามรูป ถามว่าเป็นไร",
    "options": {
     "A": "Osteosarcoma",
     "B": "Rhabdomyoma",
@@ -1116,7 +1119,7 @@
    "box": 9
   },
   "77/117": {
-   "stem": "ให้ภาพ (X-ray/patho) ถามวินิจฉัยเนื้องอกกระดูก",
+   "stem": "What is the diagnosis?",
    "options": {
     "A": "Ewing sarcoma",
     "B": "Chondroblastoma",
@@ -1133,7 +1136,7 @@
    "box": 9
   },
   "78/103": {
-   "stem": "ก้อนที่ distal femur พยาธิพบ cartilage cap เป็น hyaline cartilage และ medullary cavity ต่อเนื่องกับกระดูก femur",
+   "stem": "A patient has a tumor at distal femur. Pathology shows cartilage cap containing hyaline-type cartilage, medullary cavity of tumor is continuous with femur. What is the diagnosis?",
    "options": {
     "A": "Enchondroma",
     "B": "Osteoblastoma",
@@ -1149,7 +1152,7 @@
    "box": 9
   },
   "79/107": {
-   "stem": "ผู้ป่วย 40 ปีมีก้อนกระดูกงอกจาก medullary bone ภาพถ่ายเป็นก้อน osteocartilaginous ยื่นออกนอกกระดูก",
+   "stem": "A 40-year-old patient presents with a bony mass arising from the medullary bone. Imaging shows an osteocartilaginous mass that projects outward from the bone. What is the most likely diagnosis?",
    "options": {
     "A": "Osteochondroma",
     "B": "Osteosarcoma",
@@ -1165,7 +1168,7 @@
    "box": 9
   },
   "77/110": {
-   "stem": "แผลถลอกฟกช้ำ ต่อมามี hemorrhagic bleb สีม่วง กลิ่นอับ crepitus ย้อม gram-positive bacilli ไม่เห็น spore virulence factor สำคัญที่สุด",
+   "stem": "มีแผลถลอก ฟกช้ำ ซักพักเกิด hemorrhagic bleb, purplish discoloration, musty odor, มี crepitus ย้อมแกรมพบ gram positive bacilli, no spore ถาม most important virulence factor related to the symptoms",
    "options": {
     "A": "Lecithinase",
     "B": "Teichoic acid",
@@ -1179,7 +1182,7 @@
    "box": 10
   },
   "77/123": {
-   "stem": "femoral neck fracture ภาวะแทรกซ้อนสำคัญคืออะไร",
+   "stem": "Femoral neck fracture ถาม complication",
    "options": {
     "A": "Avascular necrosis"
    },
@@ -1191,10 +1194,10 @@
    "box": 10
   },
   "74.1/40": {
-   "stem": "กล้ามเนื้อชนิดใดมีนิวเคลียสอยู่ตรงกลางเซลล์ (central nuclei)",
+   "stem": "Muscle อะไรมี central nuclei",
    "options": {
-    "A": "Cardiac muscle",
-    "B": "Tensor tympani"
+    "A": "cardiac muscle",
+    "B": "tensor tympani"
    },
    "answer": "A",
    "why": "✓ A: Cardiac muscle: 1–2 nuclei กลางเซลล์ มี intercalated disc แตกแขนง\n✗ B: Tensor tympani เป็น skeletal muscle (syncytium nuclei ชิดขอบ)",
@@ -1204,10 +1207,10 @@
    "box": 11
   },
   "74.1/41": {
-   "stem": "ให้รูป histology กล้ามเนื้อหัวใจ (น่าจะเป็นเซลล์ใหญ่ซีด) ถามว่าตัวอย่างมาจากส่วนใด",
+   "stem": "ให้รูป cardiac muscle (?) ถามว่ามาจากไหน",
    "options": {
-    "A": "Bundle of His",
-    "B": "Papillary muscle"
+    "A": "bundle of his",
+    "B": "papillary muscle"
    },
    "answer": "A",
    "why": "ต้องดูรูป\n✓ A: Bundle of His: Purkinje/conducting fiber เซลล์ใหญ่ cytoplasm ซีด (glycogen มาก) myofibril น้อยอยู่ชายขอบ\n✗ B: Papillary muscle = working myocardium striation ชัด",
@@ -1218,11 +1221,11 @@
    "box": 11
   },
   "74.2/41": {
-   "stem": "หลังออกกำลังกายหนัก 2 ชั่วโมง ข้อใดถูกเกี่ยวกับอาการปวดกล้ามเนื้อ",
+   "stem": "ข้อใดถูกตเแงหลังออกกำลังกายหนัก 2 ชั่วโมง",
    "options": {
-    "A": "ปวดมากที่สุดวันรุ่งขึ้น",
+    "A": "maximal pain the day after",
     "B": "ปวด ... 6 ชั่วโมงหลังออกกำลังกาย",
-    "C": "ปวดปานกลางแต่คงที่หลัง 5 วัน"
+    "C": "moderate pain but constant after 5 days (?)"
    },
    "answer": "A",
    "why": "DOMS: microtrauma ของ fiber (โดยเฉพาะ eccentric) + inflammation; เริ่ม 12–24 ชม. peak 24–72 ชม. หายใน 5–7 วัน\n✓ A: ปวดมากที่สุดวันรุ่งขึ้น\n✗ B: 6 ชม. ยังเร็วเกินไปสำหรับ peak (ไม่ได้เกิดจาก lactic acid คั่ง)\n✗ C: ปวดคงที่หลัง 5 วัน ต้องนึกถึง injury อื่น",
@@ -1232,7 +1235,7 @@
    "box": 11
   },
   "74.2/83": {
-   "stem": "ช่วงแรกสุดของการเริ่มวิ่ง กล้ามเนื้อใช้พลังงานจากสารใด",
+   "stem": "ตอนเริ่มวิ่งแรกสุดร่างกายใช้พลังงานจากสารในข้อใด",
    "options": {
     "A": "ATP"
    },
@@ -1244,7 +1247,7 @@
    "box": 11
   },
   "76/138": {
-   "stem": "วิ่ง marathon ใช้ muscle fiber ชนิดใดเป็นหลัก",
+   "stem": "While running a marathon, which types of muscle fibers are primarily used?",
    "options": {
     "A": "Type I",
     "B": "Type IIa",
@@ -1261,7 +1264,7 @@
    "box": 11
   },
   "76/248": {
-   "stem": "ผลของการฝึกกล้ามเนื้อใน 2 สัปดาห์แรกคืออะไร",
+   "stem": "Which of the following are the effects from muscle training adaptation in the first 2 weeks? ไม่แน่ใจช้อยส์ไหนเกินมา",
    "options": {
     "A": "Neuromuscular adaptation",
     "B": "Muscular hypertrophy",
@@ -1279,7 +1282,7 @@
    "box": 11
   },
   "76/35": {
-   "stem": "quadriceps muscle fiber เจริญมาจากโครงสร้างใด",
+   "stem": "Quadriceps muscle fibers develop from which structure?",
    "options": {
     "A": "Paraxial mesoderm",
     "B": "Lateral plate mesoderm",
@@ -1295,7 +1298,7 @@
    "box": 11
   },
   "76/39": {
-   "stem": "พลังงานหลักที่ใช้วิ่ง 100 m คืออะไร",
+   "stem": "Which is the main source of energy used for 100m sprinting?",
    "options": {
     "A": "ATP",
     "B": "Glycolysis",
@@ -1311,12 +1314,12 @@
    "box": 11
   },
   "77/127": {
-   "stem": "มี taut band ในกล้ามเนื้อและปัญหาที่ Achilles tendon ข้อใดอธิบาย actin–myosin overlap และแรง",
+   "stem": "Taut band และมีปัญหาที่ achilles tendon",
    "options": {
-    "A": "Lack of overlap, increased force",
-    "B": "Lack of overlap, decreased force",
-    "C": "Excessive overlap, increased force",
-    "D": "Excessive overlap, decreased force",
+    "A": "Lack of overlap between actin and myosin, increased force production",
+    "B": "Lack of overlap between actin and myosin, decreased force production",
+    "C": "Excessive overlap between actin and myosin, increased force production",
+    "D": "Excessive overlap between actin and myosin, decreased force production",
     "E": "Optimal overlap ..."
    },
    "answer": "D",
@@ -1328,12 +1331,12 @@
    "box": 11
   },
   "78/163": {
-   "stem": "วิ่ง 5 กม. 3 ครั้ง/สัปดาห์ นาน 6 เดือน กล้ามเนื้อเปลี่ยนอย่างไร",
+   "stem": "ออกกำลังกายวิ่ง 5 กิโล 3 ครั้งต่อสัปดาห์เป็นเวลา 6 เดือน ถามว่า muscle เปลี่ยนแปลงอย่างไร",
    "options": {
-    "A": "Type I เพิ่ม, IIa ลด, IIx ลด",
-    "B": "Type I เพิ่ม, IIa ลด, IIx เพิ่ม",
-    "C": "Type I ลด, IIa เพิ่ม, IIx เพิ่ม",
-    "D": "Type I ลด, IIa เพิ่ม, IIx ลด"
+    "A": "Increment muscle type I, decrement muscle type IIa, decrement muscle IIx",
+    "B": "Increment muscle type I, decrement muscle type IIa, Increment muscle IIx",
+    "C": "Decrement muscle type I, increment muscle type IIa, Increment muscle IIx",
+    "D": "Decrement muscle type I, increment muscle type IIa, decrement muscle IIx"
    },
    "answer": "A",
    "why": "Endurance training: type I + mitochondria เพิ่ม, fast glycolytic ลด\n✓ A: Type I เพิ่ม, IIa ลด, IIx ลด\n✗ B: IIx ไม่เพิ่มจาก endurance\n✗ C: Type I ไม่ลด\n✗ D: Type I ไม่ลด",
@@ -1344,9 +1347,9 @@
    "box": 11
   },
   "78/60": {
-   "stem": "ศพตายนาน มีกล้ามเนื้อหดค้างขยับแขนขาไม่ได้ กลไกคืออะไร",
+   "stem": "At forensic department พบคน postmortem 7 day มี sustained muscle contraction ขยับแขนขาไม่ได้ ถามว่าอะไรคือ mechanism",
    "options": {
-    "A": "Ca release จาก sarcoplasmic reticulum",
+    "A": "Calcium release from sarcoplasmic reticulum",
     "B": "ขาด ATP",
     "C": "ไม่ release ADP+Pi"
    },
@@ -1360,25 +1363,23 @@
   },
   "79/43": {
    "box": 11,
-   "stem": "ออกกำลังกายหนัก กล้ามเนื้อส่ง metabolite ไปที่ตับ ตับแปลงเป็นสารใดส่งกลับ",
+   "stem": "During strenuous exercise, skeletal muscle produces a metabolite that is transported to the liver. In the liver, this metabolite is converted into which of the following?",
    "options": {
-    "A": "Glucose",
-    "B": "Lactate",
-    "C": "Alanine",
-    "D": "Pyruvate",
-    "E": "Glycogen"
+    "A": "Lactate",
+    "B": "Acetyl-CoA",
+    "C": "Ketone bodies",
+    "D": "Glucose",
+    "E": "Urea"
    },
-   "answer": "A",
+   "answer": "D",
    "source": "เฉลย79",
-   "why": "Cori cycle: กล้ามเนื้อ anaerobic glycolysis → lactate → ตับ gluconeogenesis → glucose กลับไปกล้ามเนื้อ\n✓ A: Glucose\n✗ B: Lactate เป็นตัวที่ส่งไปตับ ไม่ใช่ผลผลิตของตับ\n✗ C: Alanine = glucose–alanine cycle (ส่งจากกล้ามเนื้อไปตับ)\n✗ D: Pyruvate ไม่ได้ถูกส่งกลับ\n✗ E: Glycogen ไม่ได้ถูกส่งในเลือด",
-   "options_reconstructed": true,
-   "doubt": "⚠ ตัวเลือกเดาคืนจากชีท (ชีทระบุคำตอบ Glucose)"
+   "why": "Cori cycle: กล้ามเนื้อ anaerobic glycolysis → lactate → ตับ gluconeogenesis → glucose กลับไปกล้ามเนื้อ\n✗ A: Lactate เป็นตัวที่ส่งไปตับ ไม่ใช่ผลผลิตของตับ\n✗ B: Acetyl-CoA เปลี่ยนกลับเป็น glucose ไม่ได้ (PDH เดินทางเดียว)\n✗ C: Ketone bodies สร้างจาก acetyl-CoA ตอนอดอาหาร ไม่ได้มาจาก lactate\n✓ D: Glucose ส่งกลับไปให้กล้ามเนื้อใช้ต่อ\n✗ E: Urea มาจาก NH₃ ของ glucose–alanine cycle"
   },
   "75.2/130": {
-   "stem": "ทารกกล้ามเนื้ออ่อนแรงมาก (floppy baby) หลังได้กินน้ำผึ้ง ถามว่าอะไรเป็นสาเหตุของอาการ",
+   "stem": "Infant with marked muscle weakness. Fed with honey what is the most likely responsible for the symptoms?",
    "options": {
-    "A": "Toxin from spores (สปอร์งอกในลำไส้แล้วสร้าง toxin)",
-    "B": "Exotoxin A"
+    "A": "Toxin from spores",
+    "B": "Exotoxin A(?)"
    },
    "answer": "A",
    "why": "Infant botulism: กิน spore ในน้ำผึ้ง → งอกและ colonize ลำไส้ทารก → สร้าง toxin in vivo → ตัด SNARE → ไม่ปล่อย ACh\n✓ A: Toxin จากสปอร์ที่งอกในลำไส้ (ต่างจากผู้ใหญ่ที่กิน preformed toxin)\n✗ B: Exotoxin A เป็นของ Pseudomonas / S. pyogenes",
@@ -1388,10 +1389,10 @@
    "box": 12
   },
   "76/267": {
-   "stem": "ทารกกินน้ำผึ้ง กล้ามเนื้ออ่อนแรง flaccid paralysis toxin ใด",
+   "stem": "honey, เด็ก weak muscle, flaccid paralysis",
    "options": {
-    "A": "Tetanus toxin",
-    "B": "Botulinum toxin"
+    "A": "tetanus toxin",
+    "B": "botulinum toxin"
    },
    "answer": "B",
    "why": "✗ A: Tetanus toxin → spastic paralysis\n✓ B: Botulinum toxin → floppy baby, constipation, weak suck",
@@ -1401,7 +1402,7 @@
    "box": 12
   },
   "76/97": {
-   "stem": "กินหน่อไม้ปี๊บแล้วกล้ามเนื้ออ่อนแรง toxin ใด",
+   "stem": "A patient develops muscle weakness after eating canned bamboo. What is the most likely causative toxin?",
    "options": {
     "A": "Botulinum toxin",
     "B": "Tetanus toxin",
@@ -1417,7 +1418,7 @@
    "box": 12
   },
   "77/35": {
-   "stem": "เด็กกินอาหาร (sweet potato) แล้ว drooling ร้องไห้ hypotonia เกิดจาก toxin ใด",
+   "stem": "เด็กกิน sweet potato มีอาการ drooling, cry, hypotonia เกิดจาก",
    "options": {
     "A": "Botulinum toxin",
     "B": "Tetanus toxin"
@@ -1430,10 +1431,10 @@
    "box": 12
   },
   "78/161": {
-   "stem": "ก้อนที่คอ/ทรวงอก ร่วมกับหนังตาตก เห็นภาพซ้อน แย่ลงเมื่อมองค้าง และ proximal muscle weakness",
+   "stem": "เป็นก้อนที่คอ แล้วให้อาการทางนิวโรมา ptosis, diplopia ที่จะเป็นมาก ๆ ถ้า vertical gaze ค้างไว้, proximal muscle weakness. What is the diagnosis?",
    "options": {
     "A": "Thymoma",
-    "B": "Thymic carcinoma",
+    "B": "Thymus carcinoma",
     "C": "Thyroiditis",
     "D": "Small cell lung cancer"
    },
@@ -1445,7 +1446,7 @@
    "box": 12
   },
   "79/66": {
-   "stem": "อ่อนแรงต้นแขนขา (เป่าผม ขึ้นบันไดลำบาก) มีหนังตาตกเป็นพัก ๆ DTR ลดลง (+1) แต่ดีขึ้น (+2) หลังเกร็งกล้ามเนื้อนาน ๆ สัมพันธ์กับภาวะใดมากที่สุด",
+   "stem": "A patient develops proximal muscle weakness after activities such as drying their hair or climbing stairs. They also experience intermittent ptosis, especially later in the day. Deep tendon reflexes are initially reduced (+1) but become stronger (+2) after prolonged muscle contraction. Which underlying condition is most strongly associated with this presentation?",
    "options": {
     "A": "Thymoma",
     "B": "Small-cell lung carcinoma",
@@ -1461,7 +1462,7 @@
    "box": 12
   },
   "74.1/8": {
-   "stem": "เด็กชายเป็น Duchenne muscular dystrophy ถามว่ายีน/โปรตีนใดผิดปกติ",
+   "stem": "เด็กเป็น duchenne ถามยีนที่ผิดปกติ",
    "options": {
     "A": "Dystrophin"
    },
@@ -1473,11 +1474,11 @@
    "box": 13
   },
   "74.2/2": {
-   "stem": "เด็กชาย 3 ขวบ อ่อนแรง calf enlargement (pseudohypertrophy) muscle biopsy พบ fat แทรกแทนที่กล้ามเนื้อ ถามว่าโปรตีนใดผิดปกติ",
+   "stem": "เด็ก 3 ขวบ อ่อนแรง calf enlargement ตรวจ muscle biopsy เจอ fat แทนที่ ถามว่าผิดปกติที่อะไร",
    "options": {
     "A": "Actin",
     "B": "Myosin",
-    "C": "Troponin",
+    "C": "Troponini",
     "D": "Dystrophin"
    },
    "answer": "D",
@@ -1488,7 +1489,7 @@
    "box": 13
   },
   "75.1/7": {
-   "stem": "พี่น้องชาย 2 คนเป็น Duchenne ทั้งคู่ แม่ตั้งครรภ์คนถัดไปและรู้แล้วว่าเป็นเพศชาย ถามโอกาสที่ลูกคนนี้จะเป็น DMD",
+   "stem": "พี่น้องเป็น duchenne ทั้งคู่ แม่มีลูกคนถัดไปรู้แล้วว่าเป็นผู้ชาย ถามว่ามีโอกาสเป็น duchenne เท่าไหร่",
    "options": {
     "A": "1/2",
     "B": "1/3",
@@ -1504,13 +1505,13 @@
    "box": 13
   },
   "77/23": {
-   "stem": "พ่อเป็น Becker MD (XR) ข้อใดถูก",
+   "stem": "พ่อเป็น Becker muscular dystrophy ซึ่งโรคถ่ายทอดแบบ X-linked recessive อะไรถูก",
    "options": {
     "A": "ลูกสาวทุกคนเป็น carrier",
     "B": "ลูกชายทุกคนเป็นโรค",
     "C": "ลูกสาวทุกคนเป็นโรค",
     "D": "ลูกชายมีโอกาสเป็นโรค 50%",
-    "E": "ลูกชายไม่เป็นเลย ลูกสาวมีโอกาสเป็น 50%"
+    "E": "ลูกชายไม่เป็นเลย ในขณะที่ลูกสาวมีโอกาส 50% ที่จะเป็นโรค"
    },
    "answer": "A",
    "why": "พ่อ XR ส่ง X ให้ลูกสาวทุกคน ส่ง Y ให้ลูกชาย (ไม่มี male-to-male transmission)\n✓ A: ลูกสาวทุกคนเป็น carrier\n✗ B: ลูกชายได้ Y จากพ่อ ไม่เป็นโรค\n✗ C: ลูกสาวได้ X ปกติจากแม่ เป็นแค่ carrier\n✗ D: ลูกชายไม่ได้ X จากพ่อ\n✗ E: ลูกสาวเป็น carrier ทุกคน ไม่ใช่เป็นโรค 50%",
@@ -1521,12 +1522,12 @@
   },
   "79/71": {
    "box": 13,
-   "stem": "ผู้ป่วยมีกล้ามเนื้อขาลีบลงเรื่อย ๆ และ reflex ที่แขนไวเกิน ถามการวินิจฉัย",
+   "stem": "A patient develops progressive muscle atrophy in the lower extremities and hyperreflexia in the upper extremities. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Myasthenia gravis",
     "B": "Guillain-Barré syndrome",
     "C": "Amyotrophic lateral sclerosis",
-    "D": "Lambert-Eaton",
+    "D": "Lambert-Eaton myasthenic syndrome",
     "E": "Multiple sclerosis"
    },
    "answer": "C",
@@ -1534,7 +1535,7 @@
    "source": "วิเคราะห์"
   },
   "79/99": {
-   "stem": "หญิง 42 ปีอ่อนแรงต้นขาสองข้าง ลุกจากเก้าอี้ลำบาก ร่วมกับอาการทางผิวหนัง อาการใดเป็น pathognomonic sign",
+   "stem": "A 42 year old female complains of bilateral proximal muscle weakness and difficulty standing up from a chair. The condition that the patient has includes proximal weakness and cutaneous manifestation. What is the pathognomonic sign of this condition?",
    "options": {
     "A": "Alopecia",
     "B": "Nail dystrophy",
@@ -1550,7 +1551,7 @@
    "box": 13
   },
   "76/128": {
-   "stem": "ปวดหลังร้าวลงขาซ้ายทันทีหลังยกของหนัก วินิจฉัยอะไร",
+   "stem": "A patient suffers from sudden pain in the back radiating to the left leg. The pain occurs after lifting heavy objects. What is the most likely diagnosis?",
    "options": {
     "A": "Lumbar scoliosis",
     "B": "Lumbar spondylolisthesis",
@@ -1566,7 +1567,7 @@
    "box": 14
   },
   "77/118": {
-   "stem": "brachioradialis reflex สะท้อน root ใดเป็นหลัก",
+   "stem": "Brachioradialis reflex mainly injured",
    "options": {
     "A": "C5",
     "B": "C6",
@@ -1582,7 +1583,7 @@
    "box": 14
   },
   "77/119": {
-   "stem": "โจรกระชากแขนแย่งกระเป๋า reflex ใดช่วยป้องกัน muscle injury",
+   "stem": "โจรกระชากแขนจะเอากระเป๋า reflex อะไรช่วยป้องกัน muscle injury",
    "options": {
     "A": "Stretch reflex",
     "B": "Tendon reflex",
@@ -1599,13 +1600,13 @@
    "box": 14
   },
   "77/120": {
-   "stem": "ยกของหนักปวดร้าวหลังลงขา ชาหลังเท้าและฝ่าเท้า hip abduction อ่อน dorsiflex ไม่ได้ วินิจฉัย",
+   "stem": "ยกของหนักร้าวจากหลังลงมาถึงขา มี dorsal and sole of foot loss of sensation, abduction of hip , unable to dorsiflex foot ถาม provisional diagnosis",
    "options": {
     "A": "Lumbar sprain",
     "B": "Spondylosis",
-    "C": "Disc herniation L3-L4",
-    "D": "Disc herniation L4-L5",
-    "E": "Disc herniation L5-S1"
+    "C": "Disc herniation of L3-L4",
+    "D": "Disc herniation of L4-L5",
+    "E": "Disc herniation of L5-S1"
    },
    "answer": "D",
    "why": "Posterolateral herniation กดรากที่ออกระดับล่าง\n✗ A: Sprain ไม่มี neuro deficit\n✗ B: Spondylosis เป็นเรื้อรัง\n✗ C: L3-L4 → L4: knee reflex, ชา medial leg\n✓ D: L4-L5 → L5: dorsiflexion/big toe extension, hip abduction (gluteus medius), ชาหลังเท้า\n✗ E: L5-S1 → S1: plantarflexion, ankle reflex ลด, ชาฝ่าเท้า/lateral foot",
@@ -1616,7 +1617,7 @@
    "box": 14
   },
   "75.2/119": {
-   "stem": "ยาที่ให้ผู้ป่วยเพื่อช่วยใส่ท่อช่วยหายใจ ออกฤทธิ์ผ่านกลไกใด",
+   "stem": "ใส่ tube ให้คนไข้ยา mechanism อะไร",
    "options": {
     "A": "Nicotinic antagonist",
     "B": "Muscarinic agonist"
@@ -1630,7 +1631,7 @@
    "box": 15
   },
   "75.2/63": {
-   "stem": "ยาที่ใช้ระหว่างการดมยาสลบเพื่อให้ใส่ endotracheal tube ได้ง่ายขึ้นในผู้ป่วยที่ไม่ให้ความร่วมมือ",
+   "stem": "Anesthetic agent ที่ช่วยให้ใส่ endotracheal tube ได้ง่ายขึ้นในกรณีที่คนไข้ไม่ให้ความร่วมมือ",
    "options": {
     "A": "Succinylcholine",
     "B": "Neostigmine",
@@ -1647,13 +1648,13 @@
    "box": 15
   },
   "79/75": {
-   "stem": "เกษตรกรสัมผัสยาฆ่าแมลง มี miosis น้ำลายมาก เหงื่อ เสมหะในหลอดลม และกล้ามเนื้อกระตุก (fasciculation) กลไกคืออะไร",
+   "stem": "A farmer is exposed to an insecticide and develops miosis, excessive salivation, sweating, bronchial secretions, and muscle fasciculations. Which mechanism is responsible for these findings?",
    "options": {
-    "A": "ยับยั้ง acetylcholinesterase",
-    "B": "กระตุ้น acetylcholinesterase",
-    "C": "Block muscarinic receptor",
-    "D": "Block nicotinic receptor",
-    "E": "ยับยั้ง COMT"
+    "A": "Inhibition of acetylcholinesterase",
+    "B": "Activation of acetylcholinesterase",
+    "C": "Blockade of muscarinic receptors",
+    "D": "Blockade of nicotinic receptors",
+    "E": "Inhibition of catechol-O-methyltransferase"
    },
    "answer": "A",
    "why": "Organophosphate ยับยั้ง AChE แบบ irreversible → ACh คั่ง: muscarinic (SLUDGE, miosis, bronchorrhea) + nicotinic (fasciculation → อัมพาต)\n✓ A: ยับยั้ง acetylcholinesterase (รักษา atropine + pralidoxime)\n✗ B: กระตุ้น AChE → อาการตรงข้าม\n✗ C: Block muscarinic → อาการตรงข้าม\n✗ D: Block nicotinic → อ่อนแรงโดยไม่มีอาการ muscarinic\n✗ E: COMT เกี่ยวกับ catecholamine",
@@ -1663,10 +1664,10 @@
    "box": 15
   },
   "74.1/32": {
-   "stem": "รอยโรคที่ spiral (radial) groove ของ humerus (เช่น midshaft fracture) จะพบอาการใด",
+   "stem": "Spiral groove of humerus เกิด lesion จะพบอะไร",
    "options": {
-    "A": "Hypothenar atrophy",
-    "B": "Unopposed thumb (ape hand)",
+    "A": "hypothenar atrophy",
+    "B": "unopposed thumb",
     "C": "Extended and pronated ... (จำมาไม่ครบ)"
    },
    "answer": "C",
@@ -1678,7 +1679,7 @@
    "box": 16
   },
   "76/159": {
-   "stem": "claw hand ร่วมกับกล้ามเนื้อเคลื่อนไหวผิดปกติ การเคลื่อนไหวใดเสีย",
+   "stem": "A patient has a clawed hand and impaired muscle movement. Which of the following is likely to be impaired in this patient?",
    "options": {
     "A": "Thumb abduction",
     "B": "Thumb flexion",
@@ -1694,7 +1695,7 @@
    "box": 16
   },
   "76/230": {
-   "stem": "X-ray lunate dislocation ไปด้านหน้า การเคลื่อนไหวใดทำไม่ได้",
+   "stem": "ให้รูป X-ray กระดูก lunate เกิด anterior dislocation ถามว่าจะทำอะไรไม่ได้?",
    "options": {
     "A": "Thumb abduction",
     "B": "Thumb adduction",
@@ -1710,7 +1711,7 @@
    "box": 16
   },
   "77/115": {
-   "stem": "เด็กตกต้นไม้ supracondylar humerus fracture กล้ามเนื้อใดได้รับผลกระทบ",
+   "stem": "เด็กปีนต้นไม้ เผลอร่วงลงมา ถามว่า supracondylar humerus fracture จะกระทบกับ muscle ไหน",
    "options": {
     "A": "Deltoid",
     "B": "Brachialis",
@@ -1726,7 +1727,7 @@
    "box": 16
   },
   "79/106": {
-   "stem": "ดื่มเหล้าแล้วหลับโดยพาดแขนบนพนักเก้าอี้ ชาที่ด้านหลังแขนท่อนล่างและหลังมือ หน้าที่ใดเสีย",
+   "stem": "A patient drinks alcohol at a party and falls asleep with his arm resting over the back of a chair. He develops numbness over the posterior forearm and dorsum of the hand. Which function is most likely impaired?",
    "options": {
     "A": "Thumb opposition",
     "B": "Finger flexion",
@@ -1742,13 +1743,13 @@
    "box": 16
   },
   "79/109": {
-   "stem": "เด็กล้มเอามือยันพื้นแขนเหยียด X-ray พบ supracondylar fracture ของ humerus ขวา อาจพบความผิดปกติทางประสาทใด",
+   "stem": "A child falls from a tree onto an outstretched hand with the elbow extended. X-ray shows a supracondylar fracture of the right humerus. Which neurological abnormality may occur?",
    "options": {
     "A": "Wrist drop",
     "B": "Loss of thumb opposition",
     "C": "Ulnar claw hand",
     "D": "Loss of finger abduction",
-    "E": "Inability to extend fingers"
+    "E": "Inability to extend the fingers"
    },
    "answer": "B",
    "why": "Supracondylar (extension type) บาดเจ็บ median/AIN บ่อยสุด + brachial a.\n✗ A: Wrist drop = radial\n✓ B: Loss of thumb opposition (median)\n✗ C: Claw hand = ulnar (medial epicondyle fracture)\n✗ D: Finger abduction = ulnar\n✗ E: เหยียดนิ้วไม่ได้ = radial",
@@ -1759,11 +1760,11 @@
    "box": 16
   },
   "74.2/53": {
-   "stem": "แขน adduct + medial rotate, forearm extend + pronate (waiter's tip) ถามว่ารอยโรคที่ระดับรากประสาทใด",
+   "stem": "Arm? Medial rotate + adduct forearm extend + pronated? เสียที่ nerve ระดับไหน",
    "options": {
-    "A": "C4-5",
-    "B": "C5-6",
-    "C": "C6-7"
+    "A": "c4-5",
+    "B": "c5-6",
+    "C": "c6-7"
    },
    "answer": "B",
    "why": "Waiter's tip = Erb–Duchenne palsy (upper trunk) จากการดึงคอ-ไหล่แยกจากกัน\nเสีย deltoid/supraspinatus (abduct), infraspinatus (lateral rotate), biceps (flex + supinate)\n✗ A: C4-5 ไม่ครอบคลุม biceps (C6)\n✓ B: C5-6\n✗ C: C6-7 ไม่ใช่ upper trunk (C8–T1 = Klumpke, claw hand)",
@@ -1773,7 +1774,7 @@
    "box": 17
   },
   "75.2/72": {
-   "stem": "infraspinatus ฝ่อ เส้นประสาทใดบาดเจ็บ",
+   "stem": "Atrophy of infraspinatus muscle. Which nerve is injury?",
    "options": {
     "A": "Radial",
     "B": "Axillary",
@@ -1789,13 +1790,13 @@
    "box": 18
   },
   "76/27": {
-   "stem": "ผู้ป่วยไหล่อ่อนแรง วินิจฉัย quadrangular space syndrome ถามว่า nerve ใดถูกกด",
+   "stem": "A patient has a weak shoulder. He is diagnosed with quadrangular space syndrome. Which nerve is affected?",
    "options": {
-    "A": "Suprascapular n.",
-    "B": "Subscapular n.",
-    "C": "Radial n.",
-    "D": "Ulnar n.",
-    "E": "Axillary n."
+    "A": "Suprascapular nerve",
+    "B": "Subscapular nerve",
+    "C": "Radial nerve",
+    "D": "Ulnar nerve",
+    "E": "Axillary nerve"
    },
    "answer": "E",
    "why": "Quadrangular space (teres minor, teres major, long head triceps, surgical neck) มี axillary n. + posterior circumflex humeral a.\n✗ A: Suprascapular ผ่าน suprascapular notch\n✗ B: Subscapular ไม่ผ่าน quadrangular space\n✗ C: Radial ผ่าน triangular interval\n✗ D: Ulnar อยู่ด้าน medial ของแขน\n✓ E: Axillary n. → deltoid, teres minor อ่อนแรง",
@@ -1805,7 +1806,7 @@
    "box": 18
   },
   "78/134": {
-   "stem": "ให้ภาพ X-ray แล้วถามว่า lesion ทำให้ nerve ใดบาดเจ็บ",
+   "stem": "รูป film. The lesion is causing injury to which nerve?",
    "options": {
     "A": "Radial",
     "B": "Ulnar",
@@ -1821,11 +1822,11 @@
    "box": 18
   },
   "78/172": {
-   "stem": "กาง (abduct) และหมุนไหล่ออก (lateral rotation) ไม่ได้ โดย supraspinatus และ infraspinatus เสียทั้งคู่ ตำแหน่งรอยโรคอยู่ที่ใด",
+   "stem": "Abduct และ lateral rotation ไหล่ไม่ได้, involve ทั้ง supraspinatus และ infraspinatus m. ผิดปกติที่ไหน",
    "options": {
-    "A": "Axillary n. ที่ quadrangular space",
-    "B": "Suprascapular n. ที่ suprascapular notch",
-    "C": "Suprascapular n. ที่ spinoglenoid notch",
+    "A": "Axillary nerve at quadrilateral space",
+    "B": "Suprascapular nerve at suprascapular notch",
+    "C": "Suprascapular nerve at spinoglenoid notch",
     "D": "Subscapular n.",
     "E": "Long thoracic n."
    },
@@ -1837,7 +1838,7 @@
    "box": 18
   },
   "79/114": {
-   "stem": "เด็ก 4 ปีศีรษะเอียงไปขวาค้าง คางชี้ไปทางซาย กล้ามเนื้อใดผิดปกติ",
+   "stem": "A 4-year-old child is brought to the clinic because his head is persistently tilted to the right, with his chin pointing toward the left. Which of the following muscles is most likely affected?",
    "options": {
     "A": "Trapezius",
     "B": "Splenius capitis",
@@ -1853,13 +1854,13 @@
    "box": 18
   },
   "75.2/54": {
-   "stem": "ชาย 45 ปี ตกจักรยาน tibia+fibula หักขวา มี foot drop แต่ eversion ปกติ เส้นประสาทใดบาดเจ็บ",
+   "stem": "45 years old, male, fell off bicycle Radio: fracture Rt. tibia & fibula PE: foot drop, normal eversion which nerve injured?",
    "options": {
-    "A": "Tibial",
-    "B": "Saphenous",
-    "C": "Common peroneal",
-    "D": "Deep peroneal",
-    "E": "Superficial peroneal"
+    "A": "tibia",
+    "B": "saphenous",
+    "C": "common peroneal",
+    "D": "deep peroneal",
+    "E": "superficial peroneal"
    },
    "answer": "D",
    "why": "Foot drop แต่ eversion ปกติ = เสีย anterior compartment อย่างเดียว\n✗ A: Tibial เสีย plantarflexion / inversion\n✗ B: Saphenous เป็น sensory ล้วน (medial leg)\n✗ C: Common peroneal จะเสียทั้ง dorsiflexion + eversion\n✓ D: Deep peroneal (tibialis anterior, EHL, EDL) + ชา first web space\n✗ E: Superficial peroneal เสีย eversion",
@@ -1869,7 +1870,7 @@
    "box": 21
   },
   "75.2/71": {
-   "stem": "foot drop แต่ยัง evert เท้าได้ เส้นประสาทใดบาดเจ็บ",
+   "stem": "Foot drop but can eversion. Which nerve is injury?",
    "options": {
     "A": "Common peroneal",
     "B": "Deep peroneal",
@@ -1885,13 +1886,13 @@
    "box": 21
   },
   "76/195": {
-   "stem": "ปวดหลังร้าวมาเหนือ symphysis pubis เกี่ยวกับ nerve ใด",
+   "stem": "Back pain radiating to above symphysis pubis is caused by which nerve?",
    "options": {
-    "A": "Ilioinguinal n.",
-    "B": "Obturator n.",
-    "C": "Femoral n.",
-    "D": "Lateral femoral cutaneous n.",
-    "E": "Subcostal n."
+    "A": "Ilioinguinal nerve",
+    "B": "Obturator nerve",
+    "C": "Femoral nerve",
+    "D": "Lateral femoral cutaneous nerve",
+    "E": "Subcostal nerve"
    },
    "answer": "A",
    "why": "ผิวเหนือหัวหน่าว/mons pubis = L1 (iliohypogastric + ilioinguinal)\n✓ A: Ilioinguinal n. (ตัวเดียวในตัวเลือกที่เป็น L1)\n✗ B: Obturator = medial thigh\n✗ C: Femoral = anterior thigh\n✗ D: LFCN = lateral thigh\n✗ E: Subcostal = T12 ลงมาไม่ถึงหัวหน่าว",
@@ -1902,13 +1903,13 @@
    "box": 21
   },
   "76/246": {
-   "stem": "ผ่าตัด inguinal hernia แล้วชาที่ upper scrotum/base of penis แต่ cremasteric reflex ปกติ nerve ใดบาดเจ็บ",
+   "stem": "Inguinal hernia ผ่าตัดโดน nerve ทำให้ upper scrotum, m base of penis ชา แต่ cremasteric reflex ปกติ โดน nerve อะไร",
    "options": {
-    "A": "Ilioinguinal n.",
-    "B": "Obturator n.",
-    "C": "Genitofemoral n.",
-    "D": "Iliohypogastric n.",
-    "E": "Lateral femoral cutaneous n."
+    "A": "Ilioinguinal nerve",
+    "B": "Obturator nerve",
+    "C": "Genitofemoral nerve",
+    "D": "Iliohypogastric nerve",
+    "E": "Lateral femoral cutaneous nerve"
    },
    "answer": "A",
    "why": "Ilioinguinal (L1) ผ่าน inguinal canal → เสียระหว่างผ่าตัด hernia บ่อย; cremasteric reflex อาศัย genital br. ของ genitofemoral\n✓ A: Ilioinguinal n.: ชา root of penis / anterior scrotum / upper medial thigh\n✗ B: Obturator = medial thigh\n✗ C: Genitofemoral เสีย → cremasteric reflex จะหาย\n✗ D: Iliohypogastric เลี้ยงผิวเหนือหัวหน่าว\n✗ E: LFCN = lateral thigh",
@@ -1918,7 +1919,7 @@
    "box": 21
   },
   "76/31": {
-   "stem": "radial nerve injury ถามว่าเซลล์ใดสำคัญต่อการซ่อม nerve",
+   "stem": "A patient has radial nerve injury. Which cell is essential for nerve repair?",
    "options": {
     "A": "Astrocyte",
     "B": "Ependymal cell",
@@ -1934,12 +1935,12 @@
    "box": 21
   },
   "77/116": {
-   "stem": "โดนกระแทกข้างเข่า กระดูก head of fibula หัก dorsiflex และ evert ไม่ได้ nerve ใดเสีย",
+   "stem": "โดนเสียบข้างเข้าตอนเล่นบอล มี Head of fibular fracture dorxiflex ไม่ได้ eversionไม่ได้ Nerve ไหนเสีย",
    "options": {
-    "A": "Superficial peroneal n.",
-    "B": "Common peroneal n.",
-    "C": "Deep peroneal n.",
-    "D": "Sciatic n."
+    "A": "Superficial peroneal nerve",
+    "B": "Common peroneal nerve",
+    "C": "Deep peroneal nerve",
+    "D": "Sciatic nerve"
    },
    "answer": "B",
    "why": "Common peroneal พันรอบ neck of fibula → เสียทั้ง deep + superficial\n✗ A: Superficial อย่างเดียวเสีย eversion\n✓ B: Common peroneal n.\n✗ C: Deep อย่างเดียวเสีย dorsiflexion + ชาง่ามนิ้ว 1-2\n✗ D: Sciatic จะเสีย hamstring + tibial ด้วย",
@@ -1949,7 +1950,7 @@
    "box": 21
   },
   "77/125": {
-   "stem": "ก้อนที่ internal acoustic meatus วินิจฉัยอะไร",
+   "stem": "มีก้อนที่ internal acoustic meatus ถามโรค",
    "options": {
     "A": "Schwannoma"
    },
@@ -1961,7 +1962,7 @@
    "box": 21
   },
   "77/126": {
-   "stem": "neuron ที่ corpus callosum เสียหาย เซลล์ใดช่วยซ่อม (myelin)",
+   "stem": "Neuron damage ที่ corpus callosum หน้าที่ของเซลล์อะไรที่ช่วยซ่อม",
    "options": {
     "A": "Schwann cell",
     "B": "Oligodendrocyte"
@@ -1974,7 +1975,7 @@
    "box": 21
   },
   "78/125": {
-   "stem": "Quadriceps อ่อนแรง เกิดจาก nerve ใด",
+   "stem": "Quadriceps พัง เกิดจาก nerve อะไร",
    "options": {
     "A": "Obturator",
     "B": "Femoral",
@@ -1990,13 +1991,13 @@
    "box": 21
   },
   "79/112": {
-   "stem": "ชาย 22 ปีถูกกระแทกด้านข้างเข่าขณะเตะบอล ชาหลังเท้า กระดกข้อเท้าขึ้นอ่อนแรง พบความผิดปกติใด",
+   "stem": "A 22-year-old man sustains a direct blow to the lateral aspect of his knee while playing soccer. He develops numbness over the dorsum of the foot. Examination shows weakness in ankle dorsiflexion. Which of the following abnormalities is most likely?",
    "options": {
     "A": "Foot drop",
-    "B": "Plantarflex ไม่ได้",
-    "C": "Abduct สะโพกไม่ได้",
-    "D": "เหยียดเข่าไม่ได้",
-    "E": "งอนิ้วเท้าไม่ได้"
+    "B": "Inability to plantarflex the ankle",
+    "C": "Inability to abduct the hip",
+    "D": "Loss of knee extension",
+    "E": "Inability to flex the toes"
    },
    "answer": "A",
    "why": "Common peroneal พันรอบ fibular neck → deep: dorsiflexion อ่อน; superficial: ชาหลังเท้า\n✓ A: Foot drop (steppage gait)\n✗ B: Plantarflexion = tibial\n✗ C: Hip abduction = superior gluteal\n✗ D: เหยียดเข่า = femoral\n✗ E: งอนิ้วเท้า = tibial",
@@ -2006,12 +2007,12 @@
    "box": 21
   },
   "74.1/37": {
-   "stem": "lateral ankle sprain ควรเน้นการฟื้นฟูแบบใด",
+   "stem": "Lateral ankle sprains ควรรักษาแบบเน้นอะไร",
    "options": {
-    "A": "Flexibility",
-    "B": "Strength",
-    "C": "Mobility",
-    "D": "Range of motion"
+    "A": "flexibility",
+    "B": "strength",
+    "C": "mobility",
+    "D": "range of motion"
    },
    "answer": "D",
    "why": "Lateral ankle sprain (ATFL) หลังพ้นระยะ acute (PRICE): ขั้นแรกของ rehab คือฟื้น ROM\n✗ A: Flexibility/stretching ไม่ใช่ขั้นแรก\n✗ B: Strength (peroneal) เป็นขั้นที่ 2\n✗ C: Mobility ไม่ใช่คำตอบที่เฉลยเลือก\n✓ D: Range of motion (โดยเฉพาะ dorsiflexion)",
@@ -2022,12 +2023,12 @@
    "box": 22
   },
   "74.2/42": {
-   "stem": "กล้ามเนื้อใดเกาะที่ ischial tuberosity",
+   "stem": "กล้ามเนื้ออะไรจับกับ ischial tuberosity",
    "options": {
-    "A": "Iliopsoas",
-    "B": "Gluteus medius",
-    "C": "Sartorius",
-    "D": "Hamstring"
+    "A": "iliopsoas",
+    "B": "gluteus medius (?)",
+    "C": "sartorius",
+    "D": "hamstring"
    },
    "answer": "D",
    "why": "✗ A: Iliopsoas → lesser trochanter\n✗ B: Gluteus medius → greater trochanter\n✗ C: Sartorius → ASIS\n✓ D: Hamstring (semitendinosus, semimembranosus, long head biceps femoris)",
@@ -2037,13 +2038,13 @@
    "box": 22
   },
   "74.2/70": {
-   "stem": "นักฟุตบอลมี avulsion fracture ที่ ischial tuberosity กล้ามเนื้อใดเป็นตัวดึง",
+   "stem": "A football player has avulsion fracture at ischial tuberosity. Which muscle contributed to the fracture?",
    "options": {
-    "A": "Sartorius",
-    "B": "Hamstring",
-    "C": "Iliopsoas",
-    "D": "Obturator internus",
-    "E": "Gluteus maximus"
+    "A": "sartorius",
+    "B": "hamstring",
+    "C": "iliopsoas",
+    "D": "obturator internus",
+    "E": "gluteus maximus"
    },
    "answer": "B",
    "why": "Hip flex + knee extend แรง ๆ ในวัยรุ่นที่ apophysis ยังไม่ปิด → avulsion\n✗ A: Sartorius → ASIS avulsion\n✓ B: Hamstring (origin ที่ ischial tuberosity)\n✗ C: Iliopsoas → lesser trochanter\n✗ D: Obturator internus ไม่ใช่ตัวดึงที่ ischial tuberosity\n✗ E: Gluteus maximus ไม่ใช่ตัวดึงที่ ischial tuberosity",
@@ -2053,11 +2054,11 @@
    "box": 22
   },
   "75.2/137": {
-   "stem": "ผู้ป่วย lateral ankle sprain ขั้นแรกของการ rehabilitation คืออะไร",
+   "stem": "คนไข้ lateral ankle sprain ถามว่า step แรกของการ rehab คืออะไร",
    "options": {
     "A": "Restore range of motion",
-    "B": "Strength training",
-    "C": "Neuromuscular control and proprioception",
+    "B": "Strength training (มั้งนะ)",
+    "C": "Neuromuscular control and proprioceptive",
     "D": "Flexibility, stretching"
    },
    "answer": "A",

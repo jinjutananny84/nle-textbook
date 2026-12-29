@@ -2,9 +2,9 @@
  "exams": {
   "74.1/4": {
    "box": 29,
-   "stem": "ภาพไข่ของ lung fluke (Paragonimus) จากเสมหะผู้ป่วย ผู้ป่วยน่าจะติดจากการกินอาหารใด",
+   "stem": "ให้รูปไข่ lung fluke มา คนไข้กินอะไร",
    "options": {
-    "A": "ปูน้ำจืดดิบ/ปูดอง",
+    "A": "ปูดิบ",
     "B": "ปลาน้ำจืดดิบ (ก้อยปลา)",
     "C": "เนื้อหมูดิบ",
     "D": "ผักน้ำ เช่น ผักบุ้ง/กระจับ",
@@ -18,13 +18,13 @@
   },
   "74.1/12": {
    "box": 9,
-   "stem": "การฝึกออกกำลังกายแบบแอโรบิกทำให้ aerobic capacity (VO2max) เพิ่มขึ้น ปัจจัยหลักคือข้อใด",
+   "stem": "Which of the following is the principal contributor to increase aerobic capacity when exercise training ?",
    "options": {
     "A": "Decrease maximal heart rate",
     "B": "Increase maximal cardiac output",
     "C": "Increase maximal blood pressure",
-    "D": "Increase arterial O2 content",
-    "E": "Decrease venous O2 content"
+    "D": "Increase arterial oxygen content",
+    "E": "Decrease venous oxygen content"
    },
    "answer": "B",
    "why": "VO2max ขึ้นกับ maximal CO เป็นหลัก; การฝึกเพิ่ม stroke volume\n✗ A: Max HR แทบไม่เปลี่ยน\n✓ B: Increase maximal cardiac output\n✗ C: Max BP ไม่ใช่ตัวกำหนด VO2max\n✗ D: Arterial O2 content ในคนปกติอิ่มตัวอยู่แล้ว\n✗ E: การดึง O2 ที่กล้ามเนื้อเพิ่มเป็นผลรอง",
@@ -32,10 +32,10 @@
   },
   "74.1/14": {
    "box": 27,
-   "stem": "SARS-CoV/SARS-CoV-2 เข้าสู่เซลล์ทางเดินหายใจโดยจับกับ receptor ใด",
+   "stem": "ถาม receptor (?) ในคนที่รับเชื้อ SARS-CoV",
    "options": {
     "A": "ACE2",
-    "B": "CD21 (CR2)",
+    "B": "CD21",
     "C": "CD4",
     "D": "Sialic acid",
     "E": "ICAM-1"
@@ -47,10 +47,10 @@
   },
   "74.1/17": {
    "box": 31,
-   "stem": "ผู้ป่วย TB ตรวจพบ mutation ของ inhA gene ยาใดไม่ควรใช้",
+   "stem": "เป็น TB แล้วยีน inhA มีปหสักอย่าง ห้ามให้ยาไหน",
    "options": {
     "A": "Ethionamide",
-    "B": "High-dose isoniazid",
+    "B": "High dose isoniacid",
     "C": "Rifampicin",
     "D": "Pyrazinamide",
     "E": "Ethambutol"
@@ -61,9 +61,9 @@
   },
   "74.1/19": {
    "box": 16,
-   "stem": "กลไกการออกฤทธิ์ของ montelukast ในการรักษา asthma/allergic rhinitis คือข้อใด",
+   "stem": "Mechanism of montelukast",
    "options": {
-    "A": "CysLT1 (leukotriene) receptor antagonist",
+    "A": "Leukotriene antagonist",
     "B": "5-lipoxygenase inhibitor",
     "C": "Beta2-adrenergic agonist",
     "D": "Mast cell stabilizer",
@@ -76,7 +76,7 @@
   },
   "74.1/20": {
    "box": 15,
-   "stem": "ผู้ป่วยแพ้เกสรดอกไม้ มีคันจมูก จามบ่อย ยาใดเหมาะสมที่สุดในการบรรเทาอาการ",
+   "stem": "แพ้เกสรดอกไม้ คันจมูก จามบ่อย ๆ",
    "options": {
     "A": "Cetirizine",
     "B": "Dextromethorphan",
@@ -91,12 +91,12 @@
   },
   "74.1/35": {
    "box": 31,
-   "stem": "ผู้ป่วย TB ตรวจพบ inhA gene mutation ยาใดจะไม่ได้ผล",
+   "stem": "ตรวจพบ inhA gene ใช้ยาอะไรไม่ได้ผล",
    "options": {
-    "A": "Rifampicin",
-    "B": "Ethambutol",
-    "C": "Ethionamide",
-    "D": "High-dose isoniazid"
+    "A": "rifampicin",
+    "B": "ethambutol",
+    "C": "ethionamide",
+    "D": "high dose isoniazid"
    },
    "answer": "C",
    "why": "inhA = เป้าหมายร่วมของ INH และ ethionamide\n✗ A: Rifampicin ไม่เกี่ยวกับ inhA\n✗ B: Ethambutol ไม่เกี่ยวกับ inhA\n✓ C: Ethionamide (cross-resistance)\n✗ D: High-dose INH ยังใช้ได้ (katG mutation จึงดื้อ INH ระดับสูง)",
@@ -104,24 +104,22 @@
   },
   "74.1/45": {
    "box": 3,
-   "stem": "ชนิดของ macrophage กับตำแหน่งในร่างกาย ข้อใดจับคู่ถูกต้อง",
+   "stem": "Macrophage กับตำแหน่งข้อใดสัมพันธ์กัน",
    "options": {
-    "A": "Langerhans cell – dermis",
-    "B": "Kupffer cell – liver sinusoid",
-    "C": "Dust cell – visceral pleura",
-    "D": "Microglia – peripheral nerve",
-    "E": "Osteoclast – cartilage"
+    "A": "Langerhaans - Dermis",
+    "B": "Macrophage - Macrophage in Spleen",
+    "C": "Dust cell - visceral(?) Pleura"
    },
    "answer": "B",
-   "options_reconstructed": true,
-   "why": "✗ A: Langerhans cell อยู่ใน epidermis ไม่ใช่ dermis\n✓ B: Kupffer cell อยู่ใน hepatic sinusoid\n✗ C: Dust cell (alveolar macrophage) อยู่ใน alveoli ไม่ใช่ pleura\n✗ D: Microglia อยู่ใน CNS\n✗ E: Osteoclast อยู่ในกระดูก ไม่ใช่ cartilage",
-   "source": "วิเคราะห์"
+   "why": "✗ A: Langerhans cell อยู่ใน epidermis (stratum spinosum) ไม่ใช่ dermis\n✓ B: Macrophage ประจำม้าม (red pulp) ถูกต้อง\n✗ C: Dust cell = alveolar macrophage อยู่ใน alveoli ไม่ใช่ pleura",
+   "source": "วิเคราะห์",
+   "doubt": "⚠ ตัวเลือกจำมาไม่ครบ ข้อ B เขียนซ้ำคำ"
   },
   "74.1/51": {
    "box": 16,
-   "stem": "ให้ methacholine สูดดมในผู้ป่วยที่สงสัย asthma จะเกิดผลใด",
+   "stem": "ให้ methacholine ในคนไข้ copd? หรือ asthma? จะทำให้เกิดอะไร",
    "options": {
-    "A": "Bronchoconstriction/airway obstruction (FEV1 ลด)",
+    "A": "airway obstruction",
     "B": "Bronchodilation",
     "C": "Mucus secretion ลดลง",
     "D": "Tachycardia",
@@ -134,9 +132,9 @@
   },
   "74.1/55": {
    "box": 26,
-   "stem": "เสมหะผู้ป่วยปอดอักเสบพบ Gram-positive diplococci (lancet-shaped) เชื้อใช้โครงสร้างใดหลบเลี่ยง phagocytosis",
+   "stem": "sputum คนไข้เจอ gram positive diplococci ถามว่าเชื้อใช้อะไรป้องกัน phagocytosis",
    "options": {
-    "A": "Polysaccharide capsule",
+    "A": "capsule",
     "B": "Pneumolysin",
     "C": "IgA protease",
     "D": "Teichoic acid",
@@ -149,10 +147,10 @@
   },
   "74.1/74": {
    "box": 22,
-   "stem": "ผู้ป่วยมะเร็งปอดมีระดับฮอร์โมน (เช่น ACTH/ADH) สูงจาก paraneoplastic syndrome ลักษณะพยาธิวิทยาที่น่าจะพบคือ",
+   "stem": "คนไข้เป็นมะเร็งปอด ฮอร์โมนสักตัวสูง ถามว่า pathology ของมะเร็งจะเป็นแบบไหน",
    "options": {
-    "A": "Keratin pearls และ intercellular bridges",
-    "B": "Glandular formation with mucin",
+    "A": "(สักอันของ SCC)",
+    "B": "glandular formation",
     "C": "Small round blue cells, scant cytoplasm, nuclear molding",
     "D": "Lepidic growth along alveolar wall",
     "E": "Large pleomorphic cells without differentiation"
@@ -164,13 +162,13 @@
   },
   "74.1/86": {
    "box": 1,
-   "stem": "ผู้ป่วย sinusitis เมื่อเอียงศีรษะไปด้านขวา มี fluid ไหลออกที่ middle nasal meatus fluid นี้น่าจะมาจากโครงสร้างใด",
+   "stem": "คนไข้เป็น sinusitis เอียงหัวไปทางขวาแล้ว fluid drain ลง medial nasal meatus fluid นี่มาจาก structure ไหน",
    "options": {
-    "A": "Frontal sinus",
+    "A": "frontal sinus",
     "B": "Maxillary sinus",
-    "C": "Sphenoid sinus",
-    "D": "Anterior ethmoidal air cell",
-    "E": "Nasolacrimal duct"
+    "C": "sphenoid sinus",
+    "D": "anterior ethmoidal hair cell",
+    "E": "nasolacrimal duct"
    },
    "answer": "B",
    "why": "Middle meatus รับ frontal, maxillary, anterior ethmoid; maxillary ostium อยู่สูงบน medial wall ระบายดีเมื่อเอียงศีรษะ\n✗ A: Frontal ระบายได้เองตามแรงโน้มถ่วง ไม่ต้องเอียงศีรษะ\n✓ B: Maxillary sinus\n✗ C: Sphenoid → sphenoethmoidal recess\n✗ D: Anterior ethmoid เปิดที่ middle meatus แต่ไม่ได้ขึ้นกับท่าเอียงศีรษะ\n✗ E: Nasolacrimal duct → inferior meatus",
@@ -178,10 +176,10 @@
   },
   "74.2/24": {
    "box": 6,
-   "stem": "ทารกคลอดก่อนกำหนดมีภาวะ neonatal respiratory distress syndrome (hyaline membrane disease) พยาธิกำเนิดหลักคือข้อใด",
+   "stem": "Respiratory distress syndrome พบอะไร",
    "options": {
-    "A": "Surfactant insufficiency จาก type II pneumocyte ยังไม่เจริญเต็มที่",
-    "B": "Inadequate type I pneumocyte",
+    "A": "surfactant insufficiency",
+    "B": "inadequate pneumocyte type 1",
     "C": "Meconium aspiration",
     "D": "Congenital diaphragmatic hernia",
     "E": "Increased lung compliance"
@@ -193,11 +191,11 @@
   },
   "74.2/33": {
    "box": 8,
-   "stem": "ก๊าซชนิดใดต่อไปนี้ไม่ระคายเคืองต่อทางเดินหายใจส่วนบน",
+   "stem": "Gas อะไรไม่ irritate upper airway",
    "options": {
     "A": "HCl",
     "B": "Cl2",
-    "C": "Nitrous oxide",
+    "C": "nitrous oxide",
     "D": "Ammonia",
     "E": "SO2"
    },
@@ -208,12 +206,12 @@
   },
   "74.2/38": {
    "box": 3,
-   "stem": "ก้อน nodule ที่ true vocal cord เกิดจากเยื่อบุชนิดใด (true vocal fold บุด้วย epithelium อะไร)",
+   "stem": "true vocal cord nodule patho=",
    "options": {
-    "A": "Simple columnar",
-    "B": "Stratified squamous",
-    "C": "Pseudostratified squamous",
-    "D": "Pseudostratified columnar"
+    "A": "simple columnar",
+    "B": "stratified squamous",
+    "C": "pseudostrat. squamous",
+    "D": "pseudostrat. columnar"
    },
    "answer": "B",
    "why": "✗ A: Simple columnar ไม่พบใน larynx\n✓ B: True vocal fold = non-keratinized stratified squamous (ทนแรงเสียดสี)\n✗ C: Pseudostratified squamous ไม่มีจริง\n✗ D: Pseudostratified ciliated columnar = ส่วนอื่นของ larynx",
@@ -221,7 +219,7 @@
   },
   "74.2/45": {
    "box": 29,
-   "stem": "ผู้ป่วยมีโรคปอด ตรวจเสมหะพบ filamentous branching Gram-positive rod (weakly acid-fast) เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "คนไข้เป็นโรคปอด อะไรสักอย่าง ตรวจเจอ filamentous gram positive rod เป็นเชื้ออะไร",
    "options": {
     "A": "Nocardia",
     "B": "Actinomyces",
@@ -233,13 +231,13 @@
   },
   "74.2/46": {
    "box": 29,
-   "stem": "ผู้ป่วย DM (มักมี ketoacidosis) มีรอยโรคที่ maxillary sinus/จมูก ตรวจพบ broad, sparsely septate hyphae แตกแขนงมุมฉาก เชื้อจัดอยู่ในกลุ่มใด",
+   "stem": "คนไข้ DM พบ lesion ที่ maxillary ... ตรวจเจอ sparsely septate hyphae ถามว่าเกี่ยวกับอันไหน",
    "options": {
     "A": "Oomycetes",
     "B": "Ascomycota",
     "C": "Basidiomycota",
-    "D": "Mucoromycota",
-    "E": "Entomophthoromycota"
+    "D": "Mucormycora",
+    "E": "Entomophthora"
    },
    "answer": "D",
    "why": "Rhinocerebral mucormycosis ใน DKA: hyphae กว้าง ผนังกั้นน้อย แตกแขนงมุมฉาก\n✗ A: Oomycetes ไม่ใช่เชื้อราแท้\n✗ B: Ascomycota (Aspergillus) septate แตกแขนงมุมแหลม\n✗ C: Basidiomycota (Cryptococcus) เป็น yeast\n✓ D: Mucoromycota (Rhizopus, Mucor)\n✗ E: Entomophthoromycota ทำให้ติดเชื้อใต้ผิวหนังในคนปกติ",
@@ -247,10 +245,10 @@
   },
   "74.2/48": {
    "box": 2,
-   "stem": "ผู้ป่วยกลืนก้างปลาแล้วติดคอ ก้างมักไปติดค้างที่ตำแหน่งใด",
+   "stem": "ก้างปลาติดคอจะไปค้างอยู่ที่ไหน",
    "options": {
     "A": "Piriform recess",
-    "B": "Fossa of Rosenmüller",
+    "B": "Rosenmüller fossa",
     "C": "Vallecula... (nasopharynx)",
     "D": "Laryngeal ventricle",
     "E": "Sphenoethmoidal recess"
@@ -262,9 +260,9 @@
   },
   "74.2/50": {
    "box": 27,
-   "stem": "SARS-CoV จับกับ receptor ใดบนเซลล์เพื่อเข้าสู่เซลล์",
+   "stem": "SARS-CoV จับกับ receptor อะไร",
    "options": {
-    "A": "ACE2",
+    "A": "ACE",
     "B": "CD4",
     "C": "Sialic acid",
     "D": "ICAM-1",
@@ -277,9 +275,9 @@
   },
   "74.2/54": {
    "box": 26,
-   "stem": "เสมหะพบ Gram-positive diplococci (สงสัย S. pneumoniae) เชื้อใช้ virulence factor ใดป้องกันการถูก phagocytosis",
+   "stem": "sputum คนไข้เจอ gram positive diplococci ถามว่าเชื้อใช้อะไรป้องกัน phagocytosis (ออกซ้ำทั้งเช้ากับบ่าย)",
    "options": {
-    "A": "Polysaccharide capsule",
+    "A": "capsule",
     "B": "Pneumolysin",
     "C": "IgA protease",
     "D": "Teichoic acid",
@@ -292,7 +290,7 @@
   },
   "74.2/55": {
    "box": 13,
-   "stem": "ผู้ป่วยตรวจพบ expiratory wheezing สงสัยโรคหลอดลมอุดกั้น ค่าใดใน spirometry ที่ควรดูเพื่อยืนยัน obstruction",
+   "stem": "ตรวจคนไข้เจอ expiratory wheezing ถามว่าควรดูค่าอะไรใน spirometry",
    "options": {
     "A": "FVC",
     "B": "FEV1/FVC",
@@ -307,10 +305,10 @@
   },
   "74.2/57": {
    "box": 9,
-   "stem": "ผลของการฝึกออกกำลังกายสม่ำเสมอ (endurance training) ข้อใดถูกต้อง",
+   "stem": "อะไรคือผลของการออกกำลังกายซัมติง",
    "options": {
-    "A": "เพิ่ม maximal blood pressure",
-    "B": "เพิ่ม arterial O2 concentration ขณะพัก",
+    "A": "เพิ่ม maximal BP",
+    "B": "เพิ่ม arterial oxygen concentration at rest",
     "C": "ลด resting heart rate และเพิ่ม stroke volume",
     "D": "เพิ่ม venous O2 content ขณะออกกำลัง",
     "E": "ลด maximal cardiac output"
@@ -322,13 +320,13 @@
   },
   "74.2/60": {
    "box": 31,
-   "stem": "ผู้ป่วย TB ที่มี inhA mutation ยาต้าน TB ตัวใดไม่ควรให้",
+   "stem": "TB with inhA mutation. What TB drug could not be given?",
    "options": {
     "A": "Rifampicin",
     "B": "Ethambutol",
     "C": "Ethionamide",
     "D": "Pyrazinamide",
-    "E": "High-dose isoniazid"
+    "E": "High dose Isoniazid"
    },
    "answer": "C",
    "why": "inhA = เป้าหมายร่วมของ INH และ ethionamide\n✗ A: Rifampicin ไม่เกี่ยว\n✗ B: Ethambutol ไม่เกี่ยว\n✓ C: Ethionamide (ดื้อชัดเจน)\n✗ D: PZA ไม่เกี่ยว\n✗ E: High-dose INH ยังใช้ได้ (katG = ดื้อ INH ระดับสูง)",
@@ -336,11 +334,11 @@
   },
   "74.2/79": {
    "box": 16,
-   "stem": "ยาป้องกัน migraine ตัวใดไม่ควรใช้ในผู้ป่วยที่เป็น asthma",
+   "stem": "which of the following migraine prophylaxis should not be used in a patient wit asthma",
    "options": {
-    "A": "Propranolol",
-    "B": "Amitriptyline",
-    "C": "Valproate",
+    "A": "propranolol",
+    "B": "amitriptyline",
+    "C": "valproate",
     "D": "Topiramate",
     "E": "Flunarizine"
    },
@@ -351,7 +349,7 @@
   },
   "74.2/95": {
    "box": 7,
-   "stem": "ยาที่ทำให้หลอดลมหดตัว (bronchoconstrictor) จะมีผลต่อกลศาสตร์ทางเดินหายใจอย่างไร",
+   "stem": "ยาที่ bronchoconstrict จะส่งผลอย่างไรต่อทางเดินหายใจ (?)",
    "options": {
     "A": "เพิ่ม airway resistance",
     "B": "เพิ่ม lung compliance",
@@ -366,13 +364,13 @@
   },
   "74.2/106": {
    "box": 30,
-   "stem": "นักบินมีอาการน้ำมูกไหลจาก common cold แพทย์สั่ง fexofenadine การสั่งยานี้สมเหตุผลหรือไม่ ถ้าไม่ ขัดหลักข้อใด",
+   "stem": "A __-year-old pilot has rhinorrhea (อาการ common cold) Would it be rationale to prescribe Fexofenadine for this patient ? If not, which concept of rational drug use is this prescription against?",
    "options": {
-    "A": "Rational drug use",
-    "B": "Irrational – against cost",
-    "C": "Irrational – against safety",
-    "D": "Irrational – against efficacy",
-    "E": "Irrational – against compliance"
+    "A": "rational drug use",
+    "B": "Irrational drug use - against concept of cost",
+    "C": "Irrational drug use - against concept of safety",
+    "D": "Irrational drug use - against concept of efficacy",
+    "E": "Irrational drug use - against concept of"
    },
    "answer": "D",
    "why": "น้ำมูกจาก common cold ไม่ได้เกิดจาก histamine\n✗ A: ไม่สมเหตุผล\n✗ B: ไม่ได้ขัดเรื่องราคาเป็นหลัก\n✗ C: Fexofenadine ไม่ง่วง จึงไม่ขัด safety สำหรับนักบิน\n✓ D: Irrational – against efficacy\n✗ E: ไม่เกี่ยวกับ compliance",
@@ -380,9 +378,9 @@
   },
   "74.2/107": {
    "box": 22,
-   "stem": "ผู้ป่วย lung cancer มี hyperglycemia (จาก ectopic ACTH/Cushing syndrome) ลักษณะพยาธิวิทยาที่น่าจะพบคือ",
+   "stem": "เป็นlung cancer แล้วมีhyperglycemia ถามพาโถว่าเป็นไง",
    "options": {
-    "A": "Intercellular bridges และ keratin pearls",
+    "A": "Intercellular bridges",
     "B": "Glandular formation with mucin",
     "C": "Small cells, scant cytoplasm, nuclear molding",
     "D": "Lepidic growth",
@@ -395,12 +393,12 @@
   },
   "75.1/9": {
    "box": 18,
-   "stem": "ชายทำงานพ่นสี electrodeposition และตัดโลหะ มี sore throat, headache, myalgia ร่วมกับ progressive dyspnea; spirometry พบ forced expiratory volume ลดลง สารก่อโรคถูกดูดซึมเข้าทางใดเป็นหลัก",
+   "stem": "ผู้ชายมาด้วยsore throat, headache, myalgia มาด้วยprogressive dyspnea ทำงาน electro deposition painting กับ cutting metal เป่าspirometry ได้ reduce force expiratory volume. What is the structure that is source of adsorption of the causative agent?",
    "options": {
     "A": "Lung",
     "B": "Skin",
     "C": "Mucous membrane",
-    "D": "Gastrointestinal tract",
+    "D": "Gastrointestinal",
     "E": "Open sore"
    },
    "answer": "A",
@@ -409,7 +407,7 @@
   },
   "75.1/27": {
    "box": 28,
-   "stem": "ชาย 30 ปี ไข้ ไอมีเสมหะ เจ็บหน้าอก เบื่ออาหาร sputum culture พบ M. tuberculosis เซลล์ใดมีบทบาทกระตุ้น macrophage ให้กำจัดเชื้อ",
+   "stem": "30 yo man with fever, productive cough, chest pain and poor appetite. Sputum culture is positive for mycobacterium tuberculosis. Which cell is involve in macrophage activation to eradicate this organism?",
    "options": {
     "A": "Gamma-delta T cell",
     "B": "CD8 T cell",
@@ -423,10 +421,10 @@
   },
   "75.1/40": {
    "box": 28,
-   "stem": "ชายไอแห้ง น้ำหนักลด sputum AFB positive CXR พบ cavitary lesion ที่ right upper lobe พยาธิกำเนิดของรอยโรคคือข้อใด",
+   "stem": "Man dry cough, weight loss, sputum afb pos, cxr shows right upper lobe cavitary lesion. What is the pathogenesis?",
    "options": {
-    "A": "Th2 response",
-    "B": "Epithelioid granuloma formation (type IV hypersensitivity)",
+    "A": "Th 2",
+    "B": "Epitheloid granuloma formation",
     "C": "Exotoxin-mediated neutrophilic necrosis",
     "D": "Type I hypersensitivity",
     "E": "Immune complex deposition"
@@ -438,13 +436,13 @@
   },
   "75.1/65": {
    "box": 27,
-   "stem": "ผู้ป่วยไข้ น้ำมูกใส ไอ 3 วัน แล้วเหนื่อยมากขึ้น CBC พบ lymphocytosis CXR มี bilateral perihilar infiltration การวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "Progressive dyspnea. Fever, clear rhinorrhea & cough for 3 days. Lymphocytosis, perihilar infiltration. What is the most likely diagnosis?",
    "options": {
-    "A": "Viral pneumonia",
-    "B": "Fungal pneumonia",
-    "C": "Parasitic pneumonia",
-    "D": "Pulmonary TB",
-    "E": "Pneumococcal pneumonia"
+    "A": "Viral",
+    "B": "Fungal",
+    "C": "Parasite",
+    "D": "TB",
+    "E": "pneumococcal"
    },
    "answer": "A",
    "why": "URI prodrome + lymphocytosis + perihilar interstitial infiltrate\n✓ A: Viral pneumonia\n✗ B: Fungal มักเป็นในคนภูมิต่ำ\n✗ C: Parasitic มี eosinophilia\n✗ D: TB เป็นเรื้อรัง มี upper lobe cavity\n✗ E: Pneumococcal มี neutrophilia + lobar consolidation",
@@ -452,12 +450,12 @@
   },
   "75.1/78": {
    "box": 26,
-   "stem": "ทารกแรกเกิดได้รับ pneumococcal conjugate vaccine แทน polysaccharide vaccine เพราะเหตุใด conjugate จึงดีกว่า",
+   "stem": "newborn ฉีด pneumoccocal conjugated vaccine instead of polysaccharide ทำไม conjugated ดีกว่ามั้ง",
    "options": {
-    "A": "Conjugate เป็น live attenuated vaccine",
-    "B": "Conjugate กระตุ้น T-cell dependent response ได้",
-    "C": "ผลข้างเคียงน้อยกว่า",
-    "D": "ครอบคลุมจำนวน serotype มากกว่า"
+    "A": "Conjugated เป็น livea attenuated",
+    "B": "Conjugated กระตุ้น T cell ดีกว่า(ป่าวนะ)",
+    "C": "side effects น้อยกว่า",
+    "D": "จำนวน strains มากกว่า"
    },
    "answer": "B",
    "why": "Polysaccharide = T-independent กระตุ้นภูมิไม่ดีในเด็ก < 2 ปี ไม่มี memory\n✗ A: Conjugate ไม่ใช่ live vaccine\n✓ B: Conjugate กับ carrier protein → T-dependent: class switch + memory\n✗ C: ไม่ได้ต่างกันที่ผลข้างเคียงเป็นหลัก\n✗ D: PPSV23 ครอบคลุม serotype มากกว่า PCV",
@@ -465,7 +463,7 @@
   },
   "75.1/80": {
    "box": 27,
-   "stem": "ชาย 40 ปี ไข้ น้ำมูกใส ไอ แล้วเหนื่อยมากขึ้น lymphocytosis ฟังปอดมี fine crepitation ทั้งสองข้าง หลัง admit CXR พบ bilateral perihilar infiltration วินิจฉัยใด",
+   "stem": "ผู้ชาย 40 ปีเป็น progessive dypsnea , ไข้ น้ำมูกใส ไอ ,lymphocytosis , fine crepitation both lung หลัง admission พบ bilateral perihilar filtration",
    "options": {
     "A": "Viral pneumonia",
     "B": "Fungal pneumonia",
@@ -479,13 +477,13 @@
   },
   "75.1/89": {
    "box": 28,
-   "stem": "ผู้ป่วยมีอาการเข้าได้กับ pulmonary TB immune response ชนิดใดสำคัญที่สุดในการควบคุมเชื้อ",
+   "stem": "อาการ TB ถาม immune response ที่เกี่ยวข้อง",
    "options": {
-    "A": "Th2",
-    "B": "Th1",
+    "A": "Th-2",
+    "B": "Th-1",
     "C": "Cytotoxic T cell",
-    "D": "Th17",
-    "E": "Th22"
+    "D": "Th-17",
+    "E": "Th-22"
    },
    "answer": "B",
    "why": "✗ A: Th2 ไม่ใช่กลไกหลัก\n✓ B: Th1 (IL-12 → IFN-γ) กระตุ้น macrophage + สร้าง granuloma (ขาด IFN-γ/IL-12R ติด mycobacteria ง่าย)\n✗ C: CTL มีบทบาทรอง\n✗ D: Th17 ไม่ใช่กลไกหลัก\n✗ E: Th22 ไม่ใช่กลไกหลัก",
@@ -493,7 +491,7 @@
   },
   "75.1/92": {
    "box": 28,
-   "stem": "ชายมีเหงื่อออกกลางคืน ปวดกล้ามเนื้อ ไข้ sputum AFB positive กลไกใดมีประสิทธิภาพที่สุดในการกำจัดเชื้อนี้",
+   "stem": "Male night sweats, myaglia, fever(?) AFB positive What is the most potent(?) to eradicate the pathogen?",
    "options": {
     "A": "IgA",
     "B": "NK cell",
@@ -508,10 +506,10 @@
   },
   "75.2/8": {
    "box": 22,
-   "stem": "ผู้ป่วย lung cancer มีภาวะ euvolemia serum Na 110 mEq/L ส่วน urine osmolality และ urine Na อยู่ในช่วงปกติ (ไม่เจือจางตามที่ควร) วินิจฉัยใด",
+   "stem": "เป็นlung cancer มี normovolemia serum Na = 110 แต่ normal urine osmolality, normal urine Na เป็นอะไร",
    "options": {
     "A": "SIADH",
-    "B": "Diabetes insipidus",
+    "B": "DI",
     "C": "Psychogenic polydipsia",
     "D": "Adrenal insufficiency",
     "E": "Cerebral salt wasting"
@@ -523,12 +521,12 @@
   },
   "75.2/25": {
    "box": 21,
-   "stem": "ผู้ป่วยมี pleural effusion ผลวิเคราะห์เป็น transudate และ amylase ปกติ สาเหตุที่น่าจะเป็นที่สุดคือ",
+   "stem": "Transudate, normal amylase เกิดจากอะไร",
    "options": {
-    "A": "Malignancy",
-    "B": "Congestive heart failure",
-    "C": "Acute pancreatitis",
-    "D": "Bacterial infection (parapneumonic)"
+    "A": "malignant",
+    "B": "congestive heart failure",
+    "C": "acute pancreatitis",
+    "D": "bacterial infection?"
    },
    "answer": "B",
    "why": "Transudate = hydrostatic สูงหรือ oncotic ต่ำ\n✗ A: Malignancy → exudate\n✓ B: CHF (สาเหตุ transudate ที่พบบ่อยสุด)\n✗ C: Pancreatitis → exudate amylase สูง\n✗ D: Parapneumonic → exudate",
@@ -536,13 +534,13 @@
   },
   "75.2/29": {
    "box": 29,
-   "stem": "ผู้ป่วยมีประวัติ chronic bronchitis มาด้วย hemoptysis CXR พบ bronchus ขยาย และก้อนกลมในโพรงเดิม ตรวจพบเชื้อราที่มี septate hyphae แตกแขนงมุมแหลม วินิจฉัยใด",
+   "stem": "chronic bronchitis แล้วมาด้วย hemoptysis มั้ง X-ray shows dilated bronchus, round-shaped mass -> เจอรา acute angle",
    "options": {
-    "A": "Aspergilloma",
-    "B": "Invasive aspergillosis",
-    "C": "Aspergillus tracheobronchitis",
+    "A": "aspergilloma",
+    "B": "aspergillosis",
+    "C": "tracheobronchitis aspergillosis",
     "D": "Allergic bronchopulmonary aspergillosis",
-    "E": "Chronic necrotizing granulomatous aspergillosis"
+    "E": "chronic necrotizing granulomatous aspergillosis"
    },
    "answer": "A",
    "why": "ก้อนกลมในโพรงเดิม (air crescent) ในคนภูมิปกติ + hemoptysis\n✓ A: Aspergilloma (fungus ball)\n✗ B: Invasive เกิดใน neutropenia\n✗ C: Tracheobronchitis เกิดในคนภูมิต่ำ/ปลูกถ่ายปอด\n✗ D: ABPA: asthma/CF + eosinophilia + IgE สูง\n✗ E: Chronic necrotizing ค่อย ๆ ลุกลามทำลายเนื้อปอด ในคนภูมิต่ำเล็กน้อย",
@@ -550,11 +548,11 @@
   },
   "75.2/31": {
    "box": 24,
-   "stem": "เด็กหญิงมี barking cough, wheeze, เจ็บคอ คัดจมูก หายใจลำบาก และไข้สูง (croup) ไวรัสก่อโรคใช้ virulence factor ใด",
+   "stem": "เด็กผญ มี barking cough, wheezing, sore throat, difficulty, breathing, nasal congestion, high grade fever ถาม virulence factor",
    "options": {
     "A": "NS1",
     "B": "Neuraminidase",
-    "C": "Hemagglutinin",
+    "C": "Hemagluttinin",
     "D": "Fusion protein",
     "E": "Nucleoporin"
    },
@@ -564,12 +562,12 @@
   },
   "75.2/43": {
    "box": 1,
-   "stem": "หญิง 50 ปี น้ำตาไหลมาก ได้รับการวินิจฉัย distal nasolacrimal duct obstruction รักษาแล้วกลับเป็นซ้ำ ควรตรวจหาพยาธิสภาพที่บริเวณใด",
+   "stem": "50yo woman went to another hospital with excessive tear and was diagnosed with distal nasolacrimal duct obstruction. However, after treatment, the symptom resurged so she decided to come to your hospital instead. Which area should you inspect for pathology?",
    "options": {
     "A": "Nasopharynx",
     "B": "Middle nasal meatus",
     "C": "Inferior nasal meatus",
-    "D": "Superior nasal meatus",
+    "D": "Superior nail meatus",
     "E": "Sphenoethmoidal recess"
    },
    "answer": "C",
@@ -578,7 +576,7 @@
   },
   "75.2/44": {
    "box": 8,
-   "stem": "ชาย 65 ปี มี hypertension เหนื่อย 2 วัน O2 sat 92% CXR พบ pulmonary edema และ cardiomegaly สาเหตุที่ O2 saturation ลดลงคือ",
+   "stem": "65-year-old man with hypertension has dyspnea 2 days. O2 sat 92% Cxr shows pulmonary edema and cardiomegaly. What is the cause of decreased o2 sat?",
    "options": {
     "A": "Decreased tidal volume",
     "B": "Decreased cardiac pumping",
@@ -592,12 +590,12 @@
   },
   "75.2/47": {
    "box": 8,
-   "stem": "ผู้ป่วยมี pulmonary edema ร่วม cardiomegaly วัด O2 saturation ได้ 92% กลไกที่ทำให้ saturation ต่ำคือ",
+   "stem": "คนไข้มี pulmonary edema + cardiomegaly oxygen saturation 92% ถามว่าทำไม oxygen saturation ถึงต่ำ",
    "options": {
     "A": "Decreased tidal volume",
     "B": "Decreased cardiac output",
     "C": "Decreased cardiac pumping",
-    "D": "Decreased alveolar diffusion",
+    "D": "Decreased arteriole diffusion",
     "E": "Decreased pulmonary perfusion"
    },
    "answer": "D",
@@ -606,13 +604,13 @@
   },
   "75.2/61": {
    "box": 26,
-   "stem": "ชาย 45 ปี ไอมีเสมหะปนเลือด เจ็บหน้าอก หนาวสั่น ไข้สูงเฉียบพลัน เสมหะพบ neutrophil มากและ kidney-shaped Gram-negative diplococci โคโลนีบน blood agar สีเทาขาว hockey puck test positive เชื้อใด",
+   "stem": "45-year-old man present with sudden onset of productive cough with blood-streaked sputum, chest pain with cough, shaking chills and high fever. Sputum shows numerous neutrophils with kidney-shaped gram- negative diplococci that grow on blood agar as hemispheric grey-white colonies with positive hockey puck test. Which is the following organism?",
    "options": {
     "A": "Moraxella catarrhalis",
     "B": "Neisseria meningitidis",
     "C": "Eikenella corrodens",
     "D": "Bordetella pertussis",
-    "E": "Pasteurella multocida"
+    "E": "Pasturella multitoda"
    },
    "answer": "A",
    "why": "GN diplococci + hockey puck sign (เลื่อนโคโลนีได้ทั้งก้อน) → pneumonia ในผู้ใหญ่/COPD\n✓ A: Moraxella catarrhalis\n✗ B: N. meningitidis ไม่มี hockey puck sign\n✗ C: Eikenella เป็น GN rod (human bite)\n✗ D: Bordetella เป็น coccobacilli\n✗ E: Pasteurella เป็น coccobacilli (สัตว์กัด)",
@@ -620,7 +618,7 @@
   },
   "75.2/68": {
    "box": 31,
-   "stem": "ยาต้าน TB ตัวใดที่ทำให้ปวดข้อ (arthralgia) จาก hyperuricemia",
+   "stem": "Anti-TB drugs that cause joint pain?",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -635,9 +633,9 @@
   },
   "75.2/82": {
    "box": 21,
-   "stem": "ผู้ป่วยเคาะปอดขวาได้เสียงโปร่ง (hyperresonance/hollow) และ trachea เอียงไปทางซ้าย สาเหตุที่น่าจะเป็นคือข้อใด",
+   "stem": "Hollow sound on percussion on the right, trachea deviated to the left",
    "options": {
-    "A": "Ruptured bleb/bullae (tension pneumothorax)",
+    "A": "Bleb and bullae",
     "B": "Emphysema",
     "C": "Massive pleural effusion",
     "D": "Right lobar collapse",
@@ -650,10 +648,10 @@
   },
   "75.2/83": {
    "box": 25,
-   "stem": "Virulence factor สำคัญของ respiratory syncytial virus (RSV) ที่ทำให้เกิด syncytium คือ",
+   "stem": "RSV virulence factor",
    "options": {
     "A": "NS1",
-    "B": "Hemagglutinin",
+    "B": "Hemaglutinin",
     "C": "Neuraminidase",
     "D": "F (fusion) protein"
    },
@@ -663,9 +661,9 @@
   },
   "75.2/86": {
    "box": 22,
-   "stem": "ผู้ป่วยสูบบุหรี่จัด เป็น lung cancer และพบ hematocrit สูง (polycythemia) ควรส่งตรวจใดต่อเพื่อแยกสาเหตุ",
+   "stem": "Lung cancer smoking history ถามว่าควรทำไรต่อ",
    "options": {
-    "A": "Serum erythropoietin",
+    "A": "Check EPO",
     "B": "JAK2 V617F mutation",
     "C": "Bone marrow biopsy",
     "D": "Serum PTHrP",
@@ -678,12 +676,12 @@
   },
   "75.2/87": {
    "box": 31,
-   "stem": "ยาต้าน TB ตัวใดทำให้เกิด gout",
+   "stem": "Effect Anti TB drugs อันไหนที่ทำให้เกิด gout",
    "options": {
     "A": "Isoniazid",
     "B": "Pyrazinamide",
     "C": "Rifampicin",
-    "D": "Ethambutol"
+    "D": "Ethambutol?"
    },
    "answer": "B",
    "why": "✗ A: INH ไม่เกี่ยว\n✓ B: Pyrazinamide ยับยั้งการขับ uric acid → gout (บ่อยสุด)\n✗ C: Rifampicin ไม่เกี่ยว\n✗ D: Ethambutol เพิ่ม urate ได้แต่น้อยกว่า",
@@ -691,7 +689,7 @@
   },
   "75.2/95": {
    "box": 12,
-   "stem": "ผู้ป่วยอุบัติเหตุ ซี่โครงหักหลายซี่หลายตำแหน่ง ผนังทรวงอกเคลื่อนไหวสวนทางการหายใจ (paradoxical movement) ภาวะนี้คือ",
+   "stem": "อุบัติเหตุซี่โครงหักหลายซี่เกิดการหายใจแบบ paradox ถามว่าเป็นอะไรมั้ง",
    "options": {
     "A": "Flail chest",
     "B": "Chylothorax",
@@ -705,10 +703,10 @@
   },
   "75.2/109": {
    "box": 22,
-   "stem": "ภาพพยาธิวิทยาของ lung cancer (ลักษณะ adenocarcinoma) ควรตรวจหา mutation ของยีนใดเพื่อเลือก targeted therapy",
+   "stem": "Lung cancer patho แบบนี้ mutation gene อะไร",
    "options": {
     "A": "EGFR",
-    "B": "MYC",
+    "B": "myc",
     "C": "RB1",
     "D": "TP53",
     "E": "NF1"
@@ -721,7 +719,7 @@
   },
   "75.2/111": {
    "box": 31,
-   "stem": "ชายมี acute gout attack ก่อนหน้านี้เป็น TB และได้รับยาสูตรมาตรฐาน ยาใดเป็นสาเหตุ",
+   "stem": "ผช เป็น gout have acute gout attack ก่อนหน้านี้เป็น TB ได้รับยา regimen ปกติ ยาอะไรที่ทำให้เกิดอาการนี้",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -735,9 +733,9 @@
   },
   "75.2/120": {
    "box": 5,
-   "stem": "Thymoma จะเห็นเป็นก้อนในตำแหน่งใดของ mediastinum บน CXR",
+   "stem": "Thymoma ก้อนอยู่ตรงไหนของ CXR (เหมือนมันจะบอกมาอีกปะนะว่ากดsympathetic trunkด้วย)",
    "options": {
-    "A": "Anterior (anterosuperior) mediastinum",
+    "A": "Anterior and superior medeastenum",
     "B": "Middle mediastinum",
     "C": "Posterior mediastinum",
     "D": "Pulmonary hilum",
@@ -750,9 +748,9 @@
   },
   "75.2/124": {
    "box": 2,
-   "stem": "ผู้ป่วยเสียงแหบ (hoarseness) หลังผ่าตัด thyroidectomy หรือสงสัย aortic arch aneurysm เส้นประสาทใดได้รับผลกระทบ",
+   "stem": "ผู้ป่วย hoarness of voice มีสองข้อ post-thyroidectomy กับ suspected aortic aneurysm",
    "options": {
-    "A": "Recurrent laryngeal nerve",
+    "A": "recurrent laryngeal nerve",
     "B": "External branch of superior laryngeal nerve",
     "C": "Internal branch of superior laryngeal nerve",
     "D": "Phrenic nerve",
@@ -765,10 +763,10 @@
   },
   "75.2/139": {
    "box": 26,
-   "stem": "Gram-negative diplococci รูปไต ก่อ pneumonia และให้ผล hockey puck test positive เชื้อใด",
+   "stem": "Gram negative diploccoci, kidney bean shaped ก่อให้เกิดpneumonia ทำHockey puck testออกมา positive; เชื้ออะไร?",
    "options": {
-    "A": "Neisseria meningitidis",
-    "B": "Moraxella catarrhalis",
+    "A": "N. meningitidis",
+    "B": "M. catarrhalis",
     "C": "Neisseria gonorrhoeae",
     "D": "Haemophilus influenzae",
     "E": "Kingella kingae"
@@ -780,7 +778,7 @@
   },
   "76/5": {
    "box": 2,
-   "stem": "ผู้ป่วยผ่าตัด thyroidectomy ระหว่างผูก superior thyroid artery ศัลยแพทย์ทำเส้นประสาทที่วิ่งคู่กับหลอดเลือดนี้บาดเจ็บ เส้นประสาทนั้นคืออะไร",
+   "stem": "A woman has her thyroidectomy operation. While the surgeon is ligating the thyroid vessels, he accidentally damages the nerve alongside the superior thyroidal artery. What is that nerve?",
    "options": {
     "A": "Vagus nerve",
     "B": "Recurrent laryngeal nerve",
@@ -794,7 +792,7 @@
   },
   "76/11": {
    "box": 24,
-   "stem": "toxin ชนิดใดออกฤทธิ์ยับยั้งการสังเคราะห์โปรตีนของเซลล์เจ้าบ้าน",
+   "stem": "Which toxin inhibits protein synthesis?",
    "options": {
     "A": "Diphtheria toxin",
     "B": "Tetanus toxin",
@@ -808,7 +806,7 @@
   },
   "76/18": {
    "box": 31,
-   "stem": "ผู้ป่วย pulmonary TB เชื้อไม่ดื้อยา ได้สูตรยามาตรฐาน ต่อมามีอาการทางประสาท เช่น ชา รับความเจ็บปวดลดลง ควรให้วิตามินใดแก้",
+   "stem": "A man is diagnosed with pulmonary TB with no drug resistant genes. He has been prescribed typical anti-TB drugs. Later, he has neurological symptoms such as feeling less pain. Which vitamin should he receive to alleviate these symptoms?",
    "options": {
     "A": "Thiamine",
     "B": "Riboflavin",
@@ -822,7 +820,7 @@
   },
   "76/20": {
    "box": 15,
-   "stem": "ชายเล่นกับแมวทีไรมีน้ำมูกไหลและคันจมูกทุกครั้ง mediator ใดเป็นตัวหลักของอาการนี้",
+   "stem": "A man loves to play with cats at his home. He complains that every time he plays, he will have nasal dripping and itching of nasal mucosa. Which of the following is the responsible mediator?",
    "options": {
     "A": "Histamine",
     "B": "TNF-alpha",
@@ -836,7 +834,7 @@
   },
   "76/29": {
    "box": 26,
-   "stem": "แบคทีเรียใดเพาะขึ้นบน chocolate agar ได้แต่ไม่ขึ้นบน blood agar ธรรมดา",
+   "stem": "Which bacteria only grows on chocolate agar?",
    "options": {
     "A": "Haemophilus influenzae type b",
     "B": "Staphylococcus aureus",
@@ -850,7 +848,7 @@
   },
   "76/34": {
    "box": 31,
-   "stem": "Mycobacterium tuberculosis ที่มี mutation ของยีน rpoB จะดื้อต่อยาใด",
+   "stem": "RpoB mutation in Mycobacterium tuberculosis causes resistance to which drug?",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -864,7 +862,7 @@
   },
   "76/36": {
    "box": 18,
-   "stem": "อาชีพใดเสี่ยงต่อ silicosis มากที่สุด",
+   "stem": "Which of the following occupations carries the highest risk of silicosis?",
    "options": {
     "A": "Cotton plantation worker",
     "B": "Road construction site worker",
@@ -878,7 +876,7 @@
   },
   "76/50": {
    "box": 26,
-   "stem": "ผู้ป่วยไข้ ไอ หอบ เสมหะสีสนิม (rust-colored) Gram stain พบ Gram-positive diplococci เชื้อก่อโรคคือ",
+   "stem": "A patient has fever, cough, and dyspnea. He also has rust-colored sputum. Gram stain shows Gram-positive diplococci. What is the most likely causative agent?",
    "options": {
     "A": "Haemophilus influenzae type b",
     "B": "Legionella pneumophila",
@@ -892,7 +890,7 @@
   },
   "76/63": {
    "box": 3,
-   "stem": "ผู้ป่วย nasopharyngeal carcinoma เก็บชิ้นเนื้อทั้งส่วนที่เป็นมะเร็งและส่วนปกติของ nasopharynx ส่วนที่ปกติจะบุด้วย epithelium ชนิดใด",
+   "stem": "A patient has nasopharyngeal carcinoma. Tissue samples are obtained from pathological and non-pathological parts of the nasopharynx. What is the cell type of the non-pathological part?",
    "options": {
     "A": "Stratified columnar epithelium",
     "B": "Pseudostratified columnar epithelium",
@@ -906,7 +904,7 @@
   },
   "76/67": {
    "box": 1,
-   "stem": "ผู้ป่วยมีการอุดกั้นของ inferior nasal meatus โครงสร้างใดจะได้รับผลกระทบ",
+   "stem": "A patient has inferior nasal meatus obstruction. Which of the following structures are affected?",
    "options": {
     "A": "Maxillary sinus",
     "B": "Frontonasal duct",
@@ -920,7 +918,7 @@
   },
   "76/68": {
    "box": 23,
-   "stem": "คนงานโรงงานผลิตฉนวนกันความร้อนพบ mesothelioma สูง เป็นผลจากการสัมผัสสารใด",
+   "stem": "The incidence of mesothelioma among insulator factory workers is high due to increased exposure to which substance?",
    "options": {
     "A": "Asbestos",
     "B": "Coal dust",
@@ -934,7 +932,7 @@
   },
   "76/69": {
    "box": 25,
-   "stem": "เด็กมีอาการไอกรน (whooping cough) เชื้อก่อโรคคือ",
+   "stem": "A child has whooping cough. What is the causative agent?",
    "options": {
     "A": "Bordetella pertussis",
     "B": "Corynebacterium diphtheriae",
@@ -948,7 +946,7 @@
   },
   "76/81": {
    "box": 1,
-   "stem": "ผู้ป่วยมีการอุดกั้นของ middle nasal meatus โครงสร้างใดได้รับผลกระทบ",
+   "stem": "A patient has middle nasal meatus obstruction. Which of the following structures are affected?",
    "options": {
     "A": "Nasolacrimal duct",
     "B": "Sphenoidal sinus",
@@ -962,7 +960,7 @@
   },
   "76/87": {
    "box": 8,
-   "stem": "ผู้ป่วยเกิด pulmonary fibrosis จากยาเคมีบำบัด (เช่น bleomycin) การแพร่ของก๊าซใดได้รับผลกระทบมากที่สุด",
+   "stem": "A patient got pulmonary fibrosis from chemotherapy. Which gas diffusion is most likely affected?",
    "options": {
     "A": "O2",
     "B": "CO",
@@ -977,7 +975,7 @@
   },
   "76/120": {
    "box": 12,
-   "stem": "ผู้ป่วยอุบัติเหตุรถยนต์ พวงมาลัยกระแทกเข้าที่ sternum ส่วนใดของหัวใจบาดเจ็บได้มากที่สุด",
+   "stem": "A patient suffered from a car accident. The steering wheel crushed towards his sternum. Which part of his heart is most likely to be injured?",
    "options": {
     "A": "Right ventricle",
     "B": "Right atrium",
@@ -991,7 +989,7 @@
   },
   "76/134": {
    "box": 5,
-   "stem": "ผู้ป่วยถูกแทงบริเวณข้างขวาของ sternum มีอาการเจ็บเวลาหายใจ เส้นประสาทใดน่าจะเกี่ยวข้องมากที่สุด",
+   "stem": "A patient who has a stab wound right of the sternum presents with pain while breathing and auscultation. Which nerve is most likely affected?",
    "options": {
     "A": "Vagus nerve",
     "B": "Phrenic nerve",
@@ -1005,7 +1003,7 @@
   },
   "76/153": {
    "box": 7,
-   "stem": "หญิง BMI 37 kg/m2 ข้อใดอธิบายพยาธิสรีรวิทยาของปอดในโรคอ้วนได้ถูกต้อง",
+   "stem": "A woman has BMI 37 kg/m2. Blood pressure 130/?. What is the pathophysiology of her lungs?",
    "options": {
     "A": "Lung compliance decreases less than chest wall compliance",
     "B": "Less diaphragm upward movement",
@@ -1017,13 +1015,13 @@
   },
   "76/156": {
    "box": 29,
-   "stem": "ทารก 10 เดือน PCP, otitis media ซ้ำ, oral thrush, น้ำหนักต่ำ B และ T cell จำนวนปกติแต่ Ig ต่ำทุกชนิด พบ AR mutation ของ regulation การถอดรหัส HLA (flow cytometry ไม่พบ HLA-DR) กระบวนการใดบกพร่อง",
+   "stem": "A 10-month-old boy is hospitalized for respiratory distress due to Pneumocystis jirovecii pneumonia. The patient has had repeated episodes of otitis media and oral thrush; weight is below 5th percentile. Laboratory evaluation reveals normal levels of circulating B and T cells with low levels of all immunoglobulins. Genetic testing reveals a rare autosomal recessive mutation resulting in a defect in the regulation of human leukocyte antigen gene transcription. Flow cytometry of the patient’s peripheral blood compared with a healthy control is illustrated below: Which of the following processes is most likely to be impaired by this patient’s condition?",
    "options": {
     "A": "Development of pharyngeal pouches",
-    "B": "Capability of activated CD4+ T cells to express CD40L",
+    "B": "Capability of the activated CD4+ T cells to express CD40L",
     "C": "Maturation of pro-B cells into pre-B cells",
     "D": "Presentation of antigens processed in lysosomes",
-    "E": "Transport of cytosolic proteins into ER"
+    "E": "Transport of cytosolic proteins into the endoplasmic reticulum"
    },
    "answer": "D",
    "source": "วิเคราะห์",
@@ -1032,12 +1030,12 @@
   },
   "76/164": {
    "box": 9,
-   "stem": "ข้อใดเป็นการปรับตัวของระบบหัวใจและหายใจขณะออกกำลังกาย",
+   "stem": "Which of the following is the cardiopulmonary adaptation during exertion?",
    "options": {
-    "A": "Increased CO, MV, SpO2",
-    "B": "Increased CO, MV, SpCO2",
-    "C": "Decreased tidal volume",
-    "D": "Decreased tidal volume (ซ้ำ)"
+    "A": "Increased CO MV SpO2",
+    "B": "Increased CO MV SpCO2",
+    "C": "Decreased TV",
+    "D": "Decreased TV"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1046,7 +1044,7 @@
   },
   "76/168": {
    "box": 13,
-   "stem": "ให้ flow-volume loop หลายแบบเทียบกับปกติ (สีน้ำเงิน) แบบใดเข้าได้กับ COPD",
+   "stem": "Which flow loop represents COPD? (normal = blue)",
    "options": {
     "A": "Loop เล็กลงทั้งวงแต่รูปร่างปกติ เลื่อนไปทางขวา (low TLC)",
     "B": "Expiratory limb เว้าลง (scooped/concave) เลื่อนไปทางซ้าย (high TLC/RV)",
@@ -1062,7 +1060,7 @@
   },
   "76/172": {
    "box": 6,
-   "stem": "ข้อใดเป็นความแตกต่างระหว่างภาวะขาด surfactant กับ pulmonary fibrosis",
+   "stem": "Which of the following is a difference between surfactant deficiency and pulmonary fibrosis?",
    "options": {
     "A": "Diffusion defect",
     "B": "Restriction pattern in function test",
@@ -1074,7 +1072,7 @@
   },
   "76/207": {
    "box": 8,
-   "stem": "ผู้ป่วยกล้ามเนื้อ diaphragm อ่อนแรงเกิดภาวะ hypoxia กลไกหลักคือ",
+   "stem": "Hypoxia from weakened diaphragm muscle",
    "options": {
     "A": "Alveolar hypoventilation",
     "B": "Diffusion defect",
@@ -1086,7 +1084,7 @@
   },
   "76/213": {
    "box": 6,
-   "stem": "ทารกแรกเกิดน้ำลายไหลล้นจากปากและจมูก ปอดมีเสมหะ/สำลัก ท้องอืด ไม่ค่อยยอมกลืนนม น่าจะเป็นโรคใด",
+   "stem": "เด็กน้ำลายล้นมาที่ปากกับจมูก ปอดแฉะ ท้องป่อง ไม่ค่อยยอมกลืนนม? ถามว่าเป็นไร",
    "options": {
     "A": "Tracheoesophageal fistula",
     "B": "Pyloric sphincter hyperplasia"
@@ -1097,12 +1095,12 @@
   },
   "76/222": {
    "box": 14,
-   "stem": "ผู้ป่วยมา ER ด้วย morphine overdose ผล blood gas ใดเข้าได้มากที่สุด",
+   "stem": "A patient comes to the ER with morphine overdose. What should be the result of his blood gas?",
    "options": {
-    "A": "pH 7.27, PCO2 60, HCO3 26, AG 12",
-    "B": "pH 7.04, PCO2 60, HCO3 19",
-    "C": "PCO2 20",
-    "D": "PCO2 14"
+    "A": "pH 7.27, CO2 60, HCO3- 26, anion gap 12",
+    "B": "pH 7.04, CO2 60, HCO3- 19",
+    "C": "CO2 20",
+    "D": "CO2 14"
    },
    "answer": "A",
    "source": "วิเคราะห์",
@@ -1110,7 +1108,7 @@
   },
   "76/240": {
    "box": 28,
-   "stem": "ชาย 40 ปี น้ำหนักลด เหงื่อออกกลางคืน ไอเป็นเลือด ไข้ต่ำๆ CXR มีรอยโรค/โพรงที่ปอดส่วนบน แต่ AFB smear ลบ เชื้อที่น่าจะเป็นที่สุดคือ",
+   "stem": "ให้รูป CXR มา มีฝ้าบนๆของปอด A 40-year-old male comes with weight loss, night sweats, hemoptysis, and low grade fever. AFB negative. What is the most likely causative organism?",
    "options": {
     "A": "Mycobacterium tuberculosis",
     "B": "Nocardia asteroides",
@@ -1124,7 +1122,7 @@
   },
   "76/256": {
    "box": 24,
-   "stem": "ย้อม immunofluorescence เซลล์ที่ติดเชื้อ influenza จะพบ antigen ที่ตำแหน่งใด",
+   "stem": "ย้อม influenza infected cell เจอ stain ในไหน",
    "options": {
     "A": "Cytoplasm",
     "B": "Nuclear membrane",
@@ -1136,7 +1134,7 @@
   },
   "76/261": {
    "box": 16,
-   "stem": "ผู้ป่วยมี air trapping หอบ wheeze ดีขึ้นด้วย bronchodilator บอกว่าเหนื่อยแค่จากการพยายามหายใจ เพราะเหตุใด",
+   "stem": "Air trapping, dyspnea, wheezing, improved with bronchodilator, out of breath from \"just trying to breath\". Why?",
    "options": {
     "A": "Inspiration requires accessory muscle use",
     "B": "Expiration requires breathing slowly to not collapse airway",
@@ -1148,7 +1146,7 @@
   },
   "76/270": {
    "box": 26,
-   "stem": "กลไกภูมิคุ้มกันหลักในการกำจัด Streptococcus pneumoniae คือ",
+   "stem": "What is the main immunological response against Streptococcus pneumoniae?",
    "options": {
     "A": "Opsonization",
     "B": "Cytotoxic T cell killing",
@@ -1163,10 +1161,10 @@
   },
   "76/274": {
    "box": 11,
-   "stem": "กลุ่มเซลล์ประสาทใดทำหน้าที่สร้างจังหวะการหายใจ (rhythm generator)",
+   "stem": "Nucleus อะไรสั่งให้หายใจ (โจทย์มีมากกว่านี้)",
    "options": {
     "A": "Nucleus ambiguus",
-    "B": "Dorsal respiratory group",
+    "B": "Dorsal breathing center",
     "C": "Bötzinger complex",
     "D": "Pre-Bötzinger complex",
     "E": "Midpons"
@@ -1177,7 +1175,7 @@
   },
   "76/277": {
    "box": 17,
-   "stem": "ข้อใดอธิบายพยาธิสรีรวิทยาของ COPD ได้ถูกต้อง",
+   "stem": "COPD pathophysiology ตัวเลือกเป็นข้อความ",
    "options": {
     "A": "Loss of elastic recoil and radial traction leads to dynamic airway collapse during expiration",
     "B": "Increased lung elastic recoil increases FEV1",
@@ -1192,7 +1190,7 @@
   },
   "76/126": {
    "box": 16,
-   "stem": "Albuterol เป็นยาโมเลกุลเล็กให้ทางการสูด กลไกหลักในการผ่านเข้าเซลล์คืออะไร",
+   "stem": "Albuterol is a low molecular weight molecule with pharmacological properties. It is administered via inhalation. What is the main mechanism of its transport into cells?",
    "options": {
     "A": "Lipid diffusion",
     "B": "Aqueous diffusion",
@@ -1207,11 +1205,11 @@
   },
   "77/4": {
    "box": 25,
-   "stem": "ชาย 30 ปี มีบุตรยากจากอสุจิเคลื่อนไหวน้อย มีประวัติติดเชื้อทางเดินหายใจส่วนล่างซ้ำ CXR พบ situs inversus ความผิดปกติอยู่ที่ใด",
+   "stem": "A 30-year-old man comes with an infertility problem due to reduced sperm motility. He has a history of recurrent lower respiratory tract infection. CXR reveals flipping of organs (situs inversus). What is the defect?",
    "options": {
     "A": "Dynein arm defect",
-    "B": "Kinesin loss-of-function mutation",
-    "C": "Microtubule polymerization defect",
+    "B": "Kinesin loss of function mutation",
+    "C": "Microtubule polymerization",
     "D": "Ion channel defect"
    },
    "answer": "A",
@@ -1220,7 +1218,7 @@
   },
   "77/36": {
    "box": 21,
-   "stem": "ผล pleural fluid: fluid/serum protein ratio 0.45, fluid/serum LDH ratio 0.35 สาเหตุที่น่าจะเป็นที่สุดคือ",
+   "stem": "Pleural fluid. fluid serum protein ratio 0.45 , fluid serum LDH ratio 0.35. Most likely cause?",
    "options": {
     "A": "Malignancy",
     "B": "Congestive heart failure",
@@ -1232,7 +1230,7 @@
   },
   "77/39": {
    "box": 31,
-   "stem": "ผู้ป่วย TB เชื้อไม่ดื้อยา ได้ยาแล้วเกิดตับอักเสบ ยาใดมีโอกาสทำให้เกิดผลข้างเคียงนี้น้อยที่สุด",
+   "stem": "ให้เคสคนไข้มาเป็น TB ให้ยาละตับพัง พบว่าเชื้อไม่ดื้อยา ถามว่ายาที่เขาใช้ตัวไหนมีโอกาสก่อให้เกิด SE นี้น้อยที่สุด",
    "options": {
     "A": "Linezolid",
     "B": "Rifampicin",
@@ -1246,10 +1244,10 @@
   },
   "77/45": {
    "box": 22,
-   "stem": "ผู้ป่วย NSCLC ได้ยา erlotinib ผลข้างเคียงที่พบบ่อยที่สุดคือ",
+   "stem": "Erlotinib ใช้รักษาคนไข้ NSCLC ถาม common side effect",
    "options": {
-    "A": "Acne-like rash",
-    "B": "Cardiotoxicity",
+    "A": "Acne-like Rash",
+    "B": "Cardiotoxic",
     "C": "Peripheral neuropathy",
     "D": "Eye irritation"
    },
@@ -1259,7 +1257,7 @@
   },
   "77/58": {
    "box": 22,
-   "stem": "การศึกษา case-control: ผู้ป่วย lung cancer 100 คน สูบบุหรี่ 80 คน; กลุ่มควบคุม 100 คน สูบบุหรี่ 40 คน odds ratio ของการสูบบุหรี่ต่อ lung cancer เท่ากับเท่าใด",
+   "stem": "ถาม odd ratio smoker ต่อ lung cancer",
    "options": {
     "A": "2",
     "B": "3",
@@ -1274,11 +1272,11 @@
   },
   "77/128": {
    "box": 14,
-   "stem": "ผลเลือด Na 138, Cl 108, K 3.56, pH 7.43, HCO3 9, PCO2 20 แปลผลภาวะกรด-ด่างว่าอย่างไร",
+   "stem": "Na 138, Cl 108, K 3.56, pH 7.43 Bicarbonate 9, pCO2 20 ให้แปลผล",
    "options": {
-    "A": "Respiratory alkalosis with pure wide AG metabolic acidosis",
+    "A": "Respiratory alkalosis with pure WAGMA",
     "B": "Respiratory acidosis with metabolic alkalosis",
-    "C": "Respiratory alkalosis with WAGMA and concurrent metabolic alkalosis",
+    "C": "Respiratory alkalosis with WAGMA concurrent with metabolic alkalosis",
     "D": "Respiratory alkalosis with WAGMA and NAGMA"
    },
    "answer": "D",
@@ -1287,11 +1285,11 @@
   },
   "77/129": {
    "box": 16,
-   "stem": "ยาสูดชนิดผสมที่ใช้เป็นประจำทุกวัน (controller) สำหรับผู้ป่วย asthma คือข้อใด",
+   "stem": "Inhaler combination drug daily for asthmatic patient",
    "options": {
     "A": "Formoterol + Budesonide",
-    "B": "Loratadine + Terbutaline",
-    "C": "Cetirizine + Salbutamol"
+    "B": "Loratadine + terbutaline",
+    "C": "cetirizine + salbutamol"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1299,7 +1297,7 @@
   },
   "77/130": {
    "box": 13,
-   "stem": "หญิงไทย 63 ปี เหนื่อย หายใจลำบาก ไอแห้ง CXR พบ low lung volume ร่วมกับ reticular opacity ผล spirometry ข้อใดเข้าได้",
+   "stem": "ผู้หญิงไทยอายุ 63 ปีมีอาการเหนื่อย หายใจลำบาก non-productive sputum, CXR reveals low lung volume with reticular opacity ถามว่ากราฟในข้อไหนน่าจะเป็น spirometry result ของคนนี้",
    "options": {
     "A": "FEV1 ↓, FVC ปกติ, FEV1/FVC 0.50 (scooped curve)",
     "B": "FEV1 ↓, FVC ↓↓, FEV1/FVC ≥0.85 (curve เล็กแต่สูงชัน)",
@@ -1315,13 +1313,13 @@
   },
   "77/131": {
    "box": 30,
-   "stem": "ผู้ป่วยอายุ 20 ปี เดิมแข็งแรง ไอมีเสมหะขาว ไม่มีไข้ ถ้าให้ oral dextromethorphan ถือว่าเป็นการใช้ยาอย่างสมเหตุผลหรือไม่",
+   "stem": "คนไข้อายุ 20 ปี previously normal, มี productive cough and white sputum, BT 37 ถามว่าการให้ Oral Dextromethorphan เป็น Rational drug use หรือไม่",
    "options": {
     "A": "Rational drug use",
-    "B": "Irrational: against cost",
-    "C": "Irrational: against route",
-    "D": "Irrational: against safety",
-    "E": "Irrational: against compliance"
+    "B": "Irrational drug use against cost",
+    "C": "Irrational drug use against route",
+    "D": "Irrational drug use against safety",
+    "E": "Irrational drug use against compliance"
    },
    "answer": "D",
    "source": "เฉลย77",
@@ -1329,9 +1327,9 @@
   },
   "77/132": {
    "box": 6,
-   "stem": "ทารกคลอดก่อนกำหนด 27 สัปดาห์ มีภาวะหายใจลำบาก สาเหตุคืออะไร",
+   "stem": "Preterm 27 weeks acquires respiratory distress ถามว่าเกิดจากอะไร",
    "options": {
-    "A": "Immature function of type II pneumocyte",
+    "A": "Immature function of pneumocyte type II",
     "B": "Immature connection in pore of Kohn",
     "C": "No lung lubricant production"
    },
@@ -1341,10 +1339,10 @@
   },
   "77/133": {
    "box": 17,
-   "stem": "ชาย 50 ปี สูบบุหรี่ 20 ปี ไอ เหนื่อย 6 เดือน spirometry เป็น obstructive ข้อใดอธิบายพยาธิสรีรวิทยาได้ดีที่สุด",
+   "stem": "คนไข้อายุ 50 ปี smoking 20 years, มี coughing, dyspnea for 6 months, ให้ผล spirometry มา ข้อใดอธิบาย pathophysiology ได้ดีที่สุด",
    "options": {
     "A": "Dynamic airway obstruction",
-    "B": "Increased radial traction"
+    "B": "Increased radial contraction"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1352,13 +1350,13 @@
   },
   "77/134": {
    "box": 4,
-   "stem": "เด็กกลืน/สำลักลูกบอลเล็กๆ ของเล่น เข้าทางเดินหายใจ สิ่งแปลกปลอมน่าจะไปอุดปอดส่วนใด",
+   "stem": "เด็กกลืน pen doll ball? น่าจะไปอุด/โผล่ lung zone ไหน",
    "options": {
     "A": "Right lower lobe",
     "B": "Right upper lobe",
     "C": "Left upper lobe",
     "D": "Left lower lobe",
-    "E": "Both lungs equally"
+    "E": "Both lung are the same"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1366,11 +1364,11 @@
   },
   "77/135": {
    "box": 7,
-   "stem": "ผู้ป่วยถูกแทงที่หน้าอก มา ER หอบเหนื่อย trachea ไม่เอียง แต่ SpO2 ลดลงเหลือ 84% ข้อใดอธิบายพยาธิสรีรวิทยาได้ดีที่สุด",
+   "stem": "Stab wound มา ER พบว่ามี dyspnea, no tracheal shift, but Oxygen sat drop to 84% ถาม pathophysio ที่อธิบายได้ดีที่สุด",
    "options": {
     "A": "Intrapleural pressure becomes equal to atmospheric pressure",
-    "B": "Increased lung compliance",
-    "C": "Decreased chest wall compliance",
+    "B": "Increase lung compliance",
+    "C": "Decrease chest wall compliance",
     "D": "Increased radial traction of airway"
    },
    "answer": "A",
@@ -1379,11 +1377,11 @@
   },
   "77/136": {
    "box": 5,
-   "stem": "ผู้ป่วยมี thymoma หลอดเลือดดำใดมีโอกาสถูกกดเบียดมากที่สุด",
+   "stem": "If there is thymoma, which vein would most likely be obstructed",
    "options": {
-    "A": "Right brachiocephalic vein",
-    "B": "Left brachiocephalic vein",
-    "C": "Right subclavian vein",
+    "A": "Right brachiocephalic",
+    "B": "Left brachiocephalic",
+    "C": "Right subclavian",
     "D": "Left internal jugular vein",
     "E": "Right internal jugular vein"
    },
@@ -1393,7 +1391,7 @@
   },
   "77/137": {
    "box": 16,
-   "stem": "ผู้ป่วยหอบเหนื่อยรุนแรง wheezing เป็นซ้ำ ต้องมาโรงพยาบาล 3 ครั้งใน 1 ปี มีเสมหะเหนียวและตรวจเสมหะพบ eosinophil สูง วินิจฉัยว่า",
+   "stem": "ให้อาการมา severe dyspnea,recurrent wheezing visit hospital 3ครั้งในหนึ่งปี mucous sputum Eosinophilic sputum",
    "options": {
     "A": "Asthma",
     "B": "Acute bronchitis",
@@ -1407,13 +1405,13 @@
   },
   "77/138": {
    "box": 8,
-   "stem": "ผู้ป่วยมีโรคที่ทำให้เกิด phrenic nerve paralysis ภาวะ hypoxemia เกิดจากกลไกใด",
+   "stem": "มีโรคอะไรบางอย่าง สุดท้ายทำให้เกิด phrenic nerve paralysis ถามว่าเกิด hypoxemia จากสาเหตุอะไร",
    "options": {
     "A": "Alveolar hypoventilation",
     "B": "High V/Q mismatch",
-    "C": "Right-to-left shunt",
+    "C": "Right to left shunt",
     "D": "Low atmospheric pressure",
-    "E": "Increased infiltration of blood-air barrier"
+    "E": "Increase infiltration of blood-air barrier"
    },
    "answer": "A",
    "source": "เฉลย77",
@@ -1421,7 +1419,7 @@
   },
   "77/139": {
    "box": 18,
-   "stem": "ชาย 40 ปี ทำงานในโรงงานรถยนต์ (ผ้าเบรก/คลัตช์) CXR พบ reticular opacity ร่วมกับ calcified pleural plaque วินิจฉัยว่า",
+   "stem": "40-year-old man working in the automotive factory ... CXR reveals reticular opacities with calcified pleural plaques",
    "options": {
     "A": "Asbestosis",
     "B": "Silicosis"
@@ -1432,7 +1430,7 @@
   },
   "77/140": {
    "box": 30,
-   "stem": "ชาย 30 ปี ขับ grab-bike ย้ายมากรุงเทพ คันตา น้ำมูกไหล โดยเฉพาะตอนทำงาน ไม่ไอ ไม่มีไข้ ควรใช้ยาใด",
+   "stem": "A 30-year-old working as a grab-bike man moves to Bangkok and experiences itchy eyes and runny nose, especially during working. He denies any cough or fever. Which drug should he use",
    "options": {
     "A": "Loratadine",
     "B": "Chlorpheniramine",
@@ -1445,7 +1443,7 @@
   },
   "77/141": {
    "box": 16,
-   "stem": "ผู้ป่วย acute asthmatic attack พ่นยาขยายหลอดลมที่ใช้ประจำแล้วไม่ดีขึ้น มา ER ควรให้ยาใดทางหลอดเลือดดำ",
+   "stem": "Acute asthmatic attack with no improvement after inhalation with bronchodilator that he usually uses and comes to ER. Which drug should be given intravenously to the patient",
    "options": {
     "A": "Ipratropium",
     "B": "Dexamethasone",
@@ -1457,7 +1455,7 @@
   },
   "77/142": {
    "box": 6,
-   "stem": "ทารกคลอดก่อนกำหนด หายใจลำบาก ภาพรังสีไม่พบลมของลำไส้ในช่องท้อง (no bowel gas) วินิจฉัยว่า",
+   "stem": "ถาม diagnosis เด็ก Preterm no bowel gas",
    "options": {
     "A": "Congenital diaphragmatic hernia",
     "B": "Respiratory distress syndrome"
@@ -1469,7 +1467,7 @@
   },
   "77/143": {
    "box": 29,
-   "stem": "ผู้ป่วยไอเป็นเลือด ชิ้นเนื้อปอดพบเชื้อราที่มี hyphae แตกแขนงทำมุมแหลม (acute-angle branching) วินิจฉัยว่า",
+   "stem": "Hemoptysis Lung biopsy shows acute angle branching",
    "options": {
     "A": "Aspergilloma",
     "B": "Angioinvasive aspergillosis"
@@ -1480,13 +1478,13 @@
   },
   "77/144": {
    "box": 4,
-   "stem": "ให้ภาพรังสีทรวงอก ถามว่ารอยโรคอยู่ที่ lobe ใด",
+   "stem": "lesion อยู่ที่ lobe ไหน",
    "options": {
-    "A": "Left upper lobe",
-    "B": "Left lower lobe",
-    "C": "Right upper lobe",
-    "D": "Right middle lobe",
-    "E": "Right lower lobe"
+    "A": "Left upper",
+    "B": "Left lower",
+    "C": "Right upper",
+    "D": "Right middle",
+    "E": "Right lower"
    },
    "answer": "D",
    "source": "เฉลย77",
@@ -1495,13 +1493,13 @@
   },
   "77/240": {
    "box": 17,
-   "stem": "ผู้ป่วยไอ หอบเหนื่อย 6 เดือน สูบบุหรี่ 20 ปี (COPD) แพทย์สั่งยาพ่นเพื่อบรรเทาอาการ ยานี้น่าจะออกฤทธิ์อย่างไร",
+   "stem": "คนไข้มีอาการไอ หายใจหอบเหนื่อยมา 6 เดือน มีประวัติสูบบุหรี่ 20 ปี หมอสั่งยาพ่นเพื่อช่วยบรรเทาอาการ ถามว่ายาตัวนี้น่าจะมีกลไกอะไร",
    "options": {
     "A": "Nicotinic receptor antagonist",
     "B": "Nicotinic receptor agonist",
     "C": "Muscarinic receptor agonist",
     "D": "Muscarinic receptor antagonist",
-    "E": "Beta-adrenergic antagonist"
+    "E": "Beta adrenergic antagonist"
    },
    "answer": "D",
    "source": "เฉลย77",
@@ -1509,7 +1507,7 @@
   },
   "78/86": {
    "box": 30,
-   "stem": "หญิงตั้งครรภ์ได้ tocolytic drug แล้วเกิด pulmonary edema และ tachycardia ยาตัวใดน่าจะเป็นสาเหตุ",
+   "stem": "Tocolytic drug ไรทำให้ pulmonary edema, tachycardia",
    "options": {
     "A": "Terbutaline",
     "B": "MgSO4",
@@ -1522,13 +1520,13 @@
   },
   "78/99": {
    "box": 8,
-   "stem": "CO2 ที่ขนส่งจากเนื้อเยื่อไปปอด ส่วนใหญ่อยู่ในรูปใด",
+   "stem": "What is the most found form of CO2 transportation from tissues to lungs?",
    "options": {
     "A": "Carbaminohemoglobin",
     "B": "Carbamino compounds",
-    "C": "HCO3- จาก carbonic anhydrase ใน RBC",
-    "D": "Carbonic acid ที่เกิดโดยไม่ใช้ enzyme",
-    "E": "ละลายใน plasma"
+    "C": "Carbonic acid from carbonic anhydrase in RBC",
+    "D": "Carbonic acid without enzymatic reaction",
+    "E": "Dissolve in plasma"
    },
    "answer": "C",
    "source": "เฉลย78",
@@ -1536,7 +1534,7 @@
   },
   "78/104": {
    "box": 27,
-   "stem": "ผู้ป่วย pneumonia CXR เป็น bilateral infiltration เพาะเชื้อบน PPLO agar ได้ colony ลักษณะ fried egg เชื้อใด",
+   "stem": "Fried egg appearance colony. Grow on PPLO agar. Chest X Ray found bilateral lung infiltration. What is the pathogen?",
    "options": {
     "A": "Klebsiella pneumoniae",
     "B": "Mycoplasma pneumoniae",
@@ -1548,7 +1546,7 @@
   },
   "78/110": {
    "box": 30,
-   "stem": "ผู้ป่วยไอแห้งจนรบกวนการนอน ควรให้ยาใด",
+   "stem": "คนไข้ dry cough interferes sleep. ให้ยาอะไร",
    "options": {
     "A": "Acetylcysteine",
     "B": "Ambroxol",
@@ -1562,7 +1560,7 @@
   },
   "78/124": {
    "box": 24,
-   "stem": "ผู้ป่วยมี pseudomembrane สีเทาในคอ ต้องการทดสอบว่าเชื้อที่น่าจะเป็นสร้าง toxin หรือไม่ ควรใช้การทดสอบใด",
+   "stem": "A patient has a pseudomembrane at the throat. What is the test for determining the toxin of the most likely causative organism?",
    "options": {
     "A": "Elek test",
     "B": "CAMP test",
@@ -1574,7 +1572,7 @@
   },
   "78/132": {
    "box": 27,
-   "stem": "ผู้ป่วย pneumonia ไข้ต่ำ ไอแห้ง 2 สัปดาห์ ได้ azithromycin ครบแล้วไม่ดีขึ้น (สงสัย macrolide-resistant Mycoplasma) ควรเปลี่ยนเป็นยาใด",
+   "stem": "Pneumonia with low grade fever ไอแห้งๆ มา 2 weeks ได้ course of azithromycin ไปแล้วไม่หาย ต้องให้ยาไร",
    "options": {
     "A": "Clindamycin",
     "B": "Doxycycline",
@@ -1587,11 +1585,11 @@
   },
   "78/135": {
    "box": 22,
-   "stem": "ผู้สูงอายุสูบบุหรี่ มี pleural effusion นำน้ำมาดูใต้กล้อง (ให้รูป cytology) น่าจะเป็นโรคใด",
+   "stem": "คนแก่ smoking Pleural fluid มาใต้กล้อง ให้รูปมา ถามว่าเป็นโรคอะไร",
    "options": {
     "A": "Mesothelioma",
-    "B": "Small cell lung cancer",
-    "C": "Squamous cell lung cancer",
+    "B": "Small cell lung ca",
+    "C": "Squamous cell lung ca",
     "D": "Lymphoma",
     "E": "HSV"
    },
@@ -1602,13 +1600,13 @@
   },
   "78/149": {
    "box": 4,
-   "stem": "มะเร็งปอดจะแพร่กระจายไป lymph node กลุ่มใดเป็นอันดับแรก",
+   "stem": "Lung cancer จะ metastasis ไปที่ lymph node ไหนก่อน",
    "options": {
-    "A": "Sternal node",
-    "B": "Axillary node",
-    "C": "Hilar node",
+    "A": "sternal node",
+    "B": "axillary node",
+    "C": "hilar node",
     "D": "Virchow node",
-    "E": "Pectoral node"
+    "E": "pectoral node"
    },
    "answer": "C",
    "source": "เฉลย78",
@@ -1616,10 +1614,10 @@
   },
   "78/161": {
    "box": 5,
-   "stem": "ผู้ป่วยมีก้อนบริเวณคอ/ทรวงอก ร่วมกับ ptosis, diplopia ที่แย่ลงเมื่อมองขึ้นค้างไว้ และ proximal muscle weakness น่าจะเป็นอะไร",
+   "stem": "เป็นก้อนที่คอ แล้วให้อาการทางนิวโรมา ptosis, diplopia ที่จะเป็นมาก ๆ ถ้า vertical gaze ค้างไว้, proximal muscle weakness. What is the diagnosis?",
    "options": {
     "A": "Thymoma",
-    "B": "Thymic carcinoma",
+    "B": "Thymus carcinoma",
     "C": "Thyroiditis",
     "D": "Small cell lung cancer"
    },
@@ -1629,12 +1627,12 @@
   },
   "78/179": {
    "box": 12,
-   "stem": "ผู้ป่วยอุบัติเหตุ หอบ ความดันต่ำ เจ็บอกเวลาหายใจ มีรอยช้ำ CXR พบ cardiothoracic ratio เพิ่ม และ neck vein โป่ง วินิจฉัยใด",
+   "stem": "คนไข้ประสบอุบัติเหตุ dyspnea, hypotension, chest pain ตอนหายใจมั้ง มีรอยช้ำที่ right flank and thoracic x-ray เจอ increased cardiothoracic ratio, engorged neck vein. What is the diagnosis?",
    "options": {
     "A": "Cardiac tamponade",
     "B": "Pneumothorax",
-    "C": "Hemopneumothorax",
-    "D": "Rib fracture"
+    "C": "Pneumohemothorax",
+    "D": "Fractured rib?"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1642,13 +1640,13 @@
   },
   "78/189": {
    "box": 6,
-   "stem": "ทารกคลอด GA 27 สัปดาห์ หายใจลำบากหลังคลอดไม่กี่ชั่วโมง CXR opacity ทั้งสองปอด (ให้รูปเซลล์ที่ผิดปกติ) หน้าที่ใดของปอดบกพร่อง",
+   "stem": "A newborn was delivered at 27 wk GA. A few hours after delivery, he experienced difficulty breathing. Chest X-ray reveals opacity in both lungs. The condition is most likely caused by the cells in the picture. What is the most likely impaired function of the lung? (จิ้มเซลล์ที่กลม)",
    "options": {
     "A": "Lung lubricant",
     "B": "Surfactant production",
-    "C": "Air passage ผ่าน pore of Kohn",
+    "C": "Air passage through pore of Kohn",
     "D": "Gene mutation",
-    "E": "CC16 leakage"
+    "E": "CCD 16 leakage"
    },
    "answer": "B",
    "source": "เฉลย78",
@@ -1657,12 +1655,12 @@
   },
   "78/197": {
    "box": 1,
-   "stem": "ผู้ป่วยปวดใบหน้า เมื่อเอียงศีรษะไปทางขวามีน้ำไหลลงมาทาง middle nasal meatus สารน้ำน่าจะมาจากโครงสร้างใด",
+   "stem": "คนไข้ facial pain เอียงหัวไปทางขวา แล้วมี fluid drain ลง medial nasal meatus fluid มาจาก structure ไหน",
    "options": {
     "A": "Frontal sinus",
     "B": "Maxillary sinus",
     "C": "Sphenoid sinus",
-    "D": "Anterior ethmoidal cells",
+    "D": "Anterior ethmoidal cell",
     "E": "Nasolacrimal duct"
    },
    "answer": "B",
@@ -1672,7 +1670,7 @@
   },
   "78/198": {
    "box": 10,
-   "stem": "ผู้ป่วย hypoxemia (PaCO2 ไม่สูง) ให้ O2 แล้ว PaO2 ไม่ดีขึ้น กลไกใดน่าจะเป็นสาเหตุ",
+   "stem": "ให้ตารางพวก pO2 pCO2 (ไม่สูง) ให้ oxygen แล้วไม่ improve น่าจะมีอะไร",
    "options": {
     "A": "Shunt",
     "B": "Diffusion defect",
@@ -1685,7 +1683,7 @@
   },
   "78/199": {
    "box": 7,
-   "stem": "ผู้ป่วย GBS มี diaphragm paralysis ใส่ท่อช่วยหายใจและ assisted ventilation ช่วยเรื่องใด",
+   "stem": "อาการ GBS diaphragm paralysis การใส่ท่อช่วยหายใจ assist ventilation ช่วยอะไร",
    "options": {
     "A": "Increase ventilation",
     "B": "Increase perfusion",
@@ -1697,7 +1695,7 @@
   },
   "78/201": {
    "box": 13,
-   "stem": "ผู้ป่วย wheezing ให้ flow-volume loop และ volume-time curve พร้อมตาราง FEV1/FVC พบว่าหลังให้ bronchodilator ดีขึ้นชัดเจน โรคใด",
+   "stem": "ผู้ป่วย wheezing ให้กราฟ flow-volume loop กับ volume-time โดย post-bronchodilator มีการเปลี่ยนแปลงที่ดีขึ้น มีตารางพวก FEV1 FVC ให้ด้วย ถามว่าเป็นโรคอะไร",
    "options": {
     "A": "Asthma",
     "B": "Small airway obstruction",
@@ -1711,7 +1709,7 @@
   },
   "78/202": {
    "box": 16,
-   "stem": "ผู้ป่วย asthma พ่นยาก่อนออกกำลังกาย (SABA) กลไกของยาคืออะไร",
+   "stem": "คนไข้เป็น asthma ถามกลไกของยาที่พ่นก่อน exercise",
    "options": {
     "A": "Increase cAMP",
     "B": "Inhibit phosphodiesterase",
@@ -1724,12 +1722,12 @@
   },
   "78/203": {
    "box": 28,
-   "stem": "เด็ก 2 ขวบ สัมผัสใกล้ชิดกับพ่อที่เป็น TB ปอด ข้อใดเป็นเกณฑ์ตัดสินว่าเด็กควรได้ TB preventive treatment",
+   "stem": "เด็ก 2 ขวบ มีประวัติ contact กับพ่อที่ตรวจแล้วพบว่าเป็น TB. indication อะไรที่ไว้ใช้ประเมินว่าเด็กควรรับ TB preventive treatment มั้ย",
    "options": {
-    "A": "CXR ของพ่อ",
-    "B": "Tuberculin skin test ของเด็กเป็นบวก",
-    "C": "เสมหะพ่อ AFB ≥2+",
-    "D": "อายุของเด็ก"
+    "A": "CXR of father",
+    "B": "Positive tuberculin skin test of the child",
+    "C": "More than 2+ positive sputum of the father",
+    "D": "Age of the child"
    },
    "answer": "D",
    "source": "เฉลย78",
@@ -1737,9 +1735,9 @@
   },
   "78/205": {
    "box": 18,
-   "stem": "พบ lesion ที่ upper lobe ของปอด macrophage มี black pigment ผู้ป่วยน่าจะทำงานที่ใด",
+   "stem": "lesion at upper lobe of lung, black pigment in macrophage. คนไข้ทำงานที่ไหน",
    "options": {
-    "A": "Coal mine",
+    "A": "Coal miner",
     "B": "Plastic factory",
     "C": "Glass factory",
     "D": "Grass factory"
@@ -1750,7 +1748,7 @@
   },
   "78/211": {
    "box": 24,
-   "stem": "ไข้และน้ำมูกนำมา 2 วัน วันนี้เจ็บคอ ATK COVID ผลลบ น่าจะเป็นเชื้อใด",
+   "stem": "2 วันก่อนมีไข้ น้ำมูก วันนี้เจ็บคอ ตรวจ Covid ATK ผลลบ น่าจะเป็นอะไร",
    "options": {
     "A": "Influenza",
     "B": "Coronavirus",
@@ -1763,11 +1761,11 @@
   },
   "78/217": {
    "box": 11,
-   "stem": "ผู้ป่วย COPD (chronic CO2 retention) ยังหายใจต่อไปได้เพราะกลไกใดเป็นตัวขับเคลื่อนหลัก",
+   "stem": "ข้อใดคือเหตุผลที่คนไข้ COPD ยังหายใจ",
    "options": {
-    "A": "↓O2 กระตุ้น peripheral chemoreceptor",
-    "B": "↑CO2 กระตุ้น central chemoreceptor",
-    "C": "↑CO2 กระตุ้น peripheral chemoreceptor"
+    "A": "Increased O2 stimulate peripheral chemoreceptor",
+    "B": "Increase CO2 stimulate central chemoreceptor",
+    "C": "Increase CO2 stimulate peripheral chemoreceptor"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1776,10 +1774,10 @@
   },
   "78/218": {
    "box": 11,
-   "stem": "ผู้ป่วยหายใจเร็วตื้น (rapid shallow breathing) receptor ใดรับผิดชอบ",
+   "stem": "Patient has rapid shallow breathing. Which receptor is responsible for this symptoms?",
    "options": {
     "A": "Peripheral chemoreceptor",
-    "B": "Juxtacapillary (J) receptor"
+    "B": "Juxtacapillary receptor"
    },
    "answer": "B",
    "source": "เฉลย78",
@@ -1787,10 +1785,10 @@
   },
   "78/220": {
    "box": 28,
-   "stem": "TB granuloma ต้องอาศัย cytokine ใดเป็นหลักในการคงสภาพ granuloma ไว้",
+   "stem": "TB granuloma ถาม cytokine ที่ maintain(?) granuloma",
    "options": {
     "A": "TNF-alpha",
-    "B": "IFN-gamma"
+    "B": "IFN gamma"
    },
    "answer": "A",
    "source": "เฉลย78",
@@ -1798,9 +1796,9 @@
   },
   "78/X13": {
    "box": 24,
-   "stem": "เด็กมีอาการ croup (barking cough, inspiratory stridor หลังไข้หวัด) pathophysiology ที่ทำให้เกิดอาการคืออะไร",
+   "stem": "บรรยายอาการ croup ถาม pathophysiology",
    "options": {
-    "A": "Edema และ subglottic narrowing",
+    "A": "Edema & subglottic narrowing",
     "B": "Supraglottic (epiglottis) swelling",
     "C": "Pseudomembrane อุดทางเดินหายใจ",
     "D": "Bronchiolar inflammation"
@@ -1812,7 +1810,7 @@
   },
   "78/X16": {
    "box": 17,
-   "stem": "ผู้ป่วย obstructive lung disease ที่ spirometry ไม่ตอบสนองต่อ bronchodilator (FEV1/FVC ยังต่ำหลังพ่นยา) น่าจะเป็นโรคใด",
+   "stem": "not response to bronchodilator",
    "options": {
     "A": "COPD",
     "B": "Asthma",
@@ -1826,7 +1824,7 @@
   },
   "79/10": {
    "box": 31,
-   "stem": "ผู้ป่วย pulmonary TB ได้ยาสูตรมาตรฐานไปหลายสัปดาห์ เกิดปวดข้อและ serum uric acid สูง ยาตัวใดเป็นสาเหตุ",
+   "stem": "A 45-year-old patient with pulmonary tuberculosis is started on standard anti-tuberculosis therapy. After several weeks of treatment, he develops joint pain and an elevated serum uric acid level. Which of the following drugs is most likely responsible?",
    "options": {
     "A": "Isoniazid",
     "B": "Rifampicin",
@@ -1840,10 +1838,10 @@
   },
   "79/36": {
    "box": 29,
-   "stem": "ผู้ป่วย HIV หอบเหนื่อยมากขึ้น CXR ตามรูป (สงสัย PCP) มี oral hairy leukoplakia แพ้ sulfonamide รุนแรง ควรรักษาด้วยยาใด",
+   "stem": "A patient with HIV presents with progressive dyspnea and a chest X-ray as shown in the figure. The patient also has oral hairy leukoplakia and an eruptive skin rash. The patient has a documented severe allergy to sulfonamide antibiotics. Which treatment is most appropriate for this patient?",
    "options": {
     "A": "Dapsone",
-    "B": "TMP-SMX (Bactrim)",
+    "B": "Trimethoprim-sulfamethoxazole (Bactrim)",
     "C": "Clarithromycin + ethambutol",
     "D": "Clindamycin + primaquine",
     "E": "Amoxicillin-clavulanate"
@@ -1855,10 +1853,10 @@
   },
   "79/66": {
    "box": 22,
-   "stem": "ผู้ป่วยอ่อนแรงต้นแขนขา (เป่าผม ขึ้นบันได) ptosis เป็นพักๆ DTR +1 แต่เพิ่มเป็น +2 หลังเกร็งกล้ามเนื้อซ้ำ ภาวะนี้สัมพันธ์กับมะเร็งใดมากที่สุด",
+   "stem": "A patient develops proximal muscle weakness after activities such as drying their hair or climbing stairs. They also experience intermittent ptosis, especially later in the day. Deep tendon reflexes are initially reduced (+1) but become stronger (+2) after prolonged muscle contraction. Which underlying condition is most strongly associated with this presentation?",
    "options": {
     "A": "Thymoma",
-    "B": "Small cell lung carcinoma",
+    "B": "Small-cell lung carcinoma",
     "C": "Papillary thyroid carcinoma",
     "D": "Colon adenocarcinoma",
     "E": "Renal cell carcinoma"
@@ -1869,13 +1867,13 @@
   },
   "79/110": {
    "box": 5,
-   "stem": "ผู้ป่วย pleural effusion ทำ needle aspiration ที่ intercostal space ที่ 8 เข็มไม่ควรผ่านโครงสร้างใด",
+   "stem": "A patient with pleural effusion undergoes needle aspiration at the 8th intercostal space. Which of the following structures is NOT normally traversed by the needle?",
    "options": {
     "A": "Parietal pleura",
     "B": "Visceral pleura",
-    "C": "External intercostal m.",
-    "D": "Internal intercostal m.",
-    "E": "Innermost intercostal m."
+    "C": "External intercostal muscle",
+    "D": "Internal intercostal muscle",
+    "E": "Innermost intercostal muscle"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -1883,13 +1881,13 @@
   },
   "79/115": {
    "box": 2,
-   "stem": "ผ่าตัด total thyroidectomy ศัลยแพทย์ต้องระวังเส้นประสาทใดเพื่อป้องกันเสียงแหบ/vocal cord dysfunction หลังผ่าตัด",
+   "stem": "A 45-year-old woman undergoes a total thyroidectomy for a large multinodular goiter. During the operation, the surgeon carefully identifies and preserves the nerves located near the thyroid gland to prevent postoperative vocal cord dysfunction. Which of the following nerves is particularly important to avoid injury during thyroidectomy?",
    "options": {
-    "A": "Hypoglossal n.",
-    "B": "Phrenic n.",
-    "C": "Recurrent laryngeal n.",
-    "D": "Glossopharyngeal n.",
-    "E": "Greater auricular n."
+    "A": "Hypoglossal nerve",
+    "B": "Phrenic nerve",
+    "C": "Recurrent laryngeal nerve",
+    "D": "Glossopharyngeal nerve",
+    "E": "Greater auricular nerve"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -1897,12 +1895,12 @@
   },
   "79/116": {
    "box": 17,
-   "stem": "ชาย 62 ปี สูบบุหรี่ 40 pack-year ไอเรื้อรังมีเสมหะ เหนื่อยมากขึ้น ให้ผล PFT (ภาพ) วินิจฉัยใด",
+   "stem": "A 62-year-old man with a 40-pack-year smoking history presents with chronic cough, sputum production, and progressive shortness of breath. The results of pulmonary function testing is shown below. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Pulmonary fibrosis",
     "B": "Asthma",
     "C": "Restrictive lung disease",
-    "D": "COPD",
+    "D": "Chronic obstructive pulmonary disease",
     "E": "Pulmonary embolism"
    },
    "answer": "D",
@@ -1912,9 +1910,9 @@
   },
   "79/117": {
    "box": 3,
-   "stem": "ชาย 55 ปี สูบบุหรี่นาน ไอเรื้อรังและ airflow limitation ค่อยๆ เพิ่ม ควันบุหรี่ทำลายเซลล์ใดโดยตรง",
+   "stem": "A 55-year-old man with a long history of cigarette smoking develops chronic cough and progressive airflow limitation. Cigarette smoke causes direct injury to which cell?",
    "options": {
-    "A": "Clara (club) cell",
+    "A": "Clara cell",
     "B": "Goblet cell",
     "C": "Type I pneumocyte",
     "D": "Type II pneumocyte",
@@ -1926,13 +1924,13 @@
   },
   "79/118": {
    "box": 9,
-   "stem": "ชาย 25 ปี วิ่งมาราธอนที่ระดับความสูง 2,960 m หลังอยู่นานพอ ร่างกายปรับตัวอย่างไร",
+   "stem": "A 25-year-old man participates in a marathon at an altitude of 2,960 meters above sea level. After prolonged exposure to the high altitude, which of the following changes is most likely to occur as a physiological adaptation?",
    "options": {
-    "A": "↓EPO, ↓Hb-O2 affinity, ↑2,3-BPG",
-    "B": "↓EPO, ↑affinity, ↓2,3-BPG",
-    "C": "↑EPO, ↓Hb-O2 affinity, ↑2,3-BPG",
-    "D": "↑EPO, ↑affinity, ↓2,3-BPG",
-    "E": "ไม่เปลี่ยนแปลง"
+    "A": "Decreased erythropoietin, decreased hemoglobin–oxygen affinity, and increased 2,3-BPG",
+    "B": "Decreased erythropoietin, increased hemoglobin–oxygen affinity, and decreased 2,3-BPG",
+    "C": "Increased erythropoietin, decreased hemoglobin–oxygen affinity, and increased 2,3-BPG",
+    "D": "Increased erythropoietin, increased hemoglobin–oxygen affinity, and decreased 2,3-BPG",
+    "E": "No change in erythropoietin, hemoglobin–oxygen affinity, or 2,3-BPG"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -1940,13 +1938,13 @@
   },
   "79/119": {
    "box": 7,
-   "stem": "ชาย 28 ปี หอบเฉียบพลัน เจ็บอกแบบ pleuritic CXR เป็น pneumothorax ใส่ chest tube แล้วดีขึ้นทันที อธิบายการหายใจลำบากได้อย่างไร",
+   "stem": "A 28-year-old man develops sudden-onset shortness of breath and pleuritic chest pain. Chest X-ray shows a pneumothorax. A chest tube is inserted, and his breathing immediately improves. Which of the following best explains why the pneumothorax caused respiratory difficulty?",
    "options": {
-    "A": "Intrapleural P เท่ากับ atmospheric ขณะหายใจเข้า",
-    "B": "Intrapleural P ยังต่ำกว่า atmospheric",
-    "C": "Alveolar P ต่ำกว่า atmospheric ถาวร",
-    "D": "Transpulmonary P เพิ่ม ปอดขยายมาก",
-    "E": "Airway resistance ลด"
+    "A": "Intrapleural pressure becomes equal to atmospheric pressure during inspiration",
+    "B": "Intrapleural pressure remains lower than atmospheric pressure during inspiration",
+    "C": "Alveolar pressure becomes permanently lower than atmospheric pressure",
+    "D": "Transpulmonary pressure increases, causing excessive lung expansion",
+    "E": "Airway resistance decreases, causing excessive airflow"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -1954,13 +1952,13 @@
   },
   "79/120": {
    "box": 8,
-   "stem": "ชาย 35 ปี ทำงานอู่รถ สัมผัสไอเสียรถยนต์นาน มีปวดศีรษะ มึนงง สับสน (CO poisoning) จะเกิดการเปลี่ยนแปลงใด",
+   "stem": "A 35-year-old man works in an automobile repair facility and is exposed to automobile exhaust fumes. He develops headache, dizziness, and confusion after prolonged exposure. Which of the following changes is most likely to occur?",
    "options": {
-    "A": "P50 เพิ่ม",
-    "B": "Left shift ของ O2-Hb dissociation curve",
-    "C": "Right shift",
-    "D": "Hb affinity ต่อ O2 ลด",
-    "E": "ส่ง O2 ให้เนื้อเยื่อเพิ่ม"
+    "A": "Increased P50",
+    "B": "Left shift of the oxygen–hemoglobin dissociation curve",
+    "C": "Right shift of the oxygen–hemoglobin dissociation curve",
+    "D": "Decreased hemoglobin affinity for oxygen",
+    "E": "Increased oxygen delivery to peripheral tissues"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -1968,13 +1966,13 @@
   },
   "79/121": {
    "box": 10,
-   "stem": "ชาย 68 ปี COPD exacerbation SpO2 83% ให้ O2 แล้ว SpO2 ดีขึ้นช่วงแรก แต่ต่อมา hypercapnia แย่ลง อธิบายด้วยกลไกใด",
+   "stem": "A 68-year-old man with a history of severe COPD presents with an acute exacerbation. His oxygen saturation is 83% on room air. He is given supplemental oxygen, but after oxygen administration, his oxygen saturation initially improves and he subsequently develops worsening hypercapnia and respiratory distress. Which of the following best explains this phenomenon?",
    "options": {
-    "A": "V/Q matching ดีขึ้นจากการกระจายเลือด",
-    "B": "PVR เพิ่มทำ dead space เพิ่ม",
-    "C": "O2 ยกเลิก hypoxic pulmonary vasoconstriction → V/Q mismatch แย่ลง",
-    "D": "Hb affinity ต่อ O2 เพิ่ม",
-    "E": "Surfactant เพิ่มทำ alveoli ยุบ"
+    "A": "Increased ventilation–perfusion matching due to redistribution of pulmonary blood flow",
+    "B": "Increased pulmonary vascular resistance causes increased dead-space ventilation",
+    "C": "Blunting of hypoxic pulmonary vasoconstriction causes worsening V/Q mismatch",
+    "D": "Increased hemoglobin affinity for oxygen causes reduced oxygen uptake",
+    "E": "Increased surfactant production causes alveolar collapse"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -1982,12 +1980,12 @@
   },
   "79/122": {
    "box": 17,
-   "stem": "ชาย 68 ปี COPD exacerbation รุนแรง ต้องใส่ท่อช่วยหายใจและ mechanical ventilation นอกจาก ventilatory support ควรให้ยาใด",
+   "stem": "A 68-year-old man with a history of severe COPD presents with an acute exacerbation characterized by worsening dyspnea, increased sputum production, and hypoxemia. Despite initial medical treatment, he develops severe respiratory distress and requires endotracheal intubation and mechanical ventilation. In addition to ventilatory support, which of the following medications should be given?",
    "options": {
     "A": "Prednisolone",
     "B": "Montelukast",
     "C": "Theophylline",
-    "D": "Inhaled corticosteroid อย่างเดียว",
+    "D": "Inhaled corticosteroid alone",
     "E": "Cromolyn"
    },
    "answer": "A",
@@ -1996,7 +1994,7 @@
   },
   "79/123": {
    "box": 27,
-   "stem": "ชาย 22 ปี ไข้ ไอแห้ง เจ็บคอ CXR เข้ากับ atypical pneumonia ยืนยันเป็น Mycoplasma pneumoniae ได้ ceftriaxone ไม่ดีขึ้น ควรให้ยาใด",
+   "stem": "A 22-year-old man presents with fever, dry cough, sore throat, and other upper respiratory tract symptoms. Chest imaging later reveals findings consistent with atypical pneumonia, and testing confirms Mycoplasma pneumoniae infection. He was initially treated with ceftriaxone, but his symptoms do not improve. Which of the following is the most appropriate antibiotic?",
    "options": {
     "A": "Amoxicillin",
     "B": "Clindamycin",
@@ -2010,13 +2008,13 @@
   },
   "79/124": {
    "box": 6,
-   "stem": "ทารกแรกเกิดหายใจลำบาก CXR พบ multicystic lesion ที่ปอดซ้าย mediastinum/trachea เบี่ยงไปขวา เสียงหายใจซ้ายลดลง ท้องไม่แฟบ (scaphoid ไม่ชัด) กระบวนการใดผิดปกติ",
+   "stem": "A newborn develops respiratory distress shortly after birth. Chest X-ray shows a multicystic lesion in the left lung, with mediastinal and tracheal deviation to the right and decreased breath sounds over the left hemithorax. The abdomen appears relatively flat. Which embryologic process is most likely impaired?",
    "options": {
-    "A": "Fusion ของ pleuroperitoneal membranes",
-    "B": "การแยก foregut โดย tracheoesophageal septum",
-    "C": "การแตกแขนงของ bronchial tree ผิดปกติ",
-    "D": "Midgut rotation",
-    "E": "Fusion ของ lateral body folds"
+    "A": "Fusion of the pleuroperitoneal membranes",
+    "B": "Separation of the foregut by the tracheoesophageal septum",
+    "C": "Abnormal branching and development of the bronchial tree",
+    "D": "Rotation of the midgut",
+    "E": "Fusion of the lateral body folds"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -2024,13 +2022,13 @@
   },
   "79/125": {
    "box": 20,
-   "stem": "ชาย 72 ปี CHF หายใจเร็วตื้น ฟัง fine inspiratory crackles ทั้งสองข้าง SpO2 92% ข้อใดอธิบายความผิดปกติได้ถูกต้อง",
+   "stem": "A 72-year-old man with congestive heart failure presents with rapid, shallow breathing. On physical examination, fine inspiratory crackles are heard bilaterally, and his oxygen saturation is 92% on room air. Which of the following statements best explains his respiratory abnormality?",
    "options": {
-    "A": "Pulmonary edema ทำให้เจ็บอกเป็นหลัก",
-    "B": "Edema ทำให้หายใจช้าลึกเพราะ compliance เพิ่ม",
-    "C": "Airway resistance ไม่เปลี่ยน",
-    "D": "Severe pulmonary edema ทำ hypoxemia ที่แก้ด้วย 100% O2 ไม่ได้ทั้งหมด",
-    "E": "Edema เพิ่ม compliance ลด WOB"
+    "A": "Pulmonary edema primarily causes chest pain",
+    "B": "Pulmonary edema causes deep, slow breathing due to increased lung compliance",
+    "C": "Airway resistance remains unchanged because pulmonary edema does not affect lung mechanics",
+    "D": "Severe pulmonary edema may cause hypoxemia that is not completely corrected by 100% oxygen",
+    "E": "Pulmonary edema increases lung compliance and reduces the work of breathing"
    },
    "answer": "D",
    "source": "เฉลย79",
@@ -2038,13 +2036,13 @@
   },
   "79/126": {
    "box": 17,
-   "stem": "ชาย 65 ปี สูบบุหรี่ 40 pack-year ไอเรื้อรังมีเสมหะ PFT เป็น persistent obstruction กลไกใดทำให้เกิด airflow limitation",
+   "stem": "A 65-year-old man with a 40-pack-year smoking history presents with chronic cough, sputum production, and progressive dyspnea. Pulmonary function testing shows a persistent obstructive pattern. Which of the following pathophysiologic changes is most likely responsible for his airflow limitation?",
    "options": {
-    "A": "V/Q ratio เพิ่ม",
-    "B": "Radial traction ลดลง",
+    "A": "Increased V/Q ratio",
+    "B": "Decreased radial traction",
     "C": "Pulmonary shunt",
-    "D": "Lung compliance ลด",
-    "E": "Elastic recoil เพิ่ม"
+    "D": "Decreased lung compliance",
+    "E": "Increased elastic recoil"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -2052,7 +2050,7 @@
   },
   "79/127": {
    "box": 25,
-   "stem": "เด็ก 6 ปี ไอเป็นชุดตามด้วยเสียง whoop ซ้ำๆ gram stain พบ gram-negative coccobacilli ขนาดเล็ก virulence factor ใดทำให้เกิดอาการเด่น",
+   "stem": "A 6-year-old child presents with recurrent episodes of paroxysmal coughing followed by a whooping cough. Gram staining shows small gram-negative coccobacilli. Which of the following virulence factors is primarily responsible for the characteristic clinical manifestations?",
    "options": {
     "A": "Pertussis toxin",
     "B": "Hyaluronidase",
@@ -2066,7 +2064,7 @@
   },
   "79/128": {
    "box": 16,
-   "stem": "ชาย 20 ปี เป็น asthma มี wheeze และหอบมากขึ้น พ่น SABA 2 ครั้งแล้วไม่ดีขึ้น ควรเพิ่มยารับประทานตัวใด",
+   "stem": "A 20-year-old man with a history of asthma presents with worsening wheezing and shortness of breath. He receives two doses of an inhaled short-acting bronchodilator, but his symptoms persist. Which of the following oral medications should be added to the treatment?",
    "options": {
     "A": "Theophylline",
     "B": "Fexofenadine",
@@ -2080,13 +2078,13 @@
   },
   "79/129": {
    "box": 24,
-   "stem": "เด็ก 2 ปี ไอเสียงก้อง (barking) เสียงแหบ inspiratory stridor เป็นมากกลางคืน neck X-ray เห็น steeple sign เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A 2-year-old child presents with a barking cough, hoarseness, and inspiratory stridor, which are worse at night. A neck X-ray shows a characteristic “steeple sign” due to narrowing of the subglottic airway. Which of the following pathogens is the most likely cause?",
    "options": {
-    "A": "RSV",
+    "A": "Respiratory syncytial virus",
     "B": "Parainfluenza virus",
-    "C": "Influenza A",
+    "C": "Influenza A virus",
     "D": "Adenovirus",
-    "E": "Coronavirus"
+    "E": "Respiratory coronavirus"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -2094,7 +2092,7 @@
   },
   "79/130": {
    "box": 26,
-   "stem": "ชาย 55 ปี เป็นเบาหวาน มีไข้ ไอ pneumonia เพาะเสมหะได้ gram-negative bacillus oxidase-positive ติดสีแบบ bipolar (safety pin) เชื้อใด",
+   "stem": "A 55-year-old man with diabetes mellitus presents with fever, cough, and pneumonia. Sputum culture shows a gram-negative bacillus that is oxidase-positive and demonstrates bipolar staining. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Klebsiella pneumoniae",
     "B": "Burkholderia pseudomallei",
@@ -2108,13 +2106,13 @@
   },
   "79/131": {
    "box": 18,
-   "stem": "ชาย 45 ปี สูบบุหรี่ ทำงานก่อสร้างถนน 10 ปี เหนื่อยมากขึ้นเรื่อยๆ ให้ CXR (ภาพ) วินิจฉัยใด",
+   "stem": "A 45-year-old man who has smoked since adolescence has worked in road construction for 10 years. He develops progressive shortness of breath. A chest X-ray is shown below. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Asbestosis",
     "B": "Silicosis",
     "C": "Sarcoidosis",
     "D": "Hypersensitivity pneumonitis",
-    "E": "Coal workers' pneumoconiosis"
+    "E": "Coal workers’ pneumoconiosis"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -2123,12 +2121,12 @@
   },
   "79/132": {
    "box": 24,
-   "stem": "เด็ก 7 ปี ไข้ น้ำมูกเป็นหนอง ปวดใบหน้า (acute bacterial sinusitis) gram stain พบ gram-negative diplococci รูปไต เชื้อใด",
+   "stem": "A 7-year-old child presents with fever, purulent nasal discharge, and facial pain consistent with acute bacterial sinusitis. Gram staining of the respiratory specimen shows gram-negative, kidney-bean-shaped diplococci. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Moraxella catarrhalis",
     "B": "Haemophilus influenzae",
     "C": "Bordetella pertussis",
-    "D": "Abiotrophia spp.",
+    "D": "Abiotrophia species",
     "E": "Mycoplasma pneumoniae"
    },
    "answer": "A",
@@ -2137,13 +2135,13 @@
   },
   "79/133": {
    "box": 20,
-   "stem": "ชาย 55 ปี หอบเฉียบพลันและเจ็บอกแบบ pleuritic หลังบินระยะไกล สงสัย PE การตรวจใดยืนยันการวินิจฉัยได้ดีที่สุด",
+   "stem": "A 55-year-old man develops sudden-onset dyspnea and pleuritic chest pain shortly after completing a long-distance flight. Pulmonary embolism is suspected. Which of the following investigations is most appropriate to definitively establish the diagnosis?",
    "options": {
     "A": "Chest X-ray",
-    "B": "D-dimer",
+    "B": "D-dimer assay",
     "C": "CT pulmonary angiography",
-    "D": "ECG",
-    "E": "ABG"
+    "D": "Electrocardiography",
+    "E": "Arterial blood gas analysis"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -2151,13 +2149,13 @@
   },
   "79/134": {
    "box": 28,
-   "stem": "ชาย 35 ปี ไอเรื้อรัง ไข้ เหงื่อออกกลางคืน น้ำหนักลด สงสัย pulmonary TB การตรวจใดเร็วและแนะนำเป็นอันดับแรกเพื่อหาเชื้อพร้อมดูการดื้อยา",
+   "stem": "A 35-year-old man presents with chronic cough, fever, night sweats, and weight loss. Pulmonary tuberculosis is suspected. Which of the following is the rapid and preferred initial diagnostic test for detecting Mycobacterium tuberculosis and assessing drug resistance?",
    "options": {
     "A": "Xpert MTB/RIF",
     "B": "Mycobacterial culture",
-    "C": "AFB smear",
+    "C": "Acid-fast bacilli smear",
     "D": "Tuberculin skin test",
-    "E": "IGRA"
+    "E": "Interferon-γ release assay"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -2165,12 +2163,12 @@
   },
   "79/135": {
    "box": 25,
-   "stem": "เด็กหญิง 1 ปี ไข้ ไอ น้ำมูก 4 วัน T 38.5°C คอแดง ฟังปอดมี fine crackles และ expiratory wheeze ทั้งสองข้าง เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A 1-year-old girl presents with fever, cough, and runny nose for 4 days. On examination, her temperature is 38.5°C. She has clear nasal discharge, pharyngeal erythema, and fine crackles with expiratory wheezing bilaterally. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Adenovirus 41",
     "B": "Enterovirus 71",
     "C": "Haemophilus influenzae",
-    "D": "RSV",
+    "D": "Respiratory syncytial virus",
     "E": "Streptococcus pneumoniae"
    },
    "answer": "D",
@@ -2179,13 +2177,13 @@
   },
   "79/136": {
    "box": 28,
-   "stem": "เด็ก 3 ปี สัมผัสใกล้ชิดกับพ่อที่เป็น active pulmonary TB ไม่มีอาการ ประเมินเบื้องต้นไม่พบ active TB ได้วัคซีนครบ ควรทำอย่างไร",
+   "stem": "A 3-year-old child has had close household contact with a father who has active pulmonary tuberculosis. The child is asymptomatic, and the initial TB evaluation is negative, with no evidence of active disease. The child is up to date with routine vaccinations. What is the most appropriate management?",
    "options": {
-    "A": "ไม่ต้องรักษาเพราะผลตรวจเบื้องต้นลบ",
-    "B": "ไม่ต้องรักษาเพราะได้ BCG แล้ว",
-    "C": "ทำ TST ถ้าลบไม่ต้องรักษา",
-    "D": "เริ่ม TB preventive therapy ใน window period แล้วตรวจซ้ำภายหลัง",
-    "E": "รักษาเมื่อ CXR ผิดปกติเท่านั้น"
+    "A": "No treatment is needed because the initial TB evaluation is negative",
+    "B": "No treatment is needed because the child received BCG vaccination",
+    "C": "Perform a tuberculin skin test to evaluate for latent tuberculosis infection and withhold treatment if negative",
+    "D": "Start preventive anti-TB therapy during the window period and repeat testing later",
+    "E": "Start treatment only if the chest X-ray becomes abnormal"
    },
    "answer": "D",
    "source": "เฉลย79",
@@ -2193,12 +2191,12 @@
   },
   "79/137": {
    "box": 21,
-   "stem": "ชาย 30 ปี อุบัติเหตุรถยนต์ เคาะทึบและเสียงหายใจลดลงที่อกซ้าย CXR opacity ทึบสม่ำเสมอทั้งซีกซ้าย mediastinum เบี่ยงไปขวา วินิจฉัยใด",
+   "stem": "A 30-year-old man is brought to the emergency department after a motor vehicle accident. On physical examination, there is dullness to percussion and decreased breath sounds over the left hemithorax. Chest X-ray shows homogeneous opacity of the left hemithorax with mediastinal shift to the right. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Chylothorax",
     "B": "Hemothorax",
     "C": "Pneumothorax",
-    "D": "Pleural effusion จาก heart failure",
+    "D": "Pleural effusion due to heart failure",
     "E": "Atelectasis"
    },
    "answer": "B",
@@ -2207,13 +2205,13 @@
   },
   "79/138": {
    "box": 13,
-   "stem": "ชาย 60 ปี เหนื่อยมากขึ้น PFT: FVC 51%, FEV1 52% predicted, FEV1/FVC 98% ไม่ตอบสนองต่อ bronchodilator ข้อใดถูก",
+   "stem": "A 60-year-old man presents with progressive dyspnea. Pulmonary function testing shows the following results: | | | | :-: | :-: | | Parameter | Pre-bronchodilator | | FVC | 51% predicted | | FEV₁ | 52% predicted | | FEV₁/FVC | 98% | There is no significant improvement after bronchodilator administration. Which of the following statements is most appropriate?",
    "options": {
-    "A": "Obstructive defect",
-    "B": "Restrictive defect",
-    "C": "FEV1/FVC จะลดลงมากในระยะท้าย",
-    "D": "Bronchodilator จะทำให้ FEV1 ปกติ",
-    "E": "Mixed pattern"
+    "A": "The patient has an obstructive ventilatory defect",
+    "B": "The patient has a restrictive ventilatory defect",
+    "C": "FEV₁/FVC should decrease markedly in late-stage disease",
+    "D": "Bronchodilator therapy should normalize the FEV₁",
+    "E": "The patient has a mixed obstructive and restrictive pattern"
    },
    "answer": "B",
    "source": "เฉลย79",
@@ -2221,13 +2219,13 @@
   },
   "79/139": {
    "box": 10,
-   "stem": "ผู้ป่วยมี partial obstruction ของ right main bronchus สมมติว่าไม่เกิด hypoxic pulmonary vasoconstriction จะเกิดการเปลี่ยนแปลงใด",
+   "stem": "A patient develops a partial obstruction of the right main bronchus. Assume that hypoxic pulmonary vasoconstriction does not occur. Which of the following changes is most likely?",
    "options": {
-    "A": "Right-to-left shunt (shunt-like effect)",
-    "B": "A–a gradient ลดลง",
-    "C": "Physiologic dead space ลดลง",
-    "D": "V/Q ratio ในปอดข้างนั้นเพิ่ม",
-    "E": "เลือดออกจากปอดข้างนั้นมี O2 มากขึ้น"
+    "A": "Right-to-left shunt",
+    "B": "Decreased A–a oxygen gradient",
+    "C": "Decreased physiologic dead space",
+    "D": "Increased V/Q ratio in the affected lung",
+    "E": "Increased oxygenation of blood leaving the affected lung"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -2235,7 +2233,7 @@
   },
   "79/140": {
    "box": 27,
-   "stem": "ผู้ป่วย 20 ปี ไข้ ไอแห้งนาน atypical pneumonia ตรวจพบ cold agglutinins เป็นบวก เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A 20-year-old patient presents with fever, persistent dry cough, and atypical pneumonia. Laboratory testing reveals positive cold agglutinins. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Haemophilus influenzae",
     "B": "Mycoplasma pneumoniae",
@@ -2249,13 +2247,13 @@
   },
   "79/141": {
    "box": 20,
-   "stem": "ชาย 70 ปี CHF เหนื่อยมากขึ้น crackles ทั้งสองข้าง CXR มี pulmonary edema และ pleural effusion เล็กน้อยสองข้าง ข้อใดถูกต้อง",
+   "stem": "A 70-year-old man with congestive heart failure presents with progressive dyspnea. Chest examination reveals bilateral crackles, and chest X-ray shows pulmonary edema with a small bilateral pleural effusion. Which of the following statements is correct?",
    "options": {
-    "A": "Alveolar edema ทำให้เจ็บอกแบบ pleuritic บ่อย",
-    "B": "Edema ไม่มีผลต่อ airway resistance",
-    "C": "Pulmonary edema ลด lung compliance และเพิ่ม work of breathing",
-    "D": "Pleural effusion เพิ่ม compliance",
-    "E": "Edema ทำ airway obstruction อย่างเดียวไม่กระทบ compliance"
+    "A": "Alveolar edema commonly causes pleuritic chest pain",
+    "B": "Airway resistance is not affected by pulmonary edema",
+    "C": "Pulmonary edema decreases lung compliance and increases the work of breathing",
+    "D": "Pleural effusion increases lung compliance and facilitates lung expansion",
+    "E": "Pulmonary edema primarily causes airway obstruction without affecting lung compliance"
    },
    "answer": "C",
    "source": "เฉลย79",
@@ -2263,13 +2261,13 @@
   },
   "79/150": {
    "box": 30,
-   "stem": "ชายมาติดตามความดันโลหิตสูง บ่นไอแห้งเรื้อรัง ใช้ยา enalapril, losartan, atorvastatin ยาใดน่าจะเป็นสาเหตุ",
+   "stem": "A male patient visits the clinic for routine follow-up of his hypertension. His primary complaint is a persistent dry cough. He is currently taking enalapril, losartan, and atorvastatin. Which medication is most likely responsible for his cough?",
    "options": {
     "A": "Enalapril",
     "B": "Losartan",
     "C": "Atorvastatin",
-    "D": "Losartan และ atorvastatin",
-    "E": "Enalapril และ atorvastatin"
+    "D": "Losartan and atorvastatin",
+    "E": "Enalapril and atorvastatin"
    },
    "answer": "A",
    "source": "เฉลย79",
@@ -2277,7 +2275,7 @@
   },
   "79/156": {
    "box": 26,
-   "stem": "ชาย 30 ปี ใช้ยาเสพติดทางหลอดเลือด ไข้สูง ไอ หอบ 5 วัน SpO2 88% มี conjunctival hemorrhage, pansystolic murmur, JVD, basal crackles และ Janeway lesion เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A 30-year-old man with a history of recreational IV drug use presents with 5 days of high-grade fever, cough, and dyspnea. He has T 40°C, HR 130/min, RR 30/min, SpO₂ 88% on room air, bilateral conjunctival hemorrhages, JVD, a pansystolic murmur, bilateral basal crackles, and a non-tender macule on the palm. Which of the following is the most likely causative organism?",
    "options": {
     "A": "Enterococcus spp.",
     "B": "Streptococcus viridans",
@@ -2291,7 +2289,7 @@
   },
   "79/200": {
    "box": 19,
-   "stem": "ชาย 25 ปี ไอเป็นเลือดและปัสสาวะเป็นเลือด creatinine สูง ความดันสูง UA มี dysmorphic RBC และ RBC cast anti-GBM antibody บวก วินิจฉัยใด",
+   "stem": "A 25-year-old man presents with hemoptysis and hematuria. Laboratory testing shows elevated serum creatinine and hypertension. Urinalysis reveals dysmorphic RBCs and RBC casts. Serum testing is positive for anti-glomerular basement membrane (anti-GBM) antibodies. Which of the following is the most likely diagnosis?",
    "options": {
     "A": "Lupus nephritis",
     "B": "IgA nephropathy",
@@ -2305,7 +2303,7 @@
   },
   "79/234": {
    "box": 6,
-   "stem": "ทารกชายคลอด GA 30 สัปดาห์ หายใจลำบากรุนแรงหลังคลอด ได้ 100% O2 ยัง hypoxic CXR ground-glass + air bronchogram ควรให้ยาใดแก่มารดาก่อนคลอดเพื่อป้องกัน",
+   "stem": "A male infant is born at 30 weeks' gestation and develops severe respiratory distress shortly after birth. Despite receiving 100% oxygen, he remains hypoxic. Chest X-ray shows diffuse bilateral reticulogranular “ground-glass” opacities with air bronchograms. Which intervention should have been given to the mother before delivery to reduce this complication?",
    "options": {
     "A": "Misoprostol",
     "B": "Methylergonovine",
@@ -2319,13 +2317,13 @@
   },
   "79/83": {
    "box": 30,
-   "stem": "หญิง 80 ปี สับสนและความจำระยะสั้นเสียมา 2 สัปดาห์ ใช้ first-generation antihistamine อยู่ ตรวจระบบประสาทไม่มี focal deficit ควรจัดการอย่างไร",
+   "stem": "An 80-year-old woman develops confusion and short-term memory impairment over the past 2 weeks. She has been taking first-generation antihistamine. Neurological examination shows no focal deficits. What is the most appropriate management?",
    "options": {
-    "A": "หยุดยาที่เป็นสาเหตุ",
-    "B": "MRI สมองทันที",
-    "C": "เริ่ม antipsychotic",
-    "D": "ส่งตรวจ neuropsychological testing",
-    "E": "เริ่ม cholinesterase inhibitor"
+    "A": "Discontinue the offending medication",
+    "B": "Perform brain MRI immediately",
+    "C": "Start an antipsychotic",
+    "D": "Refer for neuropsychological testing",
+    "E": "Start a cholinesterase inhibitor"
    },
    "answer": "A",
    "source": "วิเคราะห์",

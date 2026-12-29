@@ -2,7 +2,7 @@
  "exams": {
   "74.1/13": {
    "box": 29,
-   "stem": "ทารก microcephaly + macular scar + subcortical calcification แม่มีไข้ ผื่น ปวดหลังตา ตาแดง ช่วง GA 12 สัปดาห์ ส่งตรวจอะไร",
+   "stem": "A newborn has microcephaly and bilateral macular scarring. CT brain shows subcortical calcification. At the 12th week of pregnancy, his mother had fever, rash, headache, retro-orbital pain, red eyes, and myalgia that spontaneously resolved within 1 week. What is the most appropriate laboratory investigation?",
    "options": {
     "A": "VDRL",
     "B": "Zika IgM",
@@ -16,7 +16,7 @@
   },
   "74.1/24": {
    "box": 29,
-   "stem": "ทารก microcephaly พบ subcortical calcification นึกถึงเชื้อใด",
+   "stem": "เป็น Microencephaly ละก็เจอ Subcortical Calcification",
    "options": {
     "A": "Zika virus",
     "B": "Cytomegalovirus",
@@ -31,11 +31,11 @@
   },
   "74.1/45": {
    "box": 2,
-   "stem": "จับคู่ macrophage/antigen-presenting cell กับตำแหน่งข้อใดถูก",
+   "stem": "Macrophage กับตำแหน่งข้อใดสัมพันธ์กัน",
    "options": {
-    "A": "Langerhans cell – dermis",
-    "B": "Macrophage – ม้าม (splenic macrophage)",
-    "C": "Dust cell – visceral pleura"
+    "A": "Langerhaans - Dermis",
+    "B": "Macrophage - Macrophage in Spleen",
+    "C": "Dust cell - visceral(?) Pleura"
    },
    "answer": "B",
    "why": "✗ A: Langerhans cell อยู่ใน epidermis (stratum spinosum) ไม่ใช่ dermis\n✓ B: Macrophage ประจำม้าม (red pulp) ถูกต้อง\n✗ C: Dust cell = alveolar macrophage อยู่ใน alveoli ไม่ใช่ pleura",
@@ -44,10 +44,10 @@
   },
   "74.1/52": {
    "box": 23,
-   "stem": "ถูกสุนัขกัด เสี่ยงติดเชื้อใด",
+   "stem": "โดนหมากัด เสี่ยงติดเชื้ออะไร",
    "options": {
-    "A": "Bartonella henselae",
-    "B": "Capnocytophaga canimorsus"
+    "A": "Bartonella",
+    "B": "Captocytophaga"
    },
    "answer": "B",
    "why": "✗ A: Bartonella henselae ติดจากแมวข่วน/กัด → cat-scratch disease\n✓ B: Capnocytophaga canimorsus อยู่ในช่องปากสุนัข → sepsis รุนแรงในคนตัดม้าม/ติดสุรา (ร่วมกับ Pasteurella)",
@@ -55,11 +55,11 @@
   },
   "74.1/61": {
    "box": 3,
-   "stem": "Epidermolysis bullosa simplex ความผิดปกติอยู่ที่โครงสร้างใด",
+   "stem": "Epidermolytica bullous simplex เกิดจากความผิดปกติที่โครงสร้างใด",
    "options": {
-    "A": "Desmosome",
+    "A": "desmosome",
     "B": "Stratum corneum",
-    "C": "Stratum basale",
+    "C": "Stratum",
     "D": "Stratum granulosum",
     "E": "Stratum spinosum"
    },
@@ -70,10 +70,10 @@
   },
   "74.1/66": {
    "box": 13,
-   "stem": "ผู้ป่วยมีอาการแบบ scurvy (เลือดออกเหงือก perifollicular hemorrhage) สารใดผิดปกติ",
+   "stem": "[มีอาการของ scurvy] ถามว่ามีความผิดปกติกับสารใด",
    "options": {
-    "A": "Hydroxylysine",
-    "B": "Hydroxyproline"
+    "A": "hydroxylysine",
+    "B": "hydroxyproline"
    },
    "answer": "B",
    "why": "ขาด vitamin C → prolyl + lysyl hydroxylase ทำงานไม่ได้ → collagen ไม่แข็งแรง หลอดเลือดเปราะ\n✗ A: Hydroxylysine ลดด้วย (ใช้ cross-link) แต่ไม่ใช่คำตอบคลาสสิก\n✓ B: Hydroxyproline สร้าง H-bond ทำให้ triple helix เสถียร",
@@ -82,7 +82,7 @@
   },
   "74.1/73": {
    "box": 16,
-   "stem": "ผู้ป่วยอาการเข้าได้กับ SLE ตรวจ serum antibody คัดกรองอะไร",
+   "stem": "อาการมาแบบ SLE ถามว่าตรวจ serum Ab จะเจออะไร",
    "options": {
     "A": "ANA",
     "B": "Rheumatoid factor",
@@ -99,8 +99,8 @@
    "box": 11,
    "stem": "Pyrimidine dimer เกิดจากอะไร",
    "options": {
-    "A": "UVB",
-    "B": "UVC",
+    "A": "UV B",
+    "B": "UV C",
     "C": "Vinyl chloride"
    },
    "answer": "A",
@@ -110,10 +110,10 @@
   },
   "74.1/77": {
    "box": 30,
-   "stem": "โจทย์ถามว่ามะเร็งผิวหนังในเคสมาจากเซลล์ใด (จำรายละเอียดเคสไม่ได้)",
+   "stem": "โจทย์มันถามว่าเป็ฯมะเร็งของอะไร แต่จำไม่ได้แล้ว 555",
    "options": {
-    "A": "Basal cell",
-    "B": "Melanocyte",
+    "A": "basal cell",
+    "B": "melanocyte",
     "C": "Squamous cell",
     "D": "Merkel cell"
    },
@@ -125,9 +125,9 @@
   },
   "74.1/78": {
    "box": 21,
-   "stem": "ผลข้างเคียงเฉพาะที่ของ topical corticosteroid ข้อใด",
+   "stem": "atopic change to topical corticosteroid คือข้อใด",
    "options": {
-    "A": "Hypertrichosis",
+    "A": "trichosis",
     "B": "Epidermal hyperplasia",
     "C": "Increased collagen synthesis",
     "D": "Hyperpigmentation"
@@ -139,10 +139,10 @@
   },
   "74.1/85": {
    "box": 29,
-   "stem": "หญิงตั้งครรภ์ 10 สัปดาห์ วัคซีนใดไม่ควรฉีด",
+   "stem": "Vaccine อะไรไม่ควรฉีดให้คนท้อง 10 wks",
    "options": {
-    "A": "Rubella (MMR)",
-    "B": "Hepatitis B"
+    "A": "Rubella",
+    "B": "HBV"
    },
    "answer": "A",
    "why": "✓ A: Rubella/MMR เป็น live attenuated ห้ามในครรภ์ เว้นการตั้งครรภ์ 1 เดือนหลังฉีด\n✗ B: HBV vaccine เป็น recombinant subunit ฉีดได้ปลอดภัย",
@@ -150,7 +150,7 @@
   },
   "74.1/91": {
    "box": 3,
-   "stem": "Bullous pemphigoid ผิดปกติที่โครงสร้างใด",
+   "stem": "What molecule has defect in bullous pemphigoid?",
    "options": {
     "A": "Desmosome",
     "B": "Hemidesmosome"
@@ -161,13 +161,13 @@
   },
   "74.2/3": {
    "box": 34,
-   "stem": "ยารักษาต้อหินชนิดใดออกฤทธิ์ลดการสร้าง aqueous humor",
+   "stem": "ลดaqueous humor production",
    "options": {
-    "A": "Beta blocker",
-    "B": "Miotic agent",
-    "C": "Osmotic agent",
-    "D": "Alpha-2 antagonist",
-    "E": "Prostaglandin analogue"
+    "A": "beta blocker",
+    "B": "mitotic agent",
+    "C": "osmotic agent",
+    "D": "alfa2 antagonist",
+    "E": "prostaglandin analogue"
    },
    "answer": "A",
    "why": "✓ A: Beta blocker (timolol) ยับยั้ง β2 ที่ ciliary epithelium → ลดการสร้าง aqueous\n✗ B: Miotic (pilocarpine) เพิ่ม trabecular outflow\n✗ C: Osmotic agent ดึงน้ำออกจาก vitreous\n✗ D: ยาที่ลดการสร้างคือ α2 agonist (brimonidine) ไม่ใช่ antagonist\n✗ E: Prostaglandin analogue เพิ่ม uveoscleral outflow",
@@ -175,12 +175,12 @@
   },
   "74.2/15": {
    "box": 34,
-   "stem": "ส่องไฟตาซ้าย รูม่านตาขวาหดแต่ตาซ้ายไม่หด เส้นประสาทใดเสีย",
+   "stem": "ส่องไฟตาซ้าย ตาขวาหด ตาซ้ายไม่หด nerve ไรเสีย",
    "options": {
-    "A": "Left oculomotor nerve",
-    "B": "Right oculomotor nerve",
-    "C": "Left optic nerve",
-    "D": "Right optic nerve"
+    "A": "left oculomotor",
+    "B": "right oculomotor",
+    "C": "left optic",
+    "D": "right optic"
    },
    "answer": "A",
    "why": "ส่องตาซ้าย → ตาขวาหด (consensual ปกติ) = afferent ซ้ายใช้ได้; ตาซ้ายไม่หด = efferent ซ้ายเสีย\n✓ A: Left CN III (parasympathetic efferent)\n✗ B: Right CN III เสีย → ตาขวาจะไม่หด\n✗ C: Left optic n. เสีย → ส่องตาซ้ายแล้วไม่หดทั้งสองตา\n✗ D: Right optic n. ไม่เกี่ยวเมื่อส่องตาซ้าย",
@@ -188,12 +188,12 @@
   },
   "74.2/30": {
    "box": 9,
-   "stem": "โครงสร้างใดป้องกันเชื้อเข้าสู่ nail bed",
+   "stem": "อะไรป้องกัน nail bed ติดเชื้อ",
    "options": {
-    "A": "Eponychium",
-    "B": "Hyponychium",
-    "C": "Lateral nail fold",
-    "D": "Proximal nail fold"
+    "A": "eponychium",
+    "B": "hyponychium",
+    "C": "lateral nail fold",
+    "D": "proximal nail fold"
    },
    "answer": "B",
    "why": "✗ A: Eponychium (cuticle) ปกป้อง nail matrix ด้าน proximal\n✓ B: Hyponychium ผิวหนาใต้ขอบอิสระของเล็บ ปิดผนึกปลาย nail bed\n✗ C: Lateral nail fold ล้อมด้านข้างเล็บ\n✗ D: Proximal nail fold ปกป้อง nail matrix",
@@ -201,10 +201,10 @@
   },
   "74.2/32": {
    "box": 24,
-   "stem": "ผล VDRL และ treponemal test บวก เคยมีแผลอวัยวะเพศไม่เจ็บหลายปีก่อน รักษาอย่างไร",
+   "stem": "คนไข้ตรวจเจอ VDRL กับอะไรสักอย่าง positive เคยมี painless genital ulcer หลายปีก่อน รักษายังไง",
    "options": {
-    "A": "Benzathine penicillin G 2.4 MU IM ครั้งเดียว",
-    "B": "Benzathine penicillin G 2.4 MU IM สัปดาห์ละครั้ง × 3 สัปดาห์"
+    "A": "benzathine pen G 2.4 IM single dose",
+    "B": "benzathine pen G 2.4 IM 3 weeks"
    },
    "answer": "B",
    "why": "แผลหลายปีก่อน + ไม่มีอาการ = late latent syphilis (> 1 ปี)\n✗ A: ครั้งเดียวใช้กับ primary, secondary, early latent (< 1 ปี)\n✓ B: Benzathine penicillin G 2.4 MU IM สัปดาห์ละครั้ง × 3",
@@ -212,7 +212,7 @@
   },
   "74.2/36": {
    "box": 26,
-   "stem": "ให้รูปรอยโรคที่ผิวหนัง (มือ/เท้า) ถามว่าเป็นอะไร",
+   "stem": "ถามว่าเป็นอะไร",
    "options": {
     "A": "Verruca vulgaris",
     "B": "Molluscum contagiosum",
@@ -227,11 +227,11 @@
   },
   "74.2/44": {
    "box": 28,
-   "stem": "พบตัวเหาบนหนังศีรษะ ชื่อวิทยาศาสตร์คือ",
+   "stem": "พบตัวนี้บนหนังหัว ให้บอกชื่อวิทยาศาสตร์",
    "options": {
     "A": "Pthirus pubis",
-    "B": "Pediculus humanus capitis",
-    "C": "Pediculus humanus corporis"
+    "B": "Pediculus capitis (?)",
+    "C": "Pediculus homonis (?) หรือว่า humanus"
    },
    "answer": "B",
    "why": "✗ A: Pthirus pubis = โลน ตัวคล้ายปู อยู่ขนหัวหน่าว/ขนตา\n✓ B: Pediculus humanus capitis = เหาหนังศีรษะ ไข่ติดแน่นกับเส้นผม\n✗ C: Pediculus humanus corporis = เหาตัว อยู่ตะเข็บเสื้อผ้า พาหะ epidemic typhus, trench fever",
@@ -240,11 +240,11 @@
   },
   "74.2/52": {
    "box": 7,
-   "stem": "ผู้ป่วย heat stroke ข้อใดไม่ควรทำ",
+   "stem": "คนไข้เป็น heat stroke ไม่ควรรักษายังไง",
    "options": {
-    "A": "ถอดเสื้อผ้าส่วนเกินออก",
-    "B": "ให้ paracetamol ลดไข้",
-    "C": "ประคบน้ำแข็งที่รักแร้และขาหนีบ"
+    "A": "เอาเสื้อผ้า excess ออก",
+    "B": "ให้พารา",
+    "C": "ประคบน้ำแข็งที่ axilla+ groin"
    },
    "answer": "B",
    "why": "Heat stroke = ระบายความร้อนไม่ทัน ไม่ใช่ set point สูงแบบไข้\n✗ A: ถอดเสื้อผ้าส่วนเกินเป็นการ cooling ที่ควรทำ\n✓ B: Paracetamol ไม่ได้ผล และอาจซ้ำเติมตับ/ไต/coagulopathy (ไม่ควรทำ)\n✗ C: ประคบน้ำแข็งรักแร้ ขาหนีบ คอ เป็นการ cooling ที่ควรทำ",
@@ -252,9 +252,9 @@
   },
   "74.2/74": {
    "box": 26,
-   "stem": "ให้รูปมือมีตุ่มนูนจำนวนมาก วินิจฉัยอะไร",
+   "stem": "มีข้อที่ให้รูปมือมีตุ่ม ๆ เยอะ ๆ",
    "options": {
-    "A": "หูดข้าวสุก (molluscum contagiosum)",
+    "A": "หูดข้าวสุก",
     "B": "หูดทั่วไป (verruca vulgaris)",
     "C": "Scabies",
     "D": "Hand-foot-mouth disease"
@@ -267,10 +267,10 @@
   },
   "74.2/75": {
    "box": 2,
-   "stem": "เซลล์ส่วนใหญ่ของ connective tissue มีต้นกำเนิดจากอะไร",
+   "stem": "Which of the following is a precursor of most connective tissue cells",
    "options": {
-    "A": "Fibroblast",
-    "B": "Mesenchyme"
+    "A": "fibroblast",
+    "B": "mesenchyme"
    },
    "answer": "B",
    "why": "✗ A: Fibroblast เป็นเซลล์ที่เจริญแล้ว สร้าง matrix ไม่ใช่ต้นกำเนิด\n✓ B: Mesenchyme (ส่วนใหญ่จาก mesoderm) → fibroblast, chondroblast, osteoblast, adipocyte",
@@ -278,11 +278,11 @@
   },
   "74.2/96": {
    "box": 7,
-   "stem": "คนที่เพิ่งย้ายมาอยู่เขตร้อน (heat acclimatization) ในช่วงสัปดาห์แรก เหงื่อเปลี่ยนอย่างไร",
+   "stem": "คนที่ย้ายมา tropical area ใหม่ๆ เกิด อะไรในช่วงวีคแรกๆเหงื่อเปนไง",
    "options": {
-    "A": "มันมากขึ้น (more oily)",
-    "B": "เค็มขึ้น (more salty)",
-    "C": "เจือจางลง (more dilute)"
+    "A": "more oily",
+    "B": "more salty",
+    "C": "more dilute"
    },
    "answer": "C",
    "why": "Heat acclimatization → aldosterone เพิ่ม → duct ของ eccrine ดูด NaCl กลับมากขึ้น → เหงื่อเจือจาง ปริมาณมากขึ้น\n✗ A: Eccrine เหงื่อไม่มีไขมัน\n✗ B: ไม่ได้เค็มขึ้น แต่สงวนเกลือ\n✓ C: เจือจางลง",
@@ -290,11 +290,11 @@
   },
   "74.2/100": {
    "box": 7,
-   "stem": "คนจากเขตอากาศเย็นย้ายมาเขตร้อนใหม่ๆ เหงื่อจะเป็นอย่างไร",
+   "stem": "คนที่อยู่ในเขตอากาศเย็นตอนย้ายมาเขตร้อนใหม่ ๆเหงื่อจะเป็นอย่างไร",
    "options": {
-    "A": "มีไขมันมากขึ้น",
-    "B": "เจือจางลง (more dilute)",
-    "C": "เข้มข้นขึ้น (more concentrate)"
+    "A": "more lipid content",
+    "B": "more dilute",
+    "C": "more concentrate"
    },
    "answer": "B",
    "why": "Aldosterone เพิ่มการดูด NaCl กลับที่ duct ของ eccrine → เหงื่อเจือจาง อัตราการหลั่งเพิ่ม\n✗ A: เหงื่อ eccrine ไม่มีไขมัน\n✓ B: เจือจางลง\n✗ C: ไม่ได้เข้มข้นขึ้น",
@@ -302,13 +302,13 @@
   },
   "75.1/23": {
    "box": 27,
-   "stem": "มี hyperpigmented macule ที่ใบหน้า ส่งตรวจ direct examination อะไร",
+   "stem": "Hyperpigment macules on his face ถาม direct examination",
    "options": {
     "A": "Gram stain",
-    "B": "Wright stain",
-    "C": "Giemsa stain",
+    "B": "Wright Stain",
+    "C": "Giemsa Stain",
     "D": "KOH preparation",
-    "E": "H&E"
+    "E": "Hematoxylin & Eosin"
    },
    "answer": "D",
    "why": "Macule สีเข้ม/ขาว ขุยละเอียดที่ใบหน้า/ลำตัว = tinea versicolor (Malassezia)\n✗ A: Gram stain ไม่ใช่การตรวจหลักของเชื้อราผิวหนัง\n✗ B: Wright stain ไม่ใช่การตรวจหลักของเชื้อราผิวหนัง\n✗ C: Giemsa ไม่ใช่การตรวจหลักของเชื้อราผิวหนัง\n✓ D: KOH preparation → spaghetti-and-meatballs\n✗ E: H&E ต้องตัดชิ้นเนื้อ ไม่ใช่ direct exam",
@@ -316,10 +316,10 @@
   },
   "75.1/28": {
    "box": 8,
-   "stem": "ต้องการทำ DNA sequencing จากระบบผิวหนัง ควรใช้ส่วนใด",
+   "stem": "Scientist want to investigate DNA sequencing from integument system, which part is most appropriate part?",
    "options": {
-    "A": "Stratum lucidum",
-    "B": "Cuticle ของ hair shaft",
+    "A": "Stratum lucidum?",
+    "B": "Cuticle of hair shaft",
     "C": "Stratum spinosum",
     "D": "Hair bulb",
     "E": "External root sheath"
@@ -330,13 +330,13 @@
   },
   "75.1/46": {
    "box": 8,
-   "stem": "จะวิเคราะห์ DNA จากส่วนของ integumentary system ควรใช้ส่วนใด",
+   "stem": "DNA sequencing @specific(?) จำคำเป๊ะๆไม่ได้อะ part of integumentary system ต้องเอาส่วนไหนมาวิเคราะห์",
    "options": {
     "A": "Stratum lucidum",
-    "B": "Cuticle ของ hair shaft",
+    "B": "Cuticle of hair shaft",
     "C": "Stratum granulosum",
-    "D": "Hair bulb ของ hair follicle",
-    "E": "External root sheath ของ hair follicle"
+    "D": "Hair bulb of hair follicle",
+    "E": "External root sheath of hair follicle"
    },
    "answer": "D",
    "why": "✗ A: Stratum lucidum ไม่มีนิวเคลียส\n✗ B: Cuticle ของ hair shaft เป็น keratinized ไม่มีนิวเคลียส\n✗ C: Stratum granulosum เริ่มสลายนิวเคลียส\n✓ D: Hair bulb (hair matrix) แบ่งตัว มีนิวเคลียสสมบูรณ์\n✗ E: External root sheath มีเซลล์น้อย ไม่ติดมาเมื่อเก็บทั่วไป",
@@ -344,12 +344,12 @@
   },
   "75.1/52": {
    "box": 9,
-   "stem": "ชาย 30 ปีเป็นโรคของเล็บ (การอักเสบที่ nail matrix) ถามโครงสร้างที่เกี่ยวข้อง/ปกป้อง",
+   "stem": "30-year-old man เป็นโรคของเล็บ ถาม structure ที่มีผลต่อการเกิด",
    "options": {
-    "A": "Hyponychium",
-    "B": "Proximal nail fold",
-    "C": "Lateral nail fold",
-    "D": "Eponychium"
+    "A": "hyponychium",
+    "B": "proximal nail fold",
+    "C": "lateral nail fold",
+    "D": "eponychium"
    },
    "answer": "D",
    "why": "✗ A: Hyponychium ปกป้องด้าน nail bed ที่ปลายเล็บ\n✗ B: Proximal nail fold คลุม matrix แต่ตัวที่ซีลคือ eponychium\n✗ C: Lateral nail fold ล้อมด้านข้าง\n✓ D: Eponychium (cuticle) ซีลรอยต่อ proximal nail fold กับ nail plate กันเชื้อเข้าถึง matrix",
@@ -358,11 +358,11 @@
   },
   "75.1/70": {
    "box": 29,
-   "stem": "เด็ก 2 ปีมี PDA microphthalmia และ bilateral cataract เป็นโรคอะไร",
+   "stem": "เด็ก 2 ปีมารพด้วย patent ductus arteriosus, microphthalmia, bilateral cataract เป็นโรคอะไร",
    "options": {
     "A": "Congenital rubella",
-    "B": "Congenital toxoplasmosis",
-    "C": "Thalidomide embryopathy"
+    "B": "toxoplasma Gondi",
+    "C": "Thalidomide"
    },
    "answer": "A",
    "why": "✓ A: Congenital rubella triad: cataract/ตาเล็ก + PDA + sensorineural deafness\n✗ B: Toxoplasma: chorioretinitis + hydrocephalus + calcification\n✗ C: Thalidomide: phocomelia",
@@ -370,12 +370,12 @@
   },
   "75.1/84": {
    "box": 15,
-   "stem": "หญิง 50 ปีหมดสติ BP ต่ำ ผิวและเยื่อบุแก้มคล้ำทั่วตัว glucose และ cortisol ต่ำ เบื่ออาหาร คลื่นไส้ น้ำหนักลด วินิจฉัยเบื้องต้น",
+   "stem": "50-year-old woman, unconscious มาที่ emergency department. BP 70/40 มี generalized hyperpigmentation ที่ skin & buccal mucosa. Serum glucose and cortisol are low. She complained of poor appetite, nausea, vomiting, and weight loss for 3 months. What is the provisional diagnosis?",
    "options": {
     "A": "Insulinoma",
     "B": "Gastrinoma",
-    "C": "Addison's disease",
-    "D": "Cushing's syndrome",
+    "C": "Addison’s disease",
+    "D": "Cushing’s syndrome",
     "E": "Pheochromocytoma"
    },
    "answer": "C",
@@ -384,13 +384,13 @@
   },
   "75.1/86": {
    "box": 15,
-   "stem": "เด็กชายมี xanthelasma และ Achilles tendon xanthoma พี่ชายเป็นเหมือนกัน พ่อ MI อายุ 45 พบ LDL receptor mutation นอกจาก cholesterol สูงจะพบ lab ใด",
+   "stem": "Boy with xanthelasma and xanthoma at Achilles tendon. His brother has the same lesion. His father has MI from ACA occlusion at 45 years old. His chromosome study shows LDL receptor mutation. Beside from high cholesterol, which lab result will be found in this patient?",
    "options": {
     "A": "High LDL",
     "B": "High HDL",
     "C": "High VLDL",
-    "D": "High triglyceride",
-    "E": "Very high TG แต่ HDL ต่ำ"
+    "D": "High triglycerides",
+    "E": "Very high triglycerides but low HDL"
    },
    "answer": "A",
    "why": "Familial hypercholesterolemia (type IIa): LDL receptor บกพร่อง → LDL สูงมาก + tendon xanthoma\n✓ A: High LDL\n✗ B: HDL ไม่ได้สูง\n✗ C: VLDL มักปกติ\n✗ D: TG มักปกติ\n✗ E: TG สูงมาก HDL ต่ำ = hypertriglyceridemia/metabolic syndrome",
@@ -398,12 +398,12 @@
   },
   "75.1/94": {
    "box": 17,
-   "stem": "ได้ tetanus toxoid เข็มที่ 3 แล้วเกิดผื่นแดงบวมที่ฉีดภายใน 8 ชั่วโมง เป็น hypersensitivity ชนิดใด",
+   "stem": "ได้ tetanus toxoid เข็มที่ 3 เกิดrash ใน 8 hr เป็น hypersenitivity type ไหน?",
    "options": {
-    "A": "Type I",
-    "B": "Type II",
-    "C": "Type III",
-    "D": "Type IV",
+    "A": "Hypersen type 1",
+    "B": "hypersen type 2",
+    "C": "hypersen type 3",
+    "D": "hypersen type 4",
     "E": "Innate hypersensitivity"
    },
    "answer": "C",
@@ -412,12 +412,12 @@
   },
   "75.1/96": {
    "box": 17,
-   "stem": "ทารกเกิดผื่นแดงอุ่นหลังได้ tetanus toxoid เข็มที่ 3 หายเองโดยไม่ต้องรักษา กลไกคืออะไร",
+   "stem": "A baby develops warm erythematous rash 8 weeks after receiving third dose of tetanus toxoid. The rash resolves without any treatment. What is the mechanism of immune response?",
    "options": {
-    "A": "Type I",
-    "B": "Type II",
-    "C": "Type III",
-    "D": "Type IV",
+    "A": "Type 1 hypersensitivity",
+    "B": "Type 2 hypersensitivity",
+    "C": "Type 3 hypersensitivity",
+    "D": "Type 4 hypersensitivity",
     "E": "Innate hypersensitivity"
    },
    "answer": "C",
@@ -427,13 +427,13 @@
   },
   "75.1/97": {
    "box": 15,
-   "stem": "ชาย 21 ปี xanthelasma + Achilles tendon xanthoma พี่ชายเป็นเหมือนกัน พ่อ MI พบ LDL receptor mutation lab ใดน่าพบ",
+   "stem": "A 21-year-old man has multiple xanthelasma and tendon xanthelasma at Achilles tendon. His brother has the same lesion. His father has myocardial infarction … . His genetic study show LDL receptor mutation, high cholesterol. Which laboratory result can be observed in this patient?",
    "options": {
     "A": "High LDL",
     "B": "High VLDL",
     "C": "High HDL",
-    "D": "High triglyceride",
-    "E": "High TG แต่ HDL ต่ำ"
+    "D": "high triglyceride",
+    "E": "High triglyceride but low HDL"
    },
    "answer": "A",
    "why": "LDL receptor mutation = familial hypercholesterolemia (IIa) → LDL สูงมาก → tendon xanthoma, xanthelasma, premature CAD\n✓ A: High LDL\n✗ B: VLDL ไม่ได้เพิ่มเป็นหลัก\n✗ C: HDL ไม่สูง\n✗ D: TG ไม่ได้เพิ่มเป็นหลัก\n✗ E: TG สูง HDL ต่ำ = metabolic syndrome",
@@ -441,7 +441,7 @@
   },
   "75.1/98": {
    "box": 26,
-   "stem": "ทารกอายุ 1 สัปดาห์มีตุ่มน้ำหลายตุ่มบนฐานแดง ส่งตรวจใดเหมาะสม",
+   "stem": "A 1-week-old girl has multiple vesicles on erythematous base. Which of the following is the most appropriate laboratory investigation?",
    "options": {
     "A": "VZV IgM",
     "B": "CMV PCR",
@@ -455,12 +455,12 @@
   },
   "75.1/101": {
    "box": 26,
-   "stem": "ให้รูปรอยโรคผิวหนัง ถามลักษณะทางจุลพยาธิ",
+   "stem": "What is the histological finding of this lesion?",
    "options": {
-    "A": "Koilocytosis",
-    "B": "Squamous cell hyperplasia",
+    "A": "koilocytosis",
+    "B": "squamous cell hyperplasia",
     "C": "Multinucleated giant cell",
-    "D": "Elementary body (molluscum body)"
+    "D": "Elementary body"
    },
    "answer": "A",
    "why": "ต้องตัดสินจากรูป\n✓ A: หูด (HPV) → koilocyte: keratinocyte มี halo รอบนิวเคลียสเหี่ยว\n✗ B: Squamous hyperplasia ไม่จำเพาะ\n✗ C: Multinucleated giant cell (Tzanck) = herpes\n✗ D: Molluscum body = molluscum contagiosum",
@@ -470,7 +470,7 @@
   },
   "75.2/5": {
    "box": 8,
-   "stem": "ตัวอย่างใดเหมาะสำหรับวิเคราะห์ DNA",
+   "stem": "Which specimen should be used for DNA analysis?",
    "options": {
     "A": "Hair bulb",
     "B": "Hair shaft",
@@ -484,9 +484,9 @@
   },
   "75.2/11": {
    "box": 29,
-   "stem": "เด็กมี PDA และ cataract ติดเชื้ออะไรแต่กำเนิด",
+   "stem": "ให้อาการ patent ductus arteriosus, cataract บลาๆๆ ติดเชื้ออะไร",
    "options": {
-    "A": "Congenital rubella",
+    "A": "Congenital rubella infection",
     "B": "Toxoplasma gondii"
    },
    "answer": "A",
@@ -495,7 +495,7 @@
   },
   "75.2/18": {
    "box": 26,
-   "stem": "เด็กมีตุ่มน้ำเป็นกลุ่มบนฐานแดงที่ท้องส่วนบน ส่งตรวจอะไร",
+   "stem": "Children with group of vesicles and erythematous base on upper abdominal ตรวจไร",
    "options": {
     "A": "VZV IgM",
     "B": "CMV",
@@ -508,9 +508,9 @@
   },
   "75.2/23": {
    "box": 24,
-   "stem": "รูปแผลริมแข็งที่องคชาต สงสัย syphilis ตรวจอะไร",
+   "stem": "รูปแผลริมแข็ง @penis suspected Syphilis infection ตรวจอะไร",
    "options": {
-    "A": "Dark-field microscopy",
+    "A": "Dark field",
     "B": "VDRL",
     "C": "FTA-ABS",
     "D": "TPHA",
@@ -523,7 +523,7 @@
   },
   "75.2/34": {
    "box": 30,
-   "stem": "ชาย 40 ปีมีก้อนหลังคอไม่ติด dermis ตัดออก 2 ซม. ขอบชัด หน้าตัดสีเหลือง มาจากเซลล์ใด",
+   "stem": "40-year-old male presented with mass at the back of the neck, which doesn’t attach to dermis. Excised specimen was 2 cm well-circumcised mass with yellow cut surfaced. What does the mass originate from?",
    "options": {
     "A": "Adipocyte",
     "B": "Endothelial cell",
@@ -537,11 +537,11 @@
   },
   "75.2/40": {
    "box": 27,
-   "stem": "วิธีเก็บและส่งตัวอย่างเล็บ (ตรวจเชื้อรา) ที่ถูกต้อง",
+   "stem": "Which is the proper way to collect and preserve nail samples?",
    "options": {
-    "A": "Sterile container อุณหภูมิห้อง",
-    "B": "Sterile container ใส่ saline อุณหภูมิห้อง",
-    "C": "Sterile container 4°C"
+    "A": "Sterile container at room temp",
+    "B": "Sterile container with saline at room temperature",
+    "C": "Sterile container at 4 oC"
    },
    "answer": "A",
    "why": "เล็บ/ขุย/ผม สำหรับเชื้อรา: ภาชนะแห้งสะอาด อุณหภูมิห้อง\n✓ A: Sterile container อุณหภูมิห้อง\n✗ B: Saline ทำให้แบคทีเรียโตแทรกเชื้อรา\n✗ C: แช่เย็นทำให้เชื้อราบางชนิดตาย",
@@ -549,12 +549,12 @@
   },
   "75.2/43": {
    "box": 34,
-   "stem": "หญิง 50 ปีน้ำตาไหลมาก วินิจฉัย distal nasolacrimal duct obstruction รักษาแล้วกลับเป็นซ้ำ ควรตรวจบริเวณใด",
+   "stem": "50yo woman went to another hospital with excessive tear and was diagnosed with distal nasolacrimal duct obstruction. However, after treatment, the symptom resurged so she decided to come to your hospital instead. Which area should you inspect for pathology?",
    "options": {
     "A": "Nasopharynx",
     "B": "Middle nasal meatus",
     "C": "Inferior nasal meatus",
-    "D": "Superior nasal meatus",
+    "D": "Superior nail meatus",
     "E": "Sphenoethmoidal recess"
    },
    "answer": "C",
@@ -563,7 +563,7 @@
   },
   "75.2/45": {
    "box": 30,
-   "stem": "พยาธิสภาพที่เป็นลักษณะเฉพาะของ Bowen's disease คือ",
+   "stem": "Which pathology is characteristic of Bowen’s disease?",
    "options": {
     "A": "Dysplasia",
     "B": "Hyperplasia",
@@ -577,7 +577,7 @@
   },
   "75.2/50": {
    "box": 27,
-   "stem": "Tinea unguium รักษาด้วย squalene epoxidase inhibitor คือยาใด",
+   "stem": "Tinea ungium รักษาด้วย squalene epoxidase inhibitors คือยาอะไร",
    "options": {
     "A": "Nystatin",
     "B": "Terbinafine",
@@ -591,13 +591,13 @@
   },
   "75.2/51": {
    "box": 29,
-   "stem": "หญิง 20 ปีไข้สูง ปวดข้อ ผื่นที่ขา tourniquet test บวก แต่ dengue serology ลบ ส่งตรวจอะไรต่อ",
+   "stem": "20yo woman with recent history of high fever, present with arthralgia and undifferentiated rash on both legs. Tourniquets test is positive. Dengue serology is negative. Which is the most appropriate laboratory investigation?",
    "options": {
     "A": "Brain MRI",
     "B": "CSF profile",
     "C": "Anti-JE IgM",
     "D": "CSF RT-PCR for dengue",
-    "E": "Mosquito-borne virus multiplex RT-PCR"
+    "E": "Mosquitoes borne virus (multiplex RT-PCR)"
    },
    "answer": "E",
    "why": "ไข้ ผื่น ปวดข้อเด่น tourniquet บวก แต่ dengue ลบ → นึกถึง arbovirus อื่น (chikungunya, Zika)\n✗ A: ไม่มีอาการทางสมอง ไม่ต้อง MRI\n✗ B: ไม่มีอาการทางสมอง ไม่ต้องตรวจ CSF\n✗ C: Anti-JE IgM ใช้กับ encephalitis\n✗ D: ไม่มีอาการทางสมอง และ dengue ลบแล้ว\n✓ E: Mosquito-borne virus multiplex RT-PCR",
@@ -605,13 +605,13 @@
   },
   "75.2/56": {
    "box": 27,
-   "stem": "การเก็บรักษาตัวอย่างส่งตรวจเชื้อรา (fungal specimen) ที่เหมาะสม",
+   "stem": "fungal specimen",
    "options": {
-    "A": "Sterile container −4°C",
-    "B": "Sterile container อุณหภูมิห้อง",
-    "C": "Sterile normal saline 4°C",
-    "D": "Sterile normal saline −20°C",
-    "E": "Sterile normal saline อุณหภูมิห้อง"
+    "A": "sterile container, -4 oC",
+    "B": "sterile container, room temp",
+    "C": "sterile normal saline container / 4 C",
+    "D": "sterile normal saline container / -20 C",
+    "E": "sterile normal saline container / room temp"
    },
    "answer": "B",
    "why": "ผิว/เล็บ/ผม สำหรับเชื้อรา: ภาชนะแห้งสะอาด อุณหภูมิห้อง\n✗ A: แช่เย็น/แช่แข็งทำให้ dermatophyte บางชนิดตาย\n✓ B: Sterile container อุณหภูมิห้อง\n✗ C: Saline ทำให้แบคทีเรียโตแซง + แช่เย็น\n✗ D: Saline + แช่แข็ง\n✗ E: Saline ทำให้แบคทีเรียโตแซง",
@@ -619,7 +619,7 @@
   },
   "75.2/58": {
    "box": 27,
-   "stem": "ชาย 50 ปี tinea unguium เริ่มยารับประทานที่ยับยั้ง squalene epoxidase คือยาใด",
+   "stem": "50yo man with tinea unguium start treatment with oral antifungal drug that inhibit squalene epoxidase. What is the drug?",
    "options": {
     "A": "Nystatin",
     "B": "Terbinafine",
@@ -633,7 +633,7 @@
   },
   "75.2/78": {
    "box": 9,
-   "stem": "มีการอักเสบที่ nail matrix โครงสร้างใดทำหน้าที่ปกป้อง nail matrix",
+   "stem": "อธิบายว่ามี inflam ที่ nail matrix ถามอะไรที่ protect nail matrix?",
    "options": {
     "A": "Eponychium",
     "B": "Hyponychium",
@@ -647,13 +647,13 @@
   },
   "75.2/80": {
    "box": 29,
-   "stem": "ชาย 20 ปี ไข้ ปวดข้อ ผื่นที่ขา tourniquet บวก ตรวจ dengue ลบ ส่งตรวจใดเหมาะสม",
+   "stem": "A 20-year-old man presents with fever, arthralgia, rash…ตามขา tourniquet test positive. ตรวจ dengue negative. What is the most appropriate investigation.",
    "options": {
     "A": "MRI brain",
     "B": "CSF profile",
     "C": "Anti-JE IgM",
     "D": "CSF RT-PCR for dengue",
-    "E": "Mosquito-borne virus multiplex RT-PCR"
+    "E": "Mosquito-borne virus (multiplex RT-PCR)"
    },
    "answer": "E",
    "why": "Dengue-like แต่ dengue ลบ + ปวดข้อเด่น → chikungunya/Zika\n✗ A: ไม่มีอาการทางประสาท ไม่ต้อง MRI\n✗ B: ไม่มีอาการทางประสาท ไม่ต้องตรวจ CSF\n✗ C: Anti-JE IgM ใช้กับ encephalitis\n✗ D: ไม่มีอาการทางประสาท\n✓ E: Mosquito-borne virus multiplex RT-PCR",
@@ -661,7 +661,7 @@
   },
   "75.2/97": {
    "box": 1,
-   "stem": "ทารก 1 สัปดาห์ epidermolytic hyperkeratosis จาก mutation ของ keratin 1 และ 10 เกี่ยวกับเซลล์ชั้นใด",
+   "stem": "A 1 week newborn is diagnosed w/ Epidermolytic hyperkeratosis caused by the mutation of keratin -1 and 10. Which of the following epidermal cell types is involve in this condition?",
    "options": {
     "A": "Basal cell",
     "B": "Spinous cell",
@@ -675,7 +675,7 @@
   },
   "75.2/100": {
    "box": 30,
-   "stem": "ชาย 56 ปีมี papule ไม่มีอาการที่หน้ามา 4 ปี ลักษณะ stuck-on ชิ้นเนื้อพบ pseudohorn cyst",
+   "stem": "ผู้ชาย 56 ปี มี asymptomatic papule ที่หน้ามาสี่ปี มีลักษณะ stuck-on, ดูชิ้นเนื้อมี pseudohorn cyst",
    "options": {
     "A": "Sebaceous gland hyperplasia",
     "B": "Seborrheic keratosis",
@@ -689,13 +689,13 @@
   },
   "75.2/103": {
    "box": 29,
-   "stem": "หญิงมีไข้ ปวดข้อ ผื่นที่ขาทั้งสองข้าง tourniquet บวก dengue serology ลบ ส่งตรวจอะไรต่อ",
+   "stem": "Female มี fever presented with arthralgia and undifferentiated rash at both legs. Tourniquet test positive. Dengue serology negative. ถาม Further investigation ?",
    "options": {
     "A": "MRI brain",
     "B": "CSF profile",
     "C": "Anti-JE IgM",
-    "D": "CSF dengue RT-PCR",
-    "E": "Arthropod-borne virus multiplex RT-PCR"
+    "D": "CSF dengue RT PCR",
+    "E": "Arthropod-borne (multiplex RT-PCR)"
    },
    "answer": "E",
    "why": "ไข้ ผื่น ปวดข้อ dengue ลบ → หา arbovirus ตัวอื่น (chikungunya, Zika)\n✗ A: ไม่มีอาการสมองอักเสบ ไม่ต้อง MRI\n✗ B: ไม่มีอาการสมองอักเสบ ไม่ต้องตรวจ CSF\n✗ C: Anti-JE IgM ใช้กับ encephalitis\n✗ D: ไม่มีอาการสมองอักเสบ\n✓ E: Arthropod-borne virus multiplex RT-PCR",
@@ -703,7 +703,7 @@
   },
   "75.2/110": {
    "box": 19,
-   "stem": "ให้รูปผื่นผิวหนัง ถามว่าเป็นโรคอะไร",
+   "stem": "เป็นโรคอะไร",
    "options": {
     "A": "Erythema multiforme",
     "B": "Urticaria",
@@ -720,13 +720,13 @@
   },
   "75.2/117": {
    "box": 30,
-   "stem": "ก้อนที่หลัง 2 ซม. มี capsule ชัด หน้าตัดสีเหลือง มาจากเซลล์ใด",
+   "stem": "ก้อนที่หลัง 2cm well encapsulted mass yellow cut surface originจากcellอะไร",
    "options": {
-    "A": "Fibroblast",
-    "B": "Adipocyte",
-    "C": "Endothelial cell",
-    "D": "Skeletal muscle cell",
-    "E": "Smooth muscle cell"
+    "A": "fibroblast",
+    "B": "adipocyte",
+    "C": "endothelial",
+    "D": "skeletal muscle cell",
+    "E": "smooth muscle cell"
    },
    "answer": "B",
    "why": "Lipoma: capsule บาง หน้าตัดเหลืองมัน เนื้องอก soft tissue ที่พบบ่อยสุดในผู้ใหญ่\n✗ A: Fibroblast → หน้าตัดขาว\n✓ B: Adipocyte\n✗ C: Endothelial → สีแดง/ม่วง\n✗ D: Skeletal muscle → ขาวอมเทา\n✗ E: Smooth muscle → ขาวอมเทาเป็นวง ๆ",
@@ -734,12 +734,12 @@
   },
   "75.2/122": {
    "box": 27,
-   "stem": "ผู้ป่วย cryptococcal meningitis หลังรักษาได้รับยา prophylaxis เป้าหมายของยาคือ",
+   "stem": "ผู้ป่วยชายเป็น severe cryptococcal meningitis หลังจากรักษาแล้วได้รับ prophylaxis ถาม target ของยา",
    "options": {
-    "A": "Protease",
-    "B": "Ergosterol",
-    "C": "Squalene synthase",
-    "D": "Lanosterol 14α-demethylase"
+    "A": "protease",
+    "B": "ergosterol",
+    "C": "squalene synthase",
+    "D": "lanosterol 14-alpha demethylase"
    },
    "answer": "D",
    "why": "Secondary prophylaxis ของ cryptococcal meningitis = fluconazole\n✗ A: Protease ไม่ใช่เป้าของยาต้านเชื้อรา\n✗ B: Ergosterol เป็นเป้าของ amphotericin B (ช่วง induction)\n✗ C: Terbinafine ยับยั้ง squalene epoxidase ไม่ใช่ synthase\n✓ D: Lanosterol 14α-demethylase (CYP51)",
@@ -747,10 +747,10 @@
   },
   "75.2/123": {
    "box": 27,
-   "stem": "ยาใดออกฤทธิ์ยับยั้ง squalene epoxidase",
+   "stem": "which drug acts by inhibiting squalene epoxidase",
    "options": {
-    "A": "Nystatin",
-    "B": "Terbinafine",
+    "A": "nystatin",
+    "B": "terbinafine",
     "C": "Itraconazole",
     "D": "Ketoconazole"
    },
@@ -761,12 +761,12 @@
   },
   "75.2/125": {
    "box": 7,
-   "stem": "ข้อใดถูกต้องเกี่ยวกับ eccrine sweat gland",
+   "stem": "Which statement is true about eccocrine sweat gland",
    "options": {
-    "A": "ตำแหน่งแรกที่เหงื่อออกคือฝ่ามือฝ่าเท้า",
-    "B": "ตำแหน่งสุดท้ายที่เหงื่อออกคือหน้าผากและหนังศีรษะ",
-    "C": "ควบคุมการหลั่งน้ำ",
-    "D": "ควบคุมการขับ electrolyte"
+    "A": "The first site of sweating at palm and sole",
+    "B": "The last site of sweating at forehead and scalp",
+    "C": "Regulation of water secretion",
+    "D": "Regulation of electrolyte secretion"
    },
    "answer": "D",
    "why": "Eccrine: secretory coil หลั่ง isotonic → duct ดูด Na⁺/Cl⁻ กลับ (aldosterone) → เหงื่อ hypotonic\n✗ A: ฝ่ามือฝ่าเท้าเป็นเหงื่อจากอารมณ์ เหงื่อระบายความร้อนเริ่มที่หน้าผาก/ลำตัว\n✗ B: หน้าผากเป็นจุดแรก ไม่ใช่จุดสุดท้าย\n✗ C: ไม่ใช่คำตอบที่ดีที่สุด หน้าที่เด่นคือควบคุม electrolyte\n✓ D: ควบคุมการขับ electrolyte",
@@ -775,7 +775,7 @@
   },
   "75.2/129": {
    "box": 27,
-   "stem": "ยารักษา tinea unguium ที่เป็น squalene epoxidase inhibitor คือ",
+   "stem": "ยารักษา tinea unguium (nail) มี mechanism คือ squalene epoxidase inhibitor ยานั้นคือยาอะไร",
    "options": {
     "A": "Nystatin",
     "B": "Terbinafine"
@@ -786,7 +786,7 @@
   },
   "75.2/133": {
    "box": 30,
-   "stem": "พยาธิสภาพของ Bowen disease คืออะไร",
+   "stem": "Bowen disease พาโถเป็นอะไร",
    "options": {
     "A": "Dysplasia",
     "B": "Metaplasia",
@@ -799,7 +799,7 @@
   },
   "76/16": {
    "box": 27,
-   "stem": "ทารกมีผื่นแดงบริเวณฝีเย็บและก้น ฐานแดงและมี satellite lesion ยาที่เหมาะสมที่สุดคืออะไร",
+   "stem": "A mother visits you with her baby. She complains that her baby has rashes on her perineum and buttocks. The rashes have erythematous bases and satellite lesions. What is the most appropriate medication for the baby?",
    "options": {
     "A": "Amoxicillin",
     "B": "Topical antifungal",
@@ -813,7 +813,7 @@
   },
   "76/25": {
    "box": 20,
-   "stem": "นักกีฬาชายสงสัยใช้ doping ข้อใด ไม่ใช่ ผลของการใช้ anabolic steroid ในทางที่ผิด",
+   "stem": "A male athlete is suspected of doping. Which of the following is not a symptom of anabolic steroid abuse?",
    "options": {
     "A": "Increased libido",
     "B": "Increased sperm count",
@@ -827,7 +827,7 @@
   },
   "76/26": {
    "box": 34,
-   "stem": "autacoid ชนิดใดใช้ลดความดันลูกตาในต้อหิน (glaucoma)",
+   "stem": "Which autacoid reduces glaucoma?",
    "options": {
     "A": "Prostacyclin",
     "B": "Serotonin",
@@ -841,7 +841,7 @@
   },
   "76/32": {
    "box": 23,
-   "stem": "ยาฉีดตัวเลือกแรก (drug of choice) สำหรับการติดเชื้อ MSSA คืออะไร",
+   "stem": "What is the parenteral drug of choice for MSSA?",
    "options": {
     "A": "Cloxacillin",
     "B": "Ampicillin",
@@ -855,7 +855,7 @@
   },
   "76/38": {
    "box": 23,
-   "stem": "ข้อใดเป็น virulence factor ของ Streptococcus pyogenes",
+   "stem": "Which of the following is a virulence factor of Streptococcus pyogenes?",
    "options": {
     "A": "Protein A",
     "B": "Pyrogenic exotoxin",
@@ -870,7 +870,7 @@
   },
   "76/51": {
    "box": 21,
-   "stem": "ยาทารูปแบบใดล้างออกจากผิวหนังหรือเสื้อผ้าได้ยากที่สุด",
+   "stem": "Which drug form is hardest to clean off skin or clothes?",
    "options": {
     "A": "Ointment",
     "B": "Paste",
@@ -885,7 +885,7 @@
   },
   "76/57": {
    "box": 22,
-   "stem": "พยาธิกำเนิดของ psoriasis คือข้อใด",
+   "stem": "What is the pathogenesis of psoriasis?",
    "options": {
     "A": "Th2 cytokine inflammation",
     "B": "Hyperplasia of epidermis",
@@ -900,7 +900,7 @@
   },
   "76/59": {
    "box": 26,
-   "stem": "หลังรักษา herpes zoster แล้ว ผู้ป่วยบางรายอาจยังมีภาวะใดหลงเหลืออยู่",
+   "stem": "After treating herpes zoster, some patients may still have…",
    "options": {
     "A": "Postherpetic neuralgia",
     "B": "Myasthenia gravis",
@@ -914,7 +914,7 @@
   },
   "76/67": {
    "box": 34,
-   "stem": "ผู้ป่วยมีการอุดกั้นของ inferior nasal meatus โครงสร้างใดได้รับผลกระทบ",
+   "stem": "A patient has inferior nasal meatus obstruction. Which of the following structures are affected?",
    "options": {
     "A": "Maxillary sinus",
     "B": "Frontonasal duct",
@@ -929,7 +929,7 @@
   },
   "76/79": {
    "box": 25,
-   "stem": "ผู้ป่วยมีรอยโรคผิวหนังชา หลังเดินทางไปเชียงราย ตรวจพบ AFB บวก เชื้อน่าจะเป็นอะไร",
+   "stem": "A patient has hyposensory skin lesions after traveling to Chiang Rai. Lab investigation shows AFB positive. What is the most likely causative agent?",
    "options": {
     "A": "Mycobacterium leprae",
     "B": "Nocardia brasiliensis",
@@ -943,7 +943,7 @@
   },
   "76/85": {
    "box": 24,
-   "stem": "ชายมีแผลไม่เจ็บที่ glans penis แพทย์ควรตรวจอะไรเพื่อตรวจหาตัวเชื้อโดยตรง",
+   "stem": "A man complains about a painless ulcer on glans penis. What should the physician do to directly detect the pathogenic organism?",
    "options": {
     "A": "VDRL",
     "B": "RPR",
@@ -957,9 +957,9 @@
   },
   "76/89": {
    "box": 28,
-   "stem": "ให้ภาพรอยโรค/ตัวเชื้อ ถามว่าเชื้อก่อโรคของผู้ป่วยคืออะไร",
+   "stem": "What is the causative pathogen of this patient’s condition?",
    "options": {
-    "A": "Sarcoptes scabiei",
+    "A": "Sarcoptes Scabiei",
     "B": "Pthirus pubis",
     "C": "Cimex antennatus",
     "D": "Demodex folliculorum",
@@ -973,7 +973,7 @@
   },
   "76/94": {
    "box": 21,
-   "stem": "ผลใดเกิดจากภาวะผิวหนังฝ่อ (skin atrophy) จาก steroid",
+   "stem": "Which of the following is an effect from steroid-induced skin atrophy?",
    "options": {
     "A": "Telangiectasia",
     "B": "Acne",
@@ -988,7 +988,7 @@
   },
   "76/109": {
    "box": 15,
-   "stem": "หญิงมีผิวคล้ำ เบื่ออาหาร น้ำหนักลด การวินิจฉัยที่น่าจะเป็นที่สุดคืออะไร",
+   "stem": "A woman has hyperpigmented skin, loss of appetite, and weight loss. What is the most likely diagnosis?",
    "options": {
     "A": "Cushing syndrome",
     "B": "Crohn’s disease",
@@ -1002,7 +1002,7 @@
   },
   "76/124": {
    "box": 13,
-   "stem": "ทารกเป็น osteogenesis imperfecta และเสียชีวิต พ่อแม่มีโครโมโซมปกติ ควรตรวจอะไรต่อ",
+   "stem": "A baby with osteogenesis imperfecta has died. The baby’s father and mother have normal chromosomes. Which of the following should be evaluated?",
    "options": {
     "A": "The father's WBC",
     "B": "The father's sperm",
@@ -1016,7 +1016,7 @@
   },
   "76/145": {
    "box": 18,
-   "stem": "หญิงใช้ครีมทาหน้าใหม่ วันต่อมามีตุ่มแดง ตุ่มน้ำใส และสะเก็ด การวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A female patient uses a new facial cream. One day later, she develops red papules, fluid-filled vesicles, and crustings. What is the most possible diagnosis?",
    "options": {
     "A": "Erythema migrans",
     "B": "Impetigo",
@@ -1030,7 +1030,7 @@
   },
   "76/154": {
    "box": 27,
-   "stem": "ผู้ป่วยมีผื่นคัน กลางจาง ขอบแดงมีขุย ขูดผื่นทำ KOH จะพบอะไร",
+   "stem": "A patient has centrally hypopigmented itchy lesions with erythematous border and crust on the surface. The lesions are scraped and tested by KOH preparation. What would be found?",
    "options": {
     "A": "Pseudohyphae and budding yeast",
     "B": "Short hyphae with budding yeast",
@@ -1044,13 +1044,13 @@
   },
   "76/157": {
    "box": 18,
-   "stem": "ผู้ป่วยเกิดภาวะภูมิไวเกินหลังใส่นาฬิกาที่มีนิกเกิล เป็น hypersensitivity ชนิดใด",
+   "stem": "A patient develops hypersensitivity after wearing a nickel watch. Which type of hypersensitivity is it?",
    "options": {
     "A": "Immune complex hypersensitivity",
     "B": "Cell-mediated hypersensitivity",
     "C": "IgE-mediated hypersensitivity",
     "D": "Cytotoxic hypersensitivity",
-    "E": "ตัวเลือกไม่ชัด (เเพ้เธอ)"
+    "E": "เเพ้เธอ"
    },
    "answer": "B",
    "why": "นิกเกิลเป็น hapten → Langerhans cell เสนอ T cell → สัมผัสซ้ำเกิด allergic contact dermatitis 48–72 ชม.\n✗ A: Immune complex = type III\n✓ B: Cell-mediated (type IV, delayed)\n✗ C: IgE-mediated = type I เกิดในนาที\n✗ D: Cytotoxic = type II\n✗ E: ตัวเลือกไม่ชัดในไฟล์",
@@ -1058,7 +1058,7 @@
   },
   "76/165": {
    "box": 16,
-   "stem": "หญิงมีข้ออักเสบ malar rash และ discoid rash ตรวจคัดกรองที่เหมาะสมที่สุดคืออะไร",
+   "stem": "A woman has arthritis, malar rash, and discoid rash. Which of the following is the most appropriate screening?",
    "options": {
     "A": "Anti-Sm",
     "B": "Anti-dsDNA",
@@ -1072,7 +1072,7 @@
   },
   "76/166": {
    "box": 26,
-   "stem": "รูปออกฤทธิ์ (active form) ของ valacyclovir ในเซลล์ที่ติด herpes คืออะไร",
+   "stem": "What is the active form of valacyclovir in herpes infected cells?",
    "options": {
     "A": "Acyclovir triphosphate",
     "B": "Acyclovir",
@@ -1086,7 +1086,7 @@
   },
   "76/169": {
    "box": 17,
-   "stem": "ให้ภาพรอยโรคผิวหนัง ถามว่าสาเหตุของภาวะนี้คืออะไร",
+   "stem": "What is the cause of this condition?",
    "options": {
     "A": "Vasoconstriction",
     "B": "Thrombosis",
@@ -1100,7 +1100,7 @@
   },
   "76/173": {
    "box": 26,
-   "stem": "เด็กมีรอยโรคที่ริมฝีปากล่าง ถ้าขูดที่ก้นแผลไปตรวจจะพบอะไร",
+   "stem": "A child presents with a lesion on his lower lip. If the lesion is scrapped at its bottom to be tested, what will be seen?",
    "options": {
     "A": "Multinucleated giant cell",
     "B": "Intracytoplasmic inclusion",
@@ -1112,7 +1112,7 @@
   },
   "76/176": {
    "box": 7,
-   "stem": "การออกกำลังกายและไข้ทำให้อุณหภูมิกายสูงทั้งคู่ ข้อใดเป็นลักษณะของไข้แต่ไม่ใช่ของการออกกำลังกาย",
+   "stem": "Exercise and fever are both associated with high body temperatures. Which of the following is a characteristic of fever but not of exercise?",
    "options": {
     "A": "Increased setpoint",
     "B": "Sweating",
@@ -1124,7 +1124,7 @@
   },
   "76/211": {
    "box": 27,
-   "stem": "ผู้ป่วยมีผื่นวงแหวนแดง กลางจาง หลังไปตั้งแคมป์ การวินิจฉัยที่น่าจะเป็นที่สุด",
+   "stem": "A patient has erythematous annular lesion, central clearing after camping. What is the most likely diagnosis?",
    "options": {
     "A": "Annular psoriasis",
     "B": "Dermatophyte infection"
@@ -1136,7 +1136,7 @@
   },
   "76/216": {
    "box": 17,
-   "stem": "เด็กเคยเป็นลำไส้กลืนกัน (intussusception) ได้รับการรักษาแล้ว ต่อมามีจุดม่วงที่ผิวหนังและปัสสาวะเป็นเลือด การวินิจฉัยคืออะไร",
+   "stem": "Intussusception ได้รับการรักษาต่อมามี purplish spot แล้วก็ฉี่มีเลือดปน",
    "options": {
     "A": "Henoch-Schönlein purpura",
     "B": "Crohn’s disease ระยะเริ่มต้น",
@@ -1148,7 +1148,7 @@
   },
   "76/226": {
    "box": 29,
-   "stem": "ผู้ป่วยไข้เลือดออก (dengue) ในวันที่ 2 มีอาการรุนแรง เกิดจากกลไกใด",
+   "stem": "Dengue fever in 2 days, severe symptoms from which causes?",
    "options": {
     "A": "Delayed specific IgM production",
     "B": "Specific T cell activation",
@@ -1161,7 +1161,7 @@
   },
   "77/8": {
    "box": 13,
-   "stem": "เด็กหญิง 10 ปี ตกจักรยานแล้วกระดูกหัก มีประวัติกระดูกยาวหักซ้ำ (มีรูปตรวจร่างกาย) collagen ชนิดใดผิดปกติ",
+   "stem": "A 10-year-old girl fell off a bike, bone fracture. PE: shown in figure. Hx of long bone fractures. What type of collagen is defective in the patient?",
    "options": {
     "A": "Type I",
     "B": "Type II",
@@ -1176,7 +1176,7 @@
   },
   "77/9": {
    "box": 12,
-   "stem": "ฝีที่ผิวหนังเป็นโพรงแผล หลังรักษาจนหายจะพบผลทางพยาธิวิทยาแบบใด",
+   "stem": "Skin abscess with cavity wound. What is the pathological finding after finishing the treatment?",
    "options": {
     "A": "Resolution",
     "B": "Scarring",
@@ -1188,9 +1188,9 @@
   },
   "77/13": {
    "box": 15,
-   "stem": "มุมปากอักเสบแตก (angular stomatitis) เกิดจากการขาดวิตามินใด",
+   "stem": "Angular stomatitis ขาดวิตามินอะไร",
    "options": {
-    "A": "Riboflavin (B2)",
+    "A": "Riboflavin",
     "B": "Thiamine (B1)",
     "C": "Vitamin C",
     "D": "Vitamin A"
@@ -1203,12 +1203,12 @@
   },
   "77/27": {
    "box": 16,
-   "stem": "ผู้ป่วยมี malar rash ระดับ complement จะเป็นอย่างไร",
+   "stem": "Malar rash",
    "options": {
-    "A": "Low C3 low C4 low CH50",
-    "B": "Low C3 low C4 high CH50",
-    "C": "Low C3 high C4 high CH50",
-    "D": "High C3 low C4 low CH50"
+    "A": "Low C3 low C4 low CD 50",
+    "B": "Low C3 low C4 high CD 50",
+    "C": "Low C3 high C4 high CD 50",
+    "D": "High C3 low C4 low CD 50"
    },
    "answer": "A",
    "why": "Malar rash = SLE → immune complex กระตุ้น classical pathway → complement ถูกใช้จนต่ำ\n✓ A: C3 ต่ำ C4 ต่ำ CH50 ต่ำ\n✗ B: CH50 สูงขัดกับการใช้ complement หมด\n✗ C: C4 + CH50 สูง ขัดกับการกระตุ้น classical pathway\n✗ D: C3 สูงร่วม C4 ต่ำ ไม่เข้ากับ classical pathway",
@@ -1216,7 +1216,7 @@
   },
   "77/30": {
    "box": 29,
-   "stem": "เด็ก 5 ขวบมีแผลตุ่มน้ำเจ็บที่ลิ้น เหงือก กระพุ้งแก้ม และผื่นที่ฝ่ามือฝ่าเท้า เชื้อน่าจะเป็นอะไร",
+   "stem": "เด็ก 5 ขวบ Painful, blister-like lesions on the tongue, gums and inside of the cheeks. A rash on the palms, soles. What is likely pathogen",
    "options": {
     "A": "Mpox",
     "B": "Coxsackie A",
@@ -1230,9 +1230,9 @@
   },
   "77/45": {
    "box": 19,
-   "stem": "ผู้ป่วย NSCLC ได้ erlotinib ผลข้างเคียงที่พบบ่อยคืออะไร",
+   "stem": "Erlotinib ใช้รักษาคนไข้ NSCLC ถาม common side effect",
    "options": {
-    "A": "Acne-like rash",
+    "A": "Acne-like Rash",
     "B": "Cardiotoxic",
     "C": "Peripheral neuropathy",
     "D": "Eye irritation"
@@ -1243,7 +1243,7 @@
   },
   "77/103": {
    "box": 30,
-   "stem": "ให้ภาพรอยโรคผิวหนัง ถามว่าปัจจัยเสี่ยงคืออะไร",
+   "stem": "What is the risk factor",
    "options": {
     "A": "Sun exposure",
     "B": "Arsenic",
@@ -1259,7 +1259,7 @@
   },
   "77/104": {
    "box": 3,
-   "stem": "ผู้ป่วยมีตุ่มน้ำที่เยื่อบุช่องปากและรักแร้ พยาธิพบการแยกชั้นใน stratum spinosum โครงสร้างใดถูกทำลาย",
+   "stem": "Bullae at oral mucosa, armpits, Histo เจอการฉีกแยกของ stratum spinosum ถามว่า structure ใดโดนทำลาย",
    "options": {
     "A": "Desmosome",
     "B": "Hemidesmosome",
@@ -1272,11 +1272,11 @@
   },
   "77/105": {
    "box": 17,
-   "stem": "เด็ก 10 ปีมีผื่นแดงคลำนูน (palpable purpura) ปัสสาวะเป็นเลือด ถ่ายเป็นเลือด และปวดข้อ ถามพยาธิกำเนิด",
+   "stem": "Red palpable rash, 10 yrs old, ฉี่เป็นเลือด ขี้เลือด ปวดข้อ ถาม pathogenesis",
    "options": {
     "A": "Eosinophil activation",
     "B": "IgA immune complex deposition",
-    "C": "Necrosis (ตัวเลือกไม่ครบในไฟล์)"
+    "C": "Necrosis something"
    },
    "answer": "B",
    "why": "HSP (IgA vasculitis): galactose-deficient IgA1 เป็น immune complex สะสมในหลอดเลือดเล็กของผิว ลำไส้ mesangium\n✗ A: Eosinophil activation = EGPA หรือภูมิแพ้\n✓ B: IgA immune complex deposition\n✗ C: Necrotizing แบบไม่มี immune complex (pauci-immune) = ANCA vasculitis",
@@ -1284,10 +1284,10 @@
   },
   "77/106": {
    "box": 28,
-   "stem": "เด็กมีผื่นตามภาพที่รักแร้ ฝ่ามือ รอบสะดือ คันมากตอนนอน การวินิจฉัยคืออะไร",
+   "stem": "เด็กมีผื่นแบบในภาพตามรักแร้ ฝ่ามือ รอบสะดือ เป็นมากตอนนอน ถาม Diagnosis",
    "options": {
     "A": "Pediculosis",
-    "B": "Scabiasis",
+    "B": "Scabieasis",
     "C": "Contact dermatitis",
     "D": "Mucocutaneous candida"
    },
@@ -1298,10 +1298,10 @@
   },
   "77/107": {
    "box": 19,
-   "stem": "ผู้ป่วยแพ้ยาที่กินมา มีรอยโรคหลุดลอกมากกว่า 30% ของ BSA เป็นภาวะใด",
+   "stem": "คนไข้กินยามา แล้วมีแพ้ยามี lesion involve มากกว่า 30% ของ total body surface เป็นอะไร",
    "options": {
-    "A": "Toxic epidermal necrolysis",
-    "B": "Stevens-Johnson syndrome"
+    "A": "Toxic Epidermolytic Necrosis",
+    "B": "SJS"
    },
    "answer": "A",
    "why": "SJS/TEN = cytotoxic T cell ทำให้ keratinocyte ตาย; แบ่งตาม BSA: SJS < 10%, overlap 10–30%, TEN > 30%\n✓ A: Toxic epidermal necrolysis (> 30%)\n✗ B: SJS < 10% BSA",
@@ -1309,12 +1309,12 @@
   },
   "77/108": {
    "box": 30,
-   "stem": "ตุ่มขนาด 0.3 ซม. ที่เปลือกตาด้านซ้ายข้างนอก ตัดชิ้นเนื้อตรวจ การวินิจฉัยคืออะไร",
+   "stem": "Nodule 0.3 cm at lateral left eyelid, biopsy, dx?",
    "options": {
     "A": "SCC",
     "B": "Basal cell carcinoma",
     "C": "Actinic keratosis",
-    "D": "Nevocellular nevus"
+    "D": "nevocellular nevus"
    },
    "answer": "B",
    "why": "เปลือกตา/กลางหน้าที่โดนแดด = ตำแหน่งพบบ่อยของ BCC\n✗ A: SCC มีเซลล์ squamous + keratin pearl\n✓ B: BCC: basaloid cell + peripheral palisading + retraction artifact\n✗ C: Actinic keratosis: atypia ใน epidermis ชั้นล่าง\n✗ D: Nevus: รัง melanocyte",
@@ -1324,7 +1324,7 @@
   },
   "77/109": {
    "box": 23,
-   "stem": "เด็กมีไข้ มีสะเก็ดสีเหลืองที่หน้าและแขนขา สงสัยติดเชื้อ ยาปฏิชีวนะ empirical ที่ควรให้คืออะไร",
+   "stem": "A kid with fever, yellow crust at face and extremities. Suspect infectious cause. What should be the empirical treatment",
    "options": {
     "A": "Penicillin V",
     "B": "Dicloxacillin",
@@ -1337,7 +1337,7 @@
   },
   "77/110": {
    "box": 23,
-   "stem": "แผลถลอกฟกช้ำ ต่อมามี hemorrhagic bleb สีม่วงคล้ำ กลิ่นเหม็น และ crepitus ย้อมพบ gram-positive bacilli ไม่มีสปอร์ virulence factor สำคัญที่สุดคืออะไร",
+   "stem": "มีแผลถลอก ฟกช้ำ ซักพักเกิด hemorrhagic bleb, purplish discoloration, musty odor, มี crepitus ย้อมแกรมพบ gram positive bacilli, no spore ถาม most important virulence factor related to the symptoms",
    "options": {
     "A": "Lecithinase",
     "B": "Teichoic acid",
@@ -1349,10 +1349,10 @@
   },
   "77/111": {
    "box": 27,
-   "stem": "ให้ภาพรอยโรค (ต่อจากข้อก่อนหน้า) ถามวิธีรักษา",
+   "stem": "รักษายังไง",
    "options": {
     "A": "Topical permethrin",
-    "B": "Oral griseofulvin",
+    "B": "Oral Griseofulvin",
     "C": "Topical ketoconazole",
     "D": "Oral itraconazole"
    },
@@ -1364,7 +1364,7 @@
   },
   "77/112": {
    "box": 12,
-   "stem": "หลังเจาะหู ติ่งหูบวมโตเป็นก้อน เกิดจากการตอบสนองของเซลล์ใด",
+   "stem": "เจาะหูมา ติ่งหูบวมเป่งเป็นก้อน เกิดจาก cell response อะไร",
    "options": {
     "A": "Macrophage",
     "B": "Lymphocyte",
@@ -1378,7 +1378,7 @@
   },
   "77/113": {
    "box": 7,
-   "stem": "การเกิดขนลุก (piloerection) เมื่ออากาศหนาวมีวัตถุประสงค์อะไร",
+   "stem": "Piloerection ตอนหนาว What is the purpose of this mechanism?",
    "options": {
     "A": "Heat insulation",
     "B": "Heat production from shivering",
@@ -1390,7 +1390,7 @@
   },
   "77/114": {
    "box": 26,
-   "stem": "ผู้ป่วยมีรอยโรคที่เท้าตามภาพ พยาธิพบ koilocyte เกิดจากเชื้อใด",
+   "stem": "คนไข้มีแผลที่เท้าดังรูป patho เจอ koilocyte ถามว่าเกิดจากเชื้ออะไร",
    "options": {
     "A": "HPV",
     "B": "EBV",
@@ -1404,7 +1404,7 @@
   },
   "77/206": {
    "box": 29,
-   "stem": "ทารกแรกเกิดมี chorioretinitis ตับม้ามโต periventricular calcification และ SNHL ควรส่งตรวจอะไร",
+   "stem": "Newborn present with chorioretinitis, hepatosplenomegaly, periventricular calcification and SNHL. Which test should be done?",
    "options": {
     "A": "HSV",
     "B": "CMV",
@@ -1418,9 +1418,9 @@
   },
   "77/209": {
    "box": 24,
-   "stem": "ผู้ป่วยมีผื่นทั่วตัว ตรวจ CMIA (treponemal) ได้ reactive ควรตรวจอะไรเพิ่มเพื่อยืนยันการวินิจฉัย",
+   "stem": "Rash กระจายทั่วตัว CMIA: reactive ควรตรวจอะไรเพิ่มเพื่อ confirm diagnosis",
    "options": {
-    "A": "FTA-ABS",
+    "A": "FTS-AB",
     "B": "TPHA",
     "C": "RPR"
    },
@@ -1430,7 +1430,7 @@
   },
   "77/213": {
    "box": 29,
-   "stem": "หญิงตั้งครรภ์ไตรมาสสามติด parvovirus B19 ทารกเสี่ยงเกิดความผิดปกติใด",
+   "stem": "แม่ท้อง third trimester ติด Parvo B19 ลูกมีโอกาสมีความผิดปกติอะไร",
    "options": {
     "A": "Hydrops fetalis",
     "B": "Cataract และ PDA",
@@ -1445,7 +1445,7 @@
   },
   "77/229": {
    "box": 15,
-   "stem": "ผู้ป่วยมีผิวคล้ำ (hyperpigmentation) ทำ ACTH stimulation test แล้ว cortisol ไม่เพิ่ม การวินิจฉัยคืออะไร",
+   "stem": "มี skin hyperpigmentation ACTH stimulation แล้ว cortisol ไม่ขึ้น",
    "options": {
     "A": "Addison disease",
     "B": "Secondary adrenal insufficiency",
@@ -1460,13 +1460,13 @@
   },
   "78/3": {
    "box": 7,
-   "stem": "กลไกของ paracetamol ที่จำเพาะต่อการลด temperature set point คืออะไร",
+   "stem": "What is the mechanism of paracetamol that is specific to reduce body temperature set point?",
    "options": {
-    "A": "กระตุ้นกลไกระบายความร้อนที่ผิวหนัง",
-    "B": "ยับยั้ง COX ที่เนื้อเยื่อส่วนปลาย",
-    "C": "ยับยั้งการสร้าง prostaglandin ที่ hypothalamus",
-    "D": "เพิ่ม peripheral blood flow",
-    "E": "ยับยั้ง interleukin"
+    "A": "Activate heat-dissipating mechanism at skin",
+    "B": "Suppress COX enzyme at peripheral tissue",
+    "C": "Inhibit hypothalamic prostaglandin synthesis",
+    "D": "Enhance peripheral blood flow",
+    "E": "Inhibit interleukin"
    },
    "answer": "C",
    "why": "ไข้: pyrogen → PGE2 ที่ hypothalamus → set point สูง; paracetamol ยับยั้ง COX ใน CNS เป็นหลัก\n✗ A: การระบายความร้อนเป็นผลตามมาหลัง set point ลด\n✗ B: ฤทธิ์ต้าน COX ส่วนปลายอ่อนมาก (จึงแทบไม่ต้านอักเสบ)\n✓ C: ยับยั้งการสร้าง prostaglandin ที่ hypothalamus\n✗ D: เลือดไปผิวเพิ่มเป็นผลตามมา ไม่ใช่กลไกหลัก\n✗ E: ไม่ได้ยับยั้ง interleukin โดยตรง",
@@ -1474,7 +1474,7 @@
   },
   "78/4": {
    "box": 30,
-   "stem": "แผล single red patch ที่ปลายลำองคชาต ชิ้นเนื้อพบ dysplastic cells เต็มทุกชั้นของ epidermis วินิจฉัยอะไร",
+   "stem": "แผล single red patch at distal shaft(?) of penis. Histology shows dysplastic cells which cover entire layers of epidermis. What is the diagnosis?",
    "options": {
     "A": "Bowen disease",
     "B": "Balanitis",
@@ -1486,11 +1486,11 @@
   },
   "78/35": {
    "box": 34,
-   "stem": "ทารกแรกเกิดเป็น ophthalmia neonatorum เกิดจากเชื้ออะไร",
+   "stem": "เด็กเป็น Ophthalmia neonatorum เกิดจากเชื้ออะไร",
    "options": {
     "A": "Treponema pallidum",
     "B": "Haemophilus ducreyi",
-    "C": "Neisseria gonorrhoeae"
+    "C": "Neisseria gonorrhoea"
    },
    "answer": "C",
    "why": "Ophthalmia neonatorum = เยื่อบุตาอักเสบในทารก ≤ 4 สัปดาห์ ติดจากช่องคลอด\n✗ A: T. pallidum → congenital syphilis ไม่ใช่ conjunctivitis เป็นหลัก\n✗ B: H. ducreyi → chancroid ในผู้ใหญ่\n✓ C: N. gonorrhoeae: ตาแดงหนองมากใน 2–5 วัน อาจทะลุกระจกตา (Chlamydia เกิดช้ากว่า 5–14 วัน)",
@@ -1498,11 +1498,11 @@
   },
   "78/37": {
    "box": 24,
-   "stem": "(ดูรูป) แผลที่อวัยวะเพศไม่เจ็บ (painless ulcer) เชื้อก่อโรคคืออะไร",
+   "stem": "ให้รูป, painless ulcer. What is the causative organism?",
    "options": {
     "A": "Treponema pallidum",
     "B": "Haemophilus ducreyi",
-    "C": "Neisseria gonorrhoeae",
+    "C": "Neisseria gonorrhoea",
     "D": "Chlamydia trachomatis"
    },
    "answer": "A",
@@ -1512,12 +1512,12 @@
   },
   "78/52": {
    "box": 26,
-   "stem": "(ดูรูป) รอยโรคที่ให้มา ควรให้ยาอะไร",
+   "stem": "ให้รูปมาแล้วถามว่าให้ยาอะไร",
    "options": {
     "A": "Valacyclovir",
     "B": "Metronidazole",
     "C": "Ceftriaxone",
-    "D": "Bactrim (co-trimoxazole)"
+    "D": "Bactrim"
    },
    "answer": "A",
    "why": "ตามเฉลยรูปเป็น herpes simplex\n✓ A: Valacyclovir (prodrug ของ acyclovir ดูดซึมดีกว่า) ยับยั้ง viral DNA polymerase\n✗ B: Metronidazole ใช้กับ Trichomonas/anaerobe\n✗ C: Ceftriaxone ใช้กับ gonorrhea/chancroid\n✗ D: Bactrim ไม่มีฤทธิ์ต่อไวรัส",
@@ -1527,7 +1527,7 @@
   },
   "78/79": {
    "box": 34,
-   "stem": "ยาหยอดตาที่มีฤทธิ์ขยายรูม่านตา เป็นยากลุ่มใด",
+   "stem": "ให้ยาหยอดตา มีฤทธิ์ขยายรูม่านตา ยานี้เป็นยาชนิดใด",
    "options": {
     "A": "Beta-1 agonist",
     "B": "Beta-2 agonist",
@@ -1542,13 +1542,13 @@
   },
   "78/80": {
    "box": 15,
-   "stem": "มี hyperpigmentation ที่เยื่อบุช่องปาก เหนื่อยง่าย น้ำหนักลด ซึมเศร้า เบื่ออาหาร เป็นโรคอะไร",
+   "stem": "Hyperpigmentation at oral mucosa เหนื่อยง่าย น้ำหนักลด depression anorexia เป็นโรคอะไร",
    "options": {
     "A": "Primary aldosteronism",
-    "B": "Cushing syndrome",
-    "C": "Addison disease",
+    "B": "Cushing’s syndrome",
+    "C": "Addison’s disease",
     "D": "Pheochromocytoma",
-    "E": "Graves disease"
+    "E": "Grave’s disease"
    },
    "answer": "C",
    "why": "Cortisol ต่ำ → ไม่มี negative feedback → ACTH/POMC เพิ่ม → α-MSH → ผิวและเยื่อบุคล้ำ\n✗ A: Primary aldosteronism: ความดันสูง K ต่ำ ไม่คล้ำ\n✗ B: Cushing: อ้วนลงพุง striae\n✓ C: Addison disease\n✗ D: Pheochromocytoma: ความดันสูงเป็นพัก ๆ\n✗ E: Graves: น้ำหนักลดแต่กินเก่ง ใจสั่น ไม่คล้ำที่เยื่อบุ",
@@ -1556,7 +1556,7 @@
   },
   "78/93": {
    "box": 26,
-   "stem": "รอยโรคแล้วตรวจพบ multinucleated giant cell สาเหตุของโรคน่าจะเป็นเชื้อใด",
+   "stem": "พบ multinucleated giant cell ถามสาเหตุการเกิดโรคนี้",
    "options": {
     "A": "EBV",
     "B": "HPV",
@@ -1570,10 +1570,10 @@
   },
   "78/97": {
    "box": 10,
-   "stem": "ผู้ป่วย second-degree burn 45% TBSA มี hypotension, bradycardia, BUN/Cr สูง, hyperkalemia กลไกหลักของผลเหล่านี้คืออะไร",
+   "stem": "Patient with second-degree burns 45% of the total body surface. He developed hypotension, bradycardia, elevated serum BUN and serum creatine, hyperkalemia. What is the primary mechanism under these results?",
    "options": {
-    "A": "Cytokine จากการอักเสบทั่วร่างกาย",
-    "B": "สูญเสียสารน้ำจากการสูญเสียผิวหนัง"
+    "A": "Cytokine due to overall inflammation",
+    "B": "Fluid loss due to skin loss"
    },
    "answer": "B",
    "why": "Burn กว้าง → capillary leak + สูญเสียน้ำ/พลาสมาผ่านผิว → burn shock → prerenal AKI (BUN/Cr สูง) + K สูงจากเซลล์ถูกทำลาย\n✗ A: Cytokine มีส่วนต่อ capillary leak แต่ไม่ใช่กลไกหลักในระยะแรก\n✓ B: สูญเสียสารน้ำจากการสูญเสียผิวหนัง",
@@ -1582,7 +1582,7 @@
   },
   "78/100": {
    "box": 34,
-   "stem": "ผู้ป่วย RA ยาใดทำให้สูญเสียการมองเห็น (vision loss) ได้",
+   "stem": "คนไข้ RA ยาอะไรทำให้ vision loss",
    "options": {
     "A": "Methotrexate",
     "B": "Leflunomide",
@@ -1596,7 +1596,7 @@
   },
   "78/101": {
    "box": 27,
-   "stem": "(ดูรูป) รอยโรคที่หนังศีรษะ ตรวจ KOH พบเชื้อรา ควรให้ยาอะไร",
+   "stem": "ให้รูป บอกว่า KOH แล้วเจอ fungal ให้ยาอะไร",
    "options": {
     "A": "Oral ketoconazole",
     "B": "Oral griseofulvin",
@@ -1612,13 +1612,13 @@
   },
   "78/107": {
    "box": 25,
-   "stem": "ผื่น hypopigmented ร่วมกับ sensory loss virulence factor ของเชื้อก่อโรคคืออะไร",
+   "stem": "Hypopigment, Sensory loss. What is its virulence factor?",
    "options": {
     "A": "Phenolic glycolipid 1",
     "B": "Lipopolysaccharide",
     "C": "Teichoic acid",
     "D": "Galactomannan",
-    "E": "Beta-1,3-D-glucan"
+    "E": "Beta 1,3 d glucan"
    },
    "answer": "A",
    "why": "ผื่นสีจางชา = leprosy (M. leprae)\n✓ A: PGL-1 จับ laminin-α2 บน Schwann cell → เชื้อเข้าเส้นประสาท (ใช้ตรวจ anti-PGL-1)\n✗ B: LPS = gram-negative\n✗ C: Teichoic acid = gram-positive\n✗ D: Galactomannan = ผนังเซลล์เชื้อรา (Aspergillus)\n✗ E: β-1,3-D-glucan = ผนังเซลล์เชื้อรา",
@@ -1626,7 +1626,7 @@
   },
   "78/111": {
    "box": 19,
-   "stem": "ผู้ป่วยข้อนิ้วหัวแม่เท้าบวมทั้งสองข้าง uric acid สูง ยาที่ห้ามใช้ในผู้มี HLA-B*58:01 คืออะไร",
+   "stem": "A patient has swelling at the 1st MTP joint of both toes. Blood test suggests hyperuricemia. A patient is going to be prescribed a drug to alleviate symptoms. What is the HLA-B*58:01 contraindication drug?",
    "options": {
     "A": "Allopurinol",
     "B": "Colchicine",
@@ -1639,12 +1639,12 @@
   },
   "78/114": {
    "box": 15,
-   "stem": "ผู้ป่วยตามัวลงเรื่อยๆ พบ optic nerve glioma ร่วมกับ café-au-lait spot และ axillary freckling วินิจฉัยอะไร",
+   "stem": "A patient has progressive visual problems, diagnosis with optic nerve glioma. further examination found café au lait spot and axillary freckling. What is the diagnosis?",
    "options": {
     "A": "NF1",
     "B": "NF2",
-    "C": "Tuberous sclerosis",
-    "D": "Sturge-Weber syndrome"
+    "C": "Tuberous Sclerosis",
+    "D": "Sturge-Weber"
    },
    "answer": "A",
    "why": "NF1 (chr 17, neurofibromin ยับยั้ง RAS): café-au-lait ≥ 6 จุด + axillary freckling + neurofibroma + Lisch nodule + optic glioma\n✓ A: NF1\n✗ B: NF2 (chr 22, merlin) เด่นที่ bilateral vestibular schwannoma\n✗ C: Tuberous sclerosis: ash-leaf, angiofibroma, shagreen patch\n✗ D: Sturge-Weber: port-wine stain แนว V1 + leptomeningeal angioma",
@@ -1652,11 +1652,11 @@
   },
   "78/126": {
    "box": 13,
-   "stem": "ช้ำง่าย ผิวยืดมาก ข้อหลวม เกิดจากความผิดปกติอะไรของ collagen",
+   "stem": "Easily bruising hyperextensible skin, hypermotility joint เกิดจากความผิดปกติอะไรของ collagen",
    "options": {
     "A": "COL1 gene mutation",
-    "B": "Hydroxylation ของ proline และ lysine",
-    "C": "Collagen cross-link"
+    "B": "Hydroxylation of proline and lysine",
+    "C": "Collagen crosslink"
    },
    "answer": "C",
    "why": "ผิวยืด ข้อหลวม ช้ำง่าย = Ehlers-Danlos syndrome\n✗ A: COL1 mutation เป็นสาเหตุหลักของ osteogenesis imperfecta\n✗ B: Hydroxylation ผิดปกติ (ขาดวิตามินซี) = scurvy เลือดออกเหงือก ไม่ใช่ผิวยืด\n✓ C: ความผิดปกติของ cross-link (เช่น ขาด lysyl hydroxylase หรือ procollagen peptidase)",
@@ -1665,7 +1665,7 @@
   },
   "78/127": {
    "box": 23,
-   "stem": "ผื่นแดง พุพองและลอกรอบปาก รอบตา หลังเพิ่งผ่าระบายฝีที่ผิวหนัง เชื้อน่าจะเป็นอะไร",
+   "stem": "แผลแดง blistering and peeling at circumoral, รอบตา รอบปาก ก่อนหน้านั้นเพิ่งไปเจาะ i/d abscess at skin มา เชื้อน่าจะเป็นอะไร",
    "options": {
     "A": "Streptococcus pyogenes",
     "B": "Staphylococcus aureus",
@@ -1677,7 +1677,7 @@
   },
   "78/129": {
    "box": 18,
-   "stem": "รอยโรคที่ริมฝีปากบน กล้องจุลทรรศน์อิเล็กตรอนพบเซลล์ที่ granule ในไซโทพลาซึมมี crystalloid core เซลล์นี้คืออะไร",
+   "stem": "lesion on upper lips. An electron microscope found a cell with a crystalloid core in the cytoplasmic granule. What is this cell?",
    "options": {
     "A": "Eosinophil",
     "B": "Basophil",
@@ -1691,11 +1691,11 @@
   },
   "78/130": {
    "box": 18,
-   "stem": "ผื่นแดงหลังใส่สร้อยคอนิกเกิล 1 สัปดาห์ กลไกน่าจะเป็นอะไร",
+   "stem": "A patient developed an erythematous rash after wearing a nickel necklace 1 week ago. What is the most likely underlying mechanism?",
    "options": {
     "A": "Haptenization",
     "B": "Innate hypersensitivity",
-    "C": "Innate lymphoid cell type 2",
+    "C": "Innate lymphocyte type 2",
     "D": "Mast cell degranulation",
     "E": "ADCC"
    },
@@ -1705,10 +1705,10 @@
   },
   "78/136": {
    "box": 30,
-   "stem": "ชายสูงอายุมีรอยโรคหลายตำแหน่งหลายปี เป็นตุ่มสีน้ำตาลเล็ก มี pseudohorn cyst ดูเหมือนแปะติดบนผิว (stuck-on) วินิจฉัยอะไร",
+   "stem": "An elderly man has had multiple skin lesions for a few years, small brown nodules, pseudohorn cyst, stuck on appearance. What is the diagnosis?",
    "options": {
     "A": "Seborrheic keratosis",
-    "B": "Arsenical keratosis",
+    "B": "Arsenic keratosis",
     "C": "Verruca plana"
    },
    "answer": "A",
@@ -1717,7 +1717,7 @@
   },
   "78/166": {
    "box": 23,
-   "stem": "(ดูรูป) เด็กมีรอยโรคที่หน้า (impetigo) ควรให้ empiric antibiotic ใด",
+   "stem": "ให้รูปเด็กมี lesion ที่หน้า แล้วถาม empiric antibiotic",
    "options": {
     "A": "Ceftriaxone",
     "B": "Doxycycline",
@@ -1731,7 +1731,7 @@
   },
   "78/185": {
    "box": 17,
-   "stem": "(ดูรูป) โรคนี้พบ leukocytoclastic vasculitis พยาธิสรีรวิทยาคล้ายกับโรคใด",
+   "stem": "ให้รูปนี้มา บอกว่าโรคนี้เจอ leukocytoclastic vasculitis ถามว่ามี pathophysiology คล้ายโรคใด",
    "options": {
     "A": "Atopic dermatitis",
     "B": "SLE",
@@ -1744,9 +1744,9 @@
   },
   "78/213": {
    "box": 17,
-   "stem": "มีไข้กินพาราไม่ลด strawberry tongue แขนขาบวม น่าจะเป็นโรคอะไร",
+   "stem": "Strawberry tongue เป็นไข้กินพาราก็ไม่หาย แขนขาบวม น่าจะเป็นโรคอะไร",
    "options": {
-    "A": "Kawasaki disease",
+    "A": "Kawasaki",
     "B": "Scarlet fever"
    },
    "answer": "A",
@@ -1755,7 +1755,7 @@
   },
   "78/221": {
    "box": 28,
-   "stem": "สารพิษในพิษของมดคันไฟ (fire ant) คืออะไร",
+   "stem": "fire ant toxin คืออะไร",
    "options": {
     "A": "Piperidine alkaloids",
     "B": "Melittin",
@@ -1767,9 +1767,9 @@
   },
   "78/X12": {
    "box": 22,
-   "stem": "(ข้อท้ายไฟล์ไม่มีเลข) พยาธิสรีรวิทยาของ psoriasis เกี่ยวกับเซลล์/กลไกใดเป็นหลัก",
+   "stem": "psoriasis pathophysiology",
    "options": {
-    "A": "Th17 (IL-23/IL-17 axis)",
+    "A": "Th 17",
     "B": "Th2 (IL-4, IL-13)",
     "C": "IgE-mediated mast cell degranulation",
     "D": "Autoantibody ต่อ desmoglein",
@@ -1783,13 +1783,13 @@
   },
   "79/3": {
    "box": 15,
-   "stem": "ผู้ป่วย 45 ปีมี xanthoma เป็นปื้น/ตุ่มสีเหลืองรอบข้อศอก lipid ผิดปกติ และ plasma ขุ่นขาวหลังปั่น ความผิดปกติใดน่าจะเป็นสาเหตุ",
+   "stem": "A 45-year-old patient presents with yellowish plaques and nodules (xanthomas) around the elbows. Laboratory evaluation reveals an abnormal lipid profile, and a blood sample appears milky after centrifugation. Which of the following lipid abnormalities is the most likely cause of this finding?",
    "options": {
-    "A": "Triglyceride สูง",
-    "B": "LDL cholesterol สูง",
-    "C": "HDL cholesterol สูง",
-    "D": "VLDL สูง",
-    "E": "Lipoprotein(a) สูง"
+    "A": "Increased triglycerides",
+    "B": "Increased LDL cholesterol",
+    "C": "Increased HDL cholesterol",
+    "D": "Increased VLDL",
+    "E": "Increased lipoprotein(a)"
    },
    "answer": "A",
    "why": "Plasma ขุ่นขาวหลังปั่น = chylomicron/TG สูงมาก → eruptive xanthoma (ศอก ก้น) + เสี่ยง pancreatitis\n✓ A: Triglyceride สูง\n✗ B: LDL สูง → tendon xanthoma, xanthelasma แต่ plasma ใส\n✗ C: HDL สูงไม่ก่อ xanthoma\n✗ D: VLDL สูงอย่างเดียว ขุ่นเล็กน้อย\n✗ E: Lp(a) สัมพันธ์กับหลอดเลือดแข็ง",
@@ -1797,13 +1797,13 @@
   },
   "79/29": {
    "box": 2,
-   "stem": "ทารกแรกเกิดมี facial hemangioma รอยโรคนี้กำเนิดจาก germ layer ใด",
+   "stem": "A newborn has a facial hemangioma. From which embryologic germ layer does the lesion primarily originate?",
    "options": {
-    "A": "Ectoderm อย่างเดียว",
-    "B": "Mesoderm อย่างเดียว",
-    "C": "Ectoderm และ mesoderm",
-    "D": "Endoderm อย่างเดียว",
-    "E": "Neural crest อย่างเดียว"
+    "A": "Ectoderm only",
+    "B": "Mesoderm only",
+    "C": "Ectoderm and mesoderm",
+    "D": "Endoderm only",
+    "E": "Neural crest cells only"
    },
    "answer": "B",
    "why": "Hemangioma = เนื้องอกของ endothelial cell (มาจาก angioblast ของ mesoderm)\n✗ A: Ectoderm → epidermis ขน เล็บ ต่อมผิวหนัง\n✓ B: Mesoderm อย่างเดียว\n✗ C: ไม่มีส่วนจาก ectoderm\n✗ D: Endoderm → เยื่อบุทางเดินอาหาร/หายใจ\n✗ E: Neural crest → melanocyte, Schwann cell",
@@ -1811,13 +1811,13 @@
   },
   "79/37": {
    "box": 6,
-   "stem": "คนสุขภาพดีวิ่ง 10 กม. กลางแดดร้อน เหงื่อออกท่วม กลไกหลักคืออะไร",
+   "stem": "A healthy person runs 10 km on a hot, sunny day and develops profuse sweating. Which mechanism is primarily responsible for this response?",
    "options": {
-    "A": "Adrenergic กระตุ้น apocrine gland",
-    "B": "Cholinergic กระตุ้น eccrine gland",
-    "C": "กระตุ้น sebaceous gland",
-    "D": "หลอดเลือดผิวหนังหดตัว",
-    "E": "Insensible fluid loss ผ่าน stratum corneum"
+    "A": "Adrenergic stimulation of apocrine glands",
+    "B": "Cholinergic stimulation of eccrine glands",
+    "C": "Stimulation of sebaceous glands",
+    "D": "Cutaneous vasoconstriction",
+    "E": "Insensible fluid loss through the stratum corneum"
    },
    "answer": "B",
    "why": "Eccrine (ทั่วตัว) = ต่อมหลักระบายความร้อน: sympathetic แต่ใช้ ACh → M3\n✗ A: Apocrine (รักแร้/ขาหนีบ) ตอบสนองต่ออารมณ์ ไม่ช่วยระบายความร้อน\n✓ B: Cholinergic กระตุ้น eccrine gland\n✗ C: Sebaceous หลั่ง sebum\n✗ D: ตอนร้อนหลอดเลือดผิวขยาย ไม่ใช่หด\n✗ E: Insensible loss ปริมาณน้อยคงที่",
@@ -1825,7 +1825,7 @@
   },
   "79/78": {
    "box": 29,
-   "stem": "ทารกแรกเกิดมี periventricular calcification, sensorineural hearing loss และผื่น blueberry muffin เชื้อใดเป็นสาเหตุ",
+   "stem": "A newborn presents with periventricular intracranial calcifications, sensorineural hearing loss, and a “blueberry muffin” rash. Which pathogen is the most likely cause?",
    "options": {
     "A": "Cytomegalovirus",
     "B": "Rubella virus",
@@ -1839,13 +1839,13 @@
   },
   "79/88": {
    "box": 34,
-   "stem": "แสงจ้าเข้าตา เหตุการณ์ใดเกิดขึ้นเป็นลำดับแรกใน phototransduction",
+   "stem": "A person is exposed to bright light entering the eye. Which of the following events occurs first in the phototransduction pathway?",
    "options": {
-    "A": "Rhodopsin ถูกกระตุ้น",
-    "B": "GTP เปลี่ยนเป็น cGMP",
-    "C": "Na⁺ channel เปิด",
-    "D": "หลั่ง glutamate เพิ่มขึ้น",
-    "E": "Guanylyl cyclase ถูกกระตุ้น"
+    "A": "Activation of rhodopsin",
+    "B": "Conversion of GTP to cGMP",
+    "C": "Opening of Na⁺ channels",
+    "D": "Increased release of glutamate",
+    "E": "Activation of guanylyl cyclase"
    },
    "answer": "A",
    "why": "แสง → 11-cis เป็น all-trans retinal → rhodopsin ถูกกระตุ้น (ขั้นแรก) → transducin → PDE6 สลาย cGMP\n✓ A: Rhodopsin ถูกกระตุ้น\n✗ B: PDE สลาย cGMP ไม่ใช่สร้าง\n✗ C: cGMP ลด → Na⁺ channel ปิด (ไม่ใช่เปิด)\n✗ D: Glutamate หลั่งลดลง\n✗ E: Guanylyl cyclase ทำงานช่วง recovery",
@@ -1853,13 +1853,13 @@
   },
   "79/95": {
    "box": 11,
-   "stem": "ผิวคล้ำขึ้นหลังตากแดดนาน กลไกหลักคืออะไร",
+   "stem": "A person develops darker skin after prolonged exposure to sunlight. Which of the following mechanisms is primarily responsible for this change?",
    "options": {
-    "A": "Tyrosinase เปลี่ยน eumelanin เป็น pheomelanin",
-    "B": "Melanocyte เคลื่อนจาก dermis เข้า epidermis",
-    "C": "Melanocyte เคลื่อนจาก basal layer เข้าไปใน keratinocyte",
-    "D": "Melanocyte ส่ง melanosome ที่มี melanin ให้ keratinocyte",
-    "E": "Keratinocyte สร้าง melanin เองหลังโดน UV"
+    "A": "Tyrosinase converts eumelanin into pheomelanin",
+    "B": "Melanocytes migrate from the dermis into the epidermis",
+    "C": "Melanocytes migrate from the basal layer into keratinocytes",
+    "D": "Melanocytes transfer melanin-containing melanosomes to keratinocytes",
+    "E": "Keratinocytes directly synthesize melanin after UV exposure"
    },
    "answer": "D",
    "why": "UV → keratinocyte หลั่ง α-MSH → MC1R บน melanocyte → สร้าง melanin ใน melanosome มากขึ้น\n✗ A: Tyrosinase เปลี่ยน tyrosine เป็น DOPA ไม่ได้แปลง eumelanin เป็น pheomelanin\n✗ B: Melanocyte อยู่ใน basal layer อยู่แล้ว จำนวนไม่ได้เปลี่ยนมาก\n✗ C: Melanocyte ไม่ได้เคลื่อนเข้า keratinocyte\n✓ D: ส่ง melanosome ผ่าน dendrite ให้ keratinocyte (cytocrine transfer) คลุมเหนือนิวเคลียส\n✗ E: Keratinocyte สร้าง melanin เองไม่ได้",
@@ -1867,7 +1867,7 @@
   },
   "79/96": {
    "box": 27,
-   "stem": "(ดูรูป) ยาตัวแรก (first-line) ของโรคในรูปคืออะไร",
+   "stem": "What is the first-line treatment of this condition?",
    "options": {
     "A": "Ketoconazole cream",
     "B": "Oral ketoconazole",
@@ -1883,7 +1883,7 @@
   },
   "79/97": {
    "box": 25,
-   "stem": "ปื้นผิวหนังสีจางร่วมกับชา ตรวจพบ acid-fast bacilli จำนวนน้อย เชื้อใดน่าจะเป็นสาเหตุ",
+   "stem": "A patient presents with a hypopigmented skin patch associated with loss of sensation. Skin examination shows a small number of acid-fast bacilli (AFB). Which of the following organisms is the most likely cause?",
    "options": {
     "A": "Mycobacterium tuberculosis",
     "B": "Mycobacterium leprae",
@@ -1897,13 +1897,13 @@
   },
   "79/98": {
    "box": 12,
-   "stem": "(ดูรูป) หญิงมีรอยโรคดังรูป พยาธิกำเนิดที่ดีที่สุดคืออะไร",
+   "stem": "A woman develops a lesion as shown in the figure. Which of the following best describes the underlying pathogenesis?",
    "options": {
-    "A": "Fibroblast สร้างและสะสม collagen มากเกิน",
-    "B": "Fibroblast แบ่งตัวลดลง",
-    "C": "MMP สลาย collagen มากเกิน",
-    "D": "ECM ไม่ถูกสร้าง",
-    "E": "TGF-β ทำงานลดลง"
+    "A": "Excessive collagen synthesis and deposition by fibroblasts",
+    "B": "Decreased fibroblast proliferation",
+    "C": "Excessive degradation of collagen by matrix metalloproteinases",
+    "D": "Failure of extracellular matrix formation",
+    "E": "Decreased transforming growth factor-β activity"
    },
    "answer": "A",
    "why": "น่าจะเป็น keloid: fibroblast ตอบสนองต่อ TGF-β มากเกิน → สร้าง collagen (I, III) มากกว่าสลาย\n✓ A: Fibroblast สร้างและสะสม collagen มากเกิน\n✗ B: Fibroblast ลดลง → แผลหายช้า ไม่ใช่แผลนูน\n✗ C: MMP สลายมาก → แผลแยก ไม่ใช่แผลนูน\n✗ D: ECM ไม่ถูกสร้าง → แผลไม่หาย\n✗ E: TGF-β ลดลง → แผลหายช้า (ทิศตรงข้าม)",
@@ -1913,7 +1913,7 @@
   },
   "79/99": {
    "box": 16,
-   "stem": "หญิง 42 ปี กล้ามเนื้อต้นแขนขาอ่อนแรงสองข้าง ลุกจากเก้าอี้ลำบาก และมีอาการทางผิวหนังร่วม อาการแสดงใด pathognomonic ของโรคนี้",
+   "stem": "A 42 year old female complains of bilateral proximal muscle weakness and difficulty standing up from a chair. The condition that the patient has includes proximal weakness and cutaneous manifestation. What is the pathognomonic sign of this condition?",
    "options": {
     "A": "Alopecia",
     "B": "Nail dystrophy",
@@ -1927,13 +1927,13 @@
   },
   "79/100": {
    "box": 26,
-   "stem": "นักศึกษา 19 ปีมี cold sore ที่ริมฝีปากเป็นซ้ำทุกไม่กี่เดือน โดยเฉพาะช่วงเครียดหรือหลังตากแดด พยาธิสรีรวิทยาของการเป็นซ้ำคืออะไร",
+   "stem": "A 19 year-old student complained of a \" cold sore \" at the lip which recur every few months especially during stress or after sun exposure. What is pathophysiology of recurrent infection?",
    "options": {
-    "A": "Humoral immunity บกพร่อง ไวรัสค้างในกระแสเลือดปริมาณสูง",
-    "B": "ติดเชื้อซ้ำจากสายพันธุ์ใหม่จากภายนอก",
-    "C": "การติดเชื้อครั้งแรกไม่หาย ไวรัสยังปล่อยจากแผลเดิม",
-    "D": "ไวรัสแฝงแบบไม่เพิ่มจำนวนใน sensory nerve ganglion แล้ว reactivate เป็นระยะ",
-    "E": "ไวรัสอยู่เรื้อรังเพิ่มจำนวนต่ำใน epithelial cell ริมฝีปาก แล้วเพิ่มจำนวนเป็นระยะ"
+    "A": "Defect of humoral immunity allow virus to persist with high titer in bloodstream",
+    "B": "Reinfection with new exogenous strain of virus",
+    "C": "Initial infection never fully clear, virus continue shedding from previous lesion",
+    "D": "Virus establish latent, non-duplicate state in sensory nerve ganglion, periodically reactivation",
+    "E": "Virus establish chronic, low reproducing state in epithelial cell in lip, periodically amplify"
    },
    "answer": "D",
    "why": "HSV-1 ย้อนตาม axon ไปแฝงใน trigeminal ganglion (มีแค่ LAT) → เครียด UV ไข้ → reactivate ลงมาที่เดิม\n✗ A: ไม่ได้เกิดจาก viremia\n✗ B: ไม่ใช่การติดเชื้อใหม่\n✗ C: การติดเชื้อแรกหายแล้ว\n✓ D: แฝงแบบไม่เพิ่มจำนวนใน sensory ganglion แล้ว reactivate เป็นระยะ\n✗ E: Epithelial cell เป็นที่เพิ่มจำนวนแบบ lytic เท่านั้น ไม่ใช่ที่แฝง",
@@ -1941,7 +1941,7 @@
   },
   "79/101": {
    "box": 22,
-   "stem": "ชาย 25 ปี มี plaque แดงขอบชัดคลุมด้วยขุยสีเงิน ขูดแล้วเลือดซึมเป็นจุด (Auspitz sign) เซลล์ภูมิคุ้มกันใดเกี่ยวข้องกับพยาธิกำเนิดมากที่สุด",
+   "stem": "A 25-year-old man presents with well-demarcated erythematous plaques covered with silvery scales. Scraping the lesions produces pinpoint bleeding (Auspitz sign). Which immune cell is most strongly involved in the pathogenesis of this condition?",
    "options": {
     "A": "Th1 cells",
     "B": "Th2 cells",
@@ -1955,7 +1955,7 @@
   },
   "79/102": {
    "box": 15,
-   "stem": "หญิง 35 ปี ผิวหนาดำคล้ายกำมะหยี่ที่คอและรักแร้ ร่วมกับ hyperglycemia และ dyslipidemia ภาวะใดสัมพันธ์มากที่สุด",
+   "stem": "A 35-year-old woman presents with dark, velvety thickening of the skin on the neck and axillae. Laboratory tests show hyperglycemia and dyslipidemia. Which underlying condition is most likely associated with these findings?",
    "options": {
     "A": "Metabolic syndrome",
     "B": "Cushing disease",
@@ -1969,13 +1969,13 @@
   },
   "79/103": {
    "box": 20,
-   "stem": "วัยรุ่น 17 ปี มี open/closed comedone และ papule แดงที่หน้า กลไกก่อโรคหลักของ acne vulgaris คือข้อใด",
+   "stem": "A 17-year-old patient presents with open and closed comedones with several erythematous papules on the face. Which of the following is a major pathogenic mechanism of acne vulgaris?",
    "options": {
-    "A": "สร้าง linoleic acid เพิ่มขึ้น",
+    "A": "Increased linoleic acid production",
     "B": "Follicular hyperproliferation",
     "C": "Sebaceous gland hyperplasia",
-    "D": "Malassezia เพิ่มขึ้น",
-    "E": "Cutibacterium acnes ลดลง"
+    "D": "Increased Malassezia species",
+    "E": "Decreased Cutibacterium acnes colonization"
    },
    "answer": "B",
    "why": "สิว 4 กลไก: follicular hyperkeratinization (comedone = รอยโรคแรก) + sebum เพิ่ม + C. acnes เพิ่ม + อักเสบ\n✗ A: Linoleic acid ใน sebum ลดลง ไม่ใช่เพิ่ม\n✓ B: Follicular hyperproliferation\n✗ C: \"Sebaceous hyperplasia\" หมายถึงอีกโรคหนึ่ง\n✗ D: Malassezia → seb derm / pityrosporum folliculitis\n✗ E: C. acnes เพิ่มขึ้น ไม่ใช่ลดลง",
@@ -1984,13 +1984,13 @@
   },
   "79/104": {
    "box": 19,
-   "stem": "ผู้ป่วย gout เกิด SJS/TEN หลังเริ่ม allopurinol การจัดการระยะยาวที่เหมาะสมที่สุดคืออะไร",
+   "stem": "A patient with gout developed Stevens-Johnson syndrome/toxic epidermal necrolysis (SJS/TEN) after starting allopurinol. What is the most appropriate long-term management?",
    "options": {
-    "A": "ตรวจ HLA-B*58:01 แล้วเริ่มใหม่ถ้าผลลบ",
-    "B": "เริ่ม allopurinol ใหม่ด้วยขนาดต่ำ",
-    "C": "หยุดและห้ามใช้ allopurinol ถาวร",
-    "D": "ให้ allopurinol ต่อพร้อม corticosteroid ป้องกัน",
-    "E": "เปลี่ยนเป็น xanthine oxidase inhibitor ตัวอื่นทันที"
+    "A": "Check HLA-B58:01 and restart allopurinol if negative",
+    "B": "Restart allopurinol at a lower dose",
+    "C": "Permanently discontinue and avoid allopurinol",
+    "D": "Continue allopurinol with corticosteroid prophylaxis",
+    "E": "Switch to another xanthine oxidase inhibitor immediately"
    },
    "answer": "C",
    "why": "SJS/TEN = SCAR (T cell-mediated) ห้าม rechallenge ยาตัวเดิมตลอดชีวิต\n✗ A: ตรวจ HLA มีประโยชน์ก่อนเริ่มยาเท่านั้น\n✗ B: ลดขนาดไม่ป้องกัน\n✓ C: หยุดและห้ามใช้ allopurinol ถาวร\n✗ D: Steroid ไม่ป้องกัน\n✗ E: ไม่ควรเปลี่ยนทันทีในระยะเฉียบพลัน ควรรอหายแล้วพิจารณาอย่างระวัง",
@@ -1998,9 +1998,9 @@
   },
   "79/105": {
    "box": 18,
-   "stem": "หญิง 30 ปีทำงานเป็นแม่ครัว คันและแดงที่ข้อมือทั้งสองข้าง ไม่มีที่อื่น อาการหายเมื่อหยุดงานวันเสาร์-อาทิตย์ สาเหตุน่าจะเป็นอะไร",
+   "stem": "A 30-year-old woman works as a cook and develops itching and erythema on both wrists. She has no lesions elsewhere, and the symptoms resolve when she stops working on weekends. Which is the most likely cause?",
    "options": {
-    "A": "Irritant contact dermatitis จากน้ำยาทำความสะอาด",
+    "A": "Irritant contact dermatitis from cleaning supplies",
     "B": "Allergic contact dermatitis",
     "C": "Atopic dermatitis",
     "D": "Seborrheic dermatitis",
@@ -2013,12 +2013,12 @@
   },
   "79/194": {
    "box": 16,
-   "stem": "หญิง 28 ปีเป็น SLE มี proteinuria, hematuria และไตแย่ลง ลักษณะชิ้นเนื้อไตใดจำเพาะต่อ lupus nephritis มากที่สุด",
+   "stem": "A 28-year-old woman with systemic lupus erythematosus develops proteinuria, hematuria, and worsening renal function. Kidney biopsy is performed. Which of the following histopathologic findings is most characteristic of lupus nephritis?",
    "options": {
-    "A": "Wire-loop lesion",
+    "A": "Wire-loop lesions",
     "B": "Cryoglobulin deposition",
     "C": "Crescent formation",
-    "D": "Exudative lesion",
+    "D": "Exudative lesions",
     "E": "Glomerulosclerosis"
    },
    "answer": "A",
@@ -2027,13 +2027,13 @@
   },
   "79/238": {
    "box": 24,
-   "stem": "ชาย 25 ปี RPR บวก titer 1:2 มีเพศสัมพันธ์ไม่ป้องกันในช่วง 5 ปี ไม่ทราบระยะเวลาติดเชื้อ ไม่มีอาการของ primary/secondary syphilis การรักษาที่เหมาะสมที่สุดคืออะไร",
+   "stem": "A 25-year-old man has a positive RPR with a low titer of 1:2. He reports previous unprotected sexual exposure over the past 5 years, but the duration of infection cannot be determined. He has no clinical signs of primary or secondary syphilis. Which is the most appropriate treatment?",
    "options": {
-    "A": "Benzathine penicillin G 2.4 MU IM ครั้งเดียว",
-    "B": "Benzathine penicillin G 2.4 MU IM สัปดาห์ละครั้ง 3 สัปดาห์",
-    "C": "Doxycycline กิน 3 วัน",
-    "D": "ไม่ต้องรักษา",
-    "E": "Aqueous penicillin G IV 14 วัน"
+    "A": "IM benzathine penicillin G 2.4 million units once",
+    "B": "IM benzathine penicillin G 2.4 million units weekly for 3 weeks",
+    "C": "Oral doxycycline for 3 days",
+    "D": "No treatment is required",
+    "E": "IV aqueous penicillin G for 14 days"
    },
    "answer": "B",
    "why": "ไม่มีอาการ + ไม่ทราบระยะเวลาติดเชื้อ = late latent (unknown duration)\n✗ A: ครั้งเดียวใช้กับ primary, secondary, early latent (< 1 ปี)\n✓ B: Benzathine penicillin G 2.4 MU IM สัปดาห์ละครั้ง × 3\n✗ C: Doxycycline เป็นทางเลือกเมื่อแพ้ penicillin แต่ต้องกิน 28 วัน\n✗ D: Titer ต่ำก็ยังต้องรักษา\n✗ E: IV penicillin 10–14 วัน ใช้กับ neurosyphilis",
@@ -2041,12 +2041,12 @@
   },
   "79/240": {
    "box": 29,
-   "stem": "หญิงตั้งครรภ์ติด Zika ระหว่างตั้งครรภ์ ทารกมี microcephaly รุนแรงและความผิดปกติทางระบบประสาท ข้อใดคือภาวะแทรกซ้อนที่รู้จักของ congenital Zika infection",
+   "stem": "A pregnant woman is infected with Zika virus during pregnancy. Her newborn is found to have severe microcephaly and other neurologic abnormalities. Which of the following is a recognized complication of congenital Zika virus infection?",
    "options": {
-    "A": "Chorioretinitis และ intracranial calcification",
-    "B": "SNHL และ cataract",
-    "C": "Periventricular calcification และชัก",
-    "D": "Blueberry muffin และ hepatosplenomegaly",
+    "A": "Chorioretinitis and intracranial calcifications",
+    "B": "Sensorineural hearing loss and cataracts",
+    "C": "Periventricular calcifications and seizures",
+    "D": "“Blueberry muffin” skin lesions and hepatosplenomegaly",
     "E": "Congenital microcephaly"
    },
    "answer": "E",
@@ -2056,13 +2056,13 @@
   },
   "79/246": {
    "box": 15,
-   "stem": "หญิง 45 ปี อ่อนเพลีย น้ำหนักลด ผิวคล้ำ Na ต่ำ K สูง น้ำตาลต่ำ cortisol เช้าต่ำ ACTH สูงมาก ข้อใดสัมพันธ์กับ primary adrenal insufficiency มากที่สุด",
+   "stem": "A 45-year-old woman presents with fatigue, weight loss, and hyperpigmentation. Laboratory studies show hyponatremia, hyperkalemia, hypoglycemia, low morning cortisol, and markedly elevated ACTH. Which finding most strongly correlates with primary adrenal insufficiency?",
    "options": {
-    "A": "DHEA ต่ำ",
-    "B": "Urine sodium ต่ำ",
-    "C": "17-hydroxyprogesterone ต่ำ",
-    "D": "11-deoxycorticosterone สูง",
-    "E": "Renin สูง"
+    "A": "Low DHEA",
+    "B": "Low urine sodium",
+    "C": "Low 17-hydroxyprogesterone",
+    "D": "High 11-deoxycorticosterone",
+    "E": "Elevated renin"
    },
    "answer": "E",
    "why": "Primary AI ทำลายทุกชั้นรวม zona glomerulosa → ขาด aldosterone → เสีย Na, K คั่ง, volume ลด → renin สูง\n✗ A: DHEA ต่ำพบทั้ง primary และ secondary ไม่จำเพาะ\n✗ B: ขาด aldosterone → urine Na สูง ไม่ใช่ต่ำ\n✗ C: 17-OHP สูงใน CAH (21-hydroxylase)\n✗ D: DOC สูงใน CAH (11β-hydroxylase)\n✓ E: Renin สูง (แยกจาก secondary AI ที่ aldosterone ปกติ)",
@@ -2070,13 +2070,13 @@
   },
   "79/249": {
    "box": 7,
-   "stem": "ชาย 24 ปี ออกกำลังกายหนักกลางแจ้งในวันร้อนชื้นหลายชั่วโมง สับสน อุณหภูมิแกนกาย 41°C และยังสูงขึ้นแม้ร่างกายพยายามระบายความร้อน อธิบายพยาธิสรีรวิทยาได้ดีที่สุดอย่างไร",
+   "stem": "A 24-year-old man participates in strenuous outdoor exercise on a hot, humid day. After several hours, he becomes confused and develops a core body temperature of 41°C. His temperature continues to rise despite an increased effort to dissipate heat. Which of the following best explains the pathophysiology of his hyperthermia?",
    "options": {
-    "A": "Set point ที่ hypothalamus สูงขึ้นจาก PGE2",
-    "B": "IL-1 เพิ่มทำให้ hypothalamic vasoconstriction",
-    "C": "ระบายความร้อนไม่ทัน อุณหภูมิแกนกายจึงสูงขึ้น",
-    "D": "Hypothalamus หลั่ง TRH เพิ่ม metabolic rate",
-    "E": "Set point สูงขึ้นจาก bacterial endotoxin"
+    "A": "Increased hypothalamic temperature set point caused by PGE₂",
+    "B": "Increased IL-1 production causing hypothalamic vasoconstriction",
+    "C": "Failure of heat dissipation resulting in a rise in core body temperature",
+    "D": "Increased hypothalamic TRH secretion causing increased metabolic rate",
+    "E": "Increased hypothalamic set point caused by bacterial endotoxin"
    },
    "answer": "C",
    "why": "Exertional heat stroke = hyperthermia ที่ set point ปกติ; ความร้อนเกินความสามารถระบาย (อากาศชื้น เหงื่อระเหยไม่ได้)\n✗ A: PGE2 ยก set point = ไข้\n✗ B: IL-1 = กลไกของไข้\n✓ C: ระบายความร้อนไม่ทัน (ไม่ให้ยาลดไข้ ต้องทำให้เย็นเร็ว)\n✗ D: TRH ไม่ใช่กลไกของภาวะนี้\n✗ E: Endotoxin ยก set point = ไข้",
@@ -2084,13 +2084,13 @@
   },
   "79/250": {
    "box": 7,
-   "stem": "หญิง 25 ปีมีไข้ 39°C จากการติดเชื้อแบคทีเรีย มีหนาวสั่นก่อนไข้ขึ้น กลไกหลักของการเกิดไข้คืออะไร",
+   "stem": "A 25-year-old woman develops a temperature of 39°C during an acute bacterial infection. She experiences chills and shivering before her temperature rises. Which of the following mechanisms is primarily responsible for the development of fever?",
    "options": {
-    "A": "Toxin แบคทีเรียกระตุ้นต่อมเหงื่อโดยตรง",
-    "B": "Hypothalamus สร้าง PGE2 เพิ่ม ทำให้ set point สูงขึ้น",
-    "C": "Hypothalamus ควบคุมอุณหภูมิล้มเหลว",
-    "D": "สร้างความร้อนเพิ่มโดย set point ไม่เปลี่ยน",
-    "E": "Endotoxin กระตุ้น brown adipose tissue โดยตรง"
+    "A": "Direct stimulation of sweat glands by bacterial toxins",
+    "B": "Increased hypothalamic PGE₂ production causing an elevation of the temperature set point",
+    "C": "Failure of hypothalamic temperature regulation",
+    "D": "Increased heat production without a change in hypothalamic set point",
+    "E": "Direct activation of brown adipose tissue by bacterial endotoxin"
    },
    "answer": "B",
    "why": "Pyrogen (LPS) → IL-1, IL-6, TNF-α → COX-2 ที่ OVLT/preoptic → PGE2 ยก set point → หนาวสั่นจนถึง set point ใหม่\n✗ A: Toxin ไม่ได้กระตุ้นต่อมเหงื่อโดยตรง\n✓ B: PGE2 เพิ่ม → set point สูงขึ้น\n✗ C: ควบคุมล้มเหลว = hyperthermia\n✗ D: สร้างความร้อนโดย set point ไม่เปลี่ยน = hyperthermia\n✗ E: Endotoxin ไม่ได้กระตุ้น brown fat โดยตรง",

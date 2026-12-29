@@ -2,7 +2,7 @@
  "exams": {
   "75.1/55": {
    "box": 1,
-   "stem": "ทารกอายุ 2 วัน มี meconium ในปัสสาวะ โครงสร้างใดพัฒนาผิดปกติ",
+   "stem": "เด็กอายุ 2 วัน มี meconium in urine ถามว่าพัฒนาโครงสร้างใดผิดปกติ",
    "options": {
     "A": "Ureteric bud",
     "B": "Urogenital diaphragm",
@@ -14,11 +14,11 @@
   },
   "77/18": {
    "box": 2,
-   "stem": "หญิงแท้งบ่อย ตรวจพบ bicornuate uterus เกิดจากความล้มเหลวของอะไร",
+   "stem": "Women complained of miscarriage many times. Bicornuate uterus เกิดจาก failure อะไร",
    "options": {
-    "A": "Fusion ของ paramesonephric ducts",
-    "B": "Fusion ของ mesonephric ducts",
-    "C": "Degeneration ของ paramesonephric ducts"
+    "A": "Fusion of paramesonephric ducts",
+    "B": "Fusion of mesonephric ducts",
+    "C": "Degeneration of paramesonephric ducts"
    },
    "answer": "A",
    "source": "เฉลย77 · จากบท B9",
@@ -26,7 +26,7 @@
   },
   "78/42": {
    "box": 3,
-   "stem": "รูเปิด urethra อยู่ด้าน ventral ของ penis เรียกว่าอะไร",
+   "stem": "Ventral urethral orifice เรียกว่าอะไร",
    "options": {
     "A": "Epispadias",
     "B": "Hypospadias",
@@ -39,7 +39,7 @@
   },
   "79/226": {
    "box": 3,
-   "stem": "ทารกชายแรกเกิดมีรูเปิด urethra ด้าน ventral ของ penis แทนที่ปลาย glans เป็นความผิดปกติใด",
+   "stem": "A newborn male is found to have an abnormal urethral opening located on the ventral surface of the penis rather than at the tip of the glans. Which congenital anomaly is most likely?",
    "options": {
     "A": "Epispadias",
     "B": "Hypospadias",
@@ -54,10 +54,10 @@
   },
   "75.1/24": {
    "box": 4,
-   "stem": "ทารกครบกำหนด 46,XX อวัยวะเพศกำกวม คลำไม่พบก้อนที่ขาหนีบหรือ labia อัลตราซาวด์พบอวัยวะภายในเพศหญิงปกติ สาเหตุที่น่าจะเป็นมากที่สุด",
+   "stem": "A term 46,XX infant is noted on PE to have ambiguous genitalia. There are no inguinal and labial masses. Pelvic ultrasonography shows normal female internal anatomy. Which is the most likely cause of ambiguous genitalia in this infant?",
    "options": {
     "A": "Aromatase deficiency",
-    "B": "Mosaic Turner syndrome",
+    "B": "Mosaic turner syndrome",
     "C": "21-hydroxylase deficiency",
     "D": "SRY loss-of-function mutation",
     "E": "Androgen insensitivity syndrome"
@@ -68,7 +68,7 @@
   },
   "76/197": {
    "box": 4,
-   "stem": "ผู้ป่วย karyotype 46,XY อวัยวะเพศภายนอกเป็นแบบหญิง แต่อวัยวะเพศภายในเป็นแบบชาย",
+   "stem": "46 XY external genitalia female type internal genitalia male type",
    "options": {
     "A": "21-hydroxylase deficiency",
     "B": "17α-hydroxylase deficiency",
@@ -82,13 +82,13 @@
   },
   "77/207": {
    "box": 6,
-   "stem": "'Bag of worms' (varicocele) เกิดจากความผิดปกติที่รอยต่อของหลอดเลือดใด",
+   "stem": "“bag of worms” เกิดจาก lesion at vessel junction อะไร",
    "options": {
-    "A": "Left testicular vein – left renal vein",
-    "B": "Left testicular artery – IVC",
-    "C": "Left testicular vein – common iliac vein",
-    "D": "Left testicular vein – internal iliac vein",
-    "E": "Left testicular vein – IVC"
+    "A": "left testicular vein - left renal vein",
+    "B": "left testicular artery - inferior vena cava",
+    "C": "left testicular vein - common iliac vein",
+    "D": "left testicular vein - internal iliac vein",
+    "E": "left testicular vein - inferior vena cava"
    },
    "answer": "A",
    "source": "เฉลย77 · จากบท B9",
@@ -96,9 +96,9 @@
   },
   "75.1/49": {
    "box": 9,
-   "stem": "ผ่าตัด myoma uteri มีโอกาสบาดเจ็บโครงสร้างใด",
+   "stem": "ผ่าตัด myoma uteri มีโอกาสโดนโครงสร้างไหน",
    "options": {
-    "A": "Ureter",
+    "A": "ureter",
     "B": "Obturator nerve",
     "C": "Internal iliac vein",
     "D": "Pudendal nerve",
@@ -112,7 +112,7 @@
   },
   "78/38": {
    "box": 9,
-   "stem": "ผ่าตัดบริเวณ uterine artery เสี่ยงบาดเจ็บอวัยวะใด",
+   "stem": "ผ่าตัดที่ uterine a. เสี่ยงโดนอวัยวะใด",
    "options": {
     "A": "Ureter",
     "B": "Bladder",
@@ -125,7 +125,7 @@
   },
   "77/199": {
    "box": 9,
-   "stem": "Prostate cancer เกิดใน zone ใดมากที่สุด",
+   "stem": "Zone ที่เป็น prostate cancer มากสุด",
    "options": {
     "A": "Periurethral",
     "B": "Peripheral",
@@ -138,9 +138,9 @@
   },
   "74.2/97": {
    "box": 11,
-   "stem": "α1-antagonist ช่วยอาการ BPH ผ่านกลไกใด",
+   "stem": "alpha antagonist ช่วยใน BPH ผ่านกลไกใด",
    "options": {
-    "A": "ลด smooth muscle tone ที่ bladder neck/prostate",
+    "A": "cedrease bladder tone",
     "B": "ลดขนาดต่อมลูกหมาก",
     "C": "เพิ่มการหดตัวของ detrusor",
     "D": "ลดการสร้าง DHT",
@@ -154,7 +154,7 @@
   },
   "75.1/88": {
    "box": 11,
-   "stem": "ชาย 60 ปี อ้วนลงพุง (visceral obesity) ร่วมกับ male hypogonadism ผลแล็บใดสอดคล้องกับการวินิจฉัย",
+   "stem": "A 60-year-old male with obesity came to hospital for checkup. His diagnoses are visceral obesities and male hypogonadism. Which laboratory result supports and correlates to his diagnoses.",
    "options": {
     "A": "Increased estradiol",
     "B": "Increased free testosterone",
@@ -168,7 +168,7 @@
   },
   "77/216": {
    "box": 11,
-   "stem": "ชายอ้วนอายุ 60 ปี erectile dysfunction ไม่มี morning erection LH ลดลงเล็กน้อย วินิจฉัย hypogonadism สาเหตุที่น่าจะเป็นที่สุด",
+   "stem": "a 60-year-old obese man complained of erectile dysfunction and infrequent morning erection. Slightly decreased LH. He was diagnosed with hypogonadism. Which is the most likely cause of hypogonadism?",
    "options": {
     "A": "Andropause",
     "B": "Hypogonadotropic hypogonadism",
@@ -180,7 +180,7 @@
   },
   "76/82": {
    "box": 11,
-   "stem": "ชายมาด้วย erectile dysfunction แพทย์พบว่าอ้วนและสงสัย hypogonadism การตรวจใดช่วยยืนยันการวินิจฉัย",
+   "stem": "A patient seeks treatment for erectile dysfunction. The doctor diagnoses obesity and hypogonadism. Which investigation will help confirm the diagnosis?",
    "options": {
     "A": "Estradiol",
     "B": "Leptin",
@@ -194,13 +194,13 @@
   },
   "79/214": {
    "box": 14,
-   "stem": "หญิงหลังคลอดที่ให้นมลูกยังไม่มีประจำเดือนและไม่ตกไข่ กลไกหลักคือ",
+   "stem": "A woman remains amenorrheic and does not ovulate during the early postpartum period while breastfeeding. Which of the following mechanisms primarily contributes to the suppression of ovulation?",
    "options": {
-    "A": "Corpus luteum หลั่ง progesterone เพิ่ม",
-    "B": "Oxytocin กระตุ้นการตกไข่ต่อเนื่อง",
-    "C": "Prolactin ยับยั้งการหลั่ง GnRH",
-    "D": "LH เพิ่มขึ้น",
-    "E": "FSH เพิ่มขึ้น"
+    "A": "Increased progesterone secretion from the corpus luteum",
+    "B": "Sustained stimulation of ovulation by oxytocin",
+    "C": "Inhibition of GnRH secretion by prolactin",
+    "D": "Increased LH secretion from the anterior pituitary",
+    "E": "Increased FSH secretion from the anterior pituitary"
    },
    "answer": "C",
    "why": "ดูดนม → prolactin สูง → กด GnRH แบบ pulsatile → LH/FSH ต่ำ → ไม่ตกไข่ (lactational amenorrhea)\n✗ A: Corpus luteum ไม่ได้ทำงานหลังคลอด\n✗ B: Oxytocin ทำหน้าที่ขับน้ำนม ไม่ได้กระตุ้นการตกไข่\n✓ C: Prolactin ยับยั้งการหลั่ง GnRH\n✗ D: LH ลดลง ไม่ใช่เพิ่ม\n✗ E: FSH ลดลง ไม่ใช่เพิ่ม",
@@ -208,7 +208,7 @@
   },
   "76/93": {
    "box": 14,
-   "stem": "หญิงตกเลือดมากหลังคลอด ต่อมาปัสสาวะมากและให้นมลูกไม่ได้ ฮอร์โมนใดได้รับผลกระทบน้อยที่สุด",
+   "stem": "A mother bleeds a lot after giving birth. She later develops polyuria and can’t breastfeed. Which hormone is least affected in this patient?",
    "options": {
     "A": "ADH",
     "B": "Cortisol",
@@ -222,7 +222,7 @@
   },
   "76/6": {
    "box": 15,
-   "stem": "ชายมีหนองเมือก (mucopurulent) ออกจากท่อปัสสาวะ ย้อม Gram ไม่พบเชื้อ เชื้อก่อโรคน่าจะเป็นอะไร",
+   "stem": "A patient has mucopurulent discharge from penis. Gram stain reveals no organism. What is the pathogen?",
    "options": {
     "A": "Chlamydophila psittaci",
     "B": "Ureaplasma urealyticum",
@@ -237,9 +237,9 @@
   },
   "78/X1": {
    "box": 15,
-   "stem": "Urethritis ที่ gram stain ไม่พบเชื้อ น่าจะเกิดจากเชื้อใด",
+   "stem": "urethritis gram stain ไม่เจอเชื้อ",
    "options": {
-    "A": "Chlamydia trachomatis",
+    "A": "Chlamydia",
     "B": "Neisseria gonorrhoeae",
     "C": "Treponema pallidum",
     "D": "Candida albicans"
@@ -251,11 +251,11 @@
   },
   "78/35": {
    "box": 15,
-   "stem": "ทารกแรกเกิดเป็น ophthalmia neonatorum เกิดจากเชื้ออะไร",
+   "stem": "เด็กเป็น Ophthalmia neonatorum เกิดจากเชื้ออะไร",
    "options": {
     "A": "Treponema pallidum",
     "B": "Haemophilus ducreyi",
-    "C": "Neisseria gonorrhoeae"
+    "C": "Neisseria gonorrhoea"
    },
    "answer": "C",
    "why": "Ophthalmia neonatorum = เยื่อบุตาอักเสบในทารก ≤ 4 สัปดาห์ ติดจากช่องคลอดแม่\n✗ A: T. pallidum ทำ congenital syphilis ไม่ใช่ conjunctivitis เป็นหลัก\n✗ B: H. ducreyi ทำ chancroid ในผู้ใหญ่\n✓ C: N. gonorrhoeae ตาแดงหนองมากใน 2–5 วัน อาจทะลุกระจกตา\n  (Chlamydia เป็นอีกสาเหตุ แต่มักเกิดช้ากว่า 5–14 วัน)",
@@ -263,9 +263,9 @@
   },
   "75.2/23": {
    "box": 16,
-   "stem": "รูปแผลริมแข็งที่องคชาต สงสัย syphilis ตรวจอะไร",
+   "stem": "รูปแผลริมแข็ง @penis suspected Syphilis infection ตรวจอะไร",
    "options": {
-    "A": "Dark-field microscopy",
+    "A": "Dark field",
     "B": "VDRL",
     "C": "FTA-ABS",
     "D": "TPHA",
@@ -278,11 +278,11 @@
   },
   "78/37": {
    "box": 16,
-   "stem": "(ดูรูป) แผลที่อวัยวะเพศไม่เจ็บ (painless ulcer) เชื้อก่อโรคคืออะไร",
+   "stem": "ให้รูป, painless ulcer. What is the causative organism?",
    "options": {
     "A": "Treponema pallidum",
     "B": "Haemophilus ducreyi",
-    "C": "Neisseria gonorrhoeae",
+    "C": "Neisseria gonorrhoea",
     "D": "Chlamydia trachomatis"
    },
    "answer": "A",
@@ -292,13 +292,13 @@
   },
   "79/238": {
    "box": 16,
-   "stem": "ชาย 25 ปี RPR บวก titer 1:2 มีเพศสัมพันธ์ไม่ป้องกันในช่วง 5 ปี ไม่ทราบระยะเวลาติดเชื้อ ไม่มีอาการของ primary/secondary syphilis การรักษาที่เหมาะสมที่สุดคืออะไร",
+   "stem": "A 25-year-old man has a positive RPR with a low titer of 1:2. He reports previous unprotected sexual exposure over the past 5 years, but the duration of infection cannot be determined. He has no clinical signs of primary or secondary syphilis. Which is the most appropriate treatment?",
    "options": {
-    "A": "Benzathine penicillin G 2.4 MU IM ครั้งเดียว",
-    "B": "Benzathine penicillin G 2.4 MU IM สัปดาห์ละครั้ง 3 สัปดาห์",
-    "C": "Doxycycline กิน 3 วัน",
-    "D": "ไม่ต้องรักษา",
-    "E": "Aqueous penicillin G IV 14 วัน"
+    "A": "IM benzathine penicillin G 2.4 million units once",
+    "B": "IM benzathine penicillin G 2.4 million units weekly for 3 weeks",
+    "C": "Oral doxycycline for 3 days",
+    "D": "No treatment is required",
+    "E": "IV aqueous penicillin G for 14 days"
    },
    "answer": "B",
    "why": "ไม่มีอาการ + ไม่ทราบระยะเวลาติดเชื้อ = ถือเป็น late latent syphilis\n✗ A: ฉีดครั้งเดียวใช้กับ primary, secondary, early latent (< 1 ปี)\n✓ B: Late latent รักษาด้วย benzathine penicillin G 2.4 MU IM สัปดาห์ละครั้ง × 3\n✗ C: Doxycycline ใช้เมื่อแพ้ penicillin และต้องกิน 28 วัน ไม่ใช่ 3 วัน\n✗ D: Titer ต่ำก็ยังต้องรักษา\n✗ E: IV aqueous penicillin 10–14 วัน ใช้กับ neurosyphilis",
@@ -306,7 +306,7 @@
   },
   "77/114": {
    "box": 16,
-   "stem": "ผู้ป่วยมีรอยโรคที่เท้าตามภาพ พยาธิพบ koilocyte เกิดจากเชื้อใด",
+   "stem": "คนไข้มีแผลที่เท้าดังรูป patho เจอ koilocyte ถามว่าเกิดจากเชื้ออะไร",
    "options": {
     "A": "HPV",
     "B": "EBV",
@@ -320,7 +320,7 @@
   },
   "78/93": {
    "box": 16,
-   "stem": "รอยโรคแล้วตรวจพบ multinucleated giant cell สาเหตุของโรคน่าจะเป็นเชื้อใด",
+   "stem": "พบ multinucleated giant cell ถามสาเหตุการเกิดโรคนี้",
    "options": {
     "A": "EBV",
     "B": "HPV",

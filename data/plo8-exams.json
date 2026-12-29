@@ -32,7 +32,7 @@
   },
   "77/139": {
    "box": 8,
-   "stem": "A 40-year-old man working in an automotive factory presents with progressive dyspnea. Chest radiography reveals reticular opacities and calcified pleural plaques. Which occupational lung disease is most likely?",
+   "stem": "40-year-old man working in the automotive factory ... CXR reveals reticular opacities with calcified pleural plaques",
    "options": {
     "A": "Asbestosis",
     "B": "Silicosis"
@@ -221,11 +221,11 @@
   },
   "75/เช้า18": {
    "box": 12,
-   "stem": "A patient presents with fever and mild jaundice due to severe leptospirosis. Urinalysis shows 1+ protein, 0–1 WBC/HPF, and 2–3 RBC/HPF. What is the most likely cause of acute kidney injury?",
+   "stem": "Fever and mild jaundice, severe leptospirosis U/A: 1+ protein , 0-1 /HPF WBC , 2-3/HPF RBC What is the cause of acute kidney injury?",
    "options": {
-    "A": "Prerenal azotemia",
+    "A": "Prerenal",
     "B": "Bile-induced nephropathy",
-    "C": "ATN (แก้เฉลย)",
+    "C": "ATN",
     "D": "AIN",
     "E": "Post-infectious glomerulosclerosis"
    },
@@ -251,7 +251,7 @@
   },
   "77/103": {
    "box": 6,
-   "stem": "What is the risk factor of this lesion?",
+   "stem": "What is the risk factor",
    "options": {
     "A": "Sun exposure",
     "B": "Arsenic",
@@ -267,7 +267,7 @@
   },
   "76/79": {
    "box": 6,
-   "stem": "A patient presents with hypopigmented skin lesions with decreased sensation after traveling to Chiang Rai, Thailand. Skin examination and biopsy reveal acid-fast bacilli (AFB). What is the most likely causative organism?",
+   "stem": "A patient has hyposensory skin lesions after traveling to Chiang Rai. Lab investigation shows AFB positive. What is the most likely causative agent?",
    "options": {
     "A": "Mycobacterium leprae",
     "B": "Nocardia brasiliensis",
@@ -384,7 +384,7 @@
   },
   "75/เช้า71": {
    "box": 14,
-   "stem": "A newborn presents with macroglossia, an umbilical hernia, hypotonia, and prolonged jaundice. The mother has an enlarged, irregular thyroid gland. Which element is most directly associated with thyroid hormone synthesis and may be deficient in the mother?",
+   "stem": "A newborn presented with hyperglossia, umbilical hernia, hypotonia, jaundice. Mother has an irregular gland in front of her neck. Which element is deficient in the mother?",
    "options": {
     "A": "Na",
     "B": "I",
@@ -413,7 +413,7 @@
   },
   "77/69": {
    "box": 4,
-   "stem": "A passenger develops unilateral leg erythema and swelling during a long flight, followed by sudden chest pain. The D-dimer level is elevated. Which condition most likely explains the chest pain?",
+   "stem": "A patient developed an erythematous leg during the flight and suddenly developed chest pain. Lab D-dimer high. What is the cause of the symptom?",
    "options": {
     "A": "DVT",
     "B": "Thrombocytopenia"
@@ -425,7 +425,7 @@
   },
   "79/133": {
    "box": 8,
-   "stem": "A 55-year-old man develops sudden-onset dyspnea and pleuritic chest pain shortly after completing a long- distance flight. Pulmonary embolism is suspected. Which of the following investigations is most appropriate to definitively establish the diagnosis?",
+   "stem": "A 55-year-old man develops sudden-onset dyspnea and pleuritic chest pain shortly after completing a long-distance flight. Pulmonary embolism is suspected. Which of the following investigations is most appropriate to definitively establish the diagnosis?",
    "options": {
     "A": "Chest X-ray",
     "B": "D-dimer assay",
@@ -547,11 +547,11 @@
    "box": 11,
    "stem": "A 55-year-old man presents with chronic diarrhea, muscle wasting, and weight loss. He frequently consumes raw freshwater fish. Laboratory investigations reveal severe hypoalbuminemia and hypokalemia. Which of the following parasites is the most likely cause?",
    "options": {
-    "A": "Ascaris lumbricoides",
-    "B": "Capillaria philippinensis",
-    "C": "Opisthorchis viverrini",
-    "D": "Trichuris trichiura",
-    "E": "Strongyloides stercoralis"
+    "A": "ไข่ ascaris",
+    "B": "ไข่ capillaria",
+    "C": "ไข่ opisthorchis",
+    "D": "ไข่ trichuris",
+    "E": "พยาธิ strongyloides"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B8 GI",
@@ -576,10 +576,10 @@
   },
   "75 บ่าย/130": {
    "box": 5,
-   "stem": "An infant develops marked muscle weakness after being fed honey. Which mechanism is responsible?",
+   "stem": "Infant with marked muscle weakness. Fed with honey what is the most likely responsible for the symptoms?",
    "options": {
     "A": "Toxin from spores",
-    "B": "Exotoxin A"
+    "B": "Exotoxin A(?)"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B3 Nervous",
@@ -590,8 +590,8 @@
    "box": 5,
    "stem": "An infant develops generalized weakness and flaccid paralysis after ingesting honey. Which toxin is responsible?",
    "options": {
-    "A": "Tetanus toxin",
-    "B": "Botulinum toxin"
+    "A": "tetanus toxin",
+    "B": "botulinum toxin"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B3 Nervous",
@@ -657,7 +657,7 @@
   },
   "79/190": {
    "box": 11,
-   "stem": "A 20-year-old man eats fried rice that had been cooked previously and left at room temperature. Several hours later, he developed prominent nausea and repeated vomiting, followed by abdominal discomfort. Which organism is the most likely cause?",
+   "stem": "A 20-year-old man eats fried rice that had been cooked previously and left at room temperature. Several hours later, he develops prominent nausea and repeated vomiting, followed by abdominal discomfort. Which organism is the most likely cause?",
    "options": {
     "A": "Staphylococcus aureus",
     "B": "Clostridium perfringens",
@@ -718,7 +718,7 @@
     "A": "Increase cAMP",
     "B": "Direct invasion",
     "C": "Effacement",
-    "D": "Inflammation-mediated mucosal destruction"
+    "D": "กระตุ้น inflammation"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B8 GI",
@@ -772,7 +772,7 @@
   },
   "75/เช้า35": {
    "box": 11,
-   "stem": "In December, an outbreak of vomiting and diarrhea occurs among high-school students. Electron microscopy reveals a nonenveloped virus measuring approximately 27–48 nm. Which of the following is the most likely causative agent?",
+   "stem": "In December, endemic virus causing vomiting and diarrhea in high school. Its size is 27-48nm under EM.",
    "options": {
     "A": "Norovirus",
     "B": "Sapovirus",
@@ -802,7 +802,7 @@
   },
   "76/132": {
    "box": 11,
-   "stem": "A 1-year-old infant suffers from diarrhea, vomiting, and severe dehydration. Stool analysis reveals pH < 5 and reducing agent 2+. Which virus is the most likely cause?",
+   "stem": "A 1-year-old infant suffers from diarrhea, vomiting, and severe dehydration. Stool analysis reveals pH<5 and reducing agent 2+. Which virus is the most likely cause?",
    "options": {
     "A": "Rotavirus",
     "B": "Norovirus",
@@ -847,7 +847,7 @@
   },
   "78/71": {
    "box": 13,
-   "stem": "A child presents with chorioretinitis, and congenital infection with a protozoan is suspected. Which animal is the definitive host of the pathogen?",
+   "stem": "Child with Chorioretinitis, maternal risk of protozoa infection, what is the definitive host of this organism?",
    "options": {
     "A": "Human",
     "B": "Cat",
@@ -861,13 +861,13 @@
   },
   "75/บ่าย10": {
    "box": 11,
-   "stem": "เด็กมีอาการ dyspnea, aphonia ไม่มีไข้ DTR ลดลง หัวใจโต และ pulmonary edema แม่ให้กินแต่นมข้นหวานผสม น้ำ เด็กขาดวิตามินอะไร",
+   "stem": "เด็ก dyspnea aphonic... Afebrile serious decrease DTR cardiomegaly pulmonary edema แม่ให้แต่ water diluted condensed sweetened milk ขาด vitaminไร",
    "options": {
-    "A": "Thiamine",
-    "B": "Niacin",
-    "C": "Cobalamin",
-    "D": "Tocopherol",
-    "E": "Ascorbic acid"
+    "A": "thiamine",
+    "B": "niacin",
+    "C": "cobalamin",
+    "D": "tocopherol",
+    "E": "ascorbic acid"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -876,7 +876,7 @@
   },
   "75/เช้า56": {
    "box": 11,
-   "stem": "Patients with aldolase B mutation are required to avoid certain food and products that contain fructose. Which of the following should also be avoided? (ออกซ้ำในข้อ 77/14)",
+   "stem": "Patients with aldolase B mutation are required to avoid certain food and product that contain fructose. Which of the following should also be avoided?",
    "options": {
     "A": "Lactose",
     "B": "Sorbitol",
@@ -893,10 +893,10 @@
    "box": 5,
    "stem": "A person repeatedly feels compelled to apologize to a spirit house whenever passing it because of intrusive feelings of guilt. If the person does not perform the ritual, anxiety persists. What is the most likely diagnosis?",
    "options": {
-    "A": "Obsessive-compulsive disorder (OCD)",
-    "B": "Anxiety disorder",
-    "C": "Generalized anxiety disorder (GAD)",
-    "D": "Paranoid disorder"
+    "A": "OCD",
+    "B": "Anxiety",
+    "C": "General anxiety disorder",
+    "D": "Paranoid"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B3 Nervous",
@@ -1097,10 +1097,10 @@
    "stem": "A 68-year-old man with a history of smoking and hypertension presents with intermittent calf pain while walking that is relieved by rest. Physical examination reveals diminished pedal pulses in both legs. His blood pressure measurements are: - Right brachial: 140 mmHg - Left brachial: 120 mmHg - Right dorsalis pedis: 80 mmHg - Right posterior tibial: 100 mmHg - Left dorsalis pedis: 60 mmHg - Left posterior tibial: 120 mmHg What are the patient's right and left ankle-brachial indices (ABI), respectively?",
    "options": {
     "A": "0.57, 0.50",
-    "B": "0.64, 0.75",
-    "C": "0.71, 0.86",
-    "D": "0.83, 0.75",
-    "E": "1.40, 1.00"
+    "B": "0.64,0.75",
+    "C": "0.71,0.86",
+    "D": "0.83,0.75",
+    "E": "1.40,1.00"
    },
    "answer": "C",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B7 CVS",
@@ -1127,7 +1127,7 @@
    "stem": "A man with advanced alcoholic liver disease presents with ascites and marked muscle wasting. Which of the following mechanisms contributes most directly to this condition in advanced liver disease?",
    "options": {
     "A": "Less gluconeogenesis",
-    "B": "Less hepatic glycogen storage",
+    "B": "less hepatic glycogen storage",
     "C": "Less protein synthesis from liver"
    },
    "answer": "C",
@@ -1137,10 +1137,10 @@
   },
   "78/168": {
    "box": 5,
-   "stem": "A chronic alcoholic presents with ophthalmoplegia, confusion, and memory impairment. Which brain structure is classically affected?",
+   "stem": "Chronic alcoholic, ophthalmoplegia, memory loss, diag wernicke encephalopathy, which part is effect?",
    "options": {
-    "A": "Dorsomedial nucleus of the thalamus",
-    "B": "Centromedial nucleus of the thalamus",
+    "A": "Dorsomedial nucleus",
+    "B": "Centromedial nucleus",
     "C": "Preoptic nucleus",
     "D": "Suprachiasmatic nucleus"
    },
@@ -1198,7 +1198,7 @@
    "stem": "A teacher catches a student secretly smoking in the bathroom. The student admits smoking, laughs inappropriately, and has red, glassy eyes. Which substance would most likely be detected in the urine?",
    "options": {
     "A": "Methamphetamine",
-    "B": "Delta-9-tetrahydrocannabinol (THC)"
+    "B": "delta-9-tetrahydrocannabinol"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B3 Nervous",
@@ -1359,7 +1359,7 @@
   },
   "76/258": {
    "box": 7,
-   "stem": "A 65-year-old patient presents with a bone fracture after a minor fall. A bone mineral density assessment reveals osteopenia. The patient has been taking a certain medication regularly for a chronic condition. Which of the following medications is most likely to contribute to his presentation?",
+   "stem": "Bone fracture reveals osteopenia. Which drug can cause this symptom?",
    "options": {
     "A": "Diclofenac",
     "B": "Prednisolone",
@@ -1392,9 +1392,9 @@
    "options": {
     "A": "Lumbar sprain",
     "B": "Spondylosis",
-    "C": "Disc herniation at L3–L4",
-    "D": "Disc herniation at L4–L5",
-    "E": "Disc herniation at L5–S1"
+    "C": "Disc herniation of L3-L4",
+    "D": "Disc herniation of L4-L5",
+    "E": "Disc herniation of L5-S1"
    },
    "answer": "D",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B5 MSK",
@@ -1657,13 +1657,13 @@
   },
   "75/เช้า4, 76/71": {
    "box": 5,
-   "stem": "Which of the following best defines gender identity?",
+   "stem": "What is the best description of gender identity?",
    "options": {
     "A": "Gender role",
-    "B": "Chromosomal sex",
-    "C": "Biological sex",
-    "D": "Sexual attraction and orientation",
-    "E": "Maleness and femaleness"
+    "B": "Biological identity",
+    "C": "Chromosome identity",
+    "D": "Sense of femaleness/maleness",
+    "E": "Sexual attraction and sexual orientation"
    },
    "answer": "E",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B3 Nervous",
@@ -1707,7 +1707,7 @@
    "options": {
     "A": "Do not perform cervical cancer screening",
     "B": "Explain the benefits and perform the examination despite his refusal",
-    "C": "Discuss the options and concerns and offer cervical cancer screening using a patient-centered approach ✓",
+    "C": "Discuss the options and concerns and offer cervical cancer screening using a patient-centered approach",
     "D": "Stop testosterone therapy before performing screening",
     "E": "Perform screening only if symptoms develop"
    },
@@ -1733,7 +1733,7 @@
   },
   "77/70": {
    "box": 4,
-   "stem": "A man takes an antimalarial medication before traveling to Myanmar. He subsequently develops malaise and fatigue. Laboratory results show hemoglobin of 9 g/dL and elevated LDH. The suspected hereditary disorder is more common in males than females. Which finding is most likely on the peripheral blood smear?",
+   "stem": "Eat a prophylaxis drug for malaria before going to Myanmar. He develops malaise and fatigue. LDH elevated, Hb 9. The disease is a hereditary disease that affects male > female. What should be found in blood smear lab",
    "options": {
     "A": "Heinz body",
     "B": "Howell-Jolly",
@@ -1748,8 +1748,8 @@
    "box": 4,
    "stem": "A woman presents with hypermenorrhea and fatigue. Her peripheral blood smear shows pencil-shaped red blood cells and microcytosis. Which treatment is most appropriate?",
    "options": {
-    "A": "Iron supplementation",
-    "B": "B12 supplementation"
+    "A": "Fe",
+    "B": "B12"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B2 Hemato",
@@ -1758,7 +1758,7 @@
   },
   "77/190": {
    "box": 12,
-   "stem": "A pregnant 25-year-old woman is diagnosed with a urinary tract infection. Culture identifies a coagulase- negative staphylococcus that is resistant to novobiocin. Which organism is most likely responsible?",
+   "stem": "25-year-old pregnant woman, UTI culture : Novobiocin resistance",
    "options": {
     "A": "S. saprophyticus",
     "B": "S. epidermidis",
@@ -1788,7 +1788,7 @@
   },
   "78/85": {
    "box": 7,
-   "stem": "Which of the following medications is a bone-forming drug that can be used to treat osteoporosis in postmenopausal women?",
+   "stem": "What is a bone formation drug for menopause?",
    "options": {
     "A": "Teriparatide",
     "B": "Alendronate",
@@ -1922,10 +1922,10 @@
    "box": 14,
    "stem": "An 18-year-old patient with type 1 diabetes mellitus has an HbA1c of 15%. The patient admits to omitting insulin injections because of fear of weight gain. What is the most appropriate next step?",
    "options": {
-    "A": "Increase the insulin dose",
-    "B": "Switch to once-daily long-acting insulin alone",
-    "C": "Refer to a nutritionist for a dietary plan",
-    "D": "Provide psychosocial support and assess for an eating disorder",
+    "A": "เพิ่มโดสอินซูลิน",
+    "B": "เปลี่ยนเป็นแบบ long acting ที่ฉีดวันละครั้ง",
+    "C": "Refer to nutritionist เพื่อ diet plan",
+    "D": "Psychosocial support and asses for eating disorder",
     "E": "Continuously monitor blood glucose"
    },
    "answer": "D",
@@ -1965,7 +1965,7 @@
   },
   "77/97": {
    "box": 5,
-   "stem": "A 70-year-old man has bilateral hearing loss. Weber testing shows no lateralization, and Rinne testing shows air conduction greater than bone conduction in both ears. Hearing is preserved at low frequencies but reduced at high frequencies. Which structure is most likely affected?",
+   "stem": "A 70-year-old man complained of reduced hearing in both ears. Weber test: no lateralization, Rinne test: air conduction > bone conduction both ears. He has normal hearing with low frequency sound but reduced hearing with high frequency sound. Where is the lesion in this patient?",
    "options": {
     "A": "Ossicles",
     "B": "Stereocilia",
@@ -2008,7 +2008,7 @@
   },
   "76/244": {
    "box": 7,
-   "stem": "A patient presents with knee pain and a crepitation sound during movement. On physical examination, there is no swelling, redness, or other signs of acute inflammation. Which of the following is the most likely diagnosis?",
+   "stem": "Knee no swelling no redness only crepitation sound",
    "options": {
     "A": "Osteoarthritis",
     "B": "Ankylosing spondylitis",
@@ -2275,7 +2275,7 @@
    "box": 6,
    "stem": "A patient with gout developed Stevens-Johnson syndrome/toxic epidermal necrolysis (SJS/TEN) after starting allopurinol. What is the most appropriate long-term management?",
    "options": {
-    "A": "Check HLA-B*58:01 and restart allopurinol if negative",
+    "A": "Check HLA-B58:01 and restart allopurinol if negative",
     "B": "Restart allopurinol at a lower dose",
     "C": "Permanently discontinue and avoid allopurinol",
     "D": "Continue allopurinol with corticosteroid prophylaxis",
@@ -2288,7 +2288,7 @@
   },
   "78/111": {
    "box": 7,
-   "stem": "A patient presents with swelling of the first metatarsophalangeal (MTP) joints of both feet. Blood tests reveal hyperuricemia, and treatment with a urate-lowering medication is being considered. Which of the following drugs is contraindicated in a patient who is positive for the HLA-B*58:01 allele?",
+   "stem": "A patient has swelling at the 1st MTP joint of both toes. Blood test suggests hyperuricemia. A patient is going to be prescribed a drug to alleviate symptoms. What is the HLA-B*58:01 contraindication drug?",
    "options": {
     "A": "Allopurinol",
     "B": "Colchicine",
@@ -2303,7 +2303,7 @@
   },
   "79/34": {
    "box": 10,
-   "stem": "A patient undergoes percutaneous coronary intervention (PCI) and requires antiplatelet therapy targeting the platelet ADP receptor. Genetic testing shows a CYP2C19*3/*3. Which medication is most appropriate?",
+   "stem": "A patient undergoes percutaneous coronary intervention (PCI) and requires antiplatelet therapy targeting the platelet ADP receptor. Genetic testing shows a CYP2C193/3. Which medication is most appropriate?",
    "options": {
     "A": "Clopidogrel",
     "B": "Aspirin",
@@ -2318,13 +2318,13 @@
   },
   "77/40": {
    "box": 10,
-   "stem": "ผู้ป่วยได้ clopidogrel แล้วยังเป็น stroke ซ้ำ เกิดจากอะไร",
+   "stem": "ให้ Clopidogrel ไปแล้วยังเป็น stroke ซ้ำอยู่ เกิดจากอะไร",
    "options": {
-    "A": "CYP2D6 *10/*10",
-    "B": "CYP2D6 *2/*2",
-    "C": "CYP2C19 *1/*1",
-    "D": "CYP2C19 *3/*3",
-    "E": "CYP2C19 *17/*17"
+    "A": "CYP2D6 10*10",
+    "B": "CYP2D6 2*2",
+    "C": "CYP2C19 1*1",
+    "D": "CYP2C19 3*3",
+    "E": "CYP2C19 17*17"
    },
    "answer": "D",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -2352,7 +2352,7 @@
    "options": {
     "A": "Female",
     "B": "Asian ethnicity",
-    "C": "History viral diarrhea"
+    "C": "History Viral diarrhea"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B8 GI",
@@ -2378,7 +2378,7 @@
    "box": 10,
    "stem": "A 25-year-old man is found to have markedly elevated serum cholesterol levels during a routine examination. His father died at a young age from premature atherosclerotic cardiovascular disease. Further evaluation reveals a genetic disorder affecting the clearance of a specific lipoprotein from the circulation. Which of the following is most likely to be elevated in this patient?",
    "options": {
-    "A": "Chylomicrons",
+    "A": "Chylomicron",
     "B": "VLDL",
     "C": "LDL",
     "D": "HDL"
@@ -2393,9 +2393,9 @@
    "stem": "A 21-year-old man whose father developed colorectal cancer at a young age undergoes colonoscopy. Approximately 200 adenomatous polyps are identified throughout the colon. Which is the most likely diagnosis?",
    "options": {
     "A": "Familial adenomatous polyposis",
-    "B": "Hereditary nonpolyposis colorectal cancer (Lynch syndrome)",
-    "C": "Von Hippel–Lindau disease",
-    "D": "Peutz–Jeghers syndrome"
+    "B": "Hereditary Non-polyposis Colorectal Cancer",
+    "C": "Von Hippel-Lindau disease",
+    "D": "Peutz-Jeghers syndrome"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B8 GI",
@@ -2452,8 +2452,8 @@
    "box": 14,
    "stem": "A child has upslanting palpebral fissures, hypotonia, and macroglossia, suggesting Down syndrome. Which additional investigation is particularly important?",
    "options": {
-    "A": "Thyroid function tests",
-    "B": "Parathyroid function tests"
+    "A": "Thyroid",
+    "B": "Parathyroid"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B11 Endocrine",
@@ -2492,7 +2492,7 @@
   },
   "77/15": {
    "box": 2,
-   "stem": "โรค spinal muscular atrophy ถ่ายทอดแบบ autosomal recessive นาย A มีพี่ชายเป็นโรคนี้ แต่งงานกับนางสาว B ทั้งคู่มี phenotype ปกติ โอกาสที่ลูกจะเป็นโรคคือเท่าไร กำหนดให้ prevalence ของโรคในเด็กแรกเกิดคือ 1/14,400",
+   "stem": "โรค Spinal muscular atrophy ถ่ายทอดแบบ autosomal recessive นาย A มีพี่ชายเป็นโรคนี้แต่งงานกับนางสาว B ทั้งนาย A และนางสาว B มี phenotype ที่ปกติทั้งคู่ ถามว่าโอกาสที่ลูกของทั้งสองคนนี้จะเป็นโรค คือเท่าไหร่ โดยกำหนดให้ prevalence ของโรคนี้ที่เด็กเกิดใหม่คือ 1/14400",
    "options": {
     "A": "1/480",
     "B": "1/300",
@@ -2585,10 +2585,10 @@
    "box": 13,
    "stem": "A newborn delivered at home develops signs of early-onset neonatal sepsis or meningitis. The mother had not received prenatal care. Which bacterial infection could have been prevented by appropriate maternal screening and intrapartum antibiotic prophylaxis.",
    "options": {
-    "A": "Neisseria meningitidis",
-    "B": "Listeria monocytogenes",
-    "C": "Streptococcus agalactiae",
-    "D": "Streptococcus pneumoniae"
+    "A": "N. meningitidis",
+    "B": "L. monocytogenes?",
+    "C": "S. agalactiae",
+    "D": "S. pneumoniae"
    },
    "answer": "C",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B10 Reproductive",
@@ -2613,7 +2613,7 @@
    "stem": "A 2-year-old child has a patent ductus arteriosus, bilateral cataracts, and microphthalmia. Which congenital infection is most likely responsible?",
    "options": {
     "A": "Congenital rubella",
-    "B": "Toxoplasma gondii",
+    "B": "toxoplasma Gondi",
     "C": "Thalidomide"
    },
    "answer": "A",
@@ -2623,7 +2623,7 @@
   },
   "75/เช้า93": {
    "box": 5,
-   "stem": "Two patients are vaccinated against poliomyelitis. One patient receives an intramuscular inactivated vaccine and the other receives a lived attenuated oral vaccine. One month after vaccination, levels of which of the following poliovirus antibodies will differ the most between these 2 patients?",
+   "stem": "Two patients are vaccinated against poliomyelitis. One patient receives an intramuscular inactivated vaccine and the other receives a lived attenuated oral vaccine. One month after vaccination, levels of which of the following poliovirus antibodies will differ the most between this 2 patients?",
    "options": {
     "A": "CSF IgG",
     "B": "Duodenal luminal IgA",
@@ -2651,12 +2651,12 @@
   },
   "75/เช้า78": {
    "box": 2,
-   "stem": "ทารกแรกเกิดได้ pneumococcal conjugated vaccine แทน polysaccharide vaccine ทำไม conjugated vaccine จึง ดีกว่า",
+   "stem": "newborn ฉีด pneumoccocal conjugated vaccine instead of polysaccharide ทำไม conjugated ดีกว่ามั้ง",
    "options": {
-    "A": "Conjugated เป็น live attenuated",
-    "B": "Conjugated กระตุ้น T cell ได้ดีกว่า",
-    "C": "Side effect น้อยกว่า",
-    "D": "ครอบคลุมจำนวน strain มากกว่า"
+    "A": "Conjugated เป็น livea attenuated",
+    "B": "Conjugated กระตุ้น T cell ดีกว่า(ป่าวนะ)",
+    "C": "side effects น้อยกว่า",
+    "D": "จำนวน strains มากกว่า"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -2665,9 +2665,9 @@
   },
   "77/34": {
    "box": 2,
-   "stem": "วัคซีนใดเป็น conjugated vaccine",
+   "stem": "Conjugated vaccine",
    "options": {
-    "A": "Haemophilus influenzae type b vaccine",
+    "A": "Haemophilus Influenzae Type b vaccine",
     "B": "mRNA COVID vaccine"
    },
    "answer": "A",
@@ -2694,10 +2694,10 @@
    "box": 14,
    "stem": "Which of the following individuals should be screened for DM the most?",
    "options": {
-    "A": "A person with a history of gestational diabetes",
-    "B": "A person with high LDL cholesterol",
-    "C": "A person whose second-degree relative has diabetes",
-    "D": "A person with struma ovarii"
+    "A": "history of gestational DM",
+    "B": "high LDL-C",
+    "C": "History of second degree relative having DM",
+    "D": "struma ovarii"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B11 Endocrine",
@@ -2721,13 +2721,13 @@
   },
   "75/บ่าย22": {
    "box": 11,
-   "stem": "A patient's hepatitis B serology shows negative HBsAg, positive anti-HBs, and positive anti-HBc. What does this pattern indicate?",
+   "stem": "HBV Ag neg, AntiHBs pos, AntiHBc pos indicate what?",
    "options": {
-    "A": "Past HBV infection acquired naturally",
-    "B": "Past vaccination",
-    "C": "No immunity against HBV",
-    "D": "Partial immunization",
-    "E": "Incomplete immunization"
+    "A": "Past HBV infection due to natural infection",
+    "B": "Past infection from vaccination",
+    "C": "not have immunization against",
+    "D": "partial immunization",
+    "E": "incomplete"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B8 GI",
@@ -2738,11 +2738,11 @@
    "box": 11,
    "stem": "An asymptomatic patient has normal liver enzymes. Hepatitis B testing reveals anti-HBc positive, HBsAg negative, and anti-HBs negative. Which of the following is the least likely explanation for this serological pattern?",
    "options": {
-    "A": "Occult hepatitis B infection",
-    "B": "Remote resolved hepatitis B infection with waning anti-HBs",
-    "C": "Acute hepatitis B during the window period",
-    "D": "False-positive anti-HBc result",
-    "E": "Previous hepatitis B vaccination"
+    "A": "Occult HBV",
+    "B": "Resolved HBV นานแล้ว",
+    "C": "Acute resolved HBV (มั้ง)",
+    "D": "False positive anti-HBc",
+    "E": "Vaccination มา"
    },
    "answer": "E",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B8 GI",
@@ -2783,11 +2783,11 @@
    "box": 3,
    "stem": "A government is deciding how to allocate its healthcare budget for antihypertensive medications. Which epidemiological measure is most useful for estimating the number of people who require long-term treatment?",
    "options": {
-    "A": "Incidence",
-    "B": "Prevalence",
+    "A": "incidence",
+    "B": "prevalence",
     "C": "Mortality rate",
     "D": "Case fatality rate",
-    "E": "Years of potential life lost"
+    "E": "Year of potential life loss"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -2796,13 +2796,13 @@
   },
   "77/56": {
    "box": 3,
-   "stem": "Disease X (โรคไม่ติดต่อ) has a constant increase in the number of patients. A specific drug is invented to prolong the lives of people with disease X. Which of the following is true?",
+   "stem": "Disease X has a constant increase in the number of patients.เป็นโรคไม่ติดต่อ A specific drug is invented to prolong the lives of people with disease X. Which of the following is true?",
    "options": {
-    "A": "Increase incidence",
-    "B": "Decrease incidence",
-    "C": "Increase prevalence",
-    "D": "Decrease prevalence",
-    "E": "Not enough information provided"
+    "A": "increase incidence",
+    "B": "decrease incidence",
+    "C": "increase prevalence",
+    "D": "decrease prevalence",
+    "E": "not enough information provided"
    },
    "answer": "C",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -2811,10 +2811,10 @@
   },
   "78/50": {
    "box": 3,
-   "stem": "ประชากรกลุ่มหนึ่งมีผู้ป่วยโรค X 1,000,000 คน และเสียชีวิตจากโรค X 50,000 คน ค่าใดที่คำนวณได้ 5%",
+   "stem": "ประชากร___ คน คนเป็นโรค X 1,000,000 คน คนตายจากโรค X 50,000 คน ค่าอะไรที่คำนวณได้ 5%",
    "options": {
-    "A": "Case fatality rate",
-    "B": "Cause-specific death rate",
+    "A": "Case fatality death rate",
+    "B": "Cause specific death rate",
     "C": "Crude mortality rate"
    },
    "answer": "A",
@@ -2824,7 +2824,7 @@
   },
   "78/67": {
    "box": 3,
-   "stem": "ความสัมพันธ์ของ BP กับความเสี่ยง CAD: normal BP (RR = 1), high normal BP (RR = 2 กว่า), high BP (RR = 4 กว่า), very high BP (RR = 5 กว่า) ความสัมพันธ์เป็นแบบใด",
+   "stem": "หาความสัมพันธ์ของ BP กับ risk of CAD ได้ผลเป็น normal BP (RR=1) high normal BP (RR=2.กว่า) high BP (RR=4.กว่า) very high BP (RR=5.กว่า) ความสัมพันธ์เป็นไปในรูปแบบใด",
    "options": {
     "A": "Dose-response relationship",
     "B": "Temporal",
@@ -2838,10 +2838,10 @@
   },
   "77/41": {
    "box": 2,
-   "stem": "ยาใดอยู่ในบัญชียาหลักแห่งชาติ บัญชี ก",
+   "stem": "ยาไหนอยู่บัญชี ก",
    "options": {
     "A": "Metronidazole",
-    "B": "Co-amoxiclav",
+    "B": "Coamoxi-clav",
     "C": "Vancomycin",
     "D": "Clarithromycin",
     "E": "Colistin"
@@ -3047,7 +3047,7 @@
    "box": 10,
    "stem": "Which of the following should be recommended to patients with high risk of CAD?",
    "options": {
-    "A": "Eat a healthy diet, such as DASH, Mediterranean diet, and animal-based diet",
+    "A": "Eat a healthy diet, such as DASH, Mediterranean diet, and animal- based diet",
     "B": "Vigorous exercise for 75-150 min/week",
     "C": "Swap unsaturated fat with saturated fat",
     "D": "Keep LDL high",
@@ -3063,10 +3063,10 @@
    "box": 10,
    "stem": "Which of the following is an appropriate lifestyle recommendation for a patient with hypertension?",
    "options": {
-    "A": "Limit sodium intake to less than 5 g/day",
-    "B": "Continue smoking as much as necessary",
-    "C": "Perform moderate-intensity aerobic exercise for at least 150 minutes per week",
-    "D": "Avoid the Mediterranean diet",
+    "A": "Sodium intake less than 5 g/day",
+    "B": "smoking เท่าที่จำเป็น",
+    "C": "Moderate exercise 150 min/wk",
+    "D": "ไม่แนะนำ Mediterranean diet",
     "E": "Increase dietary sodium intake to prevent hypotension"
    },
    "answer": "C",
@@ -3093,10 +3093,10 @@
    "box": 11,
    "stem": "Which lifestyle modification is most appropriate for reducing the risk of colorectal cancer?",
    "options": {
-    "A": "Increase vegetable and dietary fiber intake",
-    "B": "Increase red meat consumption",
-    "C": "Eat more barbecued meat",
-    "D": "Consume three alcoholic drinks daily for men and 1.5 for women",
+    "A": "Eat more vegetables",
+    "B": "Eat red meat",
+    "C": "Eat barbeque",
+    "D": "3 drink/day for men, 1.5 drink/day for women",
     "E": "Reduce chocolate consumption"
    },
    "answer": "A",
@@ -3343,8 +3343,8 @@
    "box": 13,
    "stem": "Why can exclusive breastfeeding temporarily prevent pregnancy?",
    "options": {
-    "A": "Progesterone",
-    "B": "Prolactin",
+    "A": "progesterone",
+    "B": "prolactin",
     "C": "LH",
     "D": "Estrogen",
     "E": "FSH"
@@ -3371,11 +3371,11 @@
   },
   "76/171": {
    "box": 13,
-   "stem": "What is the principal contraceptive mechanism of a low-dose progestin-only oral contraceptive?",
+   "stem": "What is the mechanism of low dose progesterone contraception?",
    "options": {
     "A": "Inhibit ovulation",
     "B": "Thick cervical mucus plug",
-    "C": "Increase fallopian tube peristalsis"
+    "C": "Increase Fallopian tube peristalsis"
    },
    "answer": "B",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B10 Reproductive",
@@ -3386,7 +3386,7 @@
    "box": 13,
    "stem": "A woman chooses an implant contraception that provides the effect for several years. Which of the following is a recognized potential adverse effect or concern associated with this method?",
    "options": {
-    "A": "Vaginal bleeding",
+    "A": "Placental bleeding",
     "B": "Thromboembolism",
     "C": "Delayed fertility"
    },
@@ -3442,8 +3442,8 @@
    "box": 10,
    "stem": "A 12-year-old child presents with migratory joint pain and swelling several weeks after an episode of sore throat that was not treated with antibiotics. Physical examination reveals tenderness and swelling of several large joints. Acute rheumatic fever is suspected. Which of the following investigations would be most appropriate?",
    "options": {
-    "A": "Antistreptolysin O (ASO) titer",
-    "B": "Blood culture",
+    "A": "Antistreptolysin O",
+    "B": "Hemoculture",
     "C": "C-reactive protein only",
     "D": "Throat culture only",
     "E": "Anti-DNase B antibody only"
@@ -3487,8 +3487,8 @@
    "box": 4,
    "stem": "A patient is prescribed oral ferrous sulfate for iron deficiency anemia. Which supplement can enhance intestinal iron absorption when taken with the medication?",
    "options": {
-    "A": "Vitamin C",
-    "B": "Vitamin E",
+    "A": "Vit C",
+    "B": "Vit E",
     "C": "Calcium",
     "D": "Selenium"
    },
@@ -3912,10 +3912,10 @@
    "box": 7,
    "stem": "A patient with chronic kidney disease (CKD) stage 2 and osteoarthritis is treated with an NSAID and subsequently develops an increase in serum creatinine. Which of the following is the most appropriate management?",
    "options": {
-    "A": "Change the medication to a COX-2 inhibitor",
-    "B": "Ensure adequate fluid intake and maintain adequate hydration",
-    "C": "Administer an ACE inhibitor",
-    "D": "Administer a diuretic",
+    "A": "เปลี่ยนเป็น COX-2 inhibitor",
+    "B": "คอยดูให้ fluid เพียงพอ",
+    "C": "ให้ ACEi",
+    "D": "ให้ยาขับปัสสาวะ",
     "E": "Increase the dose of the NSAID"
    },
    "answer": "B",
@@ -4019,7 +4019,7 @@
     "A": "Somatomedin",
     "B": "Somatostatin",
     "C": "Exercise",
-    "D": "No intervention is necessary under any circumstances"
+    "D": "ไม่ต้องทำอะไร"
    },
    "answer": "C",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B11 Endocrine",
@@ -4101,7 +4101,7 @@
   },
   "79/100": {
    "box": 6,
-   "stem": "A 19 year-old student complained of a \" cold sore \" at the lip which recur every few months especially during stress or after sun exposure. What is the pathophysiology of recurrent infection?",
+   "stem": "A 19 year-old student complained of a \" cold sore \" at the lip which recur every few months especially during stress or after sun exposure. What is pathophysiology of recurrent infection?",
    "options": {
     "A": "Defect of humoral immunity allow virus to persist with high titer in bloodstream",
     "B": "Reinfection with new exogenous strain of virus",
@@ -4149,10 +4149,10 @@
    "stem": "A 2-year-old boy throws his toothbrush when his mother asks him to brush his teeth. Which is the most appropriate behavioral management technique?",
    "options": {
     "A": "Star chart",
-    "B": "Physical punishment",
-    "C": "Time-out",
+    "B": "ตีมือเลย",
+    "C": "Time out",
     "D": "Distraction",
-    "E": "Time-in"
+    "E": "Time in"
    },
    "answer": "C",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -4162,7 +4162,7 @@
   },
   "76/160": {
    "box": 15,
-   "stem": "A 1-year-old girl cries when her mother leaves for work. What is the most appropriate response?",
+   "stem": "A 1-year-old kid cries when her mom goes to work. What should the mom do?",
    "options": {
     "A": "Do nothing",
     "B": "Time out",
@@ -4634,7 +4634,7 @@
   },
   "76/64": {
    "box": 16,
-   "stem": "การใช้แอปพลิเคชันสื่อสารระหว่างแผนก ควรคำนึงถึงอะไรเป็นสำคัญ",
+   "stem": "การใช้ application สื่อสารระหว่างแผนก ควรคำนึงถึงอะไรเป็นสำคัญ",
    "options": {
     "A": "Confidentiality",
     "B": "Professionalism",
@@ -4649,7 +4649,7 @@
   },
   "77/234": {
    "box": 16,
-   "stem": "แพทย์นำเรื่องของผู้ป่วยมาเล่าผ่านโซเชียลมีเดีย โดยไม่เปิดเผยชื่อ-นามสกุล แต่มีข้อมูลอื่นที่ระบุตัวผู้ป่วยได้ แพทย์คน นี้ละเมิดหลักใด",
+   "stem": "หมอเอาเรื่องของคนไข้มาเล่าผ่านโซเชียล โดยที่ไม่เปิดเผยชื่อ-นามสกุล แต่มี identifying data อื่น ๆ ที่สามารถระบุตัวคนไข้ได้ หมอคนนี้ violate อะไร",
    "options": {
     "A": "Patient autonomy",
     "B": "Confidentiality",
@@ -4664,11 +4664,11 @@
   },
   "77/235": {
    "box": 16,
-   "stem": "แพทย์ใช้ยายี่ห้อหนึ่งซึ่งตนเองถือหุ้นอยู่ พบว่าได้ผลดีจึงแนะนำให้ผู้ป่วยใช้ต่อ แพทย์คนนี้ละเมิดหลักใด",
+   "stem": "หมอคนหนึ่งใช้ยาของยี่ห้อหนึ่งแต่ตัวเองก็มีหุ้นส่วนของยายี่ห้อนี้อยู่ด้วย หลังจากใช้งานพบว่าดีแล้วนำไปแนะนำคนไข้ต่อ หมอคนนี้ violate อะไร",
    "options": {
-    "A": "ผิดตามหลัก conflict of interest",
-    "B": "ไม่ผิดเพราะผู้ป่วยยินยอม",
-    "C": "ไม่ผิดเพราะผู้ป่วยได้ประโยชน์"
+    "A": "ผิดตามหลัก Conflict of interest",
+    "B": "ไม่ผิดเพราะคนไข้ยินยอม",
+    "C": "ไม่ผิดเพราะคนไข้ได้ประโยชน์"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -4707,10 +4707,10 @@
   },
   "77/238": {
    "box": 16,
-   "stem": "ผู้ป่วยต้องการฆ่าตัวตายและขณะนี้หมดสติ จะจัดการกับผู้ป่วยอย่างไรโดยเคารพ autonomy และสิทธิผู้ป่วย",
+   "stem": "คนไข้อยากฆ่าตัวตาย และตอนนี้ loss of consciousness จะจัดการกับคนไข้ยังไงแบบเคารพ autonomy and patient right",
    "options": {
     "A": "Resuscitation ทันที",
-    "B": "ดูเอกสารแสดงเจตนาก่อน ถ้าเขียนว่าอยากตายก็เคารพและปล่อยไป",
+    "B": "ดูเอกสาร willing to die ก่อน ถ้ามีเขียนว่าอยากตายก็เคารพคนไข้แล้วก็ปล่อยเลย",
     "C": "นัดคุยกับญาติให้ช่วยกันตัดสินใจ"
    },
    "answer": "A",
@@ -4720,7 +4720,7 @@
   },
   "77/239": {
    "box": 16,
-   "stem": "แพทย์พูดกับผู้ป่วยว่า “คุณคงเหนื่อยมากเลยนะครับ” แพทย์ใช้ทักษะใด",
+   "stem": "หมอพูดกับคนไข้ว่า คุณคงเหนื่อยมากเลยสินะครับ หมอใช้อารมณ์ทาง ethics อะไร",
    "options": {
     "A": "Empathy",
     "B": "Sympathy"
@@ -4748,13 +4748,13 @@
   },
   "77/237": {
    "box": 16,
-   "stem": "หญิงอายุ 19 ปี ตั้งครรภ์ 7 สัปดาห์ ต้องการทำแท้ง สามารถทำได้หรือไม่",
+   "stem": "อายุ 19 ปี ท้อง 7 week อยากทำแท้ง สามารถทำได้มั้ย",
    "options": {
     "A": "ทำได้เลย",
-    "B": "ทำได้เลยถ้าผู้ปกครองยินยอม",
-    "C": "ทำได้แต่ต้องมีปัญหาสุขภาพ",
-    "D": "ทำได้หลังปรึกษาบอร์ดโรงพยาบาล",
-    "E": "ทำไม่ได้เพราะผิดกฎหมาย"
+    "B": "ทำได้เลย with parent ยินยอม",
+    "C": "ทำได้เเต่ต้องมี health condition",
+    "D": "ทำได้หลังจากปรึกษาบอร์ด รพ.",
+    "E": "ทำไม่ได้ เพราะ ผิดกฎหมาย"
    },
    "answer": "A",
    "source": "PLO8 QBank (เฉลยผู้สรุป) · B0 Miscellaneous",
@@ -4769,7 +4769,7 @@
     "A": "Treat the presenting symptoms and send home",
     "B": "Activate child protection team, notify child guardian, call the police",
     "C": "Call the police",
-    "D": "Send to pediatric ward, activate child protection team, call the police",
+    "D": "Sent to pediatric ward, activate child protection team, call the police",
     "E": "Tell the parents, send to pediatric ward, activate child protection team, call the police"
    },
    "answer": "D",
